@@ -28,8 +28,8 @@ steps:
   script_path: code/01_scrna_harmony_de.R
   method_disposition: reuse_impl
   method_id: batch-integration
-  implementation_id: scp-seurat
-  disposition_note: 复用主库已验证的 batch-integration/scp-seurat 标准批次整合实现（复刻脚本在本地采用 Harmony + Seurat 流程；scp-harmony 保留历史未运行状态，优先复用已 verified 标准实现）。
+  implementation_id: harmony-seurat
+  disposition_note: 已补齐原生 R harmony::RunHarmony 实现 batch-integration/harmony-seurat（verified）并直接映射回本流程 01_scrna_harmony_de.R 实际调用的 Harmony 去批次步骤。
 - step_id: step02a_progeny_activity
   title: 基质亚群 PROGENy 14 条信号通路活性打分与 Z-score 汇总
   script_path: code/02_progeny_roe_cox.R
@@ -56,8 +56,8 @@ steps:
   script_path: code/04_trajectory_pseudotime.R
   method_disposition: reuse_impl
   method_id: trajectory-inference
-  implementation_id: scp-slingshot
-  disposition_note: 复用主库已验证的 trajectory-inference/scp-slingshot 拟时序与分支曲线标准实现（复刻脚本在 DiffusionMap 嵌入上调用 Slingshot）。
+  implementation_id: destiny-diffusionmap
+  disposition_note: 已补齐原生 Bioconductor destiny::DiffusionMap 实现 trajectory-inference/destiny-diffusionmap（verified）并直接映射回本流程 04_trajectory_pseudotime.R 实际运行的扩散流形拟时序步骤。
 - step_id: step05_cellchat_crosstalk
   title: 基质-微环境 CellChat 配受体通讯概率聚合、通路排序与互作矩阵
   script_path: code/05_crosstalk_metabolism.R

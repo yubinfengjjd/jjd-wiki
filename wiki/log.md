@@ -1831,3 +1831,5 @@
 ## [2026-11-21 23:21 UTC] verify misty-community-network
 
 ## [2026-11-21 23:25 UTC] ready 11: nebulosa-kde-umap, vector-flow-umap, misty-community-network, visium-hex-celldegree, nmf-niche-dotbar-combo, spatial-lr-coloc-dual, raincloud-box-combo, marginal-hist-scatter, meta-forest-hr, mirrored-prop-bar, drug-sensitivity-rank-lollipop
+
+## [2026-11-21 23:31 UTC] Add Paper #3 (Li et al., JTM 2026) full replication, 25 native R/Python method implementations, 11 JTM templates, gallery & playbook
