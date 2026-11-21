@@ -28,7 +28,19 @@ def render_panel(fig, tables, style):
         for n in cset:
             node_comm[n] = ci
 
-    pos = nx.spring_layout(undir, seed=42, k=1.35 / np.sqrt(max(len(G), 1)), iterations=120)
+    pos = nx.spring_layout(undir, seed=42, k=2.1 / np.sqrt(max(len(G), 1)), iterations=160)
+    # Repel any overly close nodes so labels never collide
+    nodes_list = list(G.nodes())
+    for _ in range(40):
+        for i in range(len(nodes_list)):
+            for j in range(i + 1, len(nodes_list)):
+                u, v = nodes_list[i], nodes_list[j]
+                diff = pos[u] - pos[v]
+                dist = np.hypot(diff[0], diff[1]) + 1e-6
+                if dist < 0.34:
+                    push = (0.34 - dist) * 0.35 * (diff / dist)
+                    pos[u] = pos[u] + push
+                    pos[v] = pos[v] - push
     fig.patch.set_facecolor("white")
     ax = fig.add_axes([0.05, 0.06, 0.90, 0.84])
     ax.set_facecolor("white")

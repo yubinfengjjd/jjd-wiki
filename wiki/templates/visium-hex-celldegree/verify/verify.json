@@ -1,1 +1,23 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-21T23:13:45.624767+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-21T23:21:58.467832+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/visium-hex-celldegree/spec.json": "54d8ac1af48f50efa382f7bdbc1569b78e3539cbfe0c1a360461be7b129fcb48",
+    "templates/visium-hex-celldegree/code/render.py": "df9526d4046f9005b5f734d9649d2e1f5ba0b3f52652446b36ec5d7d150bb1ca",
+    "templates/visium-hex-celldegree/code/panel.py": "bd74b690664670da2f56fdb109682a3dc3993170431f29d21a5f3d78422253aa",
+    "templates/visium-hex-celldegree/code/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inline/spots#columns": "adabf712cc3c35e718644985388c6433ab9dd8182e65eb3d40ce2c3fc0fa9caa",
+    "templates/visium-hex-celldegree/example/visium_celldegree_6nn.csv": "5f21974b335b4a32d11533e26e273d4125c7f707fddca13cfa62c3967649b097"
+  },
+  "outputs": {
+    "png": "0761f0597efb782817bde37c5001cdad3feceadffa81464116360e66647015f0",
+    "pdf": "a0a3415eea2a9b58b5d259b353d31e90daca7d19e0257ac1e104b716b8f1a0d5",
+    "svg": "7c1a0403358505e80c029301f5b418362653b26bde201482d8564809574f1836"
+  },
+  "environment": {
+    "executable": "E:\\research-wiki-env\\bio-python\\Scripts\\python.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

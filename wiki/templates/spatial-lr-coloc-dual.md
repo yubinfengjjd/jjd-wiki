@@ -2,7 +2,7 @@
 type: template
 id: spatial-lr-coloc-dual
 title: 空间配受体四态共定位与连续互作评分双联图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-cell-communication
@@ -52,6 +52,22 @@ favorite: false
 ## 知识关联检查
 
 2026-11-22：归属主方法 [[methods/cell-cell-communication]]，占用新建槽位 `(cell-cell-communication, spatial-map)` 设为 `style_tier: default`。
+
+## 数据要求
+
+### spots（spatial_lr_coloc_spots.csv）：Visium 切片 spot 坐标、配受体四态分类与连续空间互作强度表 （模板内联表结构）
+
+- 矩阵/自由列结构，按模板示例表格式提供输入。
+
+### 可覆盖的 style
+
+- `left_title`：`"GSM8452857 · SEMA3A / NRP1 Co-localization"`
+- `right_title`：`"Spatial SEMA3A–NRP1 Score"`
+- `cmap`：`"inferno"`
+- `spot_size`：`22.0`
+- `dpi`：`300`
+- `width_in`：`8.4`
+- `height_in`：`4.4`
 
 ## 使用记录
 

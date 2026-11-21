@@ -1,1 +1,23 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-21T23:13:48.948446+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-21T23:22:02.063322+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/spatial-lr-coloc-dual/spec.json": "2dc76fe99bcd8fd6ad764df903b844cd2a62112750d47725a80794e50700736c",
+    "templates/spatial-lr-coloc-dual/code/render.py": "df9526d4046f9005b5f734d9649d2e1f5ba0b3f52652446b36ec5d7d150bb1ca",
+    "templates/spatial-lr-coloc-dual/code/panel.py": "d52932e3b32be0fca820054dccb68a98e9eb25efeabbd986f237a44e635b231f",
+    "templates/spatial-lr-coloc-dual/code/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inline/spots#columns": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "templates/spatial-lr-coloc-dual/example/spatial_lr_coloc_spots.csv": "d99004a2eb1b0390875b2bedd0671298e1dccbd2f2ccbed9d87886a320e0a31e"
+  },
+  "outputs": {
+    "png": "798993cd3a0e4dce15a77b9f95357c0a2be8dd39d94814b01e76ce05c7438599",
+    "pdf": "39f7dfd1bfea3ce4848135e31a1bfb3f5ec5118da9af9647dad9146bf35e9541",
+    "svg": "1da6adc289961a9f0c039de1ff4747e32485195637db3382d0f4f1a7c62d22f8"
+  },
+  "environment": {
+    "executable": "E:\\research-wiki-env\\bio-python\\Scripts\\python.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

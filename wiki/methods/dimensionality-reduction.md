@@ -212,7 +212,7 @@ next_steps:
   - [[templates/pca-scree-loadings-panel|主成分方差碎石图与特征载荷排序面板]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：PCA 各主成分解释方差比衰减碎石图与 PC1/PC2 特征绝对载荷排序谱可组合为双联诊断面板。；前提：方差贡献率表与特征载荷表来自同一 PCA 拟合结果。；适配：导出 pca_variance_scree.csv 与 pca_feature_loadings.csv。
     - 关系证据：methods/dimensionality-reduction.md#输出；templates/pca-scree-loadings-panel/spec.json；运行证据：无
-  - [[templates/nebulosa-kde-umap|深色背景 Nebulosa 核密度加权 UMAP 图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对方法输出语义与模板 spec.json 契约并通过真实 PDAC 切片 verify-template 验证。
+  - [[templates/nebulosa-kde-umap|深色背景 Nebulosa 核密度加权 UMAP 图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对方法输出语义与模板 spec.json 契约并通过真实 PDAC 切片 verify-template 验证。
     - 依据：以深色背景 magma 二维核密度（Nebulosa）呈现降维坐标上的稀疏基因/通路富集热点，作为 (dimensionality-reduction, umap) 默认模板。；前提：提供 UMAP_1、UMAP_2 与非负连续 feature_value 列。；适配：导出 nebulosa_umap_cells.csv（cell_id, UMAP_1, UMAP_2, feature_value）。
     - 关系证据：methods/dimensionality-reduction.md#输出；templates/nebulosa-kde-umap/spec.json；运行证据：templates/nebulosa-kde-umap/verify/figure.png
 <!-- facts:end -->

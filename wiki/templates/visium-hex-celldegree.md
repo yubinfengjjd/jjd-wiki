@@ -2,7 +2,7 @@
 type: template
 id: visium-hex-celldegree
 title: Visium 六边形 6-NN 空间异型连接度（CellDegree）图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/spatial-transcriptomics-microenvironment
@@ -52,6 +52,22 @@ favorite: false
 ## 知识关联检查
 
 2026-11-22：归属主方法 [[methods/spatial-transcriptomics-microenvironment]]；因 `(spatial-transcriptomics-microenvironment, spatial-map)` 槽位已由 [[templates/spatial-feature-grid]] 设为 `default`，本模板严格设为 `style_tier: variant` 且首标签对齐 `single-cell`。
+
+## 数据要求
+
+### spots（visium_celldegree_6nn.csv）：Visium 切片 spot 坐标与 6-NN 异型邻域连接度（0–6 离散整数）表 （模板内联表结构）
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| spot_id | str | 可选 | Spot 条形码 |
+
+### 可覆盖的 style
+
+- `title`：`"PDAC Liver Met (GSM8452857) · 6-NN Spatial CellDegree"`
+- `hex_size`：`32.0`
+- `dpi`：`300`
+- `width_in`：`5.8`
+- `height_in`：`5.0`
 
 ## 使用记录
 

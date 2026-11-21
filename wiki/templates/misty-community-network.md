@@ -2,7 +2,7 @@
 type: template
 id: misty-community-network
 title: MISTy 多视图空间互作社区网络图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/spatial-transcriptomics-microenvironment
@@ -52,6 +52,27 @@ favorite: false
 ## 知识关联检查
 
 2026-11-22：归属主方法 [[methods/spatial-transcriptomics-microenvironment]]，占用新建槽位 `(spatial-transcriptomics-microenvironment, network)` 设为 `style_tier: default`。
+
+## 数据要求
+
+### importances（misty_importances.csv）：MISTy 多视图（intra/juxta/para）细胞类型预测重要性边表 （模板内联表结构）
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| Predictor | str | 必需 | 预测细胞类型 |
+| Target | str | 必需 | 目标细胞类型 |
+| Importance | float | 必需 | MISTy 重要性权重 |
+| view | str | 可选 | 空间视图名（如 intra / juxta.5 / para.10） |
+
+### 可覆盖的 style
+
+- `title`：`"PDAC Liver Met (GSM8452857) · MISTy Paraview Community Network"`
+- `view`：`"para.10"`
+- `min_importance`：`0.6`
+- `max_edges`：`34`
+- `dpi`：`300`
+- `width_in`：`6.2`
+- `height_in`：`5.4`
 
 ## 使用记录
 

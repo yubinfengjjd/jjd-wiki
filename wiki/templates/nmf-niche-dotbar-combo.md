@@ -2,7 +2,7 @@
 type: template
 id: nmf-niche-dotbar-combo
 title: 空间 NMF 微生态因子点阵与通路富集联动图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/spatial-transcriptomics-microenvironment
@@ -52,6 +52,30 @@ favorite: false
 ## 知识关联检查
 
 2026-11-22：归属主方法 [[methods/spatial-transcriptomics-microenvironment]]，占用新建槽位 `(spatial-transcriptomics-microenvironment, dotplot)` 设为 `style_tier: default`。
+
+## 数据要求
+
+### nmf_loadings（nmf_celltype_loadings.csv）：空间 NMF 各微生态因子 × 细胞类型载荷长表 （模板内联表结构）
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| cell_type | str | 细胞类型 |
+| factor | str | NMF 空间因子名称 |
+| loading | float | NMF 非负载荷权重 |
+
+### enrichment（niche_pathway_enrichment.csv）：目标空间生态位对应的通路富集得分表 （模板内联表结构）
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| pathway | str | 必需 | 通路名称 |
+| score | float | 必需 | 富集得分 (NES 或 -log10P) |
+| padj | float | 可选 | 校正 P 值 |
+
+### 可覆盖的 style
+
+- `dpi`：`300`
+- `width_in`：`8.6`
+- `height_in`：`5.2`
 
 ## 使用记录
 

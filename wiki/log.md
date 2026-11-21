@@ -1829,3 +1829,5 @@
 ## [2026-11-21 23:19 UTC] verify vector-flow-umap
 
 ## [2026-11-21 23:21 UTC] verify misty-community-network
+
+## [2026-11-21 23:25 UTC] ready 11: nebulosa-kde-umap, vector-flow-umap, misty-community-network, visium-hex-celldegree, nmf-niche-dotbar-combo, spatial-lr-coloc-dual, raincloud-box-combo, marginal-hist-scatter, meta-forest-hr, mirrored-prop-bar, drug-sensitivity-rank-lollipop

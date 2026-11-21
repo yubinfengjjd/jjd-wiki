@@ -2,7 +2,7 @@
 type: template
 id: vector-flow-umap
 title: VECTOR 发育向量场与分化潜能 UMAP 图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/trajectory-inference
@@ -52,6 +52,32 @@ favorite: false
 ## 知识关联检查
 
 2026-11-22：归属主方法 [[methods/trajectory-inference]]；因 `(trajectory-inference, scatter)` 槽位已由 [[templates/diffusion-trajectory-overlay]] 设为 `default`，本模板严格设为 `style_tier: variant` 且首标签对齐 `single-cell`。
+
+## 数据要求
+
+### cells（vector_umap_cells.csv）：恶性上皮单细胞 UMAP 坐标与 CytoTRACE2 分化潜能评分表 （模板内联表结构）
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| cell_id | str | 细胞 ID |
+| UMAP_1 | float | UMAP 1 |
+| UMAP_2 | float | UMAP 2 |
+| potency | float | 分化潜能或拟时序连续评分 |
+
+### flow_grid（vector_umap_flow_grid.csv）：网格化定向流速向量表 (x, y, dx, dy) （模板内联表结构）
+
+- 矩阵/自由列结构，按模板示例表格式提供输入。
+
+### 可覆盖的 style
+
+- `title`：`"PDAC Malignant Epithelial · VECTOR Flow & CytoTRACE2 Potency"`
+- `cbar_label`：`"CytoTRACE2 Potency"`
+- `cmap`：`"Spectral_r"`
+- `point_size`：`18.0`
+- `quiver_scale`：`0.55`
+- `dpi`：`300`
+- `width_in`：`5.8`
+- `height_in`：`4.8`
 
 ## 使用记录
 

@@ -8,8 +8,8 @@ def render_panel(fig, tables, style):
     pal = ["#e64b35", "#4dbbd5", "#00a087", "#3c5488", "#f39b7f", "#8491b4"]
 
     fig.patch.set_facecolor("white")
-    ax_top = fig.add_axes([0.12, 0.44, 0.82, 0.46])
-    ax_bot = fig.add_axes([0.12, 0.12, 0.82, 0.28], sharex=ax_top)
+    ax_top = fig.add_axes([0.22, 0.44, 0.74, 0.45])
+    ax_bot = fig.add_axes([0.22, 0.12, 0.74, 0.28], sharex=ax_top)
 
     vals_all = df["score"].to_numpy(float)
     xmin, xmax = np.percentile(vals_all, [0.5, 99.5])
@@ -37,8 +37,8 @@ def render_panel(fig, tables, style):
                     bbox=dict(boxstyle="round,pad=0.25", fc="#f8f9fb", ec="#cccccc", lw=0.7))
 
     ax_top.set_ylabel("Density", fontsize=9.5)
-    ax_top.set_title(style.get("title", "Raincloud Density & Horizontal Boxplot Comparison"), fontsize=11, fontweight="bold", pad=8)
-    ax_top.legend(loc="upper left", frameon=False, fontsize=8)
+    ax_top.set_title(style.get("title", "Raincloud Density & Horizontal Boxplot Comparison"), fontsize=10.2, fontweight="bold", pad=8)
+    ax_top.legend(loc="center right", bbox_to_anchor=(0.99, 0.56), frameon=True, facecolor="white", framealpha=0.85, fontsize=7.6)
     ax_top.tick_params(labelbottom=False, labelsize=8)
     for sp in ("top", "right"): ax_top.spines[sp].set_visible(False)
 

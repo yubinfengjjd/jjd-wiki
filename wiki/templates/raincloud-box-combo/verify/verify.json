@@ -1,1 +1,23 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-21T23:13:50.668489+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-21T23:23:54.959274+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/raincloud-box-combo/spec.json": "070bd4f478d183f74a96f752ed78271c45fd1b2e4e1a204fe44d261af440d3f4",
+    "templates/raincloud-box-combo/code/render.py": "df9526d4046f9005b5f734d9649d2e1f5ba0b3f52652446b36ec5d7d150bb1ca",
+    "templates/raincloud-box-combo/code/panel.py": "68d0d16f8796bc79994fb0f8c24fb97346805ed3bead7e473199b77b07c89304",
+    "templates/raincloud-box-combo/code/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inline/scores#columns": "e74a7d12255bf74e743936c1c9e8e1673a44f0c1f3adb6399b41959f6c340382",
+    "templates/raincloud-box-combo/example/raincloud_group_scores.csv": "9aad49e0b63f7c072942ed509f6a94b77ae29d22c5b2b94e452223ebdddbf535"
+  },
+  "outputs": {
+    "png": "ba16648d36b8359e6efcb901fcf9d383c7f148d5f6641a1ca47a7b5197c45b94",
+    "pdf": "44d24a1e4feb6742844c77323d52fb156b775507f13c6391b0db838ec1c5c6b3",
+    "svg": "278d1266ff45f13b67b51a30e34089c1ce671f690f188e590c85caf78db00753"
+  },
+  "environment": {
+    "executable": "E:\\research-wiki-env\\bio-python\\Scripts\\python.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

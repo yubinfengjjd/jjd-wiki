@@ -2,7 +2,7 @@
 type: template
 id: nebulosa-kde-umap
 title: 深色背景 Nebulosa 核密度加权 UMAP 图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/dimensionality-reduction
@@ -55,6 +55,29 @@ favorite: false
 ## 知识关联检查
 
 2026-11-22：归属主方法 [[methods/dimensionality-reduction]]，占用新建槽位 `(dimensionality-reduction, umap)` 设为 `style_tier: default`。
+
+## 数据要求
+
+### cells（nebulosa_umap_cells.csv）：单细胞 UMAP 坐标与待计算核密度权重的连续基因/通路评分表 （模板内联表结构）
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| cell_id | str | 细胞唯一 ID |
+| UMAP_1 | float | UMAP 横坐标 |
+| UMAP_2 | float | UMAP 纵坐标 |
+| feature_value | float | 基因表达或通路 AUCell 权重 |
+
+### 可覆盖的 style
+
+- `title`：`"PDAC scRNA-seq · Nebulosa Weighted KDE Density"`
+- `cbar_label`：`"Weighted KDE density"`
+- `cmap`：`"magma"`
+- `bg_color`：`"#0b0b12"`
+- `bw_method`：`0.28`
+- `point_size`：`10.0`
+- `dpi`：`300`
+- `width_in`：`5.6`
+- `height_in`：`4.8`
 
 ## 使用记录
 

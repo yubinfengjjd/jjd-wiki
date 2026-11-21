@@ -2,7 +2,7 @@
 type: template
 id: raincloud-box-combo
 title: 叠层核密度-地毯须线-水平箱线组合图（Raincloud Combo）
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/gene-set-scoring
@@ -52,6 +52,24 @@ favorite: false
 ## 知识关联检查
 
 2026-11-22：归属主方法 [[methods/gene-set-scoring]]；因 `(gene-set-scoring, density)` 槽位已由 [[templates/faceted-overlap-density]] 设为 `default`，本模板严格设为 `style_tier: variant` 且首标签对齐 `transcriptomics`。
+
+## 数据要求
+
+### scores（raincloud_group_scores.csv）：多组单细胞或样本基因集打分表 （模板内联表结构）
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| cell_id | str | 可选 | 细胞或样本 ID |
+| group | str | 必需 | 亚群或临床分组标签 |
+| score | float | 必需 | AUCell / GSVA / CytoTRACE2 连续得分 |
+
+### 可覆盖的 style
+
+- `title`：`"PDAC Malignant Subclusters · AUCell Score Distribution"`
+- `xlabel`：`"AUCell Pathway Score"`
+- `dpi`：`300`
+- `width_in`：`6.2`
+- `height_in`：`4.8`
 
 ## 使用记录
 

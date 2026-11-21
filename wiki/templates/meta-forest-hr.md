@@ -2,7 +2,7 @@
 type: template
 id: meta-forest-hr
 title: 多队列随机效应生存 Meta 分析森林图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/survival-prognosis-analysis
@@ -52,6 +52,19 @@ favorite: false
 ## 知识关联检查
 
 2026-11-22：归属主方法 [[methods/survival-prognosis-analysis]]；在 `(survival-prognosis-analysis, forest)` 槽位设为 `style_tier: variant`，并与同槽位默认模板 [[templates/subgroup-hazard-forest]] 首标签对齐 `survival-analysis`。
+
+## 数据要求
+
+### cohorts（meta_cohorts_hr.csv）：多中心临床队列单变量/多变量 Cox 风险比与 95% CI 汇总表 （模板内联表结构）
+
+- 矩阵/自由列结构，按模板示例表格式提供输入。
+
+### 可覆盖的 style
+
+- `title`：`"PDAC 9-Cohort LMIC Signature Meta-Analysis (Random Effects)"`
+- `dpi`：`300`
+- `width_in`：`7.8`
+- `height_in`：`4.8`
 
 ## 使用记录
 

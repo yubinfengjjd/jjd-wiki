@@ -2,7 +2,7 @@
 type: template
 id: marginal-hist-scatter
 title: 分组线性回归置信带与双边缘直方图散点图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/gene-set-scoring
@@ -51,6 +51,26 @@ favorite: false
 ## 知识关联检查
 
 2026-11-22：归属主方法 [[methods/gene-set-scoring]]，占用新建槽位 `(gene-set-scoring, scatter)` 设为 `style_tier: default`。
+
+## 数据要求
+
+### points（marginal_corr_points.csv）：双基因/通路得分相关性与分组表 （模板内联表结构）
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| sample_id | str | 可选 | 样本或细胞 ID |
+| x_val | float | 必需 | X 轴基因或通路得分 |
+| y_val | float | 必需 | Y 轴基因或通路得分 |
+| group | str | 可选 | 样本分组标签 |
+
+### 可覆盖的 style
+
+- `title`：`"TCGA-PAAD · TSPAN1_MC2 vs expr_NRP1 Correlation"`
+- `xlabel`：`"TSPAN1_MC2"`
+- `ylabel`：`"expr_NRP1"`
+- `dpi`：`300`
+- `width_in`：`5.8`
+- `height_in`：`5.4`
 
 ## 使用记录
 

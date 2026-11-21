@@ -217,24 +217,24 @@ steps:
 | [[methods/doublet-detection|双细胞检测]] | note | ready | Stage 1：scDblFinder 单细胞双细胞剔除与 ROGUE 聚簇纯度核验 |
 | [[methods/batch-integration|单细胞批次整合]] | note | ready | Stage 1：Harmony 原发/转移/正常多中心单细胞去批次整合 |
 | [[methods/genomic-epigenomic-landscape|基因组突变、CNV 与表观遗传图谱]] | note | ready | Stage 1：infercnvpy TotalCNV + scMalignantFinder 恶性上皮判别 |
-| [[templates/nebulosa-kde-umap|深色背景 Nebulosa 核密度加权 UMAP 图]] | L2 | draft | 主推默认 · 深色背景 Nebulosa 核密度加权 UMAP 图 |
+| [[templates/nebulosa-kde-umap|深色背景 Nebulosa 核密度加权 UMAP 图]] | L2 | ready · 可用 | 主推默认 · 深色背景 Nebulosa 核密度加权 UMAP 图 |
 | [[methods/trajectory-inference|拟时序与轨迹推断]] | note | ready | Stage 2：VECTOR + CytoTRACE2 + destiny + scTour 联合锁定转移起始细胞群体（LMIC） |
-| [[templates/vector-flow-umap|VECTOR 发育向量场与分化潜能 UMAP 图]] | L2 | draft | 可切换画风 · VECTOR 发育向量场与分化潜能 UMAP 图 |
+| [[templates/vector-flow-umap|VECTOR 发育向量场与分化潜能 UMAP 图]] | L2 | ready · 可用 | 可切换画风 · VECTOR 发育向量场与分化潜能 UMAP 图 |
 | [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] | note | ready | Stage 3（双上游汇合）：RCTD + mistyR + 6-NN CellDegree + RcppML NMF 解析转移生态位 |
-| [[templates/misty-community-network|MISTy 多视图空间互作社区网络图]] | L2 | draft | 主推默认 · MISTy 多视图空间互作社区网络图 |
-| [[templates/visium-hex-celldegree|Visium 六边形 6-NN 空间异型连接度（CellDegree）图]] | L2 | draft | 可切换画风 · Visium 六边形 6-NN 空间异型连接度（CellDegree）图 |
-| [[templates/nmf-niche-dotbar-combo|空间 NMF 微生态因子点阵与通路富集联动图]] | L2 | draft | 主推默认 · 空间 NMF 微生态因子点阵与通路富集联动图 |
+| [[templates/misty-community-network|MISTy 多视图空间互作社区网络图]] | L2 | ready · 可用 | 主推默认 · MISTy 多视图空间互作社区网络图 |
+| [[templates/visium-hex-celldegree|Visium 六边形 6-NN 空间异型连接度（CellDegree）图]] | L2 | ready · 可用 | 可切换画风 · Visium 六边形 6-NN 空间异型连接度（CellDegree）图 |
+| [[templates/nmf-niche-dotbar-combo|空间 NMF 微生态因子点阵与通路富集联动图]] | L2 | ready · 可用 | 主推默认 · 空间 NMF 微生态因子点阵与通路富集联动图 |
 | [[methods/cell-cell-communication|细胞通讯与配受体网络分析]] | note | ready | Stage 4：CellChat + CellPhoneDB 置换检验 + Visium 空间共定位锁定 CAF–LMIC SEMA3A–NRP1 轴 |
-| [[templates/spatial-lr-coloc-dual|空间配受体四态共定位与连续互作评分双联图]] | L2 | draft | 主推默认 · 空间配受体四态共定位与连续互作评分双联图 |
+| [[templates/spatial-lr-coloc-dual|空间配受体四态共定位与连续互作评分双联图]] | L2 | ready · 可用 | 主推默认 · 空间配受体四态共定位与连续互作评分双联图 |
 | [[methods/gene-set-scoring|基因集与通路签名打分]] | note | ready | Stage 5：AUCell + PROGENy + DoRothEA/VIPER（YY1）+ scFEA + scMetabolism/VISION 通路与代谢重编程 |
-| [[templates/raincloud-box-combo|叠层核密度-地毯须线-水平箱线组合图（Raincloud Combo）]] | L2 | draft | 可切换画风 · 叠层核密度-地毯须线-水平箱线组合图（Raincloud Combo） |
-| [[templates/marginal-hist-scatter|分组线性回归置信带与双边缘直方图散点图]] | L2 | draft | 主推默认 · 分组线性回归置信带与双边缘直方图散点图 |
+| [[templates/raincloud-box-combo|叠层核密度-地毯须线-水平箱线组合图（Raincloud Combo）]] | L2 | ready · 可用 | 可切换画风 · 叠层核密度-地毯须线-水平箱线组合图（Raincloud Combo） |
+| [[templates/marginal-hist-scatter|分组线性回归置信带与双边缘直方图散点图]] | L2 | ready · 可用 | 主推默认 · 分组线性回归置信带与双边缘直方图散点图 |
 | [[methods/immune-infiltration-tme|肿瘤微环境与免疫浸润评估]] | note | ready | Stage 6：BayesPrism 单细胞参考 Bulk 反卷积与跨队列临床生存验证 |
 | [[methods/survival-prognosis-analysis|生存分析与临床预后建模]] | note | ready | Stage 6：TCGA-PAAD KM/Cox 与 meta::metagen 多队列随机效应 HR Meta 合并 |
-| [[templates/meta-forest-hr|多队列随机效应生存 Meta 分析森林图]] | L2 | draft | 可切换画风 · 多队列随机效应生存 Meta 分析森林图 |
-| [[templates/mirrored-prop-bar|双向镜像正/负分组细胞比例条形图]] | L2 | draft | 可切换画风 · 双向镜像正/负分组细胞比例条形图 |
+| [[templates/meta-forest-hr|多队列随机效应生存 Meta 分析森林图]] | L2 | ready · 可用 | 可切换画风 · 多队列随机效应生存 Meta 分析森林图 |
+| [[templates/mirrored-prop-bar|双向镜像正/负分组细胞比例条形图]] | L2 | ready · 可用 | 可切换画风 · 双向镜像正/负分组细胞比例条形图 |
 | [[methods/drug-sensitivity-repositioning|药物敏感性预测、CMap 重定位与靶点关联分析]] | note | ready | Stage 7：beyondcell 单细胞药敏特征打分与靶向转移起始细胞药物重定位 |
-| [[templates/drug-sensitivity-rank-lollipop|单细胞药物敏感性差异双向棒棒糖图（Beyondcell）]] | L2 | draft | 主推默认 · 单细胞药物敏感性差异双向棒棒糖图（Beyondcell） |
+| [[templates/drug-sensitivity-rank-lollipop|单细胞药物敏感性差异双向棒棒糖图（Beyondcell）]] | L2 | ready · 可用 | 主推默认 · 单细胞药物敏感性差异双向棒棒糖图（Beyondcell） |
 <!-- facts:end -->
 
 ## 适用场景

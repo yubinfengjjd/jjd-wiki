@@ -8,7 +8,7 @@ def render_panel(fig, tables, style):
     y = np.arange(len(df))
 
     fig.patch.set_facecolor("white")
-    ax = fig.add_axes([0.24, 0.14, 0.70, 0.74])
+    ax = fig.add_axes([0.22, 0.13, 0.73, 0.70])
     pos_col = style.get("pos_color", "#d64550")
     neg_col = style.get("neg_color", "#3b7ddd")
 
@@ -18,20 +18,20 @@ def render_panel(fig, tables, style):
             label=style.get("neg_label", "LMIC-Low (%)"))
     ax.axvline(0, color="#111111", lw=1.0)
 
-    lim = max(df["positive_pct"].max(), df["negative_pct"].max()) * 1.22
+    lim = max(df["positive_pct"].max(), df["negative_pct"].max()) * 1.24
     ax.set_xlim(-lim, lim)
     for i, r in df.iterrows():
         ax.text(r["positive_pct"] + lim * 0.02, i, f"{r['positive_pct']:.1f}%", va="center", ha="left", fontsize=7.5, color="#222222")
         ax.text(-r["negative_pct"] - lim * 0.02, i, f"{r['negative_pct']:.1f}%", va="center", ha="right", fontsize=7.5, color="#222222")
 
     ax.set_yticks(y)
-    ax.set_yticklabels([c.replace("_", " ") for c in df["cell_type"]], fontsize=8.2)
+    ax.set_yticklabels([c.replace("_", " ") for c in df["cell_type"]], fontsize=8.0)
     xticks = ax.get_xticks()
     ax.set_xticks(xticks)
     ax.set_xticklabels([f"{abs(t):.0f}%" for t in xticks], fontsize=8)
     ax.set_xlabel("Mean Deconvolved Proportion (%)", fontsize=9)
-    ax.set_title(style.get("title", "Mirrored Lineage Proportion Comparison"), fontsize=10.8, fontweight="bold", pad=10)
-    ax.legend(loc="lower right", frameon=True, facecolor="white", fontsize=8)
+    ax.set_title(style.get("title", "Mirrored Lineage Proportion Comparison"), fontsize=9.8, fontweight="bold", pad=22)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.00), ncol=2, frameon=False, fontsize=8)
     for sp in ("top", "right"): ax.spines[sp].set_visible(False)
 
 

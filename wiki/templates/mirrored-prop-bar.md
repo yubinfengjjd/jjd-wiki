@@ -2,7 +2,7 @@
 type: template
 id: mirrored-prop-bar
 title: 双向镜像正/负分组细胞比例条形图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-proportion-composition
@@ -53,6 +53,27 @@ favorite: false
 ## 知识关联检查
 
 2026-11-22：归属主方法 [[methods/cell-proportion-composition]]；因 `(cell-proportion-composition, bar)` 槽位已由 [[templates/scp-count-bar]] 设为 `default`，本模板严格设为 `style_tier: variant` 且首标签对齐 `single-cell`。
+
+## 数据要求
+
+### proportions（mirrored_cell_proportions.csv）：高/低风险或阳/阴性分组的各类细胞平均比例表 （模板内联表结构）
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| cell_type | str | 细胞谱系名称 |
+| positive_pct | float | 阳性/高分组平均比例 (%) |
+| negative_pct | float | 阴性/低分组平均比例 (%) |
+
+### 可覆盖的 style
+
+- `title`：`"TCGA-PAAD BayesPrism · LMIC-High vs LMIC-Low Lineage Proportions"`
+- `pos_label`：`"LMIC-High (%)"`
+- `neg_label`：`"LMIC-Low (%)"`
+- `pos_color`：`"#d64550"`
+- `neg_color`：`"#3b7ddd"`
+- `dpi`：`300`
+- `width_in`：`6.8`
+- `height_in`：`4.8`
 
 ## 使用记录
 

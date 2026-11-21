@@ -2,7 +2,7 @@
 type: template
 id: drug-sensitivity-rank-lollipop
 title: 单细胞药物敏感性差异双向棒棒糖图（Beyondcell）
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/drug-sensitivity-repositioning
@@ -52,6 +52,24 @@ favorite: false
 ## 知识关联检查
 
 2026-11-22：归属主方法 [[methods/drug-sensitivity-repositioning]]，占用新建槽位 `(drug-sensitivity-repositioning, lollipop)` 设为 `style_tier: default`。
+
+## 数据要求
+
+### drugs（beyondcell_diff_drugs.csv）：单细胞亚群差异药物敏感性（Beyondcell ΔBCS 与显著性 P 值）表 （模板内联表结构）
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| drug | str | 药物或化合物特征名称 |
+| delta_bcs | float | 目标亚群相对对照的 BCS 差值（>0 敏感，<0 耐药） |
+| pval | float | Wilcoxon 检验 P 值或 FDR |
+
+### 可覆盖的 style
+
+- `title`：`"PDAC LMIC vs Other Malignant · Beyondcell Drug Sensitivity"`
+- `xlabel`：`"Differential BCS (LMIC - Other)"`
+- `dpi`：`300`
+- `width_in`：`7.2`
+- `height_in`：`5.0`
 
 ## 使用记录
 
