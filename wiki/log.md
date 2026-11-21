@@ -1823,3 +1823,5 @@
 ## [2026-11-21 09:24 UTC] delete template fy-wgcna-heatmap; cleaned 1 references
 
 ## [2026-11-21 09:24 UTC] delete template fy-correlationv2; cleaned 1 references
+
+## [2026-11-21 17:36 UTC] Add paper-replication pre-install package approval rule to AGENTS.md

@@ -73,7 +73,8 @@
 
 - `wiki.py` 只用 research-wiki 专用 Python；临时文件与缓存写指定工作盘临时目录（不写本机系统盘硬编码路径进 Wiki）。
 - 模板 `render` 与历史归档模板 `run` 使用 Wiki 专用 R 库（`config.r_libs`）。运行时不联网装包：`install_dependencies.R` 换成只检查不安装的桩。
-- 装包只经 `deps --install`：先 `deps` 列出一批缺包清单，作者按批次批准后执行，只装进 `r_libs` 的第一个目录；不往课题环境或系统库装包。
+- 装包只经 `deps --install` 或经作者明确批准的批量安装流程：先列出缺包清单，作者按批次批准后执行，R 包只装进 `r_libs` 的第一个目录、Python 生信包只装进专用工作盘环境；不往课题环境或系统库装包，不写系统盘缓存。
+- **文献复刻前置缺包清单与征求同意铁律（2026-11-22）**：在完成文献溯源、Methods 拆解与复刻思路分析之后、**开始执行复刻计算或安装任何新依赖之前**，必须对照本机现有 R/Python 环境整理**「需新增下载的 R 包 / Python 库清单」**（写清：本机已装包 vs 缺失待装包、各自对应的原文分析步骤与拟入库规范方法家族、以及潜在系统/版本兼容风险），**先向作者汇报并征得明确同意后方可安装**；装通的原生算法包默认以薄封装实现沉淀入对应规范方法家族并签发 `rwiki verify-method` 实跑收据，安装失败或不兼容者如实记 `not_run` 并说明替代边界。
 - 缺包写 `not_run`，上游报错写 `fail`，都保留精确原因；不伪造通过，不用近似实现顶替。
 - 课题自己的 Python/R 环境由作者管理：缺包时列出包名问作者。
 
@@ -141,7 +142,7 @@
 ```
 
 - **Wiki 正式存档（入 Git，受 5 MB 门禁约束）**：`rwiki paper publish` 在 `wiki/methods/<workflow-id>.md`（`method_kind: workflow`）下固定保存两套可读源码：`methods/<workflow-id>/source/`（作者原版核心脚本快照 + `source-manifest.json` 记仓库 URL、commit、SPDX 许可与 sha256）与 `methods/<workflow-id>/code/`（同步自 `<paper_id>/src/` 的分步复刻源码 + `runtime.json`），`verification/` 存小规模验证收据。共用算法补分支到既有规范 `methods/<canonical-id>/`；可复用单面板图模板入 `templates/<short-slug>/`；整图拼图对比归入 `gallery/`。
-- **附加材料与全图覆盖**：`fetch --supp` 统一纳管 Supplementary PDF/DOCX/XLSX/CSV，`parse` 生成 `step_supp_map.json` 捋顺「正文步骤 ↔ 附加材料 ↔ 开源脚本 ↔ 图面板」对照；`plan` 默认包含全部可复刻 Main Figures 与生信 Supplementary Figures，**明确排除三类非计算面板**：湿实验（`excluded_wet_lab`）、非计算研究设计/机制模式示意图（`excluded_schematic`，如 Fig 1A 队列流程示意）与纯显微/IHC/mIF 影像（`excluded_imaging`），禁止为示意图或纯影像硬画通用模板。
+- **附加材料、全图覆盖与前置装包审批**：`fetch --supp` 统一纳管 Supplementary PDF/DOCX/XLSX/CSV，`parse` 生成 `step_supp_map.json` 捋顺「正文步骤 ↔ 附加材料 ↔ 开源脚本 ↔ 图面板」对照；`plan` 默认包含全部可复刻 Main Figures 与生信 Supplementary Figures，并**同步输出「已装 R/Python 包 vs 需新增下载的新 R 包 / Python 库清单」向作者征求安装同意**（获批后再装包实跑，原生算法包同步积累为规范方法家族下的可验证薄封装实现）；**明确排除三类非计算面板**：湿实验（`excluded_wet_lab`）、非计算研究设计/机制模式示意图（`excluded_schematic`，如 Fig 1A 队列流程示意）与纯显微/IHC/mIF 影像（`excluded_imaging`），禁止为示意图或纯影像硬画通用模板。
 - **1:1 视觉忠实度硬门禁**：禁止脱离原图与作者源码“各自画一张能出图的版本”。每张复刻图必须满足五项硬边界方可验收：① **精确采样原图/作者源码十六进制配色**（禁止随意替换调色板）；② **1:1 匹配原图整图高宽比与各 Panel 面积占比**；③ **图元类型、坐标形式（如带框相关性矩阵、双轴连线、无轴箭头 UMAP）与图例位置严格对齐原图**；④ **逐张人工看图比对 `side_by_side.png`**，凡出现比例失调、散点呈孤立针孔点、配色偏差或标签裁剪，**必须原地打回重修，禁止带瑕疵进入下一张或入库**；⑤ **单进程串行执行**（一步一跑、跑完即释放内存，严禁并发多进程挤爆本机内存）。
 - **两层资产规范、Schema v2 入库硬门禁、真实数据 `example/` 与方法–可视化–课题思路闭环**：
   1. **论文复刻两层资产规范 + Schema v2 `panel-manifest.yaml` 硬门禁**：每篇复刻论文必须在 `methods/<workflow-id>/` 下产出 `schema_version: 2` 原子级 `panel-manifest.yaml`（采用 `figXX/A`、`sfig03/B` 键，包含 `figure_slug`、`panel_letter`、`script_path`、`input_tables`、`description`、`template_disposition`、`template_id` 及按需 `disposition_note`）、`code/panels/` 逐计算 Panel 独立可运行 CLI 脚本与 `panel-receipts.json`；同时按**同论文同质化去重**原则，将同论文内视觉同质的多个 Panel 归并提炼为 **1 套**代表性 `wiki/templates/<slug>/` 跨论文模板（不再新建 `recipes/` 条目），挂入对应 `(primary_method, chart_types[0])` 输出槽位（已有 `Standard`/默认模板则标 `style_tier: variant`，仅空槽位标 `default`），显式声明 `journal_style`、对齐同槽位 `default.tags[0]` 受控词表标签。`rwiki lint` 对 `schema_version >= 2` 的**每一条非排除（`not excluded_*`）计算面板**强制执行以下硬门禁（不达标直接 ERROR）：
