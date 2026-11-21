@@ -1,0 +1,59 @@
+{
+  "entry": "code/render.py",
+  "language": "python",
+  "panel": "code/panel.py",
+  "tables": {
+    "nmf_loadings": {
+      "interface": "",
+      "filename": "nmf_celltype_loadings.csv",
+      "description": "空间 NMF 各微生态因子 × 细胞类型载荷长表",
+      "required": true,
+      "columns": {
+        "cell_type": {
+          "type": "str",
+          "description": "细胞类型",
+          "required": true
+        },
+        "factor": {
+          "type": "str",
+          "description": "NMF 空间因子名称",
+          "required": true
+        },
+        "loading": {
+          "type": "float",
+          "description": "NMF 非负载荷权重",
+          "required": true
+        }
+      }
+    },
+    "enrichment": {
+      "interface": "",
+      "filename": "niche_pathway_enrichment.csv",
+      "description": "目标空间生态位对应的通路富集得分表",
+      "required": true,
+      "columns": {
+        "pathway": {
+          "type": "str",
+          "description": "通路名称",
+          "required": true
+        },
+        "score": {
+          "type": "float",
+          "description": "富集得分 (NES 或 -log10P)",
+          "required": true
+        },
+        "padj": {
+          "type": "float",
+          "description": "校正 P 值",
+          "required": false
+        }
+      }
+    }
+  },
+  "style": {
+    "dpi": 300,
+    "width_in": 8.6,
+    "height_in": 5.2
+  },
+  "parameters": {}
+}

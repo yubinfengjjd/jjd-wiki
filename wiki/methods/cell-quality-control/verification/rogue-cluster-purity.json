@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation": "rogue-cluster-purity",
+  "method_id": "cell-quality-control",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:11:22+00:00",
+  "scope": "Real GSE197177 PDAC epithelial slice (110 genes x 74 cells); verified native ROGUE entropy-based cluster purity.",
+  "command": "<RSCRIPT> --vanilla example/verify_rogue-cluster-purity.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "a7338f1c5f54020d510f1dd2a76f1f614fecb80028f74036adb5e7180391199b",
+  "checks": [
+    "sample_cluster_rows=2",
+    "rogue_in_0_1=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/rogue_cluster_purity.R": "b8a6e7ef1897b2ba9f961a00ee7c787571ce3e3b89d50043f54ba2e6900397ea"
+  },
+  "output_sha256": {
+    "checks.json": "4d95c4055e90db4d71caa855c69df38f0d34129d3094b457db04125660fa6b77",
+    "rogue_purity.csv": "166061343d3e9053e1e2d8a790eb79abbab3796f35d41cfe4bbe2b0bf7c117d0"
+  }
+}

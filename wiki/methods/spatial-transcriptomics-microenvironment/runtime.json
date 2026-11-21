@@ -114,6 +114,114 @@
           "visium_signature_spatial.R:run_visium_signature_spatial"
         ]
       }
+    },
+    {
+      "id": "rctd-spatial-deconv",
+      "entry": "code/rctd_spatial_deconv.R",
+      "entry_function": "run_rctd_spatial_deconv",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/rctd_spatial_deconv.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "spacexr",
+          "Matrix"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "spacexr",
+        "license": "GPL-3",
+        "functions": [
+          "rctd_spatial_deconv.R:run_rctd_spatial_deconv"
+        ]
+      }
+    },
+    {
+      "id": "misty-multiview-spatial",
+      "entry": "code/misty_multiview_spatial.R",
+      "entry_function": "run_misty_multiview",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/misty_multiview_spatial.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "mistyR",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "mistyR",
+        "license": "GPL-3",
+        "functions": [
+          "misty_multiview_spatial.R:run_misty_multiview"
+        ]
+      }
+    },
+    {
+      "id": "nmf-spatial-niche",
+      "entry": "code/nmf_spatial_niche.R",
+      "entry_function": "run_nmf_spatial_niche",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/nmf_spatial_niche.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "RcppML"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "RcppML",
+        "license": "GPL-2",
+        "functions": [
+          "nmf_spatial_niche.R:run_nmf_spatial_niche"
+        ]
+      }
+    },
+    {
+      "id": "celldegree-hex-connectivity",
+      "entry": "code/celldegree_hex_connectivity.py",
+      "entry_function": "run_celldegree_hex",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/celldegree_hex_connectivity.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "numpy",
+          "pandas",
+          "scipy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "li-2026-celldegree",
+        "license": "MIT",
+        "functions": [
+          "celldegree_hex_connectivity.py:run_celldegree_hex"
+        ]
+      }
     }
   ]
 }

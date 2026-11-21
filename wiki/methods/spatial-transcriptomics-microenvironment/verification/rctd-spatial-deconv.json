@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation": "rctd-spatial-deconv",
+  "method_id": "spatial-transcriptomics-microenvironment",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:13:23+00:00",
+  "scope": "Real GSM8452857 PDAC Visium slice (115 genes x 45 spots) + GSE197177 3-lineage scRNA ref; verified native spacexr::RCTD deconvolution (also covers Cai 2026).",
+  "command": "<RSCRIPT> --vanilla example/verify_rctd-spatial-deconv.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "e40557ac309d23ba5155b23b48bc903296f3d26c0207062485ee65222a7df777",
+  "checks": [
+    "spots_deconvolved=45, cell_types=3",
+    "weights_sum_to_1=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/rctd_spatial_deconv.R": "7d893c2a12f0ec0ad76023f3f01d69c96665d09205e9f18d8681bd7b434527bb"
+  },
+  "output_sha256": {
+    "checks.json": "34d5d86084e88cf16e2c0be63fcdb74e3d611798c7ed689106000c5cf2d2f9e2",
+    "rctd_weights.csv": "8a074a6c74c12348282b1801bc67ed885b704000ea2c3a42f7d35787b50f71fc"
+  }
+}

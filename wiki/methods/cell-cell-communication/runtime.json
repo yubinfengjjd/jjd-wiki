@@ -29,6 +29,62 @@
           "cellchat_lr_inference.R:run_cellchat_lr_inference"
         ]
       }
+    },
+    {
+      "id": "cellchat-seurat-inference",
+      "entry": "code/cellchat_seurat_inference.R",
+      "entry_function": "run_cellchat_inference",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/cellchat_seurat_inference.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "CellChat",
+          "Matrix"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "CellChat",
+        "license": "GPL-3",
+        "functions": [
+          "cellchat_seurat_inference.R:run_cellchat_inference"
+        ]
+      }
+    },
+    {
+      "id": "cellphonedb-perm-lr",
+      "entry": "code/cellphonedb_perm_lr.py",
+      "entry_function": "run_cellphonedb_perm_lr",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/cellphonedb_perm_lr.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "numpy",
+          "pandas"
+        ]
+      },
+      "optional_packages": {
+        "Python": {
+          "cellphonedb": "full CellPhoneDB v5 database query"
+        }
+      },
+      "source": {
+        "package": "cellphonedb-adapted",
+        "license": "MIT",
+        "functions": [
+          "cellphonedb_perm_lr.py:run_cellphonedb_perm_lr"
+        ]
+      }
     }
   ]
 }

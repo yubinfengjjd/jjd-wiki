@@ -24,7 +24,7 @@ purposes:
 - 预处理与质量控制
 - 整合与批次校正
 summary: 完成 Bulk RNA-seq 原始 Counts 向 TPM/FPKM 的标化换算、芯片探针向 Gene Symbol/lncRNA 的重注释、子集表达矩阵提取与多队列
-  ComBat 批次效应校正；本库当前作为分析规范锚点与 L1 参考配方索引，尚未封装独立可执行实现。
+  limma/ComBat 批次效应校正；已内置原生 R `limma::removeBatchEffect` 可执行实现并在真实 TCGA-PAAD 队列验证。
 data_contract:
   input: 原始基因计数矩阵（Raw Counts）、GEO/芯片探针矩阵或待合并的多队列表达谱，配对有效基因长度（GTF/外显子总长）与真实批次标签。
   output: 尺度统一的标准化表达矩阵（Counts 供差异检验，TPM/log-TPM 供跨样本/热图比较与去卷积，含明确的样本分组与批次注释）。
@@ -37,6 +37,7 @@ keywords:
 - lncRNA
 - 表达定量
 - 批次校正
+- limma
 figure_relations: []
 next_steps:
 - direction: 方向 1：进入组间差异表达分析（使用原始 Counts）
@@ -59,6 +60,18 @@ next_steps:
   - methods/molecular-subtyping-clustering
   intermediate_interface: candidate-biomarker-list
   viz_templates: []
+implementations:
+- id: limma-batch-correct
+  title: 原生 limma::removeBatchEffect 多队列 Bulk 批次校正
+  impl_tier: default
+  language: R
+  modality: Bulk RNA-seq / Microarray
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/limma_batch_correct.R:run_limma_batch_correct
+  dependencies:
+  - limma
+  - stats
+  verification: verification/limma-batch-correct.json
 ---
 # Bulk 转录组表达定量、探针重注释与批次校正
 
@@ -72,7 +85,7 @@ next_steps:
 - 输出接口：未声明
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：无
+- 代码模板：[methods/bulk-expression-preprocessing/code/limma_batch_correct.R](/files/wiki/methods/bulk-expression-preprocessing/code/limma_batch_correct.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：进入组间差异表达分析（使用原始 Counts）**（触发条件：完成探针重注释或筛选出目标队列后，进行两两或临床分组差异表达检验时；中间表：deg-result-table；分析模版：methods/differential-expression；可视化模版：templates/bulk-de-volcano）
   - **方向 2：肿瘤微环境与免疫浸润评估（使用线性 TPM）**（触发条件：表达矩阵已转换为非负线性 TPM 且消除跨队列批次后，推断免疫与基质细胞浸润丰度时；中间表：pathway-score-table；分析模版：methods/immune-infiltration-tme；可视化模版：无）

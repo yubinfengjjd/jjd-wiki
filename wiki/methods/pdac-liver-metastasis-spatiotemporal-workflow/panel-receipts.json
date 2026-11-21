@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "workflow_id": "pdac-liver-metastasis-spatiotemporal-workflow",
+  "generated_at": "2026-11-21T23:16:55.036059+00:00",
+  "total_panels": 77,
+  "panels": [
+    {
+      "panel_key": "fig01/B",
+      "script_path": "code/panels/fig01_b.py",
+      "script_sha256": "baa5fcae0169e09abe9a968931314cfdce2f6e42832a1fdc09663c0f5982f1c8",
+      "input_tables": [
+        "runs/step01_scrna_core/cell_umap_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig01/C",
+      "script_path": "code/panels/fig01_c.py",
+      "script_sha256": "3cfd38042ff4df65f44f758d5e63277dcb24469204fc89b70337083390847788",
+      "input_tables": [
+        "runs/step01_scrna_core/cell_umap_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig01/D",
+      "script_path": "code/panels/fig01_d.py",
+      "script_sha256": "3065505339b1d3b72b7ead0cefc74dfcbd4525ebbd68fd0c817b9bd8e62f400e",
+      "input_tables": [
+        "runs/step01_scrna_core/roe_lineage.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig01/E",
+      "script_path": "code/panels/fig01_e.py",
+      "script_sha256": "969c81eb12220d7a06c42a315b82cff7987e62149bbd738734cd65247606866e",
+      "input_tables": [
+        "runs/step01_scrna_core/fig1e_marker_zscore.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig01/F",
+      "script_path": "code/panels/fig01_f.py",
+      "script_sha256": "b385f16f59af202b6348fd49a6de3cd493b7a3c8fe701163741855d0e5853347",
+      "input_tables": [
+        "runs/step01_scrna_core/cell_umap_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig01/G",
+      "script_path": "code/panels/fig01_g.py",
+      "script_sha256": "276329de5e6142c1e75560499d0cdf029c611b0bc45262c75b85c8399c7fd3bc",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/epithelial_malignancy_umap.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig01/H",
+      "script_path": "code/panels/fig01_h.py",
+      "script_sha256": "95c41552477d7ea9afc321eef0a959922111c462b596d44a2cca23bfc2d1ff16",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/epithelial_malignancy_umap.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig01/I",
+      "script_path": "code/panels/fig01_i.py",
+      "script_sha256": "dd56f7549931c80b17eb0df5a030c936a598d936cbb9c817c8d644fab2885806",
+      "input_tables": [
+        "runs/step01_scrna_core/aucell_scores.csv",
+        "runs/step06_python_specialized_algos/infercnvpy_totalcnv.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig01/J",
+      "script_path": "code/panels/fig01_j.py",
+      "script_sha256": "d5b93598ee034dec556781cd676b41ba55748efc50d3311348a0e8062552aa8b",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/epithelial_malignancy_umap.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig01/K",
+      "script_path": "code/panels/fig01_k.py",
+      "script_sha256": "32004655ee49cca7de38ff678442a5e523dca2523a8f379e80093eb02b974b80",
+      "input_tables": [
+        "runs/step05_r_specialized_algos/rogue_purity.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig02/A",
+      "script_path": "code/panels/fig02_a.py",
+      "script_sha256": "f9d44170c9a57fe9b653920dad47447c5a9e4bf2312c1a8bcf4e8260e5025330",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig02/B",
+      "script_path": "code/panels/fig02_b.py",
+      "script_sha256": "eab3bba4cfa5aa3f3fcbe984250ff12ee7caec79a7beff78b5efda83d7ae801b",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv",
+        "runs/step02_malignant_trajectory_bulk/vector_umap_flow_grid.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig02/C",
+      "script_path": "code/panels/fig02_c.py",
+      "script_sha256": "e4f1e1b7fd4554ab1e0519fe829a2b916a35dbe756a56dec94523968d4dcb04c",
+      "input_tables": [
+        "runs/step05_r_specialized_algos/cytotrace2_malignant.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig02/D",
+      "script_path": "code/panels/fig02_d.py",
+      "script_sha256": "e40b7fe5708dc76056e12895ba9d0da065adf1762a6406d808cfbbb0fce0daf7",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig02/E",
+      "script_path": "code/panels/fig02_e.py",
+      "script_sha256": "45ead92bf78811f6d9df75f3e907e40d41fc56a0c213ba7ae1a26c6c5cfb4840",
+      "input_tables": [
+        "runs/step01_scrna_core/aucell_scores.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig02/F",
+      "script_path": "code/panels/fig02_f.py",
+      "script_sha256": "66614ae81f293a400ed84a39ad7604b9edee9ac732e131a6930bf6c1d8c223cd",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig02/G",
+      "script_path": "code/panels/fig02_g.py",
+      "script_sha256": "5cb2be6ed96b9d7d74907a713d4614795742ef04047ee9361d24fc45228687d4",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig02/H",
+      "script_path": "code/panels/fig02_h.py",
+      "script_sha256": "be70bf4e83447b1ef0492dd882f13c56b834882d807b843a4ddf7f76e946edbc",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig02/I",
+      "script_path": "code/panels/fig02_i.py",
+      "script_sha256": "b2cd10185125edf72a75cfe4112b010d18ba2ed4ff1a3c1c92f2b74900b77af3",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/malignant_subcluster_degs.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig02/J",
+      "script_path": "code/panels/fig02_j.py",
+      "script_sha256": "78785fee87483552a68fe6902ed9256308852e9092fb3c01bdc7bdef664b341b",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/lmic_fgsea_results.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig02/K",
+      "script_path": "code/panels/fig02_k.py",
+      "script_sha256": "18053a86fef8060cdf13831edaa82eac65ce30a82a039461c35bf602d99b7b25",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/lmic_fgsea_results.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig03/A",
+      "script_path": "code/panels/fig03_a.py",
+      "script_sha256": "69db5aa2a3468d513b9667ee426c1e7dd2d4faf5534eba7de098ca481ad7cb91",
+      "input_tables": [
+        "runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/misty_importances.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig03/B",
+      "script_path": "code/panels/fig03_b.py",
+      "script_sha256": "dfa89ce2b6f0bf1f700580714af810d0990291e815c510d60d7479f29f8d2af9",
+      "input_tables": [
+        "runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/misty_importances.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig03/C",
+      "script_path": "code/panels/fig03_c.py",
+      "script_sha256": "0c0f0968cb000f32415e42ec76615303dced895fd1030ad8a95ec26919f0e4d2",
+      "input_tables": [
+        "runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/celldegree_6nn.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig03/D",
+      "script_path": "code/panels/fig03_d.py",
+      "script_sha256": "3193ec3babf8d496fb4d7e40a360dfee1aaae21018a67696f22f9c68549de136",
+      "input_tables": [
+        "runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/rctd_weights.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig03/E",
+      "script_path": "code/panels/fig03_e.py",
+      "script_sha256": "5c9ddff2fc872dcbb2a738b5ab7b759005ad89e2f40adfdd3b471eacf72ee3e6",
+      "input_tables": [
+        "runs/step03_spatial_rctd_misty_nmf/primary_GSM7498817/misty_importances.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig03/F",
+      "script_path": "code/panels/fig03_f.py",
+      "script_sha256": "301ecfe5877fd986fbd5c41d7bc9f8fda1d727b50c4ef5883419df9684efb9a9",
+      "input_tables": [
+        "runs/step03_spatial_rctd_misty_nmf/primary_GSM7498817/misty_importances.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig03/G",
+      "script_path": "code/panels/fig03_g.py",
+      "script_sha256": "58fb1d70ab74863f1c0e96e39e208650e01cd0bb4cdc966361ce1e20f196785e",
+      "input_tables": [
+        "runs/step03_spatial_rctd_misty_nmf/primary_GSM7498817/celldegree_6nn.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig03/H",
+      "script_path": "code/panels/fig03_h.py",
+      "script_sha256": "949f8f5c1e0949a388cf5325830bde6b63355143712f602d3328eb9927d45a72",
+      "input_tables": [
+        "runs/step03_spatial_rctd_misty_nmf/primary_GSM7498817/rctd_weights.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig03/I",
+      "script_path": "code/panels/fig03_i.py",
+      "script_sha256": "c350dddd8f0bf1b0226ff022c99ae75ec7d68f0134047c320e049d13fd348e57",
+      "input_tables": [
+        "runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/nmf_celltype_factors.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig03/J",
+      "script_path": "code/panels/fig03_j.py",
+      "script_sha256": "11ff0e60a6c78b463e6680a80c0dd81015aa901a89a94c15942511aad116326f",
+      "input_tables": [
+        "runs/step03_spatial_rctd_misty_nmf/primary_GSM7498817/nmf_celltype_factors.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig04/A",
+      "script_path": "code/panels/fig04_a.py",
+      "script_sha256": "99928a8b40d6a73bcced26f52ce612bc656be067090539db0e988511d989cf39",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/vector_umap_flow_grid.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig04/B",
+      "script_path": "code/panels/fig04_b.py",
+      "script_sha256": "b7e4afb9d088228b2aa911213b9d7a59c43e97737f4ef2b7fb21cc36244bb345",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig04/C",
+      "script_path": "code/panels/fig04_c.py",
+      "script_sha256": "93c767ddfbd93507c1bda55f41bad716bcd31eaa178474de9dca0449ba4853b8",
+      "input_tables": [
+        "runs/step01_scrna_core/aucell_scores.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig04/D",
+      "script_path": "code/panels/fig04_d.py",
+      "script_sha256": "9966260fc14a40129d035d331ab1a612626bd2d0ddc768204791af2111e451da",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig04/E",
+      "script_path": "code/panels/fig04_e.py",
+      "script_sha256": "7d7f188b6b81397facb847d85f6599ed11f10ce1be1d2352956dbffaf4a078b8",
+      "input_tables": [
+        "runs/step05_r_specialized_algos/cytotrace2_malignant.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig04/F",
+      "script_path": "code/panels/fig04_f.py",
+      "script_sha256": "3bc75d7149b83704fee92221c92096b02041ab4fa9d3523f06faad169f2eb37c",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/lmic_fgsea_results.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig04/G",
+      "script_path": "code/panels/fig04_g.py",
+      "script_sha256": "f86c97a5d33436aa7c8aab246620764bd3952fa39349346f035fcd8794010c5b",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/lmic_vs_other_degs.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig04/H",
+      "script_path": "code/panels/fig04_h.py",
+      "script_sha256": "5d9322beb57da6838d5b66966a654d36597848a99c6e4606cd4003f0a7e60e4b",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig04/I",
+      "script_path": "code/panels/fig04_i.py",
+      "script_sha256": "3646762ef89812e6d340f1fd9c15468141bde7680ac2232df6bb5510f9df0620",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig04/J",
+      "script_path": "code/panels/fig04_j.py",
+      "script_sha256": "3c4f65281135f96877a5b9d1f66a85db2ee0d858a5f92cb57f90f74c9da68ccd",
+      "input_tables": [
+        "runs/step01_scrna_core/aucell_scores.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig05/A",
+      "script_path": "code/panels/fig05_a.py",
+      "script_sha256": "4842089b14c56d30fd7bdfb304e4f9aa091a3e3a523d3340bb127d1c279d44b0",
+      "input_tables": [
+        "runs/step06_python_specialized_algos/cellphonedb_perm_lr.csv",
+        "runs/step04_cellchat_crosstalk/cellchat_lr_communications.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig05/B",
+      "script_path": "code/panels/fig05_b.py",
+      "script_sha256": "c6d6ae33120c92d688e3488380aeeef3c2f17f109605baaf880f57c92a870d99",
+      "input_tables": [
+        "runs/step01_scrna_core/cell_umap_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig05/C",
+      "script_path": "code/panels/fig05_c.py",
+      "script_sha256": "c06083008f18c7356e04ecca3b44e9a1b4c74681bb3bd9adcee52a4e9f9468e5",
+      "input_tables": [
+        "runs/step01_scrna_core/cell_umap_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig05/D",
+      "script_path": "code/panels/fig05_d.py",
+      "script_sha256": "02da112279a4e7b0839dcb5a93ae7814df268329711be34e75445daaa05b215f",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig05/E",
+      "script_path": "code/panels/fig05_e.py",
+      "script_sha256": "44079f79a8f1a0d9f6094dbe969a22fa0432c675a4b79f97710fa34877665a67",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/moesm11_lmic_meta_cohorts.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig05/F",
+      "script_path": "code/panels/fig05_f.py",
+      "script_sha256": "e92de960a405d194b87bc9330ca7500c1c5f8e17e4966eab1428f7ad6207de22",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig05/G",
+      "script_path": "code/panels/fig05_g.py",
+      "script_sha256": "01ea998679f974ed8483fea59b52755f5651cefe35c6ca897fe3bf01ca3df350",
+      "input_tables": [
+        "runs/step05_r_specialized_algos/bayesprism_tcga_paad_theta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig05/H",
+      "script_path": "code/panels/fig05_h.py",
+      "script_sha256": "4757087251dd3d3cfefe8060df443c38a9eef9df0ac77d0c868acb8a63f05b7f",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig05/I",
+      "script_path": "code/panels/fig05_i.py",
+      "script_sha256": "635566dc85247a06063677c72b4843488b395b3eacb174070b6a0c2e5efd4d96",
+      "input_tables": [
+        "runs/step05_r_specialized_algos/bayesprism_tcga_paad_theta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig05/J",
+      "script_path": "code/panels/fig05_j.py",
+      "script_sha256": "84e965c24a65453376a6b27813e85dc40f4879157585ec998b3666c5413c7384",
+      "input_tables": [
+        "runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/spatial_sema3a_nrp1.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig06/A",
+      "script_path": "code/panels/fig06_a.py",
+      "script_sha256": "a10b81a8c8785139b2ccac4ee07ef6a7ab25b61bf27357904b338b71cff4caf7",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/lmic_fgsea_results.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig06/B",
+      "script_path": "code/panels/fig06_b.py",
+      "script_sha256": "fa5c195b246b390ed97c3e24e5536a02b0b99cfa95b2e9ac0a1aee3442d4ee7a",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/progeny_malignant_cells.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig06/C",
+      "script_path": "code/panels/fig06_c.py",
+      "script_sha256": "835d29a2820d78c0c1f7f9484aa0a887d532366a54ba7568800415665adc6dec",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/lmic_fgsea_results.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig06/D",
+      "script_path": "code/panels/fig06_d.py",
+      "script_sha256": "1d0c7ecf1c2c1364f524c8145223818713bd268f1e7e13088bd2e094513b244c",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/progeny_malignant_cells.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig06/E",
+      "script_path": "code/panels/fig06_e.py",
+      "script_sha256": "8e3e4994cb81c84e949aab9cccc5447c7ed7cfea9bf6cef7b7efd85a61535ad7",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/progeny_malignant_cells.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig06/F",
+      "script_path": "code/panels/fig06_f.py",
+      "script_sha256": "2eeb714ef07742280cbc49c0010aa2b91da9818210b0f04bfa3ac9fe6de79b8f",
+      "input_tables": [
+        "runs/step01_scrna_core/dorothea_viper_tf.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig06/G",
+      "script_path": "code/panels/fig06_g.py",
+      "script_sha256": "2ed5dff1e58f43af98857f831ee83952f393bd4f191a65905615a324ddfda545",
+      "input_tables": [
+        "runs/step01_scrna_core/dorothea_viper_tf.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig06/H",
+      "script_path": "code/panels/fig06_h.py",
+      "script_sha256": "a9d55010b9ca46123ed22a63dfc2cad29cbb1dfa041608e54c75f50ed349a896",
+      "input_tables": [
+        "runs/step01_scrna_core/dorothea_viper_tf.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig06/I",
+      "script_path": "code/panels/fig06_i.py",
+      "script_sha256": "087000f4c68023912fe399f380ea235c3d9cf6e8c077f25a3cb157114ba16aa6",
+      "input_tables": [
+        "runs/step01_scrna_core/dorothea_viper_tf.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig06/J",
+      "script_path": "code/panels/fig06_j.py",
+      "script_sha256": "f1c85fe1f1f2520c445a59cab7085ca261f1734065ba4cffe8e70313c60726c8",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig07/A",
+      "script_path": "code/panels/fig07_a.py",
+      "script_sha256": "366b831eb1c8c91739ef79fb1d74fc49b4f070a95a901461bd47f7405b4e7293",
+      "input_tables": [
+        "runs/step06_python_specialized_algos/scfea_flux.csv",
+        "runs/step06_python_specialized_algos/scfea_balance.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig07/B",
+      "script_path": "code/panels/fig07_b.py",
+      "script_sha256": "e57b8c73c9b024e01b70b623fb2361dcb7248db869840e7b8d2fe8759f8976b9",
+      "input_tables": [
+        "runs/step05_r_specialized_algos/scmetabolism_vision_kegg.csv",
+        "runs/step05_r_specialized_algos/scmetabolism_vision_reactome.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig07/C",
+      "script_path": "code/panels/fig07_c.py",
+      "script_sha256": "4cf86cd6d8c10e1141dc92743a01d1e60dd5d6916452b8767bfad9a008204015",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig07/D",
+      "script_path": "code/panels/fig07_d.py",
+      "script_sha256": "bd29a4974bd1f74ddb57132a9dc33b254298bf0317dd44a57bc48dfb4a2c4f6e",
+      "input_tables": [
+        "runs/step05_r_specialized_algos/beyondcell_lmic_diff_drugs.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig07/E",
+      "script_path": "code/panels/fig07_e.py",
+      "script_sha256": "6d0d64bdb1cc19f64643bb156dacf90f86ca40c0ded88c2a5edd67252ee8fe8d",
+      "input_tables": [
+        "runs/step05_r_specialized_algos/beyondcell_top20_cell_scores.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig08/F",
+      "script_path": "code/panels/fig08_f.py",
+      "script_sha256": "7058d13641c6db8c3a4076d563f9870d55d8e01de172191101249f68bc277934",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "fig08/H",
+      "script_path": "code/panels/fig08_h.py",
+      "script_sha256": "2b6ede63fe10dbbc5bc280d29e72fa20190bce0ec1d3bc51b4a4e7a878c80b11",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "sfig01/A",
+      "script_path": "code/panels/sfig01_a.py",
+      "script_sha256": "b17cd84f3c027985c0dc27a007ff851a45c98e1258c56e731662f1b36c00ee19",
+      "input_tables": [
+        "runs/step01_scrna_core/doublet_qc.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "sfig02/A",
+      "script_path": "code/panels/sfig02_a.py",
+      "script_sha256": "dd5e3cc34f860c36e0d414764997a6743378462de38ff150278a10add0a63562",
+      "input_tables": [
+        "runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv",
+        "runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "sfig03/A",
+      "script_path": "code/panels/sfig03_a.py",
+      "script_sha256": "892cf55140346369f0787c0c531572e39e7c760128377192c592bb28592edf57",
+      "input_tables": [
+        "runs/step06_python_specialized_algos/sctour_malignant_pseudotime.csv",
+        "runs/step02_malignant_trajectory_bulk/moesm11_lmic_meta_cohorts.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "sfig04/A",
+      "script_path": "code/panels/sfig04_a.py",
+      "script_sha256": "17ad1d7414e65b2c58cf945f659aa2fc300d44b79127dc8f254be13b2c382c74",
+      "input_tables": [
+        "runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/misty_importances.csv",
+        "runs/step03_spatial_rctd_misty_nmf/primary_GSM7498817/misty_importances.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "sfig05/A",
+      "script_path": "code/panels/sfig05_a.py",
+      "script_sha256": "868b5ee75a3521ad8c7c563f3085fec73f7396dd1d543e08f0ac0d03c284546d",
+      "input_tables": [
+        "runs/step04_cellchat_crosstalk/cellchat_count_matrix.csv",
+        "runs/step04_cellchat_crosstalk/cellchat_sema3_hits.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "sfig06/B",
+      "script_path": "code/panels/sfig06_b.py",
+      "script_sha256": "063d84bc287fe6aeaf444149a8763da92bc06f39740435215e31b2d36bdfd35f",
+      "input_tables": [
+        "runs/step01_scrna_core/cell_umap_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "sfig06/D",
+      "script_path": "code/panels/sfig06_d.py",
+      "script_sha256": "2e378870f2f14f98edffdc2ae1d0055dfc0f0eb068c7e211330f1d2f8e836592",
+      "input_tables": [
+        "runs/step01_scrna_core/cell_umap_meta.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "sfig07/A",
+      "script_path": "code/panels/sfig07_a.py",
+      "script_sha256": "0b33c76ec7d84861eda4370e5a13b953842d65afe3c3a1849bbc193b0091609b",
+      "input_tables": [
+        "runs/step01_scrna_core/dorothea_viper_tf.csv",
+        "runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv"
+      ],
+      "status": "generated"
+    },
+    {
+      "panel_key": "sfig08/A",
+      "script_path": "code/panels/sfig08_a.py",
+      "script_sha256": "4ca4600f94b11f01b94298242f2fe4eb8a8712a314136e55f65207c2c81a583f",
+      "input_tables": [
+        "runs/step05_r_specialized_algos/beyondcell_lmic_diff_drugs.csv",
+        "runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv"
+      ],
+      "status": "generated"
+    }
+  ]
+}

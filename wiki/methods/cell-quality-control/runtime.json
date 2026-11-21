@@ -55,6 +55,32 @@
       "evidence": {
         "portability": "verification/scp-runcellqc-portability.json"
       }
+    },
+    {
+      "id": "rogue-cluster-purity",
+      "entry": "code/rogue_cluster_purity.R",
+      "entry_function": "run_rogue_cluster_purity",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/rogue_cluster_purity.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "ROGUE"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "ROGUE",
+        "license": "GPL-3",
+        "functions": [
+          "rogue_cluster_purity.R:run_rogue_cluster_purity"
+        ]
+      }
     }
   ]
 }

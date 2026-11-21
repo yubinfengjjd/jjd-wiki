@@ -1,0 +1,1438 @@
+schema_version: 2
+paper_id: 2026-li-pdac-lmic
+workflow_id: pdac-liver-metastasis-spatiotemporal-workflow
+doi: 10.1186/s12967-026-08451-0
+journal: Journal of Translational Medicine
+year: 2026
+license: CC-BY-NC-ND-4.0 (article); GPL/MIT/Artistic (native R/Python bioinformatics
+  packages)
+gallery_entry: 2026-11-22-li-pdac-lmic
+panels:
+- panel_key: fig01/A
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1A
+  panel_letter: A
+  evidence_tier: excluded_schematic
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Conceptual schematic of multi-omic PDAC study design and clinical cohort
+    collection.
+  note: 非计算概念流程图，按 excluded_schematic 规则排除。
+- panel_key: fig01/B
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - batch-integration
+  - cell-type-annotation
+  script_path: code/panels/fig01_b.py
+  input_tables:
+  - runs/step01_scrna_core/cell_umap_meta.csv
+  description: UMAP of 13 major PDAC cell lineages across primary PDAC, liver metastasis,
+    and normal pancreas (GSE197177).
+  note: 复用标准单细胞细胞类型 UMAP 模板 scrna-celltype-umap。
+  template_disposition: reuse_existing
+  disposition_note: 复用标准单细胞细胞类型 UMAP 模板 scrna-celltype-umap。
+- panel_key: fig01/C
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: stage-stacked-prop-bar
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig01_c.py
+  input_tables:
+  - runs/step01_scrna_core/cell_umap_meta.csv
+  description: Stacked cellular proportion across primary PDAC, liver metastasis,
+    and normal pancreas.
+  note: 复用分组细胞构成堆叠条形图模板 stage-stacked-prop-bar。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组细胞构成堆叠条形图模板 stage-stacked-prop-bar。
+- panel_key: fig01/D
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: roe-cox-heatmap
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig01_d.py
+  input_tables:
+  - runs/step01_scrna_core/roe_lineage.csv
+  description: Ro/e tissue preference heatmap across 13 PDAC lineages.
+  note: 复用 Ro/e 组织偏好热图模板 roe-cox-heatmap。
+  template_disposition: reuse_existing
+  disposition_note: 复用 Ro/e 组织偏好热图模板 roe-cox-heatmap。
+- panel_key: fig01/E
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: pathway-zscore-heatmap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01_e.py
+  input_tables:
+  - runs/step01_scrna_core/fig1e_marker_zscore.csv
+  description: Lineage-specific canonical marker Z-score heatmap.
+  note: 复用分组特征 Z-score 热图模板 pathway-zscore-heatmap。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组特征 Z-score 热图模板 pathway-zscore-heatmap。
+- panel_key: fig01/F
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: nebulosa-kde-umap
+  methods:
+  - dimensionality-reduction
+  - cell-type-annotation
+  script_path: code/panels/fig01_f.py
+  input_tables:
+  - runs/step01_scrna_core/cell_umap_meta.csv
+  description: Dark-canvas Nebulosa KDE UMAP density maps of canonical lineage markers.
+  note: 提炼为新建 JTM 2026 默认模板 nebulosa-kde-umap。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 默认模板 nebulosa-kde-umap。
+- panel_key: fig01/G
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01_g.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/epithelial_malignancy_umap.csv
+  description: Epithelial sub-clustering colored by scMalignantFinder malignancy status
+    (Normal vs Malignant).
+  note: 复用标准 UMAP 模板 scrna-celltype-umap。
+  template_disposition: reuse_existing
+  disposition_note: 复用标准 UMAP 模板 scrna-celltype-umap。
+- panel_key: fig01/H
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: roe-cox-heatmap
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig01_h.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/epithelial_malignancy_umap.csv
+  description: Tissue distribution heatmap comparing Normal and Malignant epithelial
+    fractions.
+  note: 复用组织偏好热图模板 roe-cox-heatmap。
+  template_disposition: reuse_existing
+  disposition_note: 复用组织偏好热图模板 roe-cox-heatmap。
+- panel_key: fig01/I
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: raincloud-box-combo
+  methods:
+  - gene-set-scoring
+  - genomic-epigenomic-landscape
+  script_path: code/panels/fig01_i.py
+  input_tables:
+  - runs/step01_scrna_core/aucell_scores.csv
+  - runs/step06_python_specialized_algos/infercnvpy_totalcnv.csv
+  description: Raincloud density + horizontal boxplot comparing EMT, infercnvpy TotalCNV,
+    and Stemness between Primary and Liver Met.
+  note: 提炼为新建 JTM 2026 变体模板 raincloud-box-combo。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 变体模板 raincloud-box-combo。
+- panel_key: fig01/J
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: stage-boxplot-jitter-sig
+  methods:
+  - differential-expression
+  script_path: code/panels/fig01_j.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/epithelial_malignancy_umap.csv
+  description: Violin/box expression heterogeneity of ANXA1, KRT7, and LDHB across
+    epithelial groups.
+  note: 复用分组分布检验模板 stage-boxplot-jitter-sig。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组分布检验模板 stage-boxplot-jitter-sig。
+- panel_key: fig01/K
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: stage-boxplot-jitter-sig
+  methods:
+  - cell-quality-control
+  script_path: code/panels/fig01_k.py
+  input_tables:
+  - runs/step05_r_specialized_algos/rogue_purity.csv
+  description: Transcriptomic purity (ROGUE score) comparison between Malignant and
+    Normal epithelial cells.
+  note: 复用分组箱线检验模板 stage-boxplot-jitter-sig。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组箱线检验模板 stage-boxplot-jitter-sig。
+- panel_key: fig02/A
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: split-condition-umap
+  methods:
+  - cell-clustering
+  script_path: code/panels/fig02_a.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv
+  description: Malignant epithelial subclusters (SRGN_MC1, TSPAN1_MC2, AKR1C2_MC3,
+    SERPINA3_MC4) and tissue origin UMAP.
+  note: 复用分条件并排 UMAP 模板 split-condition-umap。
+  template_disposition: reuse_existing
+  disposition_note: 复用分条件并排 UMAP 模板 split-condition-umap。
+- panel_key: fig02/B
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: vector-flow-umap
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig02_b.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv
+  - runs/step02_malignant_trajectory_bulk/vector_umap_flow_grid.csv
+  description: Developmental potency and evolutionary flow inferred by VECTOR.
+  note: 提炼为新建 JTM 2026 变体模板 vector-flow-umap。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 变体模板 vector-flow-umap。
+- panel_key: fig02/C
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: vector-flow-umap
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig02_c.py
+  input_tables:
+  - runs/step05_r_specialized_algos/cytotrace2_malignant.csv
+  description: CytoTRACE2 differentiation potency projection on malignant UMAP.
+  note: 归并入 vector-flow-umap 潜能着色模板。
+  template_disposition: paper_variant
+  disposition_note: 归并入 vector-flow-umap 潜能着色模板。
+- panel_key: fig02/D
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: diffusion-trajectory-overlay
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig02_d.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv
+  description: DiffusionMap + Slingshot pseudotemporal ordering of four malignant
+    subclusters.
+  note: 复用轨迹叠图默认模板 diffusion-trajectory-overlay。
+  template_disposition: reuse_existing
+  disposition_note: 复用轨迹叠图默认模板 diffusion-trajectory-overlay。
+- panel_key: fig02/E
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: pathway-zscore-heatmap
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig02_e.py
+  input_tables:
+  - runs/step01_scrna_core/aucell_scores.csv
+  description: Heatmap of stemness markers and AUCell activity across malignant subclusters.
+  note: 复用通路热图模板 pathway-zscore-heatmap。
+  template_disposition: reuse_existing
+  disposition_note: 复用通路热图模板 pathway-zscore-heatmap。
+- panel_key: fig02/F
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: km-survival-curve
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig02_f.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv
+  description: TCGA-PAAD Kaplan-Meier OS & PFS curves stratified by TSPAN1_MC2 GSVA
+    score (OS P=0.0057, HR=2.20).
+  note: 复用标准 KM 生存曲线模板 km-survival-curve。
+  template_disposition: reuse_existing
+  disposition_note: 复用标准 KM 生存曲线模板 km-survival-curve。
+- panel_key: fig02/G
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: stage-boxplot-jitter-sig
+  methods:
+  - differential-expression
+  script_path: code/panels/fig02_g.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv
+  description: Signature gene expression (TFF3, LGALS4) across malignant subclusters.
+  note: 复用分组分布模板 stage-boxplot-jitter-sig。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组分布模板 stage-boxplot-jitter-sig。
+- panel_key: fig02/H
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: raincloud-box-combo
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig02_h.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv
+  description: Clinical association of TSPAN1_MC2 GSVA enrichment with M-stage and
+    age in TCGA-PAAD.
+  note: 归并入 JTM 2026 变体模板 raincloud-box-combo。
+  template_disposition: paper_variant
+  disposition_note: 归并入 JTM 2026 变体模板 raincloud-box-combo。
+- panel_key: fig02/I
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: pathway-zscore-heatmap
+  methods:
+  - differential-expression
+  script_path: code/panels/fig02_i.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/malignant_subcluster_degs.csv
+  description: Marker gene heatmap defining the four malignant subclusters.
+  note: 复用分组特征热图模板 pathway-zscore-heatmap。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组特征热图模板 pathway-zscore-heatmap。
+- panel_key: fig02/J
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: cluster-kegg-bars
+  methods:
+  - gene-set-enrichment
+  script_path: code/panels/fig02_j.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/lmic_fgsea_results.csv
+  description: Biological process enrichment bars across malignant subclusters.
+  note: 复用亚群富集条形图模板 cluster-kegg-bars。
+  template_disposition: reuse_existing
+  disposition_note: 复用亚群富集条形图模板 cluster-kegg-bars。
+- panel_key: fig02/K
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: gsea-running-enrichment
+  methods:
+  - gene-set-enrichment
+  script_path: code/panels/fig02_k.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/lmic_fgsea_results.csv
+  description: fgsea invasion/metastasis enrichment curve in TSPAN1_MC2.
+  note: 复用 GSEA 跑分曲线模板 gsea-running-enrichment。
+  template_disposition: reuse_existing
+  disposition_note: 复用 GSEA 跑分曲线模板 gsea-running-enrichment。
+- panel_key: fig03/A
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: spatial-cooccurrence-matrix
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig03_a.py
+  input_tables:
+  - runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/misty_importances.csv
+  description: Spatial co-localization dot matrix in PDAC liver metastasis (GSM8452857).
+  note: 复用空间共现矩阵模板 spatial-cooccurrence-matrix。
+  template_disposition: reuse_existing
+  disposition_note: 复用空间共现矩阵模板 spatial-cooccurrence-matrix。
+- panel_key: fig03/B
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: misty-community-network
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig03_b.py
+  input_tables:
+  - runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/misty_importances.csv
+  description: MISTy spatial cellular interaction community network in liver metastasis
+    (GSM8452857).
+  note: 提炼为新建 JTM 2026 默认模板 misty-community-network。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 默认模板 misty-community-network。
+- panel_key: fig03/C
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: visium-hex-celldegree
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig03_c.py
+  input_tables:
+  - runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/celldegree_6nn.csv
+  description: 6-NN hexagonal spatial heterotypic CellDegree map in liver metastasis
+    (GSM8452857).
+  note: 提炼为新建 JTM 2026 变体模板 visium-hex-celldegree。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 变体模板 visium-hex-celldegree。
+- panel_key: fig03/D
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: stage-boxplot-jitter-sig
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig03_d.py
+  input_tables:
+  - runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/rctd_weights.csv
+  description: RCTD TSPAN1_MC2 enrichment boxplot between malignant and normal domains
+    (liver met).
+  note: 复用分组箱线检验模板 stage-boxplot-jitter-sig。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组箱线检验模板 stage-boxplot-jitter-sig。
+- panel_key: fig03/E
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: spatial-cooccurrence-matrix
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig03_e.py
+  input_tables:
+  - runs/step03_spatial_rctd_misty_nmf/primary_GSM7498817/misty_importances.csv
+  description: Spatial co-localization dot matrix in primary PDAC (GSM7498817).
+  note: 复用空间共现矩阵模板 spatial-cooccurrence-matrix。
+  template_disposition: reuse_existing
+  disposition_note: 复用空间共现矩阵模板 spatial-cooccurrence-matrix。
+- panel_key: fig03/F
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: misty-community-network
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig03_f.py
+  input_tables:
+  - runs/step03_spatial_rctd_misty_nmf/primary_GSM7498817/misty_importances.csv
+  description: MISTy spatial cellular interaction community network in primary PDAC
+    (GSM7498817).
+  note: 归并入 JTM 2026 模板 misty-community-network。
+  template_disposition: paper_variant
+  disposition_note: 归并入 JTM 2026 模板 misty-community-network。
+- panel_key: fig03/G
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: visium-hex-celldegree
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig03_g.py
+  input_tables:
+  - runs/step03_spatial_rctd_misty_nmf/primary_GSM7498817/celldegree_6nn.csv
+  description: 6-NN hexagonal spatial heterotypic CellDegree map in primary PDAC (GSM7498817).
+  note: 归并入 JTM 2026 模板 visium-hex-celldegree。
+  template_disposition: paper_variant
+  disposition_note: 归并入 JTM 2026 模板 visium-hex-celldegree。
+- panel_key: fig03/H
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: stage-boxplot-jitter-sig
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig03_h.py
+  input_tables:
+  - runs/step03_spatial_rctd_misty_nmf/primary_GSM7498817/rctd_weights.csv
+  description: RCTD TSPAN1_MC2 enrichment boxplot between malignant and normal domains
+    (primary PDAC).
+  note: 复用分组箱线检验模板 stage-boxplot-jitter-sig。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组箱线检验模板 stage-boxplot-jitter-sig。
+- panel_key: fig03/I
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: nmf-niche-dotbar-combo
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig03_i.py
+  input_tables:
+  - runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/nmf_celltype_factors.csv
+  description: NMF spatial niche cell-type dot matrix + pathway enrichment in liver
+    metastasis.
+  note: 提炼为新建 JTM 2026 默认模板 nmf-niche-dotbar-combo。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 默认模板 nmf-niche-dotbar-combo。
+- panel_key: fig03/J
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: nmf-niche-dotbar-combo
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig03_j.py
+  input_tables:
+  - runs/step03_spatial_rctd_misty_nmf/primary_GSM7498817/nmf_celltype_factors.csv
+  description: NMF spatial niche cell-type dot matrix + pathway enrichment in primary
+    PDAC.
+  note: 归并入 JTM 2026 模板 nmf-niche-dotbar-combo。
+  template_disposition: paper_variant
+  disposition_note: 归并入 JTM 2026 模板 nmf-niche-dotbar-combo。
+- panel_key: fig04/A
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: vector-flow-umap
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig04_a.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/vector_umap_flow_grid.csv
+  description: VECTOR developmental potency UMAP highlighting LMIC root population.
+  note: 归并入 vector-flow-umap。
+  template_disposition: paper_variant
+  disposition_note: 归并入 vector-flow-umap。
+- panel_key: fig04/B
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-clustering
+  script_path: code/panels/fig04_b.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv
+  description: UMAP delineating LMIC (n=65) vs Other malignant epithelial cells.
+  note: 复用标准 UMAP 模板 scrna-celltype-umap。
+  template_disposition: reuse_existing
+  disposition_note: 复用标准 UMAP 模板 scrna-celltype-umap。
+- panel_key: fig04/C
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig04_c.py
+  input_tables:
+  - runs/step01_scrna_core/aucell_scores.csv
+  description: 4-pathway AUCell UMAP grid (OXPHOS, EMT, Focal Adhesion, ECM-Receptor).
+  note: 复用特征 UMAP 网格模板 scrna-feature-umap-grid。
+  template_disposition: reuse_existing
+  disposition_note: 复用特征 UMAP 网格模板 scrna-feature-umap-grid。
+- panel_key: fig04/D
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: pathway-zscore-heatmap
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig04_d.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv
+  description: Pseudotime dynamic gene expression heatmap (NRP1, HMGA2, HES1, TFF3).
+  note: 复用热图模板 pathway-zscore-heatmap。
+  template_disposition: reuse_existing
+  disposition_note: 复用热图模板 pathway-zscore-heatmap。
+- panel_key: fig04/E
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: stage-boxplot-jitter-sig
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig04_e.py
+  input_tables:
+  - runs/step05_r_specialized_algos/cytotrace2_malignant.csv
+  description: Invasion/metastasis & CytoTRACE2 potency boxplots (LMIC vs Other).
+  note: 复用分组箱线图模板 stage-boxplot-jitter-sig。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组箱线图模板 stage-boxplot-jitter-sig。
+- panel_key: fig04/F
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: cluster-kegg-bars
+  methods:
+  - gene-set-enrichment
+  script_path: code/panels/fig04_f.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/lmic_fgsea_results.csv
+  description: Diverging metabolic and signaling pathway enrichment barplot in LMIC.
+  note: 复用通路富集条形图模板 cluster-kegg-bars。
+  template_disposition: reuse_existing
+  disposition_note: 复用通路富集条形图模板 cluster-kegg-bars。
+- panel_key: fig04/G
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: set-venn
+  methods:
+  - differential-expression
+  script_path: code/panels/fig04_g.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/lmic_vs_other_degs.csv
+  description: Venn intersection defining the core LMIC up-regulated DEG signature.
+  note: 复用集合交集韦恩图模板 set-venn。
+  template_disposition: reuse_existing
+  disposition_note: 复用集合交集韦恩图模板 set-venn。
+- panel_key: fig04/H
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: marginal-hist-scatter
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig04_h.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv
+  description: Correlation between LMIC signature score and stemness GO terms with
+    marginal histograms.
+  note: 提炼为新建 JTM 2026 默认模板 marginal-hist-scatter。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 默认模板 marginal-hist-scatter。
+- panel_key: fig04/I
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: marginal-hist-scatter
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig04_i.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv
+  description: Correlation of LMIC signature with CDH1, VIM, and CDCA7 with marginal
+    histograms.
+  note: 归并入 marginal-hist-scatter。
+  template_disposition: paper_variant
+  disposition_note: 归并入 marginal-hist-scatter。
+- panel_key: fig04/J
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: pathway-zscore-heatmap
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig04_j.py
+  input_tables:
+  - runs/step01_scrna_core/aucell_scores.csv
+  description: Integrated functional landscape heatmap (LMIC vs Primary Malignant
+    vs Normal).
+  note: 复用分组热图模板 pathway-zscore-heatmap。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组热图模板 pathway-zscore-heatmap。
+- panel_key: fig05/A
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: lr-bubble-matrix
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig05_a.py
+  input_tables:
+  - runs/step06_python_specialized_algos/cellphonedb_perm_lr.csv
+  - runs/step04_cellchat_crosstalk/cellchat_lr_communications.csv
+  description: TME communication dot/heatmap inferred by CellPhoneDB permutation and
+    CellChat.
+  note: 复用配受体气泡矩阵模板 lr-bubble-matrix。
+  template_disposition: reuse_existing
+  disposition_note: 复用配受体气泡矩阵模板 lr-bubble-matrix。
+- panel_key: fig05/B
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: nebulosa-kde-umap
+  methods:
+  - dimensionality-reduction
+  - cell-cell-communication
+  script_path: code/panels/fig05_b.py
+  input_tables:
+  - runs/step01_scrna_core/cell_umap_meta.csv
+  description: Nebulosa KDE UMAP density projections of SEMA3A (CAFs) and NRP1 (LMIC).
+  note: 归并入 nebulosa-kde-umap。
+  template_disposition: paper_variant
+  disposition_note: 归并入 nebulosa-kde-umap。
+- panel_key: fig05/C
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: raincloud-box-combo
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig05_c.py
+  input_tables:
+  - runs/step01_scrna_core/cell_umap_meta.csv
+  description: Raincloud comparison of NRP1 and SEMA3A between primary and metastatic
+    PDAC.
+  note: 归并入 raincloud-box-combo。
+  template_disposition: paper_variant
+  disposition_note: 归并入 raincloud-box-combo。
+- panel_key: fig05/D
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: clustered-corr-boxes
+  methods:
+  - immune-infiltration-tme
+  script_path: code/panels/fig05_d.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv
+  description: Correlation heatmap between SEMA3A/NRP1 and EMT/TGF-beta markers.
+  note: 复用相关矩阵热图模板 clustered-corr-boxes。
+  template_disposition: reuse_existing
+  disposition_note: 复用相关矩阵热图模板 clustered-corr-boxes。
+- panel_key: fig05/E
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: meta-forest-hr
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig05_e.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/moesm11_lmic_meta_cohorts.csv
+  description: Random-effects multi-cohort survival meta-analysis forest plot (MOESM11
+    9 cohorts, HR=1.344).
+  note: 提炼为新建 JTM 2026 变体模板 meta-forest-hr。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 变体模板 meta-forest-hr。
+- panel_key: fig05/F
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: raincloud-box-combo
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig05_f.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv
+  description: NRP1 expression raincloud plots across TCGA-PAAD pathological grades
+    and T-stages.
+  note: 归并入 raincloud-box-combo。
+  template_disposition: paper_variant
+  disposition_note: 归并入 raincloud-box-combo。
+- panel_key: fig05/G
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: mirrored-prop-bar
+  methods:
+  - cell-proportion-composition
+  - immune-infiltration-tme
+  script_path: code/panels/fig05_g.py
+  input_tables:
+  - runs/step05_r_specialized_algos/bayesprism_tcga_paad_theta.csv
+  description: Mirrored lineage proportion validation of NRP1+ vs NRP1- (BayesPrism
+    TCGA-PAAD).
+  note: 提炼为新建 JTM 2026 变体模板 mirrored-prop-bar。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 变体模板 mirrored-prop-bar。
+- panel_key: fig05/H
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: raincloud-box-combo
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig05_h.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv
+  description: SEMA3A expression raincloud distribution across clinical stages.
+  note: 归并入 raincloud-box-combo。
+  template_disposition: paper_variant
+  disposition_note: 归并入 raincloud-box-combo。
+- panel_key: fig05/I
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: mirrored-prop-bar
+  methods:
+  - cell-proportion-composition
+  - immune-infiltration-tme
+  script_path: code/panels/fig05_i.py
+  input_tables:
+  - runs/step05_r_specialized_algos/bayesprism_tcga_paad_theta.csv
+  description: Mirrored lineage proportion validation of SEMA3A+ vs SEMA3A- across
+    PDAC cohorts.
+  note: 归并入 mirrored-prop-bar。
+  template_disposition: paper_variant
+  disposition_note: 归并入 mirrored-prop-bar。
+- panel_key: fig05/J
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: spatial-lr-coloc-dual
+  methods:
+  - cell-cell-communication
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig05_j.py
+  input_tables:
+  - runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/spatial_sema3a_nrp1.csv
+  description: Spatial validation of SEMA3A–NRP1 4-state co-localization & continuous
+    LR score on GSM8452857.
+  note: 提炼为新建 JTM 2026 默认模板 spatial-lr-coloc-dual。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 默认模板 spatial-lr-coloc-dual。
+- panel_key: fig06/A
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: cluster-kegg-bars
+  methods:
+  - gene-set-enrichment
+  script_path: code/panels/fig06_a.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/lmic_fgsea_results.csv
+  description: KEGG and GO enrichment analysis of LMIC signature genes.
+  note: 复用富集条形图模板 cluster-kegg-bars。
+  template_disposition: reuse_existing
+  disposition_note: 复用富集条形图模板 cluster-kegg-bars。
+- panel_key: fig06/B
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig06_b.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/progeny_malignant_cells.csv
+  description: PROGENy WNT, PI3K, and TGFb signaling activities projected on malignant
+    UMAP.
+  note: 复用特征 UMAP 网格模板 scrna-feature-umap-grid。
+  template_disposition: reuse_existing
+  disposition_note: 复用特征 UMAP 网格模板 scrna-feature-umap-grid。
+- panel_key: fig06/C
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: gsea-running-enrichment
+  methods:
+  - gene-set-enrichment
+  script_path: code/panels/fig06_c.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/lmic_fgsea_results.csv
+  description: fgsea running enrichment curves confirming WNT/PI3K/TGFb upregulation
+    in LMIC.
+  note: 复用 GSEA 曲线模板 gsea-running-enrichment。
+  template_disposition: reuse_existing
+  disposition_note: 复用 GSEA 曲线模板 gsea-running-enrichment。
+- panel_key: fig06/D
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: stage-boxplot-jitter-sig
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig06_d.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/progeny_malignant_cells.csv
+  description: PROGENy pathway score comparison across LMIC, Primary Malignant, and
+    Normal.
+  note: 复用分组箱线图模板 stage-boxplot-jitter-sig。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组箱线图模板 stage-boxplot-jitter-sig。
+- panel_key: fig06/E
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: coexpr-hub-radial-network
+  methods:
+  - coexpression-ppi-network
+  script_path: code/panels/fig06_e.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/progeny_malignant_cells.csv
+  description: NRP1–oncogenic pathway correlation network across malignant groups.
+  note: 复用中心枢纽共表达网络模板 coexpr-hub-radial-network。
+  template_disposition: reuse_existing
+  disposition_note: 复用中心枢纽共表达网络模板 coexpr-hub-radial-network。
+- panel_key: fig06/F
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: pathway-zscore-heatmap
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig06_f.py
+  input_tables:
+  - runs/step01_scrna_core/dorothea_viper_tf.csv
+  description: DoRothEA+VIPER TF activity heatmap highlighting YY1 and PAX6.
+  note: 复用热图模板 pathway-zscore-heatmap。
+  template_disposition: reuse_existing
+  disposition_note: 复用热图模板 pathway-zscore-heatmap。
+- panel_key: fig06/G
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6G
+  panel_letter: G
+  evidence_tier: proxy
+  template_id: stage-boxplot-jitter-sig
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig06_g.py
+  input_tables:
+  - runs/step01_scrna_core/dorothea_viper_tf.csv
+  description: DepMap YY1/PAX6 dependency proxy derived from local PDAC TF activity
+    & expression distribution.
+  note: DepMap 25Q3 在线门户原始表未公开打包，以本地 PDAC 队列 YY1/PAX6 活性与表达分布作为 proxy。
+  template_disposition: reuse_existing
+  disposition_note: DepMap 25Q3 在线门户原始表未公开打包，以本地 PDAC 队列 YY1/PAX6 活性与表达分布作为 proxy。
+- panel_key: fig06/H
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: marginal-hist-scatter
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig06_h.py
+  input_tables:
+  - runs/step01_scrna_core/dorothea_viper_tf.csv
+  description: Correlation between YY1 DoRothEA activity and NRP1 mRNA expression
+    with marginal histograms.
+  note: 归并入 marginal-hist-scatter。
+  template_disposition: paper_variant
+  disposition_note: 归并入 marginal-hist-scatter。
+- panel_key: fig06/I
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: stage-boxplot-jitter-sig
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig06_i.py
+  input_tables:
+  - runs/step01_scrna_core/dorothea_viper_tf.csv
+  description: YY1 DoRothEA/VIPER regulon activity comparison across epithelial groups.
+  note: 复用分组分布检验模板 stage-boxplot-jitter-sig。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组分布检验模板 stage-boxplot-jitter-sig。
+- panel_key: fig06/J
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: stage-boxplot-jitter-sig
+  methods:
+  - differential-expression
+  script_path: code/panels/fig06_j.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv
+  description: YY1 mRNA level comparison across clinical PDAC groups.
+  note: 复用分组分布检验模板 stage-boxplot-jitter-sig。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组分布检验模板 stage-boxplot-jitter-sig。
+- panel_key: fig07/A
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: pathway-zscore-heatmap
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig07_a.py
+  input_tables:
+  - runs/step06_python_specialized_algos/scfea_flux.csv
+  - runs/step06_python_specialized_algos/scfea_balance.csv
+  description: scFEA Human M168 GNN metabolic flux & metabolite balance profiles in
+    LMIC vs Other.
+  note: 复用热图模板 pathway-zscore-heatmap。
+  template_disposition: reuse_existing
+  disposition_note: 复用热图模板 pathway-zscore-heatmap。
+- panel_key: fig07/B
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: metabolism-lollipop-dotplot
+  methods:
+  - gene-set-scoring
+  - gene-set-enrichment
+  script_path: code/panels/fig07_b.py
+  input_tables:
+  - runs/step05_r_specialized_algos/scmetabolism_vision_kegg.csv
+  - runs/step05_r_specialized_algos/scmetabolism_vision_reactome.csv
+  description: scMetabolism + VISION KEGG & Reactome metabolic pathway enrichment
+    in LMIC.
+  note: 复用代谢通路棒棒糖图模板 metabolism-lollipop-dotplot。
+  template_disposition: reuse_existing
+  disposition_note: 复用代谢通路棒棒糖图模板 metabolism-lollipop-dotplot。
+- panel_key: fig07/C
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: marker-bubble-dotplot
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig07_c.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv
+  description: Rate-limiting metabolic enzyme expression dotplot across malignant
+    subclusters.
+  note: 复用标志物气泡点图模板 marker-bubble-dotplot。
+  template_disposition: reuse_existing
+  disposition_note: 复用标志物气泡点图模板 marker-bubble-dotplot。
+- panel_key: fig07/D
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: drug-sensitivity-rank-lollipop
+  methods:
+  - drug-sensitivity-repositioning
+  script_path: code/panels/fig07_d.py
+  input_tables:
+  - runs/step05_r_specialized_algos/beyondcell_lmic_diff_drugs.csv
+  description: Beyondcell differential drug sensitivity volcano/lollipop ranking for
+    LMIC.
+  note: 提炼为新建 JTM 2026 默认模板 drug-sensitivity-rank-lollipop。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 默认模板 drug-sensitivity-rank-lollipop。
+- panel_key: fig07/E
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: nebulosa-kde-umap
+  methods:
+  - drug-sensitivity-repositioning
+  - dimensionality-reduction
+  script_path: code/panels/fig07_e.py
+  input_tables:
+  - runs/step05_r_specialized_algos/beyondcell_top20_cell_scores.csv
+  description: UMAP projections of Beyondcell sensitivity scores for candidate LMIC-targeting
+    drugs.
+  note: 归并入 nebulosa-kde-umap。
+  template_disposition: paper_variant
+  disposition_note: 归并入 nebulosa-kde-umap。
+- panel_key: fig08/A
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8A
+  panel_letter: A
+  evidence_tier: excluded_wetlab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: AsPC-1 wound healing assay images (NC, OE-NRP1, OE-SEMA3A, 0-96h).
+  note: 湿实验显微迁移图，按 excluded_wetlab 排除。
+- panel_key: fig08/B
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8B
+  panel_letter: B
+  evidence_tier: excluded_wetlab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Transwell invasion assay images.
+  note: 湿实验侵袭图，按 excluded_wetlab 排除。
+- panel_key: fig08/C
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8C
+  panel_letter: C
+  evidence_tier: excluded_wetlab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Quantitative bar chart of Transwell invaded cell counts.
+  note: 湿实验定量条图，按 excluded_wetlab 排除。
+- panel_key: fig08/D
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8D
+  panel_letter: D
+  evidence_tier: excluded_wetlab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Wound healing rate & migration distance curves (0-24h).
+  note: 湿实验定量曲线，按 excluded_wetlab 排除。
+- panel_key: fig08/E
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8E
+  panel_letter: E
+  evidence_tier: excluded_wetlab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: IHC staining of NRP1 in normal, primary PDAC, and liver metastasis.
+  note: 组织免疫组化图像，按 excluded_wetlab 排除。
+- panel_key: fig08/F
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8F
+  panel_letter: F
+  evidence_tier: proxy
+  template_id: km-survival-curve
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig08_f.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv
+  description: NRP1 clinical survival KM curve (TCGA-PAAD proxy for CPTAC proteomic
+    cohort).
+  note: CPTAC 原始临床蛋白表未公开打包，以本地实测 TCGA-PAAD NRP1 队列重算作为 proxy。
+  template_disposition: reuse_existing
+  disposition_note: CPTAC 原始临床蛋白表未公开打包，以本地实测 TCGA-PAAD NRP1 队列重算作为 proxy。
+- panel_key: fig08/G
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8G
+  panel_letter: G
+  evidence_tier: excluded_wetlab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: IHC staining of SEMA3A in normal, primary PDAC, and liver metastasis.
+  note: 组织免疫组化图像，按 excluded_wetlab 排除。
+- panel_key: fig08/H
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8H
+  panel_letter: H
+  evidence_tier: proxy
+  template_id: km-survival-curve
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig08_h.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv
+  description: SEMA3A clinical survival KM curve (TCGA-PAAD proxy for CPTAC cohort).
+  note: 以本地实测 TCGA-PAAD SEMA3A 队列重算作为 CPTAC 临床验证 proxy。
+  template_disposition: reuse_existing
+  disposition_note: 以本地实测 TCGA-PAAD SEMA3A 队列重算作为 CPTAC 临床验证 proxy。
+- panel_key: sfig01/A
+  figure: Supp. Fig. 1
+  figure_slug: sfig01
+  panel: S1A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: stage-boxplot-jitter-sig
+  methods:
+  - cell-quality-control
+  - doublet-detection
+  script_path: code/panels/sfig01_a.py
+  input_tables:
+  - runs/step01_scrna_core/doublet_qc.csv
+  description: scRNA-seq QC & scDblFinder doublet metrics stratified by tissue origin,
+    doublet status, and sample.
+  note: 复用分组 QC 分布模板 stage-boxplot-jitter-sig。
+  template_disposition: reuse_existing
+  disposition_note: 复用分组 QC 分布模板 stage-boxplot-jitter-sig。
+- panel_key: sfig02/A
+  figure: Supp. Fig. 2
+  figure_slug: sfig02
+  panel: S2A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: stage-stacked-prop-bar
+  methods:
+  - cell-proportion-composition
+  - survival-prognosis-analysis
+  script_path: code/panels/sfig02_a.py
+  input_tables:
+  - runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv
+  - runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv
+  description: Malignant subcluster proportions, correlation heatmap, TCGA-PAAD KM
+    curves, and M-stage ridge distributions.
+  note: 复合附表验证图（复用 stage-stacked-prop-bar / km-survival-curve / raincloud-box-combo）。
+  template_disposition: reuse_existing
+  disposition_note: 复合附表验证图（复用 stage-stacked-prop-bar / km-survival-curve / raincloud-box-combo）。
+- panel_key: sfig03/A
+  figure: Supp. Fig. 3
+  figure_slug: sfig03
+  panel: S3A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: meta-forest-hr
+  methods:
+  - trajectory-inference
+  - survival-prognosis-analysis
+  script_path: code/panels/sfig03_a.py
+  input_tables:
+  - runs/step06_python_specialized_algos/sctour_malignant_pseudotime.csv
+  - runs/step02_malignant_trajectory_bulk/moesm11_lmic_meta_cohorts.csv
+  description: scTour latent pseudotime, clinical grade evolution, immunotherapy proxy,
+    and 9-cohort HR meta forest.
+  note: 核心多队列森林图归并入 meta-forest-hr；免疫治疗外部队列面板以 TCGA-PAAD 检查点响应代理标明 proxy。
+  template_disposition: paper_variant
+  disposition_note: 核心多队列森林图归并入 meta-forest-hr；免疫治疗外部队列面板以 TCGA-PAAD 检查点响应代理标明 proxy。
+- panel_key: sfig04/A
+  figure: Supp. Fig. 4
+  figure_slug: sfig04
+  panel: S4A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: misty-community-network
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig04_a.py
+  input_tables:
+  - runs/step03_spatial_rctd_misty_nmf/livermet_GSM8452857/misty_importances.csv
+  - runs/step03_spatial_rctd_misty_nmf/primary_GSM7498817/misty_importances.csv
+  description: MISTy multi-view spatial dependency landscapes across liver metastasis
+    and primary PDAC slides.
+  note: 归并入 misty-community-network。
+  template_disposition: paper_variant
+  disposition_note: 归并入 misty-community-network。
+- panel_key: sfig05/A
+  figure: Supp. Fig. 5
+  figure_slug: sfig05
+  panel: S5A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: cellchat-signaling-ring
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/sfig05_a.py
+  input_tables:
+  - runs/step04_cellchat_crosstalk/cellchat_count_matrix.csv
+  - runs/step04_cellchat_crosstalk/cellchat_sema3_hits.csv
+  description: Global CellChat TME networks, SEMA3A-NRP1 directed ring, fibroblast
+    SEMA3A boxplots, and hallmark correlations.
+  note: 复用 CellChat 通讯环图模板 cellchat-signaling-ring。
+  template_disposition: reuse_existing
+  disposition_note: 复用 CellChat 通讯环图模板 cellchat-signaling-ring。
+- panel_key: sfig06/A
+  figure: Supp. Fig. 6
+  figure_slug: sfig06
+  panel: S6A
+  panel_letter: A
+  evidence_tier: excluded_schematic
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Sex-stratified anatomical organ diagram for SEMA3A pan-cancer expression.
+  note: 器官解剖示意图，按 excluded_schematic 排除。
+- panel_key: sfig06/B
+  figure: Supp. Fig. 6
+  figure_slug: sfig06
+  panel: S6B
+  panel_letter: B
+  evidence_tier: proxy
+  template_id: pathway-zscore-heatmap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig06_b.py
+  input_tables:
+  - runs/step01_scrna_core/cell_umap_meta.csv
+  description: Single-cell lineage localization heatmap of SEMA3A (PDAC scRNA-seq
+    proxy for pan-cancer portal).
+  note: 以本地 PDAC 单细胞全谱系表达作为 Pan-cancer 单细胞门户 proxy。
+  template_disposition: reuse_existing
+  disposition_note: 以本地 PDAC 单细胞全谱系表达作为 Pan-cancer 单细胞门户 proxy。
+- panel_key: sfig06/C
+  figure: Supp. Fig. 6
+  figure_slug: sfig06
+  panel: S6C
+  panel_letter: C
+  evidence_tier: excluded_schematic
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Sex-stratified anatomical organ diagram for NRP1 pan-cancer expression.
+  note: 器官解剖示意图，按 excluded_schematic 排除。
+- panel_key: sfig06/D
+  figure: Supp. Fig. 6
+  figure_slug: sfig06
+  panel: S6D
+  panel_letter: D
+  evidence_tier: proxy
+  template_id: pathway-zscore-heatmap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig06_d.py
+  input_tables:
+  - runs/step01_scrna_core/cell_umap_meta.csv
+  description: Single-cell lineage localization heatmap of NRP1 (PDAC scRNA-seq proxy
+    for pan-cancer portal).
+  note: 以本地 PDAC 单细胞全谱系表达作为 Pan-cancer 单细胞门户 proxy。
+  template_disposition: reuse_existing
+  disposition_note: 以本地 PDAC 单细胞全谱系表达作为 Pan-cancer 单细胞门户 proxy。
+- panel_key: sfig07/A
+  figure: Supp. Fig. 7
+  figure_slug: sfig07
+  panel: S7A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: marginal-hist-scatter
+  methods:
+  - gene-set-scoring
+  - coexpression-ppi-network
+  script_path: code/panels/sfig07_a.py
+  input_tables:
+  - runs/step01_scrna_core/dorothea_viper_tf.csv
+  - runs/step02_malignant_trajectory_bulk/tcga_paad_gsva_clinical.csv
+  description: YY1 regulatory network, TF–NRP1 correlation lollipop, and YY1–NRP1
+    cross-cohort scatter.
+  note: 相关性散点归并入 marginal-hist-scatter。
+  template_disposition: paper_variant
+  disposition_note: 相关性散点归并入 marginal-hist-scatter。
+- panel_key: sfig08/A
+  figure: Supp. Fig. 8
+  figure_slug: sfig08
+  panel: S8A
+  panel_letter: A
+  evidence_tier: proxy
+  template_id: drug-sensitivity-rank-lollipop
+  methods:
+  - drug-sensitivity-repositioning
+  - cell-proportion-composition
+  script_path: code/panels/sfig08_a.py
+  input_tables:
+  - runs/step05_r_specialized_algos/beyondcell_lmic_diff_drugs.csv
+  - runs/step02_malignant_trajectory_bulk/malignant_trajectory_meta.csv
+  description: LMIC metastatic preference, metabolic dependency proxy, and beyondcell
+    pharmacogenomic sensitivity landscape.
+  note: 归并入 drug-sensitivity-rank-lollipop；DepMap 细胞系面板标明 proxy。
+  template_disposition: paper_variant
+  disposition_note: 归并入 drug-sensitivity-rank-lollipop；DepMap 细胞系面板标明 proxy。
+- panel_key: sfig09/A
+  figure: Supp. Fig. 9
+  figure_slug: sfig09
+  panel: S9A
+  panel_letter: A
+  evidence_tier: excluded_wetlab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Representative wound healing and Transwell invasion microscopy images
+    for NC/OE-NRP1/OE-SEMA3A.
+  note: 整张 Supp. Fig. S9 均为湿实验显微照片，按 excluded_wetlab 整图排除。

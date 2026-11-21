@@ -118,6 +118,33 @@
       "evidence": {
         "portability": "verification/scp-harmony-portability.json"
       }
+    },
+    {
+      "id": "harmony-seurat",
+      "entry": "code/harmony_seurat.R",
+      "entry_function": "run_harmony_integration",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/harmony_seurat.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "harmony",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "harmony",
+        "license": "GPL-3",
+        "functions": [
+          "harmony_seurat.R:run_harmony_integration"
+        ]
+      }
     }
   ]
 }

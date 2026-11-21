@@ -50,6 +50,16 @@ implementations:
   - stats
   - utils
   verification: verification/cox-km-optimal-cutpoint.json
+- id: meta-prognosis-forest
+  title: 原生 meta::metagen 多队列预后随机效应 Meta 分析
+  impl_tier: variant
+  language: R
+  modality: Bulk / Multi-Cohort Clinical
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/meta_prognosis_forest.R:run_meta_prognosis
+  dependencies:
+  - meta
+  verification: verification/meta-prognosis-forest.json
 keywords:
 - Kaplan-Meier
 - Cox regression
@@ -60,6 +70,7 @@ keywords:
 - DCA
 - 生存分析
 - 预后建模
+- meta
 figure_relations:
 - figure: templates/km-survival-curve
   compatibility: adaptable
@@ -173,7 +184,7 @@ next_steps:
 - 输出接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]] · [[interfaces/candidate-biomarker-list|多算法筛选候选特征基因表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/subgroup-hazard-forest|亚组分析森林图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R](/files/wiki/methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R)
+- 代码模板：[methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R](/files/wiki/methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R) · [methods/survival-prognosis-analysis/code/meta_prognosis_forest.R](/files/wiki/methods/survival-prognosis-analysis/code/meta_prognosis_forest.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：预后模型重采样评估与 SHAP 可解释性归因**（触发条件：已构建连续风险评分或机器学习预后模型，需评估交叉验证稳定性及核心特征 SHAP 贡献时；中间表：model-prediction-shap；分析模版：methods/regression-resampling-evaluation、methods/shap-explanation；可视化模版：templates/shap-beeswarm、templates/shap-importance-bar、templates/resampling-metric-box、templates/roe-cox-heatmap）
   - **方向 2：高低风险组间差异表达与生物学通路机制解析**（触发条件：按预后风险评分划分高低风险组后，解析两组间的差异驱动基因与富集信号通路时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment；可视化模版：templates/bulk-de-volcano）

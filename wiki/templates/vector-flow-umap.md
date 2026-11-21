@@ -1,0 +1,59 @@
+---
+type: template
+id: vector-flow-umap
+title: VECTOR 发育向量场与分化潜能 UMAP 图
+status: draft
+layouts: []
+sources:
+- methods/trajectory-inference
+panels: []
+language: python
+primary_method: trajectory-inference
+style_tier: variant
+journal_style: J. Transl. Med. (2026)
+tags:
+- single-cell
+- transcriptomics
+chart_types:
+- scatter
+keywords:
+- VECTOR
+- CytoTRACE2
+- trajectory
+- quiver
+- UMAP
+- potency
+favorite: false
+---
+# VECTOR 发育向量场与分化潜能 UMAP 图
+
+![[templates/vector-flow-umap/preview.png]]
+
+<!-- facts:start -->
+- 来源：[[methods/trajectory-inference|拟时序与轨迹推断]]
+- 语言：python
+- 标签：single-cell、transcriptomics
+- 图型：[[chart-types/scatter]]
+- 输入接口：未声明 · 未声明
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
+
+- 方法配图关系（语义审查）：
+  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+<!-- facts:end -->
+
+## 适用
+
+在单细胞 UMAP 散点图上以连续色阶着色分化潜能（`CytoTRACE2` 或 `scTour` 拟时序），并叠加 `VECTOR` 网格化定向箭头场（quiver），直观呈现肿瘤起源细胞向终末亚群的发育流向。对应 Li et al. (*J. Transl. Med.*, 2026) Fig. 2B / Fig. 4A 风格。
+
+## 不适用
+
+不含定向速度/向量场而仅需展示平滑主曲线时，请使用同槽位默认模板 [[templates/diffusion-trajectory-overlay]]。
+
+## 知识关联检查
+
+2026-11-22：归属主方法 [[methods/trajectory-inference]]；因 `(trajectory-inference, scatter)` 槽位已由 [[templates/diffusion-trajectory-overlay]] 设为 `default`，本模板严格设为 `style_tier: variant` 且首标签对齐 `single-cell`。
+
+## 使用记录
+
+<!-- user:start -->
+<!-- user:end -->

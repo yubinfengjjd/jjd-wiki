@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation": "bayesprism-bulk-deconv",
+  "method_id": "immune-infiltration-tme",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:06:11+00:00",
+  "scope": "Real TCGA-PAAD bulk slice (80 genes x 15 samples) + GSE197177 scRNA ref; verified native BayesPrism Bayesian deconvolution.",
+  "command": "<RSCRIPT> --vanilla example/verify_bayesprism-bulk-deconv.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "644e176a19d7dc4114c279351ecb34d1b2f036028d302e284af2b9f4b9199ac0",
+  "checks": [
+    "samples=15, cell_types=4",
+    "fractions_sum_to_1=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/bayesprism_bulk_deconv.R": "0d8978f7bf401c6693e25ca0c5ca34f9d28369eb810d333acf79bb12789052fd"
+  },
+  "output_sha256": {
+    "bayesprism_theta.csv": "ccea8ef4a0d65838cdbde609c3dd154e69ce2e00541dcce0ab85aa32fded0bf0",
+    "checks.json": "7cca87ba6bec30a18ab5d104a87f6a11b6f064b682cdccda716a2b4cd6eb4875"
+  }
+}

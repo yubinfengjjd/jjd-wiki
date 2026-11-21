@@ -43,6 +43,7 @@ keywords:
 - immune infiltration
 - 免疫浸润
 - 肿瘤微环境
+- BayesPrism
 figure_relations:
 - figure: templates/clustered-corr-boxes
   compatibility: adaptable
@@ -114,6 +115,17 @@ next_steps:
   intermediate_interface: cellchat-lr-table
   viz_templates:
   - templates/cellchat-circos-multi
+implementations:
+- id: bayesprism-bulk-deconv
+  title: 原生 BayesPrism 单细胞参考贝叶斯 Bulk 反卷积
+  impl_tier: default
+  language: R
+  modality: Bulk RNA-seq + scRNA ref
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/bayesprism_bulk_deconv.R:run_bayesprism_deconv
+  dependencies:
+  - BayesPrism
+  verification: verification/bayesprism-bulk-deconv.json
 ---
 # 肿瘤微环境与免疫浸润评估
 
@@ -127,7 +139,7 @@ next_steps:
 - 输出接口：[[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：无
+- 代码模板：[methods/immune-infiltration-tme/code/bayesprism_bulk_deconv.R](/files/wiki/methods/immune-infiltration-tme/code/bayesprism_bulk_deconv.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：免疫浸润亚型与临床生存预后关联**（触发条件：按免疫浸润模式或 ESTIMATE 评分划分微环境亚型后，检验其总生存或无进展生存差异时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis、recipes/figureya-211multicohortimmsubtype；可视化模版：templates/km-survival-curve、templates/subgroup-hazard-forest、templates/clustered-corr-boxes、templates/checkpoint-group-boxplot、templates/lr-bipartite-bubble）
   - **方向 2：高/低免疫浸润组间差异表达与功能富集**（触发条件：对比高浸润（热肿瘤）与低浸润（冷肿瘤）亚群的差异基因、免疫检查点与富集通路时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment；可视化模版：templates/bulk-de-volcano）

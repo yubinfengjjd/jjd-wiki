@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "implementation": "scdblfinder-doublet",
+  "method_id": "doublet-detection",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:11:39+00:00",
+  "scope": "Real GSE197177 PDAC scRNA count slice (110 genes x 90 cells across 3 samples); verified native scDblFinder per-sample doublet scoring.",
+  "command": "<RSCRIPT> --vanilla example/verify_scdblfinder-doublet.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "dceba43b827ef4390940bf4c9cecb89e53f7fa879dfba9f790f2761a64938ad7",
+  "checks": [
+    "cells=90",
+    "singlets=88, doublets=2",
+    "scores_finite=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/scdblfinder_doublet.R": "0acd6e078a45ac48799a41bcdc62b90a9eb7318e2c926b0b0813774926ffb783"
+  },
+  "output_sha256": {
+    "checks.json": "ca2a427a2e3e17c81f216a9552f5e06596c8556366225eec42f582dcf0d38813",
+    "scdblfinder_results.csv": "c84448aa880b60a7085058a9547f803d914a424ec08c88cbb354381f2fb45a89"
+  }
+}

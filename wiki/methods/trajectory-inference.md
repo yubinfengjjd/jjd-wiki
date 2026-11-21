@@ -39,6 +39,9 @@ implementations:
   - Matrix
   - rlang
   verification: verification/scp-slingshot-standalone.json
+  modality: scRNA-seq
+  source_paper: SCP
+  impl_tier: default
 - id: scp-monocle2
   title: Monocle2 Seurat 适配分支
   language: R
@@ -55,6 +58,9 @@ implementations:
   - Seurat
   - SeuratObject
   verification: verification/scp-monocle2-standalone.json
+  modality: scRNA-seq
+  source_paper: SCP
+  impl_tier: variant
 - id: scp-monocle3
   title: Monocle3 Seurat 适配分支
   language: R
@@ -68,6 +74,9 @@ implementations:
   - Seurat
   - SeuratObject
   verification: verification/scp-monocle3-standalone.json
+  modality: scRNA-seq
+  source_paper: SCP
+  impl_tier: variant
 - id: scp-monocle2-core
   title: Monocle2 分析核心（counts + 元数据）
   language: R
@@ -82,6 +91,9 @@ implementations:
   - Matrix
   - rlang
   verification: verification/scp-monocle2-core-standalone.json
+  modality: scRNA-seq
+  source_paper: SCP
+  impl_tier: variant
 - id: scp-monocle3-core
   title: Monocle3 分析核心（counts + 元数据）
   language: R
@@ -93,6 +105,42 @@ implementations:
   - igraph
   - Matrix
   verification: verification/scp-monocle3-core-standalone.json
+  modality: scRNA-seq
+  source_paper: SCP
+  impl_tier: variant
+- id: cytotrace2-potency
+  title: 原生 CytoTRACE2 单细胞发育潜能（干性）评分
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/cytotrace2_potency.R:run_cytotrace2_potency
+  dependencies:
+  - CytoTRACE2
+  verification: verification/cytotrace2-potency.json
+- id: destiny-diffusionmap
+  title: 原生 destiny DiffusionMap 流形与扩散拟时序（DPT）
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/destiny_diffusionmap.R:run_destiny_diffusionmap
+  dependencies:
+  - destiny
+  - stats
+  verification: verification/destiny-diffusionmap.json
+- id: sctour-vae-ode
+  title: 原生 scTour 深度生成模型（VAE+ODE）无根轨迹与向量场推断
+  impl_tier: variant
+  language: Python
+  modality: scRNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/sctour_vae_ode.py:run_sctour_vae_ode
+  dependencies:
+  - sctour
+  - torch
+  - scanpy
+  verification: verification/sctour-vae-ode.json
 keywords:
 - Slingshot
 - pseudotime
@@ -101,6 +149,11 @@ keywords:
 - PAGA
 - 轨迹
 - SCP
+- CytoTRACE2
+- destiny
+- sctour
+- torch
+- scanpy
 figure_relations:
 - figure: templates/scrna-celltype-umap
   compatibility: adaptable
@@ -230,7 +283,7 @@ data_domains:
 - 输出接口：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]（ready）
-- 代码模板：[methods/trajectory-inference/code/analysis.R](/files/wiki/methods/trajectory-inference/code/analysis.R) · [methods/trajectory-inference/code/data/palette_list.rda](/files/wiki/methods/trajectory-inference/code/data/palette_list.rda) · [methods/trajectory-inference/code/monocle2.R](/files/wiki/methods/trajectory-inference/code/monocle2.R) · [methods/trajectory-inference/code/monocle2_core.R](/files/wiki/methods/trajectory-inference/code/monocle2_core.R) · [methods/trajectory-inference/code/monocle2_core_helpers.R](/files/wiki/methods/trajectory-inference/code/monocle2_core_helpers.R) · [methods/trajectory-inference/code/monocle3.R](/files/wiki/methods/trajectory-inference/code/monocle3.R) · [methods/trajectory-inference/code/monocle3_core.R](/files/wiki/methods/trajectory-inference/code/monocle3_core.R) · [methods/trajectory-inference/code/slingshot_native.R](/files/wiki/methods/trajectory-inference/code/slingshot_native.R)
+- 代码模板：[methods/trajectory-inference/code/analysis.R](/files/wiki/methods/trajectory-inference/code/analysis.R) · [methods/trajectory-inference/code/cytotrace2_potency.R](/files/wiki/methods/trajectory-inference/code/cytotrace2_potency.R) · [methods/trajectory-inference/code/data/palette_list.rda](/files/wiki/methods/trajectory-inference/code/data/palette_list.rda) · [methods/trajectory-inference/code/destiny_diffusionmap.R](/files/wiki/methods/trajectory-inference/code/destiny_diffusionmap.R) · [methods/trajectory-inference/code/monocle2.R](/files/wiki/methods/trajectory-inference/code/monocle2.R) · [methods/trajectory-inference/code/monocle2_core.R](/files/wiki/methods/trajectory-inference/code/monocle2_core.R) · [methods/trajectory-inference/code/monocle2_core_helpers.R](/files/wiki/methods/trajectory-inference/code/monocle2_core_helpers.R) · [methods/trajectory-inference/code/monocle3.R](/files/wiki/methods/trajectory-inference/code/monocle3.R) · [methods/trajectory-inference/code/monocle3_core.R](/files/wiki/methods/trajectory-inference/code/monocle3_core.R) · [methods/trajectory-inference/code/sctour_vae_ode.py](/files/wiki/methods/trajectory-inference/code/sctour_vae_ode.py) · [methods/trajectory-inference/code/slingshot_native.R](/files/wiki/methods/trajectory-inference/code/slingshot_native.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：拟时序动态特征基因识别与热图**（触发条件：沿推断 pseudotime 拟合 GAM 平滑曲线，筛选分支分化关键动态表达基因时；中间表：pseudotime-trajectory-table；分析模版：methods/dynamic-feature-analysis；可视化模版：templates/scp-feature-heatmap、templates/scrna-feature-umap-grid、templates/diffusion-trajectory-overlay、templates/pseudotime-branch-curves）
   - **方向 2：RNA 速率方向性交叉验证**（触发条件：拥有 spliced/unspliced 计数层，需要独立检验拟时序起止方向合理性时；中间表：pseudotime-trajectory-table；分析模版：methods/rna-velocity；可视化模版：templates/scrna-celltype-umap）

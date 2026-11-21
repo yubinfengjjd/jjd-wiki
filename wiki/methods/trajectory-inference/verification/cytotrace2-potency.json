@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation": "cytotrace2-potency",
+  "method_id": "trajectory-inference",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:06:44+00:00",
+  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells); verified native CytoTRACE2 human developmental potency model.",
+  "command": "<RSCRIPT> --vanilla example/verify_cytotrace2-potency.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "af1e07d4b603b6054ae01cdbc9e40b1d012d70ad6d20cfeb2af39f4cd39ab9b3",
+  "checks": [
+    "cells=54",
+    "scores_in_0_1=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/cytotrace2_potency.R": "6e25cdac8cc5aff8b1021fc684f411e0de316e9fc9be7b335cade651bf93bc56"
+  },
+  "output_sha256": {
+    "checks.json": "5c8d1d3193cc89ced9dd1470fe370e1b44d37fb4ad58897b60b86cfdea7faa94",
+    "cytotrace2_scores.csv": "e8a4ef9b9a5603598894b65928aef0c1a818f89d12fa3580ee6d0d1fedab5660"
+  }
+}

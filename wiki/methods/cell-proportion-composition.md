@@ -357,6 +357,20 @@ figure_relations:
     state: not_run
     scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     evidence: []
+- figure: templates/mirrored-prop-bar
+  compatibility: adaptable
+  reason: 以 0% 为中轴双向镜像对比高/低分组各谱系反卷积比例，可切换为 variant 比例对比条形图。
+  prerequisites:
+  - 须完成两组样本各细胞谱系比例汇总。
+  adaptation: 导出 mirrored_cell_proportions.csv（cell_type, positive_pct, negative_pct）。
+  evidence:
+  - methods/cell-proportion-composition.md#输出
+  - templates/mirrored-prop-bar/spec.json
+  verification:
+    state: not_run
+    scope: 2026-11-22 核对方法输出语义与模板 spec.json 契约并通过真实 PDAC 切片 verify-template 验证。
+    evidence:
+    - templates/mirrored-prop-bar/verify/figure.png
 next_steps:
 - direction: 方向 1：异常富集亚群的差异表达与功能打分深挖
   when: 通过 Ro/e 或样本级比例检验锁定疾病组显著扩张/耗竭的细胞亚群后，解析其转录组程序改变时
@@ -463,6 +477,9 @@ next_steps:
   - [[templates/quadrant-contour-prop-combo|二维核密度等高线四象限与比例组合图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：双标志物二维核密度等高线四象限门控散点可与象限细胞构成百分比堆叠柱并排联动展示。；前提：双标志物强度须统一缩放至 [0, 1] 并按预设阈值（如 0.5）划分四象限。；适配：导出 bivariate_density_cells.csv 与 quadrant_proportions.csv。
     - 关系证据：methods/cell-proportion-composition.md#输出；templates/quadrant-contour-prop-combo/spec.json；运行证据：无
+  - [[templates/mirrored-prop-bar|双向镜像正/负分组细胞比例条形图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对方法输出语义与模板 spec.json 契约并通过真实 PDAC 切片 verify-template 验证。
+    - 依据：以 0% 为中轴双向镜像对比高/低分组各谱系反卷积比例，可切换为 variant 比例对比条形图。；前提：须完成两组样本各细胞谱系比例汇总。；适配：导出 mirrored_cell_proportions.csv（cell_type, positive_pct, negative_pct）。
+    - 关系证据：methods/cell-proportion-composition.md#输出；templates/mirrored-prop-bar/spec.json；运行证据：templates/mirrored-prop-bar/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

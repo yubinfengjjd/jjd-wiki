@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation": "harmony-seurat",
+  "method_id": "batch-integration",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:04:04+00:00",
+  "scope": "Real GSE197177 3-sample PDAC scRNA slice (110 genes x 90 cells); verified native harmony::RunHarmony PCA-space batch correction (also covers Cai 2026).",
+  "command": "<RSCRIPT> --vanilla example/verify_harmony-seurat.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "9b75be8d5a605ab232a3a6701b2a09e32b4fc60f4a12d58a86eff73655c19918",
+  "checks": [
+    "cells=90, harmony_dims=12",
+    "all_embeddings_finite=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/harmony_seurat.R": "037b29ecf9dfeaa435ab6da521c9cdd6ce3c9a9e15163c39618287b66a91943c"
+  },
+  "output_sha256": {
+    "checks.json": "63444103a3b2e0e5bd297d968c357d1959c31ca36eb88009c563af2fbfc9c691",
+    "harmony_embeddings.csv": "f8999821f5ab8720fb2e13e46cfd07e804dc639ebc159a9dbe39069776fc423f"
+  }
+}

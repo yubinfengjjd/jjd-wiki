@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation": "destiny-diffusionmap",
+  "method_id": "trajectory-inference",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:06:55+00:00",
+  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells); verified native destiny::DiffusionMap + DPT (also covers Cai 2026).",
+  "command": "<RSCRIPT> --vanilla example/verify_destiny-diffusionmap.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "f590e40cd54a5808c3bca5c777ea3a5b62ea8c6689bf374d9d115381b7f20bcd",
+  "checks": [
+    "cells=54",
+    "dc1_dc2_finite=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/destiny_diffusionmap.R": "cb1ee40c96ec1541024825e30608eff29548459261b441ecdf90c8a2a9ec9f9c"
+  },
+  "output_sha256": {
+    "checks.json": "30768c255791e2d14fb4fc2c429d159c860d919586c9fe22b6aeae89bdbbab8c",
+    "destiny_dm_dpt.csv": "e10214511049040955c53cedfe9e0e0d1562ba655a496784c8291f841b466979"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "implementation": "celldegree-hex-connectivity",
+  "method_id": "spatial-transcriptomics-microenvironment",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:06:13+00:00",
+  "scope": "Real GSM8452857 PDAC Visium RCTD slice (180 spots); verified 6-NN hexagonal heterotypic CellDegree connectivity.",
+  "command": "<PYTHON> -X utf8 example/verify_celldegree-hex-connectivity.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "696bb0d301418a71367a01095d6913fa5c70c44385063de6225bbc7b97fb5bfe",
+  "checks": [
+    "spots=180",
+    "active_spots=51",
+    "degree_in_0_6=true"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/celldegree_hex_connectivity.py": "bf1c84d5b22cb46ef1560884e47256ced1a404ddaf1ed9e35680484a48c73ad3"
+  },
+  "output_sha256": {
+    "celldegree_6nn.csv": "8d848c7455db159786f0ebb0c89772f38a716593289b7f0defb3ff4a4b4b5121",
+    "checks.json": "ae9d20ea1b6f95595486bfdd57a75dd124790e21e26403d8e3d4be3ebceebf8e"
+  }
+}

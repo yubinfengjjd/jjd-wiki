@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation": "aucell-scrna-scoring",
+  "method_id": "gene-set-scoring",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:05:08+00:00",
+  "scope": "Real GSE197177 PDAC epithelial slice (140 genes x 74 cells); verified native AUCell ranking and AUC pathway scoring.",
+  "command": "<RSCRIPT> --vanilla example/verify_aucell-scrna-scoring.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "58487e45b6e92aa1bcd5a98ade1cde0f81837611fe88fda9b6ce9a4967dd2692",
+  "checks": [
+    "cells=74, pathways=3",
+    "all_auc_finite=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/aucell_scrna_scoring.R": "119b848cb780bc2d8bda47da15e79b374f18402885bb99be51d53095f658f5a9"
+  },
+  "output_sha256": {
+    "aucell_scores.csv": "765ac88a3a733141dd6ff6eb03916649b15b6d1e4f3f3f9ffdb1344d8f46039f",
+    "checks.json": "8630d85d608e609e3159e77c17f657384b6b43c27bb94f66fc5104c77a5e8bf2"
+  }
+}

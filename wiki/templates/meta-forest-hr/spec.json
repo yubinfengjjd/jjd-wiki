@@ -1,0 +1,21 @@
+{
+  "entry": "code/render.py",
+  "language": "python",
+  "panel": "code/panel.py",
+  "tables": {
+    "cohorts": {
+      "interface": "",
+      "filename": "meta_cohorts_hr.csv",
+      "description": "多中心临床队列单变量/多变量 Cox 风险比与 95% CI 汇总表",
+      "required": true,
+      "columns": {}
+    }
+  },
+  "style": {
+    "title": "PDAC 9-Cohort LMIC Signature Meta-Analysis (Random Effects)",
+    "dpi": 300,
+    "width_in": 7.8,
+    "height_in": 4.8
+  },
+  "parameters": {}
+}

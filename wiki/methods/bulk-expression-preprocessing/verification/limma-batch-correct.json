@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation": "limma-batch-correct",
+  "method_id": "bulk-expression-preprocessing",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:04:09+00:00",
+  "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples); verified native limma::removeBatchEffect with biological group design preservation.",
+  "command": "<RSCRIPT> --vanilla example/verify_limma-batch-correct.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "cd2af4c62223e6ef31cef20ce18edc26f7ede9f4fdf2151e88c67c45a8684ab2",
+  "checks": [
+    "genes=110, samples=48",
+    "all_values_finite=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/limma_batch_correct.R": "b05aa20e05b2e730213143444c2226f1996d4f57635b89a5e0ddd34724f5a9bd"
+  },
+  "output_sha256": {
+    "checks.json": "e9664c8fff97fc096f1b27b588291b2bce9bc8adc7e96b06aa6ad809482a445f",
+    "limma_corrected_expr.csv": "6a1ca38a22f85afd939dfd8d1f934c84d2431b95cfc282dab513315368e8ba12"
+  }
+}

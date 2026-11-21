@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "genomic-epigenomic-landscape",
+  "implementations": [
+    {
+      "id": "infercnvpy-totalcnv",
+      "entry": "code/infercnvpy_totalcnv.py",
+      "entry_function": "run_infercnvpy_totalcnv",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/infercnvpy_totalcnv.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "infercnvpy",
+          "scanpy",
+          "anndata",
+          "numpy",
+          "pandas",
+          "scipy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "infercnvpy",
+        "license": "BSD-3-Clause",
+        "functions": [
+          "infercnvpy_totalcnv.py:run_infercnvpy_totalcnv"
+        ]
+      }
+    }
+  ]
+}

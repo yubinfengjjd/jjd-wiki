@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "paper_id": "2026-li-pdac-lmic",
+  "doi": "10.1186/s12967-026-08451-0",
+  "pmcid": "PMC13508459",
+  "upstream_repos": [
+    {
+      "name": "Vector",
+      "url": "https://github.com/jumphone/Vector",
+      "archived_file": "source/Vector.R"
+    },
+    {
+      "name": "scFEA",
+      "url": "https://github.com/changwn/scFEA",
+      "note": "Human M168 GNN metabolic flux estimation (run natively in Step 06)"
+    }
+  ]
+}

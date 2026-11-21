@@ -53,6 +53,60 @@ implementations:
   - stats
   - utils
   verification: verification/progeny-pathway-activity.json
+- id: aucell-scrna-scoring
+  title: 原生 AUCell 单细胞秩次基因集活性打分
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/aucell_scrna_scoring.R:run_aucell_scrna_scoring
+  dependencies:
+  - AUCell
+  verification: verification/aucell-scrna-scoring.json
+- id: dorothea-viper-tf
+  title: 原生 DoRothEA + VIPER 单细胞转录因子活性推断
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/dorothea_viper_tf.R:run_dorothea_viper_tf
+  dependencies:
+  - dorothea
+  - viper
+  verification: verification/dorothea-viper-tf.json
+- id: gsva-bulk-scoring
+  title: 原生 GSVA Bulk 转录组通路变异打分
+  impl_tier: variant
+  language: R
+  modality: Bulk RNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/gsva_bulk_scoring.R:run_gsva_bulk_scoring
+  dependencies:
+  - GSVA
+  verification: verification/gsva-bulk-scoring.json
+- id: scmetabolism-vision
+  title: 原生 scMetabolism + VISION 单细胞代谢通路活性打分
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/scmetabolism_vision.R:run_scmetabolism_vision
+  dependencies:
+  - scMetabolism
+  - VISION
+  verification: verification/scmetabolism-vision.json
+- id: scfea-gnn-flux
+  title: scFEA 风格 PyTorch 代谢流与化学计量平衡神经推断
+  impl_tier: variant
+  language: Python
+  modality: scRNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/scfea_gnn_flux.py:run_scfea_gnn_flux
+  dependencies:
+  - torch
+  - numpy
+  - pandas
+  verification: verification/scfea-gnn-flux.json
 keywords:
 - AddModuleScore
 - AUCell
@@ -61,6 +115,12 @@ keywords:
 - singscore
 - pathway score
 - SCP
+- dorothea
+- viper
+- GSVA
+- scMetabolism
+- VISION
+- torch
 figure_relations:
 - figure: templates/pathway-stat-violin
   compatibility: adaptable
@@ -215,7 +275,7 @@ render_bridges:
 - 输出接口：[[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/gene-set-scoring/code/analysis.R](/files/wiki/methods/gene-set-scoring/code/analysis.R) · [methods/gene-set-scoring/code/progeny_pathway_activity.R](/files/wiki/methods/gene-set-scoring/code/progeny_pathway_activity.R) · [methods/gene-set-scoring/code/scoring_native.R](/files/wiki/methods/gene-set-scoring/code/scoring_native.R)
+- 代码模板：[methods/gene-set-scoring/code/analysis.R](/files/wiki/methods/gene-set-scoring/code/analysis.R) · [methods/gene-set-scoring/code/aucell_scrna_scoring.R](/files/wiki/methods/gene-set-scoring/code/aucell_scrna_scoring.R) · [methods/gene-set-scoring/code/dorothea_viper_tf.R](/files/wiki/methods/gene-set-scoring/code/dorothea_viper_tf.R) · [methods/gene-set-scoring/code/gsva_bulk_scoring.R](/files/wiki/methods/gene-set-scoring/code/gsva_bulk_scoring.R) · [methods/gene-set-scoring/code/progeny_pathway_activity.R](/files/wiki/methods/gene-set-scoring/code/progeny_pathway_activity.R) · [methods/gene-set-scoring/code/scfea_gnn_flux.py](/files/wiki/methods/gene-set-scoring/code/scfea_gnn_flux.py) · [methods/gene-set-scoring/code/scmetabolism_vision.R](/files/wiki/methods/gene-set-scoring/code/scmetabolism_vision.R) · [methods/gene-set-scoring/code/scoring_native.R](/files/wiki/methods/gene-set-scoring/code/scoring_native.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：按高/低活性得分分组深挖差异与轨迹**（触发条件：识别出高活性细胞亚群（如 High-Lactylation 亚群）后，比较高低分组差异或拟时序动态时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/trajectory-inference；可视化模版：templates/pathway-stat-violin、templates/scp-expr-ridge、templates/scp-feature-heatmap、templates/scrna-feature-umap-grid、templates/pathway-zscore-heatmap、templates/metabolism-lollipop-dotplot）
   - **方向 2：高/低活性亚群间 CellChat 细胞通讯比较**（触发条件：探究主题打分高活性亚群与微环境其他细胞的配受体信号差异时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication、recipes/figureya-310cpdbchordgramv2；可视化模版：templates/cellchat-circos-multi、templates/scp-flow-chord、templates/scp-flow-sankey）

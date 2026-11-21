@@ -48,6 +48,28 @@ implementations:
   - stats
   - utils
   verification: verification/cellchat-lr-inference.json
+- id: cellchat-seurat-inference
+  title: 原生 CellChat v2 单细胞配受体通讯概率端到端推断
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/cellchat_seurat_inference.R:run_cellchat_inference
+  dependencies:
+  - CellChat
+  - Matrix
+  verification: verification/cellchat-seurat-inference.json
+- id: cellphonedb-perm-lr
+  title: CellPhoneDB 风格置换检验配受体通讯显著性推断
+  impl_tier: variant
+  language: Python
+  modality: scRNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/cellphonedb_perm_lr.py:run_cellphonedb_perm_lr
+  dependencies:
+  - numpy
+  - pandas
+  verification: verification/cellphonedb-perm-lr.json
 keywords:
 - CellChat
 - CellPhoneDB
@@ -177,7 +199,7 @@ next_steps:
 - 输出接口：[[interfaces/cellchat-lr-table|细胞通讯配受体互作表]] · [[interfaces/celltype-gene-expression|细胞类型×基因平均表达表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/cell-cell-communication/code/cellchat_lr_inference.R](/files/wiki/methods/cell-cell-communication/code/cellchat_lr_inference.R)
+- 代码模板：[methods/cell-cell-communication/code/cellchat_lr_inference.R](/files/wiki/methods/cell-cell-communication/code/cellchat_lr_inference.R) · [methods/cell-cell-communication/code/cellchat_seurat_inference.R](/files/wiki/methods/cell-cell-communication/code/cellchat_seurat_inference.R) · [methods/cell-cell-communication/code/cellphonedb_perm_lr.py](/files/wiki/methods/cell-cell-communication/code/cellphonedb_perm_lr.py)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：细胞通讯多轨环形图与配受体弦图可视化**（触发条件：已筛选显著配受体通路并整理各亚群配受体标准化表达，准备展示整体通讯网络与表达热图轨时；中间表：cellchat-lr-table；分析模版：recipes/figureya-310cpdbchordgramv2；可视化模版：templates/cellchat-circos-multi、templates/scp-flow-chord、templates/lr-bubble-matrix、templates/cellchat-count-heatmap、templates/lr-bipartite-bubble、templates/cellchat-signaling-ring）
   - **方向 2：接收方亚群下游差异表达与通路响应验证**（触发条件：识别出关键配受体信号轴后，检验接收方细胞亚群内下游靶基因或通路是否发生同步差异改变时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment；可视化模版：templates/scp-de-volcano、templates/marker-bubble-dotplot）

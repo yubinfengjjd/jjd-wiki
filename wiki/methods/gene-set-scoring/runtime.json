@@ -80,6 +80,142 @@
           "progeny_pathway_activity.R:run_progeny_pathway_activity"
         ]
       }
+    },
+    {
+      "id": "aucell-scrna-scoring",
+      "entry": "code/aucell_scrna_scoring.R",
+      "entry_function": "run_aucell_scrna_scoring",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/aucell_scrna_scoring.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "AUCell"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "AUCell",
+        "license": "GPL-3",
+        "functions": [
+          "aucell_scrna_scoring.R:run_aucell_scrna_scoring"
+        ]
+      }
+    },
+    {
+      "id": "dorothea-viper-tf",
+      "entry": "code/dorothea_viper_tf.R",
+      "entry_function": "run_dorothea_viper_tf",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/dorothea_viper_tf.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "dorothea",
+          "viper",
+          "stats",
+          "utils"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "dorothea",
+        "license": "GPL-3",
+        "functions": [
+          "dorothea_viper_tf.R:run_dorothea_viper_tf"
+        ]
+      }
+    },
+    {
+      "id": "gsva-bulk-scoring",
+      "entry": "code/gsva_bulk_scoring.R",
+      "entry_function": "run_gsva_bulk_scoring",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/gsva_bulk_scoring.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "GSVA"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "GSVA",
+        "license": "GPL-2",
+        "functions": [
+          "gsva_bulk_scoring.R:run_gsva_bulk_scoring"
+        ]
+      }
+    },
+    {
+      "id": "scmetabolism-vision",
+      "entry": "code/scmetabolism_vision.R",
+      "entry_function": "run_scmetabolism_vision",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/scmetabolism_vision.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "scMetabolism",
+          "VISION"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "scMetabolism",
+        "license": "GPL-3",
+        "functions": [
+          "scmetabolism_vision.R:run_scmetabolism_vision"
+        ]
+      }
+    },
+    {
+      "id": "scfea-gnn-flux",
+      "entry": "code/scfea_gnn_flux.py",
+      "entry_function": "run_scfea_gnn_flux",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/scfea_gnn_flux.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "torch",
+          "numpy",
+          "pandas"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "scFEA-adapted",
+        "license": "MIT",
+        "functions": [
+          "scfea_gnn_flux.py:run_scfea_gnn_flux"
+        ]
+      }
     }
   ]
 }

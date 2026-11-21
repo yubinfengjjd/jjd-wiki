@@ -30,6 +30,32 @@
           "cox_km_optimal_cutpoint.R:run_cox_km_optimal_cutpoint"
         ]
       }
+    },
+    {
+      "id": "meta-prognosis-forest",
+      "entry": "code/meta_prognosis_forest.R",
+      "entry_function": "run_meta_prognosis",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/meta_prognosis_forest.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "meta"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "meta",
+        "license": "GPL-2",
+        "functions": [
+          "meta_prognosis_forest.R:run_meta_prognosis"
+        ]
+      }
     }
   ]
 }

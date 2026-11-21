@@ -84,6 +84,50 @@ implementations:
   - stats
   - utils
   verification: verification/visium-signature-spatial.json
+- id: rctd-spatial-deconv
+  title: 原生 spacexr::RCTD 空间转录组细胞类型反卷积
+  impl_tier: variant
+  language: R
+  modality: Visium ST
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/rctd_spatial_deconv.R:run_rctd_spatial_deconv
+  dependencies:
+  - spacexr
+  - Matrix
+  verification: verification/rctd-spatial-deconv.json
+- id: misty-multiview-spatial
+  title: 原生 mistyR 多视角空间细胞依赖建模
+  impl_tier: variant
+  language: R
+  modality: Visium ST
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/misty_multiview_spatial.R:run_misty_multiview
+  dependencies:
+  - mistyR
+  - stats
+  verification: verification/misty-multiview-spatial.json
+- id: nmf-spatial-niche
+  title: 原生 RcppML NMF 空间生态位非负矩阵分解
+  impl_tier: variant
+  language: R
+  modality: Visium ST
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/nmf_spatial_niche.R:run_nmf_spatial_niche
+  dependencies:
+  - RcppML
+  verification: verification/nmf-spatial-niche.json
+- id: celldegree-hex-connectivity
+  title: Visium 六近邻异质细胞空间邻接度（CellDegree）计算
+  impl_tier: variant
+  language: Python
+  modality: Visium ST
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/celldegree_hex_connectivity.py:run_celldegree_hex
+  dependencies:
+  - numpy
+  - pandas
+  - scipy
+  verification: verification/celldegree-hex-connectivity.json
 keywords:
 - spatial transcriptomics
 - Visium
@@ -94,6 +138,9 @@ keywords:
 - intratumoral microbiota
 - 空间转录组
 - 空间微环境
+- spacexr
+- mistyR
+- RcppML
 figure_relations:
 - figure: templates/spatial-feature-grid
   compatibility: adaptable
@@ -278,7 +325,7 @@ next_steps:
 - 输出接口：[[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py) · [methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R)
+- 代码模板：[methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py) · [methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R) · [methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R) · [methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R) · [methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py) · [methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：空间邻域细胞通讯与信号互作轴解析**（触发条件：在识别空间生态位与主要细胞/微环境共定位区域后，推断邻近细胞群体的配受体互作时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication；可视化模版：templates/cellchat-circos-multi、templates/spatial-feature-grid、templates/spatial-coexpr-multichannel、templates/spatial-he-deconv-panel）
   - **方向 2：对比不同空间域或组织区域的细胞亚群组成偏好**（触发条件：量化肿瘤核心区、浸润前沿与正常边界区的细胞比例差异时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition；可视化模版：templates/cell-prop-flow-bar）

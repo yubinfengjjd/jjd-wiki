@@ -34,6 +34,20 @@ implementations:
   - Matrix
   - rlang
   verification: verification/scp-rundoublet-standalone.json
+  modality: scRNA-seq
+  source_paper: SCP
+  impl_tier: default
+- id: scdblfinder-doublet
+  title: 原生 scDblFinder 按样本双细胞打分与过滤
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/scdblfinder_doublet.R:run_scdblfinder_doublet
+  dependencies:
+  - scDblFinder
+  - SingleCellExperiment
+  verification: verification/scdblfinder-doublet.json
 keywords:
 - doublet
 - scDblFinder
@@ -43,6 +57,7 @@ keywords:
 - scds
 - 双细胞
 - SCP
+- SingleCellExperiment
 figure_relations:
 - figure: templates/scrna-celltype-umap
   compatibility: adaptable
@@ -110,7 +125,7 @@ next_steps:
 - 输出接口：未声明
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/doublet-detection/code/analysis.R](/files/wiki/methods/doublet-detection/code/analysis.R) · [methods/doublet-detection/code/doublet_native.R](/files/wiki/methods/doublet-detection/code/doublet_native.R)
+- 代码模板：[methods/doublet-detection/code/analysis.R](/files/wiki/methods/doublet-detection/code/analysis.R) · [methods/doublet-detection/code/doublet_native.R](/files/wiki/methods/doublet-detection/code/doublet_native.R) · [methods/doublet-detection/code/scdblfinder_doublet.R](/files/wiki/methods/doublet-detection/code/scdblfinder_doublet.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：剔除高置信双细胞后进行多样本批次整合**（触发条件：按样本剔除 doublet 后，合并多样本并消除技术批次差异时；中间表：scrna-annotated-cells；分析模版：methods/batch-integration；可视化模版：templates/scrna-celltype-umap）
   - **方向 2：降维、聚类并核查双细胞标签空间聚集情况**（触发条件：在 UMAP 嵌入上检查双细胞是否聚集于特定过渡态或混合 marker 簇时；中间表：scrna-annotated-cells；分析模版：methods/dimensionality-reduction、methods/cell-clustering；可视化模版：templates/scrna-celltype-umap、templates/cell-prop-flow-bar）

@@ -1,0 +1,38 @@
+{
+  "entry": "code/render.py",
+  "language": "python",
+  "panel": "code/panel.py",
+  "tables": {
+    "drugs": {
+      "interface": "",
+      "filename": "beyondcell_diff_drugs.csv",
+      "description": "单细胞亚群差异药物敏感性（Beyondcell ΔBCS 与显著性 P 值）表",
+      "required": true,
+      "columns": {
+        "drug": {
+          "type": "str",
+          "description": "药物或化合物特征名称",
+          "required": true
+        },
+        "delta_bcs": {
+          "type": "float",
+          "description": "目标亚群相对对照的 BCS 差值（>0 敏感，<0 耐药）",
+          "required": true
+        },
+        "pval": {
+          "type": "float",
+          "description": "Wilcoxon 检验 P 值或 FDR",
+          "required": true
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "PDAC LMIC vs Other Malignant · Beyondcell Drug Sensitivity",
+    "xlabel": "Differential BCS (LMIC - Other)",
+    "dpi": 300,
+    "width_in": 7.2,
+    "height_in": 5.0
+  },
+  "parameters": {}
+}

@@ -54,6 +54,18 @@ implementations:
   - pandas
   - scikit-learn
   verification: verification/scimap-gmm-phenotyping.json
+- id: scmalignantfinder-malignant
+  title: 原生 scMalignantFinder 机器学习恶性上皮细胞识别
+  impl_tier: variant
+  language: Python
+  modality: scRNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/scmalignantfinder_malignant.py:run_scmalignantfinder
+  dependencies:
+  - scMalignantFinder
+  - scanpy
+  - scikit-learn
+  verification: verification/scmalignantfinder-malignant.json
 keywords:
 - SingleR
 - marker
@@ -63,6 +75,9 @@ keywords:
 - 手工注释
 - SCP
 - GSE251716
+- scMalignantFinder
+- scanpy
+- scikit-learn
 figure_relations:
 - figure: templates/scrna-celltype-umap
   compatibility: adaptable
@@ -320,7 +335,7 @@ render_bridges:
 - 输出接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]（ready） · [[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]（ready） · [[methods/differential-expression|差异表达分析]]（ready） · [[methods/gene-set-scoring|基因集与通路签名打分]]（ready） · [[methods/rna-velocity|RNA 速度分析]]（ready） · [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]（ready） · [[methods/trajectory-inference|拟时序与轨迹推断]]（ready）
-- 代码模板：[methods/cell-type-annotation/code/analysis.R](/files/wiki/methods/cell-type-annotation/code/analysis.R) · [methods/cell-type-annotation/code/annotation_native.R](/files/wiki/methods/cell-type-annotation/code/annotation_native.R) · [methods/cell-type-annotation/code/scimap_gmm_phenotyping.py](/files/wiki/methods/cell-type-annotation/code/scimap_gmm_phenotyping.py)
+- 代码模板：[methods/cell-type-annotation/code/analysis.R](/files/wiki/methods/cell-type-annotation/code/analysis.R) · [methods/cell-type-annotation/code/annotation_native.R](/files/wiki/methods/cell-type-annotation/code/annotation_native.R) · [methods/cell-type-annotation/code/scimap_gmm_phenotyping.py](/files/wiki/methods/cell-type-annotation/code/scimap_gmm_phenotyping.py) · [methods/cell-type-annotation/code/scmalignantfinder_malignant.py](/files/wiki/methods/cell-type-annotation/code/scmalignantfinder_malignant.py)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：细胞组成比例与 Ro/e 组织偏好分析**（触发条件：比较疾病组与对照组间各细胞亚群占比变化、样本级差异或组织富集偏好时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition、recipes/figureya-315singlerfraction；可视化模版：templates/roe-cox-heatmap、templates/tissue-ratio-prop-combo、templates/cell-prop-flow-bar、templates/scp-comp-ring、templates/scp-comp-pie、templates/stromal-hull-umap）
   - **方向 2：亚群差异表达分析与功能富集（DEG / ORA / GSEA）**（触发条件：筛选特定细胞亚群在疾病 vs 对照条件下的差异基因及功能通路变化时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment、recipes/figureya-318genesetdedotplot；可视化模版：templates/scp-de-volcano、templates/marker-bubble-dotplot、templates/scp-group-heatmap、templates/kegg-cluster-bubble、templates/cluster-kegg-bars、templates/metabolism-lollipop-dotplot）

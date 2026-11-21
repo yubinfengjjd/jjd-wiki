@@ -25,8 +25,9 @@ favorite: false
 method_kind: analysis
 purposes:
 - 变异与表观调控
-summary: 涵盖体细胞突变景观（oncoplot / TMB / TiTv / 共现互斥 / COSMIC 突变签名）、拷贝数变异（GISTIC CNV）、DNA
-  甲基化年龄/差异及 ChIP-seq/bigWig 信号轨迹分析；本库当前以参考配方形式组织，未封装独立可执行方法闭包。
+summary: 涵盖体细胞突变景观（oncoplot / TMB / TiTv / 共现互斥 / COSMIC 突变签名）、拷贝数变异（GISTIC CNV /
+  单细胞 infercnvpy TotalCNV）、DNA 甲基化年龄/差异及 ChIP-seq/bigWig 信号轨迹分析；已内置原生 Python `infercnvpy`
+  单细胞拷贝数负荷可执行实现。
 data_contract:
   input: 体细胞突变 MAF 文件、GISTIC 拷贝数矩阵、甲基化芯片 Beta 矩阵或基因组 bigWig/BED 区间轨及样本分组信息。
   output: 高频突变频率表、TMB 与碱基替换谱、COSMIC 签名权重、显著 CNV 区域/基因变异景观及表观信号曲线数据。
@@ -42,6 +43,9 @@ keywords:
 - mutational signature
 - 基因组变异
 - 表观遗传
+- infercnvpy
+- scanpy
+- anndata
 figure_relations: []
 next_steps:
 - direction: 方向 1：高频突变或 CNV 状态驱动的转录组表达差异检验
@@ -69,6 +73,19 @@ next_steps:
   intermediate_interface: pathway-score-table
   viz_templates:
   - templates/scp-cell-cor-heatmap
+implementations:
+- id: infercnvpy-totalcnv
+  title: 原生 infercnvpy 单细胞拷贝数变异与 TotalCNV 负荷评分
+  impl_tier: default
+  language: Python
+  modality: scRNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/infercnvpy_totalcnv.py:run_infercnvpy_totalcnv
+  dependencies:
+  - infercnvpy
+  - scanpy
+  - anndata
+  verification: verification/infercnvpy-totalcnv.json
 ---
 # 基因组突变、CNV 与表观遗传图谱
 
@@ -82,7 +99,7 @@ next_steps:
 - 输出接口：未声明
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：无
+- 代码模板：[methods/genomic-epigenomic-landscape/code/infercnvpy_totalcnv.py](/files/wiki/methods/genomic-epigenomic-landscape/code/infercnvpy_totalcnv.py)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：高频突变或 CNV 状态驱动的转录组表达差异检验**（触发条件：识别关键驱动突变基因或拷贝数扩增/缺失后，检验其对下游基因表达或通路活性的顺式/反式影响时；中间表：deg-result-table；分析模版：methods/differential-expression、recipes/figureya-129tcgabox；可视化模版：templates/bulk-de-volcano）
   - **方向 2：肿瘤突变负荷（TMB）/通路突变评分与生存预后建模**（触发条件：评估高/低 TMB、特定突变签名或通路突变评分对患者临床结局的分层价值时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis、recipes/figureya-305pmapscore；可视化模版：templates/km-survival-curve、templates/subgroup-hazard-forest）

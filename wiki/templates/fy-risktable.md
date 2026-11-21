@@ -24,6 +24,8 @@ keywords:
 - survival
 favorite: false
 primary_method: survival-prognosis-analysis
+style_tier: variant
+journal_style: FigureYa
 ---
 # 训练与验证集风险评分多因素森林表
 

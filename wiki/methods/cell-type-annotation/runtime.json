@@ -74,6 +74,35 @@
           "scimap_gmm_phenotyping.py:run_scimap_gmm_phenotyping"
         ]
       }
+    },
+    {
+      "id": "scmalignantfinder-malignant",
+      "entry": "code/scmalignantfinder_malignant.py",
+      "entry_function": "run_scmalignantfinder",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/scmalignantfinder_malignant.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "scMalignantFinder",
+          "scanpy",
+          "anndata",
+          "scikit-learn"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "scMalignantFinder",
+        "license": "MIT",
+        "functions": [
+          "scmalignantfinder_malignant.py:run_scmalignantfinder"
+        ]
+      }
     }
   ]
 }

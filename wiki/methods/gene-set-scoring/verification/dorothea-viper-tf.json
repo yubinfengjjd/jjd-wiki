@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation": "dorothea-viper-tf",
+  "method_id": "gene-set-scoring",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:05:11+00:00",
+  "scope": "Real GSE197177 PDAC epithelial slice (140 genes x 74 cells); verified native DoRothEA human regulons + VIPER TF activity inference.",
+  "command": "<RSCRIPT> --vanilla example/verify_dorothea-viper-tf.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "28b09e61e67b54b7d990d6d5f33e22ddd2ded1825d36cc831c7674a290da987a",
+  "checks": [
+    "cells=74, tfs_inferred=84",
+    "all_scores_finite=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/dorothea_viper_tf.R": "a83c3bae90bf1d3344b805c149f5209319d54379edfc50074b803bb80a747729"
+  },
+  "output_sha256": {
+    "checks.json": "22afd4a421d7e84eec07134c1b46383a9e057018f34e0f9b003bf229701a9480",
+    "dorothea_tf_activity.csv": "44760019aa5808fedb67b1c9e0fb06360c106a92a0e90ece575bea9d06f54840"
+  }
+}

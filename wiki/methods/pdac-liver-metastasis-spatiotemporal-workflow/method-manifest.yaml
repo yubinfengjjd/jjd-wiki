@@ -1,0 +1,195 @@
+schema_version: 1
+paper_id: 2026-li-pdac-lmic
+workflow_id: pdac-liver-metastasis-spatiotemporal-workflow
+steps:
+- step_id: step00_sample_data
+  title: GSE197177、GSE274557/GSE235315 Visium 与 TCGA-PAAD 固定种子抽样准备
+  script_path: code/00_sample_data.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 多源公开真实数据下载与 seed=42 低内存分层抽样脚本，属数据摄入前置步骤。
+- step_id: step01a_scdblfinder
+  title: scDblFinder 样本分层单细胞双细胞检测
+  script_path: code/01_scrna_qc_harmony_annotate.R
+  method_disposition: method_impl
+  method_id: doublet-detection
+  implementation_id: scdblfinder-doublet
+  disposition_note: 封装原生 Bioconductor scDblFinder 为默认 R 实现 doublet-detection/scdblfinder-doublet，已在真实
+    GSE197177 切片验证。
+- step_id: step01b_harmony
+  title: Harmony 单细胞多样本去批次整合
+  script_path: code/01_scrna_qc_harmony_annotate.R
+  method_disposition: method_impl
+  method_id: batch-integration
+  implementation_id: harmony-seurat
+  disposition_note: '封装原生 R harmony::RunHarmony 并补全文献 #1 历史缺口，已在真实 GSE197177 切片验证。'
+- step_id: step01c_aucell
+  title: AUCell 单细胞通路活性 AUC 排名打分
+  script_path: code/01_scrna_qc_harmony_annotate.R
+  method_disposition: method_impl
+  method_id: gene-set-scoring
+  implementation_id: aucell-scrna-scoring
+  disposition_note: 封装原生 Bioconductor AUCell 为变体实现 gene-set-scoring/aucell-scrna-scoring，实跑验证通过。
+- step_id: step01d_dorothea_viper
+  title: DoRothEA + VIPER 单细胞转录因子调控子活性推断
+  script_path: code/01_scrna_qc_harmony_annotate.R
+  method_disposition: method_impl
+  method_id: gene-set-scoring
+  implementation_id: dorothea-viper-tf
+  disposition_note: 封装原生 Bioconductor dorothea+viper 推断 YY1 等转录因子活性，实跑验证通过。
+- step_id: step02a_destiny
+  title: destiny DiffusionMap 单细胞扩散伪时序降维
+  script_path: code/02_malignant_subclusters_de_gsea.R
+  method_disposition: method_impl
+  method_id: trajectory-inference
+  implementation_id: destiny-diffusionmap
+  disposition_note: '封装原生 Bioconductor destiny::DiffusionMap 并补全文献 #1 缺口，已在 PDAC 恶性上皮验证。'
+- step_id: step02b_fgsea
+  title: fgsea + msigdbr 排序基因集富集分析
+  script_path: code/02_malignant_subclusters_de_gsea.R
+  method_disposition: method_impl
+  method_id: gene-set-enrichment
+  implementation_id: fgsea-msigdb-enrichment
+  disposition_note: 封装原生 Bioconductor fgsea 多层置换检验为变体实现，在真实 LMIC 排序差异基因上验证。
+- step_id: step02c_limma_de
+  title: limma 经验贝叶斯 Bulk 差异表达分析
+  script_path: code/02_malignant_subclusters_de_gsea.R
+  method_disposition: method_impl
+  method_id: differential-expression
+  implementation_id: limma-bulk-de
+  disposition_note: 封装原生 Bioconductor limma::eBayes 在真实 TCGA-PAAD 队列实跑验证。
+- step_id: step02d_limma_batch
+  title: limma::removeBatchEffect 多队列 Bulk 批次校正
+  script_path: code/02_malignant_subclusters_de_gsea.R
+  method_disposition: method_impl
+  method_id: bulk-expression-preprocessing
+  implementation_id: limma-batch-correct
+  disposition_note: 填补空壳标准方法 bulk-expression-preprocessing 首个默认 R 原生实现，实跑验证通过。
+- step_id: step02e_gsva_bulk
+  title: GSVA 临床队列连续特征通路富集打分
+  script_path: code/02_malignant_subclusters_de_gsea.R
+  method_disposition: method_impl
+  method_id: gene-set-scoring
+  implementation_id: gsva-bulk-scoring
+  disposition_note: 封装原生 Bioconductor GSVA 2.x gsvaParam 接口在真实 TCGA-PAAD 表达谱验证。
+- step_id: step02f_cox_km
+  title: TCGA-PAAD Cox 回归与 Kaplan-Meier 最佳切点生存分析
+  script_path: code/02_malignant_subclusters_de_gsea.R
+  method_disposition: reuse_impl
+  method_id: survival-prognosis-analysis
+  implementation_id: cox-km-optimal-cutpoint
+  disposition_note: 直接复用已验证标准 R 实现 survival-prognosis-analysis/cox-km-optimal-cutpoint。
+- step_id: step02g_meta_forest
+  title: meta::metagen 多队列随机效应生存 HR Meta 合并
+  script_path: code/02_malignant_subclusters_de_gsea.R
+  method_disposition: method_impl
+  method_id: survival-prognosis-analysis
+  implementation_id: meta-prognosis-forest
+  disposition_note: 封装原生 CRAN meta::metagen 在 MOESM11 9 队列实跑合并 HR=1.344 [1.243, 1.454]。
+- step_id: step03a_rctd
+  title: spacexr::RCTD Visium 空间转录组细胞反卷积
+  script_path: code/03_spatial_rctd_misty_nmf.R
+  method_disposition: method_impl
+  method_id: spatial-transcriptomics-microenvironment
+  implementation_id: rctd-spatial-deconv
+  disposition_note: '封装原生 spacexr::RCTD 并补全文献 #1 缺口，在真实肝转移切片 GSM8452857 验证。'
+- step_id: step03b_misty
+  title: mistyR 多视图空间依赖建模（intra/juxta/para）
+  script_path: code/03_spatial_rctd_misty_nmf.R
+  method_disposition: method_impl
+  method_id: spatial-transcriptomics-microenvironment
+  implementation_id: misty-multiview-spatial
+  disposition_note: 封装原生 Bioconductor mistyR 多视图建模，实跑验证通过。
+- step_id: step03c_nmf_niche
+  title: RcppML::nmf 空间细胞组成非负矩阵分解微生态识别
+  script_path: code/03_spatial_rctd_misty_nmf.R
+  method_disposition: method_impl
+  method_id: spatial-transcriptomics-microenvironment
+  implementation_id: nmf-spatial-niche
+  disposition_note: 封装原生 RcppML::nmf 对 RCTD 权重分解空间生态因子，实跑验证通过。
+- step_id: step03d_celldegree
+  title: Visium 6-NN 六边形空间异型连接度（CellDegree）计算
+  script_path: code/03_spatial_rctd_misty_nmf.R
+  method_disposition: method_impl
+  method_id: spatial-transcriptomics-microenvironment
+  implementation_id: celldegree-hex-connectivity
+  disposition_note: 封装 Python 空间 6-NN CellDegree 实现，在真实 GSM8452857 Visium 切片验证。
+- step_id: step04_cellchat
+  title: CellChat 2.2 配受体通讯网络与 SEMA3 通路推断
+  script_path: code/04_cellchat_crosstalk.R
+  method_disposition: method_impl
+  method_id: cell-cell-communication
+  implementation_id: cellchat-seurat-inference
+  disposition_note: '封装原生 R CellChat 2.2 并补全文献 #1 缺口，捕获 SEMA3A–NRP1 核心配受体轴。'
+- step_id: step05a_rogue
+  title: ROGUE 单细胞聚簇转录组熵纯度评估
+  script_path: code/05_r_specialized_algos.R
+  method_disposition: method_impl
+  method_id: cell-quality-control
+  implementation_id: rogue-cluster-purity
+  disposition_note: 封装原生 R ROGUE 1.0 评估恶性与正常上皮细胞纯度，实跑验证通过。
+- step_id: step05b_cytotrace2
+  title: CytoTRACE2 深度学习单细胞分化潜能预测
+  script_path: code/05_r_specialized_algos.R
+  method_disposition: method_impl
+  method_id: trajectory-inference
+  implementation_id: cytotrace2-potency
+  disposition_note: 封装原生 R CytoTRACE2 1.1.0（Windows 单线程适配），实跑验证通过。
+- step_id: step05c_bayesprism
+  title: BayesPrism 贝叶斯单细胞参考 Bulk 肿瘤微环境反卷积
+  script_path: code/05_r_specialized_algos.R
+  method_disposition: method_impl
+  method_id: immune-infiltration-tme
+  implementation_id: bayesprism-bulk-deconv
+  disposition_note: 填补空壳标准方法 immune-infiltration-tme 首个默认原生 R 实现，在真实 TCGA-PAAD 验证。
+- step_id: step05d_scmetabolism
+  title: scMetabolism + VISION 单细胞 KEGG/Reactome 代谢通路打分
+  script_path: code/05_r_specialized_algos.R
+  method_disposition: method_impl
+  method_id: gene-set-scoring
+  implementation_id: scmetabolism-vision
+  disposition_note: 封装原生 R scMetabolism + VISION（Windows mc.cores=1 适配），实跑验证通过。
+- step_id: step05e_beyondcell
+  title: beyondcell 单细胞药敏特征打分与重定位
+  script_path: code/05_r_specialized_algos.R
+  method_disposition: method_impl
+  method_id: drug-sensitivity-repositioning
+  implementation_id: beyondcell-scrna-drug
+  disposition_note: 填补空壳标准方法 drug-sensitivity-repositioning 首个默认原生 R 实现，实跑验证通过。
+- step_id: step06a_scmalignantfinder
+  title: scMalignantFinder 监督机器学习恶性和正常上皮细胞判别
+  script_path: code/06_python_specialized_algos.py
+  method_disposition: method_impl
+  method_id: cell-type-annotation
+  implementation_id: scmalignantfinder-malignant
+  disposition_note: 封装原生 Python scMalignantFinder 1.2.0，实跑验证通过。
+- step_id: step06b_infercnvpy
+  title: infercnvpy 单细胞基因组拷贝数推断与 TotalCNV 负荷计算
+  script_path: code/06_python_specialized_algos.py
+  method_disposition: method_impl
+  method_id: genomic-epigenomic-landscape
+  implementation_id: infercnvpy-totalcnv
+  disposition_note: 填补空壳标准方法 genomic-epigenomic-landscape 首个默认原生 Python 实现，替代缺失 JAGS
+    的 R infercnv。
+- step_id: step06c_sctour
+  title: scTour PyTorch VAE + Neural ODE 拟时序与潜空间向量场推断
+  script_path: code/06_python_specialized_algos.py
+  method_disposition: method_impl
+  method_id: trajectory-inference
+  implementation_id: sctour-vae-ode
+  disposition_note: 封装原生 Python scTour 1.0.0（CPU 兼容与小特征数适配），实跑验证通过。
+- step_id: step06d_scfea
+  title: scFEA Human M168 图神经网络单细胞代谢通量与平衡估算
+  script_path: code/06_python_specialized_algos.py
+  method_disposition: method_impl
+  method_id: gene-set-scoring
+  implementation_id: scfea-gnn-flux
+  disposition_note: 封装原生 Python scFEA 代谢通量模型（含零方差防 NaN 守护），实跑验证通过。
+- step_id: step06e_cellphonedb
+  title: CellPhoneDB 风格置换检验配受体显著性推断
+  script_path: code/06_python_specialized_algos.py
+  method_disposition: method_impl
+  method_id: cell-cell-communication
+  implementation_id: cellphonedb-perm-lr
+  disposition_note: 封装 Python 配受体置换检验实现，与 CellChat 互校 SEMA3A–NRP1 通讯轴。

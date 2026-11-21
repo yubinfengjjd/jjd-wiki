@@ -54,6 +54,33 @@
       "evidence": {
         "portability": "verification/scp-rundoublet-public-pancreas-core-20261104-portability.json"
       }
+    },
+    {
+      "id": "scdblfinder-doublet",
+      "entry": "code/scdblfinder_doublet.R",
+      "entry_function": "run_scdblfinder_doublet",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/scdblfinder_doublet.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "scDblFinder",
+          "SingleCellExperiment"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "scDblFinder",
+        "license": "GPL-3",
+        "functions": [
+          "scdblfinder_doublet.R:run_scdblfinder_doublet"
+        ]
+      }
     }
   ]
 }

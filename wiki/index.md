@@ -18,6 +18,7 @@
 - [[scenarios/correlation|相关性分析]] — 变量两两相关、基因与免疫浸润/通路的相关，以及相关结果的热图、连线、散点展示。
 - [[scenarios/composition-flow|组成与流向]] — 分类变量的构成比例、层级之间的流向与分型对应关系。
 - [[scenarios/group-comparison|组间比较]] — 两组或多组连续指标的分布与差异展示：箱线、小提琴、密度、均值柱。
+- [[scenarios/pdac-metastasis-spatiotemporal-playbook|肿瘤转移起始细胞时空演化、代谢重编程与单细胞药敏重定位分支树（Playbook）]] — 面向「原发-转移配对 scRNA-seq + 双切片 Visium 空间转录组 + 多队列 Bulk 临床生存 + 单细胞代谢与药敏」的实体瘤转移起始细胞时空演化 7 阶段分支树（Playbook），覆盖 25 套原生 R/Python 算法实现与 11 套 JTM 2026 顶刊绘图模板。
 - [[scenarios/dimension-reduction-single-cell|降维与单细胞]] — 样本或细胞的降维展示、单细胞注释与 marker、细胞通讯和轨迹。
 
 ## 配方
@@ -181,6 +182,17 @@
 
 ### draft
 
+- [[templates/misty-community-network|MISTy 多视图空间互作社区网络图]]
+- [[templates/vector-flow-umap|VECTOR 发育向量场与分化潜能 UMAP 图]]
+- [[templates/visium-hex-celldegree|Visium 六边形 6-NN 空间异型连接度（CellDegree）图]]
+- [[templates/marginal-hist-scatter|分组线性回归置信带与双边缘直方图散点图]]
+- [[templates/drug-sensitivity-rank-lollipop|单细胞药物敏感性差异双向棒棒糖图（Beyondcell）]]
+- [[templates/mirrored-prop-bar|双向镜像正/负分组细胞比例条形图]]
+- [[templates/raincloud-box-combo|叠层核密度-地毯须线-水平箱线组合图（Raincloud Combo）]]
+- [[templates/meta-forest-hr|多队列随机效应生存 Meta 分析森林图]]
+- [[templates/nebulosa-kde-umap|深色背景 Nebulosa 核密度加权 UMAP 图]]
+- [[templates/nmf-niche-dotbar-combo|空间 NMF 微生态因子点阵与通路富集联动图]]
+- [[templates/spatial-lr-coloc-dual|空间配受体四态共定位与连续互作评分双联图]]
 
 ### ready
 
@@ -306,7 +318,7 @@
 
 ### ready
 
-- [[methods/bulk-expression-preprocessing|Bulk 转录组表达定量、探针重注释与批次校正]] — 完成 Bulk RNA-seq 原始 Counts 向 TPM/FPKM 的标化换算、芯片探针向 Gene Symbol/lncRNA 的重注释、子集表达矩阵提取与多队列 ComBat 批次效应校正；本库当前作为分析规范锚点与 L1 参考配方索引，尚未封装独立可执行实现。
+- [[methods/bulk-expression-preprocessing|Bulk 转录组表达定量、探针重注释与批次校正]] — 完成 Bulk RNA-seq 原始 Counts 向 TPM/FPKM 的标化换算、芯片探针向 Gene Symbol/lncRNA 的重注释、子集表达矩阵提取与多队列 limma/ComBat 批次效应校正；已内置原生 R `limma::removeBatchEffect` 可执行实现并在真实 TCGA-PAAD 队列验证。
 - [[methods/rna-velocity|RNA 速度分析]] — 利用 spliced/unspliced 计数推断转录动态方向；scVelo 分支在批准的隔离 NumPy 1.23.5 环境完成真实推断，全量 SCP 算法等价未验证。
 - [[methods/coexpression-ppi-network|共表达网络（WGCNA）与分子互作网络分析]] — 基于标准化表达谱构建基因共表达网络（Spearman/WGCNA）识别核心枢纽基因 1-hop 邻域与性状关联模块，并结合 STRING/PPI 证据挖掘候选生物标志物集合；已封装 Spearman 共表达网络与 Hub 模块打分 Python 实现。
 - [[methods/batch-integration|单细胞批次整合]] — 在保留生物差异的前提下对齐样本/技术批次，产出整合嵌入与聚类，供跨样本比较。
@@ -317,7 +329,7 @@
 - [[methods/doublet-detection|双细胞检测]] — 按样本识别双细胞；scDblFinder 分支在批准公开用例与直接 scDblFinder 结果一致（非全量 SCP 等价），DoubletFinder 等其他分支未运行。
 - [[methods/regression-resampling-evaluation|回归模型的重采样评估与折外预测]] — 汇总已有折外回归预测，计算逐折 RMSE/MAE/R2/r；不训练模型、不生成重采样。
 - [[methods/shap-explanation|基于 SHAP 的模型解释]] — 对既定模型输出作 SHAP 归因，输出汇总表和逐样本贡献表；不训练、不划分数据。
-- [[methods/genomic-epigenomic-landscape|基因组突变、CNV 与表观遗传图谱]] — 涵盖体细胞突变景观（oncoplot / TMB / TiTv / 共现互斥 / COSMIC 突变签名）、拷贝数变异（GISTIC CNV）、DNA 甲基化年龄/差异及 ChIP-seq/bigWig 信号轨迹分析；本库当前以参考配方形式组织，未封装独立可执行方法闭包。
+- [[methods/genomic-epigenomic-landscape|基因组突变、CNV 与表观遗传图谱]] — 涵盖体细胞突变景观（oncoplot / TMB / TiTv / 共现互斥 / COSMIC 突变签名）、拷贝数变异（GISTIC CNV / 单细胞 infercnvpy TotalCNV）、DNA 甲基化年龄/差异及 ChIP-seq/bigWig 信号轨迹分析；已内置原生 Python `infercnvpy` 单细胞拷贝数负荷可执行实现。
 - [[methods/gene-set-scoring|基因集与通路签名打分]] — 按命名基因集给每个细胞打相对签名分数，用于描述状态差异；分数不是通路活性或富集显著性。
 - [[methods/gene-set-enrichment|基因集富集分析]] — 用显式基因列表和背景检验基因集过代表（ORA），GO/KEGG 是资源，GSEA 是另一种策略且本页未实现。
 - [[methods/differential-expression|差异表达分析]] — 在明确对比组之间检验基因表达差异，输出效应量、p 值与阳性比例；细胞级 p 值不等于样本级推断。
@@ -329,7 +341,7 @@
 - [[methods/cell-type-annotation|细胞类型注释]] — 综合参考标签与 marker 集合给细胞分配类型；SingleR 分支在批准公开用例与直接 SingleR 结果一致（非全量 SCP 等价），青光眼 marker 手工注释尚未函数化。
 - [[methods/cell-cell-communication|细胞通讯与配受体网络分析]] — 基于已注释单细胞或空间转录组数据推断细胞亚群间的配体-受体互作概率、信号通路层级强度及发送/接收角色，输出标准配受体互作表与平均表达表；已封装 CellChat 通讯聚合与互作矩阵 R 实现。
 - [[methods/immune-infiltration-tme|肿瘤微环境与免疫浸润评估]] — 基于 Bulk 转录组标准化表达矩阵，采用 CIBERSORT、ssGSEA、MCP-counter、xCell 与 ESTIMATE 等算法估计肿瘤微环境免疫/基质细胞浸润丰度与纯度评分，并与关键基因、分子分型或预后风险关联分析。
-- [[methods/drug-sensitivity-repositioning|药物敏感性预测、CMap 重定位与靶点关联分析]] — 基于临床/分子亚型表达谱与体外细胞系药敏数据（GDSC/CTRP/PRISM）预测患者亚组药物敏感性（IC50/AUC 估计），或基于疾病上下调特征基因对接 Connectivity Map (CMap) 筛选潜在小分子重定位化合物与靶点关联；本库尚未封装独立可执行实现。
+- [[methods/drug-sensitivity-repositioning|药物敏感性预测、CMap 重定位与靶点关联分析]] — 基于临床/分子亚型表达谱与体外细胞系药敏数据（GDSC/CTRP/PRISM）或单细胞药敏特征库（beyondcell PSc）预测亚组与细胞亚群药物敏感性，或对接 Connectivity Map (CMap) 筛选潜在小分子重定位化合物与靶点关联；已内置原生 R `beyondcell` 单细胞药敏评分可执行实现。
 - [[methods/molecular-subtyping-clustering|表达谱无监督聚类、分子分型与降维排序]] — 面向 Bulk 转录组或多组学矩阵执行无监督分层聚类、共识聚类（ConsensusClusterPlus / MOVICS 等分子分型）以及 PCA/PCoA/PERMANOVA(Adonis) 群落与亚型方差解释分析，输出分组效应与通路/主成分得分表；本库尚未封装独立可执行实现。
 - [[methods/set-intersection-and-group-stats|集合交集与通用组间统计分析]] — 提供多集合交集定量（Venn / UpSet）、多变量两两相关性与距离检验、组间分布假设检验（Wilcoxon / Kruskal-Wallis / PERMANOVA）及探索性降维排序（PCA / PCoA）的通用分析规范与模板桥接。
 
@@ -339,6 +351,7 @@
 
 - [[methods/breast-cancer-stromal-tme-workflow|乳腺癌基质单细胞与空转微环境复刻流程]] — 文献《Integration of single-cell and spatial transcriptomics reveals stromal cell features in breast cancer》（Cai et al., npj Precision Oncology 2026）纯生信方法拆解与复刻组合流程（已剔除湿实验 Fig. 3F–H，含正文-附加材料映射、面板覆盖清单与双份代码存档）。
 - [[methods/melanoma-spatial-immunoediting-workflow|原发性黑色素瘤空间蛋白组与微区转录组免疫编辑复刻流程]] — 文献《The Spatial Landscape of Progression and Immunoediting in Primary Melanoma at Single-Cell Resolution》（Nirmal et al., Cancer Discovery 2022, PMC9167783）纯生信分析与 1:1 复刻组合流程（覆盖 Fig. 1–7 + Supp. Fig. S1–S7 共 14 张图 105 条原子面板记录；已剔除全部纯显微/H&E 图与 Fig. S4 及概念图 1A/7I/7J/S2A/S2B）。
+- [[methods/pdac-liver-metastasis-spatiotemporal-workflow|胰腺导管腺癌肝转移起始细胞（LMIC）时空多组学与 SEMA3A-NRP1 轴复刻流程]] — 文献《Integrative spatiotemporal transcriptomics identifies a liver metastasis-related initial cell population associated with the SEMA3A-NRP1 axis in pancreatic ductal adenocarcinoma》（Li et al., JTM 2026, PMC13508459）全原生 R/Python 25 套生信算法包实跑复刻流程（覆盖 Fig. 1–8 + Supp. Fig. S1–S8 共 16 张计算图；剔除概念图 1A/S6A/S6C 与湿实验/IHC 8A–E/8G 及整张 Fig. S9）。
 
 ### ready
 
@@ -487,6 +500,7 @@
 - [[projects/2022-nirmal-melanoma-spatial|原发性黑色素瘤空间进展与免疫编辑多组学解析（Nirmal et al., 2022）]] — Nirmal et al. (Cancer Discovery, 2022, PMC9167783) 原发性黑色素瘤 CyCIF 空间蛋白组 + PickSeq/GeoMx mROI 转录组 + TCGA-SKCM 5 阶段步进走线实录：从 CyCIF 单细胞门控演进图谱、20 μm RCN 空间邻域、边界 PDL1–PD1 免疫互作、空间滞后 TCC 异质性到 S100B 枢纽网络与预后验证（已剔除全部显微图像与 Fig. S4）。
 - [[projects/2026-asthma-lactylation-scrna|哮喘气道上皮与巨噬细胞乳酸化单细胞挖掘]] — 哮喘气道单细胞数据集的乳酸化基因集多算法打分、巨噬细胞高活亚群筛选、拟时序轨迹与细胞通讯验证记录。
 - [[projects/2026-uc-ptm-multiomics|溃疡性结肠炎 20 种翻译后修饰（PTM）多组学挖掘]] — 溃疡性结肠炎（UC）单细胞与 Bulk 队列联合的 20 种 PTM 修饰基因集筛选、101 种机器学习诊断建模与 SHAP 可解释性记录。
+- [[projects/2026-li-pdac-lmic|胰腺导管腺癌肝转移起始细胞（LMIC）与 SEMA3A-NRP1 轴时空多组学解析（Li et al., 2026）]] — Li et al. (Journal of Translational Medicine, 2026, PMC13508459) 胰腺导管腺癌肝转移时空多组学 5 阶段步进走线实录：全流程实跑 25 套原生 R/Python 生信算法包，从 GSE197177 恶性上皮图谱、TSPAN1_MC2/LMIC 转移起始群体、GSM8452857/GSM7498817 Visium 空间生态位、CAF–LMIC SEMA3A–NRP1 通讯轴、YY1 与 scFEA 代谢重编程到 beyondcell 单细胞药敏重定位。
 - [[projects/_template|课题步进记录卡模板]] — 新建科研课题的极简 3 行式步进追踪卡模板，记录每一步所用模版、观察现象与触发的下一步决策方向。
 
 ## 版式

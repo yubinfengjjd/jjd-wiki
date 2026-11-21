@@ -81,6 +81,34 @@
           "preranked_gsea_scoring.py:run_preranked_gsea"
         ]
       }
+    },
+    {
+      "id": "fgsea-msigdb-enrichment",
+      "entry": "code/fgsea_msigdb_enrichment.R",
+      "entry_function": "run_fgsea_msigdb",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/fgsea_msigdb_enrichment.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "fgsea",
+          "msigdbr",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "fgsea",
+        "license": "MIT",
+        "functions": [
+          "fgsea_msigdb_enrichment.R:run_fgsea_msigdb"
+        ]
+      }
     }
   ]
 }

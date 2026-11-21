@@ -21,6 +21,8 @@ keywords:
 - hazard ratio
 favorite: false
 primary_method: survival-prognosis-analysis
+style_tier: default
+journal_style: Standard
 ---
 # 亚组分析森林图
 

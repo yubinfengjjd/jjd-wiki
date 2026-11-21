@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "implementation": "cellphonedb-perm-lr",
+  "method_id": "cell-cell-communication",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:04:20+00:00",
+  "scope": "Real GSE197177 PDAC scRNA slice (140 genes x 90 cells); verified CellPhoneDB-style 100-perm L-R statistical test.",
+  "command": "<PYTHON> -X utf8 example/verify_cellphonedb-perm-lr.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "51b9dcc46f10f8d9ad480380abb7811b5c0980f9562463925a67f24fcf1a2378",
+  "checks": [
+    "tested_dyads=405",
+    "sig_p_lt_0.05=126",
+    "pvals_valid=true"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/cellphonedb_perm_lr.py": "d55a56d4268fa32239468fe1ffe2e75984f104cbba3746e0c1c78aea76e7af56"
+  },
+  "output_sha256": {
+    "cellphonedb_perm_lr.csv": "a507794f54e4d81599d7d8538e95b9e97ae52d7b97a8597f9518adaa8b80a522",
+    "checks.json": "56e77332110afb93fb0fd0a89aefadd545f8fcd9e3d40e7ae757cb6e15be219d"
+  }
+}

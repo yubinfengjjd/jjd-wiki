@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "implementation": "scmalignantfinder-malignant",
+  "method_id": "cell-type-annotation",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:04:26+00:00",
+  "scope": "Real GSE197177 PDAC epithelial slice (110 genes x 74 cells); verified native scMalignantFinder LogisticRegression malignancy classifier.",
+  "command": "<PYTHON> -X utf8 example/verify_scmalignantfinder-malignant.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "238f26f8db116087c990643a751fd4ad627067cb51cfbfa7f50fe4f52f51685d",
+  "checks": [
+    "cells=74",
+    "predictions={'Malignant': 54, 'Normal': 20}",
+    "probs_in_0_1=true"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/scmalignantfinder_malignant.py": "601cb6352eb1e41916be062f0f732450fbf1d99e2a97966cfd5cf48872210b7f"
+  },
+  "output_sha256": {
+    "checks.json": "e58d3282e079fe385025e1d46c6834ed83984e0e3d37647cc50c68ab5496b9a0",
+    "scmalignantfinder_predictions.csv": "91e93ab34320a361d6bc29417841894aa5e1609f435c7cd12adf9a4609c946f1"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation": "gsva-bulk-scoring",
+  "method_id": "gene-set-scoring",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:05:23+00:00",
+  "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples); verified native GSVA gsvaParam+gsva enrichment scoring.",
+  "command": "<RSCRIPT> --vanilla example/verify_gsva-bulk-scoring.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "632a9e11309817a887f61685640bb02f5dcbbc37930f044fe967866239e35548",
+  "checks": [
+    "samples=48, signatures=3",
+    "all_scores_finite=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/gsva_bulk_scoring.R": "bf96d89b3039ae8ee447b210f8176d7cd25ca7a414b768b4a1c3952c71b49928"
+  },
+  "output_sha256": {
+    "checks.json": "863733a1aff9f6579a126b441d587348dab7871387139480ea62436836e76a8d",
+    "gsva_bulk_scores.csv": "92b06fe53bda138c8883e77b505b4232097c27cf4be20c43804f6587764cd365"
+  }
+}

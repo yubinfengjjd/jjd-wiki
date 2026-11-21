@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "drug-sensitivity-repositioning",
+  "implementations": [
+    {
+      "id": "beyondcell-scrna-drug",
+      "entry": "code/beyondcell_scrna_drug.R",
+      "entry_function": "run_beyondcell_drug",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/beyondcell_scrna_drug.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "beyondcell",
+          "utils"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "beyondcell",
+        "license": "GPL-3",
+        "functions": [
+          "beyondcell_scrna_drug.R:run_beyondcell_drug"
+        ]
+      }
+    }
+  ]
+}

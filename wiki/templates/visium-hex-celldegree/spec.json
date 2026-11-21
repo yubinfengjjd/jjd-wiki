@@ -1,0 +1,37 @@
+{
+  "entry": "code/render.py",
+  "language": "python",
+  "panel": "code/panel.py",
+  "tables": {
+    "spots": {
+      "interface": "",
+      "filename": "visium_celldegree_6nn.csv",
+      "description": "Visium 切片 spot 坐标与 6-NN 异型邻域连接度（0–6 离散整数）表",
+      "required": true,
+      "columns": {
+        "spot_id": {
+          "type": "str",
+          "description": "Spot 条形码",
+          "required": false
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "PDAC Liver Met (GSM8452857) · 6-NN Spatial CellDegree",
+    "hex_size": 32.0,
+    "dpi": 300,
+    "width_in": 5.8,
+    "height_in": 5.0
+  },
+  "parameters": {
+    "hex_size": {
+      "type": "number",
+      "label": "六边形 spot 尺寸",
+      "default": 32.0,
+      "min": 10.0,
+      "max": 80.0,
+      "step": 2.0
+    }
+  }
+}

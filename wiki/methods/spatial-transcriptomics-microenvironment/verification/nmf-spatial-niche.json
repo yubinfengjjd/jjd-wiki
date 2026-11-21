@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "implementation": "nmf-spatial-niche",
+  "method_id": "spatial-transcriptomics-microenvironment",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:06:19+00:00",
+  "scope": "Real GSM8452857 PDAC Visium RCTD slice (180 spots x 15 cell types); verified native RcppML::nmf k=6 spatial niche decomposition.",
+  "command": "<RSCRIPT> --vanilla example/verify_nmf-spatial-niche.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "f679532c90f9e413d8ae78ba3e60714a52b6dea14fc6e284f98f794011e83e79",
+  "checks": [
+    "cell_types=15, factors=6",
+    "nonnegative_normalized=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/nmf_spatial_niche.R": "d14c47356f644ecd84a52df0adbb4cfcee83207adaaedc43b4d0322183c660a3"
+  },
+  "output_sha256": {
+    "checks.json": "f61cd599e5a0c11f38aa64d3f898f3d61a492d2b8ebbb48bd79624f047ff4df2",
+    "nmf_celltype_factors.csv": "76286a1dd6c225562b8a0f369ced18f88618d905f5240370198c37a65a2c2ca1",
+    "nmf_spot_factors.csv": "81cb925efeca5f1674046ec2404475dc6d52c4eefc1a492c595125a19b9f2071"
+  }
+}

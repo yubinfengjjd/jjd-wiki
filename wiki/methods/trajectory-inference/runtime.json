@@ -244,6 +244,88 @@
       "evidence": {
         "portability": "verification/scp-monocle3-portability.json"
       }
+    },
+    {
+      "id": "cytotrace2-potency",
+      "entry": "code/cytotrace2_potency.R",
+      "entry_function": "run_cytotrace2_potency",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/cytotrace2_potency.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "CytoTRACE2"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "CytoTRACE2",
+        "license": "Non-Commercial",
+        "functions": [
+          "cytotrace2_potency.R:run_cytotrace2_potency"
+        ]
+      }
+    },
+    {
+      "id": "destiny-diffusionmap",
+      "entry": "code/destiny_diffusionmap.R",
+      "entry_function": "run_destiny_diffusionmap",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/destiny_diffusionmap.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "destiny",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "destiny",
+        "license": "GPL-3",
+        "functions": [
+          "destiny_diffusionmap.R:run_destiny_diffusionmap"
+        ]
+      }
+    },
+    {
+      "id": "sctour-vae-ode",
+      "entry": "code/sctour_vae_ode.py",
+      "entry_function": "run_sctour_vae_ode",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/sctour_vae_ode.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "sctour",
+          "torch",
+          "scanpy",
+          "anndata"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "sctour",
+        "license": "MIT",
+        "functions": [
+          "sctour_vae_ode.py:run_sctour_vae_ode"
+        ]
+      }
     }
   ]
 }

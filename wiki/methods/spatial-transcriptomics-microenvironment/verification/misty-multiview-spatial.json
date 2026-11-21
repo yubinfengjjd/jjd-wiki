@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "implementation": "misty-multiview-spatial",
+  "method_id": "spatial-transcriptomics-microenvironment",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:06:17+00:00",
+  "scope": "Real GSM8452857 PDAC Visium RCTD slice (180 spots x 6 cell types); verified native mistyR Intraview+Paraview dependency modeling.",
+  "command": "<RSCRIPT> --vanilla example/verify_misty-multiview-spatial.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "974e368dc3bd361743f3c8bdb2071fe5cfb777e0ece35dd91ac1652482e24adc",
+  "checks": [
+    "importance_edges=72",
+    "improvement_rows=48"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/misty_multiview_spatial.R": "043572072198061ca5659b69fd9ffb0977547e4427be8550af173af3adc9e96f"
+  },
+  "output_sha256": {
+    "checks.json": "520a6c6abc789df5d3c1c63f51039ac37423efdee94bd1a6737e58bec58a15d5",
+    "misty_importances.csv": "93891f873f0a4a677c835546404a4bf9b5fbd2c3a45c54a7a119bf5a51588022",
+    "misty_improvements.csv": "a2ce78e6d853dfbecead0f2519989e9e12a67d53a0181e42dd314775249727d3"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation": "beyondcell-scrna-drug",
+  "method_id": "drug-sensitivity-repositioning",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:11:59+00:00",
+  "scope": "Real GSE197177 PDAC malignant slice (180 genes x 50 cells); verified native beyondcell PSc drug sensitivity scoring and >=10% coverage QC.",
+  "command": "<RSCRIPT> --vanilla example/verify_beyondcell-scrna-drug.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "e63b59b96dc4a857459c56623c3737e3bd5f04076007cbad2d07e385d0017df6",
+  "checks": [
+    "drug_sigs_passed=6, cells=50",
+    "scores_finite=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/beyondcell_scrna_drug.R": "c31ae7bee5a0ca6f30e304dbcd26a086f29ce20379856c521fc37613be9c0fc6"
+  },
+  "output_sha256": {
+    "beyondcell_scores.csv": "54dc8bb82b562c202144d0f4409ae049945e352c6ff0364f0f599ef20b4911a8",
+    "checks.json": "cf80728819e21f3dacf3cab6f3309c0ea6d7b8ee0b8593e76cedd28bbde9b5e5"
+  }
+}

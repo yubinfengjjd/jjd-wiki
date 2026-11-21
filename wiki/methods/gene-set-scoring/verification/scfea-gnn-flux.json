@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "implementation": "scfea-gnn-flux",
+  "method_id": "gene-set-scoring",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:05:32+00:00",
+  "scope": "Real GSE197177 PDAC epithelial slice (140 genes x 74 cells); verified PyTorch scFEA-style stoichiometric flux & balance inference.",
+  "command": "<PYTHON> -X utf8 example/verify_scfea-gnn-flux.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "893660bf43ac86847657f94281083b8ea5e536875173066dda95f71c042ebe66",
+  "checks": [
+    "cells=74, modules=10",
+    "flux_nonnegative_finite=true",
+    "balance_finite=true"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/scfea_gnn_flux.py": "0680e84279e86164dd1f61461395b36e5eae254199575d122162626252f5bc30"
+  },
+  "output_sha256": {
+    "checks.json": "657d7fa63621c17ecd25fd9c45843f811fc8b3d8efebec1752a5ec6cccb18869",
+    "scfea_balance.csv": "3029977be019ebfecce878d002535bc31804ab70f68eceda863e344473225610",
+    "scfea_flux.csv": "ec98548ebd15810b8b917ca7e56f08a6f996b6dd00cb9f54091a7bad59b85c3d"
+  }
+}

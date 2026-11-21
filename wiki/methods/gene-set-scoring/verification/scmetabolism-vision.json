@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "implementation": "scmetabolism-vision",
+  "method_id": "gene-set-scoring",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:05:35+00:00",
+  "scope": "Real GSE197177 PDAC epithelial slice (140 genes x 74 cells); verified native scMetabolism KEGG GMT + VISION signature scoring.",
+  "command": "<RSCRIPT> --vanilla example/verify_scmetabolism-vision.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "b8ff32a54667dcf640f391d37ad188bdf4bee5871f87a3938e91e29df5681cd9",
+  "checks": [
+    "cells=74, kegg_pathways=12",
+    "all_scores_finite=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/scmetabolism_vision.R": "b25cf0710c9cb53da941781ba9bd67e19cffcccb154129aa3ecaa8559a409299"
+  },
+  "output_sha256": {
+    "checks.json": "444e623c04e7591194a6418ca131f91e0538c42a6c10dc2e95ebd1e3c5c762a7",
+    "scmetabolism_kegg_scores.csv": "061c52848da076eb4c01711cd2124481b803515ff5dd80af5b7da8362de498ea"
+  }
+}

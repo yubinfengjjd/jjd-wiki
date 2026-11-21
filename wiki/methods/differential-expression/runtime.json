@@ -74,6 +74,33 @@
           "deseq2_mrseq_de.R:run_deseq2_mrseq_de"
         ]
       }
+    },
+    {
+      "id": "limma-bulk-de",
+      "entry": "code/limma_bulk_de.R",
+      "entry_function": "run_limma_bulk_de",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/limma_bulk_de.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "limma",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "limma",
+        "license": "GPL-2",
+        "functions": [
+          "limma_bulk_de.R:run_limma_bulk_de"
+        ]
+      }
     }
   ]
 }

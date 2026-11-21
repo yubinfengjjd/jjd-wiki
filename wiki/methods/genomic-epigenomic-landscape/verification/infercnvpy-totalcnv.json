@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "implementation": "infercnvpy-totalcnv",
+  "method_id": "genomic-epigenomic-landscape",
+  "state": "passed",
+  "verified_at": "2026-11-21T23:05:42+00:00",
+  "scope": "Real GSE197177 PDAC scRNA slice (110 genes x 90 cells); verified native infercnvpy chromosomal CNV + Plasma diploid ref TotalCNV burden.",
+  "command": "<PYTHON> -X utf8 example/verify_infercnvpy-totalcnv.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "717bbfe9c1961c5785ceb2e26f58b6de468ab5623ff143ffd1becbc2f9c4eaae",
+  "checks": [
+    "cells=90",
+    "median_totalcnv=4.0",
+    "all_finite=true"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/infercnvpy_totalcnv.py": "0e6786516c5292d913a33b8f262b6f3377908788ac9b1eb68502c59a746204ab"
+  },
+  "output_sha256": {
+    "checks.json": "27d231a392760f0a5d3ba35f24010895cc1208021164971c0fa2a88ef3fb2b7d",
+    "infercnvpy_totalcnv.csv": "34dd9000cd7e0c70e2c0054b6a17967ecebe73fe286e7a911c7cb370e5d631e8"
+  }
+}
