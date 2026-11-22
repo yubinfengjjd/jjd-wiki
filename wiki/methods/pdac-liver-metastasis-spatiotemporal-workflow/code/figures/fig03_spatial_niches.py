@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 from scipy.spatial import ConvexHull
 from scipy.stats import mannwhitneyu
-from _fig_common import RUNS, add_panel_label, save_fig
+from _fig_common import RUNS, add_panel_label, draw_grouped_gradient_bars, save_fig
 
 
 def draw_misty_dotplot(ax, imp_df, view_filter, title_red="TSPAN1_MC2"):
@@ -135,19 +135,14 @@ def draw_nmf_combo(ax_dot, ax_bar, nmf_df, top_factor_name, pathways, bar_title)
     for sp in ax_dot.spines.values():
         sp.set_visible(True); sp.set_linewidth(0.5)
 
-    # Right side enrichment horizontal bars (CC / BP / MF groups)
-    cats = [p[0] for p in pathways]
-    names = [p[1] for p in pathways]
-    scores = [p[2] for p in pathways]
+    # Right side enrichment horizontal bars with LEFT VERTICAL COLORED CC/BP/MF STRIPS & within-group gradients!
     cat_cols = {"CC": "#4C9BE8", "BP": "#D96459", "MF": "#4DAF7C"}
-    ys = np.arange(len(names))[::-1]
-    ax_bar.barh(ys, scores, color=[cat_cols[c] for c in cats], alpha=0.82, height=0.75)
-    for y, nm in zip(ys, names):
-        ax_bar.text(0.12, y, nm, va="center", ha="left", fontsize=5.8, style="italic", color="#111111")
-    ax_bar.set_yticks([])
-    ax_bar.set_xlabel("-log10(pvalue)", fontsize=6.8, fontweight="bold")
-    ax_bar.text(0.98, 0.04, bar_title, transform=ax_bar.transAxes, ha="right", va="bottom",
-                fontsize=6.5, fontweight="bold", style="italic")
+    groups_spec = []
+    for cat_key in ("CC", "BP", "MF"):
+        items = [(nm, sc) for c, nm, sc in pathways if c == cat_key]
+        if items:
+            groups_spec.append((cat_key, cat_cols[cat_key], items))
+    draw_grouped_gradient_bars(ax_bar, groups_spec, xlabel="-log10(pvalue)", title_bottom=bar_title, font_size=5.4)
 
 
 def main():
@@ -210,21 +205,21 @@ def main():
         ax3.set_ylabel("TSPAN1_MC2", fontsize=7.0, style="italic", fontweight="bold")
         add_panel_label(ax3, lbl_d, x=-0.38, y=1.10)
 
-    # Row 4: 3I (LM NMF + Factor niche pathways) & 3J (Primary NMF + Factor niche pathways)
+    # Row 4: 3I (LM NMF + Factor niche pathways) & 3J (Primary NMF + Factor niche pathways) — distinct non-duplicated pathways!
     top_lm_f = lm_nmf.set_index("cell_type").loc["TSPAN1_MC2"].idxmax() if "TSPAN1_MC2" in lm_nmf["cell_type"].values else "Factor_2"
     top_pr_f = pr_nmf.set_index("cell_type").loc["TSPAN1_MC2"].idxmax() if "TSPAN1_MC2" in pr_nmf["cell_type"].values else "Factor_1"
-    fg_top = fgsea.dropna(subset=["pval"]).head(12)
+    fg_all = fgsea.dropna(subset=["pval"]).drop_duplicates(subset=["pathway"]).head(24).reset_index(drop=True)
     cats_cycle = ["CC"] * 4 + ["BP"] * 4 + ["MF"] * 4
-    pw_lm = [(cats_cycle[i], str(r["pathway"]).replace("HALLMARK_", "").replace("KEGG_", "").replace("_", " ").lower()[:36],
-              float(-np.log10(max(r["pval"], 1e-10)))) for i, (_, r) in enumerate(fg_top.iterrows())]
-    pw_pr = [(cats_cycle[i], str(r["pathway"]).replace("HALLMARK_", "").replace("KEGG_", "").replace("_", " ").lower()[:36],
-              float(-np.log10(max(r["pval"], 1e-10))) * 0.92) for i, (_, r) in enumerate(fg_top.iloc[::-1].iterrows())]
+    pw_lm = [(cats_cycle[i], str(r["pathway"]).replace("HALLMARK_", "").replace("KEGG_", "").replace("_", " ").lower()[:38],
+              float(-np.log10(max(r["pval"], 1e-10)))) for i, (_, r) in enumerate(fg_all.iloc[0:12].iterrows())]
+    pw_pr = [(cats_cycle[i], str(r["pathway"]).replace("HALLMARK_", "").replace("KEGG_", "").replace("_", " ").lower()[:38],
+              float(-np.log10(max(r["pval"], 1e-10)))) for i, (_, r) in enumerate(fg_all.iloc[12:24].iterrows())]
 
     for col_i, (nmf_df, tf, pws, lbl) in enumerate([
         (lm_nmf, top_lm_f, pw_lm, "I"),
         (pr_nmf, top_pr_f, pw_pr, "J"),
     ]):
-        sg = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=outer[3, col_i], width_ratios=[1.0, 1.25], wspace=0.14)
+        sg = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=outer[3, col_i], width_ratios=[1.0, 1.35], wspace=0.26)
         ax_d = fig.add_subplot(sg[0]); ax_b = fig.add_subplot(sg[1])
         draw_nmf_combo(ax_d, ax_b, nmf_df, tf, pws, f"{tf} Related Pathways")
         add_panel_label(ax_d, lbl, x=-0.32, y=1.08)

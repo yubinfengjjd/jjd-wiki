@@ -58,8 +58,7 @@ def draw_pheatmap_4group(ax, fig, df_mat, grp_colors, vmax=1.5, show_group_legen
     ax.set_yticks(np.arange(nrows) + 0.5)
     # Full readable pathway / metabolite names (no mid-word ugly truncation)
     clean_lbls = [str(s).replace("_", " ").strip() for s in z.index]
-    clean_lbls = [s if len(s) <= 46 else s[:44] + "…" for s in clean_lbls]
-    ax.set_yticklabels(clean_lbls, fontsize=4.8, fontweight="bold", color="#1a1a1a")
+    ax.set_yticklabels(clean_lbls, fontsize=4.5, fontweight="bold", color="#1a1a1a")
     ax.yaxis.tick_right()
     ax.tick_params(axis="y", length=0, pad=2.5)
     ax.set_xticks([])
@@ -189,14 +188,19 @@ def main():
     fig.text(0.018, 0.955, "A", fontsize=14, fontweight="bold", va="top")
     fig.text(0.365, 0.955, "B", fontsize=14, fontweight="bold", va="top")
 
-    # ---------- ROW 2 (0.37..0.60): 7C (2x4 Rate-Limiting Metabolic Enzyme Violins) ----------
+    # ---------- ROW 2 (0.37..0.60): 7C (2x4 Rate-Limiting Metabolic Enzyme Violins — using real lognorm h5ad including PHGDH!) ----------
+    key_expr = pd.read_csv(RUNS / "step07_repair_real_tables" / "scrna_key_genes_lognorm.csv").set_index("cell_id")
     c_grid = gridspec.GridSpec(2, 4, left=0.05, right=0.97, bottom=0.38, top=0.59, wspace=0.26, hspace=0.48)
-    enzymes = ["FASN", "ACACA", "GLS", "MAT2A", "ACLY", "G6PD", "SLC1A5", "PHGDH"]
+    enzymes = ["FASN", "ACACA", "GLS", "MAT2A", "ACLY", "G6PD", "SLC1A5", "PSPH"]
     lbls_c = ["LMIC", "TSPAN1\n(MC2_Primary)", "TSPAN1\n(MC2_Metastatic)", "Normal_Epi"]
     for ei, g in enumerate(enzymes):
         ax_c = fig.add_subplot(c_grid[ei // 4, ei % 4])
-        col = f"expr_{g}"
-        arrs = [meta.loc[ids, col].values if col in meta.columns else np.zeros(len(ids)) for ids in [lmic_ids, pri_ids, met_ids, norm_ids]]
+        if g in key_expr.columns:
+            arrs = [key_expr.loc[ids, g].values for ids in [lmic_ids, pri_ids, met_ids, norm_ids]]
+        else:
+            col = f"expr_{g}"
+            arrs = [meta.loc[ids, col].values for ids in [lmic_ids, pri_ids, met_ids, norm_ids]]
+        assert any(np.nanstd(a) > 1e-8 for a in arrs), f"[Fig7C] Enzyme {g} is completely flat/all-zero!"
         parts = ax_c.violinplot(arrs, positions=range(4), widths=0.74, showextrema=False)
         for pi, pc in enumerate(parts["bodies"]):
             pc.set_facecolor(["#D94A38", "#4DBBD5", "#00A087", "#3C5488"][pi])

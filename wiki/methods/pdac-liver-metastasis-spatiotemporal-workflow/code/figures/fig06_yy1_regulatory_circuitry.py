@@ -51,6 +51,13 @@ def draw_radial_hub(ax, corrs_dict, title, center_label="NRP1"):
     ax.scatter(0, 0, s=310, color="#D96459", edgecolor="white", lw=1.0, zorder=4)
     ax.text(0, -0.22, center_label, ha="center", va="top", fontsize=7.0, fontweight="bold", style="italic")
     ax.text(1.30, 1.20, title, ha="right", va="top", fontsize=7.5, fontweight="bold", style="italic")
+    # Compact Strength (|r|) & Correlation legend
+    leg_h = [
+        plt.Line2D([0], [0], color="#D94A38", lw=1.0, label="|r|=0.2 (+)"),
+        plt.Line2D([0], [0], color="#D94A38", lw=3.0, label="|r|=0.6 (+)"),
+        plt.Line2D([0], [0], color="#7F8C8D", lw=1.6, label="Negative (-)"),
+    ]
+    ax.legend(handles=leg_h, loc="lower right", bbox_to_anchor=(1.08, -0.06), frameon=False, fontsize=4.6, handlelength=1.2)
 
 
 def main():
@@ -78,8 +85,8 @@ def main():
         vals = -np.log10(np.maximum(d_rev["pval"].values, 1e-10))
         ax_a.barh(range(len(d_rev)), vals, color="#F3B2B5", height=0.72)
         for yi, p in enumerate(d_rev["pathway"].values):
-            lbl = str(p).replace("KEGG_", "").replace("HALLMARK_", "").replace("_", " ").title()[:32]
-            ax_a.text(0.08, yi, lbl, va="center", ha="left", fontsize=5.8, style="italic", color="#111111")
+            lbl = str(p).replace("KEGG_", "").replace("HALLMARK_", "").replace("_", " ").title()
+            ax_a.text(0.08, yi, lbl, va="center", ha="left", fontsize=5.1, style="italic", color="#111111")
         ax_a.set_yticks([])
         ax_a.set_xlabel("-log10(pvalue)", fontsize=6.8, fontweight="bold")
         if ai == 0:

@@ -209,6 +209,222 @@ def p_to_stars(p: float) -> str:
     return "ns"
 
 
+def assert_heatmap_nonzero_variance(mat, row_names, panel_name: str, min_std: float = 1e-6):
+    """Hard gate: forbid zero-variance / all-zero dead color bands in any heatmap."""
+    arr = np.asarray(mat, dtype=float)
+    stds = np.nanstd(arr, axis=1)
+    bad = [str(row_names[i]) for i, s in enumerate(stds) if (not np.isfinite(s)) or s <= min_std]
+    if bad:
+        raise ValueError(f"[{panel_name}] Heatmap dead-band gate FAILED: zero-variance rows={bad}")
+
+
+def assert_series_distinct(arr_a, arr_b, panel_name: str):
+    """Hard gate: forbid duplicating identical series across two supposedly distinct comparison panels."""
+    a = np.asarray(arr_a, dtype=float)
+    b = np.asarray(arr_b, dtype=float)
+    if a.shape == b.shape and np.allclose(a, b, rtol=1e-5, atol=1e-6, equal_nan=True):
+        raise ValueError(f"[{panel_name}] Duplicate-series gate FAILED: two comparison panels received identical data")
+
+
+def draw_grouped_gradient_bars(ax, groups_spec, xlabel="-log10(p.adjust)", title_bottom=None, font_size=5.6):
+    """
+    Exact 1:1 horizontal barplot matching Fig 2J & Fig 3I/3J:
+      - Left vertical colored group strips with rotated white/bold group labels
+      - Within-group descending bars shaded from saturated (top) to light tint (bottom)
+      - Full pathway names left-aligned starting cleanly at x=0 inside/across the bars
+    groups_spec: list of (group_name, base_hex, [(label, score), ...]) ordered TOP -> BOTTOM.
+    """
+    from matplotlib.colors import to_rgb
+    rows = []
+    spans = []
+    cur = 0
+    for gname, ghex, items in groups_spec:
+        items_sorted = sorted(items, key=lambda kv: kv[1], reverse=True)
+        n = len(items_sorted)
+        if n == 0:
+            continue
+        rgb = np.array(to_rgb(ghex))
+        for k, (lbl, val) in enumerate(items_sorted):
+            # Dark -> light lightness gradient within group
+            t = 0.0 if n == 1 else (k / max(n - 1, 1)) * 0.58
+            col = rgb * (1.0 - t) + np.ones(3) * t
+            rows.append((lbl, float(val), tuple(col)))
+        spans.append((cur, cur + n - 1, gname, ghex))
+        cur += n + 0.45  # small clean gap between groups
+
+    # Compute y positions (top at y=0, inverted)
+    y_coords = []
+    y_ptr = 0.0
+    span_ys = []
+    idx = 0
+    for _, _, gname, ghex in spans:
+        # find count
+        pass
+    # Cleaner single pass for exact y coords with inter-group gaps
+    y_coords, labels, scores, colors, span_ys = [], [], [], [], []
+    y_ptr = 0.0
+    for gname, ghex, items in groups_spec:
+        items_sorted = sorted(items, key=lambda kv: kv[1], reverse=True)
+        n = len(items_sorted)
+        if n == 0:
+            continue
+        rgb = np.array(to_rgb(ghex))
+        y_start = y_ptr
+        for k, (lbl, val) in enumerate(items_sorted):
+            t = 0.0 if n == 1 else (k / max(n - 1, 1)) * 0.58
+            col = tuple(rgb * (1.0 - t) + np.ones(3) * t)
+            y_coords.append(y_ptr)
+            labels.append(lbl)
+            scores.append(float(val))
+            colors.append(col)
+            y_ptr += 1.0
+        span_ys.append((y_start - 0.38, y_ptr - 0.62, gname, ghex))
+        y_ptr += 0.55
+
+    max_v = max(scores) if scores else 1.0
+    ax.barh(y_coords, scores, color=colors, height=0.78, edgecolor="none")
+    for y, lbl in zip(y_coords, labels):
+        ax.text(max_v * 0.025, y, lbl, va="center", ha="left", fontsize=font_size, color="#111111", fontweight="medium")
+    # Left vertical colored group strips
+    strip_w = max_v * 0.11
+    for y0, y1, gname, ghex in span_ys:
+        rect = mpatches.FancyBboxPatch(
+            (-strip_w * 1.15, y0), strip_w * 0.92, y1 - y0,
+            boxstyle="round,pad=0.02,rounding_size=0.06",
+            facecolor=ghex, edgecolor="none", clip_on=False,
+        )
+        ax.add_patch(rect)
+        ax.text(-strip_w * 0.69, 0.5 * (y0 + y1), gname, ha="center", va="center",
+                rotation=90, fontsize=font_size * 0.92, fontweight="bold", color="white", clip_on=False)
+
+    ax.invert_yaxis()
+    ax.set_xlim(0, max_v * 1.16)
+    ax.set_ylim(y_ptr - 0.1, -0.75)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.set_xlabel(xlabel, fontsize=7.0, fontweight="bold")
+    ax.tick_params(axis="x", labelsize=6.0)
+    if title_bottom:
+        ax.text(0.98, 0.02, title_bottom, transform=ax.transAxes, ha="right", va="bottom",
+                fontsize=6.4, fontweight="bold", style="italic")
+
+
+def draw_seq_motif_logo(ax, ppm_dict, title="Motif Logo for MA0095.2 YY1"):
+    """True proportional stacked-letter Sequence Motif Logo (ggseqlogo/logomaker style) via vector TextPath."""
+    from matplotlib.textpath import TextPath
+    from matplotlib.transforms import Affine2D
+    from matplotlib.patches import PathPatch
+    from matplotlib.font_manager import FontProperties
+
+    bases = ["A", "C", "G", "T"]
+    cols = {"A": "#E66155", "C": "#4C8AC6", "G": "#F2B632", "T": "#4DAF7C"}
+    fp = FontProperties(family="DejaVu Sans", weight="bold")
+    n_pos = len(ppm_dict["A"])
+    for pos in range(n_pos):
+        probs = np.array([ppm_dict[b][pos] for b in bases], dtype=float)
+        probs = probs / np.maximum(probs.sum(), 1e-12)
+        entropy = -np.sum(np.where(probs > 0, probs * np.log2(np.maximum(probs, 1e-12)), 0.0))
+        ic = max(0.0, 2.0 - entropy)
+        heights = probs * ic
+        order = np.argsort(heights)  # shortest at bottom, tallest at top
+        y_base = 0.0
+        for idx in order:
+            h = float(heights[idx])
+            if h < 0.03:
+                continue
+            b = bases[idx]
+            tp = TextPath((0, 0), b, size=1.0, prop=fp)
+            bb = tp.get_extents()
+            sx = 0.86 / max(bb.width, 1e-6)
+            sy = h / max(bb.height, 1e-6)
+            tr = (Affine2D()
+                  .translate(-bb.x0, -bb.y0)
+                  .scale(sx, sy)
+                  .translate(pos + 1 - 0.43, y_base))
+            ax.add_patch(PathPatch(tr.transform_path(tp), facecolor=cols[b], edgecolor="none", lw=0))
+            y_base += h
+    ax.set_xlim(0.35, n_pos + 0.65)
+    ax.set_ylim(0, 2.08)
+    ax.set_xticks(range(1, n_pos + 1))
+    ax.set_xlabel("Position", fontsize=7.5, style="italic", fontweight="bold")
+    ax.set_ylabel("Bits", fontsize=7.5, style="italic", fontweight="bold")
+    ax.set_title(title, fontsize=8.8, fontweight="bold")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+
+def draw_chord_diagram(ax, edges, node_colors, title="SEMA3A-NRP1"):
+    """True circular CellChat-style Chord Diagram with outer sector arcs & quadratic Bezier ribbons."""
+    from matplotlib.path import Path as MplPath
+    from matplotlib.patches import PathPatch, Wedge
+
+    nodes = list(dict.fromkeys([u for u, v, w in edges] + [v for u, v, w in edges]))
+    if not nodes:
+        ax.axis("off")
+        return
+    # Total degree per node for sector arc width
+    deg = {n: 0.0 for n in nodes}
+    for u, v, w in edges:
+        deg[u] += w
+        deg[v] += w
+    tot = sum(deg.values()) + 1e-9
+    gap_deg = 4.5
+    avail_deg = 360.0 - gap_deg * len(nodes)
+    sectors = {}
+    cur = 90.0
+    for n in nodes:
+        span = max(8.0, avail_deg * (deg[n] / tot))
+        sectors[n] = (cur, cur + span)
+        cur += span + gap_deg
+    # Normalize back into 360
+    scale = (360.0 - gap_deg * len(nodes)) / sum(s[1] - s[0] for s in sectors.values())
+    cur = 90.0
+    for n in nodes:
+        span = (sectors[n][1] - sectors[n][0]) * scale
+        sectors[n] = (cur, cur + span)
+        cur += span + gap_deg
+
+    # Draw outer sector wedges + radial labels
+    for i, n in enumerate(nodes):
+        a0, a1 = sectors[n]
+        col = node_colors.get(n, plt.cm.tab20(i % 20))
+        ax.add_patch(Wedge((0, 0), 1.0, a0, a1, width=0.075, facecolor=col, edgecolor="white", lw=0.6))
+        mid = np.deg2rad(0.5 * (a0 + a1))
+        lx, ly = 1.13 * np.cos(mid), 1.13 * np.sin(mid)
+        rot = np.rad2deg(mid)
+        if 90 < (rot % 360) < 270:
+            rot += 180
+        ax.text(lx, ly, n, ha="center", va="center", rotation=rot, fontsize=5.8, fontweight="bold")
+
+    # Track consumed angle along each sector for non-overlapping ribbons
+    cursor = {n: sectors[n][0] for n in nodes}
+    for u, v, w in sorted(edges, key=lambda x: -x[2]):
+        su = (sectors[u][1] - sectors[u][0]) * (w / max(deg[u], 1e-9))
+        sv = (sectors[v][1] - sectors[v][0]) * (w / max(deg[v], 1e-9))
+        u0, u1 = cursor[u], cursor[u] + su
+        v0, v1 = cursor[v], cursor[v] + sv
+        cursor[u] = u1
+        cursor[v] = v1
+        r = 0.915
+        p0 = (r * np.cos(np.deg2rad(u0)), r * np.sin(np.deg2rad(u0)))
+        p1 = (r * np.cos(np.deg2rad(u1)), r * np.sin(np.deg2rad(u1)))
+        q0 = (r * np.cos(np.deg2rad(v0)), r * np.sin(np.deg2rad(v0)))
+        q1 = (r * np.cos(np.deg2rad(v1)), r * np.sin(np.deg2rad(v1)))
+        # Arc along source sector -> bezier through center -> arc along target sector -> bezier back
+        verts = [p0, p1, (0.0, 0.0), q0, q1, (0.0, 0.0), p0]
+        codes = [MplPath.MOVETO, MplPath.LINETO, MplPath.CURVE3, MplPath.CURVE3, MplPath.LINETO, MplPath.CURVE3, MplPath.CURVE3]
+        col = node_colors.get(u, "#D94A38")
+        ax.add_patch(PathPatch(MplPath(verts, codes), facecolor=col, edgecolor=col, alpha=0.58, lw=0.4))
+
+    ax.set_xlim(-1.38, 1.38)
+    ax.set_ylim(-1.38, 1.38)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title(title, fontsize=8.0, fontweight="bold", style="italic")
+
+
 def save_fig(fig, stem: str, is_panel: bool = False):
     out_dir = OUT_PANELS if is_panel else OUT_FIGS
     png_p = out_dir / f"{stem}.png"

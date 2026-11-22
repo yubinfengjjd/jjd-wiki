@@ -1839,3 +1839,5 @@
 ## [2026-11-22 02:04 UTC] Sync method library with Paper 3 algorithms (VECTOR/scTour velocity, summaries & keywords)
 
 ## [2026-11-22 02:35 UTC] Sync 5 method dependencies with runtime.json and harden 1:1 visual/data-integrity rules in AGENTS.md
+
+## [2026-11-22 03:00 UTC] Upgrade Paper 3 figures (Fig 2-7, FigS3-S8) to 1:1 visual & data-integrity standard
