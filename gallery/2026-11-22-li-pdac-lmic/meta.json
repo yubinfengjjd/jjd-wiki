@@ -1,0 +1,428 @@
+{
+  "slug": "2026-11-22-li-pdac-lmic",
+  "paper_id": "2026-li-pdac-lmic",
+  "pmcid": "PMC13508459",
+  "pmid": "42304476",
+  "doi": "10.1186/s12967-026-08451-0",
+  "journal": "Journal of Translational Medicine",
+  "year": 2026,
+  "license": "CC-BY-NC-ND-4.0",
+  "upstream_repo": "https://github.com/changwn/scFEA",
+  "local_workspace": "<sources_root>/papers/2026-li-pdac-lmic/",
+  "workflow_id": "pdac-liver-metastasis-spatiotemporal-workflow",
+  "excluded_schematic": [
+    "Fig. 1A",
+    "Supp. Fig. 6A",
+    "Supp. Fig. 6C"
+  ],
+  "excluded_wet_lab": [
+    "Fig. 8A",
+    "Fig. 8B",
+    "Fig. 8C",
+    "Fig. 8D",
+    "Fig. 8E",
+    "Fig. 8G",
+    "Supp. Fig. 9 (entire figure: S9A, S9B, 100% wet-lab wound healing & Transwell microscopy)"
+  ],
+  "figures": [
+    {
+      "slug": "fig01",
+      "label": "Fig. 1 (B–K; 1A schematic excluded)",
+      "caption": "Single-cell transcriptomic landscape of primary PDAC and paired liver metastasis",
+      "panels": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K"
+      ],
+      "replica": "figures/fig01_replica.png",
+      "side_by_side": "figures/fig01_side_by_side.png",
+      "replica_px": [
+        2711,
+        3001
+      ],
+      "side_by_side_px": [
+        2135,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "fig02",
+      "label": "Fig. 2",
+      "caption": "High-resolution sub-clustering of malignant cells (TSPAN1_MC2), VECTOR/CytoTRACE2 potency, and TCGA-PAAD prognosis",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K"
+      ],
+      "replica": "figures/fig02_replica.png",
+      "side_by_side": "figures/fig02_side_by_side.png",
+      "replica_px": [
+        2499,
+        2671
+      ],
+      "side_by_side_px": [
+        2234,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "fig03",
+      "label": "Fig. 3",
+      "caption": "Spatial transcriptomics (RCTD, MISTy, 6-NN CellDegree, and NMF niches) of TSPAN1_MC2 in Liver Met vs Primary PDAC",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "replica": "figures/fig03_replica.png",
+      "side_by_side": "figures/fig03_side_by_side.png",
+      "replica_px": [
+        2563,
+        2767
+      ],
+      "side_by_side_px": [
+        2297,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "fig04",
+      "label": "Fig. 4",
+      "caption": "Identification and phenotypic characterization of Liver Metastasis-related Initial Cells (LMIC)",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "replica": "figures/fig04_replica.png",
+      "side_by_side": "figures/fig04_side_by_side.png",
+      "replica_px": [
+        2707,
+        2772
+      ],
+      "side_by_side_px": [
+        2311,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "fig05",
+      "label": "Fig. 5",
+      "caption": "CAFs promote PDAC liver metastasis via the SEMA3A–NRP1 signaling axis (CellPhoneDB, CellChat, Meta-analysis, Spatial Co-localization)",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "replica": "figures/fig05_replica.png",
+      "side_by_side": "figures/fig05_side_by_side.png",
+      "replica_px": [
+        2884,
+        2760
+      ],
+      "side_by_side_px": [
+        2324,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "fig06",
+      "label": "Fig. 6",
+      "caption": "Regulatory circuitry, PROGENy oncogenic pathways, and DoRothEA/VIPER transcriptional driver YY1 of LMIC",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "replica": "figures/fig06_replica.png",
+      "side_by_side": "figures/fig06_side_by_side.png",
+      "replica_px": [
+        2623,
+        2672
+      ],
+      "side_by_side_px": [
+        2333,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "fig07",
+      "label": "Fig. 7",
+      "caption": "Metabolic reprogramming (scFEA & scMetabolism/VISION) and Beyondcell pharmacological landscape of LMIC",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "replica": "figures/fig07_replica.png",
+      "side_by_side": "figures/fig07_side_by_side.png",
+      "replica_px": [
+        2935,
+        2959
+      ],
+      "side_by_side_px": [
+        2174,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "fig08",
+      "label": "Fig. 8 (F, H; 8A–E, 8G wet-lab/IHC excluded)",
+      "caption": "Clinical prognostic validation of NRP1 and SEMA3A in PDAC",
+      "panels": [
+        "F",
+        "H"
+      ],
+      "replica": "figures/fig08_replica.png",
+      "side_by_side": "figures/fig08_side_by_side.png",
+      "replica_px": [
+        2244,
+        1015
+      ],
+      "side_by_side_px": [
+        4447,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "sfig01",
+      "label": "Supp. Fig. 1",
+      "caption": "scRNA-seq preprocessing, scDblFinder doublet status, and QC metrics",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "replica": "figures/sfig01_replica.png",
+      "side_by_side": "figures/sfig01_side_by_side.png",
+      "replica_px": [
+        2414,
+        1715
+      ],
+      "side_by_side_px": [
+        3446,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "sfig02",
+      "label": "Supp. Fig. 2",
+      "caption": "Heterogeneous distribution, correlation, and TCGA-PAAD survival validation of malignant subclusters",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "replica": "figures/sfig02_replica.png",
+      "side_by_side": "figures/sfig02_side_by_side.png",
+      "replica_px": [
+        2457,
+        2442
+      ],
+      "side_by_side_px": [
+        2498,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "sfig03",
+      "label": "Supp. Fig. 3",
+      "caption": "Functional validation (scTour, AUCell), clinical evolution, immunotherapy proxy, and 9-cohort HR meta-analysis of LMIC",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L"
+      ],
+      "replica": "figures/sfig03_replica.png",
+      "side_by_side": "figures/sfig03_side_by_side.png",
+      "replica_px": [
+        2546,
+        2639
+      ],
+      "side_by_side_px": [
+        2229,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "sfig04",
+      "label": "Supp. Fig. 4",
+      "caption": "MISTy multi-view spatial dependency landscapes in liver metastasis (GSM8452857) vs primary PDAC (GSM7498817)",
+      "panels": [
+        "A",
+        "B"
+      ],
+      "replica": "figures/sfig04_replica.png",
+      "side_by_side": "figures/sfig04_side_by_side.png",
+      "replica_px": [
+        2533,
+        2102
+      ],
+      "side_by_side_px": [
+        2921,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "sfig05",
+      "label": "Supp. Fig. 5",
+      "caption": "Multidimensional validation of the SEMA3A–NRP1 axis in CAF–LMIC communication",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "replica": "figures/sfig05_replica.png",
+      "side_by_side": "figures/sfig05_side_by_side.png",
+      "replica_px": [
+        2474,
+        2237
+      ],
+      "side_by_side_px": [
+        2509,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "sfig06",
+      "label": "Supp. Fig. 6 (B, D; S6A, S6C anatomical diagrams excluded)",
+      "caption": "Pan-cancer single-cell lineage localization of SEMA3A and NRP1",
+      "panels": [
+        "B",
+        "D"
+      ],
+      "replica": "figures/sfig06_replica.png",
+      "side_by_side": "figures/sfig06_side_by_side.png",
+      "replica_px": [
+        2854,
+        1123
+      ],
+      "side_by_side_px": [
+        4063,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "sfig07",
+      "label": "Supp. Fig. 7",
+      "caption": "YY1 regulatory network, motif/TF correlation, and NRP1–YY1 cross-cohort correlation",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "replica": "figures/sfig07_replica.png",
+      "side_by_side": "figures/sfig07_side_by_side.png",
+      "replica_px": [
+        2360,
+        2124
+      ],
+      "side_by_side_px": [
+        2462,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    },
+    {
+      "slug": "sfig08",
+      "label": "Supp. Fig. 8",
+      "caption": "LMIC tissue preference, metabolic gene dependency proxy, and pharmacogenomic IC50 correlation landscape",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "replica": "figures/sfig08_replica.png",
+      "side_by_side": "figures/sfig08_side_by_side.png",
+      "replica_px": [
+        2692,
+        2585
+      ],
+      "side_by_side_px": [
+        2090,
+        1244
+      ],
+      "visual_review": "PASS (1:1 native-package style verified)"
+    }
+  ]
+}
