@@ -75,16 +75,7 @@
 - 模板 `render` 与历史归档模板 `run` 使用 Wiki 专用 R 库（`config.r_libs`）。运行时不联网装包：`install_dependencies.R` 换成只检查不安装的桩。
 - 装包只经 `deps --install` 或经作者明确批准的批量安装流程：先列出缺包清单，作者按批次批准后执行，R 包只装进 `r_libs` 的第一个目录、Python 生信包只装进专用工作盘环境；不往课题环境或系统库装包，不写系统盘缓存。
 - **文献复刻前置缺包清单与征求同意铁律（2026-11-22）**：在完成文献溯源、Methods 拆解与复刻思路分析之后、**开始执行复刻计算或安装任何新依赖之前**，必须对照本机现有 R/Python 环境整理**「需新增下载的 R 包 / Python 库清单」**（写清：本机已装包 vs 缺失待装包、各自对应的原文分析步骤与拟入库规范方法家族、以及潜在系统/版本兼容风险），**先向作者汇报并征得明确同意后方可安装**；装通的原生算法包默认以薄封装实现沉淀入对应规范方法家族并签发 `rwiki verify-method` 实跑收据，安装失败或不兼容者如实记 `not_run` 并说明替代边界。
-- **1:1 复刻视觉语法、反假图数据质检与前端实测五铁律（2026-11-22 强化沉淀）**：
-  1. **原生绘图包优先 + 逐 Panel 图型不可降级铁律**：拆图阶段必须为每个 Panel 锁定原生绘图包与不可妥协图型（如 `pheatmap`/`ComplexHeatmap` 树状图与分块间隙、`Nebulosa::plot_density`、`GseaVis::gseaNb`、`CellChat::netVisual_chord_gene` 和弦图、`ggseqlogo`/`logomaker` 序列 Logo、`Monocle2` DDRTree 分叉树、分组左侧彩色竖条+渐变条形图、`beyondcell`、`survminer::ggsurvplot`、`meta::forest`）。**严禁图型降级偷换**（如和弦图换成条形图、Motif Logo 换成普通柱状图、分块带色带热图合并成单块、连续细胞树状图热图画成粗糙无树状图马赛克）；每张图逐 Panel 核对 6 要素（背景底色、单元格边框与分块间隙、顶部/左侧注释色带、色条与图例完整性、多轨附属子图、文字不截断防重叠）。
-  2. **Panel 100% 完整性守恒 + 绘图前置数据真实性断言铁律**：
-     - **严禁静默删减或合并 Panel**（如附图 `A–L` 静默丢 `J/K`、或把 `C/D` 两张独立热图强行合并为 `C-D`），缺失外部队列数据时必须显式标 `excluded_external_cohort` 并在整图对应槽位说明原因；
-     - **严禁伪统计比例公式与数据重复冒充**（禁止 `n_inter = len(sig)//2` 拼凑 Venn 交集，禁止把同一份 Meta/队列结果画两遍冒充两个基因/队列）；
-     - **零方差死色带拦截**：小样本抽样须对原文重点展示基因做非零表达保底，绘图脚本入图前须断言热图每行方差 `> 0`（严禁全零/常数基因渲染出诡异纯色横带）、小提琴图非全零扁平、多子图对照系列非重复；
-     - **100% 全图逐 Panel 目视打分门禁**：必须对**全部主图 + 全部附图**的每一个字母 Panel 逐格对照 `side_by_side.png` 核验五项红线，严禁只抽查部分主图就入库。
-  3. **画廊 `meta.json` 必建 + 前端实测铁律**：入库画廊必须同时生成 `gallery/<slug>/meta.json`（覆盖全部非排除图组的 `slug/label/panels/replica/side_by_side/replica_px/side_by_side_px`）与 `source.md`；入库后**必须实测 `/api/papers/{workflow_id}`、`/api/pages` 与 `/api/method-hubs?q=<中英文关键算法名>`**，核实 `reproduced_figure_count` 与预期复刻图数一致、每张计算图 `replica_url != null` 且无误报 `manifest_only`、新增模板在图库和来源论文筛选中全部可见，且每篇文献新增的所有算法（含中英文别名，如细胞速率、代谢通量等）均已同步更新对应规范方法页的 `summary`/`keywords`/`implementations`/`figure_relations` 并可被方法库检索命中。
-  4. **Panel 清单反偷懒铁律**：严禁把多面板主图或附表（如 `Supp. Fig. S1–S8`）压成单条 `A` 占位；所有计算 Panel 必须逐字母登记（`A, B, C...`）并逐一完成模板归类，高辨识度原包图样不得粗暴塞入泛化旧模板。
-  5. **最小化架构与反过度防御原则**：修复前后端或校验器 Bug 时直击根因、保持最小增量，严禁堆叠无意义防御包装层与冗余兼容字段。
+- **文献复刻视觉、Panel 覆盖、排除枚举、真实数据与前端实测规则**：以 `paper-replication` 技能目录的 `SKILL.md` 为唯一详细规范；本页只要求执行其门禁，并保持 `rwiki lint`、`verify-method`、`panel-manifest` 与 API 实测结果可追溯。
 - 缺包写 `not_run`，上游报错写 `fail`，都保留精确原因；不伪造通过，不用近似实现顶替。
 - 课题自己的 Python/R 环境由作者管理：缺包时列出包名问作者。
 
@@ -152,23 +143,7 @@
 ```
 
 - **Wiki 正式存档（入 Git，受 5 MB 门禁约束）**：`rwiki paper publish` 在 `wiki/methods/<workflow-id>.md`（`method_kind: workflow`）下固定保存两套可读源码：`methods/<workflow-id>/source/`（作者原版核心脚本快照 + `source-manifest.json` 记仓库 URL、commit、SPDX 许可与 sha256）与 `methods/<workflow-id>/code/`（同步自 `<paper_id>/src/` 的分步复刻源码 + `runtime.json`），`verification/` 存小规模验证收据。共用算法补分支到既有规范 `methods/<canonical-id>/`；可复用单面板图模板入 `templates/<short-slug>/`；整图拼图对比归入 `gallery/`。
-- **附加材料、全图覆盖与前置装包审批**：`fetch --supp` 统一纳管 Supplementary PDF/DOCX/XLSX/CSV，`parse` 生成 `step_supp_map.json` 捋顺「正文步骤 ↔ 附加材料 ↔ 开源脚本 ↔ 图面板」对照；`plan` 默认包含全部可复刻 Main Figures 与生信 Supplementary Figures，并**同步输出「已装 R/Python 包 vs 需新增下载的新 R 包 / Python 库清单」向作者征求安装同意**（获批后再装包实跑，原生算法包同步积累为规范方法家族下的可验证薄封装实现）；**明确排除三类非计算面板**：湿实验（`excluded_wet_lab`）、非计算研究设计/机制模式示意图（`excluded_schematic`，如 Fig 1A 队列流程示意）与纯显微/IHC/mIF 影像（`excluded_imaging`），禁止为示意图或纯影像硬画通用模板。
-- **1:1 视觉忠实度硬门禁**：禁止脱离原图与作者源码“各自画一张能出图的版本”。每张复刻图必须满足五项硬边界方可验收：① **精确采样原图/作者源码十六进制配色**（禁止随意替换调色板）；② **1:1 匹配原图整图高宽比与各 Panel 面积占比**；③ **图元类型、坐标形式（如带框相关性矩阵、双轴连线、无轴箭头 UMAP）与图例位置严格对齐原图**；④ **逐张人工看图比对 `side_by_side.png`**，凡出现比例失调、散点呈孤立针孔点、配色偏差或标签裁剪，**必须原地打回重修，禁止带瑕疵进入下一张或入库**；⑤ **单进程串行执行**（一步一跑、跑完即释放内存，严禁并发多进程挤爆本机内存）。
-- **两层资产规范、Schema v2 入库硬门禁、真实数据 `example/` 与方法–可视化–课题思路闭环**：
-  1. **论文复刻两层资产规范 + Schema v2 `panel-manifest.yaml` 硬门禁**：每篇复刻论文必须在 `methods/<workflow-id>/` 下产出 `schema_version: 2` 原子级 `panel-manifest.yaml`（采用 `figXX/A`、`sfig03/B` 键，包含 `figure_slug`、`panel_letter`、`script_path`、`input_tables`、`description`、`template_disposition`、`template_id` 及按需 `disposition_note`）、`code/panels/` 逐计算 Panel 独立可运行 CLI 脚本与 `panel-receipts.json`；同时按**同论文同质化去重**原则，将同论文内视觉同质的多个 Panel 归并提炼为 **1 套**代表性 `wiki/templates/<slug>/` 跨论文模板（不再新建 `recipes/` 条目），挂入对应 `(primary_method, chart_types[0])` 输出槽位（已有 `Standard`/默认模板则标 `style_tier: variant`，仅空槽位标 `default`），显式声明 `journal_style`、对齐同槽位 `default.tags[0]` 受控词表标签。`rwiki lint` 对 `schema_version >= 2` 的**每一条非排除（`not excluded_*`）计算面板**强制执行以下硬门禁（不达标直接 ERROR）：
-     - **`script_path` 实体存在**：`script_path` 必须为非空安全相对路径，且在 `methods/<workflow-id>/` 资产目录内真实存在（防止空壳路径）；
-     - **必须声明 `template_disposition`**（三选一）：
-       - `paper_variant`：关联论文衍生风格模板；`template_id` 必须非空且解析到已存在的模板页，且该模板页必须同时满足 `status: ready`、非空 `primary_method`、`style_tier in ("default", "variant")` 与非空 `journal_style`；
-       - `reuse_identical`：直接复用既有模板；`template_id` 必须非空且解析到已存在的模板页，且必须声明非空字符串 `disposition_note`（说明为何视觉/画风高度一致无需新建变体）；
-       - `paper_specific_only`：强论文特异/单用途不进通用模板库；`template_id` 必须为 `null`（`None`），且必须声明非空字符串 `disposition_note`（说明为何不进通用模板库）。
-  2. **论文算法入库硬门禁（`method-manifest.yaml` + `rwiki verify-method`，v5.7+）**：凡工作流声明了 `schema_version >= 2` 的 `panel-manifest.yaml`，`rwiki lint` 强制要求同目录下同时存在 `method-manifest.yaml`（缺则直接 `ERROR`），顶层必填 `schema_version`（`>= 1`）、`paper_id`、`workflow_id` 与 `steps[]`，每条计算步骤必须声明唯一安全 `step_id`、非空 `title`、资产目录内真实存在的 `script_path` 与 `method_disposition`（三选一）：
-     - `method_impl`：新提炼或补充进规范分析方法家族的可复用实现；必须声明存在的活跃 `method_kind: analysis` `method_id` 与该页已登记的 `implementation_id`，该实现须具备合法 `impl_tier`（`default`/`variant`）与非空 `modality`，且 `implementation_status()` 实测状态**必须为 `verified`**（须先实跑 `rwiki verify-method <method_id> --impl <impl_id>` 签发 SHA256 收据，严禁 `not_run`/`stale`/`invalid` 蒙混过关）；
-     - `reuse_impl`：直接复用既有已验证实现；必须声明存在的 `method_id`、`implementation_id`（实测状态须为 `verified`）及非空 `disposition_note`；
-     - `paper_specific_only`：仅论文特异数据清洗/队列映射步骤；`method_id` 与 `implementation_id` 必须为 `null`（`None`），且必须声明非空 `disposition_note`。
-  3. **真实数据 `example/` 硬铁律**：从复刻论文提炼的 `wiki/templates/<slug>/`，其 `example/*.csv` 与 `code/render.*` 必须直接来自该论文对应 Panel 的真实数据与精调绘图代码（严禁用随机高斯团块或假 H&E 方块应付 `verify-template`）；
-  4. **计算 Panel 覆盖与三类排除**：逐张盘点全篇 Main + Supp Figure 的全部计算面板并落盘逐 Panel 独立脚本与模板归属；`excluded_schematic`、`excluded_imaging` 与 `excluded_wet_lab` 面板在 `panel-manifest.yaml` 中不要求 `template_id`、`template_disposition` 与 `script_path`；
-  5. **方法 ↔ 可视化语义关系显式入库**：必须按研究推进顺序，把每个分析方法与对应单图模板写入规范方法页的 `figure_relations`、`next_steps` 及 `method-map.json`（`rwiki map-method`），严禁停留在“暂无已记录关系”；
-  6. **课题研究思路沉淀入知识库**：每篇文献复刻收口前，必须同步沉淀：① 通用可复用领域决策树 `wiki/scenarios/<domain>-playbook.md`（若已有同域 Playbook 则嫁接新分支并声明 `requires` 多上游汇合）；② 本课题步进思路卡 `wiki/projects/<paper_id>.md`（逐阶段记录「科学问题/假设 → 方法 → 可切换模板 → 观察发现 → 下一步分叉」）。
+- **文献复刻资产与发布**：详细的前置装包审批、全图 Panel 覆盖、Schema v2、方法清单、真实数据与关系闭环规则统一见 `paper-replication` 技能目录的 `SKILL.md`；本页只保留目录分工与发布入口。
 
 ## 历史临时产物与过期脚本清理规定（2026-11-19）
 
@@ -195,3 +170,5 @@
 | `project-reuse.md`、`project-state.md` | 在课题里选方法/图、适配、课题状态层 |
 | `llm-wiki-mode.md` | 知识层与 `ingest`/`query`/`lint`、网页删除与预览、Obsidian |
 | `github-workflow.md` | GitHub Flow、全部 `gh` 子命令、风险档与门禁、`config.json` 的 env 段、CI 跳过范围 |
+
+\n

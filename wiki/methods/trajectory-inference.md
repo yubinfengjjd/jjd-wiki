@@ -142,6 +142,7 @@ implementations:
   - sctour
   - torch
   - scanpy
+  - anndata
   verification: verification/sctour-vae-ode.json
 keywords:
 - Slingshot
@@ -397,3 +398,5 @@ SCP RunMonocle2 与原生 monocle 的新来源配置；不是已验证 Slingshot
 
 <!-- user:start -->
 <!-- user:end -->
+
+\n

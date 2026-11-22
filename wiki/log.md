@@ -1841,3 +1841,9 @@
 ## [2026-11-22 02:35 UTC] Sync 5 method dependencies with runtime.json and harden 1:1 visual/data-integrity rules in AGENTS.md
 
 ## [2026-11-22 03:00 UTC] Upgrade Paper 3 figures (Fig 2-7, FigS3-S8) to 1:1 visual & data-integrity standard
+
+## [2026-11-22 07:56 UTC] Sync trajectory-inference runtime deps and deduplicate AGENTS.md rules
+
+## [2026-11-22 07:59 UTC] mechanism hardening audit
+
+## [2026-11-22 08:09 UTC] Sync trajectory-inference runtime deps and deduplicate AGENTS.md rules
