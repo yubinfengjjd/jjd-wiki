@@ -29,8 +29,8 @@ favorite: false
 method_kind: analysis
 purposes:
 - 差异与功能分析
-summary: 基于临床/分子亚型表达谱与体外细胞系药敏数据（GDSC/CTRP/PRISM）或单细胞药敏特征库（beyondcell PSc）预测亚组与细胞亚群药物敏感性，或对接
-  Connectivity Map (CMap) 筛选潜在小分子重定位化合物与靶点关联；已内置原生 R `beyondcell` 单细胞药敏评分可执行实现。
+summary: 基于体外细胞系药敏特征库（GDSC/CTRP/PRISM）、单细胞药敏重定位模拟（beyondcell PSc）及 DepMap CRISPR 基因依赖性验证预测细胞亚群与分子分型的治疗脆弱性；已内置原生
+  R beyondcell 单细胞药敏打分可执行实现。
 data_contract:
   input: 组间差异基因表达特征 bulk-de-table（供 CMap 富集）、临床队列标准化表达谱（供 pRRophetic/oncoPredict 药敏预测）及候选靶点基因
     list candidate-biomarker-list。
@@ -46,6 +46,14 @@ keywords:
 - 药敏预测
 - 药物重定位
 - beyondcell
+- 单细胞药敏
+- 药敏模拟
+- 虚拟筛选
+- 虚拟细胞
+- DepMap
+- CRISPR
+- in silico
+- 治疗靶点
 figure_relations:
 - figure: templates/beyondcell-quadrant-volcano
   compatibility: adaptable

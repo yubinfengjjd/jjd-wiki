@@ -74,6 +74,64 @@
       "evidence": {
         "portability": "verification/scp-scvelo-public-pancreas-20261104-portability.json"
       }
+    },
+    {
+      "id": "vector-umap-flow",
+      "entry": "code/vector_umap_flow.R",
+      "entry_function": "run_vector_umap_flow",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/vector_umap_flow.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "igraph",
+          "stringr",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "VECTOR",
+        "version": "0.0.4",
+        "license": "GPL-3",
+        "functions": [
+          "vector_umap_flow.R:run_vector_umap_flow"
+        ]
+      }
+    },
+    {
+      "id": "sctour-velocity-field",
+      "entry": "code/sctour_velocity_field.py",
+      "entry_function": "run_sctour_velocity_field",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/sctour_velocity_field.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "sctour",
+          "torch",
+          "scanpy",
+          "anndata"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "sctour",
+        "license": "MIT",
+        "functions": [
+          "sctour_velocity_field.py:run_sctour_velocity_field"
+        ]
+      }
     }
   ]
 }

@@ -46,6 +46,11 @@ keywords:
 - infercnvpy
 - scanpy
 - anndata
+- TotalCNV
+- 单细胞CNV
+- 拷贝数变异
+- 基因组不稳定性
+- infercnv
 figure_relations:
 - figure: templates/depmap-dual-scale-heatmap
   compatibility: adaptable

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "implementation": "sctour-velocity-field",
+  "method_id": "rna-velocity",
+  "state": "passed",
+  "verified_at": "2026-11-22T02:00:20+00:00",
+  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells); verified native scTour PyTorch VAE+Neural ODE spliced-free cellular velocity vector field.",
+  "command": "<PYTHON> -X utf8 example/verify_sctour-velocity-field.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "2d88a1c7a22abb7a5249839425339fe0e58dda35c3bba68258aceb45a0181287",
+  "checks": [
+    "cells=54",
+    "latent_time_range=[0.066, 0.490]",
+    "mean_speed=2.6123",
+    "vf_finite=true"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/sctour_velocity_field.py": "95b5ceaad0e196f5bf8e8993207b9caec3fc7493205b581dfc9049ecfca456d2"
+  },
+  "output_sha256": {
+    "checks.json": "59955b5a4848156a144113ab708bf9e325d12ba245e6738117a8ed3a5988293d",
+    "sctour_velocity_field.csv": "4cc7f3b6304b158a8f35275bea6d392848433120e17dae6839af3086bab5d695"
+  }
+}

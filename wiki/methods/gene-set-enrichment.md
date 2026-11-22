@@ -21,7 +21,8 @@ favorite: false
 method_kind: analysis
 purposes:
 - 差异与功能分析
-summary: 用显式基因列表和背景检验基因集过代表（ORA），GO/KEGG 是资源，GSEA 是另一种策略且本页未实现。
+summary: 同时支持过代表检验（clusterProfiler ORA）与排序基因集富集分析（原生 R fgseaMultilevel + msigdbr 及
+  Python 预排序 GSEA），覆盖 GO、KEGG 与 Hallmark 基因集（3 套已验证 R/Python 实现）。
 data_contract:
   input: geneID 向量（可选分组）+ 显式 TERM2GENE/TERM2NAME，或由 DE 表派生的基因列表；背景/物种/ID 类型明确。
   output: 每个基因集一行的 ORA 表：ID、Description、GeneRatio、BgRatio、pvalue、p.adjust、qvalue、geneID、Count。
@@ -71,6 +72,10 @@ keywords:
 - SCP
 - fgsea
 - msigdbr
+- 富集分析
+- 通路富集
+- Hallmark
+- 排序富集
 figure_relations:
 - figure: templates/kegg-cluster-bubble
   compatibility: adaptable

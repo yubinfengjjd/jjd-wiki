@@ -21,7 +21,8 @@ favorite: false
 method_kind: analysis
 purposes:
 - 差异与功能分析
-summary: 在明确对比组之间检验基因表达差异，输出效应量、p 值与阳性比例；细胞级 p 值不等于样本级推断。
+summary: 在明确对比组之间检验单细胞与 Bulk 表达差异：覆盖单细胞 Wilcoxon 秩和检验（Seurat/SCP）、Bulk 原始计数负二项模型（DESeq2）与经验贝叶斯线性模型（原生
+  R limma::eBayes）（3 套已验证 R 实现）。
 data_contract:
   input: 已标准化/注释的 Seurat 对象 + 分组列；比较组与参照组显式给出，组内细胞数足够。
   output: SCP tools 中的 gene×contrast 表：gene、group1、group2、avg_log2FC、p_val、p_val_adj、pct.1、pct.2。
@@ -72,6 +73,10 @@ keywords:
 - 差异基因
 - SCP
 - limma
+- DESeq2
+- eBayes
+- Bulk差异分析
+- 差异表达
 figure_relations:
 - figure: templates/marker-bubble-dotplot
   compatibility: adaptable

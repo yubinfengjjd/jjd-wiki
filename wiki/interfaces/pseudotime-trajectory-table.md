@@ -45,7 +45,7 @@ columns:
 | qval | float | 可选 | 拟时序动态表达或 BEAM 分支检验 q 值 |
 | peak_time | float | 可选 | 基因表达峰值对应的拟时序位置 |
 
-- 产出方法：[[methods/dynamic-feature-analysis|拟时序动态特征分析]] · [[methods/rna-velocity|RNA 速度分析]] · [[methods/trajectory-inference|拟时序与轨迹推断]]
+- 产出方法：[[methods/dynamic-feature-analysis|拟时序动态特征分析]] · [[methods/rna-velocity|RNA 速度与细胞速率向量场分析]] · [[methods/trajectory-inference|拟时序与轨迹推断]]
 - 读取方法：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]
 - 使用的模板：无
 <!-- facts:end -->

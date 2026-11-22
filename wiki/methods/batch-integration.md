@@ -19,7 +19,8 @@ favorite: false
 method_kind: analysis
 purposes:
 - 整合与批次校正
-summary: 在保留生物差异的前提下对齐样本/技术批次，产出整合嵌入与聚类，供跨样本比较。
+summary: 在保留生物学差异的前提下对齐多样本/跨数据集技术批次，内置 Seurat 锚点整合、SCP Harmony 封装与原生 R harmony::RunHarmony
+  独立可执行实现（3 套已验证 R 实现）。
 data_contract:
   input: 含明确 batch 列的 Seurat 原始 counts（batch 是样本/技术批次，不是生物学分组）。
   output: 整合后的 Seurat 对象（Seuratpca、SeuratUMAP2D、Seuratclusters）或每细胞嵌入表。
@@ -73,6 +74,9 @@ keywords:
 - 批次校正
 - SCP
 - harmony
+- 去批次
+- 多样本整合
+- RunHarmony
 figure_relations:
 - figure: templates/scrna-celltype-umap
   compatibility: adaptable
@@ -162,7 +166,7 @@ data_domains:
 - 输入接口：未声明
 - 输出接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
-- 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]（ready） · [[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]（ready） · [[methods/differential-expression|差异表达分析]]（ready） · [[methods/gene-set-scoring|基因集与通路签名打分]]（ready） · [[methods/rna-velocity|RNA 速度分析]]（ready） · [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]（ready） · [[methods/trajectory-inference|拟时序与轨迹推断]]（ready）
+- 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]（ready） · [[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]（ready） · [[methods/differential-expression|差异表达分析]]（ready） · [[methods/gene-set-scoring|基因集与通路签名打分]]（ready） · [[methods/rna-velocity|RNA 速度与细胞速率向量场分析]]（ready） · [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]（ready） · [[methods/trajectory-inference|拟时序与轨迹推断]]（ready）
 - 代码模板：[methods/batch-integration/code/analysis.R](/files/wiki/methods/batch-integration/code/analysis.R) · [methods/batch-integration/code/harmony_seurat.R](/files/wiki/methods/batch-integration/code/harmony_seurat.R) · [methods/batch-integration/code/integration_native.R](/files/wiki/methods/batch-integration/code/integration_native.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：在整合空间重新计算 UMAP 嵌入与无监督聚类**（触发条件：批次对齐后需在整合降维空间构建邻居图、生成 UMAP 坐标与聚类簇时；中间表：scrna-annotated-cells；分析模版：methods/dimensionality-reduction、methods/cell-clustering；可视化模版：templates/scrna-celltype-umap、templates/stromal-hull-umap）

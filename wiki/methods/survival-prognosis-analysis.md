@@ -30,8 +30,8 @@ favorite: false
 method_kind: analysis
 purposes:
 - 生存与预后建模
-summary: 面向临床随访队列开展 Kaplan-Meier 生存分层（支持 median / quartile / maxstat 切点）、单/多因素 Cox
-  比例风险回归、亚组异质性评估以及 Time-ROC/列线图/DCA 验证；已封装 Cox + KM 多切点生存分析 R 实现。
+summary: 面向单队列与多队列临床随访数据开展 Kaplan-Meier 生存分层（median/quartile/maxstat 最佳切点）、单/多因素 Cox
+  比例风险回归以及 meta::metagen 多队列随机效应 HR Meta 合并森林图分析（2 套已验证 R 实现）。
 data_contract:
   input: 个体随访生存表 survival-time-event-group（time, event, group）及可选临床协变量与候选基因表达/风险评分；event
     规范为 0=删失、1=结局事件。
@@ -71,6 +71,11 @@ keywords:
 - 生存分析
 - 预后建模
 - meta
+- Meta分析
+- 森林图
+- metagen
+- 多队列预后
+- 最佳切点
 figure_relations:
 - figure: templates/km-survival-curve
   compatibility: adaptable

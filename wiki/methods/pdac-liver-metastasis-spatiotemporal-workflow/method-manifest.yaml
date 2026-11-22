@@ -87,6 +87,13 @@ steps:
   method_id: survival-prognosis-analysis
   implementation_id: meta-prognosis-forest
   disposition_note: 封装原生 CRAN meta::metagen 在 MOESM11 9 队列实跑合并 HR=1.344 [1.243, 1.454]。
+- step_id: step02h_vector
+  title: VECTOR 无剪接 PCA 分位数极化与 UMAP 网格细胞速率向量场
+  script_path: code/02_malignant_subclusters_de_gsea.R
+  method_disposition: method_impl
+  method_id: rna-velocity
+  implementation_id: vector-umap-flow
+  disposition_note: 封装无头 R VECTOR（PCA-QP + igraph 网格邻接 + 自动根峰识别 + 方向箭头场）为 rna-velocity 默认可执行实现，已在真实 GSE197177 PDAC 切片实跑验证。
 - step_id: step03a_rctd
   title: spacexr::RCTD Visium 空间转录组细胞反卷积
   script_path: code/03_spatial_rctd_misty_nmf.R

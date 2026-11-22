@@ -29,8 +29,8 @@ favorite: false
 method_kind: analysis
 purposes:
 - 细胞通讯与微环境
-summary: 基于已注释单细胞或空间转录组数据推断细胞亚群间的配体-受体互作概率、信号通路层级强度及发送/接收角色，输出标准配受体互作表与平均表达表；已封装 CellChat
-  通讯聚合与互作矩阵 R 实现。
+summary: 基于已注释单细胞或空间转录组推断细胞亚群间配体-受体互作概率、信号通路层级强度及发送/接收角色；已封装原生 R CellChat 2.2 通讯网络与
+  Python CellPhoneDB 风格置换检验互作推断（3 套已验证 R/Python 实现）。
 data_contract:
   input: 已注释的单细胞 Seurat/AnnData 或空间转录组对象（scrna-annotated-cells），含标准化表达矩阵与明确的 cell_type
     分组；或标准配受体通讯表（source, target, ligand, receptor, pathway_name, prob, pval）。
@@ -79,6 +79,10 @@ keywords:
 - paracrine signaling
 - 细胞通讯
 - 配受体网络
+- 配受体
+- 细胞间通讯
+- SEMA3
+- 置换检验
 figure_relations:
 - figure: templates/cellchat-circos-multi
   compatibility: direct

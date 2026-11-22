@@ -38,7 +38,9 @@ favorite: false
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[methods/rna-velocity|RNA 速度与细胞速率向量场分析]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对 VECTOR/scTour 向量场输出与 vector-flow-umap 模板接口语义匹配；方法本身已独立通过实跑验证。
+    - 依据：VECTOR 与 scTour 输出的网格/细胞坐标 (x, y) 及方向向量 (dx, dy) 与潜时间/潜能评分可直接对接 UMAP 方向向量流场图模板。；前提：细胞坐标与方向向量来自同一降维嵌入（UMAP 或潜空间）且无 NA。；网格密度与箭头缩放参数已在下游可视化前显式记录。；适配：将 vector_grid_flow.csv（x, y, dx, dy, vector_score）或 scTour 向量场映射为模板所需标准输入表。
+    - 关系证据：methods/rna-velocity.md#输出；templates/vector-flow-umap/spec.json；templates/vector-flow-umap/verify/verify.json；运行证据：无
 <!-- facts:end -->
 
 ## 适用

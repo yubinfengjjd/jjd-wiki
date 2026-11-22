@@ -21,7 +21,9 @@ favorite: false
 method_kind: analysis
 purposes:
 - 差异与功能分析
-summary: 按命名基因集给每个细胞打相对签名分数，用于描述状态差异；分数不是通路活性或富集显著性。
+summary: 覆盖单细胞与 Bulk 通路签名打分（AddModuleScore / AUCell / GSVA）、14 通路活性推断（PROGENy）、DoRothEA
+  + VIPER 转录因子调控子与虚拟蛋白活性推断（Virtual Inference of Protein-activity）、scMetabolism + VISION
+  代谢通路打分，以及 scFEA PyTorch 图神经网络单细胞代谢通量与化学计量平衡动力学模拟（7 套已验证原生 R/Python 实现）。
 data_contract:
   input: Seurat 对象 + 命名基因集列表；同一数据集、同一 assay/slot 内比较。
   output: 每细胞×基因集的相对分数（Seurat metadata）或长表；不产出富集 p 值。
@@ -121,6 +123,18 @@ keywords:
 - scMetabolism
 - VISION
 - torch
+- PROGENy
+- 虚拟蛋白活性
+- 虚拟细胞
+- 转录因子活性
+- 调控子
+- 单细胞代谢
+- 代谢通量
+- 代谢动力学模拟
+- scFEA
+- 图神经网络
+- 动力学模拟
+- 通路活性
 figure_relations:
 - figure: templates/pathway-stat-violin
   compatibility: adaptable

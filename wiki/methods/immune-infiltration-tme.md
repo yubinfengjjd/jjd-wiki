@@ -29,7 +29,8 @@ favorite: false
 method_kind: analysis
 purposes:
 - 细胞通讯与微环境
-summary: 基于 Bulk 转录组标准化表达矩阵，采用 CIBERSORT、ssGSEA、MCP-counter、xCell 与 ESTIMATE 等算法估计肿瘤微环境免疫/基质细胞浸润丰度与纯度评分，并与关键基因、分子分型或预后风险关联分析。
+summary: 基于 Bulk 转录组表达谱结合单细胞参考图谱（BayesPrism 贝叶斯 in silico 反卷积）及 CIBERSORT/ssGSEA/ESTIMATE
+  等策略定量肿瘤微环境细胞浸润丰度，并关联分子分型与临床预后；已内置原生 R BayesPrism 可执行实现并在真实 TCGA-PAAD 队列验证。
 data_contract:
   input: 经过统一归一化的 Bulk 表达矩阵（TPM/FPKM 或对数芯片信号）及可选差异对比表 bulk-de-table，配对免疫细胞特征矩阵或基因集。
   output: 样本×免疫细胞/微环境评分表 pathway-score-table（含各算法丰度/富集得分、分组标签及校正 P 值）。
@@ -44,6 +45,11 @@ keywords:
 - 免疫浸润
 - 肿瘤微环境
 - BayesPrism
+- in silico
+- 贝叶斯反卷积
+- 细胞反卷积
+- Bulk反卷积
+- 微环境反卷积
 figure_relations:
 - figure: templates/clustered-corr-boxes
   compatibility: adaptable

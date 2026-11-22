@@ -28,8 +28,9 @@ method_kind: analysis
 purposes:
 - 细胞通讯与微环境
 - 注释与参考映射
-summary: 面向 Visium 空间转录组与 CyCIF 空间蛋白组执行空间邻域组成（RCN/Spatial LDA）、最近邻置换共现/排斥检验、空间滞后肿瘤群落（TCC）及
-  Visium 多通道签名共定位分析，现已封装 4 套跨模态/多语言可执行实现。
+summary: 面向 10x Visium 空间转录组与 CyCIF 空间蛋白组，涵盖空间邻域组成（RCN/Spatial LDA）、最近邻置换共现/排斥检验、空间滞后肿瘤群落（TCC）、Visium
+  多通道签名共定位，以及原生 spacexr::RCTD 空间细胞反卷积、mistyR 多视图空间依赖建模、RcppML::nmf 空间微生态因子分解与 6-NN
+  六边形异型连接度 CellDegree（8 套已验证 R/Python 实现）。
 data_contract:
   input: 空间转录组 Spot/Cell 表达矩阵或 CyCIF 单细胞空间蛋白表及二维物理坐标（X_um/Y_um 或 imagecol/imagerow），可选配对单细胞参考对象
     scrna-annotated-cells。
@@ -141,6 +142,14 @@ keywords:
 - spacexr
 - mistyR
 - RcppML
+- MISTy
+- NMF
+- CellDegree
+- 空间反卷积
+- 空间微生态
+- 空间依赖
+- 空间邻域
+- 微生态
 figure_relations:
 - figure: templates/spatial-feature-grid
   compatibility: adaptable

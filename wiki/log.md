@@ -1835,3 +1835,5 @@
 ## [2026-11-21 23:31 UTC] Add Paper #3 (Li et al., JTM 2026) full replication, 25 native R/Python method implementations, 11 JTM templates, gallery & playbook
 
 ## [2026-11-22 01:31 UTC] ready 8: pheatmap-grouped-bordered, nebulosa-white-kde-umap, beyondcell-quadrant-volcano, gseavis-tri-track, cellchat-heatmap-count-bar, complexheatmap-split-corr, curved-hub-pathway-net, depmap-dual-scale-heatmap
+
+## [2026-11-22 02:04 UTC] Sync method library with Paper 3 algorithms (VECTOR/scTour velocity, summaries & keywords)

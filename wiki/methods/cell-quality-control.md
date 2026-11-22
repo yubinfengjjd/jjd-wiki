@@ -18,7 +18,8 @@ favorite: false
 method_kind: analysis
 purposes:
 - 预处理与质量控制
-summary: 按显式阈值计算逐细胞 UMI、基因数与线粒体/核糖体比例，标记 Pass/Fail，不把 QC 指标当生物学分组。
+summary: 按显式阈值计算逐细胞 UMI、基因数与线粒体/核糖体比例以标记 Pass/Fail（SCP RunCellQC），并内置原生 R ROGUE 转录组熵模型定量单细胞聚簇纯度与亚群异质性（2
+  套已验证 R 实现）。
 data_contract:
   input: Seurat RNA assay 的原始 counts（基因×细胞）；每个细胞一列，每个基因一行。
   output: 每细胞一行的 QC 结果：nCount_RNA、nFeature_RNA、percent.mito、percent.ribo、CellQC=Pass/Fail。
@@ -55,6 +56,11 @@ keywords:
 - 低质量细胞
 - SCP
 - ROGUE
+- 聚簇纯度
+- 细胞纯度
+- 转录组熵
+- 异质性评估
+- 单细胞质控
 figure_relations:
 - figure: templates/scrna-celltype-umap
   compatibility: adaptable

@@ -20,7 +20,9 @@ favorite: false
 method_kind: analysis
 purposes:
 - 轨迹与动态分析
-summary: 在低维嵌入上连接细胞群，推断 lineage 与 pseudotime；轨迹是模型假设，不是真实时间。
+summary: 在低维嵌入或潜空间推断单细胞分化轨迹、分支拟时序与发育潜能：涵盖 Slingshot、Monocle2/3、destiny DiffusionMap
+  扩散拟时序（DPT）、CytoTRACE2 干性/发育潜能评分，以及 scTour PyTorch VAE + Neural ODE 无根拟时序与细胞速率向量场（8
+  套已验证 R/Python 实现）。
 data_contract:
   input: 共同前提是表达矩阵/counts、细胞元数据、稳定低维嵌入、分组/状态标签和明确的根或起点。Slingshot 入口接受 Seurat 对象；Monocle2/3
     分析核心直接接受表达矩阵 + 元数据（Monocle3 还要求已有的、细胞顺序一致的 UMAP/嵌入），Seurat 适配入口接受 Seurat。cluster/State
@@ -154,6 +156,18 @@ keywords:
 - sctour
 - torch
 - scanpy
+- 细胞速率
+- 细胞速度
+- 向量场
+- 发育潜能
+- 干性
+- DiffusionMap
+- DPT
+- VECTOR
+- VAE
+- Neural ODE
+- 拟时序
+- 分化轨迹
 figure_relations:
 - figure: templates/scrna-celltype-umap
   compatibility: adaptable

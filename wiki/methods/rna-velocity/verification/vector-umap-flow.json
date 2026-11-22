@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "implementation": "vector-umap-flow",
+  "method_id": "rna-velocity",
+  "state": "passed",
+  "verified_at": "2026-11-22T01:59:37+00:00",
+  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells); verified headless VECTOR PCA-QP + igraph grid directional velocity vector field.",
+  "command": "<RSCRIPT> --vanilla example/verify_vector-umap-flow.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "f807a2befe7cf7578a88f2dfacdbaee8381574ec7c4820d4e5210a6d30eddc09",
+  "checks": [
+    "cells=54",
+    "grid_nodes=21",
+    "summit_nodes=2",
+    "vectors_finite=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/vector_umap_flow.R": "b17153626f95c9520f5aa0a6ba96b671a8615babfcdb9433d19a383a792f4312"
+  },
+  "output_sha256": {
+    "checks.json": "5d922bb0ce7e9ea21cd7d27cb568a4b56dbde54fb1a23f232f58ff6190779699",
+    "vector_cell_scores.csv": "f88fe47f1d570fce0235dedcd74a1b9aa3cc448160a670b773c620a99d650141",
+    "vector_grid_flow.csv": "af83dca28a08cd1ecbf7d25506aba07e9f6db6f1137df4322cb2a52e7faa0c27"
+  }
+}
