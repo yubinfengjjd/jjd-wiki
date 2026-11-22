@@ -1,0 +1,21 @@
+{
+  "entry": "code/render.py",
+  "language": "python",
+  "panel": "code/panel.py",
+  "tables": {
+    "matrix": {
+      "interface": "",
+      "filename": "comm_receiver_sender_matrix.csv",
+      "description": "Receiver × Sender 显著配受体计数或权重矩阵",
+      "required": true,
+      "columns": {}
+    }
+  },
+  "style": {
+    "title": "PDAC TME · CellPhoneDB Significant Interactions + Row Totals",
+    "dpi": 300,
+    "width_in": 8.0,
+    "height_in": 4.2
+  },
+  "parameters": {}
+}

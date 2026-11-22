@@ -1,0 +1,21 @@
+{
+  "entry": "code/render.py",
+  "language": "python",
+  "panel": "code/panel.py",
+  "tables": {
+    "edges": {
+      "interface": "",
+      "filename": "hub_pathway_edges.csv",
+      "description": "核心枢纽基因与目标信号通路的 Spearman 相关边表 (hub, pathway, r)",
+      "required": true,
+      "columns": {}
+    }
+  },
+  "style": {
+    "title": "LMIC · NRP1 to Oncogenic Pathway Correlation Network",
+    "dpi": 300,
+    "width_in": 5.6,
+    "height_in": 5.0
+  },
+  "parameters": {}
+}

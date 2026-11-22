@@ -154,6 +154,20 @@ figure_relations:
     state: not_run
     scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     evidence: []
+- figure: templates/cellchat-heatmap-count-bar
+  compatibility: adaptable
+  reason: 接收×发送通讯数值热图联动右侧行汇总柱状图，可切换为 variant 通讯热图。
+  prerequisites:
+  - 完成 CellPhoneDB/CellChat 细胞对汇总。
+  adaptation: 导出 comm_receiver_sender_matrix.csv。
+  evidence:
+  - methods/cell-cell-communication.md#输出
+  - templates/cellchat-heatmap-count-bar/spec.json
+  verification:
+    state: not_run
+    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    evidence:
+    - templates/cellchat-heatmap-count-bar/verify/figure.png
 next_steps:
 - direction: 方向 1：细胞通讯多轨环形图与配受体弦图可视化
   when: 已筛选显著配受体通路并整理各亚群配受体标准化表达，准备展示整体通讯网络与表达热图轨时
@@ -221,6 +235,9 @@ next_steps:
   - [[templates/cellchat-signaling-ring|通路定向细胞通讯弦图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：特定信号通路（如 VEGF）在全图谱亚群环形目录间的有向通讯弧线（含孤立目录节点）可切换为 variant 环形网络图。；前提：环形目录节点需包含全图谱所有比较亚群，避免因孤立节点被过滤而改变拓扑外观。；适配：导出 ring_nodes.csv（node, compartment, color, is_hub）与 ring_edges.csv（from, to, weight）。
     - 关系证据：methods/cell-cell-communication.md#输出；templates/cellchat-signaling-ring/spec.json；运行证据：无
+  - [[templates/cellchat-heatmap-count-bar|细胞通讯数值热图与右侧汇总条形联动图（CellPhoneDB/CellChat）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    - 依据：接收×发送通讯数值热图联动右侧行汇总柱状图，可切换为 variant 通讯热图。；前提：完成 CellPhoneDB/CellChat 细胞对汇总。；适配：导出 comm_receiver_sender_matrix.csv。
+    - 关系证据：methods/cell-cell-communication.md#输出；templates/cellchat-heatmap-count-bar/spec.json；运行证据：templates/cellchat-heatmap-count-bar/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

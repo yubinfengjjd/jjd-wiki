@@ -75,6 +75,11 @@
 - 模板 `render` 与历史归档模板 `run` 使用 Wiki 专用 R 库（`config.r_libs`）。运行时不联网装包：`install_dependencies.R` 换成只检查不安装的桩。
 - 装包只经 `deps --install` 或经作者明确批准的批量安装流程：先列出缺包清单，作者按批次批准后执行，R 包只装进 `r_libs` 的第一个目录、Python 生信包只装进专用工作盘环境；不往课题环境或系统库装包，不写系统盘缓存。
 - **文献复刻前置缺包清单与征求同意铁律（2026-11-22）**：在完成文献溯源、Methods 拆解与复刻思路分析之后、**开始执行复刻计算或安装任何新依赖之前**，必须对照本机现有 R/Python 环境整理**「需新增下载的 R 包 / Python 库清单」**（写清：本机已装包 vs 缺失待装包、各自对应的原文分析步骤与拟入库规范方法家族、以及潜在系统/版本兼容风险），**先向作者汇报并征得明确同意后方可安装**；装通的原生算法包默认以薄封装实现沉淀入对应规范方法家族并签发 `rwiki verify-method` 实跑收据，安装失败或不兼容者如实记 `not_run` 并说明替代边界。
+- **1:1 复刻视觉语法、原生绘图包与前端实测四铁律（2026-11-22 经验沉淀）**：
+  1. **原生绘图包优先与 6 要素 1:1 核查**：拆图阶段必须登记每个 Panel 的原生绘图包（如 `pheatmap`/`ComplexHeatmap`、`Nebulosa::plot_density`、`GseaVis::gseaNb`、`CellChat::netVisual_*`、`beyondcell`、`survminer::ggsurvplot`、`meta::forest`、`ggridges`）。本机已装包优先直接调用；跨语言重绘必须逐 Panel 核对 **6 项视觉要素**（背景底色白/黑、单元格边框与间隙、顶部/左侧注释色带、色条方位与紧凑比例、多轨附属子图如 GSEA 梯度带与 Ranked Metric、文字不截断防重叠），严禁以“代码无报错”代替像素级原图并排对照。
+  2. **画廊 `meta.json` 必建 + 前端实测铁律**：入库画廊必须同时生成 `gallery/<slug>/meta.json`（覆盖全部非排除图组的 `slug/label/panels/replica/side_by_side/replica_px/side_by_side_px`）与 `source.md`；入库后**必须实测 `/api/papers/{workflow_id}` 与 `/api/pages`**，核实 `reproduced_figure_count` 与预期复刻图数一致、每张计算图 `replica_url != null` 且无误报 `manifest_only`，并确认新增模板在图库和来源论文筛选中全部可见。
+  3. **Panel 清单反偷懒铁律**：严禁把多面板主图或附表（如 `Supp. Fig. S1–S8`）压成单条 `A` 占位；所有计算 Panel 必须逐字母登记（`A, B, C...`）并逐一完成模板归类，高辨识度原包图样不得粗暴塞入泛化旧模板。
+  4. **最小化架构与反过度防御原则**：修复前后端或校验器 Bug 时直击根因、保持最小增量，严禁堆叠无意义防御包装层与冗余兼容字段。
 - 缺包写 `not_run`，上游报错写 `fail`，都保留精确原因；不伪造通过，不用近似实现顶替。
 - 课题自己的 Python/R 环境由作者管理：缺包时列出包名问作者。
 

@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-22T01:25:06.753058+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/cellchat-heatmap-count-bar/spec.json": "b938d95643faecf721968e6c1abea9ddc640c28f3dbcd61b0387cc4bb0db2e2f",
+    "templates/cellchat-heatmap-count-bar/code/render.py": "df9526d4046f9005b5f734d9649d2e1f5ba0b3f52652446b36ec5d7d150bb1ca",
+    "templates/cellchat-heatmap-count-bar/code/panel.py": "eea256fd729f289b94f354469d4d63cb02507539b771810b002fad679d83deaa",
+    "templates/cellchat-heatmap-count-bar/code/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inline/matrix#columns": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "templates/cellchat-heatmap-count-bar/example/comm_receiver_sender_matrix.csv": "388776272665696a68bdde8a73678f666f6982c02192f6afcb5cb24c97aab6e9"
+  },
+  "outputs": {
+    "png": "9d77cc5c2a163bb45f3bb82a89eb90c10ad6f5e64ebe780f270901e7c067eeef",
+    "pdf": "64f77354ef47fd7f74aea6fdd71469c2e29503f78efb455735fcfcf2d0153843",
+    "svg": "d6de9f81d79712baadccd313e3147a63ad96cf0bffbc673ac340bf0f029ab558"
+  },
+  "environment": {
+    "executable": "E:\\research-wiki-env\\bio-python\\Scripts\\python.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-22T01:25:08.766933+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/complexheatmap-split-corr/spec.json": "9df01bfb35c393390b7837bf4ff50ccf2dfae96aac89d9377cae07be4d852909",
+    "templates/complexheatmap-split-corr/code/render.py": "df9526d4046f9005b5f734d9649d2e1f5ba0b3f52652446b36ec5d7d150bb1ca",
+    "templates/complexheatmap-split-corr/code/panel.py": "ee75cf09757e651d2c18483cf61ba576c3534084d2d81a054b099d050d2d7d7b",
+    "templates/complexheatmap-split-corr/code/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inline/correlations#columns": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "templates/complexheatmap-split-corr/example/split_corr_long.csv": "d2ec0f0c5b32f9648bbb9da497f3346e1eb9b39ba7cd5ccfd34194a730b25cc7"
+  },
+  "outputs": {
+    "png": "1a0e78f6128400252d8b10d05bb488115c212528d456e1d7cf4b6ab75f4e5345",
+    "pdf": "3f776d8675455df7ea0bfc982d2d87ed81ff26ce634e5b4118102d5b3066f632",
+    "svg": "e5f6b741b3c10cb21151a6d131e033158a96d7fd6ff173dc04ef740b65580400"
+  },
+  "environment": {
+    "executable": "E:\\research-wiki-env\\bio-python\\Scripts\\python.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

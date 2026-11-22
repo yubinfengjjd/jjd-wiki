@@ -46,7 +46,22 @@ keywords:
 - 药敏预测
 - 药物重定位
 - beyondcell
-figure_relations: []
+figure_relations:
+- figure: templates/beyondcell-quadrant-volcano
+  compatibility: adaptable
+  reason: Beyondcell 双阈值（Log2FC × pct.1-pct.2）象限药敏筛选散点图，作为 (drug-sensitivity-repositioning,
+    volcano) 默认模板。
+  prerequisites:
+  - 完成目标亚群药敏差异统计。
+  adaptation: 导出 beyondcell_quadrant_drugs.csv。
+  evidence:
+  - methods/drug-sensitivity-repositioning.md#输出
+  - templates/beyondcell-quadrant-volcano/spec.json
+  verification:
+    state: not_run
+    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    evidence:
+    - templates/beyondcell-quadrant-volcano/verify/figure.png
 next_steps:
 - direction: 方向 1：联合高风险亚组生存特征筛选获益人群
   when: 验证候选药物敏感组或目标基因抑制表型与患者临床预后的关系时
@@ -93,7 +108,9 @@ implementations:
   - **方向 2：探索候选药物靶点在共表达/PPI 网络中的拓扑位置**（触发条件：进一步分析敏感药物对应靶蛋白在核心互作模块或信号通路中的协同调控角色时；中间表：highlight-gene-sets；分析模版：methods/coexpression-ppi-network、methods/gene-set-enrichment；可视化模版：无）
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[templates/beyondcell-quadrant-volcano|单细胞药敏双阈值象限散点/火山图（Beyondcell）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    - 依据：Beyondcell 双阈值（Log2FC × pct.1-pct.2）象限药敏筛选散点图，作为 (drug-sensitivity-repositioning, volcano) 默认模板。；前提：完成目标亚群药敏差异统计。；适配：导出 beyondcell_quadrant_drugs.csv。
+    - 关系证据：methods/drug-sensitivity-repositioning.md#输出；templates/beyondcell-quadrant-volcano/spec.json；运行证据：templates/beyondcell-quadrant-volcano/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

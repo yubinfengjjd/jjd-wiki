@@ -86,6 +86,20 @@ figure_relations:
     state: not_run
     scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     evidence: []
+- figure: templates/complexheatmap-split-corr
+  compatibility: adaptable
+  reason: ComplexHeatmap 双轨行注释分块相关性星号热图，可切换为 variant 相关矩阵。
+  prerequisites:
+  - 计算多锚点×多临床分层相关系数与 P 值。
+  adaptation: 导出 split_corr_long.csv。
+  evidence:
+  - methods/immune-infiltration-tme.md#输出
+  - templates/complexheatmap-split-corr/spec.json
+  verification:
+    state: not_run
+    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    evidence:
+    - templates/complexheatmap-split-corr/verify/figure.png
 next_steps:
 - direction: 方向 1：免疫浸润亚型与临床生存预后关联
   when: 按免疫浸润模式或 ESTIMATE 评分划分微环境亚型后，检验其总生存或无进展生存差异时
@@ -155,6 +169,9 @@ implementations:
   - [[templates/lr-bipartite-bubble|配受体双轴连线气泡图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：关键免疫抑制基质亚群（发送群）与耗竭 T 细胞（接收群）间的配受体连线及两端平均表达量（着色）/0–100% 阳性细胞比例（尺寸）可切换为 variant 双轴连线气泡图；模板不重算检验。；前提：须明确发送群与接收群定义，并从单细胞表达矩阵额外汇总两群内配体/受体的平均表达量及 0–100% 阳性细胞比例（分母为各自定义细胞群总细胞数）。；适配：从配受体清单结合单细胞表达矩阵导出 lr_bipartite_pairs.csv（ligand, receptor, ligand_expr, ligand_pct, receptor_expr, receptor_pct）。
     - 关系证据：methods/immune-infiltration-tme.md#输出；templates/lr-bipartite-bubble/spec.json；运行证据：无
+  - [[templates/complexheatmap-split-corr|ComplexHeatmap 双轨行注释分块相关性星号热图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    - 依据：ComplexHeatmap 双轨行注释分块相关性星号热图，可切换为 variant 相关矩阵。；前提：计算多锚点×多临床分层相关系数与 P 值。；适配：导出 split_corr_long.csv。
+    - 关系证据：methods/immune-infiltration-tme.md#输出；templates/complexheatmap-split-corr/spec.json；运行证据：templates/complexheatmap-split-corr/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

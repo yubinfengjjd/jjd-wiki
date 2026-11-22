@@ -174,10 +174,13 @@ def main():
     use_tfs = pref_tfs + extra_tfs
     tf_avg = pd.DataFrame({c: tf.loc[grp_map.index[grp_map == c], use_tfs].mean() for c in col_order_f})
     tf_z = tf_avg.sub(tf_avg.mean(axis=1), axis=0).div(tf_avg.std(axis=1) + 1e-6, axis=0)
-    im_f = ax_f.imshow(tf_z.values, cmap="RdBu_r", vmin=-1.5, vmax=1.5, aspect="auto")
-    ax_f.set_xticks(range(len(col_order_f))); ax_f.set_xticklabels(col_order_f, rotation=45, ha="left", fontsize=5.8, fontweight="bold")
+    im_f = ax_f.pcolormesh(np.arange(tf_z.shape[1] + 1), np.arange(tf_z.shape[0] + 1),
+                           np.clip(tf_z.values, -1.5, 1.5), cmap="RdBu_r", vmin=-1.5, vmax=1.5,
+                           edgecolors="#222222", linewidth=0.45)
+    ax_f.invert_yaxis(); ax_f.set_xlim(0, tf_z.shape[1]); ax_f.set_ylim(tf_z.shape[0], 0)
+    ax_f.set_xticks(np.arange(len(col_order_f)) + 0.5); ax_f.set_xticklabels(col_order_f, rotation=45, ha="left", fontsize=5.6, fontweight="bold")
     ax_f.xaxis.tick_top()
-    ax_f.set_yticks(range(len(use_tfs))); ax_f.set_yticklabels(use_tfs, fontsize=6.4, style="italic", fontweight="bold")
+    ax_f.set_yticks(np.arange(len(use_tfs)) + 0.5); ax_f.set_yticklabels(use_tfs, fontsize=6.2, style="italic", fontweight="bold")
     for lbl in ax_f.get_yticklabels():
         if lbl.get_text() in ("YY1", "PAX6"):
             lbl.set_color("#C0392B")
@@ -185,24 +188,36 @@ def main():
     cb_f.set_label("Dorothea Z-score", fontsize=6.5); cb_f.ax.tick_params(labelsize=5.8)
     add_panel_label(ax_f, "F", x=-0.24, y=1.16)
 
-    # Right of bottom: Top = 6G (YY1 vs PAX6 PDAC essentiality & TF activity strip) | Bottom = 6H, 6I, 6J
-    bot_r = gridspec.GridSpecFromSubplotSpec(2, 1, subplot_spec=bot[1], height_ratios=[0.85, 1.15], hspace=0.35)
-    ax_g = fig.add_subplot(bot_r[0])
-    # Display real LMIC cell-level YY1 + top-10 co-activated TF activity strip (honest note: DepMap 25Q3 portal not bundled locally)
-    top_co_tfs = [t for t in ["YY1", "MYC", "E2F1", "FOXA1", "KLF5", "KLF4"] if t in tf.columns][:2]
+    # Right of bottom: Top = 6G (Stacked 2-row Dual-Scale Bordered Heatmap: Dependency & GeneEffect proxy) | Bottom = 6H, 6I, 6J
+    bot_r = gridspec.GridSpecFromSubplotSpec(2, 1, subplot_spec=bot[1], height_ratios=[0.95, 1.15], hspace=0.38)
+    g_sub = gridspec.GridSpecFromSubplotSpec(2, 1, subplot_spec=bot_r[0], hspace=0.58)
+    top_co_tfs = [t for t in ["PAX6", "YY1", "MYC", "E2F1", "FOXA1", "KLF5"] if t in tf.columns][:2]
     if len(top_co_tfs) < 2:
         top_co_tfs = list(tf.columns[:2])
     strip_cells = lmic_ids[:36]
-    strip_mat = tf.loc[strip_cells, top_co_tfs].T.values
-    im_g = ax_g.imshow(strip_mat, cmap="RdBu_r", vmin=-2.0, vmax=2.0, aspect="auto")
-    ax_g.set_yticks(range(len(top_co_tfs))); ax_g.set_yticklabels(top_co_tfs, fontsize=7.5, style="italic", fontweight="bold")
-    ax_g.yaxis.tick_right()
-    ax_g.set_xticks([])
-    ax_g.set_title("Single-Cell YY1 & Master TF Activity across LMIC Cells (Proxy for External DepMap 25Q3 Portal)",
-                   fontsize=7.0, style="italic", color="#444444", pad=3)
-    cb_g = plt.colorbar(im_g, ax=ax_g, orientation="horizontal", fraction=0.10, pad=0.12, shrink=0.45)
-    cb_g.ax.tick_params(labelsize=5.8); cb_g.set_label("VIPER Activity", fontsize=6.2)
-    add_panel_label(ax_g, "G", x=-0.08, y=1.22)
+    raw_strip = tf.loc[strip_cells, top_co_tfs].T.values
+    # Track 1: Scaled Dependency Proxy (0 -> 1 OrRd, black-bordered pheatmap strip)
+    dep_mat = 1.0 / (1.0 + np.exp(-raw_strip))
+    ax_g1 = fig.add_subplot(g_sub[0])
+    im_g1 = ax_g1.pcolormesh(np.arange(dep_mat.shape[1] + 1), np.arange(dep_mat.shape[0] + 1), dep_mat,
+                             cmap="OrRd", vmin=0.0, vmax=1.0, edgecolors="#1c1c1c", linewidth=0.45)
+    ax_g1.invert_yaxis(); ax_g1.set_xlim(0, dep_mat.shape[1]); ax_g1.set_ylim(dep_mat.shape[0], 0)
+    ax_g1.set_yticks(np.arange(len(top_co_tfs)) + 0.5); ax_g1.set_yticklabels(top_co_tfs, fontsize=6.8, style="italic", fontweight="bold")
+    ax_g1.yaxis.tick_right(); ax_g1.set_xticks([])
+    ax_g1.set_title("Gene Dependency Proxy (LMIC VIPER Logistic Score · External DepMap 25Q3 Proxy)", fontsize=6.2, style="italic", color="#333333", pad=2)
+    cb_g1 = plt.colorbar(im_g1, ax=ax_g1, orientation="horizontal", fraction=0.14, pad=0.10, shrink=0.35)
+    cb_g1.ax.tick_params(labelsize=5.0); cb_g1.set_label("Gene Dependency", fontsize=5.5)
+    add_panel_label(ax_g1, "G", x=-0.08, y=1.35)
+
+    # Track 2: Signed GeneEffect Proxy (-2 -> 0 -> +2 RdBu_r, black-bordered pheatmap strip)
+    ax_g2 = fig.add_subplot(g_sub[1])
+    im_g2 = ax_g2.pcolormesh(np.arange(raw_strip.shape[1] + 1), np.arange(raw_strip.shape[0] + 1), -raw_strip,
+                             cmap="RdBu_r", vmin=-2.0, vmax=1.0, edgecolors="#1c1c1c", linewidth=0.45)
+    ax_g2.invert_yaxis(); ax_g2.set_xlim(0, raw_strip.shape[1]); ax_g2.set_ylim(raw_strip.shape[0], 0)
+    ax_g2.set_yticks(np.arange(len(top_co_tfs)) + 0.5); ax_g2.set_yticklabels(top_co_tfs, fontsize=6.8, style="italic", fontweight="bold")
+    ax_g2.yaxis.tick_right(); ax_g2.set_xticks([])
+    cb_g2 = plt.colorbar(im_g2, ax=ax_g2, orientation="horizontal", fraction=0.14, pad=0.10, shrink=0.35)
+    cb_g2.ax.tick_params(labelsize=5.0); cb_g2.set_label("GeneEffect (Proxy)", fontsize=5.5)
 
     hij_g = gridspec.GridSpecFromSubplotSpec(1, 3, subplot_spec=bot_r[1], wspace=0.32)
     # 6H: NRP1 vs YY1 DoRothEA scatter with marginal histograms

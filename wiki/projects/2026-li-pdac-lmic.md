@@ -5,36 +5,41 @@ title: 胰腺导管腺癌肝转移起始细胞（LMIC）与 SEMA3A-NRP1 轴时�
 playbook: pdac-metastasis-spatiotemporal-playbook
 status: active
 templates:
-- nebulosa-kde-umap
-- vector-flow-umap
-- misty-community-network
-- visium-hex-celldegree
-- nmf-niche-dotbar-combo
-- spatial-lr-coloc-dual
-- raincloud-box-combo
+- beyondcell-quadrant-volcano
+- cellchat-heatmap-count-bar
+- cellchat-signaling-ring
+- cluster-kegg-bars
+- clustered-corr-boxes
+- complexheatmap-split-corr
+- curved-hub-pathway-net
+- depmap-dual-scale-heatmap
+- diffusion-trajectory-overlay
+- drug-sensitivity-rank-lollipop
+- gseavis-tri-track
+- km-survival-curve
+- lr-bubble-matrix
 - marginal-hist-scatter
+- marker-bubble-dotplot
 - meta-forest-hr
 - mirrored-prop-bar
-- drug-sensitivity-rank-lollipop
-- scrna-celltype-umap
-- split-condition-umap
-- scrna-feature-umap-grid
-- stage-stacked-prop-bar
-- roe-cox-heatmap
+- misty-community-network
+- nebulosa-kde-umap
+- nebulosa-white-kde-umap
+- nmf-niche-dotbar-combo
 - pathway-zscore-heatmap
-- stage-boxplot-jitter-sig
-- diffusion-trajectory-overlay
-- km-survival-curve
-- cluster-kegg-bars
-- gsea-running-enrichment
-- spatial-cooccurrence-matrix
+- pheatmap-grouped-bordered
+- raincloud-box-combo
+- roe-cox-heatmap
+- scrna-celltype-umap
+- scrna-feature-umap-grid
 - set-venn
-- lr-bubble-matrix
-- clustered-corr-boxes
-- coexpr-hub-radial-network
-- metabolism-lollipop-dotplot
-- marker-bubble-dotplot
-- cellchat-signaling-ring
+- spatial-cooccurrence-matrix
+- spatial-lr-coloc-dual
+- split-condition-umap
+- stage-boxplot-jitter-sig
+- stage-stacked-prop-bar
+- vector-flow-umap
+- visium-hex-celldegree
 methods:
 - doublet-detection
 - cell-quality-control
@@ -55,7 +60,9 @@ methods:
 - immune-infiltration-tme
 - survival-prognosis-analysis
 - drug-sensitivity-repositioning
-summary: Li et al. (Journal of Translational Medicine, 2026, PMC13508459) 胰腺导管腺癌肝转移时空多组学 5 阶段步进走线实录：全流程实跑 25 套原生 R/Python 生信算法包，从 GSE197177 恶性上皮图谱、TSPAN1_MC2/LMIC 转移起始群体、GSM8452857/GSM7498817 Visium 空间生态位、CAF–LMIC SEMA3A–NRP1 通讯轴、YY1 与 scFEA 代谢重编程到 beyondcell 单细胞药敏重定位。
+summary: Li et al. (Journal of Translational Medicine, 2026, PMC13508459) 胰腺导管腺癌肝转移时空多组学
+  5 阶段步进走线实录：全流程实跑 25 套原生 R/Python 生信算法包，从 GSE197177 恶性上皮图谱、TSPAN1_MC2/LMIC 转移起始群体、GSM8452857/GSM7498817
+  Visium 空间生态位、CAF–LMIC SEMA3A–NRP1 通讯轴、YY1 与 scFEA 代谢重编程到 beyondcell 单细胞药敏重定位。
 ---
 # 胰腺导管腺癌肝转移起始细胞（LMIC）与 SEMA3A-NRP1 轴时空多组学解析（Li et al., 2026）
 

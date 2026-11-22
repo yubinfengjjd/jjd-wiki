@@ -1,0 +1,21 @@
+{
+  "entry": "code/render.py",
+  "language": "python",
+  "panel": "code/panel.py",
+  "tables": {
+    "ranked": {
+      "interface": "",
+      "filename": "gseavis_ranked_genes.csv",
+      "description": "按差异统计量排序的基因表（gene, rank_metric, in_geneset）",
+      "required": true,
+      "columns": {}
+    }
+  },
+  "style": {
+    "title": "PDAC LMIC · Oncogenic Signaling GSEA (GseaVis Style)",
+    "dpi": 300,
+    "width_in": 6.0,
+    "height_in": 5.2
+  },
+  "parameters": {}
+}

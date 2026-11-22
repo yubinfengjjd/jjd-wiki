@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-22T01:24:04.802457+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/pheatmap-grouped-bordered/spec.json": "431dc46e9cba3a0d31e8d84338d8dacef1b9e194f840d15a7716ba9b82374e75",
+    "templates/pheatmap-grouped-bordered/code/render.py": "df9526d4046f9005b5f734d9649d2e1f5ba0b3f52652446b36ec5d7d150bb1ca",
+    "templates/pheatmap-grouped-bordered/code/panel.py": "3c097f4575f1b31937f7fcf2fd8ef7d520ebab2f2f36e52cc7296d575e152163",
+    "templates/pheatmap-grouped-bordered/code/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inline/matrix#columns": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "templates/pheatmap-grouped-bordered/example/pheatmap_grouped_scores.csv": "1b102f9e7354674914333987b726bbe481372c085851aee48ec6763ea1ab9fdd"
+  },
+  "outputs": {
+    "png": "f112919158bf1ea6c6da5d851e968c4668e9e185999735ae4cf071fd08d99b98",
+    "pdf": "e79fcbb28d2c17e1c903c8eb6668d5ab53afaa20b204ec2946e159cbdeb2775d",
+    "svg": "5164fcd475d6281f98f4741a77f9bb0ba19fb934313dd57f8d50d7fb840993b0"
+  },
+  "environment": {
+    "executable": "E:\\research-wiki-env\\bio-python\\Scripts\\python.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

@@ -46,7 +46,21 @@ keywords:
 - infercnvpy
 - scanpy
 - anndata
-figure_relations: []
+figure_relations:
+- figure: templates/depmap-dual-scale-heatmap
+  compatibility: adaptable
+  reason: DepMap 双标度横向黑框基因依赖性与效应热图，作为 (genomic-epigenomic-landscape, heatmap) 默认模板。
+  prerequisites:
+  - 准备依赖概率 (0-1) 与效应分数矩阵。
+  adaptation: 导出 depmap_dependency_strip.csv 与 depmap_gene_effect_strip.csv。
+  evidence:
+  - methods/genomic-epigenomic-landscape.md#输出
+  - templates/depmap-dual-scale-heatmap/spec.json
+  verification:
+    state: not_run
+    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    evidence:
+    - templates/depmap-dual-scale-heatmap/verify/figure.png
 next_steps:
 - direction: 方向 1：高频突变或 CNV 状态驱动的转录组表达差异检验
   when: 识别关键驱动突变基因或拷贝数扩增/缺失后，检验其对下游基因表达或通路活性的顺式/反式影响时
@@ -106,7 +120,9 @@ implementations:
   - **方向 3：基因组变异景观与免疫微环境浸润耦合分析**（触发条件：分析高频突变/新抗原负荷或 MSI 状态是否与免疫细胞浸润及免疫逃逸特征相关时；中间表：pathway-score-table；分析模版：methods/immune-infiltration-tme、recipes/figureya-71ssgsea-update；可视化模版：templates/scp-cell-cor-heatmap）
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[templates/depmap-dual-scale-heatmap|DepMap 双标度横向黑框基因依赖性与效应热图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    - 依据：DepMap 双标度横向黑框基因依赖性与效应热图，作为 (genomic-epigenomic-landscape, heatmap) 默认模板。；前提：准备依赖概率 (0-1) 与效应分数矩阵。；适配：导出 depmap_dependency_strip.csv 与 depmap_gene_effect_strip.csv。
+    - 关系证据：methods/genomic-epigenomic-landscape.md#输出；templates/depmap-dual-scale-heatmap/spec.json；运行证据：templates/depmap-dual-scale-heatmap/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

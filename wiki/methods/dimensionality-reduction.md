@@ -151,6 +151,20 @@ figure_relations:
     scope: 2026-11-22 核对方法输出语义与模板 spec.json 契约并通过真实 PDAC 切片 verify-template 验证。
     evidence:
     - templates/nebulosa-kde-umap/verify/figure.png
+- figure: templates/nebulosa-white-kde-umap
+  compatibility: adaptable
+  reason: 白底无框 Nebulosa::plot_density 风格连续 magma 密度流形图，可切换为 variant 核密度 UMAP。
+  prerequisites:
+  - 提供 UMAP 坐标与非负连续特征值。
+  adaptation: 导出 nebulosa_white_cells.csv。
+  evidence:
+  - methods/dimensionality-reduction.md#输出
+  - templates/nebulosa-white-kde-umap/spec.json
+  verification:
+    state: not_run
+    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    evidence:
+    - templates/nebulosa-white-kde-umap/verify/figure.png
 data_domains:
 - single-cell
 next_steps:
@@ -215,6 +229,9 @@ next_steps:
   - [[templates/nebulosa-kde-umap|深色背景 Nebulosa 核密度加权 UMAP 图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对方法输出语义与模板 spec.json 契约并通过真实 PDAC 切片 verify-template 验证。
     - 依据：以深色背景 magma 二维核密度（Nebulosa）呈现降维坐标上的稀疏基因/通路富集热点，作为 (dimensionality-reduction, umap) 默认模板。；前提：提供 UMAP_1、UMAP_2 与非负连续 feature_value 列。；适配：导出 nebulosa_umap_cells.csv（cell_id, UMAP_1, UMAP_2, feature_value）。
     - 关系证据：methods/dimensionality-reduction.md#输出；templates/nebulosa-kde-umap/spec.json；运行证据：templates/nebulosa-kde-umap/verify/figure.png
+  - [[templates/nebulosa-white-kde-umap|白底无框 Nebulosa 核密度 UMAP 图（药敏/基因富集）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    - 依据：白底无框 Nebulosa::plot_density 风格连续 magma 密度流形图，可切换为 variant 核密度 UMAP。；前提：提供 UMAP 坐标与非负连续特征值。；适配：导出 nebulosa_white_cells.csv。
+    - 关系证据：methods/dimensionality-reduction.md#输出；templates/nebulosa-white-kde-umap/spec.json；运行证据：templates/nebulosa-white-kde-umap/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

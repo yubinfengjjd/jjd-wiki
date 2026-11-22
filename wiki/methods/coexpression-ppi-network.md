@@ -82,6 +82,20 @@ figure_relations:
     state: not_run
     scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     evidence: []
+- figure: templates/curved-hub-pathway-net
+  compatibility: adaptable
+  reason: 贝塞尔弧线枢纽基因-信号通路相关星形网络图，可切换为 variant 枢纽网络。
+  prerequisites:
+  - 计算单枢纽基因与多通路相关系数。
+  adaptation: 导出 hub_pathway_edges.csv。
+  evidence:
+  - methods/coexpression-ppi-network.md#输出
+  - templates/curved-hub-pathway-net/spec.json
+  verification:
+    state: not_run
+    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    evidence:
+    - templates/curved-hub-pathway-net/verify/figure.png
 next_steps:
 - direction: 方向 1：对核心模块基因做通路富集与功能注释
   when: 识别出与关键临床性状显著相关的 WGCNA 模块或高连通度 PPI 子模块时
@@ -131,6 +145,9 @@ next_steps:
   - [[templates/ordered-module-track-curve|排序样本共表达模块曲线与分期色带图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：共表达模块（如 S100B 模块）在按分期与活性排序的微区域/样本上的平均表达轨迹可与底部组织学分期色带组合展示。；前提：mean_log2_norm 为模块内基因在各样本上的平均对数归一化表达量。；适配：导出 ordered_module_expression.csv（sample_id, site, mean_log2_norm）。
     - 关系证据：methods/coexpression-ppi-network.md#输出；templates/ordered-module-track-curve/spec.json；运行证据：无
+  - [[templates/curved-hub-pathway-net|贝塞尔弧线枢纽基因-信号通路相关星形网络图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    - 依据：贝塞尔弧线枢纽基因-信号通路相关星形网络图，可切换为 variant 枢纽网络。；前提：计算单枢纽基因与多通路相关系数。；适配：导出 hub_pathway_edges.csv。
+    - 关系证据：methods/coexpression-ppi-network.md#输出；templates/curved-hub-pathway-net/spec.json；运行证据：templates/curved-hub-pathway-net/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

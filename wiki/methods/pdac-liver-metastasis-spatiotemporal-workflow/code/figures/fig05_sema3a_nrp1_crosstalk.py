@@ -142,20 +142,20 @@ def main():
         if ci == 0:
             add_panel_label(ax_t, "C", x=-0.24, y=1.22)
 
-    # ---------- ROW 2: 5D (Corr Heatmap) | 5E (Meta Forest) + 5F/G/H/I ----------
-    r2 = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=outer[1], width_ratios=[0.78, 2.35], wspace=0.22)
+    # ---------- ROW 2: 5D (ComplexHeatmap Split Corr) | 5E (Meta Forest) + 5F/G/H/I ----------
+    r2 = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=outer[1], width_ratios=[0.74, 2.38], wspace=0.40)
 
-    # 5D: Real TCGA-PAAD correlation heatmap (NRP1 & SEMA3A vs EMT/TGF-beta targets across clinical strata)
+    # 5D: ComplexHeatmap-style split correlation matrix with left 2-track annotation + white cell borders
     ax_d = fig.add_subplot(r2[0])
     targets_d = [g for g in ["SEMA3A", "VIM", "CDH1", "CDH2", "CDCA7", "SERPINE1", "SNAI1", "COL1A1", "SMAD2", "SMAD4"] if f"expr_{g}" in tcga.columns]
-    # Stratify TCGA-PAAD by grade/stage strata + All cohort for multi-column correlation comparison
     strata = {
         "TCGA_All": tcga,
         "Grade_G1/2": tcga[tcga["neoplasm_histologic_grade"].isin(["G1", "G2"])],
         "Grade_G3": tcga[tcga["neoplasm_histologic_grade"].isin(["G3", "G4"])],
         "Stage_T3/4": tcga[tcga["pathologic_T"].astype(str).str.contains("T3|T4")],
     }
-    corr_rows, star_rows, row_labels = [], [], []
+    corr_rows, star_rows, row_labels, anchors_list, ptype_list = [], [], [], [], []
+    emt_set = {"SEMA3A", "VIM", "CDH1", "CDH2", "CDCA7"}
     for anchor in ["NRP1", "SEMA3A"]:
         for tg in targets_d:
             if tg == anchor:
@@ -171,19 +171,35 @@ def main():
                 r_vals.append(rv); s_vals.append(p_to_stars(pv))
             corr_rows.append(r_vals); star_rows.append(s_vals)
             row_labels.append(f"{anchor}:{tg}")
+            anchors_list.append(anchor)
+            ptype_list.append("EMT" if tg in emt_set else "TGFb")
     c_arr = np.array(corr_rows)
-    im_d = ax_d.imshow(c_arr, cmap="RdBu_r", vmin=-0.6, vmax=0.6, aspect="auto")
-    for ri in range(c_arr.shape[0]):
-        for ci in range(c_arr.shape[1]):
+    nrd, ncd = c_arr.shape
+    im_d = ax_d.pcolormesh(np.arange(ncd + 1), np.arange(nrd + 1), np.clip(c_arr, -0.6, 0.6),
+                           cmap="RdBu_r", vmin=-0.6, vmax=0.6, edgecolors="white", linewidth=1.3)
+    ax_d.invert_yaxis(); ax_d.set_xlim(0, ncd); ax_d.set_ylim(nrd, 0)
+    # Left 2-track ComplexHeatmap row annotation strips (Anchor: NRP1 red / SEMA3A blue; Group: EMT peach / TGFb gold)
+    for ri in range(nrd):
+        acol = "#D94A38" if anchors_list[ri] == "NRP1" else "#2E7DB2"
+        pcol = "#F5B7B1" if ptype_list[ri] == "EMT" else "#F9E79F"
+        ax_d.add_patch(mpatches.Rectangle((-0.55, ri + 0.05), 0.22, 0.90, facecolor=acol, edgecolor="white", lw=0.4, clip_on=False))
+        ax_d.add_patch(mpatches.Rectangle((-0.28, ri + 0.05), 0.22, 0.90, facecolor=pcol, edgecolor="white", lw=0.4, clip_on=False))
+        for ci in range(ncd):
             st = star_rows[ri][ci]
             if st != "ns":
-                ax_d.text(ci, ri, st, ha="center", va="center", fontsize=6.0, color="white" if abs(c_arr[ri, ci]) > 0.35 else "#111111")
-    ax_d.set_yticks(range(len(row_labels))); ax_d.set_yticklabels([r.split(":")[1] for r in row_labels], fontsize=6.2, fontweight="bold")
-    ax_d.yaxis.tick_right()
-    ax_d.set_xticks(range(len(strata))); ax_d.set_xticklabels(list(strata.keys()), rotation=45, ha="right", fontsize=6.2)
+                ax_d.text(ci + 0.5, ri + 0.5, st, ha="center", va="center", fontsize=5.8,
+                          color="white" if abs(c_arr[ri, ci]) > 0.35 else "#111111", fontweight="bold")
+    # Horizontal split line separating NRP1 block from SEMA3A block
+    split_d = sum(1 for a in anchors_list if a == "NRP1")
+    ax_d.axhline(split_d, color="white", lw=3.0)
+    ax_d.set_yticks(np.arange(nrd) + 0.5); ax_d.set_yticklabels([r.split(":")[1] for r in row_labels], fontsize=5.8, fontweight="bold")
+    ax_d.yaxis.tick_right(); ax_d.tick_params(axis="y", length=0, pad=2.0)
+    ax_d.set_xticks(np.arange(ncd) + 0.5); ax_d.set_xticklabels(list(strata.keys()), rotation=42, ha="right", fontsize=5.8)
+    for sp in ax_d.spines.values():
+        sp.set_visible(False)
     cb_d = plt.colorbar(im_d, ax=ax_d, orientation="horizontal", fraction=0.04, pad=0.14)
-    cb_d.set_label("Spearman r", fontsize=6.5); cb_d.ax.tick_params(labelsize=5.8)
-    add_panel_label(ax_d, "D", x=-0.18, y=1.06)
+    cb_d.set_label("Correlation coefficient (Spearman r)", fontsize=6.0); cb_d.ax.tick_params(labelsize=5.5)
+    add_panel_label(ax_d, "D", x=-0.26, y=1.06)
 
     # Right of Row 2: Top = 5E (Meta forest plots) | Bottom = 5F, 5G, 5H, 5I
     r2_r = gridspec.GridSpecFromSubplotSpec(2, 1, subplot_spec=r2[1], height_ratios=[1.18, 1.05], hspace=0.38)

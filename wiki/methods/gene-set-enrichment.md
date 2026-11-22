@@ -140,6 +140,20 @@ figure_relations:
     state: not_run
     scope: 2026-11-21 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     evidence: []
+- figure: templates/gseavis-tri-track
+  compatibility: adaptable
+  reason: GseaVis 三轨跑分曲线（曲线+条码红蓝梯度+Ranked Metric 面积图），可切换为 variant GSEA 曲线。
+  prerequisites:
+  - 提供按统计量排序基因与命中标记。
+  adaptation: 导出 gseavis_ranked_genes.csv。
+  evidence:
+  - methods/gene-set-enrichment.md#输出
+  - templates/gseavis-tri-track/spec.json
+  verification:
+    state: not_run
+    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    evidence:
+    - templates/gseavis-tri-track/verify/figure.png
 next_steps:
 - direction: 方向 1：锁定关键基因集做逐细胞/逐样本活性打分
   when: 从富集通路锁定核心功能基因集后，需定量每个细胞或样本的活性得分时
@@ -200,6 +214,9 @@ data_domains:
   - [[templates/gsea-running-enrichment|富集跑分曲线与条码图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-21 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：全基因排序 GSEA 富集分析的逐位置 Running Enrichment Score 曲线、峰值位置、命中条码与 NES/FDR 统计可整理为 default 跑分曲线图；模板不重算 GSEA 置换检验。；前提：须明确基因排序依据（如 DESeq2 Wald stat / log2FC）及 GSEA 统计摘要中的基因集名称、NES 与校正口径。；适配：导出 gsea_running_es_curves.csv（x, runningScore, position, 可选 panel）与 gsea_summary.csv（Description, NES, p.adjust）。
     - 关系证据：methods/gene-set-enrichment.md#输出；templates/gsea-running-enrichment/spec.json；templates/gsea-running-enrichment/verify/verify.json；运行证据：无
+  - [[templates/gseavis-tri-track|GseaVis 三轨跑分曲线-红蓝排序梯度-指标分布图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    - 依据：GseaVis 三轨跑分曲线（曲线+条码红蓝梯度+Ranked Metric 面积图），可切换为 variant GSEA 曲线。；前提：提供按统计量排序基因与命中标记。；适配：导出 gseavis_ranked_genes.csv。
+    - 关系证据：methods/gene-set-enrichment.md#输出；templates/gseavis-tri-track/spec.json；运行证据：templates/gseavis-tri-track/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

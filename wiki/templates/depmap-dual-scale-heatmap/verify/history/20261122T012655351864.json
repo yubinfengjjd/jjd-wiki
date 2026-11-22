@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-22T01:25:12.637237+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/depmap-dual-scale-heatmap/spec.json": "c1525b8a2fa15e06407b9228cc1f3b7f9abd47210665bbdd73c6cdf2ebcc3df3",
+    "templates/depmap-dual-scale-heatmap/code/render.py": "df9526d4046f9005b5f734d9649d2e1f5ba0b3f52652446b36ec5d7d150bb1ca",
+    "templates/depmap-dual-scale-heatmap/code/panel.py": "b0588d991985b91bdac6065658d6989318d8769e75541e866f36f93446928616",
+    "templates/depmap-dual-scale-heatmap/code/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inline/dependency#columns": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "inline/gene_effect#columns": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "templates/depmap-dual-scale-heatmap/example/depmap_dependency_strip.csv": "e4645e8b3de22d67bd377dca274b162a864c18c4636eb879df307dd215df74e2",
+    "templates/depmap-dual-scale-heatmap/example/depmap_gene_effect_strip.csv": "38f3af42388f4dee9ba0e27f5a638f76a63d11d3806c83f4eb6729800a59b8da"
+  },
+  "outputs": {
+    "png": "4089adc08758aed1b11f99bdba1915b34a03b2a0b167ed7e5086374bef024cdf",
+    "pdf": "f21dbd11d4c20016b589e0e146ef7d66fac9c344aae4bd7170500e0b72ee69f0",
+    "svg": "959edc557f487ede520ba689299e13e1db948eca9406f3db80c1cd6dde4cc5e0"
+  },
+  "environment": {
+    "executable": "E:\\research-wiki-env\\bio-python\\Scripts\\python.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

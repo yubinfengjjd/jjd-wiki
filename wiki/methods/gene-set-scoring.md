@@ -208,6 +208,20 @@ figure_relations:
     state: not_run
     scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     evidence: []
+- figure: templates/pheatmap-grouped-bordered
+  compatibility: adaptable
+  reason: pheatmap 紧凑黑框 4 组热图（顶部注释条+左侧竖色条+完整通路名），可切换为 variant 代谢/通路热图。
+  prerequisites:
+  - 提供分组特征均值矩阵。
+  adaptation: 导出 pheatmap_grouped_scores.csv。
+  evidence:
+  - methods/gene-set-scoring.md#输出
+  - templates/pheatmap-grouped-bordered/spec.json
+  verification:
+    state: not_run
+    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    evidence:
+    - templates/pheatmap-grouped-bordered/verify/figure.png
 next_steps:
 - direction: 方向 1：按高/低活性得分分组深挖差异与轨迹
   when: 识别出高活性细胞亚群（如 High-Lactylation 亚群）后，比较高低分组差异或拟时序动态时
@@ -300,6 +314,9 @@ render_bridges:
   - [[templates/faceted-overlap-density|多基因分面双组半透明重叠核密度图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：特征基因或基因集签名在两组样本（如 MIS vs EM/IM）间的分布差异可绘制为分面半透明重叠高斯核密度图与顶部红色显著性星号横线。；前提：每组样本量 >= 3 且方差非零以支持高斯 KDE 拟合。；适配：导出 gene_group_density_long.csv（gene, sample_id, group, log2_expr）。
     - 关系证据：methods/gene-set-scoring.md#输出；templates/faceted-overlap-density/spec.json；运行证据：无
+  - [[templates/pheatmap-grouped-bordered|pheatmap 紧凑黑框分组注释热图（代谢/通路活性）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
+    - 依据：pheatmap 紧凑黑框 4 组热图（顶部注释条+左侧竖色条+完整通路名），可切换为 variant 代谢/通路热图。；前提：提供分组特征均值矩阵。；适配：导出 pheatmap_grouped_scores.csv。
+    - 关系证据：methods/gene-set-scoring.md#输出；templates/pheatmap-grouped-bordered/spec.json；运行证据：templates/pheatmap-grouped-bordered/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

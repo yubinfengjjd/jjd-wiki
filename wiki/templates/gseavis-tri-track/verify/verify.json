@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-22T01:25:04.936460+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/gseavis-tri-track/spec.json": "c3ba17539cd3804083f5c877d2a86a0cffb293bc78b63f6cbba6a312e1725088",
+    "templates/gseavis-tri-track/code/render.py": "df9526d4046f9005b5f734d9649d2e1f5ba0b3f52652446b36ec5d7d150bb1ca",
+    "templates/gseavis-tri-track/code/panel.py": "a5a1ffd04b352692c691f872e619705825a89416eb1324ee9ff0e210b9f24796",
+    "templates/gseavis-tri-track/code/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "inline/ranked#columns": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "templates/gseavis-tri-track/example/gseavis_ranked_genes.csv": "839e0d5e8ed20a8c847ff13850465885554af23c1bd4acca14097dd8c8916821"
+  },
+  "outputs": {
+    "png": "044f7b8d573db2afbcf5e43a787cb0576b23d6ffd63b32ca19b836c928c7f5a7",
+    "pdf": "31d42d5fc875e9caeb17ff856cb441ed75ab224eb7861906acbac3ddb5cc40d3",
+    "svg": "492e48143d03660e308fd0e10466f858676336d16d5241cb0163141f591e2c4e"
+  },
+  "environment": {
+    "executable": "E:\\research-wiki-env\\bio-python\\Scripts\\python.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
