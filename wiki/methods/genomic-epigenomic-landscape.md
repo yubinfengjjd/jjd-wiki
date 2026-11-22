@@ -101,9 +101,12 @@ implementations:
   source_paper: 2026-li-pdac-lmic
   entrypoint: code/infercnvpy_totalcnv.py:run_infercnvpy_totalcnv
   dependencies:
-  - infercnvpy
-  - scanpy
   - anndata
+  - infercnvpy
+  - numpy
+  - pandas
+  - scanpy
+  - scipy
   verification: verification/infercnvpy-totalcnv.json
 ---
 # 基因组突变、CNV 与表观遗传图谱

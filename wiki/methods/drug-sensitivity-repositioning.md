@@ -96,6 +96,7 @@ implementations:
   entrypoint: code/beyondcell_scrna_drug.R:run_beyondcell_drug
   dependencies:
   - beyondcell
+  - utils
   verification: verification/beyondcell-scrna-drug.json
 ---
 # 药物敏感性预测、CMap 重定位与靶点关联分析

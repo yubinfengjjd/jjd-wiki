@@ -1837,3 +1837,5 @@
 ## [2026-11-22 01:31 UTC] ready 8: pheatmap-grouped-bordered, nebulosa-white-kde-umap, beyondcell-quadrant-volcano, gseavis-tri-track, cellchat-heatmap-count-bar, complexheatmap-split-corr, curved-hub-pathway-net, depmap-dual-scale-heatmap
 
 ## [2026-11-22 02:04 UTC] Sync method library with Paper 3 algorithms (VECTOR/scTour velocity, summaries & keywords)
+
+## [2026-11-22 02:35 UTC] Sync 5 method dependencies with runtime.json and harden 1:1 visual/data-integrity rules in AGENTS.md

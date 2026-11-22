@@ -74,6 +74,8 @@ implementations:
   entrypoint: code/dorothea_viper_tf.R:run_dorothea_viper_tf
   dependencies:
   - dorothea
+  - stats
+  - utils
   - viper
   verification: verification/dorothea-viper-tf.json
 - id: gsva-bulk-scoring

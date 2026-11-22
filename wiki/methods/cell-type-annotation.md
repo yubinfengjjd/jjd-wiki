@@ -62,6 +62,7 @@ implementations:
   source_paper: 2026-li-pdac-lmic
   entrypoint: code/scmalignantfinder_malignant.py:run_scmalignantfinder
   dependencies:
+  - anndata
   - scMalignantFinder
   - scanpy
   - scikit-learn

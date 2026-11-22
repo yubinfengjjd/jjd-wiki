@@ -60,6 +60,7 @@ implementations:
   dependencies:
   - fgsea
   - msigdbr
+  - stats
   verification: verification/fgsea-msigdb-enrichment.json
 keywords:
 - ORA
