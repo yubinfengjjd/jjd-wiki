@@ -1917,3 +1917,5 @@
 ## [2026-11-23 11:53 UTC] verify mosaic-marginal-corr-grid
 
 ## [2026-11-23 11:54 UTC] verify spottedpy-distance-halfviolin
+
+## [2026-11-23 11:55 UTC] verify spatial-he-coexpr-raincloud-card
