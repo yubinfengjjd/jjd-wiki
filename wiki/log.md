@@ -1919,3 +1919,5 @@
 ## [2026-11-23 11:54 UTC] verify spottedpy-distance-halfviolin
 
 ## [2026-11-23 11:55 UTC] verify spatial-he-coexpr-raincloud-card
+
+## [2026-11-23 11:56 UTC] verify cellchat-signaling-role-scatter

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-23T11:55:55.425947+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/cellchat-signaling-role-scatter/spec.json": "1f792ce837916ead425cbd2841cd8953541426163f074e92c4c4751f4fb4d140",
+    "templates/cellchat-signaling-role-scatter/code/render.R": "e85519d509675c58efee77a059344d7e8a05fa02348bdfeb9fe8165244ad37f2",
+    "inline/roles#columns": "d4ae377b2b941ad7f4ab4e05d6c49b4edd12a33823d0d2c24623e2d17cfe3218",
+    "templates/cellchat-signaling-role-scatter/example/cellchat_signaling_roles.csv": "420873cf1a3d4c86041c2c6d565a1b16b513ceb2f57687b3c172c4811624d7ec"
+  },
+  "outputs": {
+    "png": "68311ee666f7dbef90a5cde89688306c524eb85f7f37acb9f77b236616f05098",
+    "pdf": "e37998e112618e2c07ee33667210bee7a5c903ceb39696e5204d061d4069d2ed",
+    "svg": "8eaa742ba046a5499708def9a016ac486123fe1148efba269a93b321ce44ee08"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
