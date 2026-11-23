@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-23T11:48:53.816626+00:00",
+  "timestamp": "2026-11-23T12:05:10.703611+00:00",
   "exit_code": 0,
   "inputs": {
     "templates/condition-contour-density-umap/spec.json": "b77d5961e7d02bda8e931b9ecf5a126b574c7457bc866585a9e34e2a10a0d526",
-    "templates/condition-contour-density-umap/code/render.R": "63566e6b3fb404d727566946c7d2733a2fc681edfac1ee9f3ae96538d93a487b",
+    "templates/condition-contour-density-umap/code/render.R": "f3a60a1aef8ab38c6036e3267191082ed45b5c2e01942a3b973ac194c733e6d4",
     "inline/cells#columns": "329e896166f70894bf321b0e71e2715492f3775192ced82be1c258cba9d502ea",
     "templates/condition-contour-density-umap/example/condition_contour_umap.csv": "f73386e77b4afc645c855d658220e30ffe11006a7e0be9d0bd484f87833b34d6"
   },
   "outputs": {
-    "png": "3cb6b1983ad6e59d78703a061e29b4d359f45d0e02fd94e97dd225df9c7d487f",
-    "pdf": "5f6f22c24ef689d736a79392694a5f896eba15297c7cbd3c04656198c5871b91",
-    "svg": "3f4ad52956e890c8254cc210e1385dafb7c0ee4e78b6b23643d1e96ce93a5152"
+    "png": "cb1485311fd62d5c8598c1fd660ff9702fee91891e8915bee77637039dd4440b",
+    "pdf": "a8ba90bf6aa9862ed1e8dc3a5dd1d99eed03d903836ad72e7679e54a4f81106b",
+    "svg": "febb36a1cc3cdf0f2b4fc9d7e647ff2066d689a975c5d4c0f1cf6f8e619a3df9"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",

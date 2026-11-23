@@ -92,7 +92,8 @@ p <- ggplot2::ggplot(bdf, ggplot2::aes(x = interaction_name_2, y = source_target
     axis.line = ggplot2::element_blank(),
     axis.text.x = ggtext::element_markdown(angle = 50, hjust = 1, vjust = 1, family = "serif", size = 7.4),
     axis.text.y.right = ggtext::element_markdown(family = "serif", size = 8.2),
-    legend.position = "right"
+    legend.position = "right",
+    plot.margin = ggplot2::margin(6, 10, 6, 40)
   )
 
 

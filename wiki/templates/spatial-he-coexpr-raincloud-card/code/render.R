@@ -96,12 +96,17 @@ mk_sp_grad <- function(col_nm, ttl, hi_col) {
 
 mk_rain <- function(col_nm) {
   pv <- suppressWarnings(stats::wilcox.test(sub2[[col_nm]] ~ sub2$mye_spot_class)$p.value)
+  ann_df <- data.frame(
+    mye_spot_class = factor("CNBP+ macrophage", levels = c("CNBP+ macrophage", "Other myeloid")),
+    x = min(sub2[[col_nm]], na.rm = TRUE),
+    lbl = fmt_p(pv)
+  )
   ggplot2::ggplot(sub2, ggplot2::aes(x = .data[[col_nm]], fill = mye_spot_class)) +
     ggplot2::geom_density(alpha = 0.72, color = "#111111", linewidth = 0.45) +
     ggplot2::facet_wrap(~ mye_spot_class, ncol = 1, scales = "free_y") +
     ggplot2::scale_fill_manual(values = spot_cols[1:2], guide = "none") +
-    ggplot2::annotate("text", x = min(sub2[[col_nm]], na.rm = TRUE), y = Inf, vjust = 1.4, hjust = 0,
-                      label = fmt_p(pv), size = 2.6, fontface = "bold.italic", family = "serif") +
+    ggplot2::geom_text(data = ann_df, ggplot2::aes(x = x, y = Inf, label = lbl),
+                       inherit.aes = FALSE, vjust = 1.4, hjust = 0, size = 2.8, fontface = "bold.italic", family = "serif") +
     ggplot2::labs(x = NULL, y = NULL) +
     theme_jtm_serif(base_size = 7.8) +
     ggplot2::theme(strip.text = ggplot2::element_blank(), strip.background = ggplot2::element_blank(),

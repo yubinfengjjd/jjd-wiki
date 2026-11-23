@@ -55,8 +55,8 @@ x0 <- qx[1] - 0.08 * dx; y0 <- qy[1] - 0.08 * dy
 arr <- ggplot2::arrow(length = ggplot2::unit(0.16, "cm"), type = "closed")
 
 p <- ggplot2::ggplot(df, ggplot2::aes(x = UMAP_1, y = UMAP_2, color = condition, fill = condition)) +
-  ggplot2::stat_density_2d_filled(alpha = 0.20, bins = 6, contour_var = "ndensity", show.legend = FALSE) +
-  ggplot2::stat_density_2d(linewidth = 0.55, bins = 6, alpha = 0.88) +
+  ggplot2::stat_density_2d_filled(alpha = 0.22, contour_var = "ndensity", breaks = seq(0.18, 1.0, length.out = 6), show.legend = FALSE) +
+  ggplot2::stat_density_2d(linewidth = 0.58, bins = 6, alpha = 0.90) +
   ggplot2::scale_color_manual(values = pal, name = "Condition") +
   ggplot2::scale_fill_manual(values = pal, guide = "none") +
   ggplot2::annotate("segment", x = x0, y = y0, xend = x0 + 0.24 * dx, yend = y0, linewidth = 0.65, color = "black", arrow = arr) +

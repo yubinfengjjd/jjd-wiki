@@ -57,6 +57,7 @@ p <- ggplot2::ggplot(df, ggplot2::aes(x = perm_diff)) +
   ggplot2::geom_text(data = obs_df, ggplot2::aes(x = obs, y = Inf, label = ann),
                      inherit.aes = FALSE, hjust = 1.06, vjust = 1.35, size = 3.0, fontface = "bold.italic", family = "serif", color = "#9E1B24") +
   ggplot2::facet_wrap(~ sample, scales = "free") +
+  ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(0, 0.24))) +
   ggplot2::labs(title = title_txt, x = "Permuted difference (Co-localized vs Other spots)", y = "Permutation count") +
   theme_jtm_serif(base_size = 9.2) +
   ggplot2::theme(

@@ -54,10 +54,11 @@ plbl <- ifelse(kw_p < 2.2e-16, "P < 2.2e-16", sprintf("P = %.2e", kw_p))
 ref_med <- stats::median(df$score[df$subtype == tail(ord, 1)], na.rm = TRUE)
 
 p <- ggplot2::ggplot(df, ggplot2::aes(x = score, y = subtype, fill = ggplot2::after_stat(ndensity))) +
-  ggridges::geom_density_ridges_gradient(scale = 1.65, rel_min_height = 0.01, color = "#111111", linewidth = 0.48) +
+  ggridges::geom_density_ridges_gradient(scale = 1.55, rel_min_height = 0.01, color = "#111111", linewidth = 0.48) +
   ggplot2::geom_vline(xintercept = ref_med, linetype = "dashed", color = "#C82333", linewidth = 0.72) +
-  ggplot2::annotate("text", x = stats::quantile(df$score, 0.75, na.rm = TRUE), y = length(ord) + 0.85,
-                    label = plbl, size = 3.2, fontface = "bold.italic", family = "serif") +
+  ggplot2::annotate("text", x = min(df$score, na.rm = TRUE) + 0.02 * diff(range(df$score, na.rm = TRUE)),
+                    y = length(ord) + 0.75, hjust = 0,
+                    label = plbl, size = 3.4, fontface = "bold.italic", family = "serif") +
   ggplot2::scale_fill_gradientn(
     colours = c("#2B5B84", "#4BA3C3", "#A9D18E", "#FDE74C", "#F48C06", "#C82333"),
     name = "Cell density", breaks = c(0.05, 0.95), labels = c("Low", "High")
