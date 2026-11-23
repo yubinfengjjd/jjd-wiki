@@ -1949,3 +1949,5 @@
 ## [2026-11-23 12:28 UTC] acceptance check kde-contour-cluster-umap
 
 ## [2026-11-23 12:29 UTC] acceptance check condition-contour-density-umap
+
+## [2026-11-23 12:29 UTC] acceptance check paired-donut-slopegraph
