@@ -1,0 +1,41 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "roles": {
+      "interface": "",
+      "filename": "cellchat_signaling_roles.csv",
+      "description": "CellChat 特定通路各细胞亚群发送/接收信号强度表（pathway, cell_type, outgoing_strength, incoming_strength）",
+      "required": true,
+      "columns": {
+        "pathway": {
+          "type": "str",
+          "description": "信号通路名称",
+          "required": true
+        },
+        "cell_type": {
+          "type": "str",
+          "description": "细胞亚群名称",
+          "required": true
+        },
+        "outgoing_strength": {
+          "type": "float",
+          "description": "发送信号强度",
+          "required": true
+        },
+        "incoming_strength": {
+          "type": "float",
+          "description": "接收信号强度",
+          "required": true
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "CD86 Signaling Role Scatter (Outgoing vs Incoming)",
+    "width_in": 6.4,
+    "height_in": 5.2,
+    "dpi": 300
+  },
+  "parameters": {}
+}

@@ -63,18 +63,18 @@ umap_5a <- syno_umap %>%
   arrange(Pyruvate_metabolism)
 
 pA_base <- ggplot(umap_5a, aes(x = UMAP_1, y = UMAP_2, color = Pyruvate_metabolism)) +
-  geom_point(size = 2.0, alpha = 0.92, stroke = 0) +
+  geom_point(size = 2.3, alpha = 0.92, stroke = 0) +
   scale_color_gradientn(colours = c("#4E9A51", "#8CC47E", "#C6D8A8", "#E69573", "#D94E3B"), name = "AUCell") +
   labs(title = "Pyruvate metabolism")
 
-pA <- add_umap_l_axes(pA_base, umap_5a$UMAP_1, umap_5a$UMAP_2, frac = 0.25, text_size = 2.6, tight = TRUE) +
+pA <- add_umap_l_axes(pA_base, umap_5a$UMAP_1, umap_5a$UMAP_2, frac = 0.25, text_size = 2.8, tight = TRUE) +
   theme(
-    plot.title = element_text(size = 8.8, face = "bold", hjust = 0.5),
+    plot.title = element_text(size = 9.0, face = "bold", family = "serif", hjust = 0.5),
     legend.position = c(0.86, 0.78),
     legend.key.height = unit(0.45, "cm"),
     legend.key.width = unit(0.20, "cm"),
-    legend.title = element_text(size = 6.8, face = "bold"),
-    legend.text = element_text(size = 6.2),
+    legend.title = element_text(size = 7.0, face = "bold", family = "serif"),
+    legend.text = element_text(size = 6.4, family = "serif"),
     plot.margin = margin(4, 2, 4, 4)
   )
 
@@ -85,16 +85,16 @@ kw_lac <- suppressWarnings(kruskal.test(Lactate_metabolic_process ~ subtype, dat
 cnbp_lac_med <- median(syno_auc$Lactate_metabolic_process[syno_auc$subtype == "CNBP+ macrophage"], na.rm = TRUE)
 
 pB <- ggplot(syno_auc, aes(x = subtype, y = Lactate_metabolic_process, fill = subtype)) +
-  geom_violin(trim = TRUE, scale = "width", alpha = 0.85, color = "#222222", linewidth = 0.3) +
-  geom_boxplot(width = 0.24, fill = "white", outlier.shape = NA, linewidth = 0.32, color = "#222222") +
-  geom_hline(yintercept = cnbp_lac_med, linetype = "dashed", color = "#444444", linewidth = 0.45) +
+  geom_violin(trim = TRUE, scale = "width", alpha = 0.85, color = "#111111", linewidth = 0.48) +
+  geom_boxplot(width = 0.24, fill = "white", outlier.shape = NA, linewidth = 0.48, color = "#111111") +
+  geom_hline(yintercept = cnbp_lac_med, linetype = "dashed", color = "#333333", linewidth = 0.55) +
   scale_fill_manual(values = st_cols, guide = "none") +
   annotate("text", x = 2.8, y = max(syno_auc$Lactate_metabolic_process) * 1.05,
-           label = fmt_p_pub(kw_lac), size = 2.6, fontface = "bold") +
+           label = fmt_p_pub(kw_lac), size = 2.75, fontface = "bold.italic", family = "serif") +
   labs(x = NULL, y = "Lactate metabolic process") +
-  theme_paper4_pub(base_size = 7.6) +
+  theme_paper4_pub(base_size = 7.8) +
   theme(
-    axis.text.x = element_text(angle = 48, hjust = 1, size = 6.5, face = "bold"),
+    axis.text.x = element_text(angle = 48, hjust = 1, size = 6.7, face = "bold", family = "serif"),
     plot.margin = margin(4, 4, 2, 4)
   )
 
@@ -134,18 +134,18 @@ pC <- ggplot()
 for (i in seq_len(nrow(edges_5c))) {
   pC <- pC + geom_curve(
     data = edges_5c[i, ], aes(x = x, y = y, xend = xend, yend = yend),
-    curvature = edges_5c$curv[i], color = "#C8B878", linewidth = 0.75, arrow = arr_5c
+    curvature = edges_5c$curv[i], color = "#BFA762", linewidth = 0.90, arrow = arr_5c
   )
 }
 pC <- pC +
-  geom_point(data = nodes_5c, aes(x = x, y = y, fill = type), shape = 21, size = 8.5, color = "white", stroke = 0.6) +
-  geom_text(data = nodes_5c, aes(x = x, y = y, label = name), size = 2.15, fontface = "bold", color = "black") +
+  geom_point(data = nodes_5c, aes(x = x, y = y, fill = type), shape = 21, size = 8.8, color = "white", stroke = 0.7) +
+  geom_text(data = nodes_5c, aes(x = x, y = y, label = name), size = 2.35, fontface = "bold", family = "serif", color = "black") +
   scale_fill_manual(values = node_cols_5c, name = NULL) +
   coord_cartesian(xlim = c(-1.15, 1.55), ylim = c(-0.35, 1.12), clip = "off") +
-  theme_void() +
+  theme_void(base_family = "serif") +
   theme(
     legend.position = "bottom",
-    legend.text = element_text(size = 7.0, face = "bold"),
+    legend.text = element_text(size = 7.2, face = "bold", family = "serif"),
     legend.key.size = unit(0.32, "cm"),
     plot.margin = margin(4, 4, 2, 4)
   ) +
@@ -189,19 +189,21 @@ make_corr_mosaic <- function(df, xcol, ycol, xlab_txt = NULL, ylab_txt = NULL, s
 
   ggplot() +
     geom_tile(data = bin_df, aes(x = xc, y = yc, fill = dom_st, alpha = alp),
-              width = dx_bin * 0.96, height = dy_bin * 0.96) +
+              width = dx_bin * 0.98, height = dy_bin * 0.98) +
     geom_smooth(data = df, aes(x = .data[[xcol]], y = .data[[ycol]]),
-                method = "lm", se = FALSE, color = "#333333", linewidth = 0.8) +
+                method = "lm", se = FALSE, color = "#111111", linewidth = 0.80) +
     scale_fill_manual(values = st_cols, guide = "none") +
     scale_alpha_identity() +
     annotate("text", x = xr[1], y = yr[2] * 0.97,
-             label = ann, hjust = 0, vjust = 1, size = 2.35, fontface = "bold") +
+             label = ann, hjust = 0, vjust = 1, size = 2.50, fontface = "bold.italic", family = "serif") +
     labs(x = if (show_x) xlab_txt else NULL, y = if (show_y) ylab_txt else NULL) +
-    theme_paper4_pub(base_size = 7.3) +
+    theme_paper4_pub(base_size = 7.5) +
     theme(
-      axis.text.x = if (show_x) element_text(size = 6.5) else element_blank(),
+      panel.border = element_rect(color = "black", fill = NA, linewidth = 0.55),
+      axis.line = element_blank(),
+      axis.text.x = if (show_x) element_text(size = 6.7, family = "serif", face = "bold") else element_blank(),
       axis.ticks.x = if (show_x) element_line() else element_blank(),
-      axis.text.y = if (show_y) element_text(size = 6.5) else element_blank(),
+      axis.text.y = if (show_y) element_text(size = 6.7, family = "serif", face = "bold") else element_blank(),
       axis.ticks.y = if (show_y) element_line() else element_blank(),
       plot.margin = margin(2, 2, 2, 2)
     )
@@ -241,11 +243,11 @@ s23 <- make_corr_mosaic(myc_df, "Lactate_metabolic_process", "MYC_activity", xla
 rd2 <- make_right_dens(myc_df, "MYC_activity")
 
 leg_5d <- ggplot(data.frame(y = rev(seq_along(st_levels)), st = factor(st_levels, levels = st_levels)), aes(x = 0.08, y = y, color = st)) +
-  geom_point(size = 2.2) +
-  geom_text(aes(x = 0.16, label = st), hjust = 0, size = 2.05, fontface = "bold", color = "black") +
+  geom_point(size = 2.4) +
+  geom_text(aes(x = 0.16, label = st), hjust = 0, size = 2.20, fontface = "bold", family = "serif", color = "black") +
   scale_color_manual(values = st_cols, guide = "none") +
   coord_cartesian(xlim = c(0, 1.35), ylim = c(0.4, 10.6), clip = "off") +
-  theme_void() +
+  theme_void(base_family = "serif") +
   theme(plot.background = element_rect(fill = "white", color = NA))
 
 blank_white_5d <- ggplot() + theme_void() + theme(plot.background = element_rect(fill = "white", color = NA))
@@ -259,24 +261,24 @@ pD <- plot_grid(d_mat, leg_5d, nrow = 1, rel_widths = c(0.80, 0.20))
 # Panel E: Aligned ENO1 Smoothed Trajectory Above Slingshot Pseudotime Ridgeline
 # ==============================================================================
 pE_top <- ggplot(traj_df, aes(x = pseudotime, y = ENO1, color = subtype, fill = subtype)) +
-  geom_smooth(method = "loess", se = TRUE, alpha = 0.16, linewidth = 0.55, span = 0.9) +
-  geom_smooth(aes(group = 1), method = "loess", se = TRUE, color = "#222222", fill = "#CCCCCC", linewidth = 0.85, alpha = 0.25) +
+  geom_smooth(method = "loess", se = TRUE, alpha = 0.18, linewidth = 0.60, span = 0.9) +
+  geom_smooth(aes(group = 1), method = "loess", se = TRUE, color = "#111111", fill = "#CCCCCC", linewidth = 0.90, alpha = 0.28) +
   scale_color_manual(values = st_cols, guide = "none") +
   scale_fill_manual(values = st_cols, guide = "none") +
   labs(title = "ENO1", x = NULL, y = "Expression") +
-  theme_paper4_pub(base_size = 7.5) +
+  theme_paper4_pub(base_size = 7.7) +
   theme(
     axis.text.x = element_blank(), axis.ticks.x = element_blank(),
     plot.margin = margin(4, 4, 0, 4)
   )
 
 pE_bot <- ggplot(traj_df, aes(x = pseudotime, y = subtype, fill = subtype)) +
-  ggridges::geom_density_ridges(scale = 1.5, alpha = 0.85, color = "#222222", linewidth = 0.35) +
+  ggridges::geom_density_ridges(scale = 1.5, alpha = 0.86, color = "#111111", linewidth = 0.50) +
   scale_fill_manual(values = st_cols, guide = "none") +
   labs(x = "Pseudotime (Slingshot)", y = NULL) +
-  theme_paper4_pub(base_size = 7.5) +
+  theme_paper4_pub(base_size = 7.7) +
   theme(
-    axis.text.y = element_text(size = 6.5, face = "bold"),
+    axis.text.y = element_text(size = 6.7, face = "bold", family = "serif"),
     plot.margin = margin(1, 4, 2, 4)
   )
 
@@ -301,29 +303,29 @@ px_57 <- diff(xr_57) * 0.02; py_57 <- diff(yr_57) * 0.02
 p_hdr_57 <- make_section_banner("GSM7146857", pal$spatial_spots$PsA_banner, text_col = "white", font_size = 3.3)
 
 p_cls_57 <- ggplot(sp_57, aes(x = image_col, y = -image_row, color = mye_spot_class)) +
-  geom_point(shape = 16, size = 1.30, alpha = 0.96) +
+  geom_point(shape = 16, size = 1.48, alpha = 0.96) +
   scale_color_manual(values = spot_cols, name = NULL) +
   coord_fixed(xlim = c(xr_57[1] - px_57, xr_57[2] + px_57), ylim = c(yr_57[1] - py_57, yr_57[2] + py_57), expand = FALSE) +
-  theme_void() +
+  theme_void(base_family = "serif") +
   theme(
     legend.position = c(0.24, 0.88),
-    legend.text = element_text(size = 6.6, face = "bold"),
+    legend.text = element_text(size = 6.8, face = "bold", family = "serif"),
     legend.key.height = unit(0.25, "cm"),
     plot.margin = margin(2, 2, 2, 2)
   ) +
-  guides(color = guide_legend(override.aes = list(size = 2.6)))
+  guides(color = guide_legend(override.aes = list(size = 2.8)))
 
 make_gene_box_5f <- function(df, gcol, ttl) {
   pv <- suppressWarnings(wilcox.test(df[[gcol]] ~ df$mye_spot_class)$p.value)
   ggplot(df, aes(x = mye_spot_class, y = .data[[gcol]], fill = mye_spot_class)) +
-    geom_boxplot(width = 0.55, outlier.shape = NA, linewidth = 0.35, color = "#222222") +
+    geom_boxplot(width = 0.55, outlier.shape = NA, linewidth = 0.48, color = "#111111") +
     coord_flip() +
     scale_fill_manual(values = spot_cols[c("CNBP+ macrophage", "Other myeloid")], guide = "none") +
-    annotate("text", x = 2.25, y = max(df[[gcol]], na.rm = TRUE) * 0.88, label = fmt_p_pub(pv), hjust = 1, size = 2.2, fontface = "bold") +
+    annotate("text", x = 2.25, y = max(df[[gcol]], na.rm = TRUE) * 0.88, label = fmt_p_pub(pv), hjust = 1, size = 2.35, fontface = "bold.italic", family = "serif") +
     labs(title = ttl, x = NULL, y = NULL) +
-    theme_paper4_pub(base_size = 7.0) +
+    theme_paper4_pub(base_size = 7.2) +
     theme(
-      panel.border = element_rect(color = "black", fill = NA, linewidth = 0.45),
+      panel.border = element_rect(color = "black", fill = NA, linewidth = 0.55),
       axis.line = element_blank(), axis.text.y = element_blank(), axis.ticks.y = element_blank(),
       plot.margin = margin(2, 4, 2, 2)
     )
@@ -335,18 +337,18 @@ p_eno_b <- make_gene_box_5f(sub57, "ENO1", "ENO1 expression")
 make_metab_spatial <- function(df, scol, cols_vec, ttl) {
   d_ord <- df %>% arrange(.data[[scol]])
   ggplot(d_ord, aes(x = image_col, y = -image_row, color = .data[[scol]])) +
-    geom_point(shape = 16, size = 0.95, alpha = 0.96) +
+    geom_point(shape = 16, size = 1.08, alpha = 0.96) +
     scale_color_gradientn(colours = cols_vec, name = NULL) +
     coord_fixed(xlim = c(xr_57[1] - px_57, xr_57[2] + px_57), ylim = c(yr_57[1] - py_57, yr_57[2] + py_57), expand = FALSE) +
     labs(title = ttl) +
-    theme_void() +
+    theme_void(base_family = "serif") +
     theme(
-      plot.title = element_text(size = 7.2, face = "bold", hjust = 0.5, margin = margin(b = 1)),
-      panel.border = element_rect(color = "#333333", fill = NA, linewidth = 0.45),
+      plot.title = element_text(size = 7.4, face = "bold", family = "serif", hjust = 0.5, margin = margin(b = 1)),
+      panel.border = element_rect(color = "#222222", fill = NA, linewidth = 0.55),
       legend.position = "right",
       legend.key.height = unit(0.55, "cm"),
       legend.key.width = unit(0.16, "cm"),
-      legend.text = element_text(size = 5.8),
+      legend.text = element_text(size = 6.0, family = "serif"),
       plot.margin = margin(2, 3, 2, 3)
     )
 }
@@ -359,18 +361,18 @@ make_metab_rain <- function(df, scol) {
   set.seed(42)
   df <- df %>% mutate(x_jit = as.numeric(mye_spot_class) - 0.14 - runif(n(), 0, 0.14))
   ggplot(df, aes(x = mye_spot_class, y = .data[[scol]], fill = mye_spot_class, color = mye_spot_class)) +
-    gghalves::geom_half_violin(side = "r", alpha = 0.75, color = "#333333", linewidth = 0.25, width = 0.85) +
-    geom_boxplot(width = 0.20, outlier.shape = NA, color = "#222222", linewidth = 0.3) +
-    geom_point(aes(x = x_jit), size = 0.45, alpha = 0.35) +
+    gghalves::geom_half_violin(side = "r", alpha = 0.78, color = "#111111", linewidth = 0.42, width = 0.85) +
+    geom_boxplot(width = 0.20, outlier.shape = NA, color = "#111111", linewidth = 0.45) +
+    geom_point(aes(x = x_jit), size = 0.50, alpha = 0.40) +
     coord_flip() +
     scale_fill_manual(values = spot_cols[c("CNBP+ macrophage", "Other myeloid")], guide = "none") +
     scale_color_manual(values = spot_cols[c("CNBP+ macrophage", "Other myeloid")], guide = "none") +
     annotate("text", x = 1.65, y = min(df[[scol]], na.rm = TRUE) + 0.05 * diff(range(df[[scol]], na.rm = TRUE)),
-             label = fmt_p_pub(pv), hjust = 0, size = 2.25, fontface = "bold") +
+             label = fmt_p_pub(pv), hjust = 0, size = 2.35, fontface = "bold.italic", family = "serif") +
     labs(x = NULL, y = NULL) +
-    theme_paper4_pub(base_size = 6.8) +
+    theme_paper4_pub(base_size = 7.0) +
     theme(
-      panel.border = element_rect(color = "black", fill = NA, linewidth = 0.45),
+      panel.border = element_rect(color = "black", fill = NA, linewidth = 0.55),
       axis.line = element_blank(), axis.text.y = element_blank(), axis.ticks.y = element_blank(),
       plot.margin = margin(2, 3, 2, 3)
     )
@@ -423,14 +425,14 @@ cat(sprintf("Official Fig5.png: %dx%d (AR=%.4f) -> Replica canvas: %.2f x %.2f i
             orig_dims$width, orig_dims$height, orig_dims$aspect, fig_w, fig_h))
 
 tag_panel <- function(p, letter, x = 0.010, y = 0.990) {
-  ggdraw(p) + draw_label(letter, x = x, y = y, hjust = 0, vjust = 1, fontface = "bold", size = 12)
+  ggdraw(p) + draw_label(letter, x = x, y = y, hjust = 0, vjust = 1, fontface = "bold", fontfamily = "serif", size = 13)
 }
 
-row1 <- plot_grid(tag_panel(pA, "A"), tag_panel(pB, "B"), tag_panel(pC, "C"), nrow = 1, rel_widths = c(0.28, 0.37, 0.35))
-row2 <- plot_grid(tag_panel(pD, "D"), tag_panel(pE, "E"), nrow = 1, rel_widths = c(0.65, 0.35))
+row1 <- plot_grid(tag_panel(pA, "A"), tag_panel(pB, "B"), tag_panel(pC, "C"), nrow = 1, rel_widths = c(0.279, 0.370, 0.351))
+row2 <- plot_grid(tag_panel(pD, "D"), tag_panel(pE, "E"), nrow = 1, rel_widths = c(0.635, 0.365))
 row3 <- tag_panel(pF + theme(plot.margin = margin(22, 4, 2, 4)), "F", x = 0.008, y = 0.996)
 
-fig5_final <- plot_grid(row1, row2, row3, ncol = 1, rel_heights = c(0.24, 0.33, 0.43)) +
+fig5_final <- plot_grid(row1, row2, row3, ncol = 1, rel_heights = c(0.21, 0.36, 0.43)) +
   theme(plot.background = element_rect(fill = "white", color = NA))
 
 save_fig_dual(fig5_final, file.path(base_dir, "review", "fig05_replica"), width_in = fig_w, height_in = fig_h, dpi = 300)

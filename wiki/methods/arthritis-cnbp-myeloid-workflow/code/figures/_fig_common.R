@@ -86,19 +86,22 @@ fmt_p_pub <- function(p) {
   }, character(1))
 }
 
-theme_paper4_pub <- function(base_size = 8.5) {
-  theme_classic(base_size = base_size) +
+theme_paper4_pub <- function(base_size = 8.5, base_family = "serif") {
+  theme_classic(base_size = base_size, base_family = base_family) +
     theme(
-      text = element_text(color = "black", family = "sans"),
-      axis.text = element_text(color = "black", size = base_size - 1),
-      axis.title = element_text(color = "black", size = base_size, face = "bold"),
-      plot.title = element_text(color = "black", size = base_size + 0.5, hjust = 0.5, face = "bold"),
+      text = element_text(color = "black", family = base_family),
+      axis.line = element_line(color = "black", linewidth = 0.65),
+      axis.ticks = element_line(color = "black", linewidth = 0.55),
+      axis.ticks.length = unit(0.11, "cm"),
+      axis.text = element_text(color = "black", family = base_family, size = base_size - 0.8),
+      axis.title = element_text(color = "black", family = base_family, size = base_size + 0.2, face = "bold"),
+      plot.title = element_text(color = "black", family = base_family, size = base_size + 0.6, hjust = 0.5, face = "bold"),
       legend.background = element_blank(),
       legend.key = element_blank(),
-      legend.text = element_text(size = base_size - 1),
-      legend.title = element_text(size = base_size - 0.5, face = "bold"),
+      legend.text = element_text(color = "black", family = base_family, size = base_size - 0.8),
+      legend.title = element_text(color = "black", family = base_family, size = base_size - 0.3, face = "bold"),
       strip.background = element_rect(fill = "#F3F5F8", color = NA),
-      strip.text = element_text(face = "bold", size = base_size - 0.5),
+      strip.text = element_text(color = "black", family = base_family, face = "bold", size = base_size - 0.3),
       plot.background = element_rect(fill = "white", color = NA),
       panel.background = element_rect(fill = "white", color = NA)
     )
@@ -118,7 +121,8 @@ tight_umap_limits <- function(x_vals, y_vals, q_low = 0.01, q_high = 0.99, pad =
 
 # Add bottom-left L-shaped UMAP1 / UMAP2 arrows to a ggplot object with tight quantile framing
 add_umap_l_axes <- function(p, x_vals, y_vals, frac = 0.24, x_lab = "UMAP1", y_lab = "UMAP2",
-                            text_size = 2.6, tight = TRUE, q_low = 0.01, q_high = 0.99, pad = 0.06) {
+                            text_size = 2.8, tight = TRUE, q_low = 0.01, q_high = 0.99, pad = 0.06,
+                            family = "serif") {
   if (tight) {
     lims <- tight_umap_limits(x_vals, y_vals, q_low = q_low, q_high = q_high, pad = pad)
     xr <- lims$xlim
@@ -132,16 +136,24 @@ add_umap_l_axes <- function(p, x_vals, y_vals, frac = 0.24, x_lab = "UMAP1", y_l
   y0 <- yr[1] - 0.02 * dy
   x1 <- x0 + frac * dx
   y1 <- y0 + frac * dy
-  arr <- arrow(length = unit(0.14, "cm"), type = "closed")
+  arr <- arrow(length = unit(0.16, "cm"), type = "closed")
   p +
-    annotate("segment", x = x0, y = y0, xend = x1, yend = y0, linewidth = 0.55, color = "black", arrow = arr) +
-    annotate("segment", x = x0, y = y0, xend = x0, yend = y1, linewidth = 0.55, color = "black", arrow = arr) +
-    annotate("text", x = (x0 + x1) / 2, y = y0 - 0.055 * dy, label = x_lab, size = text_size, fontface = "bold", color = "black") +
-    annotate("text", x = x0 - 0.055 * dx, y = (y0 + y1) / 2, label = y_lab, size = text_size, fontface = "bold", color = "black", angle = 90) +
-    coord_cartesian(xlim = c(x0 - 0.10 * dx, xr[2] + 0.02 * dx),
-                    ylim = c(y0 - 0.10 * dy, yr[2] + 0.02 * dy), clip = "off") +
-    theme_void() +
-    theme(plot.background = element_rect(fill = "white", color = NA))
+    annotate("segment", x = x0, y = y0, xend = x1, yend = y0, linewidth = 0.65, color = "black", arrow = arr) +
+    annotate("segment", x = x0, y = y0, xend = x0, yend = y1, linewidth = 0.65, color = "black", arrow = arr) +
+    annotate("text", x = (x0 + x1) / 2, y = y0 - 0.055 * dy, label = x_lab, size = text_size,
+             fontface = "bold", family = family, color = "black") +
+    annotate("text", x = x0 - 0.055 * dx, y = (y0 + y1) / 2, label = y_lab, size = text_size,
+             fontface = "bold", family = family, color = "black", angle = 90) +
+    coord_fixed(ratio = dx / dy, xlim = c(x0 - 0.10 * dx, xr[2] + 0.02 * dx),
+                ylim = c(y0 - 0.10 * dy, yr[2] + 0.02 * dy), clip = "off") +
+    theme_void(base_family = family) +
+    theme(
+      text = element_text(color = "black", family = family),
+      plot.title = element_text(color = "black", family = family, face = "bold", hjust = 0.5),
+      legend.text = element_text(color = "black", family = family),
+      legend.title = element_text(color = "black", family = family, face = "bold"),
+      plot.background = element_rect(fill = "white", color = NA)
+    )
 }
 
 # Smooth per-cluster 2D KDE iso-contours (replaces angular chull triangles)
@@ -206,31 +218,31 @@ make_kde_raster_df <- function(x_vals, y_vals, xlims, ylims, n_grid = 200L) {
 }
 
 # Full-width pastel section banner (PB pink, Synovium blue, RA navy, PsA green)
-make_section_banner <- function(label, fill_hex, text_col = "black", font_size = 3.5) {
+make_section_banner <- function(label, fill_hex, text_col = "black", font_size = 3.6, family = "serif") {
   ggplot() +
     annotate("rect", xmin = 0, xmax = 1, ymin = 0, ymax = 1, fill = fill_hex, color = NA) +
-    annotate("text", x = 0.5, y = 0.5, label = label, color = text_col, fontface = "bold", size = font_size) +
+    annotate("text", x = 0.5, y = 0.5, label = label, color = text_col, fontface = "bold", family = family, size = font_size) +
     scale_x_continuous(expand = c(0, 0), limits = c(0, 1)) +
     scale_y_continuous(expand = c(0, 0), limits = c(0, 1)) +
-    theme_void() +
+    theme_void(base_family = family) +
     theme(plot.margin = margin(1, 2, 1, 2))
 }
 
 # Clean styled honest exclusion slot (never fabricates cartoons, microscopy, or login-gated cohorts)
 make_exclusion_slot <- function(header_label, badge_text, body_lines,
                                 header_fill = "#DCE6F2", header_col = "#1B2A4A",
-                                border_col = "#7D95B5", bg_fill = "#FAFBFD") {
+                                border_col = "#7D95B5", bg_fill = "#FAFBFD", family = "serif") {
   body_txt <- paste(body_lines, collapse = "\n")
   ggplot() +
-    annotate("rect", xmin = 0, xmax = 1, ymin = 0, ymax = 1, fill = bg_fill, color = border_col, linewidth = 0.7) +
-    annotate("rect", xmin = 0, xmax = 1, ymin = 0.86, ymax = 1, fill = header_fill, color = border_col, linewidth = 0.7) +
-    annotate("text", x = 0.5, y = 0.93, label = header_label, color = header_col, fontface = "bold", size = 3.3) +
+    annotate("rect", xmin = 0, xmax = 1, ymin = 0, ymax = 1, fill = bg_fill, color = border_col, linewidth = 0.75) +
+    annotate("rect", xmin = 0, xmax = 1, ymin = 0.86, ymax = 1, fill = header_fill, color = border_col, linewidth = 0.75) +
+    annotate("text", x = 0.5, y = 0.93, label = header_label, color = header_col, fontface = "bold", family = family, size = 3.3) +
     annotate("label", x = 0.5, y = 0.68, label = badge_text, fill = "#EEF2F7", color = "#334E68",
-             label.size = 0.35, fontface = "bold", size = 2.8) +
-    annotate("text", x = 0.5, y = 0.34, label = body_txt, color = "#3A4A5C", size = 2.55, lineheight = 1.25) +
+             label.size = 0.35, fontface = "bold", family = family, size = 2.8) +
+    annotate("text", x = 0.5, y = 0.34, label = body_txt, color = "#3A4A5C", family = family, size = 2.55, lineheight = 1.25) +
     scale_x_continuous(expand = c(0, 0), limits = c(0, 1)) +
     scale_y_continuous(expand = c(0, 0), limits = c(0, 1)) +
-    theme_void() +
+    theme_void(base_family = family) +
     theme(plot.margin = margin(3, 3, 3, 3))
 }
 

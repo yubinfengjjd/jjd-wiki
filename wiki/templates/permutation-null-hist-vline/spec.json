@@ -1,0 +1,41 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "permutations": {
+      "interface": "",
+      "filename": "spatial_permutation_null.csv",
+      "description": "多切片 1,000 次空间置换检验结果表（sample, perm_diff, observed_diff, perm_p）",
+      "required": true,
+      "columns": {
+        "sample": {
+          "type": "str",
+          "description": "空间切片编号",
+          "required": true
+        },
+        "perm_diff": {
+          "type": "float",
+          "description": "单次置换模拟差值",
+          "required": true
+        },
+        "observed_diff": {
+          "type": "float",
+          "description": "真实观测差值",
+          "required": true
+        },
+        "perm_p": {
+          "type": "float",
+          "description": "经验置换 P 值",
+          "required": true
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "1,000-Permutation Spatial Colocalization Test (ANXA1-FPR3)",
+    "width_in": 8.0,
+    "height_in": 3.8,
+    "dpi": 300
+  },
+  "parameters": {}
+}

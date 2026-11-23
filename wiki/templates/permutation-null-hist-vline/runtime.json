@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "permutation-null-hist-vline",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R",
+    "spec.json"
+  ],
+  "required_packages": {
+    "R": [
+      "ggplot2",
+      "dplyr",
+      "readr",
+      "jsonlite"
+    ]
+  }
+}

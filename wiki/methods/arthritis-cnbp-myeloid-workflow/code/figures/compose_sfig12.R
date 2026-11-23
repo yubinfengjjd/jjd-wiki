@@ -55,12 +55,12 @@ sy_conds <- intersect(c("AS", "PsA", "RA", "OA"), unique(sy_tnk_umap$condition))
 sy_tnk_umap$condition <- factor(sy_tnk_umap$condition, levels = sy_conds)
 
 pA_base <- ggplot(sy_tnk_umap, aes(x = UMAP_1, y = UMAP_2, color = condition)) +
-  geom_point(size = 1.95, alpha = 0.88, stroke = 0) +
+  geom_point(size = 2.25, alpha = 0.90, stroke = 0) +
   scale_color_manual(values = cond_cols[sy_conds], name = NULL) +
-  guides(color = guide_legend(ncol = 1, override.aes = list(size = 3.0, alpha = 1)))
+  guides(color = guide_legend(ncol = 1, override.aes = list(size = 3.1, alpha = 1)))
 
-pA <- add_umap_l_axes(pA_base, sy_tnk_umap$UMAP_1, sy_tnk_umap$UMAP_2, frac = 0.26, text_size = 2.4, tight = TRUE) +
-  theme(legend.position = "right", legend.text = element_text(size = 7.0, face = "bold"),
+pA <- add_umap_l_axes(pA_base, sy_tnk_umap$UMAP_1, sy_tnk_umap$UMAP_2, frac = 0.26, text_size = 2.6, tight = TRUE) +
+  theme(legend.position = "right", legend.text = element_text(size = 7.2, face = "bold", family = "serif"),
         legend.key.height = unit(0.32, "cm"), plot.margin = margin(2, 2, 2, 4))
 
 # ==============================================================================
@@ -72,19 +72,19 @@ red_grad <- c("#F2EEEE", "#E0A4A4", "#C65A5A", "#9E1F24")
 make_s12b_feat <- function(gcol, show_axes = FALSE, show_leg = FALSE) {
   d <- sy_tnk_umap %>% arrange(.data[[gcol]])
   p <- ggplot(d, aes(x = UMAP_1, y = UMAP_2, color = .data[[gcol]])) +
-    geom_point(size = 1.75, alpha = 0.90, stroke = 0) +
+    geom_point(size = 1.95, alpha = 0.90, stroke = 0) +
     scale_color_gradientn(colours = red_grad, name = NULL) +
     labs(title = gcol)
   if (show_axes) {
-    p <- add_umap_l_axes(p, d$UMAP_1, d$UMAP_2, frac = 0.28, text_size = 2.2, tight = TRUE)
+    p <- add_umap_l_axes(p, d$UMAP_1, d$UMAP_2, frac = 0.28, text_size = 2.4, tight = TRUE)
   } else {
     lims <- tight_umap_limits(d$UMAP_1, d$UMAP_2)
-    p <- p + coord_cartesian(xlim = lims$xlim, ylim = lims$ylim) + theme_void()
+    p <- p + coord_fixed(ratio = diff(lims$xlim) / diff(lims$ylim), xlim = lims$xlim, ylim = lims$ylim) + theme_void(base_family = "serif")
   }
-  p + theme(plot.title = element_text(size = 7.6, face = "bold", hjust = 0.5),
+  p + theme(plot.title = element_text(size = 7.8, face = "bold", family = "serif", hjust = 0.5),
             legend.position = if (show_leg) "right" else "none",
             legend.key.height = unit(0.55, "cm"), legend.key.width = unit(0.20, "cm"),
-            legend.text = element_text(size = 6.0, face = "bold"), plot.margin = margin(2, 2, 2, 2))
+            legend.text = element_text(size = 6.2, face = "bold", family = "serif"), plot.margin = margin(2, 2, 2, 2))
 }
 pB <- plot_grid(make_s12b_feat("CD8A", TRUE, FALSE), make_s12b_feat("NCAM1", FALSE, TRUE), make_s12b_feat("CD4", FALSE, FALSE),
                 nrow = 1, rel_widths = c(1, 1.15, 1))
@@ -120,17 +120,17 @@ dot_m_c <- as.matrix(dot_w_c[, -1, drop = FALSE]); rownames(dot_m_c) <- dot_w_c$
 assert_heatmap_nonzero_variance(dot_m_c, "SFig12C_Synovium_TNK_DotPlot")
 
 pC <- ggplot(dot_df_c, aes(x = gene, y = subtype, size = pct_expr, color = expr_disp)) +
-  geom_point(alpha = 0.92) +
-  scale_color_gradient(low = "#D3D3D3", high = "#104E8B", name = "Average expression") +
-  scale_size_continuous(range = c(1.0, 4.2), breaks = c(25, 50, 75), name = "Percent expressed") +
+  geom_point(alpha = 0.94) +
+  scale_color_gradientn(colours = c("#FAF5F5", "#EAA5A8", "#C4454D"), name = "Average expression") +
+  scale_size_continuous(range = c(1.1, 4.4), breaks = c(25, 50, 75), name = "Percent expressed") +
   labs(x = NULL, y = NULL) +
-  theme_paper4_pub(base_size = 7.2) +
-  theme(panel.border = element_rect(color = "black", fill = NA, linewidth = 0.50), axis.line = element_blank(),
-        axis.text.x = element_text(angle = 48, hjust = 1, size = 6.2, face = "bold"),
-        axis.text.y = element_text(size = 6.8, face = "bold"),
+  theme_paper4_pub(base_size = 7.4) +
+  theme(panel.border = element_rect(color = "black", fill = NA, linewidth = 0.60), axis.line = element_blank(),
+        axis.text.x = element_text(angle = 48, hjust = 1, size = 6.4, face = "bold", family = "serif"),
+        axis.text.y = element_text(size = 7.0, face = "bold", family = "serif"),
         legend.position = "bottom", legend.box = "horizontal",
         legend.key.height = unit(0.22, "cm"), legend.key.width = unit(0.45, "cm"),
-        legend.title = element_text(size = 6.4, face = "bold"), legend.text = element_text(size = 6.0),
+        legend.title = element_text(size = 6.6, face = "bold", family = "serif"), legend.text = element_text(size = 6.2, family = "serif"),
         plot.margin = margin(2, 6, 2, 4))
 
 # ==============================================================================
@@ -141,15 +141,15 @@ sy_roe_p <- sy_tnk_roe %>%
          condition = factor(condition, levels = sy_conds))
 
 pD <- ggplot(sy_roe_p, aes(x = Ro_e, y = subtype, color = condition)) +
-  geom_vline(xintercept = 1, linetype = "dashed", color = "#B8282B", linewidth = 0.52) +
-  geom_point(size = 2.8, alpha = 0.92) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "#B8282B", linewidth = 0.58) +
+  geom_point(size = 3.0, alpha = 0.92) +
   scale_color_manual(values = cond_cols[sy_conds], name = NULL) +
   labs(x = "R(o/e)", y = NULL) +
-  theme_paper4_pub(base_size = 7.2) +
-  theme(panel.border = element_rect(color = "black", fill = NA, linewidth = 0.50), axis.line = element_blank(),
-        axis.text = element_text(size = 6.6, face = "bold"),
+  theme_paper4_pub(base_size = 7.4) +
+  theme(panel.border = element_rect(color = "black", fill = NA, linewidth = 0.60), axis.line = element_blank(),
+        axis.text = element_text(size = 6.8, face = "bold", family = "serif"),
         legend.position = "bottom", legend.direction = "horizontal",
-        legend.text = element_text(size = 6.6, face = "bold"), legend.key.size = unit(0.30, "cm"),
+        legend.text = element_text(size = 6.8, face = "bold", family = "serif"), legend.key.size = unit(0.30, "cm"),
         plot.margin = margin(2, 6, 2, 4))
 
 # ==============================================================================
@@ -158,12 +158,12 @@ pD <- ggplot(sy_roe_p, aes(x = Ro_e, y = subtype, color = condition)) +
 sy_nk_umap$condition <- factor(sy_nk_umap$condition, levels = intersect(sy_conds, unique(sy_nk_umap$condition)))
 
 pE_base <- ggplot(sy_nk_umap, aes(x = UMAP_1, y = UMAP_2, color = condition)) +
-  geom_point(size = 2.8, alpha = 0.90, stroke = 0) +
+  geom_point(size = 3.2, alpha = 0.92, stroke = 0) +
   scale_color_manual(values = cond_cols[levels(sy_nk_umap$condition)], name = NULL) +
-  guides(color = guide_legend(ncol = 1, override.aes = list(size = 3.0, alpha = 1)))
+  guides(color = guide_legend(ncol = 1, override.aes = list(size = 3.2, alpha = 1)))
 
-pE <- add_umap_l_axes(pE_base, sy_nk_umap$UMAP_1, sy_nk_umap$UMAP_2, frac = 0.26, text_size = 2.4, tight = TRUE) +
-  theme(legend.position = "right", legend.text = element_text(size = 7.0, face = "bold"),
+pE <- add_umap_l_axes(pE_base, sy_nk_umap$UMAP_1, sy_nk_umap$UMAP_2, frac = 0.26, text_size = 2.6, tight = TRUE) +
+  theme(legend.position = "right", legend.text = element_text(size = 7.2, face = "bold", family = "serif"),
         legend.key.height = unit(0.32, "cm"), plot.margin = margin(2, 2, 2, 4))
 
 # ==============================================================================
@@ -266,14 +266,14 @@ make_nk_scatter <- function(ycol) {
   ct <- suppressWarnings(cor.test(d$CD56pos_NK, d[[ycol]], method = "spearman"))
   lbl <- sprintf("R = %.2f, %s", unname(ct$estimate), fmt_p_pub(ct$p.value))
   ggplot(d, aes(x = CD56pos_NK, y = .data[[ycol]])) +
-    geom_point(color = "#96B8C8", size = 2.4, alpha = 0.78) +
-    geom_smooth(method = "lm", formula = y ~ x, se = TRUE, color = "#888888", fill = "#CCCCCC", linewidth = 0.75) +
+    geom_point(color = "#6C97BC", size = 2.4, alpha = 0.72) +
+    geom_smooth(method = "lm", formula = y ~ x, se = TRUE, color = "#555555", fill = "#CCCCCC", linewidth = 0.80) +
     annotate("text", x = min(d$CD56pos_NK) + 0.04 * diff(range(d$CD56pos_NK)),
-             y = max(d[[ycol]]) * 0.96, label = lbl, hjust = 0, size = 2.65, fontface = "bold.italic") +
+             y = max(d[[ycol]]) * 0.96, label = lbl, hjust = 0, size = 2.75, fontface = "bold.italic", family = "serif") +
     labs(title = "GSE225731", x = "CD56+CD16- NK", y = ycol) +
-    theme_paper4_pub(base_size = 7.4) +
-    theme(panel.border = element_rect(color = "black", fill = NA, linewidth = 0.50), axis.line = element_blank(),
-          plot.title = element_text(size = 7.8, face = "bold", hjust = 0), plot.margin = margin(4, 6, 2, 4))
+    theme_paper4_pub(base_size = 7.6) +
+    theme(panel.border = element_rect(color = "black", fill = NA, linewidth = 0.60), axis.line = element_blank(),
+          plot.title = element_text(size = 8.0, face = "bold", family = "serif", hjust = 0), plot.margin = margin(4, 6, 2, 4))
 }
 pI <- make_nk_scatter("TJC28")
 pJ <- make_nk_scatter("VASM")
@@ -313,7 +313,7 @@ cat(sprintf("Official SFig12.png: %dx%d (AR=%.4f) -> Replica canvas: %.2f x %.2f
             orig_dims$width, orig_dims$height, orig_dims$aspect, fig_w, fig_h))
 
 tag_panel <- function(p, letter, x = 0.008, y = 0.988) {
-  ggdraw(p) + draw_label(letter, x = x, y = y, hjust = 0, vjust = 1, fontface = "bold", size = 12)
+  ggdraw(p) + draw_label(letter, x = x, y = y, hjust = 0, vjust = 1, fontface = "bold", fontfamily = "serif", size = 12.5)
 }
 
 row1 <- plot_grid(tag_panel(pA, "A"), tag_panel(pB, "B"), nrow = 1, rel_widths = c(0.38, 0.62))

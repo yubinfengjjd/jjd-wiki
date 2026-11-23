@@ -1,0 +1,49 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "tf_activity": {
+      "interface": "",
+      "filename": "tf_mean_by_subtype.csv",
+      "description": "细胞亚群 x Top 转录因子标准化活性宽表（subtype, TF1, TF2, ...）",
+      "required": true,
+      "columns": {
+        "subtype": {
+          "type": "str",
+          "description": "细胞亚群名称",
+          "required": true
+        }
+      }
+    },
+    "tf_corr": {
+      "interface": "",
+      "filename": "tf_pathway_correlations.csv",
+      "description": "转录因子与目标通路的 Spearman 相关系数表（tf, cor_tcell, cor_acute）",
+      "required": true,
+      "columns": {
+        "tf": {
+          "type": "str",
+          "description": "转录因子名称",
+          "required": true
+        },
+        "cor_tcell": {
+          "type": "float",
+          "description": "与通路 1 的相关系数",
+          "required": true
+        },
+        "cor_acute": {
+          "type": "float",
+          "description": "与通路 2 的相关系数",
+          "required": true
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "Synovium Myeloid TF Activity & Pathway Correlation Strip",
+    "width_in": 9.4,
+    "height_in": 4.8,
+    "dpi": 300
+  },
+  "parameters": {}
+}

@@ -52,14 +52,14 @@ sy_conds <- intersect(c("AS", "IA", "OA", "PsA", "RA"), unique(sy_umap$condition
 sy_umap$condition <- factor(sy_umap$condition, levels = sy_conds)
 
 pA_base <- ggplot(sy_umap, aes(x = UMAP_1, y = UMAP_2, color = condition)) +
-  geom_point(size = 2.05, alpha = 0.90, stroke = 0) +
+  geom_point(size = 2.25, alpha = 0.90, stroke = 0) +
   scale_color_manual(values = cond_cols[sy_conds], name = NULL) +
   guides(color = guide_legend(ncol = 1, override.aes = list(size = 3.2, alpha = 1)))
 
-pA <- add_umap_l_axes(pA_base, sy_umap$UMAP_1, sy_umap$UMAP_2, frac = 0.25, text_size = 2.6, tight = TRUE, q_low = 0.025, q_high = 0.985) +
+pA <- add_umap_l_axes(pA_base, sy_umap$UMAP_1, sy_umap$UMAP_2, frac = 0.25, text_size = 2.8, tight = TRUE, q_low = 0.025, q_high = 0.985) +
   theme(
     legend.position = "right",
-    legend.text = element_text(size = 7.4, face = "bold"),
+    legend.text = element_text(size = 7.6, face = "bold", family = "serif"),
     legend.key.height = unit(0.36, "cm"),
     plot.margin = margin(4, 2, 4, 4)
   )
@@ -77,17 +77,17 @@ gmax_b <- max(sapply(genes_b, function(g) quantile(sy_umap[[g]], 0.99, na.rm = T
 make_s6b_feat <- function(gene_col, show_axes = FALSE) {
   d <- sy_umap %>% arrange(.data[[gene_col]]) %>% mutate(val = pmin(.data[[gene_col]], gmax_b))
   p <- ggplot(d, aes(x = UMAP_1, y = UMAP_2, color = val)) +
-    geom_point(size = 1.65, alpha = 0.90, stroke = 0) +
+    geom_point(size = 1.85, alpha = 0.90, stroke = 0) +
     scale_color_gradientn(colours = sy_green, limits = c(0, gmax_b), name = "Expression") +
     labs(title = gene_col)
   if (show_axes) {
-    p <- add_umap_l_axes(p, d$UMAP_1, d$UMAP_2, frac = 0.28, text_size = 2.2, tight = TRUE, q_low = 0.025, q_high = 0.985)
+    p <- add_umap_l_axes(p, d$UMAP_1, d$UMAP_2, frac = 0.28, text_size = 2.4, tight = TRUE, q_low = 0.025, q_high = 0.985)
   } else {
     lims <- tight_umap_limits(d$UMAP_1, d$UMAP_2, q_low = 0.025, q_high = 0.985)
-    p <- p + coord_cartesian(xlim = lims$xlim, ylim = lims$ylim) + theme_void()
+    p <- p + coord_fixed(ratio = diff(lims$xlim) / diff(lims$ylim), xlim = lims$xlim, ylim = lims$ylim) + theme_void(base_family = "serif")
   }
   p + theme(
-    plot.title = element_text(size = 7.8, face = "bold", hjust = 0.5, margin = margin(b = 1)),
+    plot.title = element_text(size = 8.0, face = "bold", family = "serif", hjust = 0.5, margin = margin(b = 1)),
     legend.position = "none",
     plot.margin = margin(2, 2, 2, 2)
   )
@@ -97,10 +97,10 @@ make_s6b_feat <- function(gene_col, show_axes = FALSE) {
 pB_leg_src <- ggplot(data.frame(x = 1, y = 1, v = c(0, gmax_b)), aes(x, y, color = v)) +
   geom_point() +
   scale_color_gradientn(colours = sy_green, limits = c(0, gmax_b), name = "Expression", breaks = pretty_breaks(n = 4)) +
-  theme_void() +
+  theme_void(base_family = "serif") +
   theme(
-    legend.title = element_text(size = 7.8, face = "bold"),
-    legend.text = element_text(size = 7.0, face = "bold"),
+    legend.title = element_text(size = 8.0, face = "bold", family = "serif"),
+    legend.text = element_text(size = 7.2, face = "bold", family = "serif"),
     legend.key.height = unit(0.85, "cm"),
     legend.key.width = unit(0.28, "cm")
   )
@@ -161,23 +161,23 @@ assert_heatmap_nonzero_variance(dot_mat_c, "SFig6C_Synovium_Myeloid_DotPlot")
 vlines_c <- block_ends_c[-length(block_ends_c)] + 0.5
 
 pC <- ggplot(dot_df_c, aes(x = gene, y = subtype, size = pct_expr, color = expr_disp)) +
-  geom_vline(xintercept = vlines_c, linetype = "dashed", color = "#777777", linewidth = 0.30) +
-  geom_point(alpha = 0.92) +
-  scale_color_gradient(low = "#D3D3D3", high = "#104E8B", name = "Average expression") +
-  scale_size_continuous(range = c(0.9, 4.3), breaks = c(25, 50, 75), name = "Percent expressed") +
+  geom_vline(xintercept = vlines_c, linetype = "dashed", color = "#666666", linewidth = 0.40) +
+  geom_point(alpha = 0.94) +
+  scale_color_gradientn(colours = c("#FAF5F5", "#EAA5A8", "#C4454D"), name = "Average expression") +
+  scale_size_continuous(range = c(1.0, 4.4), breaks = c(25, 50, 75), name = "Percent expressed") +
   labs(x = NULL, y = NULL) +
-  theme_paper4_pub(base_size = 7.6) +
+  theme_paper4_pub(base_size = 7.8) +
   theme(
-    panel.border = element_rect(color = "black", fill = NA, linewidth = 0.60),
+    panel.border = element_rect(color = "black", fill = NA, linewidth = 0.65),
     axis.line = element_blank(),
-    axis.text.x = element_text(angle = 48, hjust = 1, size = 6.3, face = "bold"),
-    axis.text.y = element_text(size = 7.2, face = "bold"),
+    axis.text.x = element_text(angle = 48, hjust = 1, size = 6.5, face = "bold", family = "serif"),
+    axis.text.y = element_text(size = 7.4, face = "bold", family = "serif"),
     legend.position = "bottom",
     legend.box = "horizontal",
     legend.key.height = unit(0.24, "cm"),
     legend.key.width = unit(0.55, "cm"),
-    legend.title = element_text(size = 7.0, face = "bold"),
-    legend.text = element_text(size = 6.6, face = "bold"),
+    legend.title = element_text(size = 7.2, face = "bold", family = "serif"),
+    legend.text = element_text(size = 6.8, face = "bold", family = "serif"),
     plot.margin = margin(4, 8, 2, 6)
   )
 
@@ -434,7 +434,7 @@ cat(sprintf("Official SFig6.png: %dx%d (AR=%.4f) -> Replica canvas: %.2f x %.2f 
             orig_dims$width, orig_dims$height, orig_dims$aspect, fig_w, fig_h))
 
 tag_panel <- function(p, letter, x = 0.008, y = 0.988) {
-  ggdraw(p) + draw_label(letter, x = x, y = y, hjust = 0, vjust = 1, fontface = "bold", size = 12)
+  ggdraw(p) + draw_label(letter, x = x, y = y, hjust = 0, vjust = 1, fontface = "bold", fontfamily = "serif", size = 13)
 }
 
 row1 <- plot_grid(tag_panel(pA, "A"), tag_panel(pB, "B"), nrow = 1, rel_widths = c(0.40, 0.60))
@@ -445,7 +445,7 @@ row5 <- tag_panel(pI, "I")
 
 sfig6_final <- plot_grid(
   row1, row2, row3, row4, row5,
-  ncol = 1, rel_heights = c(0.24, 0.21, 0.22, 0.18, 0.15)
+  ncol = 1, rel_heights = c(0.25, 0.20, 0.23, 0.18, 0.14)
 ) + theme(plot.background = element_rect(fill = "white", color = NA))
 
 save_fig_dual(sfig6_final, file.path(base_dir, "review", "sfig06_replica"), width_in = fig_w, height_in = fig_h, dpi = 300)

@@ -1,0 +1,46 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "pr_curves": {
+      "interface": "",
+      "filename": "lodo_pr_curves.csv",
+      "description": "跨队列 LODO Precision-Recall 曲线与基线阳性率表（dataset, recall, precision, auprc, prevalence）",
+      "required": true,
+      "columns": {
+        "dataset": {
+          "type": "str",
+          "description": "验证队列名称",
+          "required": true
+        },
+        "recall": {
+          "type": "float",
+          "description": "召回率（0-1）",
+          "required": true
+        },
+        "precision": {
+          "type": "float",
+          "description": "精准率（0-1）",
+          "required": true
+        },
+        "auprc": {
+          "type": "float",
+          "description": "队列 AUPRC 值",
+          "required": true
+        },
+        "prevalence": {
+          "type": "float",
+          "description": "随机基线阳性率（0-1）",
+          "required": true
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "Cross-Cohort LODO Precision-Recall Validation (CNBP+ Monocyte)",
+    "width_in": 8.2,
+    "height_in": 3.6,
+    "dpi": 300
+  },
+  "parameters": {}
+}

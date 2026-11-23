@@ -1,0 +1,41 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "receptors": {
+      "interface": "",
+      "filename": "nk_receptor_heatmap.csv",
+      "description": "NK 亚群 x 功能分类受体基因 Z-score 表达长表（nk_subtype, gene, category, z_score）",
+      "required": true,
+      "columns": {
+        "nk_subtype": {
+          "type": "str",
+          "description": "NK 细胞亚群",
+          "required": true
+        },
+        "gene": {
+          "type": "str",
+          "description": "受体基因名",
+          "required": true
+        },
+        "category": {
+          "type": "str",
+          "description": "受体功能模块分类",
+          "required": true
+        },
+        "z_score": {
+          "type": "float",
+          "description": "标准化表达 Z-score",
+          "required": true
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "Synovial NK Subtype Functional Receptor Profile",
+    "width_in": 9.8,
+    "height_in": 3.2,
+    "dpi": 300
+  },
+  "parameters": {}
+}

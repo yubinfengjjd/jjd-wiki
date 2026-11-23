@@ -63,21 +63,21 @@ leg_labels_a <- paste0(st_levels, ": ", seq_along(st_levels) - 1L)
 names(leg_labels_a) <- st_levels
 
 pA_base <- ggplot(syno_umap, aes(x = UMAP_1, y = UMAP_2, color = subtype)) +
-  geom_point(size = 2.0, alpha = 0.90, stroke = 0) +
+  geom_point(size = 2.3, alpha = 0.90, stroke = 0) +
   geom_text_repel(
     data = cent_a, aes(x = x, y = y, label = cl_num),
-    inherit.aes = FALSE, size = 3.2, fontface = "bold", color = "black",
+    inherit.aes = FALSE, size = 3.3, fontface = "bold", family = "serif", color = "black",
     box.padding = 0.14, min.segment.length = 0.25, segment.size = 0.25, seed = 42
   ) +
   scale_color_manual(values = st_cols, labels = leg_labels_a, name = NULL) +
   labs(title = "Synovium myeloid") +
-  guides(color = guide_legend(ncol = 1, override.aes = list(size = 3.0, alpha = 1)))
+  guides(color = guide_legend(ncol = 1, override.aes = list(size = 3.1, alpha = 1)))
 
-pA <- add_umap_l_axes(pA_base, syno_umap$UMAP_1, syno_umap$UMAP_2, frac = 0.24, text_size = 2.9, tight = TRUE) +
+pA <- add_umap_l_axes(pA_base, syno_umap$UMAP_1, syno_umap$UMAP_2, frac = 0.24, text_size = 3.0, tight = TRUE) +
   theme(
-    plot.title = element_text(size = 9.2, face = "bold", hjust = 0.35),
+    plot.title = element_text(size = 9.4, face = "bold", family = "serif", hjust = 0.35),
     legend.position = "right",
-    legend.text = element_text(size = 7.2, face = "bold"),
+    legend.text = element_text(size = 7.4, face = "bold", family = "serif"),
     legend.key.height = unit(0.31, "cm"),
     plot.margin = margin(4, 2, 4, 4)
   )
@@ -140,23 +140,23 @@ clade_blobs <- tip_b %>%
 
 pB <- ggplot() +
   geom_polygon(data = clade_blobs, aes(x = bx, y = by, group = branch_grp, fill = branch_grp),
-               alpha = 0.34, color = NA, show.legend = FALSE) +
+               alpha = 0.36, color = NA, show.legend = FALSE) +
   scale_fill_manual(values = hull_fills, guide = "none") +
-  geom_segment(data = edges_b, aes(x = x, y = y, xend = xend, yend = yend), color = "#666666", linewidth = 0.65) +
-  geom_point(data = tip_b, aes(x = x, y = y, color = clade), size = 3.2) +
+  geom_segment(data = edges_b, aes(x = x, y = y, xend = xend, yend = yend), color = "#444444", linewidth = 0.75) +
+  geom_point(data = tip_b, aes(x = x, y = y, color = clade), size = 3.3) +
   geom_text_repel(
     data = tip_b, aes(x = x, y = y, label = label),
-    size = 2.55, fontface = "bold", color = "black",
-    box.padding = 0.35, point.padding = 0.20, segment.color = "#888888", segment.size = 0.25, seed = 42
+    size = 2.65, fontface = "bold", family = "serif", color = "black",
+    box.padding = 0.35, point.padding = 0.20, segment.color = "#666666", segment.size = 0.30, seed = 42
   ) +
   scale_color_manual(values = clade_cols, name = NULL) +
   coord_cartesian(xlim = c(xr_b[1] - pad_x * 1.15, xr_b[2] + pad_x * 1.15),
                   ylim = c(yr_b[1] - pad_y * 1.25, yr_b[2] + pad_y * 1.15), clip = "off") +
-  theme_void() +
+  theme_void(base_family = "serif") +
   theme(
     legend.position = "bottom",
     legend.direction = "horizontal",
-    legend.text = element_text(size = 7.3, face = "bold"),
+    legend.text = element_text(size = 7.4, face = "bold", family = "serif"),
     legend.key.height = unit(0.30, "cm"),
     plot.margin = margin(4, 6, 4, 6)
   )
@@ -169,18 +169,18 @@ syno_umap_c <- syno_umap %>%
   arrange(PB_CNBP_monocyte_sig)
 
 pC_base <- ggplot(syno_umap_c, aes(x = UMAP_1, y = UMAP_2, color = PB_CNBP_monocyte_sig)) +
-  geom_point(size = 2.0, alpha = 0.92, stroke = 0) +
+  geom_point(size = 2.3, alpha = 0.92, stroke = 0) +
   scale_color_gradientn(colours = c("#F4F7F2", "#B5D6B2", "#5D9E6E", "#244F3C"), name = "AUCell") +
   labs(title = expression(bold("CNBP"^"+" * " monocyte sig")))
 
-pC <- add_umap_l_axes(pC_base, syno_umap_c$UMAP_1, syno_umap_c$UMAP_2, frac = 0.24, text_size = 2.8, tight = TRUE) +
+pC <- add_umap_l_axes(pC_base, syno_umap_c$UMAP_1, syno_umap_c$UMAP_2, frac = 0.24, text_size = 2.9, tight = TRUE) +
   theme(
-    plot.title = element_text(size = 8.8, face = "bold", hjust = 0.5),
+    plot.title = element_text(size = 9.0, face = "bold", family = "serif", hjust = 0.5),
     legend.position = c(0.14, 0.78),
     legend.key.height = unit(0.55, "cm"),
     legend.key.width = unit(0.24, "cm"),
-    legend.title = element_text(size = 7.2, face = "bold"),
-    legend.text = element_text(size = 6.6),
+    legend.title = element_text(size = 7.3, face = "bold", family = "serif"),
+    legend.text = element_text(size = 6.8, family = "serif"),
     plot.margin = margin(4, 4, 4, 2)
   )
 
@@ -207,9 +207,9 @@ make_syno_kde <- function(cond_nm) {
     scale_color_manual(values = st_cols) +
     coord_cartesian(xlim = xr_s, ylim = yr_s, expand = FALSE) +
     labs(title = cond_nm) +
-    theme_void() +
+    theme_void(base_family = "serif") +
     theme(
-      plot.title = element_text(size = 7.8, face = "bold", hjust = 0.5, margin = margin(b = 1)),
+      plot.title = element_text(size = 8.0, face = "bold", family = "serif", hjust = 0.5, margin = margin(b = 1)),
       panel.background = element_rect(fill = "#000004", color = NA),
       plot.margin = margin(2, 2, 2, 2)
     )
@@ -219,12 +219,12 @@ bar_df_d <- data.frame(x = seq(0.1, 0.9, length.out = 60), y = 0.5, z = seq(0, 1
 pD_leg <- ggplot(bar_df_d, aes(x = x, y = y, fill = z)) +
   geom_tile(width = 0.016, height = 0.16) +
   scale_fill_viridis_c(option = "magma", guide = "none") +
-  annotate("text", x = 0.5, y = 0.72, label = "Cell density", size = 2.5, fontface = "bold") +
-  annotate("text", x = 0.1, y = 0.33, label = "Low", hjust = 0, size = 2.2, fontface = "bold") +
-  annotate("text", x = 0.9, y = 0.33, label = "High", hjust = 1, size = 2.2, fontface = "bold") +
-  annotate("text", x = 0.5, y = 0.12, label = "(IA: external cohort)", size = 1.9, color = "#555555", fontface = "italic") +
+  annotate("text", x = 0.5, y = 0.72, label = "Cell density", size = 2.6, fontface = "bold", family = "serif") +
+  annotate("text", x = 0.1, y = 0.33, label = "Low", hjust = 0, size = 2.3, fontface = "bold", family = "serif") +
+  annotate("text", x = 0.9, y = 0.33, label = "High", hjust = 1, size = 2.3, fontface = "bold", family = "serif") +
+  annotate("text", x = 0.5, y = 0.12, label = "(IA: external cohort)", size = 2.0, color = "#555555", fontface = "italic", family = "serif") +
   coord_cartesian(xlim = c(0, 1), ylim = c(0, 0.9)) +
-  theme_void()
+  theme_void(base_family = "serif")
 
 pD_blank <- ggplot() + theme_void() + theme(plot.background = element_rect(fill = "white", color = NA))
 pD <- (make_syno_kde("RA") | make_syno_kde("PsA") | make_syno_kde("AS")) /
@@ -242,22 +242,22 @@ mhc_p <- mhc_df %>%
   )
 
 pE <- ggplot(mhc_p, aes(x = gene, y = subtype, fill = z_clip, size = pct_expr)) +
-  geom_point(shape = 21, color = "#222222", stroke = 0.45) +
-  scale_fill_gradientn(colours = pal$continuous_scales$mhc_zscore, limits = c(-1.5, 2.0), name = "Z-score\nexpression") +
-  scale_size_continuous(range = c(1.3, 4.6), breaks = c(0.25, 0.5, 0.75, 1.0), name = "Percent") +
+  geom_point(shape = 21, color = "#111111", stroke = 0.55) +
+  scale_fill_gradientn(colours = c("#FFFFFF", "#F8C8B4", "#D94E3B"), limits = c(-1.5, 2.0), name = "Z-score\nexpression") +
+  scale_size_continuous(range = c(1.4, 4.8), breaks = c(0.25, 0.5, 0.75, 1.0), name = "Percent") +
   labs(x = NULL, y = NULL) +
-  theme_paper4_pub(base_size = 7.5) +
+  theme_paper4_pub(base_size = 7.6) +
   theme(
-    panel.border = element_rect(color = "black", fill = NA, linewidth = 0.55),
+    panel.border = element_rect(color = "black", fill = NA, linewidth = 0.65),
     axis.line = element_blank(),
-    axis.text.x = element_text(angle = 45, hjust = 1, size = 6.8, face = "bold"),
-    axis.text.y = element_text(size = 6.8, face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 6.9, face = "bold", family = "serif"),
+    axis.text.y = element_text(size = 6.9, face = "bold", family = "serif"),
     legend.position = "bottom",
     legend.box = "horizontal",
     legend.key.height = unit(0.24, "cm"),
     legend.key.width = unit(0.45, "cm"),
-    legend.title = element_text(size = 6.5, face = "bold"),
-    legend.text = element_text(size = 6.0),
+    legend.title = element_text(size = 6.6, face = "bold", family = "serif"),
+    legend.text = element_text(size = 6.1, family = "serif"),
     plot.margin = margin(4, 4, 2, 4)
   )
 
@@ -272,21 +272,21 @@ med_f <- syno_auc %>%
 cnbp_med <- med_f$med[med_f$subtype == "CNBP+ macrophage"][1]
 
 pF <- ggplot(syno_auc, aes(x = subtype, y = T_cell_diff_immune, fill = subtype, color = subtype)) +
-  geom_jitter(width = 0.22, size = 0.65, alpha = 0.45, stroke = 0) +
-  geom_boxplot(width = 0.45, outlier.shape = NA, alpha = 0.65, color = "#222222", linewidth = 0.38) +
-  geom_hline(yintercept = cnbp_med, linetype = "dotted", color = "#3A5F8A", linewidth = 0.55) +
+  geom_jitter(width = 0.22, size = 0.78, alpha = 0.52, stroke = 0) +
+  geom_boxplot(width = 0.48, outlier.shape = NA, alpha = 0.68, color = "#111111", linewidth = 0.52) +
+  geom_hline(yintercept = cnbp_med, linetype = "dotted", color = "#3A5F8A", linewidth = 0.65) +
   geom_line(data = med_f, aes(x = x_num, y = med, group = 1), inherit.aes = FALSE,
-            linetype = "dashed", color = "#333333", linewidth = 0.55) +
+            linetype = "dashed", color = "#222222", linewidth = 0.62) +
   scale_fill_manual(values = st_cols, guide = "none") +
   scale_color_manual(values = st_cols, guide = "none") +
   annotate("text", x = 5.5, y = max(syno_auc$T_cell_diff_immune) * 1.06,
-           label = fmt_p_pub(kw_tcell), size = 2.6, fontface = "bold") +
+           label = fmt_p_pub(kw_tcell), size = 2.75, fontface = "bold.italic", family = "serif") +
   labs(x = NULL, y = "T cell differentiation involved\nin immune response") +
-  theme_paper4_pub(base_size = 7.5) +
+  theme_paper4_pub(base_size = 7.6) +
   theme(
-    panel.border = element_rect(color = "black", fill = NA, linewidth = 0.55),
+    panel.border = element_rect(color = "black", fill = NA, linewidth = 0.65),
     axis.line = element_blank(),
-    axis.text.x = element_text(angle = 50, hjust = 1, size = 6.5, face = "bold"),
+    axis.text.x = element_text(angle = 50, hjust = 1, size = 6.6, face = "bold", family = "serif"),
     plot.margin = margin(4, 4, 2, 4)
   )
 
@@ -303,20 +303,20 @@ tf_line_df <- tf_mean %>%
   )
 
 pG_top <- ggplot(tf_line_df, aes(x = tf, y = scaled_act, group = subtype, color = subtype)) +
-  geom_line(linewidth = 0.55, alpha = 0.85) +
-  geom_point(size = 0.90, alpha = 0.90) +
+  geom_line(linewidth = 0.60, alpha = 0.88) +
+  geom_point(size = 0.95, alpha = 0.92) +
   scale_color_manual(values = st_cols, name = NULL) +
   scale_x_discrete(expand = c(0.02, 0.02)) +
   labs(x = NULL, y = "Scale activity") +
-  theme_paper4_pub(base_size = 7.3) +
+  theme_paper4_pub(base_size = 7.5) +
   theme(
-    panel.border = element_rect(color = "black", fill = NA, linewidth = 0.5),
+    panel.border = element_rect(color = "black", fill = NA, linewidth = 0.65),
     axis.line = element_blank(),
     axis.text.x = element_blank(), axis.ticks.x = element_blank(),
     legend.position = "right",
     legend.justification = "left",
     legend.key.height = unit(0.22, "cm"),
-    legend.text = element_text(size = 6.2, face = "bold"),
+    legend.text = element_text(size = 6.5, face = "bold", family = "serif"),
     plot.margin = margin(4, 2, 1, 4)
   ) +
   guides(color = guide_legend(ncol = 1, override.aes = list(linewidth = 1.0, size = 1.6)))
@@ -333,22 +333,23 @@ corr_g <- tf_corr %>%
   )
 
 pG_bot <- ggplot(corr_g, aes(x = tf, y = pathway, fill = corr)) +
-  geom_tile(color = "white", linewidth = 0.30) +
+  geom_tile(color = "white", linewidth = 0.35) +
   scale_fill_gradientn(colours = c("#F7FAFD", "#A6CBE3", "#4A89BD", "#1B4F8A"), name = "Correlation\ncoefficient") +
   scale_y_discrete(position = "right") +
   scale_x_discrete(expand = c(0.02, 0.02)) +
   labs(x = NULL, y = NULL) +
-  theme_paper4_pub(base_size = 7.3) +
+  theme_paper4_pub(base_size = 7.5) +
   theme(
+    panel.border = element_rect(color = "black", fill = NA, linewidth = 0.55),
     axis.line = element_blank(), axis.ticks.y = element_blank(),
-    axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 6.2, face = "bold"),
-    axis.text.y.right = element_text(size = 6.2, face = "bold"),
+    axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5, size = 6.6, face = "bold", family = "serif"),
+    axis.text.y.right = element_text(size = 6.4, face = "bold", family = "serif"),
     legend.position = "right",
     legend.justification = "left",
     legend.key.height = unit(0.26, "cm"),
     legend.key.width = unit(0.22, "cm"),
-    legend.title = element_text(size = 6.2, face = "bold"),
-    legend.text = element_text(size = 5.9),
+    legend.title = element_text(size = 6.4, face = "bold", family = "serif"),
+    legend.text = element_text(size = 6.0, family = "serif"),
     plot.margin = margin(1, 2, 2, 4)
   )
 
@@ -377,11 +378,11 @@ pH <- ggplot() +
   geom_curve(aes(x = 0.0, y = 0.35, xend = 0.66, yend = 0.11), curvature = 0.25, color = "#C8A878", linewidth = 0.85, arrow = arr_h) +
   geom_segment(aes(x = 0.0, y = 0.85, xend = 0.0, yend = 0.45), color = "#C8A878", linewidth = 0.65, linetype = "dashed") +
   geom_point(data = nodes_h, aes(x = x, y = y, fill = I(fill)), shape = 21, size = 10.5, color = "white", stroke = 0.8) +
-  geom_text(data = nodes_h[1:2, ], aes(x = x + 0.17, y = y, label = name), hjust = 0, size = 2.8, fontface = "bold") +
-  geom_text(data = nodes_h[3, ], aes(x = x, y = y + 0.12, label = name), hjust = 0.5, size = 2.45, fontface = "bold", lineheight = 1.0) +
-  geom_text(data = nodes_h[4:6, ], aes(x = x, y = y - 0.12, label = name), hjust = 0.5, size = 2.7, fontface = "bold") +
+  geom_text(data = nodes_h[1:2, ], aes(x = x + 0.17, y = y, label = name), hjust = 0, size = 2.9, fontface = "bold", family = "serif") +
+  geom_text(data = nodes_h[3, ], aes(x = x, y = y + 0.12, label = name), hjust = 0.5, size = 2.55, fontface = "bold", family = "serif", lineheight = 1.0) +
+  geom_text(data = nodes_h[4:6, ], aes(x = x, y = y - 0.12, label = name), hjust = 0.5, size = 2.8, fontface = "bold", family = "serif") +
   coord_cartesian(xlim = c(-1.15, 1.15), ylim = c(-0.20, 1.05), clip = "off") +
-  theme_void() +
+  theme_void(base_family = "serif") +
   theme(plot.margin = margin(4, 4, 4, 4))
 
 # ==============================================================================
@@ -425,19 +426,19 @@ cat(sprintf("Official Fig3.png: %dx%d (AR=%.4f) -> Replica canvas: %.2f x %.2f i
             orig_dims$width, orig_dims$height, orig_dims$aspect, fig_w, fig_h))
 
 tag_panel <- function(p, letter, x = 0.012, y = 0.985) {
-  ggdraw(p) + draw_label(letter, x = x, y = y, hjust = 0, vjust = 1, fontface = "bold", size = 12)
+  ggdraw(p) + draw_label(letter, x = x, y = y, hjust = 0, vjust = 1, fontface = "bold", fontfamily = "serif", size = 13)
 }
 
-row1 <- plot_grid(tag_panel(pA, "A"), tag_panel(pB, "B"), tag_panel(pC, "C"), nrow = 1, rel_widths = c(0.40, 0.33, 0.27))
-row2 <- plot_grid(tag_panel(pD, "D"), tag_panel(pE, "E"), tag_panel(pF, "F"), nrow = 1, rel_widths = c(0.33, 0.37, 0.30))
-row3 <- plot_grid(tag_panel(pG, "G"), tag_panel(pH, "H"), nrow = 1, rel_widths = c(0.70, 0.30))
+row1 <- plot_grid(tag_panel(pA, "A"), tag_panel(pB, "B"), tag_panel(pC, "C"), nrow = 1, rel_widths = c(0.404, 0.355, 0.241))
+row2 <- plot_grid(tag_panel(pD, "D"), tag_panel(pE, "E"), tag_panel(pF, "F"), nrow = 1, rel_widths = c(0.359, 0.337, 0.304))
+row3 <- plot_grid(tag_panel(pG, "G"), tag_panel(pH, "H"), nrow = 1, rel_widths = c(0.79, 0.21))
 row4 <- plot_grid(
   tag_panel(pI + theme(plot.margin = margin(16, 4, 4, 4)), "I"),
   tag_panel(pJ + theme(plot.margin = margin(16, 4, 4, 4)), "J"),
   nrow = 1, rel_widths = c(0.50, 0.50)
 )
 
-fig3_final <- plot_grid(row1, row2, row3, row4, ncol = 1, rel_heights = c(0.25, 0.23, 0.25, 0.27)) +
+fig3_final <- plot_grid(row1, row2, row3, row4, ncol = 1, rel_heights = c(0.232, 0.217, 0.222, 0.329)) +
   theme(plot.background = element_rect(fill = "white", color = NA))
 
 save_fig_dual(fig3_final, file.path(base_dir, "review", "fig03_replica"), width_in = fig_w, height_in = fig_h, dpi = 300)

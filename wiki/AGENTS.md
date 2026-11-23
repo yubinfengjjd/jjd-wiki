@@ -1,91 +1,54 @@
-# 科研知识库 · agent 维护规则（v5，2026-11-19）
+# 科研知识库 · agent 维护规则（v5.8，2026-11-23）
 
-这是作者的个人科研 LLM Wiki：互链的 Markdown 页面，加上可直接调用的绘图模板、分析方法与思路分支树（Playbook）。agent 收录、编译和维护页面；作者阅读、确认、写备注。
-任何 agent（Claude Code、Codex、Kiro、opencode）都用同一套命令 `rwiki <命令>`，即 research-wiki 技能的 `wiki.py <命令>`，参数相同；命令输出里的 `wiki.py …` 可直接换成 `rwiki …`，参数以 `--help` 为准。
-本文件只写底线与页面分工，实现细节在技能目录的 `references/`（见文末）。改页面前读完本文件。
+作者的个人科研 LLM Wiki：互链 Markdown 页面 + 可执行分析方法 + 多画风绘图模板 + 思路分支树（Playbook）。
+任何 agent 统一经 `rwiki <命令>`（即 `wiki.py <命令>`，参数以 `--help` 为准）操作。本文件只保留**底线、分层与路由**，细粒度契约由 `rwiki lint` 校验、详则按需读技能目录 `references/` 与 `paper-replication/SKILL.md`。
 
-## 四支柱与目录结构
+## 记忆分层与目录
 
-- **底层去重积木网（DAG）+ 表层可组合分支树 + 统一多风格模板**：所有新建可复用绘图代码一律统一归类为 `templates/<short-slug>/` **绘图模板**（不再新建或区分 L1/L2）；`recipes/` 为只读历史归档目录（存留 146 个历史归档模板以防断链，不再新增条目）。
-- 原始层（只读）：上游来源快照（`config.sources_root`，不在 Wiki 内）、画廊（`config.gallery_root`，sci-figure-replica 的复刻产物）、历史归档模板与方法的 `source/` 原字节。
-- Wiki 层：本目录，agent 编译的页面。
-- 规则层：本文件，加技能的 `SKILL.md` 与 `references/`。
+- **原始层（只读）**：上游快照（`config.sources_root`）、画廊（`config.gallery_root`）、`*/source/` 原字节。
+- **现场层（课题本地）**：`<课题>/wiki-use/_project/`（状态、收据与 `lessons` 草稿，不进 Wiki `save` 链）。
+- **知识层（本目录）**：编译后的互链 Markdown 与受控代码资产。
+- **常驻索引与日志**：`index.md`（活跃主干）、`index-archive.md`（只读历史 `recipes/` 冷索引）、`catalog.jsonl` 均由 `save` 重建；`log.md` 只追加，可经 `rwiki log-rotate` 按月归档至 `logs/YYYY-MM.md`；均不手改。
 
 | 位置 | type | 内容 |
 |---|---|---|
-| `sources/<id>.md`、`sources/<id>/items.jsonl` | source | 来源登记（URL、commit、许可证、适配器、trusted）与来源目录项 |
-| `templates/<id>.md`、`templates/<id>/` | template | **统一绘图模板**：`spec.json`、`code/`、`example/`、`runtime.json`、回放 `verify/`；含 `style_tier`（`default` \| `variant`）与 `journal_style` |
-| `recipes/<id>.md`、`recipes/<id>/` | recipe | 只读历史归档模板（保留 `source/`、`runs/`、`preview.png`，不再新增或分档） |
-| `methods/<id>.md`、`methods/<id>/` | method | 分析方法家族：笔记、可选 `source/`、`code/`、`runtime.json`、`verification/`、`figure_relations` 与 `next_steps` |
-| `scenarios/<id>.md` | scenario | 思路分支树（Playbook）：`picks` 与 `steps` DAG（含 `when`、`method_id`、`templates` 与多上游汇合 `requires`） |
-| `interfaces/<slug>.md` | interface | 数据接口：列、必需/可选与“含义” |
-| `chart-types/<slug>.md` | chart-type | 图型概念页 |
-| `layouts/<id>.md`、`layouts/<id>/` | layout | 画廊复刻图样的来源记录 |
-| `projects/<slug>.md` | project | 课题研究走线实录卡：记录每阶段假设、方法、可切换模板与关键发现 |
-| `index.md`、`catalog.jsonl`、`log.md` | — | 前两个由 `save` 重建，`log.md` 只追加；都不手改 |
+| `sources/<id>.md`、`sources/<id>/items.jsonl` | source | 来源登记（URL、commit、SPDX 许可、trusted）与 L0 目录项 |
+| `templates/<id>.md`、`templates/<id>/` | template | **统一绘图模板**（不再新建/区分 L1/L2）：`spec.json`、`code/`、`example/`、`runtime.json`、`verify/`；支持多顶刊画风（`style_tier: default\|variant` + `journal_style`） |
+| `methods/<id>.md`、`methods/<id>/` | method | 分析方法家族（`analysis`/`workflow`/`technical`）：笔记、可选 `source/`、`code/`、`runtime.json`、`verification/`、`figure_relations`、`next_steps` |
+| `scenarios/<id>.md` | scenario | 思路分支树（Playbook）：`picks` 与 `steps` DAG（支持多上游 `requires` 与 `subtree`） |
+| `interfaces/<slug>.md` / `chart-types/<slug>.md` | interface / chart-type | 标准中间表列契约 / 图型概念页 |
+| `projects/<slug>.md` | project | 课题研究走线实录卡（科学假设、方法/模板、实跑结论与排坑边界） |
+| `recipes/<id>.md`、`layouts/<id>.md` | recipe / layout | 只读历史归档模板与画廊版式记录（不再新建） |
 
-## 状态与验证口径
+## 状态、验证与门禁口径
 
-- 所有 `template`、`method`（以及只读历史 `recipe`）的状态统一为 `draft` / `ready` / `archived`，`ready` 表示作者已确认。`layout` 只来自画廊（`ingest-figure`），其 `pending_signoff` / `pending_template` 是历史状态，只读保留；开源库与新模板不再新建 `layout`。
-- **能否执行看收据，不看 status**：绘图模板须经 `verify-template` 生成 `verify/` 回放收据；分析方法每个实现分支须经 `rwiki verify-method <method_id> --impl <impl_id>` 生成独立的 `verification/<impl_id>.json`（`schema_version: 1`，`state: "passed"`，无机器绝对盘符路径，绑定该实现在 `runtime.json` 声明的闭包文件 SHA256 与输出哈希）；没有当前版本的成功运行收据，就不能声称为已验证可运行。
-- **分析方法多实现槽位 3 条硬门禁（v5.7+）**：同一规范 `analysis` 方法家族可并存多套不同数据模态/语言的可执行实现分支（`implementations[]`，支持可选元数据 `impl_tier: default | variant`、`modality`、`source_paper`）；当 `runtime.json` 声明了 `files` 闭包时，各实现的 SHA256 收据仅校验其自身声明闭包（新增第 2 套实现文件不破坏第 1 套既有收据）。对任意活跃 `method_kind: analysis` 方法页，若至少 1 个实现声明了 `impl_tier` 或 `modality`，`rwiki lint` 强制执行：① 仅有 1 个实现时**禁止孤立标为 `impl_tier: variant`**（必须为 `default`）；② 含 `>= 2` 个实现时必须**有且仅有 1 个 `impl_tier: default`**、其余全部为 `variant`；③ 全员必须声明非空 `modality` 与 `language`。
-- **一类图允许多套顶刊风格模板并存**：同一分析方法或图型下可并存多个可切换画风模板；新建模板应标注 `style_tier`（`default` \| `variant`）与 `journal_style`（历史旧模板可渐进补齐）。`rwiki lint` 对包含至少 1 个声明了 `style_tier` 或 `journal_style` 的 `(primary_method, chart_types[0])` 输出槽位执行 **3 条硬门禁**：① **禁止孤立 `variant`**（槽位只有 1 个活跃模板时不得标为 `variant`，必须为 `default`）；② **多模板槽位完整性**（槽位有 `>= 2` 个活跃模板时，必须有且仅有 1 个 `default`，且全员均须声明非空 `journal_style` 与合法 `style_tier`）；③ **同槽位主标签对齐**（多模板槽位若 `default` 声明了非空 `tags`，同槽位每个 `variant` 的 `tags` 必须包含 `default.tags[0]`，防止按标签筛选时变体隐身）。`check-dup` 支持期刊画风感知：同方法/同图型/同接口但 `journal_style` 不同且标题不完全相同的变体自动降级为 `medium` 建议提示而不硬拦截；检索排序与前端展示默认优先呈现 `ready` 且 `style_tier: default` 的模板，折叠其余变体防选择瘫痪（多画风槽位在图库卡片右上角显示 `N 种画风` 胶囊角标）。
-- **分支树拓扑与覆盖清单自动化校验**：`rwiki lint` 对所有 `scenario.steps` 执行悬空 `next_steps`、失效 `subtree` 与有向环检测；`studio.py` 自动标注不属于本树上游产出的 `external_requires` 外部数据前提供前端「我手里有哪些数据？」就绪过滤；复刻流程可选附带 `panel-manifest.yaml` 由 `rwiki lint` 校验并由 `rwiki save` 自动汇总覆盖与证据分层事实。
-- **单 panel 约束**：每个 `templates/<slug>/` 对应一个逻辑 panel（inset、色标、边际分布或配对对照小图随主 panel 一并封装），严禁把整篇论文多 Panel 拼图直接当单个通用模板。
+- **状态与可执行分离**：`template`、`method`（及历史 `recipe`）状态为 `draft` / `ready` / `archived`，`ready` 仅表示作者确认；**能否执行只看当前版本收据**——模板看 `verify/` 回放收据（Windows R 4.5.0 `rlang` 退出崩溃但成图完整落盘须如实记录，禁伪造 `exit_code: 0`），分析方法逐分支看 `rwiki verify-method <method_id> --impl <impl_id>` 签发的 `verification/<impl_id>.json`（无机器绝对盘符路径，绑定 `runtime.json` 闭包 SHA256）。缺收据不得声称已验证可运行。
+- **槽位与拓扑硬门禁（由 `rwiki lint` 强拦）**：
+  - 同一 `(primary_method, chart_types[0])` 输出槽位允许多套顶刊风格并存，同一 `analysis` 方法允许多模态/多语言 `implementations[]` 并存；单成员禁孤立标 `variant`，多成员须有且仅有 1 个 `default` 并齐备元数据与主标签对齐（细则以 `rwiki lint` 报错及 `references/method-families.md` 为准）。
+  - 单 panel 约束：每个 `templates/<slug>/` 对应一个逻辑 panel，严禁整篇论文多 Panel 拼图直接做单模板。
+  - `rwiki lint` 同步校验 `scenario.steps` 无环/无悬空、论文 `panel-manifest.yaml`（Schema v2）与 `method-manifest.yaml` 完整性。
 
-## 收录与复利流程（「三查一记」）
+## 收录与复利流程（「三查一记」+ 默认双层入库）
 
-画廊是来源之一，不是必经入口。按批次推进，作者按批次确认。
+每次入库默认同时交付 **方法理论层 + 代码复用层** 并同步前端展示；只归档源码或只写理论不算完成。
 
-1. **来源登记**：`source add <id> --title … --url … --license <SPDX> --adapter <名> [--trusted]` 登记 → `source fetch <id>`（固定 commit 的稀疏快照）→ `source scan <id>`（生成目录项）。
-2. **一查方法库与主干**：
-   - 先按研究问题、输入、单位、估计目标、算法假设查已有 `methods/<id>.md`（26 个规范 `analysis` 家族），不按包名重复建方法；同一分析目的的新算法作为 `implementations` 分支挂入既有家族；多方法串联记为 `workflow`；源码/环境适配记为 `technical`；只有全新的分析目的才建新家族。
-   - 原代码以原语言、原字节进 `source/`；`code/` 显式参数化；写 `runtime.json`；逐分支实际调用并写收据，缺包或失败写精确 `not_run`。
-   - 常规单次检验（t 检验、Wilcoxon、卡方等）写进所属方法或图注，不单独成页。
-3. **二查模板库与画风归属**：
-   - 已有相同图元与风格直接复用；若引入新的顶刊风格或功能变体，通过 `scaffold-template <slug> --native --primary-method <method>` 新建在 `wiki/templates/<slug>/`，标明 `style_tier`（`default` 或 `variant`）与 `journal_style`，并在 `## 知识关联检查` 写明与同方法下已有模板的差异与切换关系。
-   - **同论文同质化去重 + 输出槽位衍生风格归类铁律（v5.5+）**：同一篇论文内部视觉同质的多个 Panel（相同图元结构、配色体系与数据映射逻辑，仅基因/分组/样本子集不同）**必须归并提炼为 1 套该论文代表性画风模板**，既避免模板库同质化膨胀，也不丢失该顶刊独有视觉样式；每套衍生风格模板必须挂入其对应的输出槽位 `(primary_method, chart_types[0])`（若槽位已有 `Standard` 默认模板则标 `style_tier: variant`，仅空槽位标 `default`，同时显式填写 `journal_style`），并对齐同槽位 `default` 模板的规范受控英文 `tags`（`config.taxonomy` 规范键如 `single-cell`、`transcriptomics`，避免中英文别名分裂导致筛选与画风切换器割裂），在论文 `panel-manifest.yaml` 中将所有同质 Panel 统一指向该 `template_id`。
-   - 参数化写好 `spec.json`、`runtime.json`、`code/render.R`（或 `.py`）与 `example/` 后，严格逐个串行执行 `verify-template <slug>`，人工目视核对成图无误后方可交付；同时通过 `rwiki map-method` 与方法页 `figure_relations` 建立双向语义关系。
-4. **三查思路分支树（Playbook）与四记案例走线卡**：
-   - 优先复用并挂载到已有领域分支树（`wiki/scenarios/*.md`）；仅当文献引入新组学或新多上游汇合路线时，长出新的专题子树并在节点声明 `requires: [...]`。
-   - 每篇完整复刻文献单独沉淀 1 张研究走线卡 `wiki/projects/<paper_id>.md`，隔离特定疾病基因、小规模抽样边界与湿实验排除清单，做到“通用回流、特例隔离”。
-5. **作者确认**：作者核对一批条目后执行 `mark-ready <id…>`；多个 id 时先全部核对，任一不通过则全部不改。
+1. **来源登记**：`source add` → `source fetch` → `source scan`。
+2. **一查方法库**：按研究问题、输入单位、估计目标与算法假设归并既有规范 `analysis` 家族；新算法挂为 `implementations[]` 分支，串联流程记 `workflow`，源码/环境适配记 `technical`。原代码原字节入 `source/`，参数化入 `code/`，写 `runtime.json` 并逐分支 `verify-method`，缺包/未跑写精确 `not_run`。
+3. **二查模板库**：先 `rwiki check-dup`；同论文视觉同质多 Panel 归并提炼为 **1 套**代表画风挂入对应输出槽位（`default` 或 `variant`），使用真实数据 `example/` 并逐个串行 `verify-template`，目视核对无误后经 `rwiki map-method` 建双向关联。绘图代码在方法页用 `code_roles: [visualization]` + `theory_methods` 登记（仅作发现入口）。
+4. **三查分支树 & 四记课题卡**：挂载到既有 `scenarios/` 分支树；完整复刻文献沉淀 `projects/<paper_id>.md` 实现“通用回流、特例隔离”。
+5. **作者确认与前端验收**：`check-entry` → `save` → `lint`（0 ERROR）→ 浏览器/API 核对展示与代码查看下载 → 作者批量确认 `mark-ready <id…>`。修改技能/前端源码须构建并经 `tools/deploy.py` 同步与哈希核验。
 
-## 默认入库交付（作者 2026-11-02 修订）
+## 检索、调用与子代理聚焦
 
-每次入库默认同时整理 **代码复用层 + 方法理论层**，并同步前端展示；不能只归档源文件或只写理论页就宣称入库全部完成。原始层只读、语义去重、作者确认和装包审批继续有效。
+- 常规链路：`find` → `show` → `use` → `render` / 方法调用。推荐前必读“适用 / 不适用 / 输入”，给作者 1–3 候选与画风差异并等选择；不猜列、不静默改统计。
+- **子代理聚焦记忆包**：派生子代理或进入具体阶段前，用 `rwiki pack --project/--scenario/--method [--stage …] [--project-root …]` 生成受控字符预算的只读简报，避免子代理重读全库。
+- 课题数据、脚本、成图留在课题目录；任务授权正式写 Wiki 时才 `record-use` / `record-method-use`。
 
-- **方法理论层**：明确研究问题、输入对象与行单位、估计目标、假设、适用/不适用、算法与统计边界、输出含义；相同目的合并到既有分析家族，组合流程与源码适配保留 `workflow`/`technical` 分类及互链。
-- **代码复用层**：有源码时同步保留原字节来源，提炼原语言、显式参数的可复制入口、最小依赖闭包、`runtime.json` 与逐分支收据；做原版对照、真实合法数据调用和异目录新进程验证。缺代码、缺数据、缺依赖或未跑的分支写精确缺口/`not_run`，不编造实现或通过证据。
-- 成熟依赖（如 irGSEA、SCP、Seurat）原生图与项目自定义计算/绘图分开登记；优先复用既有闭包或薄调用适配，不因项目、文件名或 PDF 不同重复建模板。绘图代码在方法页显式登记 `code_roles: [visualization]`，其理论关联用 `theory_methods: [规范方法id]` 表达；这些只是发现入口，不是科学直连或可执行授权。
-- **前端验收**：`save` 重建索引后，检查实际服务读取正式 Wiki；方法库可按标题、ID、函数/依赖和关键词找到理论、流程与代码资料，图库展示可切换风格模板及历史归档模板入口。打开详情核对入口、依赖、当前逐分支验证范围和代码查看/下载，缺包状态不得继承其他分支的通过结果。
-- 修改前端/技能源码时，完成构建、部署副本哈希核对及实际浏览器检查；已打开页面可用“同步知识库”刷新数据。只完成提交、`save` 或 `lint` 不等于已同步前端。
+## 环境、装包审批与文献复刻
 
-## 检索与调用
-
-- `find` → `show` → `use` → `render` 或分析调用。`find <关键词…>` 读 `catalog.jsonl`，场景首选与 `default` 主推模板排在前面，每条给出下一步命令；`show <id>` 看用途、适用/不适用、输入、许可与最近运行；`use <id> --project <课题>` 把代码复制到 `<课题>/wiki-use/<名>/`，附 `RWIKI-USE.md`（换数据说明），模板另附 `bindings.draft.json`。`use` 不写 Wiki。
-- 换数据后运行：绘图模板 `render <id> --data … --out … --bindings …`；历史归档模板副本 `run --dir <副本>`（收据写在副本 `rwiki-runs/`）；方法在课题环境调用 `code/` 入口。
-- 推荐前读候选页的“适用 / 不适用 / 输入”；列名相同不证明适用，列名不同也不排除。给作者 1–3 个候选与风格差异，等作者选；已有选择就复用。
-- 课题数据、脚本、成图留在课题目录，不进 Wiki。只有任务授权包含正式 Wiki 写入时才 `record-use`（配图）或 `record-method-use`（只做分析），只记路径与判断。
-- 课题证据与经验草稿用 `project …` 写在 `<课题>/wiki-use/_project/`，不进 `save` 链。
-
-## 环境与依赖
-
-- `wiki.py` 只用 research-wiki 专用 Python；临时文件与缓存写指定工作盘临时目录（不写本机系统盘硬编码路径进 Wiki）。
-- 模板 `render` 与历史归档模板 `run` 使用 Wiki 专用 R 库（`config.r_libs`）。运行时不联网装包：`install_dependencies.R` 换成只检查不安装的桩。
-- 装包只经 `deps --install` 或经作者明确批准的批量安装流程：先列出缺包清单，作者按批次批准后执行，R 包只装进 `r_libs` 的第一个目录、Python 生信包只装进专用工作盘环境；不往课题环境或系统库装包，不写系统盘缓存。
-- **文献复刻前置缺包清单与征求同意铁律（2026-11-22）**：在完成文献溯源、Methods 拆解与复刻思路分析之后、**开始执行复刻计算或安装任何新依赖之前**，必须对照本机现有 R/Python 环境整理**「需新增下载的 R 包 / Python 库清单」**（写清：本机已装包 vs 缺失待装包、各自对应的原文分析步骤与拟入库规范方法家族、以及潜在系统/版本兼容风险），**先向作者汇报并征得明确同意后方可安装**；装通的原生算法包默认以薄封装实现沉淀入对应规范方法家族并签发 `rwiki verify-method` 实跑收据，安装失败或不兼容者如实记 `not_run` 并说明替代边界。
-- **文献复刻视觉、Panel 覆盖、排除枚举、真实数据与前端实测规则**：以 `paper-replication` 技能目录的 `SKILL.md` 为唯一详细规范；本页只要求执行其门禁，并保持 `rwiki lint`、`verify-method`、`panel-manifest` 与 API 实测结果可追溯。
-- 缺包写 `not_run`，上游报错写 `fail`，都保留精确原因；不伪造通过，不用近似实现顶替。
-- 课题自己的 Python/R 环境由作者管理：缺包时列出包名问作者。
-
-## 收据
-
-- 绘图模板：`verify/` 回放回执，绑定 code、spec、示例数据、接口与输出哈希（如遇 Windows R 4.5.0 `rlang` 退出清理触发 `0xC0000005` 且成图文件已完整落盘，须如实记录，严禁伪造 `exit_code: 0`）。
-- 分析方法：`verification/*.json` 逐分支；独立迁移证据随 `runtime.json`。
-- 历史归档模板：`recipes/<id>/runs/<run_id>.json`（`schema_version: 2`，`scope = as-is / new-data / other-dir`，`state = pass / fail / not_run`，本机路径脱敏）；`run --dir` 的收据留在课题副本。
-- 代码或输入变了，旧收据就不再代表当前版本。收据只证明“在记录的环境里跑通”，不证明统计或科学有效。
-- 检查项与检查者如实写；没有看图能力时，把目视检查写成待办并写明由谁核查。
+- `wiki.py` 用专用 Python；R/Python 运行不联网装包，临时与缓存写工作盘（禁写系统盘路径进 Wiki）。
+- **装包前置审批铁律**：无论常规 `deps --install` 还是文献复刻，开始计算或装任何新包前，必须整理「已装 vs 缺失包、对应分析步骤与兼容风险」清单，**先征得作者明确同意后再装入 Wiki 专用环境**；不装进课题或系统库。缺包写 `not_run`，失败写 `fail`，严禁伪造或近似顶替。
+- **文献复刻工程**：本机全集放 `<sources_root>/papers/<paper_id>/`（`intake/`、`extracted/`、`upstream_repo/`、`src/`、`data_small/`、`runs/`、`review/`，严禁散落临时脚本），Wiki 存档经 `rwiki paper publish` 同步 `source/`、`code/`、`verification/`（受 5 MB 门禁）；视觉 1:1、Panel 完整、排除枚举与前端实测硬红线见 `paper-replication/SKILL.md`。
 
 ## 底线（不能破）
 
@@ -94,81 +57,31 @@
 3. 不编造数据、文献、收据或适用结论；没跑写“未跑”，不确定写“待作者确认”。
 4. 改变统计逻辑、补缺失算法、改分组含义，或缺原始数据需要估读、合成时，先问作者。
 5. 列映射显式写（内部字段 → 作者列）；不猜列、不补值、不换算单位、不聚合。
-6. 知识库的所有知识默认保存 Git，包括方法理论、源码、复用代码、公开示例、画廊知识、模板资源与验证材料。私有数据、密码和私钥不进 Git、不推送；保留原许可证、署名、来源与用途限制，不因保存 Git 改变许可。
+6. 知识库所有知识默认保存 Git（含源码、复用代码、公开示例、画廊知识、模板与验证材料）；私有数据、口令、token、私钥与本机配置不进 Git、不推送；保留原许可证与署名。
 7. 网页服务只接受本机访问，不为外部访问放开。
 
 ## 页面写什么
 
-- 判断优先：下一个 agent 读完会不会做出不同动作？会就写进页面；只是“知道有这回事”就链接到来源。不复制原始层大段内容。
-- 绘图模板与分析方法都写清“适用 / 不适用 / 输入含义 / 知识关联检查”。模板须在 frontmatter 声明 `primary_method`、`style_tier`（`default` \| `variant`）与 `journal_style`，并在正文 `## 知识关联检查` 说明与同家族其他画风的区分及切换场景。
-- 场景页：`picks: [{id, note}]` 与 `steps` DAG（含 `id`、`step`、`title`、`method_id`、`when`、`inputs`、`outputs`、`templates`、`next_steps` 及可选多上游汇合 `requires`）；正文写清什么时候用、决策分叉与注意。
-- 接口页“含义”：一行代表什么、单位/编码、最容易出错的前提、与相近接口的区别；模板不重算的统计写“上游给定”。
-- 图型页五节：回答什么问题、什么时候选它、什么时候不要用、与相近图型怎么区分、常见误用。
-- 方法—图关系只在方法侧 `figure_relations` 维护（`direct` / `adaptable` / `candidate`），反向自动派生；接口结构匹配不等于可直接接。
-- `tags` 只用受控词表（`config.taxonomy`）；`keywords` 严格限填分析方法、算法/软件/R或Python包名、数据集、通路/分子或图型术语，严禁混入公众号名、博主推广词、入库流程词或无意义纯数字日期（由 `lint` 拦截为 ERROR）；`purposes` 只用于 `analysis` 方法。
-- 命名：`id` 冻结，是文件名和引用键；`title` 写中文内容名，约 8–20 字，不拼来源、版本、图型前缀或项目名。
-- 链接用相对 Wiki 根的双链，如 `[[templates/<id>|显示名]]`、`[[methods/<id>|方法名]]`；frontmatter 列表存值，不存链接。
+- **判断优先**：只写会改变下一个 agent 行动的结论（适用/不适用/输入含义/知识关联检查），背景链接回来源。
+- `tags` 严格用受控词表（`config.taxonomy`）；`keywords` 仅填方法/算法/包/数据集/通路/图型术语（禁混入公众号、推广词或无意义日期）；`purposes` 仅用于 `analysis` 方法。
+- `id` 冻结；`title` 为 8–20 字中文内容名（不拼来源/版本/项目名）；正文链接用相对 Wiki 根双链 `[[templates/<id>|显示名]]`，frontmatter 存裸值不存链接。方法—图关系只在方法侧 `figure_relations` 维护。
 
-## Git
+## Git、清理、体检与离线记忆巩固
 
-- 知识库写操作的最后一步是 `save "<说明>"`（多数命令自带）：重建 `facts`、`index.md`、`catalog.jsonl`，追加 `log.md`，只提交 Wiki 子树。本地 `main` 与批次分支可直接 `save`；`task/*` 分支需要写入锁（`gh start-task` 建）。
-- 本地日常不需要 Issue / PR；推送由作者决定。要推送 GitHub 或开发代码大改时走 GitHub Flow：`gh start-task … --worktree`（从 `origin/main` 切）→ 提交 → `gh finish-task`（PR 到 `main`）→ 非编码 agent `gh review` → 只经 `gh merge` 合并。批次只是 Milestone（`gh start-batch` / `gh close-batch`）。细节与全部 `gh` 子命令见 `references/github-workflow.md`。
-- 风险档按 base 上的 `.github/risk-tiers.json` 算，可先 `gh tier --range origin/main...HEAD` 自查：`risk:low` CI 通过即合；`risk:normal` 再要针对当前 head 的 pass 评审；`risk:high` 同 normal，`high_requires_owner` 为 true 时再要 `owner-approved`（当前为 false）。三档都要求 PR 已包含最新 `main`。
-- `owner-approved` 只由作者在网页上添加，agent 禁止添加；单账号下 GitHub 分不出是谁加的，这是约定。
-- `pre-push` 只拒绝 `legacy/*`，并扫描私有数据、课题数据、密码/令牌/私钥、超限文件与本机绝对路径。
-- 作者 2026-11-02 修订：知识默认入 Git，取消按 GPL/CC 许可排除源码的旧规则；`save` 移除旧 `push-guard gpl` 托管块。仅敏感内容与非知识运行产物（环境、缓存、浏览器会话、重复备份）排除；大文件按内容核查后用 Git LFS 或精确 size 豁免保存，不能只留页面而漏掉代码。`restore` 仍可修复缺失或损坏的来源原字节。
-- 不要在主检出检出 `legacy/master`：它跟踪过画廊与维护记录，切过去再切回会把这些文件从磁盘删除，远端没有副本。看旧历史用 `git log legacy/master` 或另建 worktree。
+- 写操作最后执行 `save "<说明>"`（仅提交 Wiki 子树）；本地日常直接 `save`，推送 GitHub 或大改走 GitHub Flow（`references/github-workflow.md`），`owner-approved` 仅作者网页添加。严禁在主检出切换 `legacy/master`。`pre-push` 拦截 `legacy/*`、敏感信息、超限文件与本机绝对路径。
+- **清理收口**：禁留散落探针脚本、`Rplots.pdf`、`t06-ui-*` 与过期一次性计划（归档至 `docs/archive/`）；交付前跑 `rwiki clean --apply`。
+- **结构体检 vs 离线记忆巩固（Dreaming）**：
+  - `rwiki lint` 只查结构与收据一致性；待办用 `pending --json`，确认前用 `check-entry <id>`。
+  - `rwiki dream [--since-days 30] [--project-root <课题>]` 为**只读离线巩固提案**（绝不自动改正式 Wiki）：回读近期日志、课题走线卡排坑、本地 `_project/lessons`、验证陈旧度与历史配方覆盖，产出优先提案交作者拍板回流。
+  - `rwiki log-rotate [--apply]` 按月归档历史 `log.md` 至 `logs/YYYY-MM.md`，保持活跃日志精简。
 
-## 文献复刻源码目录与双份归档（2026-11-19）
-
-文献纯生信复刻严禁在桌面、仓库根目录或 `tmp/` 散落脚本；必须同时保持**本机完整工程目录**与**Wiki 受控代码存档**两份清晰对齐，且在 Wiki Markdown 中用逻辑占位符 `<sources_root>`（不写本机绝对路径）：
-
-```text
-<sources_root>/papers/<paper_id>/         # 本机复刻工程全集（非 Git）
-├── paper.json                            # 元数据、DOI/PMID、步骤↔附件↔图映射状态机
-├── plan.md                               # 复刻计划：湿实验剔除、小规模降维、查重与全图目标
-├── intake/                               # 只读入口资料：post.html/txt、paper.pdf、supp/*、manifest.json
-├── extracted/                            # 解析产物：full_text.md、methods_computational.md、excluded_wet_lab.md、
-│                                         #   supp_index.md、supp_full_text.md、step_supp_map.json、captions.json、pages/
-├── upstream_repo/<repo_name>/            # 作者开源仓库稀疏浅克隆（含 LICENSE 与 commit）
-├── src/                                  # ★ 本机复现源码固定位置（按编号分模块）
-│   ├── README.md                         #   运行顺序与和 upstream_repo 差异说明
-│   ├── runtime.json                      #   本机运行依赖清单
-│   ├── 00_sample_data.R / .py            #   小规模抽样/子集构建脚本（固定 seed=42）
-│   ├── 01_<step_slug>.R / .py …          #   分步计算脚本（严禁无编号散落调试脚本）
-│   └── figures/                          #   单面板复刻（figXX_panelY.*）与整图拼图（compose_figXX.*）
-├── data_small/                           # 抽样后的小规模输入子集（禁存 GB 级原始大库）
-├── runs/                                 # 分步运行日志、中间 RDS/CSV 与实测收据
-└── review/                               # 主协调者自审：side_by_side.png、参数核查表、QA 报告
-```
-
-- **Wiki 正式存档（入 Git，受 5 MB 门禁约束）**：`rwiki paper publish` 在 `wiki/methods/<workflow-id>.md`（`method_kind: workflow`）下固定保存两套可读源码：`methods/<workflow-id>/source/`（作者原版核心脚本快照 + `source-manifest.json` 记仓库 URL、commit、SPDX 许可与 sha256）与 `methods/<workflow-id>/code/`（同步自 `<paper_id>/src/` 的分步复刻源码 + `runtime.json`），`verification/` 存小规模验证收据。共用算法补分支到既有规范 `methods/<canonical-id>/`；可复用单面板图模板入 `templates/<short-slug>/`；整图拼图对比归入 `gallery/`。
-- **文献复刻资产与发布**：详细的前置装包审批、全图 Panel 覆盖、Schema v2、方法清单、真实数据与关系闭环规则统一见 `paper-replication` 技能目录的 `SKILL.md`；本页只保留目录分工与发布入口。
-
-## 历史临时产物与过期脚本清理规定（2026-11-19）
-
-- **禁止散落临时脚本**：临时探针脚本（如 `chk.R`、`a.py`、`audit_*.py`）、`Rplots.pdf`、浏览器测试 profile（`t06-ui-*`）与 `.pytest_cache` 严禁留在仓库根目录或持久目录；临时运行统一使用系统临时区，任务结束前清理。
-- **长期测试与临时调试截图分离**：自动化测试（`tests/test_*.py`）随源码入 Git 长期维护；临时调试截图（如 `tests/e2e/shots/`）与排查过程图像仅作一次性现场核验，严禁长期提交进 Git。
-- **一次性执行计划与迁移脚本及时归档**：已完成的一次性执行计划（如 `docs/superpowers/plans/*.md`）与一次性迁移脚本必须在交付收口后及时归档移入 `docs/archive/`，不与现行设计规范和活跃代码混放。
-- **统一安全清理与收口门禁（`rwiki clean`）**：`rwiki clean` 默认只读预览（`--dry-run`），`--apply` 仅清理 `env/tmp/*`、`t06-ui-*`、已退役探索探针与失效符号链接/接点；`R-lib*`、`bio-python`、`pip-cache`、`sources/`、`projects/`、`papers/`、`worktrees/` 与 `work/rwiki/{runs,search,studio_*}` 列入硬白名单永不自动删除。每次功能开发或文献复刻收口门禁必须运行 `rwiki clean --apply` 并核查活跃目录是否存在过期计划或散落临时脚本。
-
-## 体检
-
-`lint` 只查结构：frontmatter、断链、状态、收据结构、必需节是否空白、`index.md` 与 `catalog.jsonl` 是否过期。lint 通过不代表语义正确，跨来源同义与科学适用性由 agent 审查；逐条修复后 `save`。处理待办用 `pending --json`，确认前用 `check-entry <id>` 查缺项。
-
-## 细则（research-wiki 技能目录 references/）
+## 细则路由（research-wiki 技能目录 `references/`）
 
 | 文件 | 什么时候读 |
 |---|---|
-| `sources-and-recipes.md` | 来源登记、适配器、目录扫描、历史归档模板运行与收据、`use` 副本、装包审批、`restore`、许可托管块、catalog 字段、画廊来源、确认与待办 |
-| `input-binding.md` | 写 `bindings`、长宽整理 |
-| `adaptive-sizing.md` | 做绘图模板的组数与尺寸适配 |
-| `minimal-runtime.md` | 写 `runtime.json`、独立性证据、R 模块封装与环境恢复 |
-| `method-families.md` | 方法家族、实现、验证收据、函数契约 |
-| `knowledge-linking.md` | `figure_relations`、一方法多图与一图多方法 |
-| `code-assets.md` | 原生代码与网页“查看代码” |
-| `project-reuse.md`、`project-state.md` | 在课题里选方法/图、适配、课题状态层 |
-| `llm-wiki-mode.md` | 知识层与 `ingest`/`query`/`lint`、网页删除与预览、Obsidian |
-| `github-workflow.md` | GitHub Flow、全部 `gh` 子命令、风险档与门禁、`config.json` 的 env 段、CI 跳过范围 |
-
-\n
+| `sources-and-recipes.md` | 来源登记、适配器、L0/历史配方运行器、收据、`use` 副本、装包审批、`restore`、待办 |
+| `input-binding.md` / `adaptive-sizing.md` | 列映射 `bindings`、长宽整理、模板组数与尺寸适配 |
+| `minimal-runtime.md` / `code-assets.md` | `runtime.json`、独立性证据、R 模块封装、原生代码与网页查看 |
+| `method-families.md` / `knowledge-linking.md` | 方法家族、多实现槽位、验证收据、`figure_relations` 与画风槽位 |
+| `project-reuse.md` / `project-state.md` | 课题选型适配、本地 `_project` 状态层、`lessons` 评审与恢复 |
+| `llm-wiki-mode.md` / `github-workflow.md` | LLM Wiki 三层与网页删除/Obsidian；GitHub Flow、风险档与 CI 跳过范围 |

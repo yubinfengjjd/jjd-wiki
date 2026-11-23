@@ -1,0 +1,56 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "spots": {
+      "interface": "",
+      "filename": "visium_card_spots.csv",
+      "description": "Visium spot 坐标、RCTD 分类、关键基因与通路打分表",
+      "required": true,
+      "columns": {
+        "image_col": {
+          "type": "float",
+          "description": "组织切片 X 像素坐标",
+          "required": true
+        },
+        "image_row": {
+          "type": "float",
+          "description": "组织切片 Y 像素坐标",
+          "required": true
+        },
+        "mye_spot_class": {
+          "type": "str",
+          "description": "spot 细胞域分类",
+          "required": true
+        },
+        "MYC": {
+          "type": "float",
+          "description": "基因 1 表达量",
+          "required": true
+        },
+        "ENO1": {
+          "type": "float",
+          "description": "基因 2 表达量",
+          "required": true
+        },
+        "ssGSEA_Glucose_metabolism": {
+          "type": "float",
+          "description": "空间通路 1 打分",
+          "required": true
+        },
+        "ssGSEA_Pyruvate_metabolism": {
+          "type": "float",
+          "description": "空间通路 2 打分",
+          "required": true
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "GSM7146857 (PsA Visium) Spatial Metabolism Card",
+    "width_in": 7.4,
+    "height_in": 8.6,
+    "dpi": 300
+  },
+  "parameters": {}
+}

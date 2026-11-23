@@ -1,0 +1,46 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "lr_pairs": {
+      "interface": "",
+      "filename": "cellchat_lr_bubble.csv",
+      "description": "CellChat 显著配体-受体通讯表（source, target, interaction_name_2, prob, pval）",
+      "required": true,
+      "columns": {
+        "source": {
+          "type": "str",
+          "description": "信号发送细胞",
+          "required": true
+        },
+        "target": {
+          "type": "str",
+          "description": "信号接收细胞",
+          "required": true
+        },
+        "interaction_name_2": {
+          "type": "str",
+          "description": "配受体对标签",
+          "required": true
+        },
+        "prob": {
+          "type": "float",
+          "description": "通讯概率",
+          "required": true
+        },
+        "pval": {
+          "type": "float",
+          "description": "置换检验 P 值",
+          "required": true
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "T/NK to CNBP+ Macrophage Highlighted L-R Communication Grid",
+    "width_in": 9.8,
+    "height_in": 4.4,
+    "dpi": 300
+  },
+  "parameters": {}
+}

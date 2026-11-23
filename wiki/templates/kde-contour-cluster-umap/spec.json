@@ -1,0 +1,41 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "cells": {
+      "interface": "",
+      "filename": "kde_umap_cells.csv",
+      "description": "单细胞 UMAP 坐标、分组条件与细胞亚群表（condition, cluster, UMAP_1, UMAP_2）",
+      "required": true,
+      "columns": {
+        "condition": {
+          "type": "str",
+          "description": "疾病或实验分组",
+          "required": true
+        },
+        "cluster": {
+          "type": "str",
+          "description": "细胞亚群名称",
+          "required": true
+        },
+        "UMAP_1": {
+          "type": "float",
+          "description": "UMAP 第 1 维坐标",
+          "required": true
+        },
+        "UMAP_2": {
+          "type": "float",
+          "description": "UMAP 第 2 维坐标",
+          "required": true
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "Condition 2D KDE Density UMAP with Cluster Iso-Contours",
+    "width_in": 8.4,
+    "height_in": 3.4,
+    "dpi": 300
+  },
+  "parameters": {}
+}
