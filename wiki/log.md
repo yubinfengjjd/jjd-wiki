@@ -1961,3 +1961,5 @@
 ## [2026-11-23 12:33 UTC] acceptance check spottedpy-distance-halfviolin
 
 ## [2026-11-23 12:33 UTC] acceptance check spatial-he-coexpr-raincloud-card
+
+## [2026-11-23 12:34 UTC] acceptance check cellchat-signaling-role-scatter
