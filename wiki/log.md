@@ -1955,3 +1955,5 @@
 ## [2026-11-23 12:30 UTC] acceptance check roe-composition-tri-heatmap
 
 ## [2026-11-23 12:31 UTC] acceptance check tf-activity-corr-combo
+
+## [2026-11-23 12:32 UTC] acceptance check mosaic-marginal-corr-grid
