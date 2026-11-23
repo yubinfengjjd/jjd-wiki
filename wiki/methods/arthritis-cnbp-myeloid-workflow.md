@@ -58,8 +58,8 @@ data_contract:
   input: 公开实测多中心抽样集（seed=42）：7 套 GEO PB/滑膜 scRNA-seq（PB 2,284 细胞、滑膜 2,207 细胞）、GSE243917
     snRNA（1,500 细胞）、小鼠 K/BxN GSE134420（1,680 细胞）、PsA Visium 切片 GSM7146857 与 GSM7146858（各
     1,000 spots）、以及 6 套临床 Bulk 队列（GSE89408/225731/55235/82107/46750/93272，共 543 例）。
-  output: 3 套新建已验证原生 R/Python 算法实现（spottedpy-gi-hotspot、doubletfinder-seurat、clusterprofiler-gseavis）、6
-    套新建 JTM 2026 真实数据绘图模板、21 组 1:1 视觉对照画廊及 145 个原子面板脚本。
+  output: 3 套新建已验证原生 R/Python 算法实现（spottedpy-gi-hotspot、doubletfinder-seurat、clusterprofiler-gseavis）、20
+    套新建 JTM 2026 真实数据绘图模板（含 11 套默认槽位与 9 套顶刊变体）、21 组 1:1 视觉对照画廊及 145 个原子面板脚本。
 scale_down_boundary: 固定种子 seed=42 从公开 GEO 数据分层抽样单细胞 <=2,500 细胞/组织、Visium 1,000 spots/切片，完整保留全部关键标志基因与代谢/免疫通路基因；未下载的
   ArrayExpress/外部队列与登录受限 ImmPort SDY2213 RA 切片均诚实标注为 excluded_external_cohort，零伪造零复制。
 derived_methods:
@@ -79,41 +79,45 @@ derived_methods:
 - trajectory-inference
 derived_templates:
 - cell-prop-radar
-- cellchat-heatmap-count-bar
-- cellchat-signaling-ring
+- cellchat-bubble-highlight-grid
+- cellchat-signaling-role-scatter
 - circos-tf-pathway-ring
 - cluster-similarity-phylo
+- condition-contour-density-umap
 - curved-hub-pathway-net
 - diffusion-trajectory-overlay
-- faceted-overlap-density
 - gseavis-tri-track
-- lr-bubble-matrix
+- kde-contour-cluster-umap
+- lodo-pr-prevalence-grid
 - marginal-hist-scatter
 - marker-bubble-dotplot
 - metabolism-lollipop-dotplot
+- mosaic-marginal-corr-grid
 - multicluster-deg-manhattan
-- nebulosa-kde-umap
-- ordered-module-track-curve
+- paired-donut-slopegraph
 - pathway-stat-violin
 - pathway-zscore-heatmap
-- pheatmap-grouped-bordered
+- permutation-null-hist-vline
 - pseudotime-branch-curves
 - radial-arc-cor-track
 - raincloud-box-combo
-- roe-cox-heatmap
+- roe-composition-tri-heatmap
+- scp-comp-pie
 - scp-comp-trend
-- scp-expr-ridge
 - scrna-celltype-umap
 - scrna-feature-umap-grid
 - set-upset
 - set-venn
-- spatial-feature-grid
+- spatial-he-coexpr-raincloud-card
 - spatial-hotspot-ternary
-- spatial-lr-coloc-dual
+- spectral-density-ridgeline
+- split-category-receptor-heatmap
 - split-condition-umap
+- spottedpy-distance-halfviolin
 - stage-boxplot-jitter-sig
 - stage-stacked-prop-bar
 - subgroup-hazard-forest
+- tf-activity-corr-combo
 ---
 # 泛关节炎外周血与滑膜单细胞-空转 CNBP+ 髓系细胞全流程
 
@@ -182,11 +186,11 @@ derived_templates:
 
 ## 代码
 
-工作流代码归档于 `methods/arthritis-cnbp-myeloid-workflow/code/`（含 10 步主分析脚本、21 张主附图 R 拼图脚本、`runtime.json` 及 `code/panels/` 下 146 个原子面板入口脚本）；上游作者 7 套原始参考脚本归档于 `source/` 并附 `source-manifest.json`。
+工作流代码归档于 `methods/arthritis-cnbp-myeloid-workflow/code/`（含 10 步主分析脚本、21 张主附图 R 拼图脚本、`runtime.json` 及 `code/panels/` 下 145 个原子面板入口脚本）；上游作者 7 套原始参考脚本归档于 `source/` 并附 `source-manifest.json`。
 
 ## 输出
 
-输出覆盖 21 张 1:1 复刻计算图（Main Fig. 1–8 + Supp. Fig. S1–S13；S14 为 `excluded_schematic`）、`panel-manifest.yaml`（Schema v2, 167 面板条目）、`method-manifest.yaml`（Schema v1, 15 分析步骤映射）、3 套已验签原生算法实现及 6 套新建默认槽位绘图模板。
+输出覆盖 21 张 1:1 复刻计算图（Main Fig. 1–8 + Supp. Fig. S1–S13；S14 为 `excluded_schematic`）、`panel-manifest.yaml`（Schema v2, 166 面板条目）、`method-manifest.yaml`（Schema v1, 15 分析步骤映射）、3 套已验签原生算法实现及 20 套新建 JTM 2026 原生绘图模板。
 
 ## 知识关联检查
 

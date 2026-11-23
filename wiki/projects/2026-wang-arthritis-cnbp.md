@@ -6,41 +6,45 @@ playbook: arthritis-pan-disease-myeloid-playbook
 status: active
 templates:
 - cell-prop-radar
-- cellchat-heatmap-count-bar
-- cellchat-signaling-ring
+- cellchat-bubble-highlight-grid
+- cellchat-signaling-role-scatter
 - circos-tf-pathway-ring
 - cluster-similarity-phylo
+- condition-contour-density-umap
 - curved-hub-pathway-net
 - diffusion-trajectory-overlay
-- faceted-overlap-density
 - gseavis-tri-track
-- lr-bubble-matrix
+- kde-contour-cluster-umap
+- lodo-pr-prevalence-grid
 - marginal-hist-scatter
 - marker-bubble-dotplot
 - metabolism-lollipop-dotplot
+- mosaic-marginal-corr-grid
 - multicluster-deg-manhattan
-- nebulosa-kde-umap
-- ordered-module-track-curve
+- paired-donut-slopegraph
 - pathway-stat-violin
 - pathway-zscore-heatmap
-- pheatmap-grouped-bordered
+- permutation-null-hist-vline
 - pseudotime-branch-curves
 - radial-arc-cor-track
 - raincloud-box-combo
-- roe-cox-heatmap
+- roe-composition-tri-heatmap
+- scp-comp-pie
 - scp-comp-trend
-- scp-expr-ridge
 - scrna-celltype-umap
 - scrna-feature-umap-grid
 - set-upset
 - set-venn
-- spatial-feature-grid
+- spatial-he-coexpr-raincloud-card
 - spatial-hotspot-ternary
-- spatial-lr-coloc-dual
+- spectral-density-ridgeline
+- split-category-receptor-heatmap
 - split-condition-umap
+- spottedpy-distance-halfviolin
 - stage-boxplot-jitter-sig
 - stage-stacked-prop-bar
 - subgroup-hazard-forest
+- tf-activity-corr-combo
 methods:
 - batch-integration
 - cell-cell-communication
@@ -58,14 +62,14 @@ methods:
 - trajectory-inference
 summary: Wang et al. (Journal of Translational Medicine, 2026, PMC13169754) 泛关节炎外周血与滑膜单细胞-空间多组学
   6 阶段复刻步进实录：全流程实跑 DoubletFinder/Harmony/ROGUE/AUCell/GseaVis/DoRothEA/CytoTRACE2/Slingshot/CellChat/RCTD/SpottedPy/GSVA，沉淀
-  3 套新建已验证方法实现、6 套新建顶刊绘图模板及 21 张 1:1 视觉对照画廊。
+  3 套新建已验证方法实现、20 套新建 JTM 2026 顶刊绘图模板及 21 张 1:1 视觉对照画廊。
 ---
 # 泛关节炎外周血与滑膜 CNBP+ 髓系细胞及 NK-巨噬细胞-T 互作解析（Wang et al., 2026）
 
 - **所属决策树**：[[scenarios/arthritis-pan-disease-myeloid-playbook|泛关节炎外周血-滑膜跨组织单细胞与空间髓系免疫互作分支树（Playbook）]]
 - **复刻流程与源码档案**：[[methods/arthritis-cnbp-myeloid-workflow|泛关节炎外周血与滑膜单细胞-空转 CNBP+ 髓系细胞全流程]]（本地工作区 `<sources_root>/papers/pmc13169754/`）
 - **1:1 视觉对照画廊**：[21 张计算主附图 1:1 视觉对比画廊（21/21 PASS）](../../gallery/2026-11-23-wang-arthritis-cnbp/source.md)（Main Fig. 1–8 + Supp. Fig. S1–S13；严格排除 `Fig. 1A`、`Fig. 3I–J`、`Fig. 8B`、整张 `Supp. Fig. S14` 及外部受限队列面板）
-- **知识库沉淀里程碑**：新增 **3 套已通过 `rwiki verify-method` 实跑验签的原生算法实现**（`spottedpy-gi-hotspot`、`doubletfinder-seurat`、`clusterprofiler-gseavis`）与 **6 套新建默认槽位顶刊绘图模板**（`cell-prop-radar`、`multicluster-deg-manhattan`、`circos-tf-pathway-ring`、`cluster-similarity-phylo`、`spatial-hotspot-ternary`、`radial-arc-cor-track`）。
+- **知识库沉淀里程碑**：新增 **3 套已通过 `rwiki verify-method` 实跑验签的原生算法实现**（`spottedpy-gi-hotspot`、`doubletfinder-seurat`、`clusterprofiler-gseavis`）与 **20 套新建 JTM 2026 顶刊原生绘图模板**（Wave 6 默认 6 套 + Wave 7 增补 14 套复合/变体模板，涵盖深色核密度轮廓 UMAP、多条件等值轮廓 UMAP、双甜甜圈配对斜率图、Ro/e 三联热图、TF 活性-通路相关组合图、2D 马赛克边缘密度矩阵、SpottedPy 双向半小提琴、Visium 组合卡、CellChat 角色散点/红字高亮气泡图、ggh4x 分块受体热图、光谱山脊图、LODO PR 曲线及 1,000 次空间置换直方图）。
 
 ## 6 阶段科学步进走线实录
 

@@ -27,58 +27,58 @@ panels:
   panel: 1B
   panel_letter: B
   evidence_tier: local_recompute
-  template_id: scrna-celltype-umap
+  template_id: stage-stacked-prop-bar
   methods:
   - batch-integration
   - cell-type-annotation
   script_path: code/panels/fig01_b.py
   input_tables:
   - runs/step01_qc_harmony/pb_atlas_umap.csv
-  description: PB scRNA-seq major lineage UMAP.
-  note: 复用标准单细胞注释 UMAP 模板 scrna-celltype-umap。
+  description: PB and Synovium cell number stacked bar chart across arthritis conditions.
+  note: 复用堆叠计数柱状图模板 stage-stacked-prop-bar。
   template_disposition: reuse_identical
-  disposition_note: 复用标准单细胞注释 UMAP 模板 scrna-celltype-umap。
+  disposition_note: 复用堆叠计数柱状图模板 stage-stacked-prop-bar。
 - panel_key: fig01/C
   figure: Fig. 1
   figure_slug: fig01
   panel: 1C
   panel_letter: C
   evidence_tier: local_recompute
-  template_id: scrna-celltype-umap
+  template_id: scp-comp-pie
   methods:
   - batch-integration
   - cell-type-annotation
   script_path: code/panels/fig01_c.py
   input_tables:
   - runs/step01_qc_harmony/synovium_atlas_umap.csv
-  description: Synovium scRNA-seq major lineage UMAP.
-  note: 复用标准单细胞注释 UMAP 模板 scrna-celltype-umap。
+  description: Condition cell proportion pie chart across arthritis subtypes.
+  note: 复用构成比例饼图模板 scp-comp-pie。
   template_disposition: reuse_identical
-  disposition_note: 复用标准单细胞注释 UMAP 模板 scrna-celltype-umap。
+  disposition_note: 复用构成比例饼图模板 scp-comp-pie。
 - panel_key: fig01/D
   figure: Fig. 1
   figure_slug: fig01
   panel: 1D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: split-condition-umap
+  template_id: scrna-celltype-umap
   methods:
   - batch-integration
   - cell-type-annotation
   script_path: code/panels/fig01_d.py
   input_tables:
   - runs/step01_qc_harmony/synovium_atlas_umap.csv
-  description: Synovium disease condition UMAP.
-  note: 复用多条件分布 UMAP 模板 split-condition-umap。
+  description: PB scRNA-seq major lineage UMAP with L-shaped axes.
+  note: 复用标准单细胞注释 UMAP 模板 scrna-celltype-umap。
   template_disposition: reuse_identical
-  disposition_note: 复用多条件分布 UMAP 模板 split-condition-umap。
+  disposition_note: 复用标准单细胞注释 UMAP 模板 scrna-celltype-umap。
 - panel_key: fig01/E
   figure: Fig. 1
   figure_slug: fig01
   panel: 1E
   panel_letter: E
   evidence_tier: local_recompute
-  template_id: nebulosa-kde-umap
+  template_id: kde-contour-cluster-umap
   methods:
   - dimensionality-reduction
   - cell-type-annotation
@@ -86,10 +86,10 @@ panels:
   input_tables:
   - runs/step01_qc_harmony/pb_atlas_umap.csv
   - runs/step01_qc_harmony/synovium_atlas_umap.csv
-  description: Dark magma 2D KDE cell density UMAP with smooth per-cluster iso-contours.
-  note: 复用深色背景核密度 UMAP 模板 nebulosa-kde-umap。
-  template_disposition: reuse_identical
-  disposition_note: 复用深色背景核密度 UMAP 模板 nebulosa-kde-umap。
+  description: PB dark magma 2D KDE cell density UMAP with smooth per-cluster iso-contours.
+  note: 提炼为新建 JTM 2026 深色核密度轮廓 UMAP 模板 kde-contour-cluster-umap。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 深色核密度轮廓 UMAP 模板 kde-contour-cluster-umap。
 - panel_key: fig01/F
   figure: Fig. 1
   figure_slug: fig01
@@ -102,42 +102,43 @@ panels:
   script_path: code/panels/fig01_f.py
   input_tables:
   - runs/step03_proportion_roe/pb_vs_synovium_slope.csv
-  description: PB vs Synovium major lineage proportion slope comparison.
-  note: 复用分组比例堆叠/变化模板 stage-stacked-prop-bar。
+  description: PB cell count bar aligned above stacked major lineage proportion area
+    plot across conditions.
+  note: 复用跨条件堆叠比例模板 stage-stacked-prop-bar。
   template_disposition: reuse_identical
-  disposition_note: 复用分组比例堆叠/变化模板 stage-stacked-prop-bar。
+  disposition_note: 复用跨条件堆叠比例模板 stage-stacked-prop-bar。
 - panel_key: fig01/G
   figure: Fig. 1
   figure_slug: fig01
   panel: 1G
   panel_letter: G
   evidence_tier: local_recompute
-  template_id: stage-stacked-prop-bar
+  template_id: scrna-celltype-umap
   methods:
   - cell-proportion-composition
   script_path: code/panels/fig01_g.py
   input_tables:
   - runs/step03_proportion_roe/atlas_major_proportions.csv
-  description: PB major lineage proportion bars across arthritis conditions.
-  note: 复用跨疾病条件比例堆叠模板 stage-stacked-prop-bar。
+  description: Synovium scRNA-seq major lineage UMAP with L-shaped axes.
+  note: 复用标准单细胞注释 UMAP 模板 scrna-celltype-umap。
   template_disposition: reuse_identical
-  disposition_note: 复用跨疾病条件比例堆叠模板 stage-stacked-prop-bar。
+  disposition_note: 复用标准单细胞注释 UMAP 模板 scrna-celltype-umap。
 - panel_key: fig01/H
   figure: Fig. 1
   figure_slug: fig01
   panel: 1H
   panel_letter: H
   evidence_tier: local_recompute
-  template_id: stage-stacked-prop-bar
+  template_id: condition-contour-density-umap
   methods:
   - cell-proportion-composition
   script_path: code/panels/fig01_h.py
   input_tables:
   - runs/step03_proportion_roe/atlas_major_proportions.csv
-  description: Synovium major lineage proportion bars across arthritis conditions.
-  note: 复用跨疾病条件比例堆叠模板 stage-stacked-prop-bar。
-  template_disposition: reuse_identical
-  disposition_note: 复用跨疾病条件比例堆叠模板 stage-stacked-prop-bar。
+  description: Synovium multi-condition translucent 2D filled contour density UMAP.
+  note: 提炼为新建 JTM 2026 多条件等值轮廓密度 UMAP 模板 condition-contour-density-umap。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 多条件等值轮廓密度 UMAP 模板 condition-contour-density-umap。
 - panel_key: fig01/I
   figure: Fig. 1
   figure_slug: fig01
@@ -176,16 +177,17 @@ panels:
   panel: 1K
   panel_letter: K
   evidence_tier: local_recompute
-  template_id: roe-cox-heatmap
+  template_id: paired-donut-slopegraph
   methods:
   - cell-proportion-composition
   script_path: code/panels/fig01_k.py
   input_tables:
   - runs/step03_proportion_roe/pb_myeloid_roe.csv
-  description: Cross-disease lineage tissue preference summary.
-  note: 复用 Ro/e 组织偏好热图模板 roe-cox-heatmap。
-  template_disposition: reuse_identical
-  disposition_note: 复用 Ro/e 组织偏好热图模板 roe-cox-heatmap。
+  description: PB vs Synovium major lineage proportion paired donut and slopegraph
+    comparison.
+  note: 提炼为新建 JTM 2026 顶部双甜甜圈配对组织斜率对比模板 paired-donut-slopegraph。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 顶部双甜甜圈配对组织斜率对比模板 paired-donut-slopegraph。
 - panel_key: fig02/A
   figure: Fig. 2
   figure_slug: fig02
@@ -208,16 +210,17 @@ panels:
   panel: 2B
   panel_letter: B
   evidence_tier: local_recompute
-  template_id: roe-cox-heatmap
+  template_id: roe-composition-tri-heatmap
   methods:
   - cell-proportion-composition
   script_path: code/panels/fig02_b.py
   input_tables:
   - runs/step03_proportion_roe/pb_myeloid_roe.csv
-  description: PB myeloid Ro/e condition preference heatmap.
-  note: 复用 Ro/e 组织偏好热图模板 roe-cox-heatmap。
-  template_disposition: reuse_identical
-  disposition_note: 复用 Ro/e 组织偏好热图模板 roe-cox-heatmap。
+  description: PB myeloid 3-panel aligned composition bar + % among myeloid + log2(Ro/e)
+    heatmap.
+  note: 提炼为新建 JTM 2026 三联对齐 Ro/e 热图模板 roe-composition-tri-heatmap。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 三联对齐 Ro/e 热图模板 roe-composition-tri-heatmap。
 - panel_key: fig02/C
   figure: Fig. 2
   figure_slug: fig02
@@ -288,32 +291,33 @@ panels:
   panel: 2G
   panel_letter: G
   evidence_tier: local_recompute
-  template_id: raincloud-box-combo
+  template_id: spectral-density-ridgeline
   methods:
   - gene-set-scoring
   script_path: code/panels/fig02_g.py
   input_tables:
   - runs/step04_aucell_gsea_roc/pb_myeloid_aucell_scores.csv
-  description: PB myeloid senescence AUCell score comparison across subtypes.
-  note: 复用雨云箱线组合模板 raincloud-box-combo。
-  template_disposition: reuse_identical
-  disposition_note: 复用雨云箱线组合模板 raincloud-box-combo。
+  description: PB myeloid CytoTRACE2 developmental potency density ridgeline across
+    10 subtypes.
+  note: 归属新建 JTM 2026 山脊密度图模板 spectral-density-ridgeline。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 山脊密度图模板 spectral-density-ridgeline。
 - panel_key: fig02/H
   figure: Fig. 2
   figure_slug: fig02
   panel: 2H
   panel_letter: H
   evidence_tier: local_recompute
-  template_id: roe-cox-heatmap
+  template_id: roe-composition-tri-heatmap
   methods:
   - cell-proportion-composition
   script_path: code/panels/fig02_h.py
   input_tables:
   - runs/step03_proportion_roe/pb_cxcr2_age_roe.csv
-  description: CXCR2+ monocyte age-stratified Ro/e distribution.
-  note: 复用 Ro/e 偏好热图模板 roe-cox-heatmap。
-  template_disposition: reuse_identical
-  disposition_note: 复用 Ro/e 偏好热图模板 roe-cox-heatmap。
+  description: PB myeloid senescence/Ro/e multi-subtype comparison.
+  note: 归属新建 JTM 2026 Ro/e 偏好模板 roe-composition-tri-heatmap。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 Ro/e 偏好模板 roe-composition-tri-heatmap。
 - panel_key: fig02/I
   figure: Fig. 2
   figure_slug: fig02
@@ -352,16 +356,16 @@ panels:
   panel: 2K
   panel_letter: K
   evidence_tier: local_recompute
-  template_id: pathway-zscore-heatmap
+  template_id: tf-activity-corr-combo
   methods:
   - gene-set-scoring
   script_path: code/panels/fig02_k.py
   input_tables:
   - runs/step05_tf_regulon/pb_myeloid_tf_mean_by_subtype.csv
-  description: PB myeloid DoRothEA/VIPER TF activity Z-score heatmap.
-  note: 复用通路/调控子 Z-score 热图模板 pathway-zscore-heatmap。
-  template_disposition: reuse_identical
-  disposition_note: 复用通路/调控子 Z-score 热图模板 pathway-zscore-heatmap。
+  description: PB myeloid DoRothEA/VIPER TF regulon activity profile across 10 subtypes.
+  note: 归属新建 JTM 2026 转录因子活性组合模板 tf-activity-corr-combo。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 转录因子活性组合模板 tf-activity-corr-combo。
 - panel_key: fig02/L
   figure: Fig. 2
   figure_slug: fig02
@@ -449,34 +453,33 @@ panels:
   panel: 3C
   panel_letter: C
   evidence_tier: local_recompute
-  template_id: roe-cox-heatmap
+  template_id: roe-composition-tri-heatmap
   methods:
   - cell-proportion-composition
   script_path: code/panels/fig03_c.py
   input_tables:
   - runs/step02_clustering_annotation/synovium_myeloid_umap.csv
-  description: Synovium myeloid subtype Ro/e preference across AS/OA/PsA/RA.
-  note: 复用 Ro/e 组织偏好热图模板 roe-cox-heatmap。
-  template_disposition: reuse_identical
-  disposition_note: 复用 Ro/e 组织偏好热图模板 roe-cox-heatmap。
+  description: Synovium myeloid subtype Ro/e preference and PB CNBP+ signature projection.
+  note: 归属新建 JTM 2026 Ro/e 偏好模板 roe-composition-tri-heatmap。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 Ro/e 偏好模板 roe-composition-tri-heatmap。
 - panel_key: fig03/D
   figure: Fig. 3
   figure_slug: fig03
   panel: 3D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: nebulosa-kde-umap
+  template_id: kde-contour-cluster-umap
   methods:
   - dimensionality-reduction
   - cell-type-annotation
   script_path: code/panels/fig03_d.py
   input_tables:
   - runs/step02_clustering_annotation/synovium_myeloid_umap.csv
-  description: Dark magma KDE UMAP with smooth per-cluster iso-contours on synovial
-    myeloid.
-  note: 复用深色核密度 UMAP 模板 nebulosa-kde-umap。
-  template_disposition: reuse_identical
-  disposition_note: 复用深色核密度 UMAP 模板 nebulosa-kde-umap。
+  description: Synovium myeloid dark magma 2D KDE UMAP with smooth per-cluster iso-contours.
+  note: 归属新建 JTM 2026 深色核密度轮廓 UMAP 模板 kde-contour-cluster-umap。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 深色核密度轮廓 UMAP 模板 kde-contour-cluster-umap。
 - panel_key: fig03/E
   figure: Fig. 3
   figure_slug: fig03
@@ -515,16 +518,17 @@ panels:
   panel: 3G
   panel_letter: G
   evidence_tier: local_recompute
-  template_id: metabolism-lollipop-dotplot
+  template_id: tf-activity-corr-combo
   methods:
   - gene-set-enrichment
   script_path: code/panels/fig03_g.py
   input_tables:
   - runs/step04_aucell_gsea_roc/synovium_myeloid_aucell_scores.csv
-  description: Functional pathway enrichment of synovial CNBP+ macrophages.
-  note: 复用通路棒棒糖图模板 metabolism-lollipop-dotplot。
-  template_disposition: reuse_identical
-  disposition_note: 复用通路棒棒糖图模板 metabolism-lollipop-dotplot。
+  description: 30-TF scaled activity multi-subtype line plot aligned above 2-row pathway
+    Spearman correlation heatmap.
+  note: 提炼为新建 JTM 2026 转录因子活性折线+通路相关性热图组合模板 tf-activity-corr-combo。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 转录因子活性折线+通路相关性热图组合模板 tf-activity-corr-combo。
 - panel_key: fig03/H
   figure: Fig. 3
   figure_slug: fig03
@@ -573,7 +577,7 @@ panels:
   panel: 4A
   panel_letter: A
   evidence_tier: local_recompute
-  template_id: spatial-feature-grid
+  template_id: spatial-he-coexpr-raincloud-card
   methods:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/fig04_a.py
@@ -581,10 +585,10 @@ panels:
   - runs/step08_spatial_spottedpy/GSM7146857_spatial_enriched.csv
   - runs/step08_spatial_spottedpy/GSM7146858_spatial_enriched.csv
   description: Visium RCTD cell-type mapping and T-cell differentiation/acute inflammation
-    spatial maps (GSM7146857, GSM7146858; SDY2213 RA slides noted as excluded_external_cohort).
-  note: 复用空间转录组特征网格模板 spatial-feature-grid。
-  template_disposition: reuse_identical
-  disposition_note: 复用空间转录组特征网格模板 spatial-feature-grid。
+    spatial card (GSM7146857, GSM7146858; SDY2213 excluded).
+  note: 提炼为新建 JTM 2026 空转反卷积+热图+雨云组合卡模板 spatial-he-coexpr-raincloud-card。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 空转反卷积+热图+雨云组合卡模板 spatial-he-coexpr-raincloud-card。
 - panel_key: fig04/B
   figure: Fig. 4
   figure_slug: fig04
@@ -609,18 +613,17 @@ panels:
   panel: 4C
   panel_letter: C
   evidence_tier: local_recompute
-  template_id: raincloud-box-combo
+  template_id: spottedpy-distance-halfviolin
   methods:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/fig04_c.py
   input_tables:
   - runs/step08_spatial_spottedpy/all_slides_spottedpy_distances.csv
-  description: Horizontal half-violin comparison of SpottedPy distances from pathway
-    hotspots to CNBP+ macrophage hotspots vs coldspots (GSM7146857, GSM7146858; SDY2213
-    RA slides noted as excluded_external_cohort).
-  note: 复用半小提琴点距云雨组合模板 raincloud-box-combo。
-  template_disposition: reuse_identical
-  disposition_note: 复用半小提琴点距云雨组合模板 raincloud-box-combo。
+  description: Horizontal dual-sided SpottedPy half-violin comparing distances from
+    pathway hotspots to CNBP+ macrophage hotspots vs coldspots.
+  note: 提炼为新建 JTM 2026 默认 SpottedPy 热点-冷点双向半小提琴模板 spottedpy-distance-halfviolin。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 默认 SpottedPy 热点-冷点双向半小提琴模板 spottedpy-distance-halfviolin。
 - panel_key: fig05/A
   figure: Fig. 5
   figure_slug: fig05
@@ -679,17 +682,17 @@ panels:
   panel: 5D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: marginal-hist-scatter
+  template_id: mosaic-marginal-corr-grid
   methods:
   - gene-set-scoring
   script_path: code/panels/fig05_d.py
   input_tables:
   - runs/step05_tf_regulon/synovium_myc_znf513_metabolism_cells.csv
-  description: 6-panel 2D binned mosaic density correlation of MYC and RFX5/ZNF513
-    with glucose, pyruvate, and lactate metabolism.
-  note: 复用相关性回归散点模板 marginal-hist-scatter。
-  template_disposition: reuse_identical
-  disposition_note: 复用相关性回归散点模板 marginal-hist-scatter。
+  description: 6-panel 2D binned dominant-subtype mosaic correlation matrix of MYC
+    and RFX5/ZNF513 vs glycolysis/pyruvate/lactate with marginal densities.
+  note: 提炼为新建 JTM 2026 2D 分箱马赛克相关+边缘密度矩阵模板 mosaic-marginal-corr-grid。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 2D 分箱马赛克相关+边缘密度矩阵模板 mosaic-marginal-corr-grid。
 - panel_key: fig05/E
   figure: Fig. 5
   figure_slug: fig05
@@ -713,17 +716,17 @@ panels:
   panel: 5F
   panel_letter: F
   evidence_tier: local_recompute
-  template_id: spatial-feature-grid
+  template_id: spatial-he-coexpr-raincloud-card
   methods:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/fig05_f.py
   input_tables:
   - runs/step08_spatial_spottedpy/GSM7146857_spatial_enriched.csv
-  description: GSM7146857 Visium spatial RCTD, MYC/ENO1 boxplots, and Glucose/Pyruvate
-    metabolism maps (RA6A noted as excluded_external_cohort).
-  note: 复用空间转录组特征网格模板 spatial-feature-grid。
-  template_disposition: reuse_identical
-  disposition_note: 复用空间转录组特征网格模板 spatial-feature-grid。
+  description: 'GSM7146857 Visium spatial metabolism card: RCTD spot map, MYC/ENO1
+    boxplots, Glucose/Pyruvate spatial heatmaps & rainclouds (RA6A excluded).'
+  note: 归属新建 JTM 2026 空转反卷积+热图+雨云组合卡模板 spatial-he-coexpr-raincloud-card。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 空转反卷积+热图+雨云组合卡模板 spatial-he-coexpr-raincloud-card。
 - panel_key: fig06/A
   figure: Fig. 6
   figure_slug: fig06
@@ -1027,130 +1030,134 @@ panels:
   panel: 7C
   panel_letter: C
   evidence_tier: local_recompute
-  template_id: nebulosa-kde-umap
+  template_id: kde-contour-cluster-umap
   methods:
   - dimensionality-reduction
   script_path: code/panels/fig07_c.py
   input_tables:
   - runs/step02_clustering_annotation/synovium_tnk_umap.csv
-  description: Synovium T/NK dark magma KDE UMAP with smooth per-cluster iso-contours.
-  note: 复用深色核密度 UMAP 模板 nebulosa-kde-umap。
-  template_disposition: reuse_identical
-  disposition_note: 复用深色核密度 UMAP 模板 nebulosa-kde-umap。
+  description: Synovium T/NK split-condition UMAP and dark magma 2D KDE with smooth
+    per-cluster iso-contours.
+  note: 归属新建 JTM 2026 深色核密度轮廓 UMAP 模板 kde-contour-cluster-umap。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 深色核密度轮廓 UMAP 模板 kde-contour-cluster-umap。
 - panel_key: fig07/D
   figure: Fig. 7
   figure_slug: fig07
   panel: 7D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: scrna-celltype-umap
+  template_id: cellchat-signaling-role-scatter
   methods:
   - cell-type-annotation
   script_path: code/panels/fig07_d.py
   input_tables:
   - runs/step02_clustering_annotation/synovium_nk_umap.csv
-  description: Synovium NK 3-subtype UMAP.
-  note: 复用标准单细胞注释 UMAP 模板 scrna-celltype-umap。
-  template_disposition: reuse_identical
-  disposition_note: 复用标准单细胞注释 UMAP 模板 scrna-celltype-umap。
+  description: Native CellChat CD86 signaling outgoing vs incoming interaction strength
+    scatter with ggrepel labels.
+  note: 提炼为新建 JTM 2026 默认 CellChat 发送-接收强度散点模板 cellchat-signaling-role-scatter。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 默认 CellChat 发送-接收强度散点模板 cellchat-signaling-role-scatter。
 - panel_key: fig07/E
   figure: Fig. 7
   figure_slug: fig07
   panel: 7E
   panel_letter: E
   evidence_tier: local_recompute
-  template_id: roe-cox-heatmap
+  template_id: pathway-stat-violin
   methods:
   - cell-proportion-composition
   script_path: code/panels/fig07_e.py
   input_tables:
   - runs/step03_proportion_roe/synovium_nk_roe.csv
-  description: Synovium NK subtype Ro/e condition preference.
-  note: 复用 Ro/e 组织偏好热图模板 roe-cox-heatmap。
+  description: Stacked CD86 (synovial myeloid) and CD28 (synovial T/NK) expression
+    violin plots.
+  note: 复用表达小提琴模板 pathway-stat-violin。
   template_disposition: reuse_identical
-  disposition_note: 复用 Ro/e 组织偏好热图模板 roe-cox-heatmap。
+  disposition_note: 复用表达小提琴模板 pathway-stat-violin。
 - panel_key: fig07/F
   figure: Fig. 7
   figure_slug: fig07
   panel: 7F
   panel_letter: F
   evidence_tier: local_recompute
-  template_id: pheatmap-grouped-bordered
+  template_id: pathway-stat-violin
   methods:
   - gene-set-scoring
   script_path: code/panels/fig07_f.py
   input_tables:
   - runs/step04_aucell_gsea_roc/synovium_nk_receptor_heatmap.csv
-  description: Synovium NK activating/inhibitory/coreceptor grouped heatmap.
-  note: 复用分组边框热图模板 pheatmap-grouped-bordered。
+  description: Interferon-stimulated genes and Interferon signaling AUCell violin+boxplots
+    across synovial T subtypes.
+  note: 复用通路打分小提琴模板 pathway-stat-violin。
   template_disposition: reuse_identical
-  disposition_note: 复用分组边框热图模板 pheatmap-grouped-bordered。
+  disposition_note: 复用通路打分小提琴模板 pathway-stat-violin。
 - panel_key: fig07/G
   figure: Fig. 7
   figure_slug: fig07
   panel: 7G
   panel_letter: G
   evidence_tier: local_recompute
-  template_id: marginal-hist-scatter
+  template_id: metabolism-lollipop-dotplot
   methods:
   - cell-proportion-composition
   script_path: code/panels/fig07_g.py
   input_tables:
   - runs/step03_proportion_roe/synovium_cnbp_nk_sample_corr.csv
-  description: Donor-level correlation between synovial CNBP+ macrophage and CD56+CD16-
-    NK proportions.
-  note: 复用相关性回归散点模板 marginal-hist-scatter。
+  description: Synovial NK log2(Ro/e) lollipop plot across arthritis conditions.
+  note: 复用棒棒糖图模板 metabolism-lollipop-dotplot。
   template_disposition: reuse_identical
-  disposition_note: 复用相关性回归散点模板 marginal-hist-scatter。
+  disposition_note: 复用棒棒糖图模板 metabolism-lollipop-dotplot。
 - panel_key: fig07/H
   figure: Fig. 7
   figure_slug: fig07
   panel: 7H
   panel_letter: H
   evidence_tier: local_recompute
-  template_id: stage-boxplot-jitter-sig
+  template_id: scrna-celltype-umap
   methods:
   - gene-set-scoring
   script_path: code/panels/fig07_h.py
   input_tables:
   - runs/step09_bulk_clinical_glm/bulk_GSE89408_scores.csv
-  description: GSE89408 bulk CD56+CD16- NK ssGSEA validation across arthritis stages.
-  note: 复用分组箱线检验模板 stage-boxplot-jitter-sig。
+  description: Synovium NK 3-subtype UMAP with L-shaped axes.
+  note: 复用标准单细胞注释 UMAP 模板 scrna-celltype-umap。
   template_disposition: reuse_identical
-  disposition_note: 复用分组箱线检验模板 stage-boxplot-jitter-sig。
+  disposition_note: 复用标准单细胞注释 UMAP 模板 scrna-celltype-umap。
 - panel_key: fig07/I
   figure: Fig. 7
   figure_slug: fig07
   panel: 7I
   panel_letter: I
   evidence_tier: local_recompute
-  template_id: marginal-hist-scatter
+  template_id: scp-comp-trend
   methods:
   - gene-set-scoring
   script_path: code/panels/fig07_i.py
   input_tables:
   - runs/step09_bulk_clinical_glm/bulk_GSE225731_clinical.csv
-  description: 'GSE225731 Spearman scatter: CD56+CD16- NK vs SJC28 & DAS28CRP.'
-  note: 复用相关性回归散点模板 marginal-hist-scatter。
+  description: Synovium 3-NK-subtype Ro/e multi-line trend across arthritis conditions.
+  note: 复用亚群趋势折线模板 scp-comp-trend。
   template_disposition: reuse_identical
-  disposition_note: 复用相关性回归散点模板 marginal-hist-scatter。
+  disposition_note: 复用亚群趋势折线模板 scp-comp-trend。
 - panel_key: fig07/J
   figure: Fig. 7
   figure_slug: fig07
   panel: 7J
   panel_letter: J
   evidence_tier: local_recompute
-  template_id: cellchat-signaling-ring
+  template_id: split-category-receptor-heatmap
   methods:
   - cell-cell-communication
   script_path: code/panels/fig07_j.py
   input_tables:
   - runs/step07_cellchat/cellchat_net_count.csv
   - runs/step07_cellchat/cellchat_net_weight.csv
-  description: CellChat synovial myeloid-T/NK interaction network ring.
-  note: 复用 CellChat 信号环形网络模板 cellchat-signaling-ring。
-  template_disposition: reuse_identical
-  disposition_note: 复用 CellChat 信号环形网络模板 cellchat-signaling-ring。
+  description: Native ggh4x grouped synovial NK activating/inhibitory/coreceptor heatmap
+    with colored category strips and white gaps.
+  note: 提炼为新建 JTM 2026 默认分块分类受体热图模板 split-category-receptor-heatmap。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 默认分块分类受体热图模板 split-category-receptor-heatmap。
 - panel_key: fig07/K
   figure: Fig. 7
   figure_slug: fig07
@@ -1174,73 +1181,75 @@ panels:
   panel: 7L
   panel_letter: L
   evidence_tier: local_recompute
-  template_id: lr-bubble-matrix
+  template_id: marginal-hist-scatter
   methods:
   - cell-cell-communication
   script_path: code/panels/fig07_l.py
   input_tables:
   - runs/step07_cellchat/cellchat_tnk_to_cnbp_lr.csv
-  description: CellChat T/NK-to-CNBP+ macrophage ligand-receptor bubble plot highlighting
-    ANXA1-FPR3.
-  note: 复用配受体气泡矩阵模板 lr-bubble-matrix。
+  description: Donor-level Spearman correlation scatter between synovial CNBP+ macrophage
+    and CD56+CD16-/CD56-CD16+ NK.
+  note: 复用相关性回归散点模板 marginal-hist-scatter。
   template_disposition: reuse_identical
-  disposition_note: 复用配受体气泡矩阵模板 lr-bubble-matrix。
+  disposition_note: 复用相关性回归散点模板 marginal-hist-scatter。
 - panel_key: fig07/M
   figure: Fig. 7
   figure_slug: fig07
   panel: 7M
   panel_letter: M
   evidence_tier: local_recompute
-  template_id: pathway-stat-violin
+  template_id: stage-boxplot-jitter-sig
   methods:
   - gene-set-scoring
   script_path: code/panels/fig07_m.py
   input_tables:
   - runs/step04_aucell_gsea_roc/synovium_tnk_aucell_scores.csv
-  description: Interferon signaling and ISG AUCell scores across synovial T/NK subtypes.
-  note: 复用通路打分小提琴模板 pathway-stat-violin。
+  description: GSE89408 bulk CD56+CD16- NK ssGSEA horizontal boxplot + jitter across
+    Healthy/OA/RA.
+  note: 复用分组箱线散点检验模板 stage-boxplot-jitter-sig。
   template_disposition: reuse_identical
-  disposition_note: 复用通路打分小提琴模板 pathway-stat-violin。
+  disposition_note: 复用分组箱线散点检验模板 stage-boxplot-jitter-sig。
 - panel_key: fig07/N
   figure: Fig. 7
   figure_slug: fig07
   panel: 7N
   panel_letter: N
   evidence_tier: local_recompute
-  template_id: cellchat-heatmap-count-bar
+  template_id: marginal-hist-scatter
   methods:
   - cell-cell-communication
   script_path: code/panels/fig07_n.py
   input_tables:
   - runs/step07_cellchat/cellchat_cd86_signaling_roles.csv
-  description: CellChat CD86 signaling outgoing/incoming role strength heatmap.
-  note: 复用 CellChat 角色热图柱状模板 cellchat-heatmap-count-bar。
+  description: 'GSE225731 clinical Spearman correlation scatter: CD56+CD16- NK vs
+    DAS28CRP and SJC28.'
+  note: 复用相关性回归散点模板 marginal-hist-scatter。
   template_disposition: reuse_identical
-  disposition_note: 复用 CellChat 角色热图柱状模板 cellchat-heatmap-count-bar。
+  disposition_note: 复用相关性回归散点模板 marginal-hist-scatter。
 - panel_key: fig07/O
   figure: Fig. 7
   figure_slug: fig07
   panel: 7O
   panel_letter: O
   evidence_tier: local_recompute
-  template_id: cellchat-signaling-ring
+  template_id: cellchat-bubble-highlight-grid
   methods:
   - cell-cell-communication
   script_path: code/panels/fig07_o.py
   input_tables:
   - runs/step07_cellchat/cellchat_all_communications.csv
-  description: CellChat CD86-CD28 directed signaling chord between CNBP+ macrophages
-    and RGS10+ T cells.
-  note: 复用 CellChat 信号环形图模板 cellchat-signaling-ring。
-  template_disposition: reuse_identical
-  disposition_note: 复用 CellChat 信号环形图模板 cellchat-signaling-ring。
+  description: Native CellChat T/NK-to-CNBP+ macrophage ligand-receptor grid bubble
+    plot highlighting ANXA1-FPR3 and CD56+CD16- NK in bold dark-red.
+  note: 提炼为新建 JTM 2026 网格+暗红高亮 CellChat 气泡图模板 cellchat-bubble-highlight-grid。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 网格+暗红高亮 CellChat 气泡图模板 cellchat-bubble-highlight-grid。
 - panel_key: fig08/A
   figure: Fig. 8
   figure_slug: fig08
   panel: 8A
   panel_letter: A
   evidence_tier: local_recompute
-  template_id: spatial-lr-coloc-dual
+  template_id: spatial-he-coexpr-raincloud-card
   methods:
   - spatial-transcriptomics-microenvironment
   - cell-cell-communication
@@ -1248,11 +1257,11 @@ panels:
   input_tables:
   - runs/step08_spatial_spottedpy/GSM7146857_spatial_enriched.csv
   - runs/step08_spatial_spottedpy/GSM7146858_spatial_enriched.csv
-  description: Visium spatial co-localization maps and boxplots for ANXA1_FPR3 and
-    CD86_CD28 (GSM7146857 & GSM7146858; SDY2213 RA slides noted as excluded_external_cohort).
-  note: 复用空间配受体共定位双联模板 spatial-lr-coloc-dual。
-  template_disposition: reuse_identical
-  disposition_note: 复用空间配受体共定位双联模板 spatial-lr-coloc-dual。
+  description: Visium spatial co-localization cards and boxplots for ANXA1_FPR3 and
+    CD86_CD28 (GSM7146857 & GSM7146858; SDY2213 excluded).
+  note: 归属新建 JTM 2026 空转反卷积+热图+雨云组合卡模板 spatial-he-coexpr-raincloud-card。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 空转反卷积+热图+雨云组合卡模板 spatial-he-coexpr-raincloud-card。
 - panel_key: fig08/B
   figure: Fig. 8
   figure_slug: fig08
@@ -1471,17 +1480,17 @@ panels:
   panel: S4B
   panel_letter: B
   evidence_tier: local_recompute
-  template_id: ordered-module-track-curve
+  template_id: lodo-pr-prevalence-grid
   methods:
   - gene-set-scoring
   script_path: code/panels/sfig04_b.py
   input_tables:
   - runs/step04_aucell_gsea_roc/pb_lodo_pr_curves.csv
-  description: PB LODO Precision-Recall curves with prevalence dashed baseline and
-    AUPRC labels.
-  note: 复用连续曲线评估模板 ordered-module-track-curve。
-  template_disposition: reuse_identical
-  disposition_note: 复用连续曲线评估模板 ordered-module-track-curve。
+  description: PB LODO Precision-Recall curve grid with cohort prevalence dashed baseline
+    and AUPRC annotations.
+  note: 提炼为新建 JTM 2026 默认跨队列 LODO PR 曲线+阳性率基线模板 lodo-pr-prevalence-grid。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 默认跨队列 LODO PR 曲线+阳性率基线模板 lodo-pr-prevalence-grid。
 - panel_key: sfig05/A
   figure: Supp. Fig. 5
   figure_slug: sfig05
@@ -1636,17 +1645,17 @@ panels:
   panel: S6D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: scp-expr-ridge
+  template_id: spectral-density-ridgeline
   methods:
   - gene-set-scoring
   script_path: code/panels/sfig06_d.py
   input_tables:
   - runs/step04_aucell_gsea_roc/synovium_myeloid_aucell_scores.csv
-  description: PB CNBP+ monocyte signature spectral density ridgeline across synovial
-    myeloid.
-  note: 复用山脊密度分布模板 scp-expr-ridge。
-  template_disposition: reuse_identical
-  disposition_note: 复用山脊密度分布模板 scp-expr-ridge。
+  description: PB CNBP+ monocyte signature rainbow spectral density ridgeline with
+    red dashed reference median across synovial myeloid.
+  note: 提炼为新建 JTM 2026 彩虹光谱渐变密度山脊图模板 spectral-density-ridgeline。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 彩虹光谱渐变密度山脊图模板 spectral-density-ridgeline。
 - panel_key: sfig06/E
   figure: Supp. Fig. 6
   figure_slug: sfig06
@@ -1856,41 +1865,41 @@ panels:
   panel: S7H
   panel_letter: H
   evidence_tier: local_recompute
-  template_id: raincloud-box-combo
+  template_id: spottedpy-distance-halfviolin
   methods:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/sfig07_h.py
   input_tables:
   - runs/step08_spatial_spottedpy/all_slides_spottedpy_distances.csv
-  description: SpottedPy hotspot vs coldspot distance half-violins to Glucose & Pyruvate
-    hotspots.
-  note: 复用半小提琴/雨云统计模板 raincloud-box-combo。
-  template_disposition: reuse_identical
-  disposition_note: 复用半小提琴/雨云统计模板 raincloud-box-combo。
+  description: SpottedPy hotspot vs coldspot distance half-violins to Glucose and
+    Pyruvate metabolism hotspots.
+  note: 归属新建 JTM 2026 默认 SpottedPy 双向半小提琴模板 spottedpy-distance-halfviolin。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 默认 SpottedPy 双向半小提琴模板 spottedpy-distance-halfviolin。
 - panel_key: sfig08/A
   figure: Supp. Fig. 8
   figure_slug: sfig08
   panel: S8A
   panel_letter: A
   evidence_tier: local_recompute
-  template_id: spatial-feature-grid
+  template_id: spatial-he-coexpr-raincloud-card
   methods:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/sfig08_a.py
   input_tables:
   - runs/step08_spatial_spottedpy/GSM7146858_spatial_enriched.csv
-  description: GSM7146858 spatial RCTD, MYC/ENO1 boxplots, and Glucose/Pyruvate spatial
-    maps (RA3A/3B/6B excluded).
-  note: 复用空间转录组特征网格模板 spatial-feature-grid。
-  template_disposition: reuse_identical
-  disposition_note: 复用空间转录组特征网格模板 spatial-feature-grid。
+  description: 'GSM7146858 Visium spatial metabolism card: RCTD spot map, MYC/ENO1
+    boxplots, Glucose/Pyruvate spatial heatmaps & rainclouds.'
+  note: 归属新建 JTM 2026 空转反卷积+热图+雨云组合卡模板 spatial-he-coexpr-raincloud-card。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 空转反卷积+热图+雨云组合卡模板 spatial-he-coexpr-raincloud-card。
 - panel_key: sfig08/B
   figure: Supp. Fig. 8
   figure_slug: sfig08
   panel: S8B
   panel_letter: B
   evidence_tier: local_recompute
-  template_id: raincloud-box-combo
+  template_id: spatial-he-coexpr-raincloud-card
   methods:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/sfig08_b.py
@@ -1898,10 +1907,10 @@ panels:
   - runs/step08_spatial_spottedpy/GSM7146857_spatial_enriched.csv
   - runs/step08_spatial_spottedpy/GSM7146858_spatial_enriched.csv
   description: Spatial PKM/LDHA expression boxplots and Glucose/Pyruvate metabolism
-    half-violins.
-  note: 复用雨云箱线组合模板 raincloud-box-combo。
-  template_disposition: reuse_identical
-  disposition_note: 复用雨云箱线组合模板 raincloud-box-combo。
+    spatial panels (GSM7146857 & GSM7146858).
+  note: 归属新建 JTM 2026 空转组合卡模板 spatial-he-coexpr-raincloud-card。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 空转组合卡模板 spatial-he-coexpr-raincloud-card。
 - panel_key: sfig08/C
   figure: Supp. Fig. 8
   figure_slug: sfig08
@@ -2064,16 +2073,16 @@ panels:
   panel: S10G
   panel_letter: G
   evidence_tier: local_recompute
-  template_id: split-condition-umap
+  template_id: condition-contour-density-umap
   methods:
   - cell-type-annotation
   script_path: code/panels/sfig10_g.py
   input_tables:
   - runs/step02_clustering_annotation/mouse_ra_umap.csv
-  description: GSE134420 mouse K/BxN condition UMAP with smooth KDE contours.
-  note: 复用多条件 UMAP 模板 split-condition-umap。
-  template_disposition: reuse_identical
-  disposition_note: 复用多条件 UMAP 模板 split-condition-umap。
+  description: GSE134420 mouse K/BxN multi-condition contour density UMAP.
+  note: 归属新建 JTM 2026 多条件等值轮廓密度 UMAP 模板 condition-contour-density-umap。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 多条件等值轮廓密度 UMAP 模板 condition-contour-density-umap。
 - panel_key: sfig10/H
   figure: Supp. Fig. 10
   figure_slug: sfig10
@@ -2257,16 +2266,16 @@ panels:
   panel: S11F
   panel_letter: F
   evidence_tier: local_recompute
-  template_id: roe-cox-heatmap
+  template_id: roe-composition-tri-heatmap
   methods:
   - cell-proportion-composition
   script_path: code/panels/sfig11_f.py
   input_tables:
   - runs/step03_proportion_roe/pb_tnk_roe.csv
-  description: PB T/NK condition Ro/e preference dot plot.
-  note: 复用 Ro/e 偏好分析模板 roe-cox-heatmap。
-  template_disposition: reuse_identical
-  disposition_note: 复用 Ro/e 偏好分析模板 roe-cox-heatmap。
+  description: PB T/NK condition Ro/e preference summary across arthritis subtypes.
+  note: 归属新建 JTM 2026 Ro/e 偏好模板 roe-composition-tri-heatmap。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 Ro/e 偏好模板 roe-composition-tri-heatmap。
 - panel_key: sfig11/G
   figure: Supp. Fig. 11
   figure_slug: sfig11
@@ -2321,32 +2330,33 @@ panels:
   panel: S11J
   panel_letter: J
   evidence_tier: local_recompute
-  template_id: scp-expr-ridge
+  template_id: spectral-density-ridgeline
   methods:
   - gene-set-scoring
   script_path: code/panels/sfig11_j.py
   input_tables:
   - runs/step02_clustering_annotation/pb_nk_umap.csv
-  description: PB NK 8-gene cytotoxic effector ridgelines.
-  note: 复用山脊密度分布模板 scp-expr-ridge。
-  template_disposition: reuse_identical
-  disposition_note: 复用山脊密度分布模板 scp-expr-ridge。
+  description: PB NK 8-gene cytotoxic effector density ridgelines.
+  note: 归属新建 JTM 2026 密度山脊图模板 spectral-density-ridgeline。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 密度山脊图模板 spectral-density-ridgeline。
 - panel_key: sfig11/K
   figure: Supp. Fig. 11
   figure_slug: sfig11
   panel: S11K
   panel_letter: K
   evidence_tier: local_recompute
-  template_id: pheatmap-grouped-bordered
+  template_id: split-category-receptor-heatmap
   methods:
   - gene-set-scoring
   script_path: code/panels/sfig11_k.py
   input_tables:
   - runs/step04_aucell_gsea_roc/pb_nk_receptor_heatmap.csv
-  description: Native ggh4x::facet_grid2 grouped PB NK receptor expression heatmap.
-  note: 复用分组边框热图模板 pheatmap-grouped-bordered。
-  template_disposition: reuse_identical
-  disposition_note: 复用分组边框热图模板 pheatmap-grouped-bordered。
+  description: Native ggh4x grouped PB NK functional receptor expression heatmap with
+    colored category strips.
+  note: 归属新建 JTM 2026 默认分块分类受体热图模板 split-category-receptor-heatmap。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 默认分块分类受体热图模板 split-category-receptor-heatmap。
 - panel_key: sfig11/L
   figure: Supp. Fig. 11
   figure_slug: sfig11
@@ -2403,17 +2413,17 @@ panels:
   panel: S11O
   panel_letter: O
   evidence_tier: local_recompute
-  template_id: stage-boxplot-jitter-sig
+  template_id: spottedpy-distance-halfviolin
   methods:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/sfig11_o.py
   input_tables:
   - runs/step08_spatial_spottedpy/all_slides_spottedpy_distances.csv
-  description: SpottedPy distance boxplots from CNBP+ hotspots/coldspots to RGS10+
-    T hotspots.
-  note: 复用分组箱线检验模板 stage-boxplot-jitter-sig。
-  template_disposition: reuse_identical
-  disposition_note: 复用分组箱线检验模板 stage-boxplot-jitter-sig。
+  description: SpottedPy distance comparison from CNBP+ hotspots/coldspots to RGS10+
+    T and IL7R+ T hotspots.
+  note: 归属新建 JTM 2026 默认 SpottedPy 双向半小提琴模板 spottedpy-distance-halfviolin。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 默认 SpottedPy 双向半小提琴模板 spottedpy-distance-halfviolin。
 - panel_key: sfig12/A
   figure: Supp. Fig. 12
   figure_slug: sfig12
@@ -2468,16 +2478,16 @@ panels:
   panel: S12D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: roe-cox-heatmap
+  template_id: roe-composition-tri-heatmap
   methods:
   - cell-proportion-composition
   script_path: code/panels/sfig12_d.py
   input_tables:
   - runs/step03_proportion_roe/synovium_tnk_roe.csv
-  description: Synovium T/NK condition Ro/e preference dot plot.
-  note: 复用 Ro/e 偏好分析模板 roe-cox-heatmap。
-  template_disposition: reuse_identical
-  disposition_note: 复用 Ro/e 偏好分析模板 roe-cox-heatmap。
+  description: Synovium T/NK condition Ro/e preference summary across arthritis subtypes.
+  note: 归属新建 JTM 2026 Ro/e 偏好模板 roe-composition-tri-heatmap。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 Ro/e 偏好模板 roe-composition-tri-heatmap。
 - panel_key: sfig12/E
   figure: Supp. Fig. 12
   figure_slug: sfig12
@@ -2500,16 +2510,17 @@ panels:
   panel: S12F
   panel_letter: F
   evidence_tier: local_recompute
-  template_id: scp-expr-ridge
+  template_id: spectral-density-ridgeline
   methods:
   - gene-set-scoring
   script_path: code/panels/sfig12_f.py
   input_tables:
   - runs/step02_clustering_annotation/synovium_nk_umap.csv
-  description: Synovium NK FCGR3A/NCAM1 violins and cytotoxic effector ridgelines.
-  note: 复用山脊密度分布模板 scp-expr-ridge。
-  template_disposition: reuse_identical
-  disposition_note: 复用山脊密度分布模板 scp-expr-ridge。
+  description: Synovium NK FCGR3A/NCAM1 violins and 5-gene cytotoxic effector density
+    ridgelines.
+  note: 归属新建 JTM 2026 密度山脊图模板 spectral-density-ridgeline。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 密度山脊图模板 spectral-density-ridgeline。
 - panel_key: sfig12/G
   figure: Supp. Fig. 12
   figure_slug: sfig12
@@ -2596,25 +2607,24 @@ panels:
   panel: S13A
   panel_letter: A
   evidence_tier: local_recompute
-  template_id: spatial-feature-grid
+  template_id: spatial-he-coexpr-raincloud-card
   methods:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/sfig13_a.py
   input_tables:
   - runs/step08_spatial_spottedpy/GSM7146857_spatial_enriched.csv
   - runs/step08_spatial_spottedpy/GSM7146858_spatial_enriched.csv
-  description: Visium spatial IL7R+ T and RGS10+ T abundance maps (GSM7146857 & GSM7146858;
-    SDY2213 excluded).
-  note: 复用空间转录组特征网格模板 spatial-feature-grid。
-  template_disposition: reuse_identical
-  disposition_note: 复用空间转录组特征网格模板 spatial-feature-grid。
+  description: Visium spatial IL7R+ T and RGS10+ T abundance maps (GSM7146857 & GSM7146858).
+  note: 归属新建 JTM 2026 空转组合卡模板 spatial-he-coexpr-raincloud-card。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 空转组合卡模板 spatial-he-coexpr-raincloud-card。
 - panel_key: sfig13/B
   figure: Supp. Fig. 13
   figure_slug: sfig13
   panel: S13B
   panel_letter: B
   evidence_tier: local_recompute
-  template_id: raincloud-box-combo
+  template_id: spottedpy-distance-halfviolin
   methods:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/sfig13_b.py
@@ -2622,27 +2632,27 @@ panels:
   - runs/step08_spatial_spottedpy/all_slides_spottedpy_distances.csv
   description: SpottedPy half-violin distances from CNBP+ hotspots/coldspots to CD56+CD16-
     NK and ANXA1_FPR3 hotspots.
-  note: 复用半小提琴/雨云统计模板 raincloud-box-combo。
-  template_disposition: reuse_identical
-  disposition_note: 复用半小提琴/雨云统计模板 raincloud-box-combo。
+  note: 归属新建 JTM 2026 默认 SpottedPy 双向半小提琴模板 spottedpy-distance-halfviolin。
+  template_disposition: paper_variant
+  disposition_note: 归属新建 JTM 2026 默认 SpottedPy 双向半小提琴模板 spottedpy-distance-halfviolin。
 - panel_key: sfig13/C
   figure: Supp. Fig. 13
   figure_slug: sfig13
   panel: S13C
   panel_letter: C
   evidence_tier: local_recompute
-  template_id: faceted-overlap-density
+  template_id: permutation-null-hist-vline
   methods:
   - spatial-transcriptomics-microenvironment
   - cell-cell-communication
   script_path: code/panels/sfig13_c.py
   input_tables:
   - runs/step08_spatial_spottedpy/anxa1_fpr3_permutation_1000.csv
-  description: Exact 1,000-permutation null histograms of ANXA1_FPR3 co-expression
-    difference (GSM7146857 P=0.018, GSM7146858 P=0.047).
-  note: 复用置换分布密度图模板 faceted-overlap-density。
-  template_disposition: reuse_identical
-  disposition_note: 复用置换分布密度图模板 faceted-overlap-density。
+  description: Exact 1,000-permutation null histograms of ANXA1_FPR3 spatial co-expression
+    difference with red dashed observed vline.
+  note: 提炼为新建 JTM 2026 默认空间置换零分布直方图模板 permutation-null-hist-vline。
+  template_disposition: paper_variant
+  disposition_note: 提炼为新建 JTM 2026 默认空间置换零分布直方图模板 permutation-null-hist-vline。
 - panel_key: sfig14/A
   figure: Supp. Fig. 14
   figure_slug: sfig14

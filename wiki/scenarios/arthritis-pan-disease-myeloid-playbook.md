@@ -33,6 +33,16 @@ picks:
   note: Stage 6：CellChat + 1,000 次空间置换锁定 NK–CNBP+ 巨噬细胞–T 互作网络
 - id: templates/radial-arc-cor-track
   note: 主推默认 · 四分之一圆弧样本比例与相关性同心轨道图
+- id: templates/lodo-pr-prevalence-grid
+  note: 主推默认 · 跨队列 LODO Precision-Recall 曲线+阳性率基线图
+- id: templates/spottedpy-distance-halfviolin
+  note: 主推默认 · SpottedPy 空间热点与冷点双向半小提琴距离对比图
+- id: templates/cellchat-signaling-role-scatter
+  note: 主推默认 · CellChat 信号通路发送-接收强度二维角色散点图
+- id: templates/split-category-receptor-heatmap
+  note: 主推默认 · ggh4x 彩色功能分类顶条+白缝分块受体热图
+- id: templates/permutation-null-hist-vline
+  note: 主推默认 · 1,000 次空间标签置换零分布直方图+观测值红虚线
 tags:
 - single-cell
 - transcriptomics
@@ -76,6 +86,8 @@ steps:
   - templates/scrna-celltype-umap
   - templates/cell-prop-radar
   - templates/multicluster-deg-manhattan
+  - templates/kde-contour-cluster-umap
+  - templates/paired-donut-slopegraph
   next_steps:
   - pb-to-synovium-myeloid-mapping
 - id: pb-to-synovium-myeloid-mapping
@@ -95,6 +107,9 @@ steps:
   - templates/cluster-similarity-phylo
   - templates/gseavis-tri-track
   - templates/circos-tf-pathway-ring
+  - templates/roe-composition-tri-heatmap
+  - templates/lodo-pr-prevalence-grid
+  - templates/spectral-density-ridgeline
   next_steps:
   - spatial-spottedpy-niche
   - metabolic-trajectory-myc
@@ -115,6 +130,8 @@ steps:
   - methods/spatial-transcriptomics-microenvironment
   - templates/spatial-hotspot-ternary
   - templates/spatial-feature-grid
+  - templates/spottedpy-distance-halfviolin
+  - templates/spatial-he-coexpr-raincloud-card
   next_steps:
   - nk-mac-t-crosstalk
 - id: metabolic-trajectory-myc
@@ -133,6 +150,8 @@ steps:
   - templates/pseudotime-branch-curves
   - templates/curved-hub-pathway-net
   - templates/set-venn
+  - templates/tf-activity-corr-combo
+  - templates/mosaic-marginal-corr-grid
   next_steps:
   - bulk-clinical-validation
 - id: bulk-clinical-validation
@@ -168,6 +187,10 @@ steps:
   - templates/lr-bubble-matrix
   - templates/spatial-lr-coloc-dual
   - templates/cellchat-signaling-ring
+  - templates/cellchat-signaling-role-scatter
+  - templates/cellchat-bubble-highlight-grid
+  - templates/split-category-receptor-heatmap
+  - templates/permutation-null-hist-vline
   next_steps: []
 ---
 # 泛关节炎外周血-滑膜跨组织单细胞与空间髓系免疫互作分支树（Playbook）
@@ -190,6 +213,11 @@ steps:
 | [[methods/trajectory-inference|拟时序与轨迹推断]] | L2 | ready · 可用 | Stage 5：CytoTRACE2 + Slingshot 滑膜单核-巨噬细胞代谢分化轨迹 |
 | [[methods/cell-cell-communication|细胞通讯与配受体网络分析]] | L2 | ready · 可用 | Stage 6：CellChat + 1,000 次空间置换锁定 NK–CNBP+ 巨噬细胞–T 互作网络 |
 | [[templates/radial-arc-cor-track|四分之一圆弧相关性与比例同心轨道图]] | L2 | ready · 可用 | 主推默认 · 四分之一圆弧样本比例与相关性同心轨道图 |
+| [[templates/lodo-pr-prevalence-grid|跨队列 LODO 精准-召回曲线（PR Curve）+ 阳性率基线图]] | L2 | ready | 主推默认 · 跨队列 LODO Precision-Recall 曲线+阳性率基线图 |
+| [[templates/spottedpy-distance-halfviolin|SpottedPy 空间热点与冷点双向半小提琴距离对比图]] | L2 | ready | 主推默认 · SpottedPy 空间热点与冷点双向半小提琴距离对比图 |
+| [[templates/cellchat-signaling-role-scatter|CellChat 信号通路发送-接收强度二维角色散点图]] | L2 | ready | 主推默认 · CellChat 信号通路发送-接收强度二维角色散点图 |
+| [[templates/split-category-receptor-heatmap|ggh4x 彩色功能分类顶条+白缝分块受体热图]] | L2 | ready | 主推默认 · ggh4x 彩色功能分类顶条+白缝分块受体热图 |
+| [[templates/permutation-null-hist-vline|1,000 次空间标签置换零分布直方图+观测值红虚线]] | L2 | ready | 主推默认 · 1,000 次空间标签置换零分布直方图+观测值红虚线 |
 <!-- facts:end -->
 
 ## 适用场景
