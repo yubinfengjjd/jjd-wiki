@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-23T11:51:50.819916+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/tf-activity-corr-combo/spec.json": "9797a2370d6bde743439c32aa6a6fc61b4a9ec640fd055f53eb823667a873b5d",
+    "templates/tf-activity-corr-combo/code/render.R": "f81b6a7507968dde101e321873f9a97e84a523598ed48b70897a3e98cc692d73",
+    "inline/tf_activity#columns": "51744537a819b2c17305cedfe39c38b2ce7a9223531fe0fabb1f2f25bb80e308",
+    "inline/tf_corr#columns": "a52735d7258a1aa5f0300309a022b419814ae7fe970325bd14bae56f42895263",
+    "templates/tf-activity-corr-combo/example/tf_mean_by_subtype.csv": "f3ba49557ec4aaa83ce389ab720a2c6cc1ad9d370baa7b522d6774e3c7d75266",
+    "templates/tf-activity-corr-combo/example/tf_pathway_correlations.csv": "8dbf5baf93e4dd1d03fce5e40fc007633566a201cadd0d8b7cc00b80c36aea84"
+  },
+  "outputs": {
+    "png": "cb1885ccc6d58e381006b5ca2117e32d2efbaf8fbf1ca1810dd6c81f20d23939",
+    "pdf": "346705175590c1fc83804ec55894fc7fa1e9f28a265cc869e564aaa032147344",
+    "svg": "caebdd23ef999ee97215d686e81da71f800ddd1ea73a1a875496f84b78bd7f55"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
