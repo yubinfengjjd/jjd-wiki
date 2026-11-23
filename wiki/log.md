@@ -1975,3 +1975,5 @@
 ## [2026-11-23 12:38 UTC] acceptance check permutation-null-hist-vline
 
 ## [2026-11-23 12:39 UTC] acceptance check arthritis-cnbp-myeloid-workflow
+
+## [2026-11-23 12:40 UTC] acceptance check dimensionality-reduction
