@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "implementation": "doubletfinder-seurat",
+  "method_id": "doublet-detection",
+  "state": "passed",
+  "verified_at": "2026-11-23T08:45:12+00:00",
+  "scope": "Real PMC13169754 arthritis PB scRNA count slice (280 genes x 120 cells); verified native DoubletFinder 2.0.6 per-sample paramSweep, homotypic adjustment, and 7.5% doublet calling.",
+  "command": "<RSCRIPT> --vanilla example/verify_doubletfinder-seurat.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "baeb66014116b45ed5780310d9f02d8c3694e29a43ebb7d6aa08b2e7fc218792",
+  "checks": [
+    "cells=120",
+    "singlets=116, doublets=4",
+    "pANN_finite=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/doubletfinder_seurat.R": "fc9bfb9a63973602078eb622130968f2994af7b3ee955e41cf63118363aa4208"
+  },
+  "output_sha256": {
+    "checks.json": "bcd94b0ff408290b3362b298c877f54105c1ceab4395c197cbe9ee4b45a92eaa",
+    "doubletfinder_results.csv": "24707bd2f03aa429a7d58de1b7d15c7a85e0b0114a34dfc1a01feea2b4252aab"
+  }
+}

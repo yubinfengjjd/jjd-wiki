@@ -62,6 +62,18 @@ implementations:
   - msigdbr
   - stats
   verification: verification/fgsea-msigdb-enrichment.json
+- id: clusterprofiler-gseavis
+  title: 原生 clusterProfiler::GSEA + GseaVis::gseaNb 排序富集与三轨跑分绘图
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: pmc13169754
+  entrypoint: code/clusterprofiler_gseavis.R:run_clusterprofiler_gseavis
+  dependencies:
+  - clusterProfiler
+  - GseaVis
+  - ggplot2
+  verification: verification/clusterprofiler-gseavis.json
 keywords:
 - ORA
 - GSEA
@@ -199,7 +211,7 @@ data_domains:
 - 输出接口：[[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/gene-set-enrichment/code/analysis.R](/files/wiki/methods/gene-set-enrichment/code/analysis.R) · [methods/gene-set-enrichment/code/enrichment_native.R](/files/wiki/methods/gene-set-enrichment/code/enrichment_native.R) · [methods/gene-set-enrichment/code/fgsea_msigdb_enrichment.R](/files/wiki/methods/gene-set-enrichment/code/fgsea_msigdb_enrichment.R) · [methods/gene-set-enrichment/code/preranked_gsea_scoring.py](/files/wiki/methods/gene-set-enrichment/code/preranked_gsea_scoring.py)
+- 代码模板：[methods/gene-set-enrichment/code/analysis.R](/files/wiki/methods/gene-set-enrichment/code/analysis.R) · [methods/gene-set-enrichment/code/clusterprofiler_gseavis.R](/files/wiki/methods/gene-set-enrichment/code/clusterprofiler_gseavis.R) · [methods/gene-set-enrichment/code/enrichment_native.R](/files/wiki/methods/gene-set-enrichment/code/enrichment_native.R) · [methods/gene-set-enrichment/code/fgsea_msigdb_enrichment.R](/files/wiki/methods/gene-set-enrichment/code/fgsea_msigdb_enrichment.R) · [methods/gene-set-enrichment/code/preranked_gsea_scoring.py](/files/wiki/methods/gene-set-enrichment/code/preranked_gsea_scoring.py)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：锁定关键基因集做逐细胞/逐样本活性打分**（触发条件：从富集通路锁定核心功能基因集后，需定量每个细胞或样本的活性得分时；中间表：pathway-score-table；分析模版：methods/gene-set-scoring、recipes/figureya-61gsva、recipes/figureya-71ssgsea-update；可视化模版：templates/pathway-stat-violin、templates/scp-expr-ridge、templates/kegg-cluster-bubble、templates/cluster-kegg-bars、templates/coexpr-module-enrich-bars、templates/metabolism-lollipop-dotplot）
   - **方向 2：PPI 互作网络与 Hub 候选基因挖掘**（触发条件：需要围绕富集通路核心基因构建蛋白互作模块并筛选关键枢纽基因时；中间表：candidate-biomarker-list；分析模版：recipes/figureya-53ppimodule、recipes/figureya-147plus-string；可视化模版：templates/scp-flow-chord）

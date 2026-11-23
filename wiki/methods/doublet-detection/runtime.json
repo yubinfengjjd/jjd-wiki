@@ -81,6 +81,34 @@
           "scdblfinder_doublet.R:run_scdblfinder_doublet"
         ]
       }
+    },
+    {
+      "id": "doubletfinder-seurat",
+      "entry": "code/doubletfinder_seurat.R",
+      "entry_function": "run_doubletfinder_seurat",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/doubletfinder_seurat.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "Seurat",
+          "DoubletFinder",
+          "Matrix"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "DoubletFinder",
+        "license": "MIT",
+        "functions": [
+          "doubletfinder_seurat.R:run_doubletfinder_seurat"
+        ]
+      }
     }
   ]
 }

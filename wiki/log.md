@@ -1847,3 +1847,5 @@
 ## [2026-11-22 07:59 UTC] mechanism hardening audit
 
 ## [2026-11-22 08:09 UTC] Sync trajectory-inference runtime deps and deduplicate AGENTS.md rules
+
+## [2026-11-23 08:49 UTC] scaffold native template cell-prop-radar

@@ -109,6 +109,34 @@
           "fgsea_msigdb_enrichment.R:run_fgsea_msigdb"
         ]
       }
+    },
+    {
+      "id": "clusterprofiler-gseavis",
+      "entry": "code/clusterprofiler_gseavis.R",
+      "entry_function": "run_clusterprofiler_gseavis",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/clusterprofiler_gseavis.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "clusterProfiler",
+          "GseaVis",
+          "ggplot2"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "clusterProfiler+GseaVis",
+        "license": "Artistic-2.0",
+        "functions": [
+          "clusterprofiler_gseavis.R:run_clusterprofiler_gseavis"
+        ]
+      }
     }
   ]
 }

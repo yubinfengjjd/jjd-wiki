@@ -129,6 +129,18 @@ implementations:
   - pandas
   - scipy
   verification: verification/celldegree-hex-connectivity.json
+- id: spottedpy-gi-hotspot
+  title: SpottedPy Getis-Ord Gi* 空间热点/冷点识别与三元质心距离计算
+  impl_tier: variant
+  language: Python
+  modality: spatial-transcriptomics
+  source_paper: pmc13169754
+  entrypoint: code/spottedpy_gi_hotspot.py:run_spottedpy_gi_hotspot
+  dependencies:
+  - numpy
+  - pandas
+  - scipy
+  verification: verification/spottedpy-gi-hotspot.json
 keywords:
 - spatial transcriptomics
 - Visium
@@ -334,7 +346,7 @@ next_steps:
 - 输出接口：[[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py) · [methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R) · [methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R) · [methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R) · [methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py) · [methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R)
+- 代码模板：[methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py) · [methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R) · [methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R) · [methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R) · [methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py) · [methods/spatial-transcriptomics-microenvironment/code/spottedpy_gi_hotspot.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spottedpy_gi_hotspot.py) · [methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：空间邻域细胞通讯与信号互作轴解析**（触发条件：在识别空间生态位与主要细胞/微环境共定位区域后，推断邻近细胞群体的配受体互作时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication；可视化模版：templates/cellchat-circos-multi、templates/spatial-feature-grid、templates/spatial-coexpr-multichannel、templates/spatial-he-deconv-panel）
   - **方向 2：对比不同空间域或组织区域的细胞亚群组成偏好**（触发条件：量化肿瘤核心区、浸润前沿与正常边界区的细胞比例差异时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition；可视化模版：templates/cell-prop-flow-bar）

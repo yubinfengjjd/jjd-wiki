@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "implementation": "spottedpy-gi-hotspot",
+  "method_id": "spatial-transcriptomics-microenvironment",
+  "state": "passed",
+  "verified_at": "2026-11-23T08:45:01+00:00",
+  "scope": "Real GSM7146857 arthritis PsA Visium slice (300 spots); verified Getis-Ord Gi* hotspot/coldspot detection, pairwise hotspot distances, and barycentric ternary coordinates.",
+  "command": "<PYTHON> -X utf8 example/verify_spottedpy-gi-hotspot.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "7f57efd430e1c678b01ded7165774cbff9836948cdcdfc5fe3656988424dd9bf",
+  "checks": [
+    "spots=300",
+    "cnbp_hotspots=28, cnbp_coldspots=0",
+    "distance_rows=219",
+    "ternary_barycentric_sum_1=true"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/spottedpy_gi_hotspot.py": "0e8a3cb08a97962a7b67929a86ecad33dd56cd0c6f68a397db95ded28a5aaa5c"
+  },
+  "output_sha256": {
+    "checks.json": "4f83fe38ef45ccd5b6b75b6b5d75c885efff6b6c3c5e4496683078a3eeac101e",
+    "spottedpy_gi_stats.csv": "174463ea1e793e5f54cb3f998768b5bdf33f2cd47f21f344046b8a13e7d170e3",
+    "spottedpy_hotspot_distances.csv": "b268d71fca79d6a800127ba9e5ba8e49e0a0ce29db2e16f8d77fa1daeeb9678b",
+    "spottedpy_ternary_coords.csv": "a4ae6d2c5c486c2c36f17920d177dd7aa4d3ee3de8cb9e09aefccb690e9176eb"
+  }
+}

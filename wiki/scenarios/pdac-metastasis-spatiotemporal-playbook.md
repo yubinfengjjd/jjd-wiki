@@ -214,13 +214,13 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[methods/doublet-detection|双细胞检测]] | L2 | ready · 可用 | Stage 1：scDblFinder 单细胞双细胞剔除与 ROGUE 聚簇纯度核验 |
+| [[methods/doublet-detection|双细胞检测]] | note | ready | Stage 1：scDblFinder 单细胞双细胞剔除与 ROGUE 聚簇纯度核验 |
 | [[methods/batch-integration|单细胞批次整合]] | L2 | ready · 可用 | Stage 1：Harmony 原发/转移/正常多中心单细胞去批次整合 |
 | [[methods/genomic-epigenomic-landscape|基因组突变、CNV 与表观遗传图谱]] | L2 | ready · 可用 | Stage 1：infercnvpy TotalCNV + scMalignantFinder 恶性上皮判别 |
 | [[templates/nebulosa-kde-umap|深色背景 Nebulosa 核密度加权 UMAP 图]] | L2 | ready · 可用 | 主推默认 · 深色背景 Nebulosa 核密度加权 UMAP 图 |
 | [[methods/trajectory-inference|拟时序与轨迹推断]] | L2 | ready · 可用 | Stage 2：VECTOR + CytoTRACE2 + destiny + scTour 联合锁定转移起始细胞群体（LMIC） |
 | [[templates/vector-flow-umap|VECTOR 发育向量场与分化潜能 UMAP 图]] | L2 | ready · 可用 | 可切换画风 · VECTOR 发育向量场与分化潜能 UMAP 图 |
-| [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] | L2 | ready · 可用 | Stage 3（双上游汇合）：RCTD + mistyR + 6-NN CellDegree + RcppML NMF 解析转移生态位 |
+| [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] | note | ready | Stage 3（双上游汇合）：RCTD + mistyR + 6-NN CellDegree + RcppML NMF 解析转移生态位 |
 | [[templates/misty-community-network|MISTy 多视图空间互作社区网络图]] | L2 | ready · 可用 | 主推默认 · MISTy 多视图空间互作社区网络图 |
 | [[templates/visium-hex-celldegree|Visium 六边形 6-NN 空间异型连接度（CellDegree）图]] | L2 | ready · 可用 | 可切换画风 · Visium 六边形 6-NN 空间异型连接度（CellDegree）图 |
 | [[templates/nmf-niche-dotbar-combo|空间 NMF 微生态因子点阵与通路富集联动图]] | L2 | ready · 可用 | 主推默认 · 空间 NMF 微生态因子点阵与通路富集联动图 |

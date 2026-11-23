@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "implementation": "clusterprofiler-gseavis",
+  "method_id": "gene-set-enrichment",
+  "state": "passed",
+  "verified_at": "2026-11-23T08:45:31+00:00",
+  "scope": "Real PMC13169754 PB CNBP+ monocyte ranked DEG slice (262 genes) with Hallmark TERM2GENE (4 terms); verified native clusterProfiler::GSEA + GseaVis::gseaNb execution.",
+  "command": "<RSCRIPT> --vanilla example/verify_clusterprofiler-gseavis.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "c0da0569621bbbb91464033d0bf9965795a0fabaccfb1867e590e8018290e981",
+  "checks": [
+    "pathways_tested=4",
+    "top_pathway=HALLMARK_MYC_TARGETS_V1",
+    "nes_finite=true",
+    "gseavis_png_created=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/clusterprofiler_gseavis.R": "f808e2fdb357a8f9ad404304816e2367323a35707f7f5063c0a35e4b49b9d8c2"
+  },
+  "output_sha256": {
+    "checks.json": "f27830e28d7bd072ace0afd84fdf60042eb6ac84491689935e0a8330ff0a60b5",
+    "clusterprofiler_gsea_results.csv": "292ebd22d46f3810e2b17aa9a78d3e80de7909e82f44fed20f92ac090c8a266e",
+    "gseavis_top_pathway.png": "fa14481e454b27c22f53d9a3dcd30ee8046838f92beee23b459e0adfb8afff44"
+  }
+}

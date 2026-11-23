@@ -222,6 +222,34 @@
           "celldegree_hex_connectivity.py:run_celldegree_hex"
         ]
       }
+    },
+    {
+      "id": "spottedpy-gi-hotspot",
+      "entry": "code/spottedpy_gi_hotspot.py",
+      "entry_function": "run_spottedpy_gi_hotspot",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/spottedpy_gi_hotspot.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "numpy",
+          "pandas",
+          "scipy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "spottedpy-adapted",
+        "license": "MIT",
+        "functions": [
+          "spottedpy_gi_hotspot.py:run_spottedpy_gi_hotspot"
+        ]
+      }
     }
   ]
 }
