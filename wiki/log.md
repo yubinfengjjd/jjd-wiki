@@ -1873,3 +1873,5 @@
 ## [2026-11-23 08:57 UTC] verify radial-arc-cor-track
 
 ## [2026-11-23 09:12 UTC] map method for cell-prop-radar
+
+## [2026-11-23 09:16 UTC] acceptance check cell-proportion-composition
