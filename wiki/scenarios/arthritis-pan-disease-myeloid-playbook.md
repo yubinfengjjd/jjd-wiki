@@ -189,7 +189,7 @@ steps:
 | [[templates/spatial-hotspot-ternary|空间热点重心三元坐标图（SpottedPy Ternary）]] | L2 | ready · 可用 | 主推默认 · 空间热点重心三元坐标图（SpottedPy Ternary） |
 | [[methods/trajectory-inference|拟时序与轨迹推断]] | L2 | ready · 可用 | Stage 5：CytoTRACE2 + Slingshot 滑膜单核-巨噬细胞代谢分化轨迹 |
 | [[methods/cell-cell-communication|细胞通讯与配受体网络分析]] | L2 | ready · 可用 | Stage 6：CellChat + 1,000 次空间置换锁定 NK–CNBP+ 巨噬细胞–T 互作网络 |
-| [[templates/radial-arc-cor-track|四分之一圆弧相关性与比例同心轨道图]] | L2 | ready | 主推默认 · 四分之一圆弧样本比例与相关性同心轨道图 |
+| [[templates/radial-arc-cor-track|四分之一圆弧相关性与比例同心轨道图]] | L2 | ready · 可用 | 主推默认 · 四分之一圆弧样本比例与相关性同心轨道图 |
 <!-- facts:end -->
 
 ## 适用场景
