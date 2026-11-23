@@ -1927,3 +1927,5 @@
 ## [2026-11-23 11:58 UTC] verify split-category-receptor-heatmap
 
 ## [2026-11-23 11:59 UTC] verify spectral-density-ridgeline
+
+## [2026-11-23 12:00 UTC] verify lodo-pr-prevalence-grid
