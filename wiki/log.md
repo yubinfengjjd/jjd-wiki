@@ -1925,3 +1925,5 @@
 ## [2026-11-23 11:57 UTC] verify cellchat-bubble-highlight-grid
 
 ## [2026-11-23 11:58 UTC] verify split-category-receptor-heatmap
+
+## [2026-11-23 11:59 UTC] verify spectral-density-ridgeline
