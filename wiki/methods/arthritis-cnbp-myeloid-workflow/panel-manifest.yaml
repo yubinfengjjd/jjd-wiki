@@ -609,35 +609,18 @@ panels:
   panel: 4C
   panel_letter: C
   evidence_tier: local_recompute
-  template_id: marker-bubble-dotplot
-  methods:
-  - cell-type-annotation
-  - gene-set-scoring
-  script_path: code/panels/fig04_c.py
-  input_tables:
-  - runs/step04_aucell_gsea_roc/synovium_myeloid_mhc_dotmatrix.csv
-  description: MHC class II gene expression DotPlot across 10 synovial myeloid subtypes.
-  note: 复用标志基因气泡点阵模板 marker-bubble-dotplot。
-  template_disposition: reuse_identical
-  disposition_note: 复用标志基因气泡点阵模板 marker-bubble-dotplot。
-- panel_key: fig04/D
-  figure: Fig. 4
-  figure_slug: fig04
-  panel: 4D
-  panel_letter: D
-  evidence_tier: local_recompute
-  template_id: spatial-feature-grid
+  template_id: raincloud-box-combo
   methods:
   - spatial-transcriptomics-microenvironment
-  script_path: code/panels/fig04_d.py
+  script_path: code/panels/fig04_c.py
   input_tables:
-  - runs/step08_spatial_spottedpy/GSM7146857_spatial_enriched.csv
-  - runs/step08_spatial_spottedpy/GSM7146858_spatial_enriched.csv
-  description: Spatial MHC class II pathway maps and CNBP+ macrophage vs Other myeloid
-    hotspot comparisons.
-  note: 复用空间转录组特征网格模板 spatial-feature-grid。
+  - runs/step08_spatial_spottedpy/all_slides_spottedpy_distances.csv
+  description: Horizontal half-violin comparison of SpottedPy distances from pathway
+    hotspots to CNBP+ macrophage hotspots vs coldspots (GSM7146857, GSM7146858; SDY2213
+    RA slides noted as excluded_external_cohort).
+  note: 复用半小提琴点距云雨组合模板 raincloud-box-combo。
   template_disposition: reuse_identical
-  disposition_note: 复用空间转录组特征网格模板 spatial-feature-grid。
+  disposition_note: 复用半小提琴点距云雨组合模板 raincloud-box-combo。
 - panel_key: fig05/A
   figure: Fig. 5
   figure_slug: fig05

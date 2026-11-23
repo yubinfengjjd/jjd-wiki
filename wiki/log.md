@@ -1901,3 +1901,5 @@
 ## [2026-11-23 09:26 UTC] acceptance check spatial-hotspot-ternary
 
 ## [2026-11-23 09:27 UTC] acceptance check radial-arc-cor-track
+
+## [2026-11-23 09:44 UTC] acceptance check arthritis-cnbp-myeloid-workflow

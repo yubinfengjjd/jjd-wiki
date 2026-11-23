@@ -366,7 +366,7 @@
 
 - [[methods/breast-cancer-stromal-tme-workflow|乳腺癌基质单细胞与空转微环境复刻流程]] — 文献《Integration of single-cell and spatial transcriptomics reveals stromal cell features in breast cancer》（Cai et al., npj Precision Oncology 2026）纯生信方法拆解与复刻组合流程（已剔除湿实验 Fig. 3F–H，含正文-附加材料映射、面板覆盖清单与双份代码存档）。
 - [[methods/melanoma-spatial-immunoediting-workflow|原发性黑色素瘤空间蛋白组与微区转录组免疫编辑复刻流程]] — 文献《The Spatial Landscape of Progression and Immunoediting in Primary Melanoma at Single-Cell Resolution》（Nirmal et al., Cancer Discovery 2022, PMC9167783）纯生信分析与 1:1 复刻组合流程（覆盖 Fig. 1–7 + Supp. Fig. S1–S7 共 14 张图 105 条原子面板记录；已剔除全部纯显微/H&E 图与 Fig. S4 及概念图 1A/7I/7J/S2A/S2B）。
-- [[methods/arthritis-cnbp-myeloid-workflow|泛关节炎外周血与滑膜单细胞-空转 CNBP+ 髓系细胞全流程]] — 文献《Single-cell and spatial profiling of peripheral blood and synovium unveils pro-arthritis CNBP+ myeloid cells》（Wang et al., JTM 2026, PMC13169754）全原生 R/Python 复刻流程，覆盖 Fig. 1–8 与 Supp. Fig. S1–S13 共 21 张计算图（146 个计算面板 + 21 个严格诚实排除面板，含 S14 概念图整图排除）。
+- [[methods/arthritis-cnbp-myeloid-workflow|泛关节炎外周血与滑膜单细胞-空转 CNBP+ 髓系细胞全流程]] — 文献《Single-cell and spatial profiling of peripheral blood and synovium unveils pro-arthritis CNBP+ myeloid cells》（Wang et al., JTM 2026, PMC13169754）全原生 R/Python 复刻流程，覆盖 Fig. 1–8 与 Supp. Fig. S1–S13 共 21 张计算图（145 个计算面板 + 21 个严格诚实排除面板，含 S14 概念图整图排除）。
 - [[methods/pdac-liver-metastasis-spatiotemporal-workflow|胰腺导管腺癌肝转移起始细胞（LMIC）时空多组学与 SEMA3A-NRP1 轴复刻流程]] — 文献《Integrative spatiotemporal transcriptomics identifies a liver metastasis-related initial cell population associated with the SEMA3A-NRP1 axis in pancreatic ductal adenocarcinoma》（Li et al., JTM 2026, PMC13508459）全原生 R/Python 25 套生信算法包实跑复刻流程（覆盖 Fig. 1–8 + Supp. Fig. S1–S8 共 16 张计算图；剔除概念图 1A/S6A/S6C 与湿实验/IHC 8A–E/8G 及整张 Fig. S9）。
 
 ### ready
