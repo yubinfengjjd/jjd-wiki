@@ -1973,3 +1973,5 @@
 ## [2026-11-23 12:38 UTC] acceptance check lodo-pr-prevalence-grid
 
 ## [2026-11-23 12:38 UTC] acceptance check permutation-null-hist-vline
+
+## [2026-11-23 12:39 UTC] acceptance check arthritis-cnbp-myeloid-workflow
