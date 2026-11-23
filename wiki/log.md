@@ -1879,3 +1879,5 @@
 ## [2026-11-23 09:17 UTC] acceptance check cell-type-annotation
 
 ## [2026-11-23 09:18 UTC] acceptance check differential-expression
+
+## [2026-11-23 09:19 UTC] acceptance check doublet-detection

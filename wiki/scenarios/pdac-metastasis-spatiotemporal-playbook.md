@@ -214,7 +214,7 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[methods/doublet-detection|双细胞检测]] | note | ready | Stage 1：scDblFinder 单细胞双细胞剔除与 ROGUE 聚簇纯度核验 |
+| [[methods/doublet-detection|双细胞检测]] | L2 | ready · 可用 | Stage 1：scDblFinder 单细胞双细胞剔除与 ROGUE 聚簇纯度核验 |
 | [[methods/batch-integration|单细胞批次整合]] | L2 | ready · 可用 | Stage 1：Harmony 原发/转移/正常多中心单细胞去批次整合 |
 | [[methods/genomic-epigenomic-landscape|基因组突变、CNV 与表观遗传图谱]] | L2 | ready · 可用 | Stage 1：infercnvpy TotalCNV + scMalignantFinder 恶性上皮判别 |
 | [[templates/nebulosa-kde-umap|深色背景 Nebulosa 核密度加权 UMAP 图]] | L2 | ready · 可用 | 主推默认 · 深色背景 Nebulosa 核密度加权 UMAP 图 |

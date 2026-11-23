@@ -175,7 +175,7 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[methods/doublet-detection|双细胞检测]] | note | ready | Stage 1：DoubletFinder 按样本 7.5% 同型校正双细胞剔除 |
+| [[methods/doublet-detection|双细胞检测]] | L2 | ready · 可用 | Stage 1：DoubletFinder 按样本 7.5% 同型校正双细胞剔除 |
 | [[methods/batch-integration|单细胞批次整合]] | L2 | ready · 可用 | Stage 1：Harmony 多队列外周血/滑膜整合与 LISI 评估 |
 | [[methods/cell-quality-control|单细胞质量控制]] | L2 | ready · 可用 | Stage 1：ROGUE 0.1–1.0 分辨率熵纯度筛选最优聚簇粒度 |
 | [[templates/cell-prop-radar|细胞亚群跨条件雷达图（Radar）]] | L2 | ready | 主推默认 · 跨关节炎病种细胞构成雷达图（ggradar） |
