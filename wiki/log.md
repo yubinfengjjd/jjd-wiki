@@ -1889,3 +1889,5 @@
 ## [2026-11-23 09:21 UTC] acceptance check spatial-transcriptomics-microenvironment
 
 ## [2026-11-23 09:22 UTC] acceptance check arthritis-cnbp-myeloid-workflow
+
+## [2026-11-23 09:23 UTC] acceptance check cell-prop-radar
