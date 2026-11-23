@@ -1947,3 +1947,5 @@
 ## [2026-11-23 12:14 UTC] verify cellchat-bubble-highlight-grid
 
 ## [2026-11-23 12:28 UTC] acceptance check kde-contour-cluster-umap
+
+## [2026-11-23 12:29 UTC] acceptance check condition-contour-density-umap
