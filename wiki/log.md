@@ -1897,3 +1897,5 @@
 ## [2026-11-23 09:24 UTC] acceptance check circos-tf-pathway-ring
 
 ## [2026-11-23 09:25 UTC] acceptance check cluster-similarity-phylo
+
+## [2026-11-23 09:26 UTC] acceptance check spatial-hotspot-ternary
