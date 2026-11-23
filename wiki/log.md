@@ -1877,3 +1877,5 @@
 ## [2026-11-23 09:16 UTC] acceptance check cell-proportion-composition
 
 ## [2026-11-23 09:17 UTC] acceptance check cell-type-annotation
+
+## [2026-11-23 09:18 UTC] acceptance check differential-expression
