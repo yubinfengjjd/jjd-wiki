@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-23T08:55:48.605381+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/circos-tf-pathway-ring/spec.json": "e74c6c1cae60da52bdf49cb846cd8b5735f3323e552cf2de7c7e0328f69243b0",
+    "templates/circos-tf-pathway-ring/code/render.R": "ead5a870d21e2228a3e3c50f4cc1cce8369d3706efaa1d659811f7b6790402bd",
+    "inline/edges#columns": "7bed313058f9e708f2dfab879441675918c0fb1325a20320fa2b8e4284a91e35",
+    "templates/circos-tf-pathway-ring/example/tf_target_ring.csv": "2a8e6208ef0ff50539eec04527363135a874498b4c233b1eb8cc7ae03fb9b9df"
+  },
+  "outputs": {
+    "png": "2a4f79025c22a3700b6ec5b21e88c5cb1f1a4776f3139a7fb8db0889510fb4b7",
+    "pdf": "1f8b2bd94653928f82884255f52145a97f4fcda45fc5528890b1df80bc552b56",
+    "svg": "8ea4b41676aa553f35354eb446377e786401c4401737621e3e46a1cec1b06acc"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
