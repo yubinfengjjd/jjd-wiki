@@ -1943,3 +1943,5 @@
 ## [2026-11-23 12:10 UTC] verify spatial-he-coexpr-raincloud-card
 
 ## [2026-11-23 12:11 UTC] verify lodo-pr-prevalence-grid
+
+## [2026-11-23 12:14 UTC] verify cellchat-bubble-highlight-grid
