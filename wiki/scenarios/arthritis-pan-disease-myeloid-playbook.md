@@ -216,7 +216,7 @@ steps:
 | [[templates/lodo-pr-prevalence-grid|跨队列 LODO 精准-召回曲线（PR Curve）+ 阳性率基线图]] | L2 | ready | 主推默认 · 跨队列 LODO Precision-Recall 曲线+阳性率基线图 |
 | [[templates/spottedpy-distance-halfviolin|SpottedPy 空间热点与冷点双向半小提琴距离对比图]] | L2 | ready · 可用 | 主推默认 · SpottedPy 空间热点与冷点双向半小提琴距离对比图 |
 | [[templates/cellchat-signaling-role-scatter|CellChat 信号通路发送-接收强度二维角色散点图]] | L2 | ready · 可用 | 主推默认 · CellChat 信号通路发送-接收强度二维角色散点图 |
-| [[templates/split-category-receptor-heatmap|ggh4x 彩色功能分类顶条+白缝分块受体热图]] | L2 | ready | 主推默认 · ggh4x 彩色功能分类顶条+白缝分块受体热图 |
+| [[templates/split-category-receptor-heatmap|ggh4x 彩色功能分类顶条+白缝分块受体热图]] | L2 | ready · 可用 | 主推默认 · ggh4x 彩色功能分类顶条+白缝分块受体热图 |
 | [[templates/permutation-null-hist-vline|1,000 次空间标签置换零分布直方图+观测值红虚线]] | L2 | ready | 主推默认 · 1,000 次空间标签置换零分布直方图+观测值红虚线 |
 <!-- facts:end -->
 

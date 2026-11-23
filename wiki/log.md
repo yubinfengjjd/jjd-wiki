@@ -1965,3 +1965,5 @@
 ## [2026-11-23 12:34 UTC] acceptance check cellchat-signaling-role-scatter
 
 ## [2026-11-23 12:35 UTC] acceptance check cellchat-bubble-highlight-grid
+
+## [2026-11-23 12:36 UTC] acceptance check split-category-receptor-heatmap
