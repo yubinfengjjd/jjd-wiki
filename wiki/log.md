@@ -1937,3 +1937,5 @@
 ## [2026-11-23 12:07 UTC] verify cellchat-bubble-highlight-grid
 
 ## [2026-11-23 12:08 UTC] verify spectral-density-ridgeline
+
+## [2026-11-23 12:09 UTC] verify permutation-null-hist-vline
