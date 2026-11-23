@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-23T11:53:56.382746+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/spottedpy-distance-halfviolin/spec.json": "93d11f536ba04d4d830405bc69ca701699eb9fada82fef429cd40d9b598bbc50",
+    "templates/spottedpy-distance-halfviolin/code/render.R": "a1e7d70d50b2e05b4f007e61f0d9a59985b5f8d60d46094a9af4156a56cfa419",
+    "inline/distances#columns": "51dc9eff77dca4e4bb56bedffa2ec9df2305c409902e000388437ba25bf4c67c",
+    "templates/spottedpy-distance-halfviolin/example/spottedpy_hotspot_distances.csv": "814cb39196b9bcb5761a2318c3ff5f3605e6187eeeeb47bde24b226536a6830f"
+  },
+  "outputs": {
+    "png": "ac76e94eb9689a1ebe94cca9c082964c758d13b0596bce4edb0add4f99171aa4",
+    "pdf": "626093c71a56ff34c53750c5a8757bd00d5ad509e33543fe47bf4ca4c56d7a43",
+    "svg": "3098ba44a7de3e0a0ee253f5e03795c5ce66d1e0ada292803511a227234d71ba"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

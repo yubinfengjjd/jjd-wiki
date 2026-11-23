@@ -1915,3 +1915,5 @@
 ## [2026-11-23 11:52 UTC] verify tf-activity-corr-combo
 
 ## [2026-11-23 11:53 UTC] verify mosaic-marginal-corr-grid
+
+## [2026-11-23 11:54 UTC] verify spottedpy-distance-halfviolin
