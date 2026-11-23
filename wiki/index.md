@@ -182,12 +182,6 @@
 
 ### draft
 
-- [[templates/circos-tf-pathway-ring|半圆双环转录因子-靶基因-通路关联图]]
-- [[templates/radial-arc-cor-track|四分之一圆弧相关性与比例同心轨道图]]
-- [[templates/multicluster-deg-manhattan|多亚群差异基因曼哈顿散点图（jjVolcano风格）]]
-- [[templates/cluster-similarity-phylo|无根层级细胞亚群相似度系统发育树]]
-- [[templates/spatial-hotspot-ternary|空间热点重心三元坐标图（SpottedPy Ternary）]]
-- [[templates/cell-prop-radar|细胞亚群跨条件雷达图（Radar）]]
 
 ### ready
 
@@ -244,6 +238,7 @@
 - [[templates/scp-group-dot-heatmap|分组表达点阵热图]]
 - [[templates/scp-count-bar|分组计数柱图]]
 - [[templates/pathway-zscore-heatmap|功能基因与通路Zscore热图]]
+- [[templates/circos-tf-pathway-ring|半圆双环转录因子-靶基因-通路关联图]]
 - [[templates/half-violin-decile-shift|半小提琴与分位数偏移哑铃图]]
 - [[templates/fy-boxviolin|半小提琴箱线散点组合图]]
 - [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（标准版）]]
@@ -254,11 +249,13 @@
 - [[templates/split-condition-umap|双条件并排分面亚群 UMAP]]
 - [[templates/raincloud-box-combo|叠层核密度-地毯须线-水平箱线组合图（Raincloud Combo）]]
 - [[templates/fy-fancybar|含亚组的多组均值柱图与比较]]
+- [[templates/radial-arc-cor-track|四分之一圆弧相关性与比例同心轨道图]]
 - [[templates/fy-immune-gene|基因与免疫浸润相关性图]]
 - [[templates/stromal-hull-umap|基质亚群功能包络UMAP]]
 - [[templates/kegg-cluster-bubble|多亚群KEGG通路气泡矩阵]]
 - [[templates/metabolism-lollipop-dotplot|多亚群代谢通路棒棒糖图]]
 - [[templates/cluster-marker-positivity-bars|多亚群多标志物水平阳性率条形矩阵]]
+- [[templates/multicluster-deg-manhattan|多亚群差异基因曼哈顿散点图（jjVolcano风格）]]
 - [[templates/stage-distance-boxen-grid|多分期对数坐标水平 Boxen 空间距离图]]
 - [[templates/fy-multipanelroc|多变量 Logistic 模型训练/测试 ROC]]
 - [[templates/fy-corrgram|多变量相关矩阵散点热图]]
@@ -286,6 +283,7 @@
 - [[templates/pseudotime-branch-curves|拟时序多分支基因曲线网格]]
 - [[templates/fy-oncoprintv2|按通路分组的突变瀑布图]]
 - [[templates/ordered-module-track-curve|排序样本共表达模块曲线与分期色带图]]
+- [[templates/cluster-similarity-phylo|无根层级细胞亚群相似度系统发育树]]
 - [[templates/monochrome-deseq-volcano|极简棕褐单色差异表达火山图]]
 - [[templates/coexpr-hub-radial-network|枢纽基因共表达放射网络图]]
 - [[templates/fy-heatmap|样本相关聚类热图]]
@@ -299,6 +297,7 @@
 - [[templates/fy-linkcor|相关热图与连线蝴蝶图]]
 - [[templates/nmf-niche-dotbar-combo|空间 NMF 微生态因子点阵与通路富集联动图]]
 - [[templates/spatial-cell-highlight-grid|空间单细胞坐标表型高亮散点分面网格]]
+- [[templates/spatial-hotspot-ternary|空间热点重心三元坐标图（SpottedPy Ternary）]]
 - [[templates/spatial-expression-contour|空间蛋白表达等高线地形图]]
 - [[templates/spatial-feature-grid|空间转录组特征分布网格]]
 - [[templates/spatial-cooccurrence-matrix|空间邻域置换检验离散三态共现矩阵]]
@@ -306,6 +305,7 @@
 - [[templates/resampling-metric-box|箱线、散点与均值]]
 - [[templates/fy-boxdensity|箱线图叠加密度分布图]]
 - [[templates/tissue-ratio-prop-combo|组织构成与样本比例组合图]]
+- [[templates/cell-prop-radar|细胞亚群跨条件雷达图（Radar）]]
 - [[templates/cell-prop-flow-bar|细胞比例堆叠流带图]]
 - [[templates/scp-cell-cor-heatmap|细胞相似度热图]]
 - [[templates/marker-bubble-dotplot|细胞类型 × 基因气泡点图]]

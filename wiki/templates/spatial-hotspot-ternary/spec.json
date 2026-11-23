@@ -1,6 +1,41 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "ternary_coords": {
+      "interface": "",
+      "filename": "spottedpy_ternary.csv",
+      "description": "SpottedPy 三元质心比例坐标表（signature, pct_cnbp_hot, pct_cnbp_cold, pct_myeloid_hot）",
+      "required": true,
+      "columns": {
+        "signature": {
+          "type": "str",
+          "description": "空间功能通路或免疫特征名",
+          "required": true
+        },
+        "pct_cnbp_hot": {
+          "type": "float",
+          "description": "顶角 A（目标热点）重心权重",
+          "required": true
+        },
+        "pct_cnbp_cold": {
+          "type": "float",
+          "description": "左底角 B（目标冷点）重心权重",
+          "required": true
+        },
+        "pct_myeloid_hot": {
+          "type": "float",
+          "description": "右底角 C（对照热点）重心权重",
+          "required": true
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "SpottedPy Spatial Hotspot Proximity Ternary Plot",
+    "width_in": 6.0,
+    "height_in": 5.4,
+    "dpi": 300
+  },
+  "parameters": {}
 }

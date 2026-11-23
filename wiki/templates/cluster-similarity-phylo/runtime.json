@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "cluster-similarity-phylo",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R",
+    "spec.json"
+  ],
+  "required_packages": {
+    "R": [
+      "ape",
+      "ggplot2",
+      "ggrepel",
+      "readr",
+      "jsonlite"
+    ]
+  }
+}

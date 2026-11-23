@@ -1,6 +1,41 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "sample_props": {
+      "interface": "",
+      "filename": "sample_proportion_corr.csv",
+      "description": "样本级双细胞亚群比例对照表（orig.ident, condition, cnbp_prop, cd56pos_prop）",
+      "required": true,
+      "columns": {
+        "orig.ident": {
+          "type": "str",
+          "description": "供体或样本编号",
+          "required": true
+        },
+        "condition": {
+          "type": "str",
+          "description": "疾病分组",
+          "required": true
+        },
+        "cnbp_prop": {
+          "type": "float",
+          "description": "目标髓系亚群比例",
+          "required": true
+        },
+        "cd56pos_prop": {
+          "type": "float",
+          "description": "配对淋巴/NK 亚群比例",
+          "required": true
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "Sample-Level CNBP+ Macrophage Proportion Radial Arc Track",
+    "width_in": 6.2,
+    "height_in": 5.4,
+    "dpi": 300
+  },
+  "parameters": {}
 }

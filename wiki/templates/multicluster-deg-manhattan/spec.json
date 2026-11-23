@@ -1,6 +1,42 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "deg_table": {
+      "interface": "",
+      "filename": "multicluster_deg.csv",
+      "description": "多细胞亚群差异表达基因表（cluster, gene, avg_log2FC, p_val_adj）",
+      "required": true,
+      "columns": {
+        "cluster": {
+          "type": "str",
+          "description": "细胞亚群名称",
+          "required": true
+        },
+        "gene": {
+          "type": "str",
+          "description": "基因符号",
+          "required": true
+        },
+        "avg_log2FC": {
+          "type": "float",
+          "description": "平均 log2 倍数变化",
+          "required": true
+        },
+        "p_val_adj": {
+          "type": "float",
+          "description": "校正后 P 值",
+          "required": false
+        }
+      }
+    }
+  },
+  "style": {
+    "title": "Synovium Major Lineage Markers (Multi-Cluster DEG)",
+    "top_n": 5,
+    "width_in": 7.0,
+    "height_in": 4.8,
+    "dpi": 300
+  },
+  "parameters": {}
 }

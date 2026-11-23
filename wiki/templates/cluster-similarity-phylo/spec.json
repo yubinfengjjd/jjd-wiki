@@ -1,6 +1,20 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "dist_matrix": {
+      "interface": "",
+      "filename": "similarity_dist_matrix.csv",
+      "description": "细胞亚群间转录组距离对称矩阵（首列为亚群名）",
+      "required": true,
+      "columns": {}
+    }
+  },
+  "style": {
+    "title": "Synovial Myeloid Subtype Transcriptomic Similarity Tree",
+    "width_in": 6.2,
+    "height_in": 5.2,
+    "dpi": 300
+  },
+  "parameters": {}
 }
