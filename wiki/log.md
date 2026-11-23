@@ -1981,3 +1981,5 @@
 ## [2026-11-23 12:41 UTC] acceptance check cell-proportion-composition
 
 ## [2026-11-23 12:42 UTC] acceptance check gene-set-scoring
+
+## [2026-11-23 12:42 UTC] acceptance check spatial-transcriptomics-microenvironment
