@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-23T08:56:42.350443+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/spatial-hotspot-ternary/spec.json": "ca28add2a78da072718c097d7421f42a8fb80ad22cc133a5956eb01a82a5780a",
+    "templates/spatial-hotspot-ternary/code/render.R": "83e9bab916be04677e739e7313d124e6a5b1658f8ba08a255ebb39b9e4b35e48",
+    "inline/ternary_coords#columns": "628aba96f8850f1833f173b4d5c95735bc0e595d092fe762c7cc77073e4e6306",
+    "templates/spatial-hotspot-ternary/example/spottedpy_ternary.csv": "ae5f45953efdadbcfb14fdc0a43aa4c139a4b8ffc4b3487f18389a18850f3ac3"
+  },
+  "outputs": {
+    "png": "d189c7f5a26cbd14ba8fe6559d0ab40251d62a4f44ef3df8b7514d9a0c8c2534",
+    "pdf": "41102f6c2c422a0a69a58547a20f59bd4b6b9cdba520d6a2f068b1e6ca8fb70a",
+    "svg": "68c88e163e2ad78fd1c2398f367f1cc88fcee267c1a6902ba74aa69ef01cd251"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
