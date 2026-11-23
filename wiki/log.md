@@ -1921,3 +1921,5 @@
 ## [2026-11-23 11:55 UTC] verify spatial-he-coexpr-raincloud-card
 
 ## [2026-11-23 11:56 UTC] verify cellchat-signaling-role-scatter
+
+## [2026-11-23 11:57 UTC] verify cellchat-bubble-highlight-grid
