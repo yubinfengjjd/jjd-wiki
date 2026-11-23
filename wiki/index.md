@@ -182,6 +182,7 @@
 
 ### draft
 
+- [[templates/multicluster-deg-manhattan|多亚群差异基因曼哈顿散点图（jjVolcano风格）]]
 - [[templates/cell-prop-radar|细胞亚群跨条件雷达图（Radar）]]
 
 ### ready
