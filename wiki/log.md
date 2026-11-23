@@ -1869,3 +1869,5 @@
 ## [2026-11-23 08:56 UTC] verify cluster-similarity-phylo
 
 ## [2026-11-23 08:57 UTC] verify spatial-hotspot-ternary
+
+## [2026-11-23 08:57 UTC] verify radial-arc-cor-track
