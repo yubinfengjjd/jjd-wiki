@@ -1855,3 +1855,5 @@
 ## [2026-11-23 08:50 UTC] scaffold native template circos-tf-pathway-ring
 
 ## [2026-11-23 08:50 UTC] scaffold native template cluster-similarity-phylo
+
+## [2026-11-23 08:51 UTC] scaffold native template spatial-hotspot-ternary
