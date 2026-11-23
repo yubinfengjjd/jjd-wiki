@@ -1977,3 +1977,5 @@
 ## [2026-11-23 12:39 UTC] acceptance check arthritis-cnbp-myeloid-workflow
 
 ## [2026-11-23 12:40 UTC] acceptance check dimensionality-reduction
+
+## [2026-11-23 12:41 UTC] acceptance check cell-proportion-composition
