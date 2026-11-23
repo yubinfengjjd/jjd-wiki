@@ -1985,3 +1985,5 @@
 ## [2026-11-23 12:42 UTC] acceptance check spatial-transcriptomics-microenvironment
 
 ## [2026-11-23 12:43 UTC] acceptance check cell-cell-communication
+
+## [2026-11-23 12:44 UTC] acceptance check cell-type-annotation
