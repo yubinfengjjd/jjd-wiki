@@ -180,7 +180,7 @@ steps:
 | [[methods/cell-quality-control|单细胞质量控制]] | L2 | ready · 可用 | Stage 1：ROGUE 0.1–1.0 分辨率熵纯度筛选最优聚簇粒度 |
 | [[templates/cell-prop-radar|细胞亚群跨条件雷达图（Radar）]] | L2 | ready | 主推默认 · 跨关节炎病种细胞构成雷达图（ggradar） |
 | [[templates/multicluster-deg-manhattan|多亚群差异基因曼哈顿散点图（jjVolcano风格）]] | L2 | ready | 主推默认 · 多亚群差异基因曼哈顿散点图（jjVolcano风格） |
-| [[methods/cell-type-annotation|细胞类型注释]] | note | ready | Stage 2：PB 单核与滑膜巨噬细胞精细注释及无根相似度树 |
+| [[methods/cell-type-annotation|细胞类型注释]] | L2 | ready · 可用 | Stage 2：PB 单核与滑膜巨噬细胞精细注释及无根相似度树 |
 | [[templates/cluster-similarity-phylo|无根层级细胞亚群相似度系统发育树]] | L2 | ready | 主推默认 · 无根层级细胞亚群相似度系统发育树（ape） |
 | [[methods/gene-set-enrichment|基因集富集分析]] | note | ready | Stage 2：clusterProfiler::GSEA + GseaVis::gseaNb 炎症富集与 5 队列 UpSetR |
 | [[methods/gene-set-scoring|基因集与通路签名打分]] | note | ready | Stage 3：AUCell 跨组织特征投射、DoRothEA/VIPER MYC 调控子与糖酵解重编程 |
