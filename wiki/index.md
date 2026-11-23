@@ -14,6 +14,7 @@
 - [[scenarios/spatial-proteomics-immunoediting-playbook|多通道空间蛋白组 × mROI 空间转录组肿瘤免疫编辑分支树（Playbook）]] — 面向「多通道单细胞空间蛋白组（CyCIF / CODEX / IMC）+ 定向微区空间转录组（PickSeq / GeoMx mROI）+ TCGA 临床队列」的肿瘤免疫编辑与空间进展分析分支树（6 阶段 DAG 子树），支持空间邻域主题建模、肿瘤边界梯度、空间滞后与多基因共表达/预后验证。
 - [[scenarios/differential-enrichment|差异表达与富集分析]] — 两组或多组的差异基因展示（火山图）与通路层面的结果（GSEA、GSVA、富集气泡/柱图）。
 - [[scenarios/model-explanation|模型解释与特征重要性]] — 机器学习模型的特征重要性与 SHAP 解释图，以及特征筛选。
+- [[scenarios/arthritis-pan-disease-myeloid-playbook|泛关节炎外周血-滑膜跨组织单细胞与空间髓系免疫互作分支树（Playbook）]] — 面向「外周血 + 靶器官（滑膜）配对多病种 scRNA-seq + Visium 空间热点（SpottedPy）+ 糖酵解代谢轨迹 + 多中心 Bulk 临床回归 + NK-巨噬细胞-T 通讯」的自身免疫关节炎 6 阶段分支树（Playbook）。
 - [[scenarios/geneset-theme-playbook|特定修饰与主题基因集挖掘决策树（Playbook）]] — 面向乳酸化、泛素化/乙酰化等 PTM 修饰、铁死亡及代谢主题基因集的专病挖掘决策树：从基因集定义、多算法打分到单细胞高活亚群深挖与 Bulk 分子分型闭环。
 - [[scenarios/correlation|相关性分析]] — 变量两两相关、基因与免疫浸润/通路的相关，以及相关结果的热图、连线、散点展示。
 - [[scenarios/composition-flow|组成与流向]] — 分类变量的构成比例、层级之间的流向与分型对应关系。
@@ -365,6 +366,7 @@
 
 - [[methods/breast-cancer-stromal-tme-workflow|乳腺癌基质单细胞与空转微环境复刻流程]] — 文献《Integration of single-cell and spatial transcriptomics reveals stromal cell features in breast cancer》（Cai et al., npj Precision Oncology 2026）纯生信方法拆解与复刻组合流程（已剔除湿实验 Fig. 3F–H，含正文-附加材料映射、面板覆盖清单与双份代码存档）。
 - [[methods/melanoma-spatial-immunoediting-workflow|原发性黑色素瘤空间蛋白组与微区转录组免疫编辑复刻流程]] — 文献《The Spatial Landscape of Progression and Immunoediting in Primary Melanoma at Single-Cell Resolution》（Nirmal et al., Cancer Discovery 2022, PMC9167783）纯生信分析与 1:1 复刻组合流程（覆盖 Fig. 1–7 + Supp. Fig. S1–S7 共 14 张图 105 条原子面板记录；已剔除全部纯显微/H&E 图与 Fig. S4 及概念图 1A/7I/7J/S2A/S2B）。
+- [[methods/arthritis-cnbp-myeloid-workflow|泛关节炎外周血与滑膜单细胞-空转 CNBP+ 髓系细胞全流程]] — 文献《Single-cell and spatial profiling of peripheral blood and synovium unveils pro-arthritis CNBP+ myeloid cells》（Wang et al., JTM 2026, PMC13169754）全原生 R/Python 复刻流程，覆盖 Fig. 1–8 与 Supp. Fig. S1–S13 共 21 张计算图（146 个计算面板 + 21 个严格诚实排除面板，含 S14 概念图整图排除）。
 - [[methods/pdac-liver-metastasis-spatiotemporal-workflow|胰腺导管腺癌肝转移起始细胞（LMIC）时空多组学与 SEMA3A-NRP1 轴复刻流程]] — 文献《Integrative spatiotemporal transcriptomics identifies a liver metastasis-related initial cell population associated with the SEMA3A-NRP1 axis in pancreatic ductal adenocarcinoma》（Li et al., JTM 2026, PMC13508459）全原生 R/Python 25 套生信算法包实跑复刻流程（覆盖 Fig. 1–8 + Supp. Fig. S1–S8 共 16 张计算图；剔除概念图 1A/S6A/S6C 与湿实验/IHC 8A–E/8G 及整张 Fig. S9）。
 
 ### ready
@@ -513,6 +515,7 @@
 - [[projects/2026-cai-stromal-tme|乳腺癌基质微环境单细胞与空转联合解析（Cai et al., 2026）]] — Cai et al. (npj Precision Oncology, 2026) 乳腺癌基质单细胞 + Visium 空转 + Bulk 队列 6 阶段走线实录：从多队列基质图谱注释、Ro/e 与 Cox 预后筛选到 ABCA8+ lpFib 免疫排斥与 CCL19+ iFib / PGF+ TipEC 空间通讯验证（已剔除 Fig. 3F–H 湿实验）。
 - [[projects/2022-nirmal-melanoma-spatial|原发性黑色素瘤空间进展与免疫编辑多组学解析（Nirmal et al., 2022）]] — Nirmal et al. (Cancer Discovery, 2022, PMC9167783) 原发性黑色素瘤 CyCIF 空间蛋白组 + PickSeq/GeoMx mROI 转录组 + TCGA-SKCM 5 阶段步进走线实录：从 CyCIF 单细胞门控演进图谱、20 μm RCN 空间邻域、边界 PDL1–PD1 免疫互作、空间滞后 TCC 异质性到 S100B 枢纽网络与预后验证（已剔除全部显微图像与 Fig. S4）。
 - [[projects/2026-asthma-lactylation-scrna|哮喘气道上皮与巨噬细胞乳酸化单细胞挖掘]] — 哮喘气道单细胞数据集的乳酸化基因集多算法打分、巨噬细胞高活亚群筛选、拟时序轨迹与细胞通讯验证记录。
+- [[projects/2026-wang-arthritis-cnbp|泛关节炎外周血与滑膜 CNBP+ 髓系细胞及 NK-巨噬细胞-T 互作解析（Wang et al., 2026）]] — Wang et al. (Journal of Translational Medicine, 2026, PMC13169754) 泛关节炎外周血与滑膜单细胞-空间多组学 6 阶段复刻步进实录：全流程实跑 DoubletFinder/Harmony/ROGUE/AUCell/GseaVis/DoRothEA/CytoTRACE2/Slingshot/CellChat/RCTD/SpottedPy/GSVA，沉淀 3 套新建已验证方法实现、6 套新建顶刊绘图模板及 21 张 1:1 视觉对照画廊。
 - [[projects/2026-uc-ptm-multiomics|溃疡性结肠炎 20 种翻译后修饰（PTM）多组学挖掘]] — 溃疡性结肠炎（UC）单细胞与 Bulk 队列联合的 20 种 PTM 修饰基因集筛选、101 种机器学习诊断建模与 SHAP 可解释性记录。
 - [[projects/2026-li-pdac-lmic|胰腺导管腺癌肝转移起始细胞（LMIC）与 SEMA3A-NRP1 轴时空多组学解析（Li et al., 2026）]] — Li et al. (Journal of Translational Medicine, 2026, PMC13508459) 胰腺导管腺癌肝转移时空多组学 5 阶段步进走线实录：全流程实跑 25 套原生 R/Python 生信算法包，从 GSE197177 恶性上皮图谱、TSPAN1_MC2/LMIC 转移起始群体、GSM8452857/GSM7498817 Visium 空间生态位、CAF–LMIC SEMA3A–NRP1 通讯轴、YY1 与 scFEA 代谢重编程到 beyondcell 单细胞药敏重定位。
 - [[projects/_template|课题步进记录卡模板]] — 新建科研课题的极简 3 行式步进追踪卡模板，记录每一步所用模版、观察现象与触发的下一步决策方向。

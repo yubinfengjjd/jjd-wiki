@@ -37,7 +37,9 @@ favorite: false
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[methods/gene-set-scoring|基因集与通路签名打分]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实 PB CNBP+ TF 靶基因表 verify-template 验证。
+    - 依据：DoRothEA/VIPER 或 SCENIC 推断的转录因子-靶基因-通路调控关系可绘制为默认（default）半圆双环关联图；模板不执行调控子推断。；前提：已筛选核心转录因子及其高置信靶基因与调控方向（mor）。；适配：导出 tf_target_ring.csv（tf, target, mor, pathway）。
+    - 关系证据：methods/gene-set-scoring.md#输出；templates/circos-tf-pathway-ring/spec.json；运行证据：templates/circos-tf-pathway-ring/verify/figure.png
 <!-- facts:end -->
 
 ## 适用

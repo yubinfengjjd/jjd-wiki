@@ -37,7 +37,9 @@ favorite: false
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实 PB 比例表 verify-template 验证。
+    - 依据：多疾病条件下的细胞大类/亚群构成比例可绘制为默认（default）跨条件雷达图；模板不计算比例或卡方检验。；前提：每个疾病条件在各细胞谱系上的比例归一化一致（0-1）。；适配：导出 cell_prop_radar.csv（condition, major_lineage, prop）。
+    - 关系证据：methods/cell-proportion-composition.md#输出；templates/cell-prop-radar/spec.json；运行证据：templates/cell-prop-radar/verify/figure.png
 <!-- facts:end -->
 
 ## 适用

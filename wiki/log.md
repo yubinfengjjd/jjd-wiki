@@ -1871,3 +1871,5 @@
 ## [2026-11-23 08:57 UTC] verify spatial-hotspot-ternary
 
 ## [2026-11-23 08:57 UTC] verify radial-arc-cor-track
+
+## [2026-11-23 09:12 UTC] map method for cell-prop-radar

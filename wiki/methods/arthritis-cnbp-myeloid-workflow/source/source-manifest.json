@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "paper_id": "pmc13169754",
+  "doi": "10.1186/s12967-026-08075-4",
+  "pmcid": "PMC13169754",
+  "license": "LicenseRef-Author-Repo-Unlicensed",
+  "upstream_repos": [
+    {
+      "name": "arthritis",
+      "url": "https://github.com/hmudd33-lab/arthritis",
+      "commit": "0e21d2fe58f88b5ae621e9d0b1495c266b5e7148",
+      "license": "LicenseRef-Author-Repo-Unlicensed",
+      "archived_files": [
+        "source/###Cell2location.r",
+        "source/###PB TNK.r",
+        "source/###PB myeloid.r",
+        "source/###SpottedPy.py",
+        "source/###processing.r",
+        "source/###synovium TNK.r",
+        "source/###synovium myeloid.r"
+      ]
+    }
+  ]
+}

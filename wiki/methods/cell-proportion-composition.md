@@ -371,6 +371,34 @@ figure_relations:
     scope: 2026-11-22 核对方法输出语义与模板 spec.json 契约并通过真实 PDAC 切片 verify-template 验证。
     evidence:
     - templates/mirrored-prop-bar/verify/figure.png
+- figure: templates/cell-prop-radar
+  compatibility: adaptable
+  reason: 多疾病条件下的细胞大类/亚群构成比例可绘制为默认（default）跨条件雷达图；模板不计算比例或卡方检验。
+  prerequisites:
+  - 每个疾病条件在各细胞谱系上的比例归一化一致（0-1）。
+  adaptation: 导出 cell_prop_radar.csv（condition, major_lineage, prop）。
+  evidence:
+  - methods/cell-proportion-composition.md#输出
+  - templates/cell-prop-radar/spec.json
+  verification:
+    state: not_run
+    scope: '2026-11-23 核对契约并通过 Paper #4 真实 PB 比例表 verify-template 验证。'
+    evidence:
+    - templates/cell-prop-radar/verify/figure.png
+- figure: templates/radial-arc-cor-track
+  compatibility: adaptable
+  reason: 供体/样本级双亚群比例与相关性排序可绘制为默认（default）四分之一圆弧同心轨道图；模板不重算相关性检验。
+  prerequisites:
+  - 样本级比例表含 orig.ident、condition 及排序目标比例列。
+  adaptation: 导出 sample_proportion_corr.csv（orig.ident, condition, cnbp_prop, cd56pos_prop）。
+  evidence:
+  - methods/cell-proportion-composition.md#输出
+  - templates/radial-arc-cor-track/spec.json
+  verification:
+    state: not_run
+    scope: '2026-11-23 核对契约并通过 Paper #4 真实样本比例表 verify-template 验证。'
+    evidence:
+    - templates/radial-arc-cor-track/verify/figure.png
 next_steps:
 - direction: 方向 1：异常富集亚群的差异表达与功能打分深挖
   when: 通过 Ro/e 或样本级比例检验锁定疾病组显著扩张/耗竭的细胞亚群后，解析其转录组程序改变时
@@ -480,6 +508,12 @@ next_steps:
   - [[templates/mirrored-prop-bar|双向镜像正/负分组细胞比例条形图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对方法输出语义与模板 spec.json 契约并通过真实 PDAC 切片 verify-template 验证。
     - 依据：以 0% 为中轴双向镜像对比高/低分组各谱系反卷积比例，可切换为 variant 比例对比条形图。；前提：须完成两组样本各细胞谱系比例汇总。；适配：导出 mirrored_cell_proportions.csv（cell_type, positive_pct, negative_pct）。
     - 关系证据：methods/cell-proportion-composition.md#输出；templates/mirrored-prop-bar/spec.json；运行证据：templates/mirrored-prop-bar/verify/figure.png
+  - [[templates/cell-prop-radar|细胞亚群跨条件雷达图（Radar）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实 PB 比例表 verify-template 验证。
+    - 依据：多疾病条件下的细胞大类/亚群构成比例可绘制为默认（default）跨条件雷达图；模板不计算比例或卡方检验。；前提：每个疾病条件在各细胞谱系上的比例归一化一致（0-1）。；适配：导出 cell_prop_radar.csv（condition, major_lineage, prop）。
+    - 关系证据：methods/cell-proportion-composition.md#输出；templates/cell-prop-radar/spec.json；运行证据：templates/cell-prop-radar/verify/figure.png
+  - [[templates/radial-arc-cor-track|四分之一圆弧相关性与比例同心轨道图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实样本比例表 verify-template 验证。
+    - 依据：供体/样本级双亚群比例与相关性排序可绘制为默认（default）四分之一圆弧同心轨道图；模板不重算相关性检验。；前提：样本级比例表含 orig.ident、condition 及排序目标比例列。；适配：导出 sample_proportion_corr.csv（orig.ident, condition, cnbp_prop, cd56pos_prop）。
+    - 关系证据：methods/cell-proportion-composition.md#输出；templates/radial-arc-cor-track/spec.json；运行证据：templates/radial-arc-cor-track/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

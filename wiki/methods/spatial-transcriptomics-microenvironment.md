@@ -309,6 +309,21 @@ figure_relations:
     state: not_run
     scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     evidence: []
+- figure: templates/spatial-hotspot-ternary
+  compatibility: adaptable
+  reason: SpottedPy Getis-Ord Gi* 计算的功能特征热点到三大空间锚点域的重心权重可绘制为默认（default）三元坐标图；模板不执行空间热点检验。
+  prerequisites:
+  - 三列重心权重非负且总和归一化为 1。
+  adaptation: 导出 spottedpy_ternary.csv（signature, pct_cnbp_hot, pct_cnbp_cold, pct_myeloid_hot）。
+  evidence:
+  - methods/spatial-transcriptomics-microenvironment.md#输出
+  - templates/spatial-hotspot-ternary/spec.json
+  verification:
+    state: not_run
+    scope: '2026-11-23 核对契约并通过 Paper #4 真实 GSM7146857 SpottedPy 三元表 verify-template
+      验证。'
+    evidence:
+    - templates/spatial-hotspot-ternary/verify/figure.png
 next_steps:
 - direction: 方向 1：空间邻域细胞通讯与信号互作轴解析
   when: 在识别空间生态位与主要细胞/微环境共定位区域后，推断邻近细胞群体的配受体互作时
@@ -386,6 +401,9 @@ next_steps:
   - [[templates/spatial-cooccurrence-matrix|空间邻域置换检验离散三态共现矩阵]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：空间滞后簇（TCC1-10）与邻近免疫/基质细胞的 1,000 次空间置换检验结果可绘制为共现/排斥/非显著离散三态矩阵。；前提：置换检验双侧显著性（P < 0.05）及 Z 分数方向须在上游汇总为 Co-occurrence / Avoidance / Non-Sig。；适配：导出 spatial_cooccurrence_states.csv（TCC, neighbour, sig_state）。
     - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/spatial-cooccurrence-matrix/spec.json；运行证据：无
+  - [[templates/spatial-hotspot-ternary|空间热点重心三元坐标图（SpottedPy Ternary）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实 GSM7146857 SpottedPy 三元表 verify-template 验证。
+    - 依据：SpottedPy Getis-Ord Gi* 计算的功能特征热点到三大空间锚点域的重心权重可绘制为默认（default）三元坐标图；模板不执行空间热点检验。；前提：三列重心权重非负且总和归一化为 1。；适配：导出 spottedpy_ternary.csv（signature, pct_cnbp_hot, pct_cnbp_cold, pct_myeloid_hot）。
+    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/spatial-hotspot-ternary/spec.json；运行证据：templates/spatial-hotspot-ternary/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

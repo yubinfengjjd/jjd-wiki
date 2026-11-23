@@ -37,7 +37,9 @@ favorite: false
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实 GSM7146857 SpottedPy 三元表 verify-template 验证。
+    - 依据：SpottedPy Getis-Ord Gi* 计算的功能特征热点到三大空间锚点域的重心权重可绘制为默认（default）三元坐标图；模板不执行空间热点检验。；前提：三列重心权重非负且总和归一化为 1。；适配：导出 spottedpy_ternary.csv（signature, pct_cnbp_hot, pct_cnbp_cold, pct_myeloid_hot）。
+    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/spatial-hotspot-ternary/spec.json；运行证据：templates/spatial-hotspot-ternary/verify/figure.png
 <!-- facts:end -->
 
 ## 适用

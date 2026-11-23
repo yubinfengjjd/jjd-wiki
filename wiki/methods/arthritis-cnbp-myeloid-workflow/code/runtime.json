@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "workflow",
+  "id": "arthritis-cnbp-myeloid-workflow",
+  "languages": [
+    "R",
+    "python"
+  ],
+  "required_packages": {
+    "R": [
+      "Seurat",
+      "DoubletFinder",
+      "harmony",
+      "ROGUE",
+      "AUCell",
+      "clusterProfiler",
+      "GseaVis",
+      "msigdbr",
+      "dorothea",
+      "viper",
+      "CytoTRACE2",
+      "slingshot",
+      "CellChat",
+      "spacexr",
+      "GSVA",
+      "ggplot2",
+      "dplyr",
+      "tidyr",
+      "cowplot",
+      "patchwork",
+      "ggrepel",
+      "gghalves",
+      "ggridges",
+      "ggh4x",
+      "ggradar",
+      "UpSetR",
+      "ggVennDiagram",
+      "ggplotify",
+      "ape",
+      "MASS",
+      "scales",
+      "jsonlite"
+    ],
+    "Python": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "scanpy",
+      "anndata",
+      "spottedpy",
+      "Pillow"
+    ]
+  }
+}

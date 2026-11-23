@@ -37,7 +37,9 @@ favorite: false
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[methods/differential-expression|差异表达分析]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实滑膜 DEG 表 verify-template 验证。
+    - 依据：多细胞亚群 FindAllMarkers 差异表达结果可绘制为默认（default）多亚群曼哈顿散点图并高亮各亚群 Top N 标志基因；模板不执行差异检验。；前提：所有亚群使用统一的 log2FC 阈值与校正口径。；适配：导出 multicluster_deg.csv（cluster, gene, avg_log2FC, p_val_adj）。
+    - 关系证据：methods/differential-expression.md#输出；templates/multicluster-deg-manhattan/spec.json；运行证据：templates/multicluster-deg-manhattan/verify/figure.png
 <!-- facts:end -->
 
 ## 适用

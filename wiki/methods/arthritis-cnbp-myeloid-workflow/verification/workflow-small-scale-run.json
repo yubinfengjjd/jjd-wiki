@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "workflow_id": "arthritis-cnbp-myeloid-workflow",
+  "paper_id": "pmc13169754",
+  "verified_at": "2026-11-23T09:06:00.862996+00:00",
+  "state": "verified",
+  "scale_down_boundary": "seed=42 real public GEO multi-cohort slice (PB 2,284 cells, Synovium 2,207 cells, Mouse GSE134420 1,680 cells, GSE243917 snRNA 1,500 cells, PsA Visium GSM7146857 & GSM7146858 1,000 spots each, 6 Bulk cohorts n=543).",
+  "figures_rendered": 21,
+  "figures_excluded": [
+    "sfig14 (excluded_schematic)"
+  ],
+  "panels_total": 167,
+  "panels_computed": 146,
+  "panels_excluded": 21,
+  "new_methods_verified": [
+    "spatial-transcriptomics-microenvironment/spottedpy-gi-hotspot",
+    "doublet-detection/doubletfinder-seurat",
+    "gene-set-enrichment/clusterprofiler-gseavis"
+  ],
+  "new_templates_verified": [
+    "cell-prop-radar",
+    "multicluster-deg-manhattan",
+    "circos-tf-pathway-ring",
+    "cluster-similarity-phylo",
+    "spatial-hotspot-ternary",
+    "radial-arc-cor-track"
+  ],
+  "gallery_entry": "2026-11-23-wang-arthritis-cnbp"
+}

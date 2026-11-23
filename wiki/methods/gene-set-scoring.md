@@ -238,6 +238,20 @@ figure_relations:
     scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
     evidence:
     - templates/pheatmap-grouped-bordered/verify/figure.png
+- figure: templates/circos-tf-pathway-ring
+  compatibility: adaptable
+  reason: DoRothEA/VIPER 或 SCENIC 推断的转录因子-靶基因-通路调控关系可绘制为默认（default）半圆双环关联图；模板不执行调控子推断。
+  prerequisites:
+  - 已筛选核心转录因子及其高置信靶基因与调控方向（mor）。
+  adaptation: 导出 tf_target_ring.csv（tf, target, mor, pathway）。
+  evidence:
+  - methods/gene-set-scoring.md#输出
+  - templates/circos-tf-pathway-ring/spec.json
+  verification:
+    state: not_run
+    scope: '2026-11-23 核对契约并通过 Paper #4 真实 PB CNBP+ TF 靶基因表 verify-template 验证。'
+    evidence:
+    - templates/circos-tf-pathway-ring/verify/figure.png
 next_steps:
 - direction: 方向 1：按高/低活性得分分组深挖差异与轨迹
   when: 识别出高活性细胞亚群（如 High-Lactylation 亚群）后，比较高低分组差异或拟时序动态时
@@ -333,6 +347,9 @@ render_bridges:
   - [[templates/pheatmap-grouped-bordered|pheatmap 紧凑黑框分组注释热图（代谢/通路活性）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
     - 依据：pheatmap 紧凑黑框 4 组热图（顶部注释条+左侧竖色条+完整通路名），可切换为 variant 代谢/通路热图。；前提：提供分组特征均值矩阵。；适配：导出 pheatmap_grouped_scores.csv。
     - 关系证据：methods/gene-set-scoring.md#输出；templates/pheatmap-grouped-bordered/spec.json；运行证据：templates/pheatmap-grouped-bordered/verify/figure.png
+  - [[templates/circos-tf-pathway-ring|半圆双环转录因子-靶基因-通路关联图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实 PB CNBP+ TF 靶基因表 verify-template 验证。
+    - 依据：DoRothEA/VIPER 或 SCENIC 推断的转录因子-靶基因-通路调控关系可绘制为默认（default）半圆双环关联图；模板不执行调控子推断。；前提：已筛选核心转录因子及其高置信靶基因与调控方向（mor）。；适配：导出 tf_target_ring.csv（tf, target, mor, pathway）。
+    - 关系证据：methods/gene-set-scoring.md#输出；templates/circos-tf-pathway-ring/spec.json；运行证据：templates/circos-tf-pathway-ring/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

@@ -154,6 +154,20 @@ figure_relations:
     state: not_run
     scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     evidence: []
+- figure: templates/multicluster-deg-manhattan
+  compatibility: adaptable
+  reason: 多细胞亚群 FindAllMarkers 差异表达结果可绘制为默认（default）多亚群曼哈顿散点图并高亮各亚群 Top N 标志基因；模板不执行差异检验。
+  prerequisites:
+  - 所有亚群使用统一的 log2FC 阈值与校正口径。
+  adaptation: 导出 multicluster_deg.csv（cluster, gene, avg_log2FC, p_val_adj）。
+  evidence:
+  - methods/differential-expression.md#输出
+  - templates/multicluster-deg-manhattan/spec.json
+  verification:
+    state: not_run
+    scope: '2026-11-23 核对契约并通过 Paper #4 真实滑膜 DEG 表 verify-template 验证。'
+    evidence:
+    - templates/multicluster-deg-manhattan/verify/figure.png
 next_steps:
 - direction: 方向 1：功能富集分析（ORA / GSEA 通路定位）
   when: 已获得显著上/下调差异基因或完整 log2FC 排序列表，需要解析富集通路时
@@ -250,6 +264,9 @@ render_bridges:
   - [[templates/monochrome-deseq-volcano|极简棕褐单色差异表达火山图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：DESeq2 差异表达结果表可切换为 Cancer Discovery 极简棕褐单色显著点（#9E623E）+ 浅灰背景 + 斜体 Top 基因标注火山图。；前提：log2FoldChange 与 padj 由上游 DESeq2/limma 给定，模板不重跑差异检验。；适配：导出 deseq2_volcano_results.csv（gene_symbol, log2FoldChange, padj）。
     - 关系证据：methods/differential-expression.md#输出；templates/monochrome-deseq-volcano/spec.json；运行证据：无
+  - [[templates/multicluster-deg-manhattan|多亚群差异基因曼哈顿散点图（jjVolcano风格）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实滑膜 DEG 表 verify-template 验证。
+    - 依据：多细胞亚群 FindAllMarkers 差异表达结果可绘制为默认（default）多亚群曼哈顿散点图并高亮各亚群 Top N 标志基因；模板不执行差异检验。；前提：所有亚群使用统一的 log2FC 阈值与校正口径。；适配：导出 multicluster_deg.csv（cluster, gene, avg_log2FC, p_val_adj）。
+    - 关系证据：methods/differential-expression.md#输出；templates/multicluster-deg-manhattan/spec.json；运行证据：templates/multicluster-deg-manhattan/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

@@ -222,6 +222,20 @@ figure_relations:
     state: not_run
     scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     evidence: []
+- figure: templates/cluster-similarity-phylo
+  compatibility: adaptable
+  reason: 注释后各细胞亚群的平均表达距离矩阵可绘制为默认（default）无根层级相似度树以验证谱系亲缘关系；模板不执行注释或距离计算。
+  prerequisites:
+  - 距离矩阵行列名严格对齐注释后的细胞亚群且对称非负。
+  adaptation: 导出 similarity_dist_matrix.csv（对称距离方阵）。
+  evidence:
+  - methods/cell-type-annotation.md#输出
+  - templates/cluster-similarity-phylo/spec.json
+  verification:
+    state: not_run
+    scope: '2026-11-23 核对契约并通过 Paper #4 真实滑膜髓系相似度矩阵 verify-template 验证。'
+    evidence:
+    - templates/cluster-similarity-phylo/verify/figure.png
 next_steps:
 - direction: 方向 1：细胞组成比例与 Ro/e 组织偏好分析
   when: 比较疾病组与对照组间各细胞亚群占比变化、样本级差异或组织富集偏好时
@@ -379,6 +393,9 @@ render_bridges:
   - [[templates/cycif-feature-umap-strip|多标志物连续蛋白强度 UMAP 条带]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：空间蛋白组（CyCIF）或单细胞的多标志物 [0, 1] 归一化强度可按 Cancer Discovery 蓝-灰-红连续色阶条带并排展示。；前提：各标志物列已完成对数转换与 [0, 1] 范围缩放；坐标与强度同源。；适配：导出 cycif_umap_markers.csv（cell_id, umap_1, umap_2 及多标志物归一化强度列）。
     - 关系证据：methods/cell-type-annotation.md#输出；templates/cycif-feature-umap-strip/spec.json；运行证据：无
+  - [[templates/cluster-similarity-phylo|无根层级细胞亚群相似度系统发育树]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实滑膜髓系相似度矩阵 verify-template 验证。
+    - 依据：注释后各细胞亚群的平均表达距离矩阵可绘制为默认（default）无根层级相似度树以验证谱系亲缘关系；模板不执行注释或距离计算。；前提：距离矩阵行列名严格对齐注释后的细胞亚群且对称非负。；适配：导出 similarity_dist_matrix.csv（对称距离方阵）。
+    - 关系证据：methods/cell-type-annotation.md#输出；templates/cluster-similarity-phylo/spec.json；运行证据：templates/cluster-similarity-phylo/verify/figure.png
 <!-- facts:end -->
 
 ## 用途

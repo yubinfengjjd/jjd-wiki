@@ -37,7 +37,9 @@ favorite: false
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[methods/cell-type-annotation|细胞类型注释]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实滑膜髓系相似度矩阵 verify-template 验证。
+    - 依据：注释后各细胞亚群的平均表达距离矩阵可绘制为默认（default）无根层级相似度树以验证谱系亲缘关系；模板不执行注释或距离计算。；前提：距离矩阵行列名严格对齐注释后的细胞亚群且对称非负。；适配：导出 similarity_dist_matrix.csv（对称距离方阵）。
+    - 关系证据：methods/cell-type-annotation.md#输出；templates/cluster-similarity-phylo/spec.json；运行证据：templates/cluster-similarity-phylo/verify/figure.png
 <!-- facts:end -->
 
 ## 适用

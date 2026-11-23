@@ -36,7 +36,9 @@ favorite: false
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实样本比例表 verify-template 验证。
+    - 依据：供体/样本级双亚群比例与相关性排序可绘制为默认（default）四分之一圆弧同心轨道图；模板不重算相关性检验。；前提：样本级比例表含 orig.ident、condition 及排序目标比例列。；适配：导出 sample_proportion_corr.csv（orig.ident, condition, cnbp_prop, cd56pos_prop）。
+    - 关系证据：methods/cell-proportion-composition.md#输出；templates/radial-arc-cor-track/spec.json；运行证据：templates/radial-arc-cor-track/verify/figure.png
 <!-- facts:end -->
 
 ## 适用
