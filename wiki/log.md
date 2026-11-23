@@ -1895,3 +1895,5 @@
 ## [2026-11-23 09:23 UTC] acceptance check multicluster-deg-manhattan
 
 ## [2026-11-23 09:24 UTC] acceptance check circos-tf-pathway-ring
+
+## [2026-11-23 09:25 UTC] acceptance check cluster-similarity-phylo
