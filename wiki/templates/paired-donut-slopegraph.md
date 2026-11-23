@@ -16,7 +16,7 @@ tags:
 - transcriptomics
 chart_types:
 - stacked-bar-flow
-- ring
+- pie
 keywords:
 - slopegraph
 - donut
@@ -33,7 +33,7 @@ favorite: false
 - 来源：[[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]
 - 语言：r
 - 标签：single-cell、transcriptomics
-- 图型：[[chart-types/stacked-bar-flow]] · [[chart-types/ring]]
+- 图型：[[chart-types/stacked-bar-flow]] · [[chart-types/pie]]
 - 输入接口：未声明
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 

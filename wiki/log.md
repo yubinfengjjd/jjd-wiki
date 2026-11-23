@@ -1987,3 +1987,5 @@
 ## [2026-11-23 12:43 UTC] acceptance check cell-cell-communication
 
 ## [2026-11-23 12:44 UTC] acceptance check cell-type-annotation
+
+## [2026-11-23 16:32 UTC] acceptance check paired-donut-slopegraph
