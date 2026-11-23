@@ -1935,3 +1935,5 @@
 ## [2026-11-23 12:06 UTC] verify condition-contour-density-umap
 
 ## [2026-11-23 12:07 UTC] verify cellchat-bubble-highlight-grid
+
+## [2026-11-23 12:08 UTC] verify spectral-density-ridgeline

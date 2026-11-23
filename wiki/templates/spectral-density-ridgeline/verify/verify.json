@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-23T11:58:47.520766+00:00",
+  "timestamp": "2026-11-23T12:07:09.927537+00:00",
   "exit_code": 0,
   "inputs": {
     "templates/spectral-density-ridgeline/spec.json": "f66f62426d110eb1cf652043200ad4e6e8be3429f58c355328b0e30bf2f64839",
-    "templates/spectral-density-ridgeline/code/render.R": "1e5af2d36a1a048f6b2e0807b6a80ed7dba041946a59ca804e4e2ba5dbd1db42",
+    "templates/spectral-density-ridgeline/code/render.R": "659c1fef6496bdbec4bee95258837b87693be8f0c0982b7a09a6a15dd392d7f7",
     "inline/scores#columns": "03b471bdd532ce73459d1881225e90f6254b99001cd6a972de828bf317ad1ebc",
     "templates/spectral-density-ridgeline/example/aucell_ridgeline_scores.csv": "7f27f1eb9579fb4d179360a867664b07d4287f95c758ac86672ed04262ffb007"
   },
   "outputs": {
-    "png": "fb43352cdf21f55dca623ca7bc83faf7308fc01ffc4a51c89f2555e8c0355fbf",
-    "pdf": "547bce776ee6283458edc9b638be3ff761c2b5194e9fe607ed6d3c12f6ef8728",
-    "svg": "8f7e5f48e9a51fb7607f8eeed73a8c77a93d40b87ad6f8e6a313d45ce76db4db"
+    "png": "0b5a31cb6ea37b192fe78fde327a4bcc1c5afdeacf8c665c0449bb722683b1c6",
+    "pdf": "6a35a4e58362f884398231bd006ed436b0a61e333eb2d37a860d6d83e8fd2282",
+    "svg": "91057582686f0e0ac30982e44805c3fac8386a6ffda8350bd312ae4e614b50e9"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
