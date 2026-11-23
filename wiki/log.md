@@ -1969,3 +1969,5 @@
 ## [2026-11-23 12:36 UTC] acceptance check split-category-receptor-heatmap
 
 ## [2026-11-23 12:37 UTC] acceptance check spectral-density-ridgeline
+
+## [2026-11-23 12:38 UTC] acceptance check lodo-pr-prevalence-grid

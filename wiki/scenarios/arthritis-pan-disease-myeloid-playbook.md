@@ -213,7 +213,7 @@ steps:
 | [[methods/trajectory-inference|拟时序与轨迹推断]] | L2 | ready · 可用 | Stage 5：CytoTRACE2 + Slingshot 滑膜单核-巨噬细胞代谢分化轨迹 |
 | [[methods/cell-cell-communication|细胞通讯与配受体网络分析]] | L2 | ready · 可用 | Stage 6：CellChat + 1,000 次空间置换锁定 NK–CNBP+ 巨噬细胞–T 互作网络 |
 | [[templates/radial-arc-cor-track|四分之一圆弧相关性与比例同心轨道图]] | L2 | ready · 可用 | 主推默认 · 四分之一圆弧样本比例与相关性同心轨道图 |
-| [[templates/lodo-pr-prevalence-grid|跨队列 LODO 精准-召回曲线（PR Curve）+ 阳性率基线图]] | L2 | ready | 主推默认 · 跨队列 LODO Precision-Recall 曲线+阳性率基线图 |
+| [[templates/lodo-pr-prevalence-grid|跨队列 LODO 精准-召回曲线（PR Curve）+ 阳性率基线图]] | L2 | ready · 可用 | 主推默认 · 跨队列 LODO Precision-Recall 曲线+阳性率基线图 |
 | [[templates/spottedpy-distance-halfviolin|SpottedPy 空间热点与冷点双向半小提琴距离对比图]] | L2 | ready · 可用 | 主推默认 · SpottedPy 空间热点与冷点双向半小提琴距离对比图 |
 | [[templates/cellchat-signaling-role-scatter|CellChat 信号通路发送-接收强度二维角色散点图]] | L2 | ready · 可用 | 主推默认 · CellChat 信号通路发送-接收强度二维角色散点图 |
 | [[templates/split-category-receptor-heatmap|ggh4x 彩色功能分类顶条+白缝分块受体热图]] | L2 | ready · 可用 | 主推默认 · ggh4x 彩色功能分类顶条+白缝分块受体热图 |
