@@ -1923,3 +1923,5 @@
 ## [2026-11-23 11:56 UTC] verify cellchat-signaling-role-scatter
 
 ## [2026-11-23 11:57 UTC] verify cellchat-bubble-highlight-grid
+
+## [2026-11-23 11:58 UTC] verify split-category-receptor-heatmap

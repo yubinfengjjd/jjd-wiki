@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-23T11:57:50.287426+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/split-category-receptor-heatmap/spec.json": "2fcb02a41db8af1d8a97006c56664a93389a5ccaf75d09d310c7c7bc68e98d67",
+    "templates/split-category-receptor-heatmap/code/render.R": "61dd1ac0a4bc0de2bf5c2106a7067612dbdb0ad24c1c2412787160c15693ab9a",
+    "inline/receptors#columns": "095ab12b936834cc2086fcd762a31e27f8a28b02e0dd1d8e07313f15e8ed7a73",
+    "templates/split-category-receptor-heatmap/example/nk_receptor_heatmap.csv": "fe78c9400008345ca2e0a26705977cf707a4097ed96796f28ac80c4017f0867d"
+  },
+  "outputs": {
+    "png": "56f2a778dc1a3f50ce9a37851b631796799e695512cc9b0bbfb1f303ccfd7fbb",
+    "pdf": "5b47c64472f09a8c17a93792ce3a8d3927271c1ef64153487265a710df39d645",
+    "svg": "03fb47f403362d7413a072d8a28b4e4b9041b1f0345db3db6c74e11a26af4bc1"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
