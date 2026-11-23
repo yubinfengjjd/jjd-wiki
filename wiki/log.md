@@ -1883,3 +1883,5 @@
 ## [2026-11-23 09:19 UTC] acceptance check doublet-detection
 
 ## [2026-11-23 09:20 UTC] acceptance check gene-set-enrichment
+
+## [2026-11-23 09:20 UTC] acceptance check gene-set-scoring
