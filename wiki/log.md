@@ -1887,3 +1887,5 @@
 ## [2026-11-23 09:20 UTC] acceptance check gene-set-scoring
 
 ## [2026-11-23 09:21 UTC] acceptance check spatial-transcriptomics-microenvironment
+
+## [2026-11-23 09:22 UTC] acceptance check arthritis-cnbp-myeloid-workflow
