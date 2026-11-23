@@ -1885,3 +1885,5 @@
 ## [2026-11-23 09:20 UTC] acceptance check gene-set-enrichment
 
 ## [2026-11-23 09:20 UTC] acceptance check gene-set-scoring
+
+## [2026-11-23 09:21 UTC] acceptance check spatial-transcriptomics-microenvironment

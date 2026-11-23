@@ -264,7 +264,7 @@ steps:
 | [[recipes/figureya-310cpdbchordgramv2|细胞通讯配体受体弦图]] | L1 | draft · 运行 fail | 分支 5：CellChat 细胞通讯配受体互作弦图（历史归档参考） |
 | [[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]] | L2 | ready · 可用 | 分支 5：细胞通讯多轨环形图（配受体+表达热图+柱状轨） |
 | [[recipes/figureya-293plus-binaryclassificationml|多算法二分类模型评估筛选]] | L1 | draft · 运行 fail | 分支 6：投射 Bulk 临床队列验证与机器学习建模（历史归档参考） |
-| [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] | note | ready | 分支 7（专题子树）：汇合 Visium 空转切片解析空间微环境与免疫排斥 |
+| [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] | L2 | ready · 可用 | 分支 7（专题子树）：汇合 Visium 空转切片解析空间微环境与免疫排斥 |
 | [[templates/spatial-feature-grid|空间转录组特征分布网格]] | L2 | ready · 可用 | 分支 7：空间转录组特征分布网格（主推默认） |
 <!-- facts:end -->
 
