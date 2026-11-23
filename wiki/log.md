@@ -1967,3 +1967,5 @@
 ## [2026-11-23 12:35 UTC] acceptance check cellchat-bubble-highlight-grid
 
 ## [2026-11-23 12:36 UTC] acceptance check split-category-receptor-heatmap
+
+## [2026-11-23 12:37 UTC] acceptance check spectral-density-ridgeline
