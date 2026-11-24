@@ -956,3 +956,5 @@
 ## [2026-11-23 17:15 UTC] v5.8: lean AGENTS.md and hot/cold index split (index-archive.md)
 
 ## [2026-11-23 17:16 UTC] rotate log.md: archived 518 entries to logs/
+
+## [2026-11-24 14:59 UTC] v5.9: add pstack workflow routing in AGENTS.md
