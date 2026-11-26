@@ -1,4 +1,4 @@
-"""Deploy skills/research-wiki from the resolved dev checkout to six installs.
+"""Deploy skills/research-wiki and skills/paper-replication to six local hosts.
 
 Single entry point replacing the per-record copies under 维护记录/. Usage:
 
@@ -8,15 +8,15 @@ Single entry point replacing the per-record copies under 维护记录/. Usage:
 部署前先过来源门禁（治理 v2）：开发仓库工作区干净，且 HEAD 等于本地 main（refs/heads/main）、
 fetch 后的 origin/main，或恰为一个已推送 tag；fetch 失败（离线）时只认本地 main。否则中止并报告
 当前分支与提交。manifest 记录 source_commit、source_ref（main / origin/main / tag 名）与 source_tag。
---verify-only 只比较 staged 与 6 处副本的哈希，按 missing / different / extra 打印差异清单，
-不写入、不检查门禁。
+--verify-only 只比较源码技能目录（research-wiki 与 paper-replication）与 6 处副本的 SHA-256 哈希，
+按 missing / different / extra 打印差异清单，不写入、不检查门禁。
 
-Every overwritten or removed installed file is first copied to <record>/backup/<host>/.
-Installed files that staged no longer has are removed anywhere in the skill directory
-(config.json, the manifest, __pycache__, .pytest_cache and *.pyc are left alone) and the
-directories this empties are pruned; each install gets a fresh installation-manifest.json and
-is verified by SHA-256. The deployed config.json must already equal the staged one; with
---sync-config the staged config.json is copied over instead (after the backup).
+Every overwritten or removed installed file is first copied to <record>/backup/<host>/<skill>/.
+Installed files that staged no longer has are removed anywhere in each skill directory
+(research-wiki config.json, the manifest, __pycache__, .pytest_cache and *.pyc are left alone) and
+the directories this empties are pruned; each skill install gets a fresh installation-manifest.json
+and is verified by SHA-256. The deployed research-wiki config.json must already equal the staged
+one; with --sync-config the staged config.json is copied over instead (after the backup).
 sci-figure-replica is not handled here (its source lives outside this project).
 """
 import hashlib
@@ -40,6 +40,7 @@ except ValueError:
     DEV = SOURCE = None
 SKIP = {".git", "__pycache__", ".pytest_cache", "node_modules"}
 HOSTS = (".agents", ".codex", ".claude", ".cc-switch", ".config/opencode", ".kiro")
+SKILLS = ("research-wiki", "paper-replication")
 MANIFEST = "installation-manifest.json"
 CONFIG = "config.json"
 
@@ -92,8 +93,32 @@ def deployable(path: Path, root: Path) -> bool:
             and path.name != MANIFEST and path.suffix not in {".pyc", ".pyo"})
 
 
-def source_files() -> list[Path]:
-    return sorted(p for p in SOURCE.rglob("*") if deployable(p, SOURCE))
+def skill_source(skill: str) -> Path | None:
+    if skill == "research-wiki":
+        return SOURCE if SOURCE is not None else (resolve_skill_root(DEV) if DEV is not None else None)
+    if SOURCE is not None:
+        if SOURCE.parent.name in ("skills", "staged"):
+            root = SOURCE.parent.parent
+            candidates = (root / "skills" / skill, root / "staged" / skill)
+        else:
+            candidates = (SOURCE.parent / skill,)
+    elif DEV is not None:
+        candidates = (DEV / "skills" / skill, DEV / "staged" / skill)
+    else:
+        return None
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
+    return candidates[0]
+
+
+def report_path(skill: str, relative: str) -> str:
+    return relative if skill == "research-wiki" else f"{skill}/{relative}"
+
+
+def source_files(root: Path | None = None) -> list[Path]:
+    base = skill_source("research-wiki") if root is None else root
+    return sorted(p for p in base.rglob("*") if deployable(p, base))
 
 
 def installed_files(target: Path) -> set[str]:
@@ -103,27 +128,43 @@ def installed_files(target: Path) -> set[str]:
 
 
 def verify_only() -> int:
-    """打印 6 处副本与 staged 的差异清单（missing / different / extra）；不一致返回 1。"""
-    wanted = {p.relative_to(SOURCE).as_posix(): sha(p) for p in source_files()}
+    """打印 6 处副本与各技能源码目录的差异清单（missing / different / extra）；不一致返回 1。"""
+    wanted_by_skill: dict[str, dict[str, str] | None] = {}
+    for skill in SKILLS:
+        src = skill_source(skill)
+        files = source_files(src) if src is not None and src.is_dir() else []
+        wanted_by_skill[skill] = {p.relative_to(src).as_posix(): sha(p) for p in files} if files else None
     report, differs = [], False
     for host in HOSTS:
-        target = HOME / host / "skills" / "research-wiki"
-        installed = installed_files(target)
-        entry = {"host": host,
-                 "missing": sorted(set(wanted) - installed),
-                 "different": sorted(name for name in set(wanted) & installed
-                                     if sha(target / name) != wanted[name]),
-                 "extra": sorted(installed - set(wanted))}
+        missing, different, extra, per_skill = [], [], [], {}
+        for skill in SKILLS:
+            target = HOME / host / "skills" / skill
+            installed = installed_files(target)
+            wanted = wanted_by_skill[skill]
+            if wanted is None:
+                s_missing = ["SKILL.md"]
+                s_different = []
+                s_extra = sorted(installed)
+            else:
+                s_missing = sorted(set(wanted) - installed)
+                s_different = sorted(name for name in set(wanted) & installed
+                                     if sha(target / name) != wanted[name])
+                s_extra = sorted(installed - set(wanted))
+            per_skill[skill] = {"missing": s_missing, "different": s_different, "extra": s_extra}
+            missing.extend(report_path(skill, name) for name in s_missing)
+            different.extend(report_path(skill, name) for name in s_different)
+            extra.extend(report_path(skill, name) for name in s_extra)
+        entry = {"host": host, "missing": missing, "different": different, "extra": extra, "skills": per_skill}
         differs = differs or any(entry[key] for key in ("missing", "different", "extra"))
         report.append(entry)
     print(json.dumps({"consistent": not differs, "hosts": report}, ensure_ascii=False, indent=2))
     return 1 if differs else 0
 
 
-def deploy(host: str, files: list[Path], record: Path, note: str, gate: dict) -> dict:
-    target = HOME / host / "skills" / "research-wiki"
+def deploy_skill(host: str, skill: str, src: Path, files: list[Path], record: Path, note: str, gate: dict) -> dict:
+    target = HOME / host / "skills" / skill
     assert target.resolve() == target.absolute(), f"{target} is a link"
-    backup_root = record / "backup" / host / "research-wiki"
+    backup_root = record / "backup" / host / skill
 
     def backup(relative: Path) -> None:
         installed = target / relative
@@ -135,8 +176,9 @@ def deploy(host: str, files: list[Path], record: Path, note: str, gate: dict) ->
     records, changed, removed = [], [], []
     # staged 已没有的旧文件（整个技能目录）：先备份再删除，再清掉因此变空的目录。
     # 先清理后复制：Windows 上只改了大小写的文件会按 staged 的新名字重新写入。
-    wanted = {p.relative_to(SOURCE).as_posix() for p in files}
-    for name in sorted(installed_files(target) - wanted - {CONFIG}):
+    wanted = {p.relative_to(src).as_posix() for p in files}
+    protected = {CONFIG} if skill == "research-wiki" else set()
+    for name in sorted(installed_files(target) - wanted - protected):
         stale = target / name
         backup(Path(name))
         stale.unlink()
@@ -146,7 +188,7 @@ def deploy(host: str, files: list[Path], record: Path, note: str, gate: dict) ->
             parent.rmdir()
             parent = parent.parent
     for source in files:
-        relative = source.relative_to(SOURCE)
+        relative = source.relative_to(src)
         destination = target / relative
         if not destination.is_file() or sha(destination) != sha(source):
             backup(relative)
@@ -155,16 +197,28 @@ def deploy(host: str, files: list[Path], record: Path, note: str, gate: dict) ->
             changed.append(relative.as_posix())
         records.append({"path": relative.as_posix(), "source": str(source),
                         "target": str(destination), "sha256": sha(source)})
+    target.mkdir(parents=True, exist_ok=True)
     backup(Path(MANIFEST))
     (target / MANIFEST).write_text(json.dumps({
-        "skill": "research-wiki", "source": str(SOURCE), "target": str(target),
+        "skill": skill, "source": str(src), "target": str(target),
         "installed_at": datetime.now(timezone.utc).isoformat(),
         "source_commit": gate["commit"], "source_ref": gate["ref"], "source_tag": gate["tag"],
         "maintenance_record": str(record), "update": note, "files": records,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     bad = [r["path"] for r in records if sha(Path(r["target"])) != r["sha256"]]
-    assert not bad, f"{host}: hash mismatch {bad}"
-    return {"host": host, "verified": len(records), "changed": changed, "stale_removed": removed}
+    assert not bad, f"{host}/{skill}: hash mismatch {bad}"
+    return {"verified": len(records), "changed": changed, "stale_removed": removed}
+
+
+def deploy(host: str, sources: dict[str, tuple[Path, list[Path]]], record: Path, note: str, gate: dict) -> dict:
+    changed, removed, per_skill, verified = [], [], {}, 0
+    for skill, (src, files) in sources.items():
+        result = deploy_skill(host, skill, src, files, record, note, gate)
+        per_skill[skill] = result
+        verified += result["verified"]
+        changed.extend(report_path(skill, name) for name in result["changed"])
+        removed.extend(report_path(skill, name) for name in result["stale_removed"])
+    return {"host": host, "verified": verified, "changed": changed, "stale_removed": removed, "skills": per_skill}
 
 
 def main() -> None:
@@ -190,7 +244,21 @@ def main() -> None:
         parser.error("deployment requires a maintenance record directory and update note")
     gate = source_gate()
     record, note = args.record.resolve(), args.note
-    staged_config = (SOURCE / CONFIG).read_bytes()
+    sources: dict[str, tuple[Path, list[Path]]] = {}
+    for skill in SKILLS:
+        src = skill_source(skill)
+        if src is None or not src.is_dir():
+            sys.exit(f"部署中止：技能源码目录不存在：{src or skill}")
+        files = source_files(src)
+        if not files:
+            sys.exit(f"部署中止：技能源码目录为空：{src}")
+        sources[skill] = (src, files)
+    for host in HOSTS:
+        for skill in SKILLS:
+            target = HOME / host / "skills" / skill
+            assert target.resolve() == target.absolute(), f"{target} is a link"
+    rw_source = sources["research-wiki"][0]
+    staged_config = (rw_source / CONFIG).read_bytes()
     configs = [HOME / host / "skills" / "research-wiki" / CONFIG for host in HOSTS]
     differ = [str(path) for path in configs if not path.is_file() or path.read_bytes() != staged_config]
     if differ and not args.sync_config:
@@ -198,12 +266,20 @@ def main() -> None:
                  + "\n核对 staged config.json 后加 --sync-config 重跑：各处原文件先备份到"
                    " <record>/backup/<host>/ 再覆盖。")
     record.mkdir(parents=True, exist_ok=True)
-    files = source_files()
-    reports = [deploy(host, files, record, note, gate) for host in HOSTS]
+    reports = [deploy(host, sources, record, note, gate) for host in HOSTS]
     (record / "deployment-verification.json").write_text(
         json.dumps(reports, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps([{k: (len(v) if isinstance(v, list) else v) for k, v in r.items()} for r in reports],
-                     ensure_ascii=False))
+    summary = [
+        {
+            "host": r["host"],
+            "verified": r["verified"],
+            "changed": len(r["changed"]),
+            "stale_removed": len(r["stale_removed"]),
+            "skills": {s: sc["verified"] for s, sc in r["skills"].items()},
+        }
+        for r in reports
+    ]
+    print(json.dumps(summary, ensure_ascii=False))
 
 
 if __name__ == "__main__":

@@ -26,7 +26,7 @@ def git(repo, *args):
 
 @pytest.fixture
 def layout(tmp_path):
-    """开发仓库替身（含 staged/research-wiki）+ --bare 远端 + 6 处技能目录替身。"""
+    """开发仓库替身（含 staged/research-wiki 与 skills/paper-replication）+ --bare 远端 + 6 处技能目录替身。"""
     remote = tmp_path / "dev-remote.git"
     # git < 2.28 lacks ``init -b``; init + symbolic-ref is equivalent.
     subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
@@ -34,12 +34,16 @@ def layout(tmp_path):
     dev = tmp_path / "开发"
     skill = dev / "staged" / "research-wiki"
     skill.mkdir(parents=True)
+    paper = dev / "skills" / "paper-replication"
+    (paper / "references").mkdir(parents=True)
     git(dev, "init", "-q")
     git(dev, "symbolic-ref", "HEAD", "refs/heads/main")
     for key, value in (("user.name", "tester"), ("user.email", "t@localhost"), ("core.autocrlf", "true")):
         git(dev, "config", key, value)
     (skill / "wiki.py").write_text("print('wiki')\n", encoding="utf-8")
     (skill / "config.json").write_text("{}\n", encoding="utf-8")
+    (paper / "SKILL.md").write_text("# paper-replication\n", encoding="utf-8")
+    (paper / "references" / "scale-down-policy.md").write_text("policy\n", encoding="utf-8")
     git(dev, "add", "-A")
     git(dev, "commit", "-q", "-m", "init")
     git(dev, "remote", "add", "origin", str(remote))
@@ -245,3 +249,172 @@ def test_verify_only_classifies_differences_without_writing(layout, tmp_path, mo
         assert entry["missing"] == ["references/new.md"] and entry["different"] == ["wiki.py"]
         assert entry["extra"] == (["references/old.md"] if entry["host"] == ".kiro" else [])
     assert snapshot(home) == before
+
+
+def test_deploys_both_skills_from_canonical_layout_and_verifies_sha256(tmp_path, monkeypatch, capsys):
+    remote = tmp_path / "canonical-remote.git"
+    subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
+    subprocess.run(["git", "-C", str(remote), "symbolic-ref", "HEAD", "refs/heads/main"], check=True)
+    dev = tmp_path / "dev-canonical"
+    rw = dev / "skills" / "research-wiki"
+    pr = dev / "skills" / "paper-replication"
+    (rw / "references").mkdir(parents=True)
+    (pr / "references").mkdir(parents=True)
+    git(dev, "init", "-q")
+    git(dev, "symbolic-ref", "HEAD", "refs/heads/main")
+    for key, value in (("user.name", "tester"), ("user.email", "t@localhost"), ("core.autocrlf", "true")):
+        git(dev, "config", key, value)
+    (rw / "SKILL.md").write_text("# research-wiki\n", encoding="utf-8")
+    (rw / "wiki.py").write_text("print('wiki canonical')\n", encoding="utf-8")
+    (rw / "config.example.json").write_text("{}\n", encoding="utf-8")
+    (rw / "config.json").write_text('{"port": 8765}\n', encoding="utf-8")
+    (rw / "references" / "paper-workflow.md").write_text("workflow\n", encoding="utf-8")
+    (pr / "SKILL.md").write_text("# paper-replication\n", encoding="utf-8")
+    (pr / "references" / "scale-down-policy.md").write_text("scale down\n", encoding="utf-8")
+    (pr / "references" / "subagent-orchestration.md").write_text("orchestrate\n", encoding="utf-8")
+    git(dev, "add", "-A")
+    git(dev, "commit", "-q", "-m", "init canonical")
+    git(dev, "remote", "add", "origin", str(remote))
+    git(dev, "push", "-q", "-u", "origin", "main")
+
+    home = tmp_path / "home"
+    module = load_deploy()
+    module.HOME = home
+    for host in module.HOSTS:
+        target = home / host / "skills" / "research-wiki"
+        target.mkdir(parents=True)
+        (target / "config.json").write_text('{"port": 8765}\n', encoding="utf-8")
+    # Simulate stale pre-existing paper-replication file on one host and absent dirs on others.
+    stale_pr = home / ".agents" / "skills" / "paper-replication" / "legacy" / "obsolete.md"
+    stale_pr.parent.mkdir(parents=True)
+    stale_pr.write_bytes(b"obsolete\n")
+
+    record = tmp_path / "record-canonical"
+    monkeypatch.setattr(sys, "argv", ["deploy.py", str(record), "双技能部署", "--dev-root", str(dev)])
+    module.main()
+    capsys.readouterr()
+
+    head = git(dev, "rev-parse", "HEAD")
+    assert module.SKILLS == ("research-wiki", "paper-replication")
+    for host in module.HOSTS:
+        rw_target = home / host / "skills" / "research-wiki"
+        pr_target = home / host / "skills" / "paper-replication"
+        assert (rw_target / "SKILL.md").read_bytes() == (rw / "SKILL.md").read_bytes()
+        assert (rw_target / "references" / "paper-workflow.md").read_bytes() == (
+            rw / "references" / "paper-workflow.md"
+        ).read_bytes()
+        assert (pr_target / "SKILL.md").read_bytes() == (pr / "SKILL.md").read_bytes()
+        assert (pr_target / "references" / "scale-down-policy.md").read_bytes() == (
+            pr / "references" / "scale-down-policy.md"
+        ).read_bytes()
+        assert (pr_target / "references" / "subagent-orchestration.md").read_bytes() == (
+            pr / "references" / "subagent-orchestration.md"
+        ).read_bytes()
+        rw_manifest = json.loads((rw_target / "installation-manifest.json").read_text("utf-8"))
+        pr_manifest = json.loads((pr_target / "installation-manifest.json").read_text("utf-8"))
+        assert rw_manifest["skill"] == "research-wiki" and rw_manifest["source_commit"] == head
+        assert pr_manifest["skill"] == "paper-replication" and pr_manifest["source_commit"] == head
+        assert len(pr_manifest["files"]) == 3
+
+    assert not stale_pr.exists() and not stale_pr.parent.exists()
+    assert (record / "backup/.agents/paper-replication/legacy/obsolete.md").read_bytes() == b"obsolete\n"
+
+    monkeypatch.setattr(sys, "argv", ["deploy.py", "--verify-only", "--dev-root", str(dev)])
+    with pytest.raises(SystemExit) as stopped:
+        module.main()
+    assert stopped.value.code == 0
+    verify_report = json.loads(capsys.readouterr().out)
+    assert verify_report["consistent"] is True
+    for entry in verify_report["hosts"]:
+        assert entry["missing"] == [] and entry["different"] == [] and entry["extra"] == []
+
+
+def test_verify_only_detects_paper_replication_drift_or_missing_on_any_host(layout, tmp_path, monkeypatch, capsys):
+    module, dev, skill, home = layout
+    run_main(module, monkeypatch, tmp_path / "record")
+    capsys.readouterr()
+    assert module.verify_only() == 0
+    capsys.readouterr()
+
+    # Mutate ONLY paper-replication across several hosts while research-wiki stays 100% synced.
+    (home / ".claude/skills/paper-replication/SKILL.md").write_text("# drifted\n", encoding="utf-8")
+    (home / ".kiro/skills/paper-replication/references/scale-down-policy.md").unlink()
+    for p in sorted((home / ".cc-switch/skills/paper-replication").rglob("*"), reverse=True):
+        if p.is_file():
+            p.unlink()
+        elif p.is_dir():
+            p.rmdir()
+    (home / ".cc-switch/skills/paper-replication").rmdir()
+    (home / ".codex/skills/paper-replication/extra.md").write_text("stray\n", encoding="utf-8")
+
+    before = snapshot(home)
+    monkeypatch.setattr(sys, "argv", ["deploy.py", "--verify-only"])
+    with pytest.raises(SystemExit) as stopped:
+        module.main()
+    assert stopped.value.code == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["consistent"] is False
+    by_host = {entry["host"]: entry for entry in report["hosts"]}
+    assert by_host[".agents"]["missing"] == [] and by_host[".agents"]["different"] == []
+    assert by_host[".config/opencode"]["missing"] == [] and by_host[".config/opencode"]["different"] == []
+    assert by_host[".claude"]["different"] == ["paper-replication/SKILL.md"]
+    assert by_host[".kiro"]["missing"] == ["paper-replication/references/scale-down-policy.md"]
+    assert by_host[".cc-switch"]["missing"] == [
+        "paper-replication/SKILL.md",
+        "paper-replication/references/scale-down-policy.md",
+    ]
+    assert by_host[".codex"]["extra"] == ["paper-replication/extra.md"]
+    assert snapshot(home) == before
+
+
+def test_verify_only_detects_research_wiki_drift_on_single_host_when_paper_replication_matches(
+    layout, tmp_path, monkeypatch, capsys
+):
+    module, dev, skill, home = layout
+    run_main(module, monkeypatch, tmp_path / "record")
+    capsys.readouterr()
+
+    (home / ".agents/skills/research-wiki/wiki.py").write_text("print('drifted')\n", encoding="utf-8")
+    (home / ".config/opencode/skills/research-wiki/wiki.py").unlink()
+    before = snapshot(home)
+
+    monkeypatch.setattr(sys, "argv", ["deploy.py", "--verify-only"])
+    with pytest.raises(SystemExit) as stopped:
+        module.main()
+    assert stopped.value.code == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["consistent"] is False
+    by_host = {entry["host"]: entry for entry in report["hosts"]}
+    assert by_host[".agents"]["different"] == ["wiki.py"]
+    assert by_host[".config/opencode"]["missing"] == ["wiki.py"]
+    for host in (".codex", ".claude", ".cc-switch", ".kiro"):
+        assert by_host[host]["missing"] == [] and by_host[host]["different"] == [] and by_host[host]["extra"] == []
+    assert snapshot(home) == before
+
+
+def test_missing_paper_replication_source_aborts_deploy_without_writing(layout, tmp_path, monkeypatch):
+    module, dev, skill, home = layout
+    paper = dev / "skills" / "paper-replication"
+    for p in sorted(paper.rglob("*"), reverse=True):
+        if p.is_file():
+            p.unlink()
+        elif p.is_dir():
+            p.rmdir()
+    paper.rmdir()
+    git(dev, "add", "-A")
+    git(dev, "commit", "-q", "-m", "drop paper-replication")
+    message = rejected(module, monkeypatch, tmp_path / "record-missing", home)
+    assert "paper-replication" in message
+    assert module.verify_only() == 1
+
+
+def test_resolves_both_skills_from_real_dev_checkout_when_present():
+    real_vault = Path("E:/research-wiki")
+    if not (real_vault / "开发/skills/research-wiki/wiki.py").is_file():
+        pytest.skip("Real local dev checkout not mounted")
+    module = load_deploy()
+    module.DEV = module.resolve_dev_root(real_vault)
+    module.SOURCE = module.resolve_skill_root(module.DEV)
+    for skill in ("research-wiki", "paper-replication"):
+        src = module.skill_source(skill)
+        assert (src / "SKILL.md").is_file()
