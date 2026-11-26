@@ -984,3 +984,5 @@
 ## [2026-11-26 18:58 UTC] ready nmf-metaprogram-sensitivity
 
 ## [2026-11-26 18:59 UTC] ready spatial-nn-kde-overlap
+
+## [2026-11-26 19:00 UTC] ready cancersea-multitrack-oncoplot

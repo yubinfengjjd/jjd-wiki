@@ -37,7 +37,6 @@
 ### draft
 
 - [[templates/dual-scale-pathway-comp-heatmap|双色阶 M1/M2 与 CancerSEA 通路热图对齐组织/样本/计数条]]
-- [[templates/cancersea-multitrack-oncoplot|多轨对齐 TCGA 突变瀑布图+CancerSEA ssGSEA 热图+临床色带]]
 
 ### ready
 
@@ -134,6 +133,7 @@
 - [[templates/cycif-feature-umap-strip|多标志物连续蛋白强度 UMAP 条带]]
 - [[templates/fy-timeroc|多模型时间依赖 ROC 曲线]]
 - [[templates/fy-mutlandscape|多组学突变景观组合热图]]
+- [[templates/cancersea-multitrack-oncoplot|多轨对齐 TCGA 突变瀑布图+CancerSEA ssGSEA 热图+临床色带]]
 - [[templates/spatial-coexpr-multichannel|多通道空间表达与重点区域]]
 - [[templates/meta-forest-hr|多队列随机效应生存 Meta 分析森林图]]
 - [[templates/set-upset|多集合交集 UpSet 图]]

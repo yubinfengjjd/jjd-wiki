@@ -2,7 +2,7 @@
 type: template
 id: cancersea-multitrack-oncoplot
 title: 多轨对齐 TCGA 突变瀑布图+CancerSEA ssGSEA 热图+临床色带
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/genomic-epigenomic-landscape
@@ -56,14 +56,20 @@ DepMap CRISPR 双标度横向热图请使用同槽位默认模板 `depmap-dual-s
 
 ## 数据要求
 
-### oncoplot_cancersea（tcga_oncoplot_cancersea.csv）：患者级突变+CancerSEA+临床宽表 （模板内联表结构）
+### oncoplot_cancersea（tcga_oncoplot_cancersea.csv）：患者级突变类型（mut_*）、14 条 CancerSEA ssGSEA 得分（csea_*）、连续变量与临床分期注释宽表 （模板内联表结构）
 
-- `patient_id`, `SPP1_TAM_score`, `SPP1_TAM_group_median`：患者编号、排序连续得分与分组
-- `mut_*`：Top 突变基因变异类型列；`csea_*`：14 条 CancerSEA 通路活性列；`age`, `mutation_count`, `sex`, `pT`, `pN`, `pStage`, `OS`, `DFS`, `PFS`：连续与临床注释列
+| 列 | 类型 | 含义 |
+|---|---|---|
+| patient_id | str | 患者唯一编号 |
+| SPP1_TAM_score | float | 排序与分组用目标浸润评分 |
+| SPP1_TAM_group_median | str | 中位数高低分组（Low/High） |
 
-### pathway_fdr（pathway_fdr.csv）：CancerSEA 通路 BH-FDR 显著性星号表
+### pathway_fdr（pathway_fdr.csv）：14 条 CancerSEA 通路组间比较 BH-FDR 与显著性星号表 （模板内联表结构）
 
-- `pathway`, `asterisk`
+| 列 | 类型 | 含义 |
+|---|---|---|
+| pathway | str | CancerSEA 通路名（对应 csea_<pathway> 列） |
+| asterisk | str | BH-FDR 显著性星号 |
 
 ### 可覆盖的 style
 
