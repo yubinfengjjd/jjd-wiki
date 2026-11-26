@@ -101,6 +101,33 @@
           "limma_bulk_de.R:run_limma_bulk_de"
         ]
       }
+    },
+    {
+      "id": "scdist-perturbation-distance",
+      "entry": "code/scdist_perturbation_distance.R",
+      "entry_function": "run_scdist_perturbation_distance",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/scdist_perturbation_distance.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "scDist",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "scDist",
+        "license": "MIT",
+        "functions": [
+          "scdist_perturbation_distance.R:run_scdist_perturbation_distance"
+        ]
+      }
     }
   ]
 }

@@ -3,27 +3,100 @@ type: method
 id: binary-ml-benchmark
 title: 二分类机器学习多算法组合基准与嵌套防泄漏泛化评估
 status: draft
-tags: []
+tags:
+- 机器学习
+- 实验统计
+data_domains:
+- bulk-transcriptomics
+- clinical-prognosis
 inputs: []
 outputs: []
+render_bridges: []
 source:
   kind: written
 license: CC-BY-NC-ND-4.0
-cite: []
+cite:
+- 'Sun J, et al. AI-driven multi-omics identifies SPP1+ tumor-associated macrophages
+  as a therapeutic target and predicts lymph node metastasis in papillary thyroid
+  cancer. npj Precision Oncology, 2026;10:452. DOI: 10.1038/s41698-026-01774-7.'
 favorite: false
+method_kind: analysis
+purposes:
+- 模型评价
+summary: 面向临床二分类结局（如淋巴结转移 pN1 vs pN0）执行患者级零交集分层划分、折内独立标准化与向量化 Rao 稳定性特征筛选、多算法组合嵌套交叉验证选型、固定方向
+  pROC 评估（levels=c(0,1), direction="<" 杜绝 AUC 翻转）及折外冻结 Youden 阈值泛化验证（含患者级 Bootstrap
+  95% CI）。
+data_contract:
+  input: 含唯一 patient_id、二元结局 label (0/1) 及候选基因/生物标志物数值特征的宽表（每行一名患者）。
+  output: 多算法组合基准汇总表（nested OOF / train / test AUROC）、独立冻结泛化摘要表（冻结阈值、AUROC 与 Bootstrap
+    95% CI、Sens/Spec/Acc、零患者交集验证）及逐样本验证预测概率表。
+implementations:
+- id: nested-cv-ml-benchmark
+  title: 患者级零泄漏嵌套 CV 多算法二分类基准与冻结阈值评估
+  impl_tier: default
+  language: R
+  modality: Bulk RNA-seq / Microarray
+  source_paper: pmc13788201
+  entrypoint: code/nested_cv_ml_benchmark.R:run_nested_cv_ml_benchmark
+  dependencies:
+  - glmnet
+  - mboost
+  - randomForest
+  - MASS
+  - naivebayes
+  - xgboost
+  - pROC
+  - stats
+  - utils
+  verification: verification/nested-cv-ml-benchmark.json
+keywords:
+- machine learning
+- binary classification
+- nested CV
+- 111 combinations
+- anti-leakage
+- Youden threshold
+- glmBoost
+- randomForest
+- xgboost
+- 二分类基准
+- 嵌套交叉验证
+- 防泄漏
+figure_relations: []
+next_steps:
+- direction: 方向 1：最优分类模型的 SHAP 可解释性归因
+  when: 经嵌套交叉验证与冻结泛化锁定最优二分类模型后，量化各关键标志基因对个体转移概率的边际贡献时
+  analysis_templates:
+  - methods/shap-explanation
+  intermediate_interface: model-prediction-shap
+  viz_templates:
+  - templates/shap-beeswarm
+  - templates/shap-importance-bar
+- direction: 方向 2：预测风险分层与队列预后生存验证
+  when: 将冻结模型输出的二分类风险概率投射至临床随访队列评估 OS/PFI 预后价值时
+  analysis_templates:
+  - methods/survival-prognosis-analysis
+  intermediate_interface: survival-time-event-group
+  viz_templates:
+  - templates/km-survival-curve
+  - templates/subgroup-hazard-forest
 ---
 # 二分类机器学习多算法组合基准与嵌套防泄漏泛化评估
 
 <!-- facts:start -->
 - 来源：依据文献 / 官方文档编写
 - 许可证：CC-BY-NC-ND-4.0
-- 引用：无
-- 标签：
+- 引用：Sun J, et al. AI-driven multi-omics identifies SPP1+ tumor-associated macrophages as a therapeutic target and predicts lymph node metastasis in papillary thyroid cancer. npj Precision Oncology, 2026;10:452. DOI: 10.1038/s41698-026-01774-7.
+- 标签：机器学习、实验统计
+- 分析用途：模型评价
 - 输入接口：未声明
 - 输出接口：未声明
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：无
+- 代码模板：[methods/binary-ml-benchmark/code/nested_cv_ml_benchmark.R](/files/wiki/methods/binary-ml-benchmark/code/nested_cv_ml_benchmark.R)
+- 下一步分析导航（Step N → Step N+1）：
+  - **方向 1：最优分类模型的 SHAP 可解释性归因**（触发条件：经嵌套交叉验证与冻结泛化锁定最优二分类模型后，量化各关键标志基因对个体转移概率的边际贡献时；中间表：model-prediction-shap；分析模版：methods/shap-explanation；可视化模版：templates/shap-beeswarm、templates/shap-importance-bar）
+  - **方向 2：预测风险分层与队列预后生存验证**（触发条件：将冻结模型输出的二分类风险概率投射至临床随访队列评估 OS/PFI 预后价值时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-survival-curve、templates/subgroup-hazard-forest）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。
@@ -31,19 +104,41 @@ favorite: false
 
 ## 用途
 
+针对肿瘤转移、治疗响应或疾病诊断等临床二分类问题，建立严格防泄漏的多算法组合建模与独立泛化评估基准（支持单算法与特征选择器+分类器两阶段组合，覆盖原文 12 类算法 × 111 组合范式），避免全队列联合标准化、特征筛选泄漏与 ROC 方向自动翻转等常见偏差。
+
 ## 适用
+
+- 具备明确二元金标准结局（0/1）且样本已完成患者级去重与标签核验（剔除 pNX/缺失）的转录组或临床特征队列。
+- 需要公平比较多种线性/正则化/树集成/贝叶斯/梯度提升算法并输出可迁移至新患者的冻结阈值与 95% CI 时。
 
 ## 不适用
 
+- **跨队列联合做 Z-score 或 ComBat 批校正后再划分训练/测试集**（存在严重数据泄漏）。
+- **在整份训练集完成单因素特征筛选后再拿回同一训练集做交叉验证**（导致 CV AUROC 虚高）。
+- **外部跨平台队列存在未校准尺度漂移却直接宣称外部特异度可直接临床落地**（须显式区分单样本安全参考变换与整批依赖探索对照，并如实报告冻结阈值下的特异度）。
+
 ## 输入
+
+患者级特征宽表：`patient_id`（唯一患者标识）、`label`（0=对照/pN0，1=事件/pN1）及数值特征列。
 
 ## 怎么做
 
+1. **患者级分层划分**：在任何填补、标准化或特征筛选之前，按 `patient_id` 执行分层 7:3 划分，断言训练/测试患者零交集。
+2. **嵌套 CV 内层防泄漏**：在训练集内做 $K$ 折交叉验证，每折内层训练集独立拟合中位数填补、均值/标准差缩放器与向量化 Rao Score Test 稳定性特征筛选，折外预测（OOF）严格不碰验证折信息。
+3. **固定 ROC 方向与阈值冻结**：所有 `pROC::roc` 调用强制锁定 `levels = c(0, 1), direction = "<"`（概率越高越倾向正类，严禁 `direction="auto"` 将 `AUC < 0.5` 翻转为 `1 - AUC`）；按 OOF AUROC 选型并基于 OOF 预测锁定 Youden 指数阈值，原值冻结应用至独立测试集与外部单样本队列。
+4. **不确定性量化与可复现性**：在测试集执行患者级 Bootstrap 评估 AUROC 95% CI；在 Windows 环境下若涉及按基因名字符排序，需显式注明 `LC_COLLATE` 区域设置对字符排序的影响。
+
 ## 代码
+
+可执行独立封装见 `code/nested_cv_ml_benchmark.R:run_nested_cv_ml_benchmark`（不依赖本机路径，显式传参，配套真实验证脚本 `example/verify_nested-cv-ml-benchmark.R`）。
 
 ## 输出
 
+返回列表含 `benchmark`（各算法 nested OOF / train / test 固定方向 AUROC）、`frozen_eval`（最优模型冻结阈值、测试集 AUROC + Bootstrap 95% CI、Sens/Spec/Acc 及零患者交集核验）与 `test_preds`（逐样本预测概率与二分类预测）。
+
 ## 知识关联检查
+
+当前为本库首个二分类机器学习多算法嵌套基准方法（与连续结局 `regression-resampling-evaluation` 互补，无语义重复）；后续由文献复刻衍生模板（如 111 组合热图、多曲线对比图与混淆矩阵指标卡）补齐 `figure_relations` 直连，下游衔接 [[methods/shap-explanation]] 与 [[methods/survival-prognosis-analysis]]。
 
 ## 使用记录
 

@@ -960,3 +960,5 @@
 ## [2026-11-24 14:59 UTC] v5.9: add pstack workflow routing in AGENTS.md
 
 ## [2026-11-26 18:37 UTC] scaffold method binary-ml-benchmark
+
+## [2026-11-26 18:41 UTC] acceptance check spatial-transcriptomics-microenvironment

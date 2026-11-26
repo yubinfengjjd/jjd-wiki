@@ -250,6 +250,34 @@
           "spottedpy_gi_hotspot.py:run_spottedpy_gi_hotspot"
         ]
       }
+    },
+    {
+      "id": "spagene-spatial-lr",
+      "entry": "code/spagene_spatial_lr.R",
+      "entry_function": "run_spagene_spatial_lr",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/spagene_spatial_lr.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "SpaGene",
+          "Matrix",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "SpaGene",
+        "license": "GPL-3",
+        "functions": [
+          "spagene_spatial_lr.R:run_spagene_spatial_lr"
+        ]
+      }
     }
   ]
 }

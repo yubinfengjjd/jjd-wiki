@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "implementation": "genenmf-intratumoral-mp",
+  "method_id": "molecular-subtyping-clustering",
+  "state": "passed",
+  "verified_at": "2026-11-26T18:39:22+00:00",
+  "scope": "Real pmc13788201 epithelial scRNA slice (150 genes x 90 cells across 3 donors); verified SVD numerical matrix rank preflight, native GeneNMF::multiNMF + getMetaPrograms, and UCell signature scoring.",
+  "command": "<RSCRIPT> --vanilla example/verify_genenmf-intratumoral-mp.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "15b091f89a0626a094ba17997f035b921477e019db82b6bc8c8e2e5c1c225271",
+  "checks": [
+    "donors=3, min_matrix_rank=30",
+    "metaprograms=3, total_mp_genes=35",
+    "ucell_scores_finite=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/genenmf_intratumoral_mp.R": "0460c90130e862cabb0ea70d79e63014e753ca4e9a3d9b70e78255a21b32f3df"
+  },
+  "output_sha256": {
+    "checks.json": "c06c214bc6ea3f564bc33cfe9850316a12295b851fc615c9ff47ead2e7be3d2e",
+    "genenmf_mp_genes.csv": "1483c0017402f7e12b5316732d59351a82846934cff67ac9d15a7bb5110d1c95",
+    "genenmf_rank_preflight.csv": "40e84b3052c639f6f3147a7ce6a94af1c8efb871744634355220ef2ad6698605",
+    "genenmf_ucell_scores.csv": "2f3eb9cefdc315bff362ec059cbed3ec1d43c3fc0ad55314614cae677fed272a"
+  }
+}

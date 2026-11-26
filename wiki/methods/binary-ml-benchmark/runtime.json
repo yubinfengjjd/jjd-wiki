@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "binary-ml-benchmark",
+  "implementations": [
+    {
+      "id": "nested-cv-ml-benchmark",
+      "entry": "code/nested_cv_ml_benchmark.R",
+      "entry_function": "run_nested_cv_ml_benchmark",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/nested_cv_ml_benchmark.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "glmnet",
+          "mboost",
+          "randomForest",
+          "MASS",
+          "naivebayes",
+          "xgboost",
+          "pROC",
+          "stats",
+          "utils"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "e1071": "SVM classifier branch",
+          "plsRglm": "plsRglm classifier branch",
+          "gbm": "GBM classifier branch",
+          "rmda": "Decision curve analysis (DCA)",
+          "PRROC": "Precision-recall curve (AUPRC)"
+        }
+      },
+      "source": {
+        "package": "pmc13788201-adapted",
+        "license": "CC-BY-NC-ND-4.0",
+        "functions": [
+          "nested_cv_ml_benchmark.R:run_nested_cv_ml_benchmark"
+        ]
+      }
+    }
+  ]
+}

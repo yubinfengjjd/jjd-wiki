@@ -26,11 +26,26 @@ favorite: false
 method_kind: analysis
 purposes:
 - 降维与聚类
-summary: 面向 Bulk 转录组或多组学矩阵执行无监督分层聚类、共识聚类（ConsensusClusterPlus / MOVICS 等分子分型）以及 PCA/PCoA/PERMANOVA(Adonis)
-  群落与亚型方差解释分析，输出分组效应与通路/主成分得分表；本库尚未封装独立可执行实现。
+summary: 面向 Bulk 转录组、单细胞与多组学矩阵执行无监督分层聚类、共识聚类（ConsensusClusterPlus / MOVICS 等分子分型）、多供体
+  GeneNMF 瘤内共识元程序分解（含 SVD 矩阵秩预检与 UCell 活性评分）以及 PCA/PCoA/PERMANOVA(Adonis) 群落与亚型方差解释分析。
 data_contract:
-  input: 标准化且经批次核查的样本×特征矩阵（单组学高变基因/通路谱，或多组学对齐特征列表），含待检验的样本元信息表。
-  output: subgroup-effect-table（样本分子亚型归属与组间效应汇总）与 pathway-score-table（含 PC1/签名得分或组间方差解释度）。
+  input: 标准化且经批次核查的样本×特征矩阵或单细胞非负对数表达矩阵（含 donor/patient_id 元信息）。
+  output: subgroup-effect-table（样本/细胞分子亚型或元程序归属与预检矩阵秩）与 pathway-score-table（含元程序 UCell/PC1/签名得分）。
+implementations:
+- id: genenmf-intratumoral-mp
+  title: 多供体 GeneNMF 瘤内共识元程序分解与 UCell 活性评分
+  impl_tier: default
+  language: R
+  modality: scRNA-seq
+  source_paper: pmc13788201
+  entrypoint: code/genenmf_intratumoral_mp.R:run_genenmf_intratumoral_mp
+  dependencies:
+  - Seurat
+  - SeuratObject
+  - GeneNMF
+  - Matrix
+  - UCell
+  verification: verification/genenmf-intratumoral-mp.json
 keywords:
 - ConsensusClusterPlus
 - molecular subtyping
@@ -78,7 +93,7 @@ next_steps:
 - 输出接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]] · [[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/subgroup-hazard-forest|亚组分析森林图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：无
+- 代码模板：[methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R](/files/wiki/methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：检验分子亚型之间的临床生存预后差异**（触发条件：基于共识聚类确定稳健分子亚型后，比较不同亚型的生存曲线与预后风险比时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-survival-curve、templates/subgroup-hazard-forest）
   - **方向 2：对比不同分子亚型间的肿瘤微环境与免疫浸润特征**（触发条件：刻画各分子亚型在免疫细胞丰度、免疫检查点与免疫分型上的异质性时；中间表：pathway-score-table；分析模版：methods/immune-infiltration-tme；可视化模版：无）
