@@ -966,3 +966,5 @@
 ## [2026-11-26 18:42 UTC] acceptance check molecular-subtyping-clustering
 
 ## [2026-11-26 18:42 UTC] acceptance check differential-expression
+
+## [2026-11-26 18:43 UTC] acceptance check binary-ml-benchmark
