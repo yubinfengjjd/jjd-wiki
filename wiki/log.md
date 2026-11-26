@@ -982,3 +982,5 @@
 ## [2026-11-26 18:58 UTC] ready ml-111-combo-auc-heatmap
 
 ## [2026-11-26 18:58 UTC] ready nmf-metaprogram-sensitivity
+
+## [2026-11-26 18:59 UTC] ready spatial-nn-kde-overlap

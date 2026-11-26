@@ -2,7 +2,7 @@
 type: template
 id: spatial-nn-kde-overlap
 title: Visium 空间跨点最近邻共同带宽 KDE 重叠密度曲线图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/spatial-transcriptomics-microenvironment
@@ -13,7 +13,7 @@ style_tier: variant
 journal_style: npj Precision Oncology (2026)
 tags:
 - single-cell
-- spatial-transcriptomics
+- transcriptomics
 chart_types:
 - density
 keywords:
@@ -31,7 +31,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]
 - 语言：r
-- 标签：single-cell、spatial-transcriptomics
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/density]]
 - 输入接口：未声明 · 未声明 · 未声明
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
@@ -54,14 +54,30 @@ favorite: false
 
 ## 数据要求
 
-### nn_distances（spatial_nn_distances.csv）：Visium 跨点最近邻距离表 （模板内联表结构）
+### nn_distances（spatial_nn_distances.csv）：Visium 跨点排除自身最近邻距离表（ln_status, query_type, distance_mode, dist_um） （模板内联表结构）
 
-- `ln_status`, `query_type`, `distance_mode`（str）：分组、配对方向与距离口径
-- `dist_um`（float）：跨点欧氏最近邻距离（um）
+| 列 | 类型 | 含义 |
+|---|---|---|
+| ln_status | str | 临床分组（如 PTC(LN-) / PTC(LN+)） |
+| query_type | str | 空间配对方向（如 SPP1TAM_to_SPP1TAM / TM4SF1Malig_to_SPP1TAM） |
+| distance_mode | str | 距离口径（cross_spot_exclude_self） |
+| dist_um | float | 跨点欧氏最近邻距离（um） |
 
-### nn_overlap（spatial_nn_overlap.csv）与 coenrichment（spatial_coenrichment.csv）：重叠度与同点共富集参考表
+### nn_overlap（spatial_nn_overlap.csv）：共同带宽单位面积 KDE 重叠面积参考表 （模板内联表结构）
 
-- 用于断言复核共同带宽 KDE 重叠面积与标注同点共富集比例。
+| 列 | 类型 | 含义 |
+|---|---|---|
+| ln_status | str | 临床分组 |
+| distance_mode | str | 距离口径 |
+| kde_overlap_area | float | 参考 KDE 重叠面积 |
+
+### coenrichment（spatial_coenrichment.csv）：同点共富集比例汇总表 （模板内联表结构）
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| sample_id | str | 切片或汇总标识（POOLED_*） |
+| ln_status | str | 临床分组 |
+| pct_malig_coenriched_same_spot | float | 同点共富集比例（0-1） |
 
 ### 可覆盖的 style
 

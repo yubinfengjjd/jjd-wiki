@@ -36,7 +36,6 @@
 
 ### draft
 
-- [[templates/spatial-nn-kde-overlap|Visium 空间跨点最近邻共同带宽 KDE 重叠密度曲线图]]
 - [[templates/dual-scale-pathway-comp-heatmap|双色阶 M1/M2 与 CancerSEA 通路热图对齐组织/样本/计数条]]
 - [[templates/cancersea-multitrack-oncoplot|多轨对齐 TCGA 突变瀑布图+CancerSEA ssGSEA 热图+临床色带]]
 
@@ -66,6 +65,7 @@
 - [[templates/vector-flow-umap|VECTOR 发育向量场与分化潜能 UMAP 图]]
 - [[templates/visium-hex-celldegree|Visium 六边形 6-NN 空间异型连接度（CellDegree）图]]
 - [[templates/spatial-he-coexpr-raincloud-card|Visium 切片横幅+反卷积分布+通路热图+镜像雨云组合卡]]
+- [[templates/spatial-nn-kde-overlap|Visium 空间跨点最近邻共同带宽 KDE 重叠密度曲线图]]
 - [[templates/voronoi-neighborhood-mosaic|Voronoi 细胞空间邻域镶嵌图]]
 - [[templates/bulk-de-volcano|bulk 差异火山图（分级着色）]]
 - [[templates/split-category-receptor-heatmap|ggh4x 彩色功能分类顶条+白缝分块受体热图]]
