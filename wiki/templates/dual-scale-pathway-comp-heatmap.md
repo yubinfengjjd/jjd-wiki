@@ -1,0 +1,76 @@
+---
+type: template
+id: dual-scale-pathway-comp-heatmap
+title: 双色阶 M1/M2 与 CancerSEA 通路热图对齐组织/样本/计数条
+status: draft
+layouts: []
+sources:
+- methods/gene-set-scoring
+panels: []
+language: r
+primary_method: gene-set-scoring
+style_tier: variant
+journal_style: npj Precision Oncology (2026)
+tags:
+- single-cell
+- transcriptomics
+chart_types:
+- heatmap
+- stacked-bar-flow
+keywords:
+- macrophage
+- polarization
+- CancerSEA
+- dual-colorbar
+- composition-bar
+favorite: false
+---
+# 双色阶 M1/M2 与 CancerSEA 通路热图对齐组织/样本/计数条
+
+![[templates/dual-scale-pathway-comp-heatmap/preview.png]]
+
+<!-- facts:start -->
+- 来源：[[methods/gene-set-scoring|基因集与通路签名打分]]
+- 语言：r
+- 标签：single-cell、transcriptomics
+- 图型：[[chart-types/heatmap]] · [[chart-types/stacked-bar-flow]]
+- 输入接口：未声明 · 未声明
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
+
+- 方法配图关系（语义审查）：
+  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+<!-- facts:end -->
+
+## 适用
+
+单行水平联排两套独立色标热图（左侧 M1/M2 极化得分绿-黄-红渐变 + 中部 14 条 CancerSEA 功能通路黄-橙-深红渐变，各自顶部独立水平色条与单元格精确数值），右侧严格行对齐组织构成堆叠比例条、样本构成堆叠比例条、亚群细胞计数水平条及原生分类图例。对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 3G 风格。
+
+## 不适用
+
+单一色标功能基因或通路 Z-score 热图请使用同槽位默认模板 `pathway-zscore-heatmap`。
+
+## 知识关联检查
+
+2026-11-27：归属主方法 [[methods/gene-set-scoring]]，作为 `(gene-set-scoring, heatmap)` 槽位（默认模板 `pathway-zscore-heatmap`）的 `npj Precision Oncology (2026)` 画风变体（`style_tier: variant`，继承 `tags[0]: single-cell`）；真实示例数据取自 PMC13788201 `fig03_macro_heatmap_summary.tsv`（10.4 KB）与 `fig03_macro_m1_m2_hypoxia.tsv` 精简元数据列（48.1 KB，全量 1,142 个真实巨噬细胞零裁剪）。
+
+## 数据要求
+
+### pathway_summary（macro_pathway_summary.csv）：双色阶通路均值长表 （模板内联表结构）
+
+- `subtype`, `category`（`M1M2` 或 `CancerSEA`）, `signature`, `mean`
+
+### cell_metadata（macro_cell_metadata.csv）：单细胞组织与样本元数据表
+
+- `mye_subtype`, `tissue_group`, `sample_id`
+
+### 可覆盖的 style
+
+- `title`：`"Dual-Scale M1/M2 & CancerSEA UCell Heatmap Aligned with Tissue, Sample & Count Bars"`
+- `width_in`：`11.4`
+- `height_in`：`3.4`
+- `dpi`：`300`
+
+## 使用记录
+
+<!-- user:start -->
+<!-- user:end -->

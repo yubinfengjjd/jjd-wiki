@@ -1,0 +1,47 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "nn_distances": {
+      "interface": "",
+      "filename": "spatial_nn_distances.csv",
+      "description": "Visium 跨点排除自身最近邻距离表（ln_status, query_type, distance_mode, dist_um）",
+      "required": true,
+      "columns": {
+        "ln_status": { "type": "str", "description": "临床分组（如 PTC(LN-) / PTC(LN+)）", "required": true },
+        "query_type": { "type": "str", "description": "空间配对方向（如 SPP1TAM_to_SPP1TAM / TM4SF1Malig_to_SPP1TAM）", "required": true },
+        "distance_mode": { "type": "str", "description": "距离口径（cross_spot_exclude_self）", "required": true },
+        "dist_um": { "type": "float", "description": "跨点欧氏最近邻距离（um）", "required": true }
+      }
+    },
+    "nn_overlap": {
+      "interface": "",
+      "filename": "spatial_nn_overlap.csv",
+      "description": "共同带宽单位面积 KDE 重叠面积参考表",
+      "required": true,
+      "columns": {
+        "ln_status": { "type": "str", "description": "临床分组", "required": true },
+        "distance_mode": { "type": "str", "description": "距离口径", "required": true },
+        "kde_overlap_area": { "type": "float", "description": "参考 KDE 重叠面积", "required": true }
+      }
+    },
+    "coenrichment": {
+      "interface": "",
+      "filename": "spatial_coenrichment.csv",
+      "description": "同点共富集比例汇总表",
+      "required": true,
+      "columns": {
+        "sample_id": { "type": "str", "description": "切片或汇总标识（POOLED_*）", "required": true },
+        "ln_status": { "type": "str", "description": "临床分组", "required": true },
+        "pct_malig_coenriched_same_spot": { "type": "float", "description": "同点共富集比例（0-1）", "required": true }
+      }
+    }
+  },
+  "style": {
+    "title": "Visium Cross-Spot Nearest-Neighbor Common-BW KDE Overlap",
+    "width_in": 5.6,
+    "height_in": 6.6,
+    "dpi": 300
+  },
+  "parameters": {}
+}

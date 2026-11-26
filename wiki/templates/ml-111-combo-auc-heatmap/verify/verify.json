@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-26T18:53:25.399405+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/ml-111-combo-auc-heatmap/spec.json": "e059b67ede788539664e9b3e88da14b9bad1ab93d9ad1f62bff2c89508302e6f",
+    "templates/ml-111-combo-auc-heatmap/code/render.R": "b7508889a605f655e26e125da82854d0b859695e127e8cca00115f71c3080aa9",
+    "inline/models_auc#columns": "9d96bafd0b8138e93019923aeaafae0d36c232f74b696d4bb5fd6b4912761d68",
+    "templates/ml-111-combo-auc-heatmap/example/ml_111_auc.csv": "147e3e79b92f1c60a38a0da08d93232733c2af6b940f933ab7cd02f02bf0f938"
+  },
+  "outputs": {
+    "png": "7e552a00df22edacc2f72bb131daf0de66f6a5fd3301531d74ca6da7292d4cd0",
+    "pdf": "3104b16ac39abc7c3db11ad3c4657a4c7e162c5cf3fcf01f2977e93efc2bc96f",
+    "svg": "33960c6146e3448b9c15e51f125d59a59d0b877d5c92c55a976893bcf230b363"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
