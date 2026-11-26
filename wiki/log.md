@@ -964,3 +964,5 @@
 ## [2026-11-26 18:41 UTC] acceptance check spatial-transcriptomics-microenvironment
 
 ## [2026-11-26 18:42 UTC] acceptance check molecular-subtyping-clustering
+
+## [2026-11-26 18:42 UTC] acceptance check differential-expression
