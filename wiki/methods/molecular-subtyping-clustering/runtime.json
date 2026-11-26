@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "molecular-subtyping-clustering",
+  "implementations": [
+    {
+      "id": "genenmf-intratumoral-mp",
+      "entry": "code/genenmf_intratumoral_mp.R",
+      "entry_function": "run_genenmf_intratumoral_mp",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/genenmf_intratumoral_mp.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "Seurat",
+          "SeuratObject",
+          "GeneNMF",
+          "Matrix",
+          "UCell"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "GeneNMF",
+        "license": "GPL-3",
+        "functions": [
+          "genenmf_intratumoral_mp.R:run_genenmf_intratumoral_mp"
+        ]
+      }
+    }
+  ]
+}
