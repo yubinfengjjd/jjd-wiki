@@ -36,7 +36,6 @@
 
 ### draft
 
-- [[templates/nmf-metaprogram-sensitivity|GeneNMF 共识元程序数量（nMP）多指标敏感性趋势图]]
 - [[templates/spatial-nn-kde-overlap|Visium 空间跨点最近邻共同带宽 KDE 重叠密度曲线图]]
 - [[templates/dual-scale-pathway-comp-heatmap|双色阶 M1/M2 与 CancerSEA 通路热图对齐组织/样本/计数条]]
 - [[templates/cancersea-multitrack-oncoplot|多轨对齐 TCGA 突变瀑布图+CancerSEA ssGSEA 热图+临床色带]]
@@ -51,6 +50,7 @@
 - [[templates/complexheatmap-split-corr|ComplexHeatmap 双轨行注释分块相关性星号热图]]
 - [[templates/fy-nomogram|Cox/Logistic 列线图与校准曲线]]
 - [[templates/depmap-dual-scale-heatmap|DepMap 双标度横向黑框基因依赖性与效应热图]]
+- [[templates/nmf-metaprogram-sensitivity|GeneNMF 共识元程序数量（nMP）多指标敏感性趋势图]]
 - [[templates/gseavis-tri-track|GseaVis 三轨跑分曲线-红蓝排序梯度-指标分布图]]
 - [[templates/km-survival-curve|KM 生存曲线与风险表]]
 - [[templates/fy-lasso|LASSO Cox 系数路径与交叉验证图]]

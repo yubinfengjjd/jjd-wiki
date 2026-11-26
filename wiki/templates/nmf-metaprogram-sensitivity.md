@@ -2,7 +2,7 @@
 type: template
 id: nmf-metaprogram-sensitivity
 title: GeneNMF 共识元程序数量（nMP）多指标敏感性趋势图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/molecular-subtyping-clustering
@@ -55,11 +55,16 @@ favorite: false
 
 ## 数据要求
 
-### sensitivity（nmp_sensitivity.csv）：GeneNMF 不同 nMP 下的 5 项稳定性敏感性指标表 （模板内联表结构）
+### sensitivity（nmp_sensitivity.csv）：GeneNMF 不同共识元程序数量（nMP）下的 5 项稳定性敏感性指标长表 （模板内联表结构）
 
-- `nMP`（int）：预设共识元程序数量
-- `sample_coverage`, `silhouette`, `within_similarity`（float）：覆盖率、轮廓系数与程序内余弦相似度
-- `n_consensus_genes`, `n_constituent_programs`（int）：共识基因数与构成子程序数
+| 列 | 类型 | 含义 |
+|---|---|---|
+| nMP | int | 预设共识元程序数 K |
+| sample_coverage | float | 样本覆盖率 |
+| silhouette | float | 平均轮廓系数 |
+| within_similarity | float | 元程序内余弦相似度均值 |
+| n_consensus_genes | int | 共识基因数 |
+| n_constituent_programs | int | 构成子程序数 |
 
 ### 可覆盖的 style
 

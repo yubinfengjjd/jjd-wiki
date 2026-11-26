@@ -980,3 +980,5 @@
 ## [2026-11-26 18:56 UTC] verify dual-scale-pathway-comp-heatmap
 
 ## [2026-11-26 18:58 UTC] ready ml-111-combo-auc-heatmap
+
+## [2026-11-26 18:58 UTC] ready nmf-metaprogram-sensitivity
