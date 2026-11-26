@@ -36,7 +36,6 @@
 
 ### draft
 
-- [[templates/ml-111-combo-auc-heatmap|111 种机器学习组合多队列 AUC 热图与均值条形图]]
 - [[templates/nmf-metaprogram-sensitivity|GeneNMF 共识元程序数量（nMP）多指标敏感性趋势图]]
 - [[templates/spatial-nn-kde-overlap|Visium 空间跨点最近邻共同带宽 KDE 重叠密度曲线图]]
 - [[templates/dual-scale-pathway-comp-heatmap|双色阶 M1/M2 与 CancerSEA 通路热图对齐组织/样本/计数条]]
@@ -45,6 +44,7 @@
 ### ready
 
 - [[templates/permutation-null-hist-vline|1,000 次空间标签置换零分布直方图+观测值红虚线]]
+- [[templates/ml-111-combo-auc-heatmap|111 种机器学习组合多队列 AUC 热图与均值条形图]]
 - [[templates/mosaic-marginal-corr-grid|2D 分箱主导亚群马赛克相关性矩阵+边缘堆叠密度图]]
 - [[templates/cellchat-signaling-role-scatter|CellChat 信号通路发送-接收强度二维角色散点图]]
 - [[templates/cellchat-bubble-highlight-grid|CellChat 网格线+暗红高亮关键配受体通讯气泡图]]

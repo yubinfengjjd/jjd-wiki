@@ -2,7 +2,7 @@
 type: template
 id: ml-111-combo-auc-heatmap
 title: 111 种机器学习组合多队列 AUC 热图与均值条形图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/regression-resampling-evaluation
@@ -56,11 +56,17 @@ favorite: false
 
 ## 数据要求
 
-### models_auc（ml_111_auc.csv）：111 种机器学习模型组合多队列 AUC 评估表 （模板内联表结构）
+### models_auc（ml_111_auc.csv）：多算法机器学习组合在多队列（Train/Test/Meta(B)/Meta(F)/OOF）的 AUC 评估矩阵与排序均值表 （模板内联表结构）
 
-- `model`（str）：算法组合名称
-- `auc_train`, `auc_tcga_test`, `auc_meta_batch_combat_unlabeled`, `auc_meta_frozen_single_sample`, `auc_nested_oof`（float）：各队列 AUC
-- `auc_mean_train_test_meta_batch`（float）：用于降序排列与右侧条形图展示的综合平均 AUC
+| 列 | 类型 | 含义 |
+|---|---|---|
+| model | str | 机器学习算法组合名称 |
+| auc_train | float | 训练集 AUC |
+| auc_tcga_test | float | 内部测试集 AUC |
+| auc_meta_batch_combat_unlabeled | float | 外部批处理队列 AUC |
+| auc_meta_frozen_single_sample | float | 外部冻结单样本队列 AUC |
+| auc_nested_oof | float | 嵌套交叉验证折外 OOF AUC |
+| auc_mean_train_test_meta_batch | float | 模型排序用综合平均 AUC |
 
 ### 可覆盖的 style
 
