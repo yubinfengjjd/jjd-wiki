@@ -2,7 +2,7 @@
 type: template
 id: dual-scale-pathway-comp-heatmap
 title: 双色阶 M1/M2 与 CancerSEA 通路热图对齐组织/样本/计数条
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/gene-set-scoring
@@ -55,13 +55,22 @@ favorite: false
 
 ## 数据要求
 
-### pathway_summary（macro_pathway_summary.csv）：双色阶通路均值长表 （模板内联表结构）
+### pathway_summary（macro_pathway_summary.csv）：巨噬细胞亚群在 M1M2（M1/M2 极化）与 CancerSEA 14 条功能通路的均值热图长表 （模板内联表结构）
 
-- `subtype`, `category`（`M1M2` 或 `CancerSEA`）, `signature`, `mean`
+| 列 | 类型 | 含义 |
+|---|---|---|
+| subtype | str | 巨噬细胞亚群名称 |
+| category | str | 色阶分组（M1M2 或 CancerSEA） |
+| signature | str | 功能通路或极化标签名称 |
+| mean | float | 亚群平均 UCell 活性得分 |
 
-### cell_metadata（macro_cell_metadata.csv）：单细胞组织与样本元数据表
+### cell_metadata（macro_cell_metadata.csv）：单细胞级亚群、组织来源与样本编号元数据表（用于构建右侧对齐的组织/样本堆叠条与细胞计数条） （模板内联表结构）
 
-- `mye_subtype`, `tissue_group`, `sample_id`
+| 列 | 类型 | 含义 |
+|---|---|---|
+| mye_subtype | str | 巨噬细胞亚群名称 |
+| tissue_group | str | 组织分组（ANT / Tumor(LN-) / Tumor(LN+)） |
+| sample_id | str | 样本编号 |
 
 ### 可覆盖的 style
 

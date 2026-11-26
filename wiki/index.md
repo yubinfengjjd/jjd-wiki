@@ -36,7 +36,6 @@
 
 ### draft
 
-- [[templates/dual-scale-pathway-comp-heatmap|双色阶 M1/M2 与 CancerSEA 通路热图对齐组织/样本/计数条]]
 
 ### ready
 
@@ -112,6 +111,7 @@
 - [[templates/mirrored-prop-bar|双向镜像正/负分组细胞比例条形图]]
 - [[templates/fy-nsurvv3|双基因高低分组生存曲线]]
 - [[templates/split-condition-umap|双条件并排分面亚群 UMAP]]
+- [[templates/dual-scale-pathway-comp-heatmap|双色阶 M1/M2 与 CancerSEA 通路热图对齐组织/样本/计数条]]
 - [[templates/raincloud-box-combo|叠层核密度-地毯须线-水平箱线组合图（Raincloud Combo）]]
 - [[templates/fy-fancybar|含亚组的多组均值柱图与比较]]
 - [[templates/radial-arc-cor-track|四分之一圆弧相关性与比例同心轨道图]]
