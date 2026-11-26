@@ -974,3 +974,5 @@
 ## [2026-11-26 18:54 UTC] verify nmf-metaprogram-sensitivity
 
 ## [2026-11-26 18:56 UTC] verify spatial-nn-kde-overlap
+
+## [2026-11-26 18:56 UTC] verify cancersea-multitrack-oncoplot

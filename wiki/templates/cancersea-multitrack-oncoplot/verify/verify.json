@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-26T18:56:05.588956+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/cancersea-multitrack-oncoplot/spec.json": "7893b20f496587ed60488b5e52645be6f73c42c8afe396c2b1430773da2597e8",
+    "templates/cancersea-multitrack-oncoplot/code/render.R": "179155427041b19621f6c205e1b4431e8b6a23454b96787a31a4838c50f4d1f2",
+    "inline/oncoplot_cancersea#columns": "36c469862d7bbd98b5f86c5e599fb922949eb34943bd34edde792d0ba82134d8",
+    "inline/pathway_fdr#columns": "d0eac1b1540525bff801617b76f63a34c82d4163eb8eaefc71a090866aa84b95",
+    "templates/cancersea-multitrack-oncoplot/example/pathway_fdr.csv": "9050d824fa61388947fc8e9b36cc185123243d3c164497ede3c3568efab39f46",
+    "templates/cancersea-multitrack-oncoplot/example/tcga_oncoplot_cancersea.csv": "014d4c4ea11a2ff244a00de50e9aa42787cf78aa5af95578fea3c75cb5565a3b"
+  },
+  "outputs": {
+    "png": "5aea7f1b35819f12058ccd36c36d8524293f7fd4823a6191416c3dbc1ee1e7d0",
+    "pdf": "3a61e79be6e2877be3c7fb88ccf89079abffa1bc3c98751954124701a03bd4fd",
+    "svg": "128b6ad42fad2670764a92cfa937a16dfdeaa9bb5032b43dc5d95b31a1358d58"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
