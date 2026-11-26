@@ -970,3 +970,5 @@
 ## [2026-11-26 18:43 UTC] acceptance check binary-ml-benchmark
 
 ## [2026-11-26 18:53 UTC] verify ml-111-combo-auc-heatmap
+
+## [2026-11-26 18:54 UTC] verify nmf-metaprogram-sensitivity
