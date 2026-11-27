@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T20:42:03.898415+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/gseavis-multigrid-running-es/spec.json": "bca967bbb987faa912ce7fc47c46797dad29384efac6b6aa240a280268119414",
+    "templates/gseavis-multigrid-running-es/code/render.R": "2a1352b38a110ea7eecc88cfd10b9fc7b81e52a53d673bb56c8ec48e436c1e7b",
+    "interfaces/deg-result-table#columns": "9ed7fc1854459b0950332ca020b29620b944260d17e391b27e20941c6c64eb21",
+    "templates/gseavis-multigrid-running-es/example/deg-result-table.csv": "b74986f447a5ea53c60566bbac1405d3aab18d1606c87e7ff5d5f740812a58ab"
+  },
+  "outputs": {
+    "png": "84974944921ab82188c995d001d221a40b8f37a928dc20c5930a9e87f2168a14",
+    "pdf": "8e90df41661a9e7d6de47bc14bad417d6d73f7534eab6936a86a364480726571",
+    "svg": "4167d2b5c847966c66c2e07019a707c5fd7a3af870e15d1cb7bb8d50b02dbdda"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
