@@ -1362,3 +1362,5 @@
 ## [2026-11-27 23:20 UTC] acceptance check templates/ml-single-roc-bootstrap-ci
 
 ## [2026-11-27 23:20 UTC] acceptance check templates/ml-thick-gap-confusion-card
+
+## [2026-11-27 23:20 UTC] acceptance check templates/ml-threshold-tradeoff-facets
