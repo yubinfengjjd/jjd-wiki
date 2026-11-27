@@ -1126,3 +1126,5 @@
 ## [2026-11-27 21:14 UTC] scaffold native template km-paired-topbox-survminer
 
 ## [2026-11-27 21:15 UTC] scaffold native template aligned-table-arrow-forest
+
+## [2026-11-27 21:15 UTC] scaffold native template concentric-funnel-ml-upset
