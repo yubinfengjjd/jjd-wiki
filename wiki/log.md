@@ -1318,3 +1318,5 @@
 ## [2026-11-27 23:19 UTC] acceptance check templates/cell-prop-flow-bar
 
 ## [2026-11-27 23:19 UTC] acceptance check templates/cellchat-circos-multi
+
+## [2026-11-27 23:19 UTC] acceptance check templates/cellchat-dual-cohort-highlight-bubble
