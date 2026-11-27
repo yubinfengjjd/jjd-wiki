@@ -22,7 +22,7 @@ keywords:
 - data.table
 favorite: false
 primary_method: immune-infiltration-tme
-style_tier: default
+style_tier: variant
 journal_style: FigureYa
 ---
 # 基因与免疫浸润相关性图
