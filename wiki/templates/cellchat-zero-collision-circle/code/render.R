@@ -110,9 +110,9 @@ plot_one_circle <- function(sub_df, grp_title, global_max) {
     g,
     layout             = coords,
     rescale            = FALSE,
-    xlim               = c(-1.68, 1.68),
-    ylim               = c(-1.55, 1.55),
-    vertex.size        = if (n_nodes <= 4L) 22 else max(12, 22 - n_nodes),
+    xlim               = c(-1.86, 1.86),
+    ylim               = c(-1.60, 1.60),
+    vertex.size        = if (n_nodes <= 4L) 21 else max(12, 22 - n_nodes),
     vertex.color       = unname(node_pal[nodes]),
     vertex.frame.color = "#111111",
     vertex.label       = NA,
@@ -140,8 +140,12 @@ plot_one_circle <- function(sub_df, grp_title, global_max) {
                    cex = cex_lbl, font = 2, adj = c(ax, ay), col = "#111111", xpd = NA)
   }
   t_disp <- gsub("-", "\u2212", grp_title, fixed = TRUE)
-  if (mode == "weight" && use_scale100) t_disp <- paste0(t_disp, " (\u00D710\u207B\u00B2)")
-  graphics::mtext(t_disp, side = 3, line = 0.2, cex = 0.88, font = 2, col = "#111111")
+  if (mode == "weight" && use_scale100) {
+    t_expr <- bquote(bold(.(t_disp) ~ "(\u00D710"^-2 * ")"))
+    graphics::mtext(t_expr, side = 3, line = 0.2, cex = 0.88, col = "#111111")
+  } else {
+    graphics::mtext(t_disp, side = 3, line = 0.2, cex = 0.88, font = 2, col = "#111111")
+  }
 }
 
 # Precompute global max across all cohorts so edge widths are directly comparable
@@ -157,7 +161,7 @@ h_in <- if (!is.null(style$height_in)) as.numeric(style$height_in) else 3.8
 dpi_val <- if (!is.null(style$dpi)) as.integer(style$dpi) else 300L
 
 draw_fn <- function() {
-  op <- graphics::par(mfrow = c(1L, n_pan), mar = c(0.6, 0.6, 1.8, 0.6), bg = "white")
+  op <- graphics::par(mfrow = c(1L, n_pan), mar = c(0.6, 1.2, 1.8, 1.2), bg = "white")
   on.exit(graphics::par(op), add = TRUE)
   for (g_nm in pan_grps) {
     sub_df <- df[df$group == g_nm, , drop = FALSE]

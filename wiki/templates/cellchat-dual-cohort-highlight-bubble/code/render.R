@@ -99,6 +99,7 @@ grad_cols <- if (pal_mode == "sequential") {
 pr <- range(agg$prob, na.rm = TRUE)
 if (diff(pr) < 1e-8) pr <- c(max(0, pr[1] * 0.8), pr[2] * 1.2 + 0.01)
 bks <- seq(pr[1], pr[2], length.out = 3)
+bk_fmt <- if (pr[2] < 0.005) "%.4f" else if (pr[2] < 0.05) "%.3f" else "%.2f"
 
 np <- length(pair_ord); ng <- length(grp_ord)
 max_p_ch <- max(nchar(pair_ord))
@@ -118,7 +119,7 @@ p <- ggplot2::ggplot(agg, ggplot2::aes(x = pair_f, y = grp_f, colour = prob, siz
     colors = grad_cols,
     limits = pr,
     breaks = bks,
-    labels = sprintf("%.2f", bks),
+    labels = sprintf(bk_fmt, bks),
     name   = "Commun.\nProb."
   ) +
   ggplot2::scale_size_identity() +

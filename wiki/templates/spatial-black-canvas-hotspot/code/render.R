@@ -126,7 +126,6 @@ p <- ggplot2::ggplot() +
     name   = leg_title
   ) +
   { if (nf > 1L || ng > 1L) ggplot2::facet_grid(feature_f ~ group_f, scales = "free") else NULL } +
-  ggplot2::coord_fixed() +
   ggplot2::guides(colour = ggplot2::guide_colorbar(
     barwidth = grid::unit(0.28, "cm"), barheight = grid::unit(2.4, "cm"),
     frame.colour = "#CCCCCC", frame.linewidth = 0.40, ticks.colour = "#FFFFFF"
@@ -134,6 +133,7 @@ p <- ggplot2::ggplot() +
   ggplot2::labs(title = title_txt) +
   ggplot2::theme_void(base_size = 8.2, base_family = "sans") +
   ggplot2::theme(
+    aspect.ratio      = 1,
     plot.background   = ggplot2::element_rect(fill = "#000000", colour = NA),
     panel.background  = ggplot2::element_rect(fill = "#000000", colour = "#FFFFFF", linewidth = 0.55),
     panel.spacing     = grid::unit(4, "pt"),

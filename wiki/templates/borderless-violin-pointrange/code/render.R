@@ -154,7 +154,7 @@ p <- ggplot2::ggplot(vln_df, ggplot2::aes(x = ident, y = val_kde, fill = ident))
     axis.text.x      = ggplot2::element_text(angle = 38, hjust = 1, size = x_fs, colour = x_cols),
     axis.text.y      = ggplot2::element_text(size = 7.8, colour = "#111111"),
     axis.title.y     = ggplot2::element_text(size = 8.6, face = "bold", colour = "#111111"),
-    plot.margin      = ggplot2::margin(8, 8, 6, 6)
+    plot.margin      = ggplot2::margin(8, 8, 6, max(8, round(max_ch * 1.15)))
   )
 
 ggplot2::ggsave(file.path(out_dir, "figure.png"), plot = p, width = w_in, height = h_in, dpi = dpi_val, bg = "white")

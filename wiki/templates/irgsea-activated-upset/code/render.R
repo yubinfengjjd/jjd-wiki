@@ -154,11 +154,14 @@ p_top <- ggplot2::ggplot(comb_df, ggplot2::aes(x = x_idx, y = cnt)) +
     plot.margin      = ggplot2::margin(6, 6, 2, 2)
   )
 
-# Bottom-left panel: Reversed colored horizontal set-size bars ("Counts")
+# Bottom-left panel: Reversed colored horizontal set-size bars ("Counts") using explicit geom_rect
 max_ss <- max(1L, max(set_df$cnt))
-p_left <- ggplot2::ggplot(set_df, ggplot2::aes(x = cnt, y = y_idx, fill = I(fill_col))) +
-  ggplot2::geom_col(width = 0.66, colour = "#111111", linewidth = 0.50) +
-  ggplot2::scale_x_reverse(limits = c(max_ss * 1.12, 0), breaks = scales::pretty_breaks(n = 3), expand = c(0, 0)) +
+p_left <- ggplot2::ggplot(set_df) +
+  ggplot2::geom_rect(
+    ggplot2::aes(xmin = 0, xmax = cnt, ymin = y_idx - 0.34, ymax = y_idx + 0.34, fill = I(fill_col)),
+    colour = "#111111", linewidth = 0.50
+  ) +
+  ggplot2::scale_x_reverse(limits = c(max_ss * 1.14, 0), breaks = scales::pretty_breaks(n = 3), expand = c(0, 0)) +
   ggplot2::scale_y_continuous(limits = c(0.45, n_sets + 0.55), breaks = set_df$y_idx, labels = set_df$set, position = "right", expand = c(0, 0)) +
   ggplot2::labs(x = "Counts", y = NULL) +
   ggplot2::theme_classic(base_size = 8.0, base_family = "sans") +

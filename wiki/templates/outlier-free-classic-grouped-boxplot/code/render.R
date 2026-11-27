@@ -116,7 +116,7 @@ p <- ggplot2::ggplot(df, ggplot2::aes(x = feature, y = score, fill = grp)) +
     legend.key.height  = grid::unit(7, "pt"),
     legend.text        = ggplot2::element_text(size = 7.8, colour = "#111111"),
     legend.margin      = ggplot2::margin(0, 0, 2, 0),
-    plot.margin        = ggplot2::margin(6, 8, 6, 6)
+    plot.margin        = ggplot2::margin(6, 8, 6, max(8, round(max_f_ch * 1.15)))
   )
 
 ggplot2::ggsave(file.path(out_dir, "figure.png"), plot = p, width = w_in, height = h_in, dpi = dpi_val, bg = "white")

@@ -1084,3 +1084,5 @@
 ## [2026-11-27 20:44 UTC] verify spatial-black-canvas-hotspot
 
 ## [2026-11-27 20:45 UTC] verify irgsea-activated-upset
+
+## [2026-11-27 20:49 UTC] verify roe-centered-colorbar-heatmap

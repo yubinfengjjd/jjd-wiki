@@ -12,6 +12,7 @@ suppressPackageStartupMessages({
   library(tidyr)
   library(readr)
   library(jsonlite)
+  library(cowplot)
   library(patchwork)
   library(grid)
 })
@@ -238,11 +239,10 @@ p_leg <- ggplot2::ggplot(ldf, ggplot2::aes(y = y)) +
   ggplot2::theme_void() +
   ggplot2::theme(plot.margin = ggplot2::margin(4, 6, 4, 2))
 
-p_left_top <- patchwork::plot_spacer()
-p_final <- ((p_left_top | p_top) / (p_dend | p_main) +
-              patchwork::plot_layout(heights = c(0.11, 0.89), widths = c(0.10, 0.90))) |
-           p_leg
-p_final <- p_final + patchwork::plot_layout(widths = c(0.76, 0.24))
+# Align p_top and p_main strictly on left/right axes so Cluster/Direction strips sit 100% flush above columns!
+p_mid <- cowplot::plot_grid(p_top, p_main, ncol = 1, align = "v", axis = "lr", rel_heights = c(0.11, 0.89))
+p_dend_col <- cowplot::plot_grid(NULL, p_dend, ncol = 1, rel_heights = c(0.11, 0.89))
+p_final <- cowplot::plot_grid(p_dend_col, p_mid, p_leg, nrow = 1, rel_widths = c(0.09, 0.67, 0.24))
 
 ggplot2::ggsave(file.path(out_dir, "figure.png"), plot = p_final, width = w_in, height = h_in, dpi = dpi_val, bg = "white")
 ggplot2::ggsave(file.path(out_dir, "figure.pdf"), plot = p_final, width = w_in, height = h_in, device = grDevices::cairo_pdf, bg = "white")

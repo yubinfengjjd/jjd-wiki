@@ -153,7 +153,9 @@ pretty_pw <- function(x) {
   s <- gsub("_", " ", s)
   s <- gsub("\\bTNFA\\b", paste0("TNF", intToUtf8(0x03B1L)), s)
   s <- gsub("\\bNFKB\\b", paste0("NF-", intToUtf8(0x03BAL), "B"), s)
-  if (nchar(s) > 36) paste0(substr(s, 1, 34), "...") else s
+  wrapped <- strwrap(s, width = 26)
+  if (length(wrapped) > 2L) wrapped <- c(wrapped[1], paste0(substr(wrapped[2], 1, 23), "..."))
+  paste(wrapped, collapse = "\n")
 }
 
 target_pws <- res_df$ID
@@ -196,14 +198,14 @@ plots_list <- lapply(target_pws, function(pw) {
   ap[[1]] <- ap[[1]] +
     ggplot2::ggtitle(pretty_pw(pw)) +
     ggplot2::theme(
-      plot.title   = ggplot2::element_text(size = 8.0, face = "bold", hjust = 0.5, colour = "#111111", margin = ggplot2::margin(b = 2)),
+      plot.title   = ggplot2::element_text(size = 7.4, face = "bold", hjust = 0.5, lineheight = 0.95, colour = "#111111", margin = ggplot2::margin(b = 2)),
       axis.title.y = ggplot2::element_text(size = 7.0, colour = "#111111")
     )
   ap[[2]] <- ap[[2]] +
     ggplot2::theme(
       axis.title.x = ggplot2::element_text(size = 6.6, colour = "#111111", margin = ggplot2::margin(t = 2))
     )
-  ggplotify::as.ggplot(ap) + ggplot2::theme(plot.margin = ggplot2::margin(3, 3, 3, 3))
+  ggplotify::as.ggplot(ap) + ggplot2::theme(plot.margin = ggplot2::margin(4, 6, 4, 6))
 })
 
 p_final <- patchwork::wrap_plots(plots_list, ncol = ncol_g)

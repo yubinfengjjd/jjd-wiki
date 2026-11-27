@@ -1,19 +1,19 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-27T20:35:50.393015+00:00",
+  "timestamp": "2026-11-27T20:49:03.057860+00:00",
   "exit_code": 0,
   "inputs": {
-    "templates/roe-centered-colorbar-heatmap/spec.json": "ce88f092e1c8cf3f93eb4f9bedfa0c63d511a9c5dfdad8780f188220e56966dc",
+    "templates/roe-centered-colorbar-heatmap/spec.json": "97767b0fb2441820feecc1e1810d1b9502a96dd959c63b46cbfd2e1320fb63db",
     "templates/roe-centered-colorbar-heatmap/code/render.R": "782b136c38f96afe2d4cf7c1026f0f0b5047c561cc32eb544523381eec50d169",
     "interfaces/cell-proportion-stats#columns": "6dd806fb3efd3b673523e48fe7e39be5b3d5024eb238532ada80f436d389c235",
     "interfaces/pathway-score-table#columns": "c1fb328954f53d8a3ff429f2a9d839fbaaee3cf6d343f52aea002c64e7dc8137",
-    "templates/roe-centered-colorbar-heatmap/example/cell-proportion-stats.csv": "d66a90ed947fc734621f1eb04abe27c9d2dd9f200ee44477aef79cc37db47462",
+    "templates/roe-centered-colorbar-heatmap/example/cell-proportion-stats.csv": "35ec8dba56734fe25782b8610f409b6def52c9fe39e3d141bb8182dcce27bc92",
     "templates/roe-centered-colorbar-heatmap/example/pathway-score-table.csv": "68e61609aeb26540001d4cc2f040c0d95f5e0759b95efb2d7222e8ed9f926991"
   },
   "outputs": {
-    "png": "f27080742b6868f4e391d26dc110750a723ff3e489b171e694917cdbc9c3d485",
-    "pdf": "7b57f28b5a97f4886439b970b50d7fc52cfdcb83ea9d71dd0d6f42f2b023f800",
-    "svg": "73d05f670b5b338405ad0782c73ae09ad659a07ba546dc722d0a07fdae176549"
+    "png": "4ea915ced7e653089866d3f271c23d9f7104b7e7e27ca4bc414ef2a75aa8b99b",
+    "pdf": "7ea8589f2c18bfe916a131e1e2c8c802e818b2ea0abbdaaa0dc7a97bf304875e",
+    "svg": "acb60d897b03b8be91cde05a7b5fd3b1680fab77b3bc2ab4b6eb28911f95afc3"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
