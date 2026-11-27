@@ -5,10 +5,10 @@ title: rmda双底轴临床决策曲线
 status: draft
 layouts: []
 sources:
-- methods/ml-consensus-binary-benchmark
+- methods/binary-ml-benchmark
 panels: []
 language: r
-primary_method: ml-consensus-binary-benchmark
+primary_method: binary-ml-benchmark
 style_tier: default
 craft_tier: gold
 journal_style: npj Precision Oncology 2026
@@ -31,7 +31,7 @@ favorite: false
 ![[templates/rmda-dual-axis-dca/preview.png]]
 
 <!-- facts:start -->
-- 来源：[[methods/ml-consensus-binary-benchmark|methods/ml-consensus-binary-benchmark]]
+- 来源：[[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]]
 - 语言：r
 - 标签：机器学习、multi-omics
 - 图型：[[chart-types/decision-curve]]
@@ -52,7 +52,7 @@ favorite: false
 
 ## 知识关联检查
 
-2026-11-28：归属主方法 [[methods/ml-consensus-binary-benchmark]]，填补空白槽位 `(binary-ml-benchmark, decision-curve)` 设为 `style_tier: default` (`craft_tier: gold`)；绑定标准接口 [[interfaces/binary-ml-predictions]]；真实小样本取自 PMC13788201 `fig07_top5_roc_pr_dca_cal_thresh.tsv`。
+2026-11-28：归属主方法 [[methods/binary-ml-benchmark]]，填补空白槽位 `(binary-ml-benchmark, decision-curve)` 设为 `style_tier: default` (`craft_tier: gold`)；绑定标准接口 [[interfaces/binary-ml-predictions]]；真实小样本取自 PMC13788201 `fig07_top5_roc_pr_dca_cal_thresh.tsv`。
 
 ## 数据要求
 

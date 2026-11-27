@@ -1200,3 +1200,5 @@
 ## [2026-11-27 21:42 UTC] verify ml-multimodel-roc-panel
 
 ## [2026-11-27 21:42 UTC] verify ml-multimodel-pr-curve
+
+## [2026-11-27 21:45 UTC] map method for beeswarm-median-iqr-brackets
