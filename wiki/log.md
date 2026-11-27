@@ -1136,3 +1136,5 @@
 ## [2026-11-27 21:17 UTC] scaffold native template ml-multimodel-pr-curve
 
 ## [2026-11-27 21:17 UTC] scaffold native template rmda-dual-axis-dca
+
+## [2026-11-27 21:17 UTC] scaffold native template ml-threshold-tradeoff-facets

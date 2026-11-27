@@ -37,6 +37,7 @@
 ### draft
 
 - [[templates/ml-single-roc-bootstrap-ci|单模型锁定方向阶梯ROC与Bootstrap置信带图]]
+- [[templates/ml-threshold-tradeoff-facets|四分面阈值权衡曲线图（敏感度特异度PPV与NPV）]]
 - [[templates/grouped-spearman-lm-scatter|多分组色彩形状散点线性回归与Spearman注记图]]
 - [[templates/ml-multimodel-roc-panel|多模型对比ROC曲线与右下阶梯彩字AUROC图]]
 - [[templates/ml-multimodel-pr-curve|多模型对比精确率召回率PR曲线与梯形AUPRC图]]
