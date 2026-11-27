@@ -121,7 +121,7 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[templates/libra-deltapct-volcano|Libra双向DeltaPct火山图]] | L2 | ready | 已确认可换数据的火山图模板（L2） |
+| [[templates/libra-deltapct-volcano|Libra双向DeltaPct火山图]] | L2 | ready · 可用 | 已确认可换数据的火山图模板（L2） |
 | [[templates/gseavis-multigrid-running-es|多通路运行富集曲线网格图（GseaVis条码红蓝带）]] | L2 | ready · 可用 | Java GSEA 输出的多通路美化图 |
 | [[methods/gene-set-scoring|基因集与通路签名打分]] | L2 | ready · 可用 | GSVA 通路评分 + limma 差异 |
 | [[methods/differential-expression|差异表达分析]] | L2 | ready · 可用 | 差异表达方法页 |

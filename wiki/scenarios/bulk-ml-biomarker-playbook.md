@@ -155,7 +155,7 @@ steps:
 | [[methods/bulk-expression-preprocessing|Bulk 转录组表达定量、探针重注释与批次校正]] | L2 | ready · 可用 | Step 1：多队列去批次（ComBat）与 PCA 检查 |
 | [[methods/differential-expression|差异表达分析]] | L2 | ready · 可用 | Step 2A：Bulk 差异表达分析（limma/DESeq2） |
 | [[methods/coexpression-ppi-network|共表达网络（WGCNA）与分子互作网络分析]] | L2 | ready · 可用 | Step 2B：WGCNA 共表达模块筛选 |
-| [[templates/libra-deltapct-volcano|Libra双向DeltaPct火山图]] | L2 | ready | Bulk 分级着色火山图（L2） |
+| [[templates/libra-deltapct-volcano|Libra双向DeltaPct火山图]] | L2 | ready · 可用 | Bulk 分级着色火山图（L2） |
 | [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | note | draft | Step 4：101 种机器学习算法组合筛选与多队列评估 |
 | [[methods/shap-explanation|基于 SHAP 的模型解释]] | L2 | ready · 可用 | Step 5：SHAP 全局与个体可解释性分析 |
 | [[templates/shap-beeswarm|SHAP 蜂群图]] | L2 | ready · 可用 | SHAP 蜂群图（L2） |

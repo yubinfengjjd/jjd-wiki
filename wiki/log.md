@@ -1348,3 +1348,5 @@
 ## [2026-11-27 23:20 UTC] acceptance check templates/irgsea-bidirectional-rra-bubble
 
 ## [2026-11-27 23:20 UTC] acceptance check templates/km-paired-topbox-survminer
+
+## [2026-11-27 23:20 UTC] acceptance check templates/libra-deltapct-volcano
