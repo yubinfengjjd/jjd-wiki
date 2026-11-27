@@ -1270,3 +1270,5 @@
 ## [2026-11-27 23:18 UTC] acceptance check methods/dimensionality-reduction
 
 ## [2026-11-27 23:18 UTC] acceptance check methods/doublet-detection
+
+## [2026-11-27 23:18 UTC] acceptance check methods/drug-sensitivity-repositioning
