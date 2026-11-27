@@ -1144,3 +1144,5 @@
 ## [2026-11-27 21:18 UTC] scaffold native template ml-prob-threshold-boxplot
 
 ## [2026-11-27 21:19 UTC] scaffold native template ml-thick-gap-confusion-card
+
+## [2026-11-27 21:19 UTC] scaffold native template libra-deltapct-volcano
