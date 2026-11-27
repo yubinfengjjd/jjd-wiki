@@ -1410,3 +1410,5 @@
 ## [2026-11-27 23:23 UTC] acceptance check methods/doublet-detection
 
 ## [2026-11-27 23:23 UTC] acceptance check methods/dynamic-feature-analysis
+
+## [2026-11-27 23:23 UTC] acceptance check methods/reference-mapping
