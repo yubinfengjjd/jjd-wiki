@@ -1358,3 +1358,5 @@
 ## [2026-11-27 23:20 UTC] acceptance check templates/ml-multimodel-roc-panel
 
 ## [2026-11-27 23:20 UTC] acceptance check templates/ml-prob-threshold-boxplot
+
+## [2026-11-27 23:20 UTC] acceptance check templates/ml-single-roc-bootstrap-ci
