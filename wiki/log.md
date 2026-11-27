@@ -1138,3 +1138,5 @@
 ## [2026-11-27 21:17 UTC] scaffold native template rmda-dual-axis-dca
 
 ## [2026-11-27 21:17 UTC] scaffold native template ml-threshold-tradeoff-facets
+
+## [2026-11-27 21:18 UTC] scaffold native template ml-decile-calibration-curve
