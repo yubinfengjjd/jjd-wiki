@@ -2,7 +2,7 @@
 type: template
 id: km-paired-topbox-survminer
 title: 双栏顶框分层KM生存曲线
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/survival-prognosis-analysis
@@ -56,7 +56,13 @@ favorite: false
 
 ## 数据要求
 
-- `survival_table` → 标准接口 [[interfaces/survival-time-event-group]]（必需）：临床生存时间、结局事件、高低分组及可选分层面（stratum）标准表（time, event, group, [stratum]）
+### survival_table（survival-time-event-group.csv）：临床生存时间、结局事件、高低分组及可选分层面（stratum）标准表（time, event, group, [stratum]） [[interfaces/survival-time-event-group|个体随访生存表]]
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| time | float | 随访时间（单位由作者给定，如月），≥0 |
+| event | int | 结局事件：1 = 发生（死亡/复发），0 = 删失 |
+| group | str | 分组标签；因子顺序由 style.levels 显式给出，否则按出现顺序 |
 
 ### 可覆盖的 style
 

@@ -91,7 +91,7 @@ next_steps:
 - 分析用途：降维与聚类
 - 输入接口：未声明
 - 输出接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]] · [[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]（draft） · [[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]（ready） · [[templates/outlier-free-classic-grouped-boxplot|无外框去离群点经典轴多特征分组箱线图（纯画布）]]（ready） · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready） · [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]（ready） · [[templates/subgroup-hazard-forest|亚组分析森林图]]（ready）
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]（ready） · [[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]（ready） · [[templates/outlier-free-classic-grouped-boxplot|无外框去离群点经典轴多特征分组箱线图（纯画布）]]（ready） · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready） · [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]（ready） · [[templates/subgroup-hazard-forest|亚组分析森林图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R](/files/wiki/methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R)
 - 下一步分析导航（Step N → Step N+1）：

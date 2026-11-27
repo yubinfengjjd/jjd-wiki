@@ -2,7 +2,7 @@
 type: template
 id: libra-deltapct-volcano
 title: Libra双向DeltaPct火山图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/differential-expression
@@ -57,7 +57,18 @@ favorite: false
 
 ## 数据要求
 
-- `de_results` → 标准接口 [[interfaces/render-de-results]]（必需）：单细胞伪批量或两群差异表达标准表（gene, group1, group2, avg_log2FC, pct_1, pct_2, p_val, p_val_adj）
+### de_results（render-de-results.csv）：单细胞伪批量或两群差异表达标准表（gene, group1, group2, avg_log2FC, pct_1, pct_2, p_val, p_val_adj） [[interfaces/render-de-results|差异表达结果表]]
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| gene | str | 基因/特征标识；同一 group1 内唯一 |
+| group1 | str | 比较组；一个模板文件只放一个 group1 |
+| group2 | str | 参照组或 rest |
+| avg_log2FC | float | group1 相对 group2 的 log2 倍数变化 |
+| pct_1 | float | group1 中阳性细胞比例，0–1 |
+| pct_2 | float | group2 中阳性细胞比例，0–1 |
+| p_val | float | 原始 p 值 |
+| p_val_adj | float | 多重校正后的 p 值 |
 
 ### 可覆盖的 style
 

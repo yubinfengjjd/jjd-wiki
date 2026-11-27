@@ -2,7 +2,7 @@
 type: template
 id: grouped-spearman-lm-scatter
 title: 分组Spearman回归散点图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/immune-infiltration-tme
@@ -56,7 +56,13 @@ favorite: false
 
 ## 数据要求
 
-- `grouped_values` → 标准接口 [[interfaces/render-grouped-values]]（必需）：两配对特征按样本/分组的共丰度长表（sample_id, celltype, group, value）或宽表（含 x_value 列）
+### grouped_values（render-grouped-values.csv）：两配对特征按样本/分组的共丰度长表（sample_id, celltype, group, value）或宽表（含 x_value 列） [[interfaces/render-grouped-values|分组细胞级数值表]]
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| celltype | str | 细胞类型或类别；x 轴 |
+| group | str | 比较组；用于小提琴/箱线/散点分组 |
+| value | float | 细胞级或样本级数值；采样单位由课题说明 |
 
 ### 可覆盖的 style
 

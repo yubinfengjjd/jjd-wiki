@@ -2,7 +2,7 @@
 type: template
 id: aligned-table-arrow-forest
 title: 表图锁行截断箭头森林图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/survival-prognosis-analysis
@@ -57,7 +57,17 @@ favorite: false
 
 ## 数据要求
 
-- `effect_table` → 标准接口 [[interfaces/subgroup-effect-table]]（必需）：临床变量效应量（OR/HR/RR）、95% 置信区间与显著性 P 值汇总表（label, estimate, lower, upper, [n, percent, p]）
+### effect_table（subgroup-effect-table.csv）：临床变量效应量（OR/HR/RR）、95% 置信区间与显著性 P 值汇总表（label, estimate, lower, upper, [n, percent, p]） [[interfaces/subgroup-effect-table|亚组效应量汇总表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| label | str | 必需 | 行标签；亚组标题行与亚组行按显示顺序排列，前导空格保留为缩进 |
+| estimate | float | 必需 | 效应量点估计（HR/OR 等比值）；标题行留空 |
+| lower | float | 必需 | 95% CI 下限；标题行留空 |
+| upper | float | 必需 | 95% CI 上限；标题行留空 |
+| n | int | 可选 | 该行样本数，可选 |
+| percent | float | 可选 | 该行样本占比（0–100），可选；给出时用于方块大小 |
+| p | str | 可选 | P 值文本（如交互作用 P），可选，原样显示 |
 
 ### 可覆盖的 style
 

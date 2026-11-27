@@ -2,7 +2,7 @@
 type: template
 id: concentric-funnel-ml-upset
 title: 同心漏斗+ML特征UpSet图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/binary-ml-benchmark
@@ -56,7 +56,13 @@ favorite: false
 
 ## 数据要求
 
-- `membership` → 标准接口 [[interfaces/render-cell-membership]]（必需）：特征/基因×机器学习算法二进制筛选成员关系长表（cell, set, member）
+### membership（render-cell-membership.csv）：特征/基因×机器学习算法二进制筛选成员关系长表（cell, set, member） [[interfaces/render-cell-membership|细胞级集合成员表]]
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| cell | str | 细胞标识；同一集合内唯一；每个细胞每个集合一行 |
+| set | str | 集合名；如 Ductal、G1S；顺序显式给出 |
+| member | int | 是否属于该集合；只接受 0 或 1 |
 
 ### 可覆盖的 style
 
