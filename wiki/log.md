@@ -1388,3 +1388,5 @@
 ## [2026-11-27 23:21 UTC] acceptance check templates/seurat-faceted-multibox-dotplot
 
 ## [2026-11-27 23:21 UTC] acceptance check templates/spatial-black-canvas-hotspot
+
+## [2026-11-27 23:21 UTC] acceptance check templates/spatial-nn-kde-overlap
