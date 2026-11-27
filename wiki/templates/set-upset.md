@@ -12,11 +12,12 @@ panels:
 language: r
 tags:
 - 单细胞分析
+- single-cell
 chart_types:
 - upset
 favorite: false
 primary_method: set-intersection-and-group-stats
-style_tier: default
+style_tier: variant
 journal_style: SCP
 ---
 # 多集合交集 UpSet 图
@@ -27,7 +28,7 @@ journal_style: SCP
 - 来源：[[layouts/2026-10-22-scp-example__fig13-upset|多集合交集 UpSet 图]]
 - 面板（来源版式）：A
 - 语言：r
-- 标签：单细胞分析
+- 标签：单细胞分析、single-cell
 - 图型：[[chart-types/upset]]
 - 输入接口：[[interfaces/render-cell-membership|细胞级集合成员表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
