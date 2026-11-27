@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-20T18:48:37.695915+00:00",
+  "timestamp": "2026-11-27T23:01:17.019424+00:00",
   "exit_code": 0,
   "inputs": {
-    "templates/feature-umap-contrast-grid/spec.json": "773d44b613197a7654215a6b1d1a99b7821721eea9c643b6497676238f1fa9d0",
-    "templates/feature-umap-contrast-grid/code/render.R": "1ccb24c8e37c880bf149c1b141b77beef092ff3ce616c8a28b4c7e4bcad81064",
-    "inline/cells#columns": "a49801230d29e65453d7945d66ad2fdfc7a76aa5883d89668a2992178809a701",
-    "templates/feature-umap-contrast-grid/example/feature_umap_scores.csv": "253f1a4887cb9dd4d1c47355a87ece5404e809873a11dc5e168fb4e64ebf2e2f"
+    "templates/feature-umap-contrast-grid/spec.json": "510f23ccf79359b58e810c95010d73f910e4a53ee4db586a2695c24142b38e0d",
+    "templates/feature-umap-contrast-grid/code/render.R": "6aca6deaed8a35bce1ea33f62eb4fe54ab8fe4265295fe198ced284f72466d0c",
+    "interfaces/render-umap-feature-long#columns": "76407c805469fb3fa852267a40fc9d289bc599ceaf33d23655f7e10ba65aeb8c",
+    "templates/feature-umap-contrast-grid/example/render-umap-feature-long.csv": "079b4f26ff20a34abcce69e512e2c19e2023053d40d05919e1e0ff5623cd6e13"
   },
   "outputs": {
-    "png": "78818bd60f191f2de77e178b478270bc664fd3a40c2674e5aa1a6ef852c0b71b",
-    "pdf": "d2701af10f9413b3988173fc6fe811574f5d94bb45e366615bbb80605b209ad0",
-    "svg": "265b2b13bdb912442ea182965c0286cb3d1b695f52bd27aa991e56afe9f23a6d"
+    "png": "4ccfdbb4631112d95eea8f37367a6438e2220b2ca21744223f346bee0a69088a",
+    "pdf": "24ab9bd4ba6785b7dddea6f49ed2e9a643a3f1f650059d4783e565a5e3a04193",
+    "svg": "879e94486818161be6879b6051bd013f82c25d09605715cd41c78d1c9352ea58"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
