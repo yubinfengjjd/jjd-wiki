@@ -247,7 +247,7 @@ steps:
 | [[methods/batch-integration|单细胞批次整合]] | L2 | ready · 可用 | Stage 1：Harmony 原发/转移/正常多中心单细胞去批次整合 |
 | [[methods/genomic-epigenomic-landscape|基因组突变、CNV 与表观遗传图谱]] | L2 | ready · 可用 | Stage 1：infercnvpy TotalCNV + scMalignantFinder 恶性上皮判别 |
 | [[templates/nebulosa-kde-umap|深色背景 Nebulosa 核密度加权 UMAP 图]] | L2 | ready · 可用 | 主推默认 · 深色背景 Nebulosa 核密度加权 UMAP 图 |
-| [[methods/trajectory-inference|拟时序与轨迹推断]] | note | ready | Stage 2：VECTOR + CytoTRACE2 + destiny + scTour 联合锁定转移起始细胞群体（LMIC） |
+| [[methods/trajectory-inference|拟时序与轨迹推断]] | L2 | ready · 可用 | Stage 2：VECTOR + CytoTRACE2 + destiny + scTour 联合锁定转移起始细胞群体（LMIC） |
 | [[templates/vector-flow-umap|VECTOR 发育向量场与分化潜能 UMAP 图]] | L2 | ready · 可用 | 可切换画风 · VECTOR 发育向量场与分化潜能 UMAP 图 |
 | [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] | L2 | ready · 可用 | Stage 3（双上游汇合）：RCTD + mistyR + 6-NN CellDegree + RcppML NMF 解析转移生态位 |
 | [[templates/misty-community-network|MISTy 多视图空间互作社区网络图]] | L2 | ready · 可用 | 主推默认 · MISTy 多视图空间互作社区网络图 |
