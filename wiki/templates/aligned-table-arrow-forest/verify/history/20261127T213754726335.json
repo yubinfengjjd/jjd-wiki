@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:28:04.793258+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/aligned-table-arrow-forest/spec.json": "783a823176188f904b37dcf9e485124518891c9b9a890feee57df572832fe127",
+    "templates/aligned-table-arrow-forest/code/render.R": "c2c19384f2ee59373b4d527b632344ce97623778fea56b18c65b36a1f5078ab9",
+    "interfaces/subgroup-effect-table#columns": "f98f25e0d5ae18c5556fea85bdb0a6f0aace8def767760dc3821aa40871f9d74",
+    "templates/aligned-table-arrow-forest/example/subgroup-effect-table.csv": "1b610aaaf5fdc497f11e46ddda4232ac41a4dd570883a111c57ffab1401cbdfc"
+  },
+  "outputs": {
+    "png": "f415494f623dee25f55b7bdf9e939804d2adda825156a06ecc3cc02d6e72cb15",
+    "pdf": "8c627a0f2cd8c75095da6f41cd1262d44f439a807943fbec39f234386dd20452",
+    "svg": "9bd33515d712cb0f08be9524aa30a98e1bc569ec780f1287e3d516062cbca94d"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

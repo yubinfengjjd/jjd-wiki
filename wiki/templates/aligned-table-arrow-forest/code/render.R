@@ -160,11 +160,11 @@ fs <- as.numeric(st$font_size)
 fs_row <- if (n_rows > 12L) fs * 0.85 else fs
 fs_hdr <- fs_row * 1.06
 
-# Scale horizontal column anchors cleanly for covariate label width
+# Scale horizontal column anchors cleanly for covariate label width (handles 35+ char clinical labels!)
 max_lbl_ch <- max(nchar(df$label), 12L)
-x_p <- max(1.85, min(2.60, 0.95 + max_lbl_ch * 0.062))
-x_ci <- x_p + 1.05
-x_end <- x_ci + 0.82
+x_p   <- max(2.05, 0.45 + max_lbl_ch * 0.118)
+x_ci  <- x_p + 1.32
+x_end <- x_ci + 0.96
 
 p_tbl <- ggplot2::ggplot(df, ggplot2::aes(y = y_num)) +
   ggplot2::geom_text(ggplot2::aes(x = 0.00, label = label, fontface = face_txt), hjust = 0,
@@ -172,7 +172,7 @@ p_tbl <- ggplot2::ggplot(df, ggplot2::aes(y = y_num)) +
   ggplot2::geom_text(ggplot2::aes(x = x_p, label = p_txt, fontface = face_txt), hjust = 0.5,
                      size = pt2mm(fs_row), colour = "#111111") +
   ggplot2::geom_text(ggplot2::aes(x = x_ci, label = eff_txt, fontface = face_txt), hjust = 0.5,
-                     size = pt2mm(fs_row * 0.95), colour = "#111111") +
+                     size = pt2mm(fs_row * 0.94), colour = "#111111") +
   ggplot2::annotate("text", x = x_p, y = n_rows + 1.00, label = 'bold(italic("P") * " value")',
                     parse = TRUE, size = pt2mm(fs_hdr), hjust = 0.5, colour = "#111111") +
   ggplot2::annotate("text", x = x_ci, y = n_rows + 1.00, label = sprintf("%s (95%% CI)", eff_lbl),
@@ -181,10 +181,11 @@ p_tbl <- ggplot2::ggplot(df, ggplot2::aes(y = y_num)) +
                     linewidth = 1.05, colour = "#111111") +
   ggplot2::scale_x_continuous(limits = c(0, x_end + 0.05), expand = c(0, 0)) +
   ggplot2::scale_y_continuous(limits = y_lims, expand = c(0, 0)) +
+  ggplot2::coord_cartesian(clip = "off") +
   ggplot2::theme_void(base_size = fs_row, base_family = "sans") +
   ggplot2::theme(
     plot.background = ggplot2::element_rect(fill = "white", colour = NA),
-    plot.margin     = ggplot2::margin(12, 0, 22, 8)
+    plot.margin     = ggplot2::margin(12, 2, 22, 8)
   )
 
 x_brk <- pretty(c(0, x_cap), n = 4)
@@ -206,13 +207,15 @@ p_for <- ggplot2::ggplot(df, ggplot2::aes(y = y_num)) +
     arrow = grid::arrow(length = grid::unit(0.24, "cm"), type = "closed")
   ) +
   ggplot2::geom_point(ggplot2::aes(x = est_plot, y = y_num, colour = sig), size = 3.8) +
-  ggplot2::annotate("text", x = x_cap * 0.52, y = n_rows + 1.00, label = f_title,
-                    fontface = "bold", size = pt2mm(fs_hdr), hjust = 0.5, colour = "#111111") +
+  ggplot2::annotate("text", x = x_cap * 0.50, y = n_rows + 1.00, label = f_title,
+                    fontface = "bold", size = pt2mm(if (nchar(f_title) > 22L) fs_hdr * 0.90 else fs_hdr),
+                    hjust = 0.5, colour = "#111111") +
   ggplot2::annotate("segment", x = 0, xend = x_arrow_end * 1.02, y = n_rows + 0.50, yend = n_rows + 0.50,
                     linewidth = 1.05, colour = "#111111") +
   ggplot2::scale_colour_manual(values = c("TRUE" = st$sig_color, "FALSE" = st$ns_color)) +
   ggplot2::scale_x_continuous(limits = c(-x_cap * 0.02, x_arrow_end * 1.06), breaks = x_brk, expand = c(0.01, 0)) +
   ggplot2::scale_y_continuous(limits = y_lims, expand = c(0, 0)) +
+  ggplot2::coord_cartesian(clip = "off") +
   ggplot2::labs(x = NULL, y = NULL) +
   ggplot2::theme_classic(base_size = fs_row, base_family = "sans") +
   ggplot2::theme(
@@ -226,9 +229,11 @@ p_for <- ggplot2::ggplot(df, ggplot2::aes(y = y_num)) +
     axis.ticks.x      = ggplot2::element_line(colour = "#111111", linewidth = 0.80),
     axis.ticks.length = grid::unit(3.8, "pt"),
     axis.text.x       = ggplot2::element_text(size = fs_row * 0.92, colour = "#111111", margin = ggplot2::margin(t = 3)),
-    plot.margin       = ggplot2::margin(12, 10, 4, 2)
+    plot.margin       = ggplot2::margin(12, 14, 4, 8)
   )
 
-p_all <- (p_tbl | p_for) + patchwork::plot_layout(widths = c(1.66, 1.00))
+tbl_ratio <- max(1.68, x_end / 2.40)
+p_all <- (p_tbl | p_for) + patchwork::plot_layout(widths = c(tbl_ratio, 1.00))
+w_use <- max(as.numeric(st$width), 6.2 + max_lbl_ch * 0.095)
 h_use <- max(as.numeric(st$height), 1.6 + n_rows * 0.28)
-save_ggplot_all(p_all, cli$out, as.numeric(st$width), h_use, as.integer(st$dpi))
+save_ggplot_all(p_all, cli$out, w_use, h_use, as.integer(st$dpi))

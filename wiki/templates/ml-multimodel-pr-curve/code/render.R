@@ -173,11 +173,14 @@ if (is.finite(med_curve_mid) && med_curve_mid < y_lo + 0.52 * y_span) {
   y_bot_l <- max(y_lo + 0.52 * y_span, y_top_l - (n_m - 1) * 0.068 * y_span)
   leg_y <- seq(y_top_l, y_bot_l, length.out = n_m)
 } else {
-  # High prevalence -> open lower-left!
+  # High prevalence or high early precision -> open lower-left, keeping strictly clear of dashed prevalence line!
   leg_x <- 0.04
   leg_h <- 0
   y_bot_l <- y_lo + 0.04 * y_span
-  y_top_l <- min(y_lo + 0.40 * y_span, y_bot_l + (n_m - 1) * 0.068 * y_span)
+  if (is.finite(prev_ref) && prev_ref >= y_lo && prev_ref <= y_lo + 0.25 * y_span) {
+    y_bot_l <- prev_ref + 0.05 * y_span
+  }
+  y_top_l <- min(y_lo + 0.56 * y_span, y_bot_l + (n_m - 1) * 0.068 * y_span)
   leg_y <- seq(y_top_l, y_bot_l, length.out = n_m)
 }
 

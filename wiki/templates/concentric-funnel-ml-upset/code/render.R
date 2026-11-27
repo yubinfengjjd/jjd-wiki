@@ -198,7 +198,7 @@ p_venn <- p_venn +
 # 2. Top-right: Intersection barplot + staircase gene callouts (locked X_LIM!)
 X_LIM <- c(0.45, n_comb + 0.55)
 y_max_bar <- max(combo_tbl$n_cells)
-y_lim_top <- y_max_bar * 1.42
+y_lim_top <- y_max_bar * 1.62
 
 fmt_genes <- function(g_str, max_n = 4L) {
   gs <- trimws(strsplit(g_str, ",", fixed = TRUE)[[1]])
@@ -208,43 +208,44 @@ fmt_genes <- function(g_str, max_n = 4L) {
 
 n_call <- min(as.integer(st$max_callouts), n_comb)
 call_idx <- seq_len(n_call)
-call_y <- seq(y_lim_top * 0.94, max(y_max_bar * 0.32, y_lim_top * 0.26), length.out = n_call)
+# Compute safe stem start strictly above bar count label
+stem_pad <- y_lim_top * 0.095
+y_top_call <- y_lim_top * 0.95
+y_bot_call <- max(y_max_bar * 0.34, min(combo_tbl$n_cells[call_idx]) + stem_pad + y_lim_top * 0.05)
+call_y <- seq(y_top_call, y_bot_call, length.out = n_call)
 call_df <- data.frame(
-  cid   = call_idx,
-  y_bar = combo_tbl$n_cells[call_idx],
-  y_txt = call_y,
-  lbl   = vapply(call_idx, function(ci) {
+  cid     = call_idx,
+  y_bar   = combo_tbl$n_cells[call_idx],
+  y_stem0 = combo_tbl$n_cells[call_idx] + stem_pad,
+  y_txt   = call_y,
+  lbl     = vapply(call_idx, function(ci) {
     pref <- if (combo_tbl$n_algs[ci] == n_sets) sprintf("[All %d] ", n_sets) else ""
     paste0(pref, fmt_genes(combo_tbl$genes_all[ci], max_n = 4L))
   }, character(1)),
   stringsAsFactors = FALSE
 )
-# Ensure call_y is strictly above bar + label
-call_df$y_txt <- pmax(call_df$y_txt, call_df$y_bar + y_lim_top * 0.08)
+# Enforce call_y strictly above y_stem0 and monotonically decreasing with crisp spacing
+call_df$y_txt <- pmax(call_df$y_txt, call_df$y_stem0 + y_lim_top * 0.025)
 if (nrow(call_df) >= 2L) {
-  min_step <- y_lim_top * 0.092
-  for (k in seq(2L, nrow(call_df))) {
-    if (call_df$y_txt[k - 1L] - call_df$y_txt[k] < min_step) {
-      call_df$y_txt[k] <- call_df$y_txt[k - 1L] - min_step
+  min_step <- y_lim_top * 0.088
+  for (k in seq(nrow(call_df) - 1L, 1L)) {
+    if (call_df$y_txt[k] - call_df$y_txt[k + 1L] < min_step) {
+      call_df$y_txt[k] <- call_df$y_txt[k + 1L] + min_step
     }
   }
-  if (min(call_df$y_txt) < y_max_bar * 0.18) {
-    shift_up <- y_max_bar * 0.22 - min(call_df$y_txt)
-    call_df$y_txt <- call_df$y_txt + shift_up
-  }
-  y_lim_top <- max(y_lim_top, max(call_df$y_txt) + y_lim_top * 0.10)
+  y_lim_top <- max(y_lim_top, max(call_df$y_txt) + y_lim_top * 0.11)
 }
 
 bar_cols <- grDevices::colorRampPalette(c("#2B6A94", "#4D8CB8", "#65A6B8", "#9ACBC2", "#D67A4B"))(n_comb)
 p_top <- ggplot2::ggplot(combo_tbl, ggplot2::aes(x = cid, y = n_cells, fill = factor(cid))) +
   ggplot2::geom_col(width = 0.65) +
-  ggplot2::geom_text(ggplot2::aes(label = n_cells), vjust = -0.32, size = pt2mm(fs * 0.90), fontface = "bold", colour = "#111111") +
-  ggplot2::geom_segment(data = call_df, ggplot2::aes(x = cid, xend = cid, y = y_bar + y_lim_top * 0.065, yend = y_txt),
+  ggplot2::geom_text(ggplot2::aes(label = n_cells), vjust = -0.32, size = pt2mm(fs * 0.88), fontface = "bold", colour = "#111111") +
+  ggplot2::geom_segment(data = call_df, ggplot2::aes(x = cid, xend = cid, y = y_stem0, yend = y_txt),
                         inherit.aes = FALSE, colour = "#555555", linewidth = 0.35) +
   ggplot2::geom_segment(data = call_df, ggplot2::aes(x = cid, xend = n_comb + 0.35, y = y_txt, yend = y_txt),
                         inherit.aes = FALSE, colour = "#999999", linewidth = 0.30, linetype = "dotted") +
   ggplot2::geom_text(data = call_df, ggplot2::aes(x = n_comb + 0.42, y = y_txt + y_lim_top * 0.008, label = lbl),
-                     inherit.aes = FALSE, hjust = 1, vjust = 0, size = pt2mm(fs * 0.72), colour = "#111111",
+                     inherit.aes = FALSE, hjust = 1, vjust = 0, size = pt2mm(fs * 0.70), colour = "#111111",
                      fontface = ifelse(combo_tbl$n_algs[call_df$cid] == n_sets, "bold", "plain")) +
   ggplot2::scale_fill_manual(values = bar_cols) +
   ggplot2::scale_x_continuous(limits = X_LIM, expand = c(0, 0)) +

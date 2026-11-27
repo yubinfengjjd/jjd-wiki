@@ -1192,3 +1192,5 @@
 ## [2026-11-27 21:37 UTC] verify grouped-spearman-lm-scatter
 
 ## [2026-11-27 21:37 UTC] verify km-paired-topbox-survminer
+
+## [2026-11-27 21:41 UTC] verify aligned-table-arrow-forest

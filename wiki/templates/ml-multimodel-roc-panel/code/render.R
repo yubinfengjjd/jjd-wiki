@@ -134,18 +134,22 @@ roc_df <- roc_df[roc_df$model_id %in% mods, , drop = FALSE]
 roc_df$model_id <- factor(roc_df$model_id, levels = mods)
 pal <- stats::setNames(recycle_pal(unlist(st$palette), length(mods)), mods)
 
-# Order legend rows shortest-top -> longest-bottom to fit cleanly inside lower-right triangle below y=x!
+# Order legend rows shortest-top -> longest-bottom to fit strictly inside lower-right triangle below y=x!
 short_lbl <- function(s) {
   s <- gsub("Stepglm\\[backward\\]", "Step[bwd]", s)
   s <- gsub("Stepglm\\[both\\]", "Step[both]", s)
-  ifelse(nchar(s) > 22L, paste0(substr(s, 1L, 19L), "..."), s)
+  ifelse(nchar(s) > 20L, paste0(substr(s, 1L, 17L), "..."), s)
 }
 auc_tbl$disp <- short_lbl(auc_tbl$model_id)
 auc_tbl$lbl  <- sprintf("%s = %.3f", auc_tbl$disp, auc_tbl$auroc)
 auc_tri <- auc_tbl[order(nchar(auc_tbl$lbl)), , drop = FALSE]
 n_m <- nrow(auc_tri)
-y_hi_leg <- min(0.46, 0.045 + (n_m - 1) * 0.062)
-leg_pt <- if (n_m <= 5L) 8.4 else if (n_m <= 7L) 7.1 else 6.3
+leg_pt <- if (n_m <= 5L) 8.2 else if (n_m <= 7L) 6.5 else 5.8
+# Estimate left x-extent of topmost label to guarantee y_hi_leg stays strictly below diagonal y=x!
+x_left_top <- 0.992 - nchar(auc_tri$lbl[1]) * leg_pt * 0.0033
+y_hi_cap <- max(0.18, min(0.35, x_left_top - 0.045))
+step_y <- if (n_m <= 5L) 0.056 else 0.046
+y_hi_leg <- min(y_hi_cap, 0.025 + (n_m - 1) * step_y)
 leg_df <- data.frame(
   col   = unname(pal[auc_tri$model_id]),
   y_pos = seq(y_hi_leg, 0.025, length.out = n_m),
