@@ -152,7 +152,7 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[methods/bulk-expression-preprocessing|Bulk 转录组表达定量、探针重注释与批次校正]] | note | ready | Step 1：多队列去批次（ComBat）与 PCA 检查 |
+| [[methods/bulk-expression-preprocessing|Bulk 转录组表达定量、探针重注释与批次校正]] | L2 | ready · 可用 | Step 1：多队列去批次（ComBat）与 PCA 检查 |
 | [[methods/differential-expression|差异表达分析]] | note | ready | Step 2A：Bulk 差异表达分析（limma/DESeq2） |
 | [[methods/coexpression-ppi-network|共表达网络（WGCNA）与分子互作网络分析]] | note | ready | Step 2B：WGCNA 共表达模块筛选 |
 | [[templates/libra-deltapct-volcano|Libra双向DeltaPct火山图]] | L2 | ready | Bulk 分级着色火山图（L2） |
