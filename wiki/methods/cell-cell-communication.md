@@ -215,7 +215,7 @@ next_steps:
 - 分析用途：细胞通讯与微环境
 - 输入接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
 - 输出接口：[[interfaces/cellchat-lr-table|细胞通讯配受体互作表]] · [[interfaces/celltype-gene-expression|细胞类型×基因平均表达表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]]（ready）
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]]（ready） · [[templates/cellchat-dual-cohort-highlight-bubble|跨双队列配受体通讯概率对比气泡图（支持双色标高亮）]]（draft） · [[templates/cellchat-zero-collision-circle|细胞通讯零碰撞定向圆环网络图（计数与权重双模式）]]（draft）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/cell-cell-communication/code/cellchat_lr_inference.R](/files/wiki/methods/cell-cell-communication/code/cellchat_lr_inference.R) · [methods/cell-cell-communication/code/cellchat_seurat_inference.R](/files/wiki/methods/cell-cell-communication/code/cellchat_seurat_inference.R) · [methods/cell-cell-communication/code/cellphonedb_perm_lr.py](/files/wiki/methods/cell-cell-communication/code/cellphonedb_perm_lr.py)
 - 下一步分析导航（Step N → Step N+1）：

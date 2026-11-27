@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "roe-centered-colorbar-heatmap",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ComplexHeatmap",
+      "circlize",
+      "dplyr",
+      "readr",
+      "jsonlite",
+      "grid"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "svglite": "vector SVG device when installed; otherwise grDevices::svg"
+    }
+  },
+  "source": {
+    "package": "pmc13788201-ironlaw7",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": [
+      "pmc13788201 src/panels/fig03/fig03_D.R, fig01/fig01_G.R & sfig04/sfig04_A.R"
+    ],
+    "modifications": [
+      "parameterized standalone Iron Law 7 pure-canvas renderer bound to standard wiki/interfaces/",
+      "zero hardcoded paper paths, group labels, cutpoints, y-axis limits, or grey QA disclaimers"
+    ]
+  }
+}

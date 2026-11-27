@@ -33,7 +33,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：[[templates/marker-bubble-dotplot|细胞类型 × 基因气泡点图]]
+- 使用的模板：[[templates/marker-bubble-dotplot|细胞类型 × 基因气泡点图]] · [[templates/seurat-faceted-multibox-dotplot|分面独立多框标志基因气泡点图（Seurat风格+谱系色条）]]
 - 经模板关联的方法（经读取该接口的模板；不是 direct，按方法页准备数据）：[[methods/cell-type-annotation|细胞类型注释]]（adaptable） · [[methods/differential-expression|差异表达分析]]（adaptable）
 <!-- facts:end -->
 

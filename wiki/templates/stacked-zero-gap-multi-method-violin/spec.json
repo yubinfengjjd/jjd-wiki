@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "multi_method_scores": {
+      "interface": "pathway-score-table",
+      "description": "多打分算法（pathway）× 多细胞亚群（cell_type）不同量纲活性得分长表",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "width_in": 7.6,
+    "height_in": 5.6,
+    "dpi": 300
+  },
+  "parameters": {}
 }

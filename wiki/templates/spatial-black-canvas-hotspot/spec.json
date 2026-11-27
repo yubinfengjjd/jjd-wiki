@@ -1,6 +1,19 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "spatial_features": {
+      "interface": "render-cell-feature-values",
+      "description": "空间位点×特征活性长表（含可选 x/y 空间坐标列，高稀疏零值自动绘中灰组织轮廓）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "palette": "scarlet",
+    "width_in": 4.8,
+    "height_in": 4.4,
+    "dpi": 300
+  },
+  "parameters": {}
 }

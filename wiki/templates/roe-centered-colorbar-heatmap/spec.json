@@ -1,6 +1,24 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "roe_stats": {
+      "interface": "cell-proportion-stats",
+      "description": "mode='roe' 默认输入：样本/组织×细胞亚群 Ro/e 偏好统计表（严格校验 roe_value >= 0）",
+      "required": true
+    },
+    "zscore_matrix": {
+      "interface": "pathway-score-table",
+      "description": "mode='zscore' 可选输入：有符号 Z-score 富集矩阵长表（如 RCTD 空间簇 Z-score）",
+      "required": false
+    }
+  },
+  "style": {
+    "title": "",
+    "mode": "roe",
+    "width_in": 4.0,
+    "height_in": 5.2,
+    "dpi": 300
+  },
+  "parameters": {}
 }

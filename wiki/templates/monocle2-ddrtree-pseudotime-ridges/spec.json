@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "trajectory": {
+      "interface": "pseudotime-trajectory-table",
+      "description": "拟时序细胞坐标、分支状态与亚群长表（cell_id, pseudotime, branch_state, [cluster], [comp_1, comp_2]）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "width_in": 4.8,
+    "height_in": 5.4,
+    "dpi": 300
+  },
+  "parameters": {}
 }

@@ -1,6 +1,20 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "lr_table": {
+      "interface": "cellchat-lr-table",
+      "description": "多条件/队列配受体通讯概率与 P 值标准表（source, target, ligand, receptor, prob, pval, group）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "palette": "diverging",
+    "highlight_regex": "^SPP1\\s*-",
+    "width_in": 8.4,
+    "height_in": 3.4,
+    "dpi": 300
+  },
+  "parameters": {}
 }

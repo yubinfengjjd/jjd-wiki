@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "deg_table": {
+      "interface": "deg-result-table",
+      "description": "条件对比基因贡献/差异倍数标准表（使用 log2FC、group_case、group_ctrl）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "width_in": 4.4,
+    "height_in": 5.4,
+    "dpi": 300
+  },
+  "parameters": {}
 }

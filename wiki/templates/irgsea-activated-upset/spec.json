@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "membership": {
+      "interface": "render-cell-membership",
+      "description": "对象×集合 0/1 二值归属长表（如激活 Hallmark 通路×细胞类型归属矩阵）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "width_in": 8.4,
+    "height_in": 4.4,
+    "dpi": 300
+  },
+  "parameters": {}
 }

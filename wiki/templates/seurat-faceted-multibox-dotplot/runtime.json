@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "seurat-faceted-multibox-dotplot",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ggplot2",
+      "dplyr",
+      "readr",
+      "jsonlite",
+      "scales",
+      "cowplot",
+      "grid"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "svglite": "vector SVG device when installed; otherwise grDevices::svg"
+    }
+  },
+  "source": {
+    "package": "pmc13788201-ironlaw7",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": [
+      "pmc13788201 src/panels/fig01/fig01_D.R & fig03/fig03_B.R"
+    ],
+    "modifications": [
+      "parameterized standalone Iron Law 7 pure-canvas renderer bound to standard wiki/interfaces/",
+      "zero hardcoded paper paths, group labels, cutpoints, y-axis limits, or grey QA disclaimers"
+    ]
+  }
+}

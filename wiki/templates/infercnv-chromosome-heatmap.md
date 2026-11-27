@@ -9,20 +9,32 @@ sources:
 panels: []
 language: r
 primary_method: genomic-epigenomic-landscape
-tags: []
+style_tier: variant
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
+tags:
+- single-cell
+- genomics
 chart_types:
 - heatmap
-keywords: []
+keywords:
+- infercnv
+- cnv-heatmap
+- chromosome-split
+- malignancy
+- complexheatmap
 favorite: false
 ---
 # 单细胞全染色体拷贝数变异（inferCNV）分裂热图
 
+![[templates/infercnv-chromosome-heatmap/preview.png]]
+
 <!-- facts:start -->
 - 来源：[[methods/genomic-epigenomic-landscape|基因组突变、CNV 与表观遗传图谱]]
 - 语言：r
-- 标签：
+- 标签：single-cell、genomics
 - 图型：[[chart-types/heatmap]]
-- 输入接口：未声明
+- 输入接口：[[interfaces/cnv-chromosome-matrix|单细胞全染色体拷贝数变异（CNV）窗口矩阵长表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
@@ -31,15 +43,26 @@ favorite: false
 
 ## 适用
 
+适用于展示 `inferCNV` 或 `infercnvpy` 推断的单细胞全常染色体拷贝数变异图谱，自动将非恶性参考细胞（`is_reference=TRUE`）置顶、按物理坐标 `chr1–22` 分裂列块，并采用对称 `q98.5` 截断蓝白红发散色标与纯净画布标题，对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 2G 铁律 7 标杆画风。
+
 ## 不适用
+
+不适用于 Bulk 体细胞突变瀑布图或 OncoPrint（请使用 `cancersea-multitrack-oncoplot`）。
 
 ## 知识关联检查
 
-2026-11-27：新建模板主归属方法 [[methods/genomic-epigenomic-landscape]]。查重说明：铁律7 gold变体：顶非恶性参考细胞+chr1-22列分裂+对称q98.5截断蓝白红CNV色标
+2026-11-28：归属主方法 [[methods/genomic-epigenomic-landscape]]，作为 `(genomic-epigenomic-landscape, heatmap)` 槽位铁律 7 `variant (gold)`；绑定新建标准接口 [[interfaces/cnv-chromosome-matrix]]；真实小样本取自 PMC13788201 `fig02_infercnv_matrix.tsv` + `fig02_infercnv_col_chr.tsv`。
 
 ## 数据要求
 
-待填写 spec.json。
+- `cnv_matrix` → 标准接口 [[interfaces/cnv-chromosome-matrix]]（必需）：单细胞全染色体滑动窗口 CNV 偏离值长表（显式区分 is_reference 参考细胞与 chr1-22 物理顺序）
+
+### 可覆盖的 style
+
+- `title`：`""`
+- `width_in`：`7.2`
+- `height_in`：`4.8`
+- `dpi`：`300`
 
 ## 使用记录
 

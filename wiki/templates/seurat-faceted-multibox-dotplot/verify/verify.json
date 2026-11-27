@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T20:35:15.560915+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/seurat-faceted-multibox-dotplot/spec.json": "6395c29f272e489be1298e046463078abf3a0aad9272e24312e61968245ed1c6",
+    "templates/seurat-faceted-multibox-dotplot/code/render.R": "d24989a8d4a179ed8998d33a29ad5d598107b5cb2f4f529cc6c313b9717b4040",
+    "interfaces/render-dotplot-long#columns": "bbe7a445c70ebcb40832df902f2b836877227c39d7e337dfbc6e360ba1d33c0d",
+    "templates/seurat-faceted-multibox-dotplot/example/render-dotplot-long.csv": "be57a215ba7701a10881099e0050723e8021a53d01189f0f2cd528b8851230ba"
+  },
+  "outputs": {
+    "png": "6a8287c94488efb228887eb7f3e6565eefbb59f6a5f6242009a4a091f1f9f53a",
+    "pdf": "057d791c45a0285a92e7087d2434c944c6cc589a95646dc02e9ab26979bbe8ef",
+    "svg": "faf9c27506b0d08744925d19c8d6775578153f21b68b56b098b2bcc96471bba6"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

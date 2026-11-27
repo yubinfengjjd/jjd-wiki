@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "grouped_values": {
+      "interface": "render-grouped-values",
+      "description": "多特征（celltype）× 严格 2 条件（group）连续打分数值表",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "width_in": 4.4,
+    "height_in": 4.4,
+    "dpi": 300
+  },
+  "parameters": {}
 }

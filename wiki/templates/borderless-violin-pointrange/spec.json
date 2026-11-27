@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "grouped_values": {
+      "interface": "render-grouped-values",
+      "description": "分组细胞级/样本级连续打分数值表（celltype, group, value）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "width_in": 5.2,
+    "height_in": 4.4,
+    "dpi": 300
+  },
+  "parameters": {}
 }

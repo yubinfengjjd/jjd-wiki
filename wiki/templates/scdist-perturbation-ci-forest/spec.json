@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "effect_table": {
+      "interface": "subgroup-effect-table",
+      "description": "细胞亚群扰动距离点估计、95% 置信区间与显著性标签汇总表",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "width_in": 3.8,
+    "height_in": 5.2,
+    "dpi": 300
+  },
+  "parameters": {}
 }

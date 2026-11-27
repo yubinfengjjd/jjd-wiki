@@ -1,6 +1,19 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "lr_table": {
+      "interface": "cellchat-lr-table",
+      "description": "细胞通讯配受体互作标准表（支持多 group 计数对比环与单队列权重枢纽环双模式）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "mode": "count",
+    "width_in": 6.8,
+    "height_in": 3.8,
+    "dpi": 300
+  },
+  "parameters": {}
 }

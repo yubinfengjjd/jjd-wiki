@@ -57,7 +57,7 @@ columns:
 
 - 产出方法：[[methods/differential-expression|差异表达分析]]
 - 读取方法：[[methods/gene-set-enrichment|基因集富集分析]]
-- 使用的模板：无
+- 使用的模板：[[templates/gseavis-multigrid-running-es|多通路运行富集曲线网格图（GseaVis条码红蓝带）]] · [[templates/scdist-perturbation-diverging-bar|双向条件扰动基因贡献水平条形图（scDist风格）]]
 <!-- facts:end -->
 
 ## 含义

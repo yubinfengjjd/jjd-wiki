@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "dotplot_long": {
+      "interface": "render-dotplot-long",
+      "description": "细胞类型×标志基因平均表达与阳性比例长表（含可选 target_group 分面模块列）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "width_in": 7.6,
+    "height_in": 4.2,
+    "dpi": 300
+  },
+  "parameters": {}
 }

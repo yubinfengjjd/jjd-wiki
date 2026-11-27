@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "deg_ranked": {
+      "interface": "deg-result-table",
+      "description": "排序差异基因标准表（含可选分号分隔 pathway 列定义待绘基因集成员）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "width_in": 6.4,
+    "height_in": 5.4,
+    "dpi": 300
+  },
+  "parameters": {}
 }

@@ -9,21 +9,33 @@ sources:
 panels: []
 language: r
 primary_method: differential-expression
-tags: []
+style_tier: variant
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
+tags:
+- single-cell
+- transcriptomics
 chart_types:
 - bar
-keywords: []
+keywords:
+- scdist
+- diverging-bar
+- perturbation
+- gene-contribution
+- bidirectional
 favorite: false
 ---
 # 双向条件扰动基因贡献水平条形图（scDist风格）
 
+![[templates/scdist-perturbation-diverging-bar/preview.png]]
+
 <!-- facts:start -->
 - 来源：[[methods/differential-expression|差异表达分析]]
 - 语言：r
-- 标签：
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/bar]]
-- 输入接口：未声明
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
+- 输入接口：[[interfaces/deg-result-table|差异表达标准结果表]]
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/differential-expression|差异表达分析]]（ready）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。
@@ -31,15 +43,26 @@ favorite: false
 
 ## 适用
 
+适用于展示两组条件对比中正负双向驱动基因的贡献值或差异倍数（如 `scDist` 基因条件差异分数或 Top 上下调基因），配零基线、双向闭合方向箭头、纯黑外框与右下内嵌图例盒，对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 1H 铁律 7 标杆画风。
+
 ## 不适用
+
+不适用于多组（>=3 组）均值柱状对比或需要展示全基因集 P 值分布的火山图（请使用火山图模板）。
 
 ## 知识关联检查
 
-2026-11-27：新建模板主归属方法 [[methods/differential-expression]]。查重说明：铁律7 gold变体：双向正负水平差异条+闭合方向箭头+内嵌黑框图例盒
+2026-11-28：归属主方法 [[methods/differential-expression]]，作为 `(differential-expression, bar)` 槽位铁律 7 `variant (gold)`；绑定标准接口 [[interfaces/deg-result-table]]；真实小样本取自 PMC13788201 `fig01_scdist_myeloid_genes.tsv`。
 
 ## 数据要求
 
-待填写 spec.json。
+- `deg_table` → 标准接口 [[interfaces/deg-result-table]]（必需）：条件对比基因贡献/差异倍数标准表（使用 log2FC、group_case、group_ctrl）
+
+### 可覆盖的 style
+
+- `title`：`""`
+- `width_in`：`4.4`
+- `height_in`：`5.4`
+- `dpi`：`300`
 
 ## 使用记录
 

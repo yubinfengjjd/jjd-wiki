@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "cnv_matrix": {
+      "interface": "cnv-chromosome-matrix",
+      "description": "单细胞全染色体滑动窗口 CNV 偏离值长表（显式区分 is_reference 参考细胞与 chr1-22 物理顺序）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "width_in": 7.2,
+    "height_in": 4.8,
+    "dpi": 300
+  },
+  "parameters": {}
 }

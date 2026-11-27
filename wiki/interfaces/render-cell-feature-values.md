@@ -36,7 +36,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：[[templates/scp-expr-ridge|分组表达密度图]]
+- 使用的模板：[[templates/scp-expr-ridge|分组表达密度图]] · [[templates/spatial-black-canvas-hotspot|纯黑底高对比空间转录组活性热点图（单特征/多通路）]]
 <!-- facts:end -->
 
 ## 含义

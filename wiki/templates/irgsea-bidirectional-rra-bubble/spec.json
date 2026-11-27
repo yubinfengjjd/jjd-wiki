@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "pathway_rra": {
+      "interface": "pathway-score-table",
+      "description": "多亚群×通路双向（up/down）富集显著性长表（缺失组合自动标灰叉号 ×）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "width_in": 6.8,
+    "height_in": 5.4,
+    "dpi": 300
+  },
+  "parameters": {}
 }

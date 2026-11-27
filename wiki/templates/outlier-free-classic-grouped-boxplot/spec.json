@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "pathway_scores": {
+      "interface": "pathway-score-table",
+      "description": "多特征/功能通路（pathway）× 多亚群（cell_type/group）得分长表",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "width_in": 7.8,
+    "height_in": 4.8,
+    "dpi": 300
+  },
+  "parameters": {}
 }
