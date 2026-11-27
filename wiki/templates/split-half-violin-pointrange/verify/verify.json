@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T20:38:27.537562+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/split-half-violin-pointrange/spec.json": "2970683b198ae45f00d658f2482977e270d5d97bc67e1f43e3a651428d8e3776",
+    "templates/split-half-violin-pointrange/code/render.R": "c6892f05f58d23f8977658f8c16f4132856496d19d64b93554b356decebbf1d2",
+    "interfaces/render-grouped-values#columns": "a6c4f9415f7187efd79577cc42833d9ec5302dce9a62cc09aa4a67a54d073fe3",
+    "templates/split-half-violin-pointrange/example/render-grouped-values.csv": "2d95f26378611692979a60c595148e181fffd439179df527372c386730b46244"
+  },
+  "outputs": {
+    "png": "c874976195a350a373f1f0ba285fbf96821823e29970dc000d3e0133e19eba41",
+    "pdf": "e7c8a782d10094dfede99f402a9a570bfc29891f1212f904e05beef67965e3c0",
+    "svg": "a5357591e96f493402ce125cf35e9f97621bbe5bbf56abf19e4bbc83188ec108"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
