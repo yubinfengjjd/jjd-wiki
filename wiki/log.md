@@ -1132,3 +1132,5 @@
 ## [2026-11-27 21:16 UTC] scaffold native template ml-single-roc-bootstrap-ci
 
 ## [2026-11-27 21:16 UTC] scaffold native template ml-multimodel-roc-panel
+
+## [2026-11-27 21:17 UTC] scaffold native template ml-multimodel-pr-curve
