@@ -1416,3 +1416,5 @@
 ## [2026-11-27 23:23 UTC] acceptance check methods/trajectory-inference
 
 ## [2026-11-27 23:46 UTC] acceptance check methods/differential-expression
+
+## [2026-11-27 23:48 UTC] acceptance check methods/rna-velocity
