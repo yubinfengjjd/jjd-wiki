@@ -2,7 +2,7 @@
 type: template
 id: irgsea-activated-upset
 title: 左彩色集合条与斑马点阵多集合交集 UpSet 图（irGSEA风格）
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/set-intersection-and-group-stats
@@ -55,7 +55,13 @@ favorite: false
 
 ## 数据要求
 
-- `membership` → 标准接口 [[interfaces/render-cell-membership]]（必需）：对象×集合 0/1 二值归属长表（如激活 Hallmark 通路×细胞类型归属矩阵）
+### membership（render-cell-membership.csv）：对象×集合 0/1 二值归属长表（如激活 Hallmark 通路×细胞类型归属矩阵） [[interfaces/render-cell-membership|细胞级集合成员表]]
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| cell | str | 细胞标识；同一集合内唯一；每个细胞每个集合一行 |
+| set | str | 集合名；如 Ductal、G1S；顺序显式给出 |
+| member | int | 是否属于该集合；只接受 0 或 1 |
 
 ### 可覆盖的 style
 

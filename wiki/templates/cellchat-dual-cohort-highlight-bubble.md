@@ -2,7 +2,7 @@
 type: template
 id: cellchat-dual-cohort-highlight-bubble
 title: 跨双队列配受体通讯概率对比气泡图（支持双色标高亮）
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-cell-communication
@@ -55,7 +55,18 @@ favorite: false
 
 ## 数据要求
 
-- `lr_table` → 标准接口 [[interfaces/cellchat-lr-table]]（必需）：多条件/队列配受体通讯概率与 P 值标准表（source, target, ligand, receptor, prob, pval, group）
+### lr_table（cellchat-lr-table.csv）：多条件/队列配受体通讯概率与 P 值标准表（source, target, ligand, receptor, prob, pval, group） [[interfaces/cellchat-lr-table|细胞通讯配受体互作表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| source | str | 必需 | 信号发出细胞类型（Sender） |
+| target | str | 必需 | 信号接收细胞类型（Receiver） |
+| ligand | str | 必需 | 配体基因或复合物名称 |
+| receptor | str | 必需 | 受体基因或复合物名称 |
+| pathway_name | str | 必需 | 所属信号通路名称 |
+| prob | float | 必需 | 通讯互作概率或强度值 |
+| pval | float | 必需 | 置换检验 P 值 |
+| group | str | 可选 | 比较条件或分组（多组 CellChat 比较时必填） |
 
 ### 可覆盖的 style
 

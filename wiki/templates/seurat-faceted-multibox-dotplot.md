@@ -2,7 +2,7 @@
 type: template
 id: seurat-faceted-multibox-dotplot
 title: 分面独立多框标志基因气泡点图（Seurat风格+谱系色条）
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-type-annotation
@@ -55,7 +55,15 @@ favorite: false
 
 ## 数据要求
 
-- `dotplot_long` → 标准接口 [[interfaces/render-dotplot-long]]（必需）：细胞类型×标志基因平均表达与阳性比例长表（含可选 target_group 分面模块列）
+### dotplot_long（render-dotplot-long.csv）：细胞类型×标志基因平均表达与阳性比例长表（含可选 target_group 分面模块列） [[interfaces/render-dotplot-long|细胞类型 × 基因点图表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| group | str | 必需 | 细胞类型或分组；点图 x 轴 |
+| feature | str | 必需 | 基因/marker 名称；点图 y 轴 |
+| avg_expression | float | 必需 | 该组该基因的平均表达；缩放方式由课题说明 |
+| pct_expressed | float | 必需 | 该组该基因的阳性细胞百分比，0–100 |
+| target_group | str | 可选 | 该基因对应的目标细胞类型，可为空；仅用于基因排序 |
 
 ### 可覆盖的 style
 

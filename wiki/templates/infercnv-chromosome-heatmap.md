@@ -2,7 +2,7 @@
 type: template
 id: infercnv-chromosome-heatmap
 title: 单细胞全染色体拷贝数变异（inferCNV）分裂热图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/genomic-epigenomic-landscape
@@ -14,7 +14,7 @@ craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
-- genomics
+- multi-omics
 chart_types:
 - heatmap
 keywords:
@@ -32,7 +32,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/genomic-epigenomic-landscape|基因组突变、CNV 与表观遗传图谱]]
 - 语言：r
-- 标签：single-cell、genomics
+- 标签：single-cell、multi-omics
 - 图型：[[chart-types/heatmap]]
 - 输入接口：[[interfaces/cnv-chromosome-matrix|单细胞全染色体拷贝数变异（CNV）窗口矩阵长表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
@@ -55,7 +55,18 @@ favorite: false
 
 ## 数据要求
 
-- `cnv_matrix` → 标准接口 [[interfaces/cnv-chromosome-matrix]]（必需）：单细胞全染色体滑动窗口 CNV 偏离值长表（显式区分 is_reference 参考细胞与 chr1-22 物理顺序）
+### cnv_matrix（cnv-chromosome-matrix.csv）：单细胞全染色体滑动窗口 CNV 偏离值长表（显式区分 is_reference 参考细胞与 chr1-22 物理顺序） [[interfaces/cnv-chromosome-matrix|单细胞全染色体拷贝数变异（CNV）窗口矩阵长表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| cell_id | str | 必需 | 单细胞条形码或代表性元细胞/聚类分箱标识 |
+| group | str | 必需 | 细胞亚群、聚类或组织分组标签（用于热图行分裂） |
+| is_reference | str | 必需 | 是否为非恶性参考细胞（TRUE 参照组如 T/B 细胞 | FALSE 待测上皮/肿瘤细胞） |
+| window_id | str | 必需 | 按染色体顺序排列的基因组滑动窗口或基因位点标识 |
+| gene | str | 可选 | 窗口对应代表基因符号（可选） |
+| chr | str | 必需 | 常染色体编号（chr1..chr22，用于热图列分裂） |
+| pos | int | 必需 | 基因组起始坐标（bp，用于确定染色体内窗口严格物理顺序） |
+| cnv_value | float | 必需 | 相对参考细胞的推断拷贝数偏离值（正值扩增、负值缺失、0 为基线） |
 
 ### 可覆盖的 style
 

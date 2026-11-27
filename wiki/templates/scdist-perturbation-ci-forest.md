@@ -2,7 +2,7 @@
 type: template
 id: scdist-perturbation-ci-forest
 title: 单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/differential-expression
@@ -55,11 +55,22 @@ favorite: false
 
 ## 数据要求
 
-- `effect_table` → 标准接口 [[interfaces/subgroup-effect-table]]（必需）：细胞亚群扰动距离点估计、95% 置信区间与显著性标签汇总表
+### effect_table（subgroup-effect-table.csv）：细胞亚群扰动距离点估计、95% 置信区间与显著性标签汇总表 [[interfaces/subgroup-effect-table|亚组效应量汇总表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| label | str | 必需 | 行标签；亚组标题行与亚组行按显示顺序排列，前导空格保留为缩进 |
+| estimate | float | 必需 | 效应量点估计（HR/OR 等比值）；标题行留空 |
+| lower | float | 必需 | 95% CI 下限；标题行留空 |
+| upper | float | 必需 | 95% CI 上限；标题行留空 |
+| n | int | 可选 | 该行样本数，可选 |
+| percent | float | 可选 | 该行样本占比（0–100），可选；给出时用于方块大小 |
+| p | str | 可选 | P 值文本（如交互作用 P），可选，原样显示 |
 
 ### 可覆盖的 style
 
 - `title`：`""`
+- `highlight_rows`：`[]`
 - `width_in`：`3.8`
 - `height_in`：`5.2`
 - `dpi`：`300`

@@ -2,7 +2,7 @@
 type: template
 id: scdist-perturbation-diverging-bar
 title: 双向条件扰动基因贡献水平条形图（scDist风格）
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/differential-expression
@@ -55,7 +55,19 @@ favorite: false
 
 ## 数据要求
 
-- `deg_table` → 标准接口 [[interfaces/deg-result-table]]（必需）：条件对比基因贡献/差异倍数标准表（使用 log2FC、group_case、group_ctrl）
+### deg_table（deg-result-table.csv）：条件对比基因贡献/差异倍数标准表（使用 log2FC、group_case、group_ctrl） [[interfaces/deg-result-table|差异表达标准结果表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| gene | str | 必需 | 基因符号或特征名 |
+| group_case | str | 必需 | 处理组或比较组名称（分子侧） |
+| group_ctrl | str | 必需 | 对照组或参照组名称（分母侧） |
+| cell_type | str | 可选 | 单细胞亚群名称（Bulk 转录组场景填 Bulk 或 All） |
+| log2FC | float | 必需 | log2 倍数变化（group_case 相对 group_ctrl） |
+| pct_1 | float | 可选 | group_case 中阳性表达细胞比例（0-1） |
+| pct_2 | float | 可选 | group_ctrl 中阳性表达细胞比例（0-1） |
+| p_val | float | 必需 | 原始检验 P 值 |
+| padj | float | 必需 | 多重检验校正后 P 值（FDR/BH） |
 
 ### 可覆盖的 style
 

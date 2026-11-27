@@ -2,7 +2,7 @@
 type: template
 id: roe-centered-colorbar-heatmap
 title: 顶居中色条 Ro/e 与有符号 Z-score 富集矩阵热图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-proportion-composition
@@ -55,13 +55,36 @@ favorite: false
 
 ## 数据要求
 
-- `roe_stats` → 标准接口 [[interfaces/cell-proportion-stats]]（必需）：mode='roe' 默认输入：样本/组织×细胞亚群 Ro/e 偏好统计表（严格校验 roe_value >= 0）
-- `zscore_matrix` → 标准接口 [[interfaces/pathway-score-table]]（可选）：mode='zscore' 可选输入：有符号 Z-score 富集矩阵长表（如 RCTD 空间簇 Z-score）
+### roe_stats（cell-proportion-stats.csv）（可选表）：mode='roe' 默认输入：样本/组织×细胞亚群 Ro/e 偏好统计表（严格校验 roe_value >= 0） [[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| sample_id | str | 必需 | 样本编号；用于样本级独立统计与检验 |
+| group | str | 必需 | 实验分组或组织来源（如 Control、Model） |
+| cell_type | str | 必需 | 细胞类型或亚群名称 |
+| count | int | 必需 | 该样本中该细胞类型的细胞计数 |
+| proportion | float | 必需 | 该样本内该细胞类型的比例（0-1 小数，同样本之和为 1） |
+| roe_value | float | 可选 | 组织或分组富集偏好比值 Ro/e（观测数/期望数） |
+| p_adj | float | 可选 | 样本级组间比例差异检验校正后 P 值 |
+
+### zscore_matrix（pathway-score-table.csv）（可选表）：mode='zscore' 可选输入：有符号 Z-score 富集矩阵长表（如 RCTD 空间簇 Z-score） [[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| entity_id | str | 必需 | 细胞条形码（单细胞）或样本 ID（Bulk） |
+| group | str | 必需 | 实验分组或临床表型 |
+| cell_type | str | 可选 | 细胞类型或亚群名称（Bulk 场景可填 Bulk） |
+| pathway | str | 必需 | 通路、GO/KEGG 条目或主题基因集名称（如 Lactylation） |
+| score_aucell | float | 可选 | AUCell 算法计算的活动度得分 |
+| score_ucell | float | 可选 | UCell 秩次打分结果 |
+| score_ssgsea | float | 可选 | ssGSEA 富集得分 |
+| padj | float | 可选 | 富集检验或组间打分差异校正后 P 值 |
 
 ### 可覆盖的 style
 
 - `title`：`""`
 - `mode`：`"roe"`
+- `highlight_rows`：`[]`
 - `width_in`：`4.0`
 - `height_in`：`5.2`
 - `dpi`：`300`

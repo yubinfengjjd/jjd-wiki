@@ -2,7 +2,7 @@
 type: template
 id: cellchat-zero-collision-circle
 title: 细胞通讯零碰撞定向圆环网络图（计数与权重双模式）
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-cell-communication
@@ -55,7 +55,18 @@ favorite: false
 
 ## 数据要求
 
-- `lr_table` → 标准接口 [[interfaces/cellchat-lr-table]]（必需）：细胞通讯配受体互作标准表（支持多 group 计数对比环与单队列权重枢纽环双模式）
+### lr_table（cellchat-lr-table.csv）：细胞通讯配受体互作标准表（支持多 group 计数对比环与单队列权重枢纽环双模式） [[interfaces/cellchat-lr-table|细胞通讯配受体互作表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| source | str | 必需 | 信号发出细胞类型（Sender） |
+| target | str | 必需 | 信号接收细胞类型（Receiver） |
+| ligand | str | 必需 | 配体基因或复合物名称 |
+| receptor | str | 必需 | 受体基因或复合物名称 |
+| pathway_name | str | 必需 | 所属信号通路名称 |
+| prob | float | 必需 | 通讯互作概率或强度值 |
+| pval | float | 必需 | 置换检验 P 值 |
+| group | str | 可选 | 比较条件或分组（多组 CellChat 比较时必填） |
 
 ### 可覆盖的 style
 

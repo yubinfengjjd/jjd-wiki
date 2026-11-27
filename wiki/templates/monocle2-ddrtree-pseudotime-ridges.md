@@ -2,7 +2,7 @@
 type: template
 id: monocle2-ddrtree-pseudotime-ridges
 title: DDRTree 拟时序分支轨迹与亚群密度山脊组合图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/trajectory-inference
@@ -55,7 +55,17 @@ favorite: false
 
 ## 数据要求
 
-- `trajectory` → 标准接口 [[interfaces/pseudotime-trajectory-table]]（必需）：拟时序细胞坐标、分支状态与亚群长表（cell_id, pseudotime, branch_state, [cluster], [comp_1, comp_2]）
+### trajectory（pseudotime-trajectory-table.csv）：拟时序细胞坐标、分支状态与亚群长表（cell_id, pseudotime, branch_state, [cluster], [comp_1, comp_2]） [[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| cell_id | str | 必需 | 细胞标识或代表节点 ID |
+| pseudotime | float | 必需 | 标准化拟时序值（起点为 0） |
+| branch_state | str | 必需 | 细胞所处轨迹状态或分支编号 |
+| gene | str | 可选 | 沿拟时序动态变化的基因名（细胞元数据模式下可留空） |
+| cluster | str | 可选 | 动态表达模式聚类编号 |
+| qval | float | 可选 | 拟时序动态表达或 BEAM 分支检验 q 值 |
+| peak_time | float | 可选 | 基因表达峰值对应的拟时序位置 |
 
 ### 可覆盖的 style
 

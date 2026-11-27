@@ -2,7 +2,7 @@
 type: template
 id: irgsea-bidirectional-rra-bubble
 title: 双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/gene-set-scoring
@@ -55,11 +55,23 @@ favorite: false
 
 ## 数据要求
 
-- `pathway_rra` → 标准接口 [[interfaces/pathway-score-table]]（必需）：多亚群×通路双向（up/down）富集显著性长表（缺失组合自动标灰叉号 ×）
+### pathway_rra（pathway-score-table.csv）：多亚群×通路双向（up/down）富集显著性长表（缺失组合自动标灰叉号 ×） [[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| entity_id | str | 必需 | 细胞条形码（单细胞）或样本 ID（Bulk） |
+| group | str | 必需 | 实验分组或临床表型 |
+| cell_type | str | 可选 | 细胞类型或亚群名称（Bulk 场景可填 Bulk） |
+| pathway | str | 必需 | 通路、GO/KEGG 条目或主题基因集名称（如 Lactylation） |
+| score_aucell | float | 可选 | AUCell 算法计算的活动度得分 |
+| score_ucell | float | 可选 | UCell 秩次打分结果 |
+| score_ssgsea | float | 可选 | ssGSEA 富集得分 |
+| padj | float | 可选 | 富集检验或组间打分差异校正后 P 值 |
 
 ### 可覆盖的 style
 
 - `title`：`""`
+- `cell_types`：`[]`
 - `width_in`：`6.8`
 - `height_in`：`5.4`
 - `dpi`：`300`

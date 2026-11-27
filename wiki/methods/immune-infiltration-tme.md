@@ -157,7 +157,7 @@ implementations:
 - 分析用途：细胞通讯与微环境
 - 输入接口：[[interfaces/bulk-de-table|bulk 差异表达结果表]]
 - 输出接口：[[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]（draft） · [[templates/outlier-free-classic-grouped-boxplot|无外框去离群点经典轴多特征分组箱线图（纯画布）]]（draft） · [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]（draft）
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]（ready） · [[templates/outlier-free-classic-grouped-boxplot|无外框去离群点经典轴多特征分组箱线图（纯画布）]]（ready） · [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/immune-infiltration-tme/code/bayesprism_bulk_deconv.R](/files/wiki/methods/immune-infiltration-tme/code/bayesprism_bulk_deconv.R)
 - 下一步分析导航（Step N → Step N+1）：
