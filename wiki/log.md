@@ -1404,3 +1404,5 @@
 ## [2026-11-27 23:23 UTC] acceptance check methods/cell-quality-control
 
 ## [2026-11-27 23:23 UTC] acceptance check methods/cell-type-annotation
+
+## [2026-11-27 23:23 UTC] acceptance check methods/dimensionality-reduction
