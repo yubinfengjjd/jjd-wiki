@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-27T20:45:14.182516+00:00",
+  "timestamp": "2026-11-27T20:50:06.470203+00:00",
   "exit_code": 0,
   "inputs": {
     "templates/irgsea-activated-upset/spec.json": "be5c34dbffce5c8d90849d07efa52afa26115a2ba834c23c3b21dd2a84bfcbcb",
-    "templates/irgsea-activated-upset/code/render.R": "17b081c0391352f61b374c12a59fcc889412ae1c050dea7da1be678040382751",
+    "templates/irgsea-activated-upset/code/render.R": "fa94120d8599daeb16cb14e96ab096e68267b947d1c26f3631f5716f576d0f35",
     "interfaces/render-cell-membership#columns": "22f36309fd557d5a39453c667a0dec4e1fb4df61a690e110dbf29dfac60bdf85",
     "templates/irgsea-activated-upset/example/render-cell-membership.csv": "ef52f49e0a3eb1c8f03506bb5c73b72e1e87e3985d0e35e212f005b26056a01a"
   },
   "outputs": {
-    "png": "c2c7b73949c5537138f55a51504450cd03844f95ef4b3abb1227fcb33d123f30",
-    "pdf": "f99d9ca6885e8a60ee542b97dd45ac7e3b571048c14f58cd19ef2f39a1e97f55",
-    "svg": "ba25d9057cff802fbb7dbeae26a4bcf67fe71cd6c57f83d5e1212e1acde606de"
+    "png": "c1573e6acc643e25f6267806f7f9f01bc119bf0a8cf0342d4c7936f0cca6ff33",
+    "pdf": "af68e40730c399da34c010df170aef6e51fe13fbeba6264c7af4a8dc54d88f5e",
+    "svg": "312d1be576945100d666bf3dbc35395e4a953f9a0bf0a8369302cba09e37075b"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",

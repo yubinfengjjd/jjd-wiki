@@ -1088,3 +1088,5 @@
 ## [2026-11-27 20:49 UTC] verify roe-centered-colorbar-heatmap
 
 ## [2026-11-27 20:50 UTC] verify scdist-perturbation-ci-forest
+
+## [2026-11-27 20:50 UTC] verify irgsea-activated-upset
