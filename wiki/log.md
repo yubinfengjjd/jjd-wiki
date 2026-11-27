@@ -1066,3 +1066,5 @@
 ## [2026-11-27 20:38 UTC] verify borderless-violin-pointrange
 
 ## [2026-11-27 20:38 UTC] verify split-half-violin-pointrange
+
+## [2026-11-27 20:39 UTC] verify stacked-zero-gap-multi-method-violin

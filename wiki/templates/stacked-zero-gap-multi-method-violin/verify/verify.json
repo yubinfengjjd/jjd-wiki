@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T20:39:00.370986+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/stacked-zero-gap-multi-method-violin/spec.json": "6b7c44338a06cc3b92326603d650a213d7c4d840ef3953f0faec9b8c11db30fd",
+    "templates/stacked-zero-gap-multi-method-violin/code/render.R": "c5b22d4c7f80557b69944863f3fb6ce628d57c898ba2004df8991ec700e9b7d1",
+    "interfaces/pathway-score-table#columns": "c1fb328954f53d8a3ff429f2a9d839fbaaee3cf6d343f52aea002c64e7dc8137",
+    "templates/stacked-zero-gap-multi-method-violin/example/pathway-score-table.csv": "0e273794269ccf0c0b687eb0e78af3f1c0c4fe3f36eb988193cba5e7e5d819bd"
+  },
+  "outputs": {
+    "png": "c5fa7c8dd30564e685d2ef68a4ad958f6fcb09af620b0dcd8f2ce1c0f7cf879e",
+    "pdf": "19004005ccd859e0433187cd764055a07e25a089228f29a9290bf68e4515be40",
+    "svg": "5ed08119da02f682e01f11979ca8ce33d983521be37a165e6314da42ddd645f2"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
