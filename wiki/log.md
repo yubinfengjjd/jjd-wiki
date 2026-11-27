@@ -1014,3 +1014,5 @@
 ## [2026-11-27 20:15 UTC] acceptance check ml-111-combo-auc-heatmap
 
 ## [2026-11-27 20:16 UTC] acceptance check cancersea-multitrack-oncoplot
+
+## [2026-11-27 20:16 UTC] acceptance check nmf-metaprogram-sensitivity
