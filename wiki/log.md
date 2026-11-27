@@ -1154,3 +1154,5 @@
 ## [2026-11-27 21:26 UTC] verify beeswarm-median-iqr-brackets
 
 ## [2026-11-27 21:27 UTC] verify grouped-spearman-lm-scatter
+
+## [2026-11-27 21:28 UTC] verify km-paired-topbox-survminer

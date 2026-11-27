@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-27T21:23:39.708992+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:27:30.238830+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/km-paired-topbox-survminer/spec.json": "40733397e30c7c43524ebc1e5a9f120e52bb82012d45db69da324ab15d4ea85d",
+    "templates/km-paired-topbox-survminer/code/render.R": "4fb659cbd3c52bc3aa820dfb3adb82b14f09cd93610b87189f4e4ac9d23299c8",
+    "interfaces/survival-time-event-group#columns": "c7584fb69688c591a9ace36643212a341b9f84b711b337f7b287a020ca41db30",
+    "templates/km-paired-topbox-survminer/example/survival-time-event-group.csv": "8b61e1d71fd1989b43c35e23fba1450d379155f94308a3955f4c5ece0faea35c"
+  },
+  "outputs": {
+    "png": "dc6de7b40f8dffc8bdd57fa3024d6824b108345ed52ef101f580da4b55b5bc9b",
+    "pdf": "5770a6e2fac861ddd1c9cd84b791efda18c0d9e5ac63201ad3b5a0c00513071b",
+    "svg": "4f5b5567938362b72da68f6045881610ef6d49d238de2f45530085f687869290"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
