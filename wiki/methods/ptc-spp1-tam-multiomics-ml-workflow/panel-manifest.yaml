@@ -1,0 +1,2085 @@
+schema_version: 2
+paper_id: pmc13788201
+workflow_id: ptc-spp1-tam-multiomics-ml-workflow
+doi: 10.1038/s41698-026-01774-7
+journal: npj Precision Oncology
+year: 2026
+license: CC-BY-NC-ND-4.0 (article); GPL/MIT/Artistic (native R/Python bioinformatics
+  packages)
+gallery_entry: 2026-11-28-sun-ptc-spp1-tam
+notes_archive: notes/README.md
+workflow_exclusions_note: Fig. 6A-D excluded per Owner e157 approval in workflow.exclusions
+  (PDB 3CXD is an anti-OPN Fab fragment lacking full-length SPP1 receptor structure,
+  and GROMACS MD trajectories were not published); not encoded as an invalid evidence_tier
+  enum.
+panels:
+- panel_key: fig01/A
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1A
+  panel_letter: A
+  evidence_tier: excluded_schematic
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Conceptual schematic of PTC multi-omics experimental design and analytical
+    workflow.
+  note: 非计算研究设计概念流程图，按 excluded_schematic 规则排除。
+- panel_key: fig01/B
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  - dimensionality-reduction
+  script_path: code/panels/fig01/fig01_B.R
+  input_tables:
+  - data_small/fig01_umap_cells.tsv
+  notes_file: notes/fig01_notes.md
+  description: 28,963-cell global UMAP with native tidydr::theme_dr corner L-axes,
+    saturated 8-lineage palette, bold cluster labels, n=28,963 cells
+  note: 三同实图核验命中 ✓/✓/✓：复用标准 tidydr L 轴分类 UMAP 模板 scrna-celltype-umap。
+  template_disposition: reuse_identical
+  disposition_note: 三同实图核验命中 ✓/✓/✓：复用标准 tidydr L 轴分类 UMAP 模板 scrna-celltype-umap。
+- panel_key: fig01/C
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_C.R
+  input_tables:
+  - data_small/step01_scrna_full_qc.rds
+  notes_file: notes/fig01_notes.md
+  description: Iron Law 7 pure-canvas Native Seurat::FeaturePlot 3x3 canonical markers
+    on step01_scrna_full_qc.rds, grey-to-crimson scale + compact right Exp. colorbar
+    (zero grey canvas text -> runs/fig01_notes.md)
+  note: 三同实图核验命中 ✓/✓/✓：复用 3×3 连续 Marker 特征 UMAP 网格模板 scrna-feature-umap-grid。
+  template_disposition: reuse_identical
+  disposition_note: 三同实图核验命中 ✓/✓/✓：复用 3×3 连续 Marker 特征 UMAP 网格模板 scrna-feature-umap-grid。
+- panel_key: fig01/D
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: seurat-faceted-multibox-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_D.R
+  input_tables:
+  - data_small/fig01_dotplot_markers.tsv
+  - data_small/step01_scrna_full_qc.rds
+  notes_file: notes/fig01_notes.md
+  description: Native Seurat::DotPlot(features=named_list_5) 5 white-gap framed sub-boxes
+    with 240/240 exact frozen fig01_dotplot_markers.tsv color/pct binding (max_abs_diff
+    < 1e-12) + exact 1:1 faceted bottom 5-lineage color strip
+  note: 提炼铁律 7 gold 模板 seurat-faceted-multibox-dotplot（Seurat::DotPlot 多框白缝分面 + 底部
+    1:1 谱系色条，已 promote-default）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 seurat-faceted-multibox-dotplot（Seurat::DotPlot
+    多框白缝分面 + 底部 1:1 谱系色条，已 promote-default）。
+- panel_key: fig01/E
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: split-condition-umap
+  methods:
+  - batch-integration
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_E.R
+  input_tables:
+  - data_small/fig01_umap_cells.tsv
+  notes_file: notes/fig01_notes.md
+  description: 5-sample faceted UMAP with true plotmath superscript LN-/LN+ strip
+    labels, saturated 8-celltype palette, crisp numeric axes & right legend
+  note: 三同实图核验命中 ✓/✓/✓：复用多样本分面条件 UMAP 模板 split-condition-umap。
+  template_disposition: reuse_identical
+  disposition_note: 三同实图核验命中 ✓/✓/✓：复用多样本分面条件 UMAP 模板 split-condition-umap。
+- panel_key: fig01/F
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig01/fig01_F.R
+  input_tables:
+  - data_small/fig01_composition_sample.tsv
+  - data_small/fig01_composition_tissue.tsv
+  notes_file: notes/fig01_notes.md
+  description: Left 5-sample horizontal stacked bars (original stacking order) + right
+    3-tissue vertical stacked bars joined by translucent composition ribbons, single
+    top shared 8-celltype legend
+  note: 左 5 样本横堆叠条 + 右 3 组织竖堆叠流带双方向复合板（单顶共享图例），不强塞单图型库，归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 左 5 样本横堆叠条 + 右 3 组织竖堆叠流带双方向复合板（单顶共享图例），不强塞单图型库，归档于 code/panels/。
+- panel_key: fig01/G
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: roe-centered-colorbar-heatmap
+  methods:
+  - cell-proportion-composition
+  - differential-expression
+  script_path: code/panels/fig01/fig01_G.R
+  input_tables:
+  - data_small/fig01_roe.tsv
+  - data_small/fig01_scdist_summary.tsv
+  notes_file: notes/fig01_notes.md
+  description: Iron Law 7 pure-canvas ComplexHeatmap Ro/e with 0.0000pt centered top
+    colorbar + row-aligned TOKEN_PAL_FIG1_CT8 celltype-colored scDist forest annotation
+    (zero grey footnote -> runs/fig01_notes.md)
+  note: 归并入铁律 7 gold 模板 roe-centered-colorbar-heatmap（Ro/e 矩阵 + 右置行对齐 scDist 森林注释，mode=roe）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 roe-centered-colorbar-heatmap（Ro/e 矩阵 + 右置行对齐
+    scDist 森林注释，mode=roe）。
+- panel_key: fig01/H
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: scdist-perturbation-diverging-bar
+  methods:
+  - differential-expression
+  script_path: code/panels/fig01/fig01_H.R
+  input_tables:
+  - data_small/fig01_scdist_myeloid_genes.tsv
+  notes_file: notes/fig01_notes.md
+  description: Iron Law 7 pure-canvas Myeloid scDist bidirectional condition difference
+    horizontal bars (green Positive / steel-blue Negative), zero line, bidirectional
+    black arrows, crisp black border (zero grey footnote -> runs/fig01_notes.md)
+  note: 提炼铁律 7 gold 模板 scdist-perturbation-diverging-bar（scDist 双向水平差异条 + 闭合方向箭头）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 scdist-perturbation-diverging-bar（scDist 双向水平差异条
+    + 闭合方向箭头）。
+- panel_key: fig01/I
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: irgsea-activated-upset
+  methods:
+  - gene-set-scoring
+  - set-intersection-and-group-stats
+  script_path: code/panels/fig01/fig01_I.R
+  input_tables:
+  - data_small/sfig01_irgsea_ln_neg.rds
+  notes_file: notes/fig01_notes.md
+  description: Iron Law 7 pure-canvas Native irGSEA::irGSEA.upset on direction=='up'
+    subset of sfig01_irgsea_ln_neg.rds (asserted n=69), unified TOKEN_PAL_FIG1_CT8
+    bars, zebra dot matrix (zero grey caption -> runs/fig01_notes.md)
+  note: 提炼铁律 7 gold 模板 irgsea-activated-upset（原生 irGSEA::irGSEA.upset 显式过滤 direction=='up'
+    + 左彩色谱系集合条，已 promote-default）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 irgsea-activated-upset（原生 irGSEA::irGSEA.upset
+    显式过滤 direction=='up' + 左彩色谱系集合条，已 promote-default）。
+- panel_key: fig01/J
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: irgsea-activated-upset
+  methods:
+  - gene-set-scoring
+  - set-intersection-and-group-stats
+  script_path: code/panels/fig01/fig01_J.R
+  input_tables:
+  - data_small/sfig01_irgsea_ln_pos.rds
+  notes_file: notes/fig01_notes.md
+  description: Iron Law 7 pure-canvas Native irGSEA::irGSEA.upset on direction=='up'
+    subset of sfig01_irgsea_ln_pos.rds (asserted n=45), unified TOKEN_PAL_FIG1_CT8
+    bars, zebra dot matrix (zero grey caption -> runs/fig01_notes.md)
+  note: 归并入铁律 7 gold 模板 irgsea-activated-upset（Tumor(LN+) 激活 Hallmark RRA UpSet 图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 irgsea-activated-upset（Tumor(LN+) 激活 Hallmark
+    RRA UpSet 图）。
+- panel_key: fig02/A
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig02/fig02_A.R
+  input_tables:
+  - data_small/fig02_mp_composition.tsv
+  - data_small/fig02_mp_genes.tsv
+  - data_small/fig02_mp_similarity.tsv
+  notes_file: notes/fig02_notes.md
+  description: Iron Law 7 pure-canvas ComplexHeatmap 117-program 8/8 bijective Step
+    03 split heatmap (MP8=P02x16, MP6=P03x8, 0.8mm white gaps, diagonal frames) +
+    flush 8-row MP card + far-right legends (zero grey footnote -> runs/fig02_notes.md)
+  note: 117 程序 8 块 Ward.D2 分裂相似热图 + 右贴 8 行 MP 基因卡 + 最右图例三视口拼装，强定制单篇板归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 117 程序 8 块 Ward.D2 分裂相似热图 + 右贴 8 行 MP 基因卡 + 最右图例三视口拼装，强定制单篇板归档于
+    code/panels/。
+- panel_key: fig02/B
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  - dimensionality-reduction
+  script_path: code/panels/fig02/fig02_B.R
+  input_tables:
+  - data_small/fig02_mp_umap.tsv
+  notes_file: notes/fig02_notes.md
+  description: Epithelial MP-UMAP by tissue_group with native tidydr::theme_dr corner
+    L-axes, dashed ellipse around MP8/LN+ niche, crisp bottom-left legend
+  note: 三同实图核验命中 ✓/✓/✓：复用标准 tidydr 分类 UMAP 模板 scrna-celltype-umap。
+  template_disposition: reuse_identical
+  disposition_note: 三同实图核验命中 ✓/✓/✓：复用标准 tidydr 分类 UMAP 模板 scrna-celltype-umap。
+- panel_key: fig02/C
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - molecular-subtyping-clustering
+  - gene-set-scoring
+  script_path: code/panels/fig02/fig02_C.R
+  input_tables:
+  - data_small/fig02_mp_ucell_scores.tsv
+  - data_small/fig02_mp_umap.tsv
+  notes_file: notes/fig02_notes.md
+  description: Epithelial MP-UMAP colored by continuous MP8 UCell score with native
+    tidydr::theme_dr corner L-axes, dashed ellipse, crisp framed colorbar
+  note: 三同实图核验命中 ✓/✓/✓：复用连续特征 UMAP 模板 scrna-feature-umap-grid。
+  template_disposition: reuse_identical
+  disposition_note: 三同实图核验命中 ✓/✓/✓：复用连续特征 UMAP 模板 scrna-feature-umap-grid。
+- panel_key: fig02/D
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: borderless-violin-pointrange
+  methods:
+  - molecular-subtyping-clustering
+  - gene-set-scoring
+  script_path: code/panels/fig02/fig02_D.R
+  input_tables:
+  - data_small/fig02_mp_ucell_scores.tsv
+  - data_small/step04_epi_annotated.rds
+  notes_file: notes/fig02_notes.md
+  description: Iron Law 7 pure-canvas Native Seurat::VlnPlot(pt.size=0) borderless
+    violins + internal black dot-whisker pointrange, medians, open classic axes (zero
+    grey subtitle -> runs/fig02_notes.md)
+  note: 归并入铁律 7 gold 模板 borderless-violin-pointrange（MP8 组织组间 UCell 分布小提琴图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 borderless-violin-pointrange（MP8 组织组间 UCell 分布小提琴图）。
+- panel_key: fig02/E
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_E.R
+  input_tables:
+  - data_small/fig02_mp8_enrichment.tsv
+  notes_file: notes/fig02_notes.md
+  description: 'Dual-x-axis MP8 Hallmark enrichment: bottom -log10(pvalue) sky-blue
+    bars + top Rich Factor navy polyline & dots, crisp black border'
+  note: 双 X 轴 GO/KEGG 条形 + Rich Factor 折线复合板，单篇定制版式归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 双 X 轴 GO/KEGG 条形 + Rich Factor 折线复合板，单篇定制版式归档于 code/panels/。
+- panel_key: fig02/F
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-clustering
+  - cell-type-annotation
+  script_path: code/panels/fig02/fig02_F.R
+  input_tables:
+  - data_small/fig02_tsne_cells.tsv
+  notes_file: notes/fig02_notes.md
+  description: Epithelial cluster t-SNE with lush point density, native tidydr L-axes,
+    pure circular colored badges (1:1 with right circular legend) + true superscript
+    +
+  note: 13 簇圆形编号徽章 t-SNE 与右侧 13→6 亚型分组联动徽章图例，属单篇定制版式，归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 13 簇圆形编号徽章 t-SNE 与右侧 13→6 亚型分组联动徽章图例，属单篇定制版式，归档于 code/panels/。
+- panel_key: fig02/G
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: infercnv-chromosome-heatmap
+  methods:
+  - genomic-epigenomic-landscape
+  script_path: code/panels/fig02/fig02_G.R
+  input_tables:
+  - data_small/fig02_infercnv_col_chr.tsv
+  - data_small/fig02_infercnv_matrix.tsv
+  notes_file: notes/fig02_notes.md
+  description: Iron Law 7 pure-canvas infercnvpy full-chromosome ComplexHeatmap with
+    clean 'Inferred CNV' & 'Genomic Region (Chromosome)' titles (q98.5 saturation
+    & full range archived in runs/fig02_notes.md)
+  note: 提炼铁律 7 gold 模板 infercnv-chromosome-heatmap（chr1–22 分裂 ComplexHeatmap + 顶参考细胞与对称截断色标，绑定
+    cnv-chromosome-matrix）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 infercnv-chromosome-heatmap（chr1–22 分裂 ComplexHeatmap
+    + 顶参考细胞与对称截断色标，绑定 cnv-chromosome-matrix）。
+- panel_key: fig02/H
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - genomic-epigenomic-landscape
+  script_path: code/panels/fig02/fig02_H.R
+  input_tables:
+  - data_small/fig02_tsne_cells.tsv
+  notes_file: notes/fig02_notes.md
+  description: Iron Law 7 pure-canvas stacked nTFCs (AddModuleScore) & MP8 (UCell)
+    t-SNE with clean algorithm-labeled numeric colorbars + 4 external C01/C02/C05/C08
+    leader-line labels (cap ranges -> runs/fig02_notes.md)
+  note: 纵向双联 AddModuleScore/UCell 独立标尺 t-SNE + 外部留白折线引出 4 簇，属单篇手工锚点版式，归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 纵向双联 AddModuleScore/UCell 独立标尺 t-SNE + 外部留白折线引出 4 簇，属单篇手工锚点版式，归档于
+    code/panels/。
+- panel_key: fig02/I
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: roe-centered-colorbar-heatmap
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig02/fig02_I.R
+  input_tables:
+  - data_small/fig02_epi_roe.tsv
+  notes_file: notes/fig02_notes.md
+  description: Iron Law 7 pure-canvas ComplexHeatmap 6-epithelial-subtype Ro/e with
+    0.0000pt centered top colorbar, left+bottom ticks, true superscript +, ocean-blue
+    ramp (zero grey footnote -> runs/fig02_notes.md)
+  note: 归并入铁律 7 gold 模板 roe-centered-colorbar-heatmap（上皮亚群组织富集偏好 Ro/e 矩阵，mode=roe）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 roe-centered-colorbar-heatmap（上皮亚群组织富集偏好 Ro/e
+    矩阵，mode=roe）。
+- panel_key: fig02/J
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: borderless-violin-pointrange
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig02/fig02_J.R
+  input_tables:
+  - data_small/fig02_cytotrace2.tsv
+  - data_small/step04_epi_annotated.rds
+  notes_file: notes/fig02_notes.md
+  description: Native Seurat::VlnPlot(pt.size=0) borderless violins + black dot-whisker
+    pointrange on CytoTRACE2_Score, medians, open classic axes, true superscript x-labels
+  note: 提炼铁律 7 gold 模板 borderless-violin-pointrange（无描边纯色小提琴 + 内嵌黑点 mean±SD 须线 + 顶中位值，已
+    promote-default）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 borderless-violin-pointrange（无描边纯色小提琴 + 内嵌黑点 mean±SD
+    须线 + 顶中位值，已 promote-default）。
+- panel_key: fig02/K
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: borderless-violin-pointrange
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig02/fig02_K.R
+  input_tables:
+  - data_small/fig02_cancersea_stemness.tsv
+  - data_small/step04_epi_annotated.rds
+  notes_file: notes/fig02_notes.md
+  description: Native Seurat::VlnPlot(pt.size=0) borderless violins + black dot-whisker
+    pointrange on CancerSEA_Stemness, medians, open classic axes, true superscript
+    x-labels
+  note: 归并入铁律 7 gold 模板 borderless-violin-pointrange（CancerSEA Stemness 亚群小提琴点须图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 borderless-violin-pointrange（CancerSEA Stemness
+    亚群小提琴点须图）。
+- panel_key: fig02/L
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2L
+  panel_letter: L
+  evidence_tier: local_recompute
+  template_id: monocle2-ddrtree-pseudotime-ridges
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig02/fig02_L.R
+  input_tables:
+  - data_small/fig02_monocle2_epi_cds.rds
+  notes_file: notes/fig02_notes.md
+  description: Iron Law 7 pure-canvas native monocle::plot_cell_trajectory with tidydr
+    open short L-axes + bottom native ggridges ridges (zero grey caption -> runs/fig02_notes.md)
+  note: 提炼铁律 7 gold 模板 monocle2-ddrtree-pseudotime-ridges（原生 Monocle 2 DDRTree 分支骨架
+    + tidydr L 轴 + 底 ggridges 山脊，已 promote-default）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 monocle2-ddrtree-pseudotime-ridges（原生 Monocle 2
+    DDRTree 分支骨架 + tidydr L 轴 + 底 ggridges 山脊，已 promote-default）。
+- panel_key: fig02/M
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2M
+  panel_letter: M
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig02/fig02_M.R
+  input_tables:
+  - data_small/fig02_monocle2_epi_cds.rds
+  notes_file: notes/fig02_notes.md
+  description: Iron Law 7 pure-canvas 2x2 native monocle::plot_cell_trajectory on
+    fig02_monocle2_epi_cds.rds (zero grey caption -> runs/fig02_notes.md)
+  note: 2×2 原生 Monocle 2 亚型 + 3 基因表达轨迹网格，Monocle 2 旗舰样式已由 monocle2-ddrtree-pseudotime-ridges
+    覆盖，归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 2×2 原生 Monocle 2 亚型 + 3 基因表达轨迹网格，Monocle 2 旗舰样式已由 monocle2-ddrtree-pseudotime-ridges
+    覆盖，归档于 code/panels/。
+- panel_key: fig02/N
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2N
+  panel_letter: N
+  evidence_tier: local_recompute
+  template_id: irgsea-bidirectional-rra-bubble
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig02/fig02_N.R
+  input_tables:
+  - data_small/fig02_irgsea_cancersea.rds
+  notes_file: notes/fig02_notes.md
+  description: Native irGSEA::irGSEA.bubble on fig02_irgsea_cancersea.rds with exact
+    56/74/10 vector-level distinction ('x' untested vs teal non-sig vs coral sig)
+    and dedicated right legend key
+  note: 提炼铁律 7 gold 空槽 default 模板 irgsea-bidirectional-rra-bubble（原生 irGSEA.bubble
+    左聚类树 + 双顶条 + 双向红蓝气泡与未检灰 ×）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 空槽 default 模板 irgsea-bidirectional-rra-bubble（原生 irGSEA.bubble
+    左聚类树 + 双顶条 + 双向红蓝气泡与未检灰 ×）。
+- panel_key: fig02/O
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2O
+  panel_letter: O
+  evidence_tier: local_recompute
+  template_id: discrete-1dkde-quantile-band
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig02/fig02_O.R
+  input_tables:
+  - data_small/fig02_metastasis_aucell.tsv
+  notes_file: notes/fig02_notes.md
+  description: AUCell's Distribution (CancerSEA_Metastasis) 5 discrete per-subtype
+    vertical 1D KDE columns (geom_tile, zero horizontal interpolation) + quantile/mean
+    polylines + 6 exact-endpoint leader lines
+  note: 提炼铁律 7 gold 模板 discrete-1dkde-quantile-band（5 独立离散竖向 1D-KDE 列 + 5 分位折线 + 猩红均值与右端点直引线）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 discrete-1dkde-quantile-band（5 独立离散竖向 1D-KDE 列
+    + 5 分位折线 + 猩红均值与右端点直引线）。
+- panel_key: fig03/A
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-clustering
+  - cell-type-annotation
+  script_path: code/panels/fig03/fig03_A.R
+  input_tables:
+  - data_small/fig03_tsne_cells.tsv
+  notes_file: notes/fig03_notes.md
+  description: tidydr corner L-axes, saturated 11-subtype palette, bold superscript
+    labels, dashed TAM ellipse
+  note: 三同实图核验命中 ✓/✓/✓：复用标准 tidydr 分类 UMAP 模板 scrna-celltype-umap。
+  template_disposition: reuse_identical
+  disposition_note: 三同实图核验命中 ✓/✓/✓：复用标准 tidydr 分类 UMAP 模板 scrna-celltype-umap。
+- panel_key: fig03/B
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: seurat-faceted-multibox-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig03/fig03_B.R
+  input_tables:
+  - data_small/fig03_dotplot_markers.tsv
+  - data_small/step05_myeloid_annotated.rds
+  notes_file: notes/fig03_notes.md
+  description: Native Seurat::DotPlot(features=named_list) 11 white-gap framed sub-boxes,
+    borderless solid dots, Percentage top / Relative Expression bottom legends, true
+    superscript y-labels
+  note: 复用同篇铁律 7 gold 模板 seurat-faceted-multibox-dotplot（11 髓系亚群多框分面 Marker 气泡点图）。
+  template_disposition: paper_variant
+  disposition_note: 复用同篇铁律 7 gold 模板 seurat-faceted-multibox-dotplot（11 髓系亚群多框分面 Marker
+    气泡点图）。
+- panel_key: fig03/C
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-clustering
+  script_path: code/panels/fig03/fig03_C.R
+  input_tables:
+  - data_small/fig03_subtype_corr.tsv
+  notes_file: notes/fig03_notes.md
+  description: ComplexHeatmap Spearman corr, charcoal inner grid + thick black diagonal
+    cluster highlight frames, * stars, bold-framed colorbar, true superscript labels
+  note: ComplexHeatmap 对称 Spearman 聚类相关热图 + 对角粗黑簇框 + q78 探索性高相关标记（12/55 对，非 P 值），单篇定制归档于
+    code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: ComplexHeatmap 对称 Spearman 聚类相关热图 + 对角粗黑簇框 + q78 探索性高相关标记（12/55
+    对，非 P 值），单篇定制归档于 code/panels/。
+- panel_key: fig03/D
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: roe-centered-colorbar-heatmap
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig03/fig03_D.R
+  input_tables:
+  - data_small/fig03_myeloid_roe.tsv
+  notes_file: notes/fig03_notes.md
+  description: 'Owner e371 + e422 aligned: outer #111 1.8 / inner #3D3D3D 0.75, top
+    R o/e colorbar centered over heatmap body, 9-stop Ro/e=1.0 ramp uncapped 3.21,
+    left+bottom ticks, plotmath superscript+'
+  note: 提炼铁律 7 gold 模板 roe-centered-colorbar-heatmap（ComplexHeatmap 0.000pt 居中顶色条
+    Ro/e 矩阵，已 promote-default）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 roe-centered-colorbar-heatmap（ComplexHeatmap 0.000pt
+    居中顶色条 Ro/e 矩阵，已 promote-default）。
+- panel_key: fig03/E
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: scdist-perturbation-ci-forest
+  methods:
+  - differential-expression
+  script_path: code/panels/fig03/fig03_E.R
+  input_tables:
+  - data_small/fig03_myeloid_scdist.tsv
+  notes_file: notes/fig03_notes.md
+  description: 'Iron Law 7 pure-canvas scDist perturbation distance: dark-grey horizontal
+    guides, large saturated shape=21 outlined dots + crisp CI bars, crimson bold SPP1+TAM,
+    pure-black ns labels (zero grey subtitle -> runs/fig03_notes.md)'
+  note: 提炼铁律 7 gold 空槽 default 模板 scdist-perturbation-ci-forest（scDist 95% CI 点须森林图）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 空槽 default 模板 scdist-perturbation-ci-forest（scDist
+    95% CI 点须森林图）。
+- panel_key: fig03/F
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: libra-deltapct-volcano
+  methods:
+  - differential-expression
+  script_path: code/panels/fig03/fig03_F.R
+  input_tables:
+  - data_small/fig03_libra_ln_deg.tsv
+  notes_file: notes/fig03_notes.md
+  description: 'Iron Law 7 pure-canvas Libra DEG delta_pct vs logFC: saturated red/steel/grey
+    points, dashed crosshairs, crisp white-fill black-bordered geom_label_repel boxes,
+    outer black border (zero grey subtitle -> runs/fig03_notes.md)'
+  note: 提炼铁律 7 gold 模板 libra-deltapct-volcano（Libra 单细胞 delta_pct vs logFC 双向火山图 +
+    白底黑框 repel 标签）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 libra-deltapct-volcano（Libra 单细胞 delta_pct vs logFC
+    双向火山图 + 白底黑框 repel 标签）。
+- panel_key: fig03/G
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: dual-scale-pathway-comp-heatmap
+  methods:
+  - gene-set-scoring
+  - cell-proportion-composition
+  script_path: code/panels/fig03/fig03_G.R
+  input_tables:
+  - data_small/fig03_macro_heatmap_summary.tsv
+  - data_small/fig03_macro_m1_m2_hypoxia.tsv
+  notes_file: notes/fig03_notes.md
+  description: Dual-scale M1/M2 + CancerSEA white-gap heatmaps + black outer frame
+    + Tissue/Sample/Count white-bordered stacked bars + native keys + true superscript
+    row labels
+  note: Wave A 翻新升铁律 7 gold 模板 dual-scale-pathway-comp-heatmap（双色阶 M1/M2 + CancerSEA
+    白缝热图 + 行对齐组织/样本/计数条）。
+  template_disposition: paper_variant
+  disposition_note: Wave A 翻新升铁律 7 gold 模板 dual-scale-pathway-comp-heatmap（双色阶 M1/M2
+    + CancerSEA 白缝热图 + 行对齐组织/样本/计数条）。
+- panel_key: fig03/H
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig03/fig03_H.R
+  input_tables:
+  - data_small/fig03_monocle2_macro_cds.rds
+  notes_file: notes/fig03_notes.md
+  description: Native monocle::plot_cell_trajectory on fig03_monocle2_macro_cds.rds
+    (Pseudotime top, subtype bottom) with real DDRTree backbone & numbered black branch
+    nodes
+  note: 2×1 纵向堆叠原生 Monocle 2 巨噬细胞拟时序 vs 亚型双轨迹对照，防同槽碎片化归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 2×1 纵向堆叠原生 Monocle 2 巨噬细胞拟时序 vs 亚型双轨迹对照，防同槽碎片化归档于 code/panels/。
+- panel_key: fig03/I
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - trajectory-inference
+  script_path: code/panels/fig03/fig03_I.R
+  input_tables:
+  - data_small/fig03_macro_m1_m2_hypoxia.tsv
+  notes_file: notes/fig03_notes.md
+  description: Iron Law 7 pure-canvas dual-facet M1 vs M2 polarization LOESS scatter
+    (Tissue left, Subtype right), y=x dashed diagonal, crisp black frames, pure-black
+    Spearman R callout (zero grey prefix -> runs/fig03_notes.md)
+  note: 双分面 M1/M2 LOESS 拟合 + y=x 对角线对照板，单篇定制版式归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 双分面 M1/M2 LOESS 拟合 + y=x 对角线对照板，单篇定制版式归档于 code/panels/。
+- panel_key: fig03/J
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: borderless-violin-pointrange
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig03/fig03_J.R
+  input_tables:
+  - data_small/fig03_macro_m1_m2_hypoxia.tsv
+  - data_small/step05_myeloid_annotated.rds
+  notes_file: notes/fig03_notes.md
+  description: Iron Law 7 pure-canvas Native Seurat::VlnPlot(pt.size=0) borderless
+    saturated violins + internal black dot-whisker pointrange, medians, true superscript
+    x-labels (zero grey subtitle -> runs/fig03_notes.md)
+  note: 归并入铁律 7 gold 模板 borderless-violin-pointrange（巨噬细胞 M2 极化特征小提琴点须图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 borderless-violin-pointrange（巨噬细胞 M2 极化特征小提琴点须图）。
+- panel_key: fig03/K
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: borderless-violin-pointrange
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig03/fig03_K.R
+  input_tables:
+  - data_small/fig03_macro_m1_m2_hypoxia.tsv
+  - data_small/step05_myeloid_annotated.rds
+  notes_file: notes/fig03_notes.md
+  description: Iron Law 7 pure-canvas Native Seurat::VlnPlot(pt.size=0) borderless
+    saturated violins + internal black dot-whisker pointrange, medians, true superscript
+    x-labels (zero grey subtitle -> runs/fig03_notes.md)
+  note: 归并入铁律 7 gold 模板 borderless-violin-pointrange（巨噬细胞缺氧评分小提琴点须图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 borderless-violin-pointrange（巨噬细胞缺氧评分小提琴点须图）。
+- panel_key: fig03/L
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3L
+  panel_letter: L
+  evidence_tier: local_recompute
+  template_id: split-half-violin-pointrange
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig03/fig03_L.R
+  input_tables:
+  - data_small/fig03_macro_m1_m2_hypoxia.tsv
+  notes_file: notes/fig03_notes.md
+  description: Iron Law 7 pure-canvas seamless split half-violin (royal blue LN- left,
+    light grass green LN+ right, colour=NA) + paired black dot-whisker pointranges,
+    top borderless legend (zero grey subtitle -> runs/fig03_notes.md)
+  note: 提炼铁律 7 gold 模板 split-half-violin-pointrange（原生 gghalves 真拼合半小提琴 + 偏置点须线 +
+    Δmedian 纯画布）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 split-half-violin-pointrange（原生 gghalves 真拼合半小提琴
+    + 偏置点须线 + Δmedian 纯画布）。
+- panel_key: fig03/M
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3M
+  panel_letter: M
+  evidence_tier: local_recompute
+  template_id: deg-rank-waterfall-ribbon
+  methods:
+  - differential-expression
+  script_path: code/panels/fig03/fig03_M.R
+  input_tables:
+  - data_small/fig03_spp1_deg_rank.tsv
+  notes_file: notes/fig03_notes.md
+  description: Silver-grey to teal to deep-navy continuous dense dot ribbon, theme_bw
+    light grey gridlines, upright gene callouts with straight black leaders, boxed
+    top-right colorbar, true superscript title
+  note: 提炼铁律 7 gold 空槽 default 模板 deg-rank-waterfall-ribbon（连续万级基因秩瀑布散点带 + 顶右盒装色条与直引线标注）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 空槽 default 模板 deg-rank-waterfall-ribbon（连续万级基因秩瀑布散点带
+    + 顶右盒装色条与直引线标注）。
+- panel_key: fig03/N
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3N
+  panel_letter: N
+  evidence_tier: local_recompute
+  template_id: outlier-free-classic-grouped-boxplot
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig03/fig03_N.R
+  input_tables:
+  - data_small/fig03_immune_functions.tsv
+  notes_file: notes/fig03_notes.md
+  description: Open classic axes + subtle grey hgrid + hairline vsep (no box frame,
+    no zebra), outlier.shape=NA, exact 4-color order with bold black median bars,
+    borderless top legend
+  note: 提炼铁律 7 gold 空槽 default 模板 outlier-free-classic-grouped-boxplot（无外框去离群点经典分组箱线图，统计汇总入
+    notes.md）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 空槽 default 模板 outlier-free-classic-grouped-boxplot（无外框去离群点经典分组箱线图，统计汇总入
+    notes.md）。
+- panel_key: fig03/O
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3O
+  panel_letter: O
+  evidence_tier: local_recompute
+  template_id: gseavis-multigrid-running-es
+  methods:
+  - gene-set-enrichment
+  script_path: code/panels/fig03/fig03_O.R
+  input_tables:
+  - data_small/fig03_spp1_deg_rank.tsv
+  - data_small/fig03_spp1_gsea_curves.tsv
+  - data_small/fig03_spp1_gsea_hallmark.tsv
+  notes_file: notes/fig03_notes.md
+  description: Native GseaVis::gseaNb 2x2 Hallmark GSEA plots with crimson curve,
+    zero line, fused barcode + red-blue rank strip, exact original title case & compact
+    x-axis title, italic NES/P/Adj.P
+  note: 提炼铁律 7 gold 模板 gseavis-multigrid-running-es（原生 GseaVis::gseaNb 2×2 多 Hallmark
+    运行富集曲线 + 融合条码带，已 promote-default）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 gseavis-multigrid-running-es（原生 GseaVis::gseaNb
+    2×2 多 Hallmark 运行富集曲线 + 融合条码带，已 promote-default）。
+- panel_key: fig04/A
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: cellchat-zero-collision-circle
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_A.R
+  input_tables:
+  - data_small/fig04_cellchat_list.rds
+  - data_small/fig04_cellchat_net_counts.tsv
+  notes_file: notes/fig04_notes.md
+  description: Native CellChat::netVisual_circle dual 3-node tumor<->TAM comparison
+    networks (LN- 48/45/25/15 vs LN+ 20/14/6/3) with zero self-loops and zero label
+    overlap
+  note: 提炼铁律 7 gold 空槽 default 模板 cellchat-zero-collision-circle（原生 CellChat::netVisual_circle
+    1×2 双队列计数对比圆环）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 空槽 default 模板 cellchat-zero-collision-circle（原生 CellChat::netVisual_circle
+    1×2 双队列计数对比圆环）。
+- panel_key: fig04/B
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: cellchat-zero-collision-circle
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_B.R
+  input_tables:
+  - data_small/fig04_cellchat_list.rds
+  - data_small/fig04_cellchat_net_weights.tsv
+  notes_file: notes/fig04_notes.md
+  description: Iron Law 7 pure-canvas Native CellChat::netVisual_circle LN+ TAM-hub
+    weight network in ORIG orientation with true superscript title (zero grey footnote
+    -> self-loop exclusions archived in runs/fig04_notes.md)
+  note: 归并入铁律 7 gold 模板 cellchat-zero-collision-circle（单队列加权枢纽通讯圆环模式）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 cellchat-zero-collision-circle（单队列加权枢纽通讯圆环模式）。
+- panel_key: fig04/C
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: cellchat-dual-cohort-highlight-bubble
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_C.R
+  input_tables:
+  - data_small/fig04_cellchat_lr_tm4sf1_to_spp1.tsv
+  - data_small/fig04_cellchat_merged.rds
+  notes_file: notes/fig04_notes.md
+  description: Native CellChat::netVisual_bubble(comparison=c(1,2), line.on=FALSE)
+    flipped horizontal with ORIG sequential green-teal-navy ramp & real numeric colorbar
+    ticks (68 records / 49 unique L-R IDs)
+  note: 提炼铁律 7 gold 模板 cellchat-dual-cohort-highlight-bubble（原生 CellChat::netVisual_bubble
+    双队列对比 + SPP1-* 暗红加粗高亮，顺序色标）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 cellchat-dual-cohort-highlight-bubble（原生 CellChat::netVisual_bubble
+    双队列对比 + SPP1-* 暗红加粗高亮，顺序色标）。
+- panel_key: fig04/D
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: cellchat-dual-cohort-highlight-bubble
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_D.R
+  input_tables:
+  - data_small/fig04_cellchat_lr_spp1_to_tm4sf1.tsv
+  - data_small/fig04_cellchat_merged.rds
+  notes_file: notes/fig04_notes.md
+  description: Native CellChat::netVisual_bubble(comparison=c(1,2), line.on=FALSE)
+    flipped horizontal with ORIG diverging blue-white-red ramp, real numeric ticks
+    & bold crimson SPP1-* highlights (31 records / 25 unique L-R IDs)
+  note: 归并入铁律 7 gold 模板 cellchat-dual-cohort-highlight-bubble（双队列 L-R 对比发散色标高亮模式）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 cellchat-dual-cohort-highlight-bubble（双队列 L-R
+    对比发散色标高亮模式）。
+- panel_key: fig04/E
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - spatial-transcriptomics-microenvironment
+  - dimensionality-reduction
+  script_path: code/panels/fig04/fig04_E.R
+  input_tables:
+  - data_small/fig04_spatial_spots.tsv
+  - data_small/fig04_spatial_umap.tsv
+  notes_file: notes/fig04_notes.md
+  description: 16-cluster Visium spot UMAP (borderless theme_void) with focal stat_density_2d
+    dashed contours on enriched TAM/Malig clusters & compact right 2-col legend
+  note: 16 簇空转 Spot 无轴 UMAP + stat_density_2d 聚焦虚线等高圈，实图核验与 3 联凸包模板不同，作为单篇定制归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 16 簇空转 Spot 无轴 UMAP + stat_density_2d 聚焦虚线等高圈，实图核验与 3 联凸包模板不同，作为单篇定制归档于
+    code/panels/。
+- panel_key: fig04/F
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - spatial-transcriptomics-microenvironment
+  - dimensionality-reduction
+  script_path: code/panels/fig04/fig04_F.R
+  input_tables:
+  - data_small/fig04_spatial_umap.tsv
+  notes_file: notes/fig04_notes.md
+  description: Visium spot UMAP colored by PTC(LN-) charcoal black vs PTC(LN+) olive-yellow
+    with native tidydr::theme_dr corner L-axes
+  note: 三同实图核验命中 ✓/✓/✓：复用标准 tidydr 分类 UMAP 模板 scrna-celltype-umap。
+  template_disposition: reuse_identical
+  disposition_note: 三同实图核验命中 ✓/✓/✓：复用标准 tidydr 分类 UMAP 模板 scrna-celltype-umap。
+- panel_key: fig04/G
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig04/fig04_G.R
+  input_tables:
+  - data_small/fig04_spatial_spots.tsv
+  notes_file: notes/fig04_notes.md
+  description: 2x4 Visium H&E spatial sections (row 1 clusters, row 2 SPP1+TAM/TM4SF1+Malig/Same-spot
+    Co-enriched) with crisp black frames & LN-/LN+ headers
+  note: 2×4 Visium H&E 叠加簇/共富集点网格（实图核验与并排式 spatial-he-deconv-panel 不同），单篇定制归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 2×4 Visium H&E 叠加簇/共富集点网格（实图核验与并排式 spatial-he-deconv-panel 不同），单篇定制归档于
+    code/panels/。
+- panel_key: fig04/H
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: spatial-black-canvas-hotspot
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig04/fig04_H.R
+  input_tables:
+  - data_small/fig04_spatial_pathways.tsv
+  notes_file: notes/fig04_notes.md
+  description: Iron Law 7 pure-canvas 3x4 pure-black high-contrast inferno spatial
+    pathway heatmaps (Hypoxia, Stem Cell Markers, TNFα/NF-κB) with white dashed ellipse
+    on PTC_4 (zero range clutter -> runs/fig04_notes.md)
+  note: 归并入铁律 7 gold 模板 spatial-black-canvas-hotspot（3×4 空间通路纯黑底高对比热点矩阵）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 spatial-black-canvas-hotspot（3×4 空间通路纯黑底高对比热点矩阵）。
+- panel_key: fig04/I
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: spatial-nn-kde-overlap
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig04/fig04_I.R
+  input_tables:
+  - data_small/fig04_phenoptr_nn_reconciliation.tsv
+  - data_small/fig04_spatial_coenrichment_summary.tsv
+  - data_small/fig04_spatial_nn_distances.tsv
+  - data_small/fig04_spatial_nn_overlap.tsv
+  notes_file: notes/fig04_notes.md
+  description: 2-row open-axis spatial NN distance KDE reproducing exact Step 07 common-BW
+    unit-area overlap (0.987/0.986) with phenoptr cross-spot & same-spot co-enrichment
+    callouts
+  note: Wave A 翻新升铁律 7 gold 模板 spatial-nn-kde-overlap（跨点排除自身共同带宽 KDE 重叠密度曲线，绑定 spatial-nn-distance-table）。
+  template_disposition: paper_variant
+  disposition_note: Wave A 翻新升铁律 7 gold 模板 spatial-nn-kde-overlap（跨点排除自身共同带宽 KDE 重叠密度曲线，绑定
+    spatial-nn-distance-table）。
+- panel_key: fig04/J
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig04/fig04_J.R
+  input_tables:
+  - data_small/fig04_spatial_nn_pairs_ptc4.tsv
+  - data_small/fig04_spatial_spots.tsv
+  notes_file: notes/fig04_notes.md
+  description: 2 stacked zoomed PTC_4 H&E proximity insets with bright yellow/black
+    Visium spots, white cross-spot NN arrows & Spot X/Y Position (Visium 55 um) L-bracket
+  note: 双层局部放大 PTC_4 H&E + 白色跨点最近邻箭头示意图板，单篇定制归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 双层局部放大 PTC_4 H&E + 白色跨点最近邻箭头示意图板，单篇定制归档于 code/panels/。
+- panel_key: fig04/K
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: spatial-black-canvas-hotspot
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig04/fig04_K.R
+  input_tables:
+  - data_small/fig04_spagene_spp1_cd44_ptc4.tsv
+  notes_file: notes/fig04_notes.md
+  description: Iron Law 7 pure-canvas SpaGene SPP1-CD44 map on pure black canvas with
+    medium-grey tissue & scarlet-crimson hotspots + left colorbar (>=4.75; zero grey
+    caption -> runs/fig04_notes.md)
+  note: '提炼铁律 7 gold 模板 spatial-black-canvas-hotspot（纯黑底 #000000 高对比猩红/inferno 空转热点图与
+    q99 截断色标）。'
+  template_disposition: paper_variant
+  disposition_note: '提炼铁律 7 gold 模板 spatial-black-canvas-hotspot（纯黑底 #000000 高对比猩红/inferno
+    空转热点图与 q99 截断色标）。'
+- panel_key: fig05/A
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: beeswarm-median-iqr-brackets
+  methods:
+  - immune-infiltration-tme
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_A.R
+  input_tables:
+  - data_small/fig05_group_stats_fdr.tsv
+  - data_small/fig05_tcga_gtex_abundance.tsv
+  notes_file: notes/fig05_notes.md
+  description: Iron Law 7 pure-canvas ggbeeswarm 4-group TCGA+GTEx SPP1+TAM abundance
+    with 2.0x optical typography, heavy median/IQR & runs/fig05_notes.md companion
+  note: 提炼铁律 7 gold 空槽 default 模板 beeswarm-median-iqr-brackets（密集 ggbeeswarm + 粗黑中位数/IQR
+    须线 + 阶梯 Wilcoxon 括号）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 空槽 default 模板 beeswarm-median-iqr-brackets（密集 ggbeeswarm
+    + 粗黑中位数/IQR 须线 + 阶梯 Wilcoxon 括号）。
+- panel_key: fig05/B
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: beeswarm-median-iqr-brackets
+  methods:
+  - immune-infiltration-tme
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_B.R
+  input_tables:
+  - data_small/fig05_group_stats_fdr.tsv
+  - data_small/fig05_tcga_gtex_abundance.tsv
+  notes_file: notes/fig05_notes.md
+  description: Iron Law 7 pure-canvas ggbeeswarm 4-group TCGA+GTEx TM4SF1+Malig abundance
+    with 2.0x optical typography, heavy median/IQR & runs/fig05_notes.md companion
+  note: 归并入铁律 7 gold 模板 beeswarm-median-iqr-brackets（TCGA+GTEx TM4SF1+ Malig 丰度蜂群图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 beeswarm-median-iqr-brackets（TCGA+GTEx TM4SF1+
+    Malig 丰度蜂群图）。
+- panel_key: fig05/C
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: grouped-spearman-lm-scatter
+  methods:
+  - immune-infiltration-tme
+  script_path: code/panels/fig05/fig05_C.R
+  input_tables:
+  - data_small/fig05_group_stats_fdr.tsv
+  - data_small/fig05_tcga_gtex_abundance.tsv
+  notes_file: notes/fig05_notes.md
+  description: Iron Law 7 pure-canvas TCGA+GTEx Spearman scatter (N=1,167) with 2.0x
+    optical typography, 0 dot-text intersections & compact bottom-right legend
+  note: 提炼铁律 7 gold 模板 grouped-spearman-lm-scatter（4 分组彩/形散点 + 粗黑 LM 回归带 + 4 行 Spearman
+    注记，已 promote-default）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 grouped-spearman-lm-scatter（4 分组彩/形散点 + 粗黑 LM 回归带
+    + 4 行 Spearman 注记，已 promote-default）。
+- panel_key: fig05/D
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: beeswarm-median-iqr-brackets
+  methods:
+  - immune-infiltration-tme
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_D.R
+  input_tables:
+  - data_small/fig05_group_stats_fdr.tsv
+  - data_small/fig05_meta_ptc_abundance.tsv
+  notes_file: notes/fig05_notes.md
+  description: 'Iron Law 7 pure-canvas ggbeeswarm 3-group Meta-PTC SPP1+TAM abundance
+    (n=183, ORIG #5E7177/#E5A76D/#37B5DE palette) with 2.0x optical typography & runs/fig05_notes.md
+    companion'
+  note: 归并入铁律 7 gold 模板 beeswarm-median-iqr-brackets（Meta-PTC 外部队列 SPP1+ TAM 丰度蜂群图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 beeswarm-median-iqr-brackets（Meta-PTC 外部队列 SPP1+
+    TAM 丰度蜂群图）。
+- panel_key: fig05/E
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: beeswarm-median-iqr-brackets
+  methods:
+  - immune-infiltration-tme
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_E.R
+  input_tables:
+  - data_small/fig05_group_stats_fdr.tsv
+  - data_small/fig05_meta_ptc_abundance.tsv
+  notes_file: notes/fig05_notes.md
+  description: 'Iron Law 7 pure-canvas ggbeeswarm 3-group Meta-PTC TM4SF1+Malig abundance
+    (n=183, ORIG #5E7177/#E5A76D/#37B5DE palette) with 2.0x optical typography & runs/fig05_notes.md
+    companion'
+  note: 归并入铁律 7 gold 模板 beeswarm-median-iqr-brackets（Meta-PTC 外部队列 TM4SF1+ Malig 丰度蜂群图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 beeswarm-median-iqr-brackets（Meta-PTC 外部队列 TM4SF1+
+    Malig 丰度蜂群图）。
+- panel_key: fig05/F
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: grouped-spearman-lm-scatter
+  methods:
+  - immune-infiltration-tme
+  script_path: code/panels/fig05/fig05_F.R
+  input_tables:
+  - data_small/fig05_group_stats_fdr.tsv
+  - data_small/fig05_meta_ptc_abundance.tsv
+  notes_file: notes/fig05_notes.md
+  description: Iron Law 7 pure-canvas Meta-PTC Spearman scatter (N=331) with 2.0x
+    optical typography, 0 dot-text intersections & runs/fig05_notes.md companion
+  note: 归并入铁律 7 gold 模板 grouped-spearman-lm-scatter（Meta-PTC 外部队列 SPP1+ TAM vs TM4SF1+
+    Malig 相关性散点图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 grouped-spearman-lm-scatter（Meta-PTC 外部队列 SPP1+
+    TAM vs TM4SF1+ Malig 相关性散点图）。
+- panel_key: fig05/G
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: km-paired-topbox-survminer
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig05/fig05_G.R
+  input_tables:
+  - data_small/fig05_km_stats_sensitivity.tsv
+  - data_small/fig05_survival_data.tsv
+  notes_file: notes/fig05_notes.md
+  description: Iron Law 7 pure-canvas native survminer::ggsurvplot pN0 | pN1 OS curves
+    with 2.0x optical typography, zero grey text & runs/fig05_notes.md companion
+  note: 提炼铁律 7 gold 模板 km-paired-topbox-survminer（原生 survminer::ggsurvplot 白底黑框顶栏并排分层
+    KM 曲线，已 promote-default）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 km-paired-topbox-survminer（原生 survminer::ggsurvplot
+    白底黑框顶栏并排分层 KM 曲线，已 promote-default）。
+- panel_key: fig05/H
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: km-paired-topbox-survminer
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig05/fig05_H.R
+  input_tables:
+  - data_small/fig05_km_stats_sensitivity.tsv
+  - data_small/fig05_survival_data.tsv
+  notes_file: notes/fig05_notes.md
+  description: Iron Law 7 pure-canvas native survminer::ggsurvplot pN0 | pN1 PFI curves
+    with matched 10.4pt legends, ORIG slate/orange colors & 0 curve-text collision
+  note: 归并入铁律 7 gold 模板 km-paired-topbox-survminer（PFS 白底黑框顶栏并排双分层 KM 曲线）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 km-paired-topbox-survminer（PFS 白底黑框顶栏并排双分层 KM
+    曲线）。
+- panel_key: fig05/I
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: aligned-table-arrow-forest
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig05/fig05_I.R
+  input_tables:
+  - data_small/fig05_logistic_or_forest.tsv
+  notes_file: notes/fig05_notes.md
+  description: Iron Law 7 pure-canvas 60-mo OS forest plot (62/38 tight proportion,
+    14.2pt ORIG-matched ink height, bolditalic SPP1+TAM, crimson/blue dots & runs/fig05_notes.md
+    companion)
+  note: 提炼铁律 7 gold 模板 aligned-table-arrow-forest（紧凑 62:38 表图行锁对齐 OR/HR 森林图 + 超界截断粗黑右箭头）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 aligned-table-arrow-forest（紧凑 62:38 表图行锁对齐 OR/HR
+    森林图 + 超界截断粗黑右箭头）。
+- panel_key: fig05/J
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: aligned-table-arrow-forest
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig05/fig05_J.R
+  input_tables:
+  - data_small/fig05_logistic_or_forest.tsv
+  notes_file: notes/fig05_notes.md
+  description: Iron Law 7 pure-canvas 60-mo PFI forest plot (62/38 tight proportion,
+    14.2pt ORIG-matched ink height, orange/slate dots & runs/fig05_notes.md companion)
+  note: 归并入铁律 7 gold 模板 aligned-table-arrow-forest（60 月 PFS 固定时点单因素 Logistic/Firth
+    OR 森林图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 aligned-table-arrow-forest（60 月 PFS 固定时点单因素 Logistic/Firth
+    OR 森林图）。
+- panel_key: fig05/K
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5K
+  panel_letter: K
+  evidence_tier: excluded_imaging
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Representative SPP1 immunohistochemistry (IHC) microscopy images of
+    15 clinical FFPE PTC tissues.
+  note: 15 例临床 FFPE 组织 SPP1 IHC 显微影像，按 excluded_imaging 规则排除。
+- panel_key: fig05/L
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5L
+  panel_letter: L
+  evidence_tier: excluded_wet_lab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Quantification of SPP1 IHC H-score across 15 clinical FFPE PTC specimens.
+  note: 15 例临床湿实验 IHC H-score 柱状图（无公开原始评分数据），按 excluded_wet_lab 规则排除。
+- panel_key: fig05/M
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5M
+  panel_letter: M
+  evidence_tier: excluded_imaging
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: 'Multiplex immunofluorescence (mIHC: CD68/SPP1/EPCAM/TM4SF1) microscopy
+    of PTC tumor microenvironment.'
+  note: 临床组织多重免疫荧光（mIHC）显微成像，按 excluded_imaging 规则排除。
+- panel_key: fig05/N
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5N
+  panel_letter: N
+  evidence_tier: excluded_imaging
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: High-magnification mIHC spatial proximity microscopy highlighting SPP1+
+    TAMs adjacent to TM4SF1+ malignant cells.
+  note: 临床组织 mIHC 高倍局部显微影像，按 excluded_imaging 规则排除。
+- panel_key: fig06/E
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6E
+  panel_letter: E
+  evidence_tier: excluded_imaging
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Representative wound-healing microscopy images of BCPAP cells treated
+    with PBS or SPP1 inhibitor.
+  note: BCPAP 细胞划痕实验显微成像，按 excluded_imaging 规则排除（Fig. 6A–D 分子对接/MD 见 workflow.exclusions
+    说明）。
+- panel_key: fig06/F
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6F
+  panel_letter: F
+  evidence_tier: excluded_wet_lab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Quantification of BCPAP wound closure rate following SPP1 inhibitor
+    treatment.
+  note: BCPAP 划痕愈合湿实验定量柱图，按 excluded_wet_lab 规则排除。
+- panel_key: fig06/G
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6G
+  panel_letter: G
+  evidence_tier: excluded_imaging
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Representative Transwell migration microscopy images of BCPAP cells
+    (PBS vs SPP1 inhibitor 50 uM, 24 h).
+  note: BCPAP Transwell 迁移实验显微成像，按 excluded_imaging 规则排除。
+- panel_key: fig06/H
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6H
+  panel_letter: H
+  evidence_tier: excluded_wet_lab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Quantification of migrated BCPAP cells in Transwell assay.
+  note: BCPAP Transwell 迁移湿实验定量柱图，按 excluded_wet_lab 规则排除。
+- panel_key: fig06/I
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6I
+  panel_letter: I
+  evidence_tier: excluded_imaging
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Representative Matrigel Transwell invasion microscopy images of BCPAP
+    cells.
+  note: BCPAP Matrigel 侵袭实验显微成像，按 excluded_imaging 规则排除。
+- panel_key: fig06/J
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6J
+  panel_letter: J
+  evidence_tier: excluded_wet_lab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Quantification of invaded BCPAP cells in Matrigel Transwell assay.
+  note: BCPAP Matrigel 侵袭湿实验定量柱图，按 excluded_wet_lab 规则排除。
+- panel_key: fig06/K
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6K
+  panel_letter: K
+  evidence_tier: excluded_imaging
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Representative lung specimens from BALB/c nude mice injected with BCPAP-Luc
+    cells (vehicle vs SPP1 inhibitor 5 mg/kg).
+  note: BALB/c 裸鼠尾静脉肺转移模型肉眼肺标本影像，按 excluded_imaging 规则排除。
+- panel_key: fig06/L
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6L
+  panel_letter: L
+  evidence_tier: excluded_wet_lab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Quantification of pulmonary metastatic nodules in BALB/c nude mice
+    (n = 5 per group).
+  note: 裸鼠肺转移结节湿实验计数定量，按 excluded_wet_lab 规则排除。
+- panel_key: fig06/M
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6M
+  panel_letter: M
+  evidence_tier: excluded_imaging
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Representative H&E histological staining of mouse lung metastasis sections.
+  note: 小鼠肺组织 H&E 病理显微成像，按 excluded_imaging 规则排除。
+- panel_key: fig06/N
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6N
+  panel_letter: N
+  evidence_tier: excluded_imaging
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Representative Ki67 immunohistochemistry (IHC) staining of mouse lung
+    sections.
+  note: 小鼠肺组织 Ki67 IHC 病理显微成像，按 excluded_imaging 规则排除。
+- panel_key: fig06/O
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6O
+  panel_letter: O
+  evidence_tier: excluded_imaging
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Representative SPP1 immunofluorescence (IF) staining of mouse lung
+    sections.
+  note: 小鼠肺组织 SPP1 免疫荧光显微成像，按 excluded_imaging 规则排除。
+- panel_key: fig06/P
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6P
+  panel_letter: P
+  evidence_tier: excluded_imaging
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  description: Representative TUNEL fluorescence apoptosis staining of mouse lung
+    sections.
+  note: 小鼠肺组织 TUNEL 荧光显微成像，按 excluded_imaging 规则排除。
+- panel_key: fig07/A
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: concentric-funnel-ml-upset
+  methods:
+  - binary-ml-benchmark
+  - set-intersection-and-group-stats
+  script_path: code/panels/fig07/fig07_A.R
+  input_tables:
+  - data_small/fig07_feature_selection_upset.tsv
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas flat-2x2 aligned nested 3-circle funnel (422/382/175)
+    + 12-algorithm UpSet with 0.000pt bar<->dot vertical alignment & zero tofu
+  note: 提炼铁律 7 gold 空槽 default 模板 concentric-funnel-ml-upset（底对齐三层同心圆筛选漏斗 + 12 算法
+    ML 特征 UpSet）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 空槽 default 模板 concentric-funnel-ml-upset（底对齐三层同心圆筛选漏斗
+    + 12 算法 ML 特征 UpSet）。
+- panel_key: fig07/B
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: ml-111-combo-auc-heatmap
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_B.R
+  input_tables:
+  - data_small/fig07_111_models_auc.tsv
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas native ComplexHeatmap 111x4 AUC matrix with
+    10.2pt ORIG-matched row names & 0.000pt centered bottom AUC colorbar
+  note: Wave A 翻新升铁律 7 gold 并迁入空槽 (binary-ml-benchmark, heatmap) 设 default（ComplexHeatmap
+    111×4 多队列 AUC 矩阵 + 居中底色条）。
+  template_disposition: paper_variant
+  disposition_note: Wave A 翻新升铁律 7 gold 并迁入空槽 (binary-ml-benchmark, heatmap) 设 default（ComplexHeatmap
+    111×4 多队列 AUC 矩阵 + 居中底色条）。
+- panel_key: fig07/C
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: ml-multimodel-roc-panel
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_C.R
+  input_tables:
+  - data_small/fig07_111_models_auc.tsv
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas framed Top-5 TCGA Testing ROC curves with 1.5x
+    optical typography & colored bottom-right AUROC rows
+  note: 提炼铁律 7 gold 模板 ml-multimodel-roc-panel（Top-5 多模型对比 ROC 曲线 + 右下彩字 AUROC 列，绑定
+    binary-ml-predictions）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 ml-multimodel-roc-panel（Top-5 多模型对比 ROC 曲线 + 右下彩字
+    AUROC 列，绑定 binary-ml-predictions）。
+- panel_key: fig07/D
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: ml-multimodel-pr-curve
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_D.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas framed Top-5 TCGA Testing PR curves with 1.5x
+    optical typography & colored bottom-left AUPRC rows
+  note: 提炼铁律 7 gold 模板 ml-multimodel-pr-curve（Top-5 多模型对比 Precision-Recall 曲线 + 精确梯形
+    AUPRC 彩字列）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 ml-multimodel-pr-curve（Top-5 多模型对比 Precision-Recall
+    曲线 + 精确梯形 AUPRC 彩字列）。
+- panel_key: fig07/E
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: rmda-dual-axis-dca
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_E.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 full-canvas native rmda::plot_decision_curve(standardize=TRUE,
+    ylim=c(-0.13,1.02)) + rmda:::Add_CostBenefit_Axis with 1.5x optical typography,
+    6/6 CB ticks & 0-collision legend
+  note: 提炼铁律 7 gold 空槽 default 模板 rmda-dual-axis-dca（原生 rmda::plot_decision_curve
+    双底轴 High Risk Threshold + Cost:Benefit Ratio）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 空槽 default 模板 rmda-dual-axis-dca（原生 rmda::plot_decision_curve
+    双底轴 High Risk Threshold + Cost:Benefit Ratio）。
+- panel_key: fig07/F
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: ml-threshold-tradeoff-facets
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_F.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas 4-facet threshold trade-off curves with bold-italic
+    strips & 1.5x optical typography
+  note: 提炼铁律 7 gold 空槽 default 模板 ml-threshold-tradeoff-facets（1×4 白底黑框分面 Sensitivity/Specificity/PPV/NPV
+    反转阈值曲线）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 空槽 default 模板 ml-threshold-tradeoff-facets（1×4 白底黑框分面
+    Sensitivity/Specificity/PPV/NPV 反转阈值曲线）。
+- panel_key: fig07/G
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: ml-decile-calibration-curve
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_G.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas framed Top-5 TCGA Testing calibration curves
+    with 1.5x optical typography & boxed bottom-right legend
+  note: 提炼铁律 7 gold 空槽 default 模板 ml-decile-calibration-curve（Top-5 多模型十等分分箱预测概率 vs
+    观察率校准折线）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 空槽 default 模板 ml-decile-calibration-curve（Top-5 多模型十等分分箱预测概率
+    vs 观察率校准折线）。
+- panel_key: fig07/H
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: ml-prob-threshold-boxplot
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_H.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas open-axis hollow boxplot + jitter for TCGA Training
+    Ridge with top black P-bracket & 1.5x optical typography
+  note: 提炼铁律 7 gold 空槽 default 模板 ml-prob-threshold-boxplot（开放轴空心彩框预测概率箱线 + 训练集冻结阈值虚线，TCGA
+    Train）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 空槽 default 模板 ml-prob-threshold-boxplot（开放轴空心彩框预测概率箱线
+    + 训练集冻结阈值虚线，TCGA Train）。
+- panel_key: fig07/I
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: ml-single-roc-bootstrap-ci
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_I.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas native pROC (direction='<') TCGA Training Ridge
+    ROC with 1.5x optical typography & 95% CI ribbon
+  note: 提炼铁律 7 gold 空槽 default 模板 ml-single-roc-bootstrap-ci（原生 pROC direction='<'
+    锁定阶梯 ROC + Bootstrap 95% CI 阴影带）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 空槽 default 模板 ml-single-roc-bootstrap-ci（原生 pROC direction='<'
+    锁定阶梯 ROC + Bootstrap 95% CI 阴影带）。
+- panel_key: fig07/J
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: ml-thick-gap-confusion-card
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_J.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas ultra-thick white-gap 2x2 CM (115/48/46/109)
+    + enlarged black-framed 7-metric card for TCGA Training Ridge
+  note: 提炼铁律 7 gold 模板 ml-thick-gap-confusion-card（5pt 超厚白缝 2×2 饱和四色混淆矩阵 + 底部黑框双行
+    7 指标摘要卡，TCGA Train）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 ml-thick-gap-confusion-card（5pt 超厚白缝 2×2 饱和四色混淆矩阵
+    + 底部黑框双行 7 指标摘要卡，TCGA Train）。
+- panel_key: fig07/K
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: ml-prob-threshold-boxplot
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_K.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas open-axis hollow boxplot + jitter for TCGA Testing
+    Ridge with top black P-bracket & 1.5x optical typography
+  note: 归并入铁律 7 gold 模板 ml-prob-threshold-boxplot（TCGA 锁定测试集预测概率箱线 + 冻结阈值虚线）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 ml-prob-threshold-boxplot（TCGA 锁定测试集预测概率箱线 + 冻结阈值虚线）。
+- panel_key: fig07/L
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7L
+  panel_letter: L
+  evidence_tier: local_recompute
+  template_id: ml-single-roc-bootstrap-ci
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_L.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas native pROC (direction='<') TCGA Testing Ridge
+    ROC with 1.5x optical typography & 95% CI ribbon
+  note: 归并入铁律 7 gold 模板 ml-single-roc-bootstrap-ci（TCGA 锁定测试集单模型 ROC + 95% CI 带）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 ml-single-roc-bootstrap-ci（TCGA 锁定测试集单模型 ROC +
+    95% CI 带）。
+- panel_key: fig07/M
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7M
+  panel_letter: M
+  evidence_tier: local_recompute
+  template_id: ml-thick-gap-confusion-card
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_M.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas ultra-thick white-gap 2x2 CM (50/23/19/45) +
+    enlarged black-framed 7-metric card for TCGA Testing Ridge
+  note: 归并入铁律 7 gold 模板 ml-thick-gap-confusion-card（TCGA 锁定测试集混淆矩阵与 7 指标摘要卡）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 ml-thick-gap-confusion-card（TCGA 锁定测试集混淆矩阵与 7
+    指标摘要卡）。
+- panel_key: fig07/N
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7N
+  panel_letter: N
+  evidence_tier: local_recompute
+  template_id: ml-prob-threshold-boxplot
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_N.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas open-axis hollow boxplot + jitter for Meta-PTC
+    Frozen Ridge with top black P-bracket & 1.5x optical typography
+  note: 归并入铁律 7 gold 模板 ml-prob-threshold-boxplot（Meta-PTC 外部验证预测概率箱线 + 冻结阈值虚线）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 ml-prob-threshold-boxplot（Meta-PTC 外部验证预测概率箱线
+    + 冻结阈值虚线）。
+- panel_key: fig07/O
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7O
+  panel_letter: O
+  evidence_tier: local_recompute
+  template_id: ml-single-roc-bootstrap-ci
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_O.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas native pROC (direction='<') Meta-PTC Frozen
+    Ridge ROC with 1.5x optical typography & 95% CI ribbon
+  note: 归并入铁律 7 gold 模板 ml-single-roc-bootstrap-ci（Meta-PTC 外部验证单模型 ROC + 95% CI 带）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 ml-single-roc-bootstrap-ci（Meta-PTC 外部验证单模型 ROC
+    + 95% CI 带）。
+- panel_key: fig07/P
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7P
+  panel_letter: P
+  evidence_tier: local_recompute
+  template_id: ml-thick-gap-confusion-card
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig07/fig07_P.R
+  input_tables: []
+  notes_file: notes/fig07_notes.md
+  description: Iron Law 7 pure-canvas ultra-thick white-gap 2x2 CM (0/1/14/18) + enlarged
+    black-framed 7-metric card for Meta-PTC Frozen Ridge (zero red footer)
+  note: 归并入铁律 7 gold 模板 ml-thick-gap-confusion-card（Meta-PTC 外部验证混淆矩阵与 7 指标摘要卡）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 ml-thick-gap-confusion-card（Meta-PTC 外部验证混淆矩阵与
+    7 指标摘要卡）。
+- panel_key: sfig01-41698-2026-1774-moesm1-e/A
+  figure: Supplementary Figure 1
+  figure_slug: sfig01-41698-2026-1774-moesm1-e
+  panel: S1A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-clustering
+  - dimensionality-reduction
+  script_path: code/panels/sfig01/sfig01_A.R
+  input_tables:
+  - data_small/fig01_umap_cells.tsv
+  notes_file: notes/sfig01_notes.md
+  description: 25-cluster 28,963-cell UMAP with native tidydr::theme_dr corner L-axes,
+    saturated 25-cluster palette, bold cluster numbers
+  note: 三同实图核验命中 ✓/✓/✓：复用标准 tidydr 分类 UMAP 模板 scrna-celltype-umap。
+  template_disposition: reuse_identical
+  disposition_note: 三同实图核验命中 ✓/✓/✓：复用标准 tidydr 分类 UMAP 模板 scrna-celltype-umap。
+- panel_key: sfig01-41698-2026-1774-moesm1-e/B
+  figure: Supplementary Figure 1
+  figure_slug: sfig01-41698-2026-1774-moesm1-e
+  panel: S1B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: irgsea-activated-upset
+  methods:
+  - gene-set-scoring
+  - set-intersection-and-group-stats
+  script_path: code/panels/sfig01/sfig01_B.R
+  input_tables:
+  - data_small/sfig01_irgsea_ant.rds
+  notes_file: notes/sfig01_notes.md
+  description: Iron Law 7 pure-canvas native irGSEA::irGSEA.upset on ANT RRA strictly
+    filtered to direction=='up' (68 cell-type x pathway records / 36 unique Hallmark
+    pathways) with TOKEN_PAL_FIG1_CT8
+  note: 归并入铁律 7 gold 模板 irgsea-activated-upset（全群激活 Hallmark RRA UpSet 图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 irgsea-activated-upset（全群激活 Hallmark RRA UpSet
+    图）。
+- panel_key: sfig01-41698-2026-1774-moesm1-e/C
+  figure: Supplementary Figure 1
+  figure_slug: sfig01-41698-2026-1774-moesm1-e
+  panel: S1C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: irgsea-bidirectional-rra-bubble
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/sfig01/sfig01_C.R
+  input_tables:
+  - data_small/sfig01_irgsea_ln_neg.rds
+  notes_file: notes/sfig01_notes.md
+  description: Native irGSEA::irGSEA.bubble on sfig01_irgsea_ln_neg.rds with left
+    dendrogram, dual Cluster + Direction(down/up) top bars, red/blue RRA bubbles,
+    duplicate right legend stripped to match original C/D shared-legend layout
+  note: 归并入铁律 7 gold 模板 irgsea-bidirectional-rra-bubble（Tumor(LN−) Hallmark 双向 RRA
+    气泡图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 irgsea-bidirectional-rra-bubble（Tumor(LN−) Hallmark
+    双向 RRA 气泡图）。
+- panel_key: sfig01-41698-2026-1774-moesm1-e/D
+  figure: Supplementary Figure 1
+  figure_slug: sfig01-41698-2026-1774-moesm1-e
+  panel: S1D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: irgsea-bidirectional-rra-bubble
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/sfig01/sfig01_D.R
+  input_tables:
+  - data_small/sfig01_irgsea_ln_pos.rds
+  notes_file: notes/sfig01_notes.md
+  description: Iron Law 7 pure-canvas Native irGSEA::irGSEA.bubble on sfig01_irgsea_ln_pos.rds
+    with left dendrogram, dual Cluster + Direction(down/up) top bars, full right legends
+    (zero grey subtitle/caption -> runs/sfig01_notes.md)
+  note: 归并入铁律 7 gold 模板 irgsea-bidirectional-rra-bubble（Tumor(LN+) Hallmark 双向 RRA
+    气泡图）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 irgsea-bidirectional-rra-bubble（Tumor(LN+) Hallmark
+    双向 RRA 气泡图）。
+- panel_key: sfig02-41698-2026-1774-moesm1-e/A
+  figure: Supplementary Figure 2
+  figure_slug: sfig02-41698-2026-1774-moesm1-e
+  panel: S2A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: nmf-metaprogram-sensitivity
+  methods:
+  - molecular-subtyping-clustering
+  script_path: code/panels/sfig02/sfig02_A.R
+  input_tables: []
+  notes_file: notes/sfig02_notes.md
+  description: Iron Law 7 pure-canvas slate-blue GeneNMF sample_coverage sensitivity
+    boxplot across nMP=4..12
+  note: Wave A 原地翻新升铁律 7 gold 默认模板 nmf-metaprogram-sensitivity（GeneNMF nMP=4..12 敏感性粉彩箱线
+    + 黑菱形中位数，Sample Coverage）。
+  template_disposition: paper_variant
+  disposition_note: Wave A 原地翻新升铁律 7 gold 默认模板 nmf-metaprogram-sensitivity（GeneNMF
+    nMP=4..12 敏感性粉彩箱线 + 黑菱形中位数，Sample Coverage）。
+- panel_key: sfig02-41698-2026-1774-moesm1-e/B
+  figure: Supplementary Figure 2
+  figure_slug: sfig02-41698-2026-1774-moesm1-e
+  panel: S2B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: nmf-metaprogram-sensitivity
+  methods:
+  - molecular-subtyping-clustering
+  script_path: code/panels/sfig02/sfig02_B.R
+  input_tables: []
+  notes_file: notes/sfig02_notes.md
+  description: Iron Law 7 pure-canvas warm-apricot GeneNMF silhouette sensitivity
+    boxplot across nMP=4..12
+  note: 归并入铁律 7 gold 模板 nmf-metaprogram-sensitivity（GeneNMF nMP=4..12 Silhouette Width
+    敏感性）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 nmf-metaprogram-sensitivity（GeneNMF nMP=4..12
+    Silhouette Width 敏感性）。
+- panel_key: sfig02-41698-2026-1774-moesm1-e/C
+  figure: Supplementary Figure 2
+  figure_slug: sfig02-41698-2026-1774-moesm1-e
+  panel: S2C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: nmf-metaprogram-sensitivity
+  methods:
+  - molecular-subtyping-clustering
+  script_path: code/panels/sfig02/sfig02_C.R
+  input_tables: []
+  notes_file: notes/sfig02_notes.md
+  description: Iron Law 7 pure-canvas sky-cyan GeneNMF within-MP similarity sensitivity
+    boxplot across nMP=4..12
+  note: 归并入铁律 7 gold 模板 nmf-metaprogram-sensitivity（GeneNMF nMP=4..12 Within-MP Similarity
+    敏感性）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 nmf-metaprogram-sensitivity（GeneNMF nMP=4..12
+    Within-MP Similarity 敏感性）。
+- panel_key: sfig02-41698-2026-1774-moesm1-e/D
+  figure: Supplementary Figure 2
+  figure_slug: sfig02-41698-2026-1774-moesm1-e
+  panel: S2D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: nmf-metaprogram-sensitivity
+  methods:
+  - molecular-subtyping-clustering
+  script_path: code/panels/sfig02/sfig02_D.R
+  input_tables: []
+  notes_file: notes/sfig02_notes.md
+  description: Iron Law 7 pure-canvas dusty-rose GeneNMF consensus-gene count sensitivity
+    boxplot across nMP=4..12
+  note: 归并入铁律 7 gold 模板 nmf-metaprogram-sensitivity（GeneNMF nMP=4..12 Consensus Gene
+    Count 敏感性）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 nmf-metaprogram-sensitivity（GeneNMF nMP=4..12
+    Consensus Gene Count 敏感性）。
+- panel_key: sfig02-41698-2026-1774-moesm1-e/E
+  figure: Supplementary Figure 2
+  figure_slug: sfig02-41698-2026-1774-moesm1-e
+  panel: S2E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: nmf-metaprogram-sensitivity
+  methods:
+  - molecular-subtyping-clustering
+  script_path: code/panels/sfig02/sfig02_E.R
+  input_tables: []
+  notes_file: notes/sfig02_notes.md
+  description: Iron Law 7 pure-canvas sage-green GeneNMF constituent NMF program count
+    sensitivity boxplot across nMP=4..12
+  note: 归并入铁律 7 gold 模板 nmf-metaprogram-sensitivity（GeneNMF nMP=4..12 Constituent
+    Program Count 敏感性）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 nmf-metaprogram-sensitivity（GeneNMF nMP=4..12
+    Constituent Program Count 敏感性）。
+- panel_key: sfig03-41698-2026-1774-moesm1-e/A
+  figure: Supplementary Figure 3
+  figure_slug: sfig03-41698-2026-1774-moesm1-e
+  panel: S3A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: feature-umap-contrast-grid
+  methods:
+  - molecular-subtyping-clustering
+  - gene-set-scoring
+  script_path: code/panels/sfig03/sfig03_A.R
+  input_tables:
+  - data_small/fig02_mp_ucell_scores.tsv
+  - data_small/fig02_mp_umap.tsv
+  notes_file: notes/sfig03_notes.md
+  description: Iron Law 7 pure-canvas 2x4 dense epithelial MP1-MP7 UCell UMAP grid
+    with untruncated colorbars & empty slot 8
+  note: 三同实图核验命中 ✓/✓/✓：复用 2×4 密集连续梯度 UMAP 网格（独立右色条）模板 feature-umap-contrast-grid。
+  template_disposition: reuse_identical
+  disposition_note: 三同实图核验命中 ✓/✓/✓：复用 2×4 密集连续梯度 UMAP 网格（独立右色条）模板 feature-umap-contrast-grid。
+- panel_key: sfig03-41698-2026-1774-moesm1-e/B
+  figure: Supplementary Figure 3
+  figure_slug: sfig03-41698-2026-1774-moesm1-e
+  panel: S3B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - molecular-subtyping-clustering
+  - gene-set-scoring
+  script_path: code/panels/sfig03/sfig03_B.R
+  input_tables:
+  - data_small/fig02_mp_ucell_scores.tsv
+  - data_small/fig02_mp_umap.tsv
+  notes_file: notes/sfig03_notes.md
+  description: Iron Law 7 pure-canvas 2x4 pure filled violin grid for MP1-MP7 with
+    Unicode minus & zero internal boxes/grey notes
+  note: 2×4 纯填充 MP1–MP7 多特征小提琴网格（8 号空槽、无内箱线与中位文字），避免同槽碎片化，归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 2×4 纯填充 MP1–MP7 多特征小提琴网格（8 号空槽、无内箱线与中位文字），避免同槽碎片化，归档于 code/panels/。
+- panel_key: sfig04-41698-2026-1774-moesm1-e/A
+  figure: Supplementary Figure 4
+  figure_slug: sfig04-41698-2026-1774-moesm1-e
+  panel: S4A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: roe-centered-colorbar-heatmap
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig04/sfig04_A.R
+  input_tables:
+  - data_small/sfig04_rctd_cluster_zscore.tsv
+  notes_file: notes/sfig04_notes.md
+  description: Iron Law 7 pure-canvas native ComplexHeatmap 16x11 RCTD Z-score matrix
+    with 0.000pt centered 'Z-score' colorbar & red true-superscript highlights
+  note: 归并入铁律 7 gold 模板 roe-centered-colorbar-heatmap（显式 mode=zscore，绑定 pathway-score-table
+    有符号 Z-score 与红字高亮）。
+  template_disposition: paper_variant
+  disposition_note: 归并入铁律 7 gold 模板 roe-centered-colorbar-heatmap（显式 mode=zscore，绑定
+    pathway-score-table 有符号 Z-score 与红字高亮）。
+- panel_key: sfig04-41698-2026-1774-moesm1-e/B
+  figure: Supplementary Figure 4
+  figure_slug: sfig04-41698-2026-1774-moesm1-e
+  panel: S4B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig04/sfig04_B.R
+  input_tables:
+  - data_small/sfig04_rctd_spot_props.tsv
+  notes_file: notes/sfig04_notes.md
+  description: Iron Law 7 pure-canvas 2-row stacked RCTD spot-proportion violins with
+    true superscripts & percentage ticks
+  note: 双行堆叠 16 空转簇 RCTD 比例小提琴 + 黑中位点，单篇 16 簇双行定制归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 双行堆叠 16 空转簇 RCTD 比例小提琴 + 黑中位点，单篇 16 簇双行定制归档于 code/panels/。
+- panel_key: sfig04-41698-2026-1774-moesm1-e/C
+  figure: Supplementary Figure 4
+  figure_slug: sfig04-41698-2026-1774-moesm1-e
+  panel: S4C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig04/sfig04_C.R
+  input_tables:
+  - data_small/sfig04_rctd_cluster_pie.tsv
+  notes_file: notes/sfig04_notes.md
+  description: Iron Law 7 pure-canvas 4x4 RCTD cluster pie grid with clean Cluster
+    0-15 titles, red wedge arrows & 2-row true-superscript legend
+  note: 4×4 空转簇构成饼图网格 + 手定红楔箭头，实图核验与既有饼图模板不同，单篇定制归档于 code/panels/。
+  template_disposition: paper_specific_only
+  disposition_note: 4×4 空转簇构成饼图网格 + 手定红楔箭头，实图核验与既有饼图模板不同，单篇定制归档于 code/panels/。
+- panel_key: sfig05-41698-2026-1774-moesm1-e/A
+  figure: Supplementary Figure 5
+  figure_slug: sfig05-41698-2026-1774-moesm1-e
+  panel: S5A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: stacked-zero-gap-multi-method-violin
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/sfig05/sfig05_A.R
+  input_tables:
+  - data_small/sfig05_metastasis_5methods.tsv
+  notes_file: notes/sfig05_notes.md
+  description: Iron Law 7 pure-canvas zero-gap 5-row stacked pure violins for CancerSEA_Metastasis
+    matching Seurat VlnPlot stack aesthetic 1:1 with ORIG-matched 17.6pt method strips
+  note: 提炼铁律 7 gold 模板 stacked-zero-gap-multi-method-violin（零间距 5 算法纵向堆叠纯色小提琴）。
+  template_disposition: paper_variant
+  disposition_note: 提炼铁律 7 gold 模板 stacked-zero-gap-multi-method-violin（零间距 5 算法纵向堆叠纯色小提琴）。
+- panel_key: sfig06-41698-2026-1774-moesm1-e/A
+  figure: Supplementary Figure 6
+  figure_slug: sfig06-41698-2026-1774-moesm1-e
+  panel: S6A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: cancersea-multitrack-oncoplot
+  methods:
+  - genomic-epigenomic-landscape
+  - gene-set-scoring
+  script_path: code/panels/sfig06/sfig06_A.R
+  input_tables:
+  - data_small/sfig06_pathway_fdr.tsv
+  - data_small/sfig06_substitution_counts.tsv
+  - data_small/sfig06_tcga_oncoplot_cancersea.tsv
+  notes_file: notes/sfig06_notes.md
+  description: Iron Law 7 pure-canvas native ComplexHeatmap::oncoPrint + Heatmap +
+    HeatmapAnnotation complete 5-section TCGA-THCA multi-track panorama
+  note: Wave A 翻新升铁律 7 gold 并迁槽 heatmap->oncoprint + promote-default（ComplexHeatmap::oncoPrint
+    5 轨锁定 + decorate_annotation 真 loess）。
+  template_disposition: paper_variant
+  disposition_note: Wave A 翻新升铁律 7 gold 并迁槽 heatmap->oncoprint + promote-default（ComplexHeatmap::oncoPrint
+    5 轨锁定 + decorate_annotation 真 loess）。

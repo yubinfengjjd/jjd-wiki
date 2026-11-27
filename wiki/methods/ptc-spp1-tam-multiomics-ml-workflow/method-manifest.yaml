@@ -1,0 +1,212 @@
+schema_version: 2
+paper_id: pmc13788201
+workflow_id: ptc-spp1-tam-multiomics-ml-workflow
+steps:
+- step_id: step_00_cohort_reconciliation
+  title: 跨队列临床口径对齐（pN0/pN1/pNX）、样本去重与患者级防泄漏底座对账
+  script_path: code/00_cohort_reconciliation.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 多源 Bulk 队列临床标签清洗、样本 ID 对账与 pNX/Normal/LN 转移灶严格剔除前置脚本（未执行 limma），属文献专属数据整理步骤。
+- step_id: step_01a_doublet
+  title: scDblFinder 样本内单细胞双细胞检测与过滤
+  script_path: code/01_scrna_qc_harmony.R
+  method_disposition: reuse_impl
+  method_id: doublet-detection
+  implementation_id: scdblfinder-doublet
+  disposition_note: 直接复用现网已验证原生 Bioconductor 实现 doublet-detection/scdblfinder-doublet
+    按样本剔除双细胞。
+- step_id: step_01b_harmony
+  title: decontX 环境 RNA 去污染与 Harmony 跨供体批次整合
+  script_path: code/01_scrna_qc_harmony.R
+  method_disposition: reuse_impl
+  method_id: batch-integration
+  implementation_id: harmony-seurat
+  disposition_note: 直接复用现网已验证原生 R 实现 batch-integration/harmony-seurat 执行跨供体批次校正。
+- step_id: step_01c_cluster_annot
+  title: Seurat SNN/Louvain 无监督聚类与 8 大细胞谱系冻结注释
+  script_path: code/01_scrna_qc_harmony.R
+  method_disposition: reuse_impl
+  method_id: cell-clustering
+  implementation_id: seurat-findclusters
+  disposition_note: 直接复用现网已验证原生 Seurat 实现 cell-clustering/seurat-findclusters 完成 28,963
+    细胞 8 谱系冻结注释。
+- step_id: step_02a_roe
+  title: STARTRAC-dist Ro/e 卡方比值跨组织富集偏好分析
+  script_path: code/02_roe_scdist_rra.R
+  method_disposition: reuse_impl
+  method_id: cell-proportion-composition
+  implementation_id: roe-tissue-enrichment
+  disposition_note: 直接复用现网已验证实现 cell-proportion-composition/roe-tissue-enrichment
+    计算各亚群跨 ANT/LN−/LN+ 组织偏好。
+- step_id: step_02b_scdist
+  title: scDist 混合效应条件转录组扰动距离与 95% CI 推断
+  script_path: code/02_roe_scdist_rra.R
+  method_disposition: method_impl
+  method_id: differential-expression
+  implementation_id: scdist-perturbation-distance
+  disposition_note: 封装原生 scDist 混合效应转录组扰动距离与基因贡献分析为已验证变体实现 differential-expression/scdist-perturbation-distance。
+- step_id: step_02c_irgsea_native
+  title: 原生 irGSEA 多算法单细胞通路活性评分（Hallmark 6 法 / CancerSEA 5 法）与双向 RRA 集成
+  script_path: code/02b_irgsea_native.R
+  method_disposition: method_impl
+  method_id: gene-set-scoring
+  implementation_id: irgsea-multi-method-rra
+  disposition_note: Wave A 新建并经 verify-method 实跑验签的原生实现 gene-set-scoring/irgsea-multi-method-rra（保留
+    up/down 双向与分层 BH 校正族）。
+- step_id: step_03_genenmf
+  title: 逐样本 GeneNMF 瘤内共识元程序分解与 nMP = 4–12 多指标敏感性分析
+  script_path: code/03_epithelial_genenmf.R
+  method_disposition: method_impl
+  method_id: molecular-subtyping-clustering
+  implementation_id: genenmf-intratumoral-mp
+  disposition_note: 封装原生 GeneNMF 跨样本 Ward.D2 共识元程序识别与 nMP 敏感性评估为已验证实现 molecular-subtyping-clustering/genenmf-intratumoral-mp。
+- step_id: step_04a_infercnvpy
+  title: infercnvpy 0.6.1 单细胞全染色体（chr1–22）拷贝数推断与 TotalCNV 负荷计算
+  script_path: code/04b_epithelial_infercnvpy.py
+  method_disposition: reuse_impl
+  method_id: genomic-epigenomic-landscape
+  implementation_id: infercnvpy-totalcnv
+  disposition_note: 直接复用现网已验证原生 Python 实现 genomic-epigenomic-landscape/infercnvpy-totalcnv（T/B
+    细胞参考、sum(X_cnv^2)）。
+- step_id: step_04b_cytotrace2
+  title: CytoTRACE2 上皮细胞干性/分化潜能打分与拟时序客观定根依据
+  script_path: code/04_epithelial_infercnv_trajectory.R
+  method_disposition: reuse_impl
+  method_id: trajectory-inference
+  implementation_id: cytotrace2-potency
+  disposition_note: 直接复用现网已验证原生 R 实现 trajectory-inference/cytotrace2-potency 量化分化潜能并客观定位正常滤泡起始态。
+- step_id: step_04c_slingshot_aux
+  title: 辅助 Slingshot 轨迹交叉核验与 TM4SF1+ 恶性上皮 Top 300 Marker 整理
+  script_path: code/04_epithelial_infercnv_trajectory.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 辅助 Slingshot 交叉核验与上游 Top 300 Marker 导出（因现网 scp-slingshot 为 invalid
+    绝不挂接，记为文献专属辅助步骤）。
+- step_id: step_04d_monocle2
+  title: 原生 Monocle 2 (DDRTree) 上皮与巨噬细胞分支拟时序推断与原生 CDS 对象直通
+  script_path: code/04c_monocle2_native.R
+  method_disposition: method_impl
+  method_id: trajectory-inference
+  implementation_id: monocle2-ddrtree-trajectory
+  disposition_note: Wave A 新建并经 verify-method 实跑验签的原生实现 trajectory-inference/monocle2-ddrtree-trajectory（含
+    igraph >= 2.2 neimode->mode 兼容垫片与客观定根）。
+- step_id: step_05a_myeloid_cluster
+  title: 髓系亚群重聚类（res = 1.5）与 11 髓系亚群精细注释
+  script_path: code/05_myeloid_subtyping_polarization.R
+  method_disposition: reuse_impl
+  method_id: cell-clustering
+  implementation_id: seurat-findclusters
+  disposition_note: 直接复用现网已验证实现 cell-clustering/seurat-findclusters 完成 11 髓系亚群与 4
+    巨噬细胞亚群精细注释。
+- step_id: step_05b_myeloid_ucell_pol
+  title: 巨噬细胞 UCell M1/M2 极化、CancerSEA 与 13 项免疫功能打分汇总
+  script_path: code/05_myeloid_subtyping_polarization.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 单算法 UCell 极化与 13 免疫功能打分及 Kruskal-Wallis BH-FDR（现网 gene-set-scoring
+    无 verified UCell 分支，绝不冒充 aucell-scrna-scoring）。
+- step_id: step_05c_myeloid_fgsea
+  title: SPP1+ TAM 预排序 Hallmark fgsea 富集与 Top 300 Marker 特征集构建
+  script_path: code/05_myeloid_subtyping_polarization.R
+  method_disposition: reuse_impl
+  method_id: gene-set-enrichment
+  implementation_id: fgsea-msigdb-enrichment
+  disposition_note: 直接复用现网已验证 Bioconductor 实现 gene-set-enrichment/fgsea-msigdb-enrichment
+    执行预排序 Hallmark GSEA。
+- step_id: step_05d_libra_deg
+  title: 原生 Libra 单细胞差异表达分析（delta_pct + 方向自校验 + 供体共线性硬边界）
+  script_path: code/05b_libra_native.R
+  method_disposition: method_impl
+  method_id: differential-expression
+  implementation_id: libra-singlecell-donor-boundary
+  disposition_note: Wave A 新建并经 verify-method 实跑验签的原生实现 differential-expression/libra-singlecell-donor-boundary（明示
+    LN+ n=1 仅限细胞层描述边界）。
+- step_id: step_05e_export_gsea_s4
+  title: clusterProfiler::GSEA 导出原生 gseaResult S4 对象直通 GseaVis::gseaNb
+  script_path: code/05c_export_gsea_obj.R
+  method_disposition: reuse_impl
+  method_id: gene-set-enrichment
+  implementation_id: clusterprofiler-gseavis
+  disposition_note: 直接复用现网已验证实现 gene-set-enrichment/clusterprofiler-gseavis 落地铁律 5
+    原生 gseaResult RDS 对象直通。
+- step_id: step_06a_cellchat
+  title: CellChat 2.2.0 分层（LN− vs LN+）恶性上皮–TAM 配受体通讯网络推断
+  script_path: code/06_cellchat_crosstalk.R
+  method_disposition: reuse_impl
+  method_id: cell-cell-communication
+  implementation_id: cellchat-lr-inference
+  disposition_note: 直接复用现网已验证原生实现 cell-cell-communication/cellchat-lr-inference 捕获
+    SPP1–CD44 关键通讯轴。
+- step_id: step_06b_cellchat_s4_export
+  title: 铁律 5 原生 CellChat S4 对象列表与合并对象直通导出
+  script_path: code/06b_export_cellchat_obj.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 将 CellChat LN−/LN+ 分层及合并 S4 对象导出至本地非 Git RDS 供原生 netVisual_circle/netVisual_bubble
+    直接出图。
+- step_id: step_07a_rctd
+  title: spacexr::RCTD (full 模式) 4 张 GSE250521 Visium 切片空间细胞类型反卷积
+  script_path: code/07_spatial_visium_rctd_spagene.R
+  method_disposition: reuse_impl
+  method_id: spatial-transcriptomics-microenvironment
+  implementation_id: rctd-spatial-deconv
+  disposition_note: 直接复用现网已验证实现 spatial-transcriptomics-microenvironment/rctd-spatial-deconv
+    完成 16,293 Visium spots 反卷积。
+- step_id: step_07b_spagene
+  title: SpaGene 空间配受体共定位识别与 152 空间 SPP1+ TAM Marker 集提取
+  script_path: code/07_spatial_visium_rctd_spagene.R
+  method_disposition: method_impl
+  method_id: spatial-transcriptomics-microenvironment
+  implementation_id: spagene-spatial-lr
+  disposition_note: 封装原生 SpaGene 空间配受体共定位分析为已验证实现 spatial-transcriptomics-microenvironment/spagene-spatial-lr。
+- step_id: step_07c_phenoptr_nn
+  title: 原生 phenoptr::find_nearest_distance Visium 55 um 跨点排除自身最近邻对账
+  script_path: code/07b_phenoptr_native.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: Visium 55 um spot 级跨点排除自身最近邻距离与 FNN 机器精度（5.1e-13）对账，与 CyCIF 单细胞空间邻域不同，不冒充复用。
+- step_id: step_08a_ssgsea
+  title: GSVA::ssgseaParam 多队列 Bulk 亚群丰度投射（含与 Step 9 严格隔离的描述性 ComBat）
+  script_path: code/08_bulk_ssgsea_survival_oncoplot.R
+  method_disposition: reuse_impl
+  method_id: gene-set-scoring
+  implementation_id: gsva-bulk-scoring
+  disposition_note: 直接复用现网已验证 Bioconductor GSVA 实现 gene-set-scoring/gsva-bulk-scoring
+    完成 TCGA+GTEx 与 Meta-PTC 描述性投射。
+- step_id: step_08b_km_cox
+  title: TCGA-THCA OS/PFS maxstat 探索与中位数盲法双截断 KM 曲线、Cox 回归与 PH 检验
+  script_path: code/08_bulk_ssgsea_survival_oncoplot.R
+  method_disposition: reuse_impl
+  method_id: survival-prognosis-analysis
+  implementation_id: cox-km-optimal-cutpoint
+  disposition_note: 直接复用现网已验证实现 survival-prognosis-analysis/cox-km-optimal-cutpoint
+    开展 OS/PFS 预后分层与比例风险核查。
+- step_id: step_08c_fixed60m_or
+  title: 固定 60 月时点右删失剔除单因素 Logistic / Firth 惩罚回归 OR 估算
+  script_path: code/08_bulk_ssgsea_survival_oncoplot.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 固定 60 月二分类结局 Logistic/Firth OR 分析（严格剔除时点前右删失），不冒充多队列合并 HR 的 meta-prognosis-forest。
+- step_id: step_08d_sfig06_tracks
+  title: TCGA-THCA (n = 505) 体细胞突变 Ti/Tv 替换谱、突变率 Fisher 检验与多轨宽表整理
+  script_path: code/08b_sfig06_complete_tracks.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 基于 cBioPortal MAF 整理 505 例 TCGA-THCA 替换谱、Top 10 突变频谱、14 CancerSEA
+    通路与临床 9 轨宽表，属文献专属整理步骤。
+- step_id: step_09_ml_111
+  title: 12 算法 111 组合零泄漏嵌套 CV 二分类基准、锁定 pROC(direction='<') 与双轨外部验证
+  script_path: code/09_ml_111_combinations.R
+  method_disposition: method_impl
+  method_id: binary-ml-benchmark
+  implementation_id: nested-cv-ml-benchmark
+  disposition_note: 封装患者级 70/30 锁定划分 + 嵌套 5-fold 折内稳定性筛选 + 冻结 Youden 阈值双轨验证为已验证实现
+    binary-ml-benchmark/nested-cv-ml-benchmark。

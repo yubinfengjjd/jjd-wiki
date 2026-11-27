@@ -1216,3 +1216,5 @@
 ## [2026-11-27 21:57 UTC] Stage 7 Wave B2 fix: inherit survival-analysis tag on aligned-table-arrow-forest
 
 ## [2026-11-27 22:04 UTC] publish paper workflow ptc-spp1-tam-multiomics-ml-workflow from pmc13788201
+
+## [2026-11-27 22:27 UTC] Stage 7 Wave C: publish ptc-spp1-tam-multiomics-ml-workflow, v2 manifests, 12-figure gallery & project card
