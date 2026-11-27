@@ -22,6 +22,8 @@ keywords:
 - scales
 favorite: false
 primary_method: set-intersection-and-group-stats
+style_tier: default
+journal_style: FigureYa
 ---
 # 分组节点跨列连线图
 

@@ -22,6 +22,8 @@ keywords:
 - survival
 favorite: false
 primary_method: survival-prognosis-analysis
+style_tier: default
+journal_style: FigureYa
 ---
 # 限制性立方样条 HR 曲线
 

@@ -19,6 +19,8 @@ keywords:
 - train test
 favorite: false
 primary_method: survival-prognosis-analysis
+style_tier: variant
+journal_style: FigureYa
 ---
 # 多变量 Logistic 模型训练/测试 ROC
 

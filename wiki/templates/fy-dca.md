@@ -25,6 +25,8 @@ keywords:
 - survival
 favorite: false
 primary_method: survival-prognosis-analysis
+style_tier: default
+journal_style: FigureYa
 ---
 # 决策曲线与净获益分析
 

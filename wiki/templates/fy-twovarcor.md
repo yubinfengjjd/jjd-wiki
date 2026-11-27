@@ -20,6 +20,8 @@ keywords:
 - pearson
 favorite: false
 primary_method: set-intersection-and-group-stats
+style_tier: default
+journal_style: FigureYa
 ---
 # 分组相关性散点与系数差异检验
 

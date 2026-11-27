@@ -16,6 +16,8 @@ chart_types:
 - venn
 favorite: false
 primary_method: set-intersection-and-group-stats
+style_tier: default
+journal_style: SCP
 ---
 # 多集合交集维恩图
 

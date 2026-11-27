@@ -25,6 +25,60 @@ keywords:
 - boxplot
 - violin
 summary: 两组或多组连续指标的分布与差异展示：箱线、小提琴、密度、均值柱。
+steps:
+- id: distribution-diagnostic
+  step: 1
+  title: 分布形态诊断与原始数据点叠加展示
+  method_id: set-intersection-and-group-stats
+  when: 比较两组或多组连续指标前，需先观察原始散点、偏态分布、双峰与离群值形态时
+  inputs: []
+  outputs: []
+  interface: render-grouped-values
+  preconditions:
+  - 必须先核实独立生物学重复样本量（n）与配对/独立设计：小样本（如每组 n < 10）严禁只画均值柱状图掩盖分布，必须叠加原始数据点
+  - 先检验正态性与方差齐性再决定参数（t 检验/ANOVA）或非参数（Wilcoxon/Kruskal-Wallis）方法，误差棒定义（SD vs SE vs
+    95% CI）须明确统一
+  templates:
+  - methods/set-intersection-and-group-stats
+  - templates/fy-boxviolin
+  - templates/fy-boxdensity
+  - templates/raincloud-box-combo
+  next_steps:
+  - hypothesis-testing-compare
+  - subgroup-multi-factor
+- id: hypothesis-testing-compare
+  step: 2
+  title: 组间假设检验与多重比较显著性标注
+  method_id: set-intersection-and-group-stats
+  when: 完成分布检查后，对两组或多组连续指标进行正式显著性检验与箱线/小提琴图呈报时
+  inputs: []
+  outputs: []
+  interface: render-box-summaries
+  preconditions:
+  - ≥3 组两两比较必须执行多重检验校正（BH/Bonferroni/Dunn），并在图注写明检验名称、校正方式及各组样本量 n
+  - 当观测值来自少数供体的重复细胞或空间 Spot 时，严禁将细胞数当作独立样本量做患者级组间显著性宣称
+  templates:
+  - templates/resampling-metric-box
+  - templates/pathway-stat-violin
+  - templates/stage-boxplot-jitter-sig
+  - templates/checkpoint-group-boxplot
+  next_steps: []
+- id: subgroup-multi-factor
+  step: 3
+  title: 多亚组/泛癌分组均值与差异对比
+  method_id: differential-expression
+  when: 实验含多因素/亚组结构（如泛癌多癌种肿瘤 vs 正常）需分面或分组并列比较时
+  inputs: []
+  outputs:
+  - subgroup-effect-table
+  interface: subgroup-effect-table
+  preconditions:
+  - 多亚组/泛癌比较中遇到极小样本亚组（如正常对照 n < 3）时须显式标注样本数并跳过无效显著性检验
+  templates:
+  - templates/fy-fancybar
+  - templates/fy-pancancer-boxplot-plus
+  - templates/group-bar-jitter-sig
+  next_steps: []
 ---
 
 # 组间比较

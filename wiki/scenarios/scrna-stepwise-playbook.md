@@ -62,6 +62,8 @@ steps:
   - templates/scp-count-bar
   next_steps:
   - step-2-integration
+  preconditions:
+  - 双细胞剔除必须按单样本分别运行；线粒体比例与基因数阈值须结合目标组织生物学特性设定（避免误杀高代谢实质细胞）
 - id: step-2-integration
   step: 2
   title: 多样本批次整合、降维与无监督聚类
@@ -118,6 +120,8 @@ steps:
   - templates/scp-comp-pie
   next_steps:
   - branch-2-deg-enrichment
+  preconditions:
+  - 细胞组成比例差异检验必须以独立供体/患者数作为样本量 n，禁止将单细胞总数当作样本量宣称患者级统计显著性
 - id: branch-2-deg-enrichment
   step: 4
   title: 分支 2：亚群差异表达与通路富集（DEG + ORA/GSEA）
@@ -138,6 +142,8 @@ steps:
   - templates/cluster-kegg-bars
   next_steps:
   - branch-3-geneset-scoring
+  preconditions:
+  - 跨条件（疾病 vs 对照）差异表达应优先使用供体级 Pseudobulk（DESeq2/edgeR/limma），避免细胞级 Wilcoxon 伪重复放大假阳性
 - id: branch-3-geneset-scoring
   step: 4
   title: 分支 3：主题基因集多算法打分（AUCell / UCell / ssGSEA）
@@ -177,6 +183,8 @@ steps:
   - templates/scp-feature-heatmap
   next_steps:
   - branch-6-bulk-projection
+  preconditions:
+  - 拟时序与 RNA 速率仅在存在真实连续分化关系的同一谱系内运行，禁止把无演化关系的远缘细胞大类硬连成轨迹
 - id: branch-5-cellchat
   step: 4
   title: 分支 5：细胞通讯配受体互作网络（CellChat）
@@ -215,6 +223,8 @@ steps:
   - templates/checkpoint-group-boxplot
   - templates/shap-beeswarm
   next_steps: []
+  preconditions:
+  - 向 Bulk 队列投射建模必须实行折内防泄漏嵌套验证与独立外部队列锁定评估，严禁全量数据筛特征后再切分测试集
 - id: branch-7-stromal-spatial-tme
   step: 4
   title: 分支 7：汇合空转切片解析肿瘤基质微环境（专题子树）
@@ -236,6 +246,8 @@ steps:
   - templates/spatial-he-deconv-panel
   - templates/spatial-coexpr-multichannel
   next_steps: []
+  preconditions:
+  - 单供体（n=1）空转切片严禁做患者级统计推断；空间反卷积须使用同组织来源的单细胞参考图谱并核查 H&E 配准质量
 ---
 
 # 单细胞转录组步进决策树（Playbook）

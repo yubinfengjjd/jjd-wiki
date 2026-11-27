@@ -20,6 +20,8 @@ keywords:
 - pairs plot
 favorite: false
 primary_method: set-intersection-and-group-stats
+style_tier: default
+journal_style: FigureYa
 ---
 # 多变量相关矩阵散点热图
 

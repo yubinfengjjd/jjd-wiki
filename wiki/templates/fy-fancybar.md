@@ -20,6 +20,8 @@ keywords:
 - base graphics
 favorite: false
 primary_method: set-intersection-and-group-stats
+style_tier: default
+journal_style: FigureYa
 ---
 # 含亚组的多组均值柱图与比较
 

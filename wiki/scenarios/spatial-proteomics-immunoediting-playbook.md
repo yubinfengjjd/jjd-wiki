@@ -76,6 +76,8 @@ steps:
   next_steps:
   - spatial-rcn-voronoi
   - spatial-interaction-boundary
+  preconditions:
+  - 必须先剔除跨轮脱片细胞（DNA r < 0.8）再做 GMM 重标度，层级门控阈值须回看原始荧光通道形态核验
 - id: spatial-rcn-voronoi
   step: 2
   title: Stage 2 · 20 μm 空间邻域 LDA 主题建模（RCN）与 Voronoi 拓扑
@@ -100,6 +102,8 @@ steps:
   next_steps:
   - spatial-interaction-boundary
   - spatial-lag-tcc
+  preconditions:
+  - 20 μm 邻域半径须核对物理像素-微米标尺换算；单供体（n=1）组织切片禁止做患者级组间统计推断
 - id: spatial-interaction-boundary
   step: 3
   title: Stage 3 · 置换空间共现检验与肿瘤–基质边界免疫抑制梯度
@@ -166,6 +170,8 @@ steps:
   - templates/scp-expr-ridge
   next_steps:
   - coexpr-hub-survival
+  preconditions:
+  - 同一患者内采集的多个组织微区（mROI）存在患者内相关性，差异分析须纳入患者随机效应/区组校正，防止伪重复
 - id: coexpr-hub-survival
   step: 6
   title: Stage 5B–C · 枢纽基因共表达网络提取与 TCGA 多基因 KM 生存验证
@@ -189,6 +195,8 @@ steps:
   - templates/km-survival-risk-grid
   - templates/scp-comp-trend
   next_steps: []
+  preconditions:
+  - TCGA 多基因批量 KM 生存验证必须执行多重检验校正（FDR），避免在验证集上反复寻优最佳截断值导致过拟合
 ---
 
 # 多通道空间蛋白组 × mROI 空间转录组肿瘤免疫编辑分支树（Playbook）

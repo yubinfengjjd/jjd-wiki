@@ -19,6 +19,8 @@ keywords:
 - logFC
 favorite: false
 primary_method: differential-expression
+style_tier: variant
+journal_style: FigureYa
 ---
 # 差异倍数分档注释热图
 

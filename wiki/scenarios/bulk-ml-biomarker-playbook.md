@@ -53,6 +53,9 @@ steps:
   - recipes/figureya-23count2tpm
   next_steps:
   - bulk-step-2-deg-wgcna
+  preconditions:
+  - 跨队列正常对照（如 GTEx 正常 vs TCGA 肿瘤或多套 GEO 平台）必须执行拆源对照检查，严禁在未核验批次偏移时直接混并表达矩阵
+  - 用于独立外部验证的队列严禁与训练集共同拟合 ComBat 或标准化参数，防止跨队列信息泄漏
 - id: bulk-step-2-deg-wgcna
   step: 2
   title: 差异表达分析与 WGCNA 共表达模块
@@ -69,6 +72,8 @@ steps:
   - recipes/figureya-60gsea-clusterprofilerv2
   next_steps:
   - bulk-step-3-intersection
+  preconditions:
+  - DESeq2/edgeR 必须使用原始整数 counts（禁止输入 TPM/FPKM）；WGCNA 构建需足够独立样本量（推荐 >= 15 例）并先剔除离群样本
 - id: bulk-step-3-intersection
   step: 3
   title: 候选基因交集与 PPI 网络收敛
@@ -103,6 +108,8 @@ steps:
   next_steps:
   - bulk-step-5-shap
   - bulk-step-6-clinical-eval
+  preconditions:
+  - 101 种 ML 组合建模中的特征筛选（LASSO/SVM-RFE/Boruta）、缩放与调参必须严格在训练折内完成（折内防泄漏嵌套验证），严禁窥视测试集或外部队列
 - id: bulk-step-5-shap
   step: 5
   title: 基于 SHAP 的黑箱模型可解释性拆解
@@ -138,6 +145,8 @@ steps:
   - recipes/figureya-56immune-inflitrationv3
   - recipes/figureya-212drugtargetv2
   next_steps: []
+  preconditions:
+  - 生存校准须采用时间依赖/bootstrap 校准而非 Logistic HL 检验；多因素 Cox 需核对事件数（EPV >= 10）与比例风险假设
 ---
 
 # Bulk 转录组与机器学习临床标志物决策树（Playbook）

@@ -16,6 +16,8 @@ chart_types:
 - chord
 favorite: false
 primary_method: cell-proportion-composition
+style_tier: default
+journal_style: SCP
 ---
 # 分组流向和弦图
 

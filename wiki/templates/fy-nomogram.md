@@ -24,6 +24,8 @@ keywords:
 - survival
 favorite: false
 primary_method: survival-prognosis-analysis
+style_tier: default
+journal_style: FigureYa
 ---
 # Cox/Logistic 列线图与校准曲线
 

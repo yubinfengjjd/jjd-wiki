@@ -11,12 +11,15 @@ language: r
 license: CC-BY-NC-SA-4.0
 tags:
 - other
+- experimental-statistics
 chart_types:
 - heatmap
 keywords:
 - pheatmap
 favorite: false
 primary_method: set-intersection-and-group-stats
+style_tier: variant
+journal_style: FigureYa
 ---
 # 样本相关聚类热图
 
@@ -28,7 +31,7 @@ primary_method: set-intersection-and-group-stats
 - 来源：[[recipes/figureya-9heatmap|样本相关聚类热图]]
 - 语言：r
 - 许可证：CC-BY-NC-SA-4.0
-- 标签：other
+- 标签：other、experimental-statistics
 - 图型：[[chart-types/heatmap]]
 - 输入接口：未声明
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

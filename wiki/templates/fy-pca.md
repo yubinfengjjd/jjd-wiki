@@ -22,6 +22,8 @@ keywords:
 - plyr
 favorite: false
 primary_method: molecular-subtyping-clustering
+style_tier: default
+journal_style: FigureYa
 ---
 # PCA降维置信椭圆图
 

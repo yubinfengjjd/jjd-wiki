@@ -96,6 +96,8 @@ steps:
   next_steps:
   - malignant-origin-trajectory
   - spatial-niche-deconv
+  preconditions:
+  - scDblFinder 必须按独立上样样本运行；infercnvpy 恶性上皮判别必须指定同平台已验证的二倍体正常参考细胞（如免疫/内皮细胞）
 - id: malignant-origin-trajectory
   step: 2
   title: Stage 2 · 恶性亚群演化与转移起始细胞（LMIC）锁定
@@ -117,6 +119,8 @@ steps:
   - spatial-niche-deconv
   - regulatory-metabolic-reprogramming
   - clinical-meta-validation
+  preconditions:
+  - 轨迹与干性推断必须限定在已确认的恶性上皮谱系内运行，并以 CytoTRACE2/VECTOR/scTour 多工具交叉印证起源亚群
 - id: spatial-niche-deconv
   step: 3
   title: Stage 3 · 双 Visium 切片反卷积、MISTy 互作社区、6-NN CellDegree 与 NMF 微生态
@@ -138,6 +142,8 @@ steps:
   - templates/spatial-feature-grid
   next_steps:
   - spatial-lr-crosstalk
+  preconditions:
+  - 单供体（n=1）原发/转移 Visium 空间切片严禁做患者级统计推断，Spot 级邻域连接度与 NMF 因子仅作空间微生态探索证据并需外部多样本队列验证
 - id: spatial-lr-crosstalk
   step: 4
   title: Stage 4 · CellChat × CellPhoneDB 配受体通讯与空间共定位验证
@@ -193,6 +199,8 @@ steps:
   - templates/km-survival-curve
   next_steps:
   - single-cell-drug-repurposing
+  preconditions:
+  - 多队列生存 Meta 合并前必须核对各队列结局定义（OS/PFS）与随访时间单位一致，异质性显著（I² > 50%）时采用随机效应模型
 - id: single-cell-drug-repurposing
   step: 7
   title: Stage 7 · beyondcell 单细胞药敏评分与靶向转移起始细胞药物重定位

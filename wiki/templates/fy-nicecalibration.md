@@ -22,6 +22,8 @@ keywords:
 - scales
 favorite: false
 primary_method: survival-prognosis-analysis
+style_tier: default
+journal_style: FigureYa
 ---
 # Logistic 模型校准曲线与 HL 检验
 

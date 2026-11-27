@@ -23,6 +23,8 @@ keywords:
 - 模型比较
 - 折外预测
 primary_method: regression-resampling-evaluation
+style_tier: default
+journal_style: Standard
 ---
 # 箱线、散点与均值
 

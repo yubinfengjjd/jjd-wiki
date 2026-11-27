@@ -118,6 +118,8 @@ steps:
   - cell-proportion-composition
   - immune-infiltration-tme
   - cell-cell-communication
+  preconditions:
+  - 单供体（n=1）Visium 空转切片严禁做患者级统计推断；反卷积前须核验单细胞参考图谱覆盖全部主要基质/免疫/肿瘤区室
 - id: cell-proportion-composition
   step: 3
   title: Stage 3 · Ro/e 组织偏好与多队列 Cox 预后分层
@@ -141,6 +143,8 @@ steps:
   next_steps:
   - gene-set-scoring
   - trajectory-inference
+  preconditions:
+  - Ro/e 偏好热图须辅以患者级比例统计检验排除单样本驱动；多队列 Cox 预后分层须核对临床分期协变量与比例风险假设
 - id: gene-set-scoring
   step: 4
   title: Stage 4A · 功能基因程序、PROGENy 与 KEGG 代谢刻画
@@ -181,6 +185,8 @@ steps:
   - templates/pseudotime-branch-curves
   next_steps:
   - cell-cell-communication
+  preconditions:
+  - DiffusionMap/Slingshot 轨迹须在同源基质谱系（成纤维/内皮/周细胞）内部独立推断，严禁跨谱系混合拟合
 - id: immune-infiltration-tme
   step: 5
   title: Stage 5 · 基质–免疫排斥相关矩阵与检查点验证
@@ -201,6 +207,8 @@ steps:
   - templates/checkpoint-group-boxplot
   next_steps:
   - cell-cell-communication
+  preconditions:
+  - 涉及跨队列正常对照（GTEx vs TCGA）时须拆源核查批次偏移；基质-免疫排斥相关分析须核验肿瘤纯度混杂
 - id: cell-cell-communication
   step: 6
   title: Stage 6 · TLS / TAM 空间配受体通讯枢纽解析

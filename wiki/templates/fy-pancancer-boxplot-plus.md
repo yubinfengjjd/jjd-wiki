@@ -23,6 +23,8 @@ keywords:
 - compare_means
 favorite: false
 primary_method: differential-expression
+style_tier: default
+journal_style: FigureYa
 ---
 # 泛癌肿瘤对照分组箱线图
 

@@ -47,6 +47,8 @@ steps:
   - methods/gene-set-enrichment
   next_steps:
   - theme-step-2-score
+  preconditions:
+  - 必须先核对物种基因符号规范（人全大写 vs 鼠首字母大写）与表达矩阵实际检出率，剔除检出率极低的无效主题基因
 - id: theme-step-2-score
   step: 2
   title: 多算法基因集活性打分与交叉印证
@@ -66,6 +68,8 @@ steps:
   next_steps:
   - theme-step-3-sc-deepdive
   - theme-step-4-bulk-subtyping
+  preconditions:
+  - AUCell、UCell、ssGSEA 与 AddModuleScore 原始得分量纲不同，跨算法整合前必须各自标准化或使用 RRA 秩聚合，禁止直接混轴取均值
 - id: theme-step-3-sc-deepdive
   step: 3
   title: 单细胞高活 vs 低活亚群划分与机制深挖
@@ -84,6 +88,8 @@ steps:
   - templates/scp-flow-chord
   next_steps:
   - theme-step-4-bulk-subtyping
+  preconditions:
+  - 按中位数/四分位数划分 High vs Low 亚群后须核查供体分布，防止单一供体主导高活组造成伪重复差异
 - id: theme-step-4-bulk-subtyping
   step: 4
   title: Bulk 队列主题分子分型与临床预后闭环
@@ -100,6 +106,8 @@ steps:
   - templates/km-survival-curve
   - recipes/figureya-56immune-inflitrationv3
   next_steps: []
+  preconditions:
+  - Bulk 共识分型与下游风险模型训练必须严格锁定训练集与外部验证集边界，防止折外信息泄漏
 ---
 
 # 特定修饰与主题基因集挖掘决策树（Playbook）

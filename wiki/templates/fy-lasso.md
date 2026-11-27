@@ -22,6 +22,8 @@ keywords:
 - survival
 favorite: false
 primary_method: survival-prognosis-analysis
+style_tier: default
+journal_style: FigureYa
 ---
 # LASSO Cox 系数路径与交叉验证图
 

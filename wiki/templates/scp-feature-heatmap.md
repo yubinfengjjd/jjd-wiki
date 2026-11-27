@@ -16,6 +16,8 @@ chart_types:
 - heatmap
 favorite: false
 primary_method: dynamic-feature-analysis
+style_tier: default
+journal_style: SCP
 ---
 # 特征表达热图
 

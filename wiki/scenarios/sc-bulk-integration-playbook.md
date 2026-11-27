@@ -60,6 +60,8 @@ steps:
   - templates/marker-bubble-dotplot
   next_steps:
   - scbulk-step-3-converge
+  preconditions:
+  - 提取用于 Bulk 投射的单细胞亚群特征基因时，须剔除核糖体、线粒体及通用细胞周期基因，避免非特异背景污染亚群丰度代理
 - id: scbulk-step-3-converge
   step: 3
   title: 单细胞核心基因与 Bulk 差异/模块基因取交集
@@ -75,6 +77,8 @@ steps:
   - templates/set-upset
   next_steps:
   - scbulk-step-4-project
+  preconditions:
+  - 若 Bulk 差异分析涉及跨队列正常对照（如 GTEx vs TCGA），必须先拆源核查批次与组织匹配度，再与单细胞 Marker 取交集
 - id: scbulk-step-4-project
   step: 4
   title: Bulk 队列亚群丰度投射与临床建模
@@ -92,6 +96,8 @@ steps:
   - methods/shap-explanation
   next_steps:
   - scbulk-step-5-validate
+  preconditions:
+  - 基于交集基因构建临床预测模型必须执行折内防泄漏嵌套交叉验证（预处理/筛特征/调参全在训练折内），外部队列仅作最终锁定评估
 - id: scbulk-step-5-validate
   step: 5
   title: 外部临床队列生存验证与微环境关联

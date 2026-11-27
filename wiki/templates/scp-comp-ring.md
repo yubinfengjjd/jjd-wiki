@@ -21,6 +21,8 @@ chart_types:
 - ring
 favorite: false
 primary_method: cell-proportion-composition
+style_tier: default
+journal_style: SCP
 ---
 # 分组构成同心环图
 

@@ -23,6 +23,8 @@ keywords:
 - ggpubr
 favorite: false
 primary_method: set-intersection-and-group-stats
+style_tier: default
+journal_style: FigureYa
 ---
 # 箱线图叠加密度分布图
 

@@ -29,6 +29,67 @@ keywords:
 - sankey
 - pie
 summary: 分类变量的构成比例、层级之间的流向与分型对应关系。
+steps:
+- id: proportion-quantification
+  step: 1
+  title: 分组构成比例汇总与堆叠/环形展示
+  method_id: cell-proportion-composition
+  when: 需要比较不同临床分期、处理组或组织来源下各分类/细胞亚群的构成比例时
+  inputs:
+  - scrna-annotated-cells
+  outputs:
+  - cell-proportion-stats
+  interface: cell-proportion-stats
+  preconditions:
+  - 组成比例为闭合单纯形数据（各项之和恒为 1），单亚群比例变化会导致其余亚群被动偏移，组间统计推断须以独立生物学样本（患者/供体）而非单细胞计数作为样本量 n
+  - 分类数超过 10 类时禁止使用饼图或玫瑰图，应改用堆叠条图、流带图或按主类别归并展示
+  templates:
+  - methods/cell-proportion-composition
+  - templates/cell-prop-flow-bar
+  - templates/stage-stacked-prop-bar
+  - templates/scp-comp-ring
+  - templates/scp-comp-pie
+  next_steps:
+  - enrichment-preference-test
+  - multilayer-flow-mapping
+- id: enrichment-preference-test
+  step: 2
+  title: 组织偏好（Ro/e）与样本级比例差异检验
+  method_id: cell-proportion-composition
+  when: 需要量化各亚群在组织/亚型中的富集偏好（Ro/e）并结合样本级箱线检验评估显著性时
+  inputs:
+  - cell-proportion-stats
+  outputs:
+  - cell-proportion-stats
+  interface: cell-proportion-stats
+  preconditions:
+  - 基于汇总细胞数的卡方/Ro/e 易产生假阳性，必须辅以样本级比例检验（Wilcoxon/scCODA/propeller）排除单个极端样本驱动
+  - 列联表期望频数 < 5 时应改用 Fisher 精确检验或合并稀疏分组
+  templates:
+  - methods/cell-proportion-composition
+  - templates/roe-cox-heatmap
+  - templates/roe-composition-tri-heatmap
+  - templates/tissue-ratio-prop-combo
+  - templates/cell-prop-radar
+  next_steps: []
+- id: multilayer-flow-mapping
+  step: 3
+  title: 多层分类流向与分型一致性映射（桑基图/和弦图）
+  method_id: cell-proportion-composition
+  when: 需要展示多套分子分型、临床分期与细胞状态之间的交叉流向与对应关系时
+  inputs:
+  - scrna-annotated-cells
+  outputs:
+  - cell-proportion-stats
+  interface: render-cell-linkage
+  preconditions:
+  - 多层分类映射前必须确认跨层样本或细胞 ID 一一对齐，缺失标签不得静默丢弃而不说明流失比例
+  templates:
+  - templates/scp-flow-sankey
+  - templates/scp-flow-chord
+  - templates/paired-donut-slopegraph
+  - templates/fy-circgroup
+  next_steps: []
 ---
 
 # 组成与流向

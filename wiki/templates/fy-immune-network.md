@@ -25,6 +25,8 @@ keywords:
 - reshape2
 favorite: false
 primary_method: immune-infiltration-tme
+style_tier: default
+journal_style: FigureYa
 ---
 # 免疫细胞相关预后网络图
 

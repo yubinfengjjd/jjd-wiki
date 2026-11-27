@@ -25,6 +25,63 @@ keywords:
 - XGBoost
 - Boruta
 summary: 机器学习模型的特征重要性与 SHAP 解释图，以及特征筛选。
+steps:
+- id: leakage-free-benchmark
+  step: 1
+  title: 折内防泄漏特征筛选与多算法重采样基准评估
+  method_id: regression-resampling-evaluation
+  when: 训练并比较多种机器学习回归/分类模型组合，量化折外预测误差与泛化稳定性时
+  inputs:
+  - regression-predictions
+  outputs:
+  - regression-fold-metrics
+  interface: regression-fold-metrics
+  preconditions:
+  - 所有标准化、缺失值填补、去批次、特征筛选与超参数调优必须严格限定在训练折内（嵌套交叉验证），严禁划分前对全量数据做特征筛选或缩放导致数据泄漏
+  - 多算法组合搜索（如 101/111 组合）不可仅凭内部验证最高分宣称泛化性能，必须保留锁定测试集或独立外部队列一次性评估
+  templates:
+  - methods/binary-ml-benchmark
+  - methods/regression-resampling-evaluation
+  - templates/ml-111-combo-auc-heatmap
+  - templates/resampling-metric-box
+  - templates/pred-density-scatter
+  next_steps:
+  - shap-global-importance
+- id: shap-global-importance
+  step: 2
+  title: SHAP 全局特征重要性与占比拆解
+  method_id: shap-explanation
+  when: 模型冻结后，量化各特征对预测结果的平均绝对边际贡献并排序展示时
+  inputs:
+  - model-prediction-shap
+  outputs:
+  - shap-summary
+  - shap-samples
+  interface: shap-summary
+  preconditions:
+  - SHAP 值仅刻画当前拟合模型的预测归因，不等于生物学因果效应；强共线性特征会稀释或扭曲单特征重要性，解释前须核查特征相关性矩阵
+  templates:
+  - methods/shap-explanation
+  - templates/shap-importance-bar
+  - templates/shap-radial-bar
+  next_steps:
+  - shap-direction-beeswarm
+- id: shap-direction-beeswarm
+  step: 3
+  title: 个体层面 SHAP 蜂群方向与非线性效应解读
+  method_id: shap-explanation
+  when: 需要检查每个特征取值高低如何正向或负向推动个体预测风险以及样本间异质性时
+  inputs:
+  - model-prediction-shap
+  outputs:
+  - shap-samples
+  interface: shap-samples
+  preconditions:
+  - SHAP 解释所用的背景集（background dataset）与待解释验证集必须遵守训练/验证隔离边界，防止过拟合训练集噪声主导可解释性结论
+  templates:
+  - methods/shap-explanation
+  - templates/shap-beeswarm
+  next_steps: []
 ---
 
 # 模型解释与特征重要性

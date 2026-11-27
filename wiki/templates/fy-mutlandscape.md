@@ -23,6 +23,8 @@ keywords:
 - RColorBrewer
 favorite: false
 primary_method: genomic-epigenomic-landscape
+style_tier: variant
+journal_style: FigureYa
 ---
 # 多组学突变景观组合热图
 

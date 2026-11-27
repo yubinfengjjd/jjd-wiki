@@ -27,6 +27,66 @@ keywords:
 - corrgram
 - 散点
 summary: 变量两两相关、基因与免疫浸润/通路的相关，以及相关结果的热图、连线、散点展示。
+steps:
+- id: pairwise-correlation-screen
+  step: 1
+  title: 连续变量双变量与相关矩阵检验
+  method_id: set-intersection-and-group-stats
+  when: 需要计算少量连续变量两两相关性、展示相关矩阵或比较分组相关系数差异时
+  inputs: []
+  outputs: []
+  interface: render-correlation-heatmap
+  preconditions:
+  - 必须先检查散点线性度与离群点：非正态、偏态或含离群点时改用秩相关 Spearman 而非线性 Pearson，禁止为凑显著性随意切换方法
+  - 确认观测单位相互独立（严禁将同一供体的重复细胞/技术重复直接拼入相关性计算虚增自由度），多对比较须执行 FDR/BH 校正
+  templates:
+  - methods/set-intersection-and-group-stats
+  - templates/fy-corrgram
+  - templates/fy-twovarcor
+  - templates/pred-density-scatter
+  - templates/marginal-hist-scatter
+  next_steps:
+  - immune-pathway-correlation
+  - coexpression-network-build
+- id: immune-pathway-correlation
+  step: 2
+  title: 基因与免疫浸润/通路活性相关评估
+  method_id: immune-infiltration-tme
+  when: 需要评估靶基因或风险评分与多种免疫细胞浸润丰度、检查点及通路得分的关联时
+  inputs:
+  - bulk-de-table
+  outputs:
+  - pathway-score-table
+  interface: pathway-score-table
+  preconditions:
+  - 免疫浸润评分常受肿瘤纯度（tumor purity）混杂，解读靶基因-免疫相关时应同步检查纯度校正结果
+  - 相关性仅提示伴随关系，结论中不得直接表述为因果调控
+  templates:
+  - methods/immune-infiltration-tme
+  - templates/fy-immune-gene
+  - templates/clustered-corr-boxes
+  - templates/complexheatmap-split-corr
+  - templates/mosaic-marginal-corr-grid
+  next_steps: []
+- id: coexpression-network-build
+  step: 3
+  title: 共表达网络（WGCNA）与枢纽模块连线分析
+  method_id: coexpression-ppi-network
+  when: 需要从多基因相关结构中识别共表达模块、枢纽基因及模块-性状关联连线时
+  inputs: []
+  outputs:
+  - candidate-biomarker-list
+  - highlight-gene-sets
+  interface: candidate-biomarker-list
+  preconditions:
+  - WGCNA/共表达网络构建需足够独立样本量（推荐 >= 15–20 例），并先过滤低方差基因与离群样本
+  - 跨队列合并建网前必须核验批次效应，防止将平台差异伪装为高相关共表达模块
+  templates:
+  - methods/coexpression-ppi-network
+  - templates/fy-linkcor
+  - templates/coexpr-hub-radial-network
+  - templates/coexpr-sphere-network
+  next_steps: []
 ---
 
 # 相关性分析

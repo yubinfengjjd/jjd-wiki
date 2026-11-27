@@ -20,6 +20,8 @@ keywords:
 - survival
 favorite: false
 primary_method: survival-prognosis-analysis
+style_tier: default
+journal_style: FigureYa
 ---
 # 多模型时间依赖 ROC 曲线
 

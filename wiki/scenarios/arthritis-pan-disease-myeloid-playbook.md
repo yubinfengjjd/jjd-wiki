@@ -90,6 +90,9 @@ steps:
   - templates/paired-donut-slopegraph
   next_steps:
   - pb-to-synovium-myeloid-mapping
+  preconditions:
+  - DoubletFinder 必须按独立上样样本（sample/library）分别运行，禁止跨样本合并后直接估测双细胞率
+  - Harmony 多病种整合后须通过 LISI 与已知标志基因核验生物学病种差异未被过度校正抹平
 - id: pb-to-synovium-myeloid-mapping
   step: 2
   title: Stage 2 · 外周血 CNBP+ 单核识别、跨组织特征投射与系统发育亲缘解析
@@ -134,6 +137,9 @@ steps:
   - templates/spatial-he-coexpr-raincloud-card
   next_steps:
   - nk-mac-t-crosstalk
+  preconditions:
+  - 单供体（n=1）Visium 空间切片仅可作为局部生态位共定位描述证据，严禁基于 Spot 计数做患者级统计推断
+  - RCTD 反卷积参考单细胞图谱须与目标滑膜组织来源匹配，并剔除低 UMI 边缘组织 Spot
 - id: metabolic-trajectory-myc
   step: 4
   title: Stage 4 · MYC 糖酵解/丙酮酸调控网络与 CytoTRACE2 + Slingshot 分化轨迹
@@ -171,6 +177,8 @@ steps:
   - templates/set-upset
   next_steps:
   - nk-mac-t-crosstalk
+  preconditions:
+  - 多中心 Bulk 临床回归（TJC28/SJC28/DAS28CRP）必须校正年龄、性别与队列批次效应，跨平台队列不可未校正直接混合建模
 - id: nk-mac-t-crosstalk
   step: 6
   title: Stage 6 · CellChat 配受体通讯（ANXA1-FPR3 / CD86-CD28）与 1,000 次空间置换检验

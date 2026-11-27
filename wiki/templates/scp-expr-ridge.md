@@ -16,6 +16,8 @@ chart_types:
 - ridge
 favorite: false
 primary_method: gene-set-scoring
+style_tier: default
+journal_style: SCP
 ---
 # 分组表达密度图
 

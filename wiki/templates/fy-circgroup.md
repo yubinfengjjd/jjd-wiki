@@ -22,6 +22,8 @@ keywords:
 - gridBase
 favorite: false
 primary_method: molecular-subtyping-clustering
+style_tier: default
+journal_style: FigureYa
 ---
 # 分型对应关系圈状热图
 

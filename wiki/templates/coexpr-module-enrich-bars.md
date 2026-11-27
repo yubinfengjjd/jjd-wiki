@@ -23,6 +23,8 @@ keywords:
 - GO
 - patchwork
 favorite: false
+style_tier: default
+journal_style: hdWGCNA
 ---
 # 共表达模块功能富集分面条图
 

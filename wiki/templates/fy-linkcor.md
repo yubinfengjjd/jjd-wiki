@@ -22,6 +22,8 @@ keywords:
 - data.table
 favorite: false
 primary_method: coexpression-ppi-network
+style_tier: default
+journal_style: FigureYa
 ---
 # 相关热图与连线蝴蝶图
 

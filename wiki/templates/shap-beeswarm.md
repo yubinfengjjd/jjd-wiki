@@ -26,6 +26,8 @@ keywords:
 - AR-DBP
 - QSAR
 primary_method: shap-explanation
+style_tier: default
+journal_style: Standard
 ---
 # SHAP 蜂群图
 

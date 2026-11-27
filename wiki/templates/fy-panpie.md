@@ -19,6 +19,8 @@ keywords:
 - pie table
 favorite: false
 primary_method: set-intersection-and-group-stats
+style_tier: default
+journal_style: FigureYa
 ---
 # 分组临床分期扇形矩阵图
 

@@ -11,11 +11,14 @@ panels:
 - A
 language: r
 tags:
+- transcriptomics
 - 单细胞分析
 chart_types:
 - heatmap
 favorite: false
 primary_method: differential-expression
+style_tier: default
+journal_style: SCP
 ---
 # 分组热图（多分组注释）
 
@@ -25,7 +28,7 @@ primary_method: differential-expression
 - 来源：[[layouts/2026-10-22-scp-example__fig08-group-heatmap|GroupHeatmap (CellType / SubCellType)]]
 - 面板（来源版式）：A
 - 语言：r
-- 标签：单细胞分析
+- 标签：transcriptomics、单细胞分析
 - 图型：[[chart-types/heatmap]]
 - 输入接口：[[interfaces/render-group-heatmap|分组热图长表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
