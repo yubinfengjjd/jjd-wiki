@@ -1106,3 +1106,5 @@
 ## [2026-11-27 20:54 UTC] verify spatial-black-canvas-hotspot
 
 ## [2026-11-27 21:05 UTC] ready 16: seurat-faceted-multibox-dotplot, roe-centered-colorbar-heatmap, scdist-perturbation-diverging-bar, scdist-perturbation-ci-forest, irgsea-activated-upset, irgsea-bidirectional-rra-bubble, borderless-violin-pointrange, split-half-violin-pointrange, stacked-zero-gap-multi-method-violin, outli
+
+## [2026-11-27 21:06 UTC] promote default template seurat-faceted-multibox-dotplot
