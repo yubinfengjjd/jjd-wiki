@@ -1374,3 +1374,5 @@
 ## [2026-11-27 23:21 UTC] acceptance check templates/resampling-metric-box
 
 ## [2026-11-27 23:21 UTC] acceptance check templates/rmda-dual-axis-dca
+
+## [2026-11-27 23:21 UTC] acceptance check templates/roe-centered-colorbar-heatmap
