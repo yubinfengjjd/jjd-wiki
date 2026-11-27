@@ -1292,3 +1292,5 @@
 ## [2026-11-27 23:18 UTC] acceptance check methods/rna-velocity
 
 ## [2026-11-27 23:19 UTC] acceptance check methods/scrna-marker-annotation
+
+## [2026-11-27 23:19 UTC] acceptance check methods/scrna-pathway-signature-ensemble
