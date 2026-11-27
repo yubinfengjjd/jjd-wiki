@@ -1168,3 +1168,5 @@
 ## [2026-11-27 21:30 UTC] verify ml-multimodel-pr-curve
 
 ## [2026-11-27 21:31 UTC] verify ml-threshold-tradeoff-facets
+
+## [2026-11-27 21:31 UTC] verify ml-decile-calibration-curve
