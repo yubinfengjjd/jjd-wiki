@@ -1258,3 +1258,5 @@
 ## [2026-11-27 23:18 UTC] acceptance check methods/cell-clustering
 
 ## [2026-11-27 23:18 UTC] acceptance check methods/cell-proportion-composition
+
+## [2026-11-27 23:18 UTC] acceptance check methods/cell-quality-control
