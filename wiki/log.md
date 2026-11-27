@@ -1382,3 +1382,5 @@
 ## [2026-11-27 23:21 UTC] acceptance check templates/scdist-perturbation-diverging-bar
 
 ## [2026-11-27 23:21 UTC] acceptance check templates/scrna-celltype-umap
+
+## [2026-11-27 23:21 UTC] acceptance check templates/scrna-feature-umap-grid
