@@ -1342,3 +1342,5 @@
 ## [2026-11-27 23:20 UTC] acceptance check templates/gseavis-multigrid-running-es
 
 ## [2026-11-27 23:20 UTC] acceptance check templates/infercnv-chromosome-heatmap
+
+## [2026-11-27 23:20 UTC] acceptance check templates/irgsea-activated-upset
