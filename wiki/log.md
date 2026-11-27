@@ -1188,3 +1188,5 @@
 ## [2026-11-27 21:36 UTC] verify rmda-dual-axis-dca
 
 ## [2026-11-27 21:36 UTC] verify beeswarm-median-iqr-brackets
+
+## [2026-11-27 21:37 UTC] verify grouped-spearman-lm-scatter

@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:26:53.782748+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/grouped-spearman-lm-scatter/spec.json": "3debb224c7d2709bec4489c4868c046a1f311f12dceec49208b2fad2da7191af",
+    "templates/grouped-spearman-lm-scatter/code/render.R": "f6a02a5bd33f4cab2e6e0e7df3652df26264eaf2e7f862e3b2b56f9a59d165a4",
+    "interfaces/render-grouped-values#columns": "a6c4f9415f7187efd79577cc42833d9ec5302dce9a62cc09aa4a67a54d073fe3",
+    "templates/grouped-spearman-lm-scatter/example/render-grouped-values.csv": "61442cfb742e4bc65e8d1d4f2579ebbad011bc153623abebe05a351099213bc7"
+  },
+  "outputs": {
+    "png": "680cfd0beed86eb0e1ceeb3356c0a31a372c77cf7f3f5a474f573e3e760b4813",
+    "pdf": "a4491a4a7ed3aad6d4db18bc049ec0d4fac3fe47857c29a6419b585cd2ae8515",
+    "svg": "c4cd5bec2883d21cec425fb182aeb98623ad28329e69a017315c6571a4b0290f"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
