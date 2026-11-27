@@ -1218,3 +1218,5 @@
 ## [2026-11-27 22:04 UTC] publish paper workflow ptc-spp1-tam-multiomics-ml-workflow from pmc13788201
 
 ## [2026-11-27 22:27 UTC] Stage 7 Wave C: publish ptc-spp1-tam-multiomics-ml-workflow, v2 manifests, 12-figure gallery & project card
+
+## [2026-11-27 22:40 UTC] Stage 7/8 fix: resolve 92/92 panel input_tables to exact subdirectory relative paths (155/155 is_file verified)

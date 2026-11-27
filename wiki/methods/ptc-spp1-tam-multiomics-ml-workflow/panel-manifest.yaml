@@ -38,7 +38,7 @@ panels:
   - dimensionality-reduction
   script_path: code/panels/fig01/fig01_B.R
   input_tables:
-  - data_small/fig01_umap_cells.tsv
+  - data_small/fig01/fig01_umap_cells.tsv
   notes_file: notes/fig01_notes.md
   description: 28,963-cell global UMAP with native tidydr::theme_dr corner L-axes,
     saturated 8-lineage palette, bold cluster labels, n=28,963 cells
@@ -75,7 +75,7 @@ panels:
   - cell-type-annotation
   script_path: code/panels/fig01/fig01_D.R
   input_tables:
-  - data_small/fig01_dotplot_markers.tsv
+  - data_small/fig01/fig01_dotplot_markers.tsv
   - data_small/step01_scrna_full_qc.rds
   notes_file: notes/fig01_notes.md
   description: Native Seurat::DotPlot(features=named_list_5) 5 white-gap framed sub-boxes
@@ -98,7 +98,7 @@ panels:
   - cell-type-annotation
   script_path: code/panels/fig01/fig01_E.R
   input_tables:
-  - data_small/fig01_umap_cells.tsv
+  - data_small/fig01/fig01_umap_cells.tsv
   notes_file: notes/fig01_notes.md
   description: 5-sample faceted UMAP with true plotmath superscript LN-/LN+ strip
     labels, saturated 8-celltype palette, crisp numeric axes & right legend
@@ -116,8 +116,8 @@ panels:
   - cell-proportion-composition
   script_path: code/panels/fig01/fig01_F.R
   input_tables:
-  - data_small/fig01_composition_sample.tsv
-  - data_small/fig01_composition_tissue.tsv
+  - data_small/fig01/fig01_composition_sample.tsv
+  - data_small/fig01/fig01_composition_tissue.tsv
   notes_file: notes/fig01_notes.md
   description: Left 5-sample horizontal stacked bars (original stacking order) + right
     3-tissue vertical stacked bars joined by translucent composition ribbons, single
@@ -137,8 +137,8 @@ panels:
   - differential-expression
   script_path: code/panels/fig01/fig01_G.R
   input_tables:
-  - data_small/fig01_roe.tsv
-  - data_small/fig01_scdist_summary.tsv
+  - data_small/fig01/fig01_roe.tsv
+  - data_small/fig01/fig01_scdist_summary.tsv
   notes_file: notes/fig01_notes.md
   description: Iron Law 7 pure-canvas ComplexHeatmap Ro/e with 0.0000pt centered top
     colorbar + row-aligned TOKEN_PAL_FIG1_CT8 celltype-colored scDist forest annotation
@@ -158,7 +158,7 @@ panels:
   - differential-expression
   script_path: code/panels/fig01/fig01_H.R
   input_tables:
-  - data_small/fig01_scdist_myeloid_genes.tsv
+  - data_small/fig01/fig01_scdist_myeloid_genes.tsv
   notes_file: notes/fig01_notes.md
   description: Iron Law 7 pure-canvas Myeloid scDist bidirectional condition difference
     horizontal bars (green Positive / steel-blue Negative), zero line, bidirectional
@@ -179,7 +179,7 @@ panels:
   - set-intersection-and-group-stats
   script_path: code/panels/fig01/fig01_I.R
   input_tables:
-  - data_small/sfig01_irgsea_ln_neg.rds
+  - data_small/fig01/sfig01_irgsea_ln_neg.rds
   notes_file: notes/fig01_notes.md
   description: Iron Law 7 pure-canvas Native irGSEA::irGSEA.upset on direction=='up'
     subset of sfig01_irgsea_ln_neg.rds (asserted n=69), unified TOKEN_PAL_FIG1_CT8
@@ -201,7 +201,7 @@ panels:
   - set-intersection-and-group-stats
   script_path: code/panels/fig01/fig01_J.R
   input_tables:
-  - data_small/sfig01_irgsea_ln_pos.rds
+  - data_small/fig01/sfig01_irgsea_ln_pos.rds
   notes_file: notes/fig01_notes.md
   description: Iron Law 7 pure-canvas Native irGSEA::irGSEA.upset on direction=='up'
     subset of sfig01_irgsea_ln_pos.rds (asserted n=45), unified TOKEN_PAL_FIG1_CT8
@@ -221,9 +221,9 @@ panels:
   - molecular-subtyping-clustering
   script_path: code/panels/fig02/fig02_A.R
   input_tables:
-  - data_small/fig02_mp_composition.tsv
-  - data_small/fig02_mp_genes.tsv
-  - data_small/fig02_mp_similarity.tsv
+  - data_small/fig02/fig02_mp_composition.tsv
+  - data_small/fig02/fig02_mp_genes.tsv
+  - data_small/fig02/fig02_mp_similarity.tsv
   notes_file: notes/fig02_notes.md
   description: Iron Law 7 pure-canvas ComplexHeatmap 117-program 8/8 bijective Step
     03 split heatmap (MP8=P02x16, MP6=P03x8, 0.8mm white gaps, diagonal frames) +
@@ -244,7 +244,7 @@ panels:
   - dimensionality-reduction
   script_path: code/panels/fig02/fig02_B.R
   input_tables:
-  - data_small/fig02_mp_umap.tsv
+  - data_small/fig02/fig02_mp_umap.tsv
   notes_file: notes/fig02_notes.md
   description: Epithelial MP-UMAP by tissue_group with native tidydr::theme_dr corner
     L-axes, dashed ellipse around MP8/LN+ niche, crisp bottom-left legend
@@ -263,8 +263,8 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig02/fig02_C.R
   input_tables:
-  - data_small/fig02_mp_ucell_scores.tsv
-  - data_small/fig02_mp_umap.tsv
+  - data_small/fig02/fig02_mp_ucell_scores.tsv
+  - data_small/fig02/fig02_mp_umap.tsv
   notes_file: notes/fig02_notes.md
   description: Epithelial MP-UMAP colored by continuous MP8 UCell score with native
     tidydr::theme_dr corner L-axes, dashed ellipse, crisp framed colorbar
@@ -283,7 +283,7 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig02/fig02_D.R
   input_tables:
-  - data_small/fig02_mp_ucell_scores.tsv
+  - data_small/fig02/fig02_mp_ucell_scores.tsv
   - data_small/step04_epi_annotated.rds
   notes_file: notes/fig02_notes.md
   description: Iron Law 7 pure-canvas Native Seurat::VlnPlot(pt.size=0) borderless
@@ -303,7 +303,7 @@ panels:
   - gene-set-enrichment
   script_path: code/panels/fig02/fig02_E.R
   input_tables:
-  - data_small/fig02_mp8_enrichment.tsv
+  - data_small/fig02/fig02_mp8_enrichment.tsv
   notes_file: notes/fig02_notes.md
   description: 'Dual-x-axis MP8 Hallmark enrichment: bottom -log10(pvalue) sky-blue
     bars + top Rich Factor navy polyline & dots, crisp black border'
@@ -322,7 +322,7 @@ panels:
   - cell-type-annotation
   script_path: code/panels/fig02/fig02_F.R
   input_tables:
-  - data_small/fig02_tsne_cells.tsv
+  - data_small/fig02/fig02_tsne_cells.tsv
   notes_file: notes/fig02_notes.md
   description: Epithelial cluster t-SNE with lush point density, native tidydr L-axes,
     pure circular colored badges (1:1 with right circular legend) + true superscript
@@ -341,8 +341,8 @@ panels:
   - genomic-epigenomic-landscape
   script_path: code/panels/fig02/fig02_G.R
   input_tables:
-  - data_small/fig02_infercnv_col_chr.tsv
-  - data_small/fig02_infercnv_matrix.tsv
+  - data_small/fig02/fig02_infercnv_col_chr.tsv
+  - data_small/fig02/fig02_infercnv_matrix.tsv
   notes_file: notes/fig02_notes.md
   description: Iron Law 7 pure-canvas infercnvpy full-chromosome ComplexHeatmap with
     clean 'Inferred CNV' & 'Genomic Region (Chromosome)' titles (q98.5 saturation
@@ -364,7 +364,7 @@ panels:
   - genomic-epigenomic-landscape
   script_path: code/panels/fig02/fig02_H.R
   input_tables:
-  - data_small/fig02_tsne_cells.tsv
+  - data_small/fig02/fig02_tsne_cells.tsv
   notes_file: notes/fig02_notes.md
   description: Iron Law 7 pure-canvas stacked nTFCs (AddModuleScore) & MP8 (UCell)
     t-SNE with clean algorithm-labeled numeric colorbars + 4 external C01/C02/C05/C08
@@ -384,7 +384,7 @@ panels:
   - cell-proportion-composition
   script_path: code/panels/fig02/fig02_I.R
   input_tables:
-  - data_small/fig02_epi_roe.tsv
+  - data_small/fig02/fig02_epi_roe.tsv
   notes_file: notes/fig02_notes.md
   description: Iron Law 7 pure-canvas ComplexHeatmap 6-epithelial-subtype Ro/e with
     0.0000pt centered top colorbar, left+bottom ticks, true superscript +, ocean-blue
@@ -405,7 +405,7 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig02/fig02_J.R
   input_tables:
-  - data_small/fig02_cytotrace2.tsv
+  - data_small/fig02/fig02_cytotrace2.tsv
   - data_small/step04_epi_annotated.rds
   notes_file: notes/fig02_notes.md
   description: Native Seurat::VlnPlot(pt.size=0) borderless violins + black dot-whisker
@@ -426,7 +426,7 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig02/fig02_K.R
   input_tables:
-  - data_small/fig02_cancersea_stemness.tsv
+  - data_small/fig02/fig02_cancersea_stemness.tsv
   - data_small/step04_epi_annotated.rds
   notes_file: notes/fig02_notes.md
   description: Native Seurat::VlnPlot(pt.size=0) borderless violins + black dot-whisker
@@ -447,7 +447,7 @@ panels:
   - trajectory-inference
   script_path: code/panels/fig02/fig02_L.R
   input_tables:
-  - data_small/fig02_monocle2_epi_cds.rds
+  - data_small/fig02/fig02_monocle2_epi_cds.rds
   notes_file: notes/fig02_notes.md
   description: Iron Law 7 pure-canvas native monocle::plot_cell_trajectory with tidydr
     open short L-axes + bottom native ggridges ridges (zero grey caption -> runs/fig02_notes.md)
@@ -467,7 +467,7 @@ panels:
   - trajectory-inference
   script_path: code/panels/fig02/fig02_M.R
   input_tables:
-  - data_small/fig02_monocle2_epi_cds.rds
+  - data_small/fig02/fig02_monocle2_epi_cds.rds
   notes_file: notes/fig02_notes.md
   description: Iron Law 7 pure-canvas 2x2 native monocle::plot_cell_trajectory on
     fig02_monocle2_epi_cds.rds (zero grey caption -> runs/fig02_notes.md)
@@ -487,7 +487,7 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig02/fig02_N.R
   input_tables:
-  - data_small/fig02_irgsea_cancersea.rds
+  - data_small/fig02/fig02_irgsea_cancersea.rds
   notes_file: notes/fig02_notes.md
   description: Native irGSEA::irGSEA.bubble on fig02_irgsea_cancersea.rds with exact
     56/74/10 vector-level distinction ('x' untested vs teal non-sig vs coral sig)
@@ -508,7 +508,7 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig02/fig02_O.R
   input_tables:
-  - data_small/fig02_metastasis_aucell.tsv
+  - data_small/fig02/fig02_metastasis_aucell.tsv
   notes_file: notes/fig02_notes.md
   description: AUCell's Distribution (CancerSEA_Metastasis) 5 discrete per-subtype
     vertical 1D KDE columns (geom_tile, zero horizontal interpolation) + quantile/mean
@@ -529,7 +529,7 @@ panels:
   - cell-type-annotation
   script_path: code/panels/fig03/fig03_A.R
   input_tables:
-  - data_small/fig03_tsne_cells.tsv
+  - data_small/fig03/fig03_tsne_cells.tsv
   notes_file: notes/fig03_notes.md
   description: tidydr corner L-axes, saturated 11-subtype palette, bold superscript
     labels, dashed TAM ellipse
@@ -547,7 +547,7 @@ panels:
   - cell-type-annotation
   script_path: code/panels/fig03/fig03_B.R
   input_tables:
-  - data_small/fig03_dotplot_markers.tsv
+  - data_small/fig03/fig03_dotplot_markers.tsv
   - data_small/step05_myeloid_annotated.rds
   notes_file: notes/fig03_notes.md
   description: Native Seurat::DotPlot(features=named_list) 11 white-gap framed sub-boxes,
@@ -568,7 +568,7 @@ panels:
   - cell-clustering
   script_path: code/panels/fig03/fig03_C.R
   input_tables:
-  - data_small/fig03_subtype_corr.tsv
+  - data_small/fig03/fig03_subtype_corr.tsv
   notes_file: notes/fig03_notes.md
   description: ComplexHeatmap Spearman corr, charcoal inner grid + thick black diagonal
     cluster highlight frames, * stars, bold-framed colorbar, true superscript labels
@@ -588,7 +588,7 @@ panels:
   - cell-proportion-composition
   script_path: code/panels/fig03/fig03_D.R
   input_tables:
-  - data_small/fig03_myeloid_roe.tsv
+  - data_small/fig03/fig03_myeloid_roe.tsv
   notes_file: notes/fig03_notes.md
   description: 'Owner e371 + e422 aligned: outer #111 1.8 / inner #3D3D3D 0.75, top
     R o/e colorbar centered over heatmap body, 9-stop Ro/e=1.0 ramp uncapped 3.21,
@@ -609,7 +609,7 @@ panels:
   - differential-expression
   script_path: code/panels/fig03/fig03_E.R
   input_tables:
-  - data_small/fig03_myeloid_scdist.tsv
+  - data_small/fig03/fig03_myeloid_scdist.tsv
   notes_file: notes/fig03_notes.md
   description: 'Iron Law 7 pure-canvas scDist perturbation distance: dark-grey horizontal
     guides, large saturated shape=21 outlined dots + crisp CI bars, crimson bold SPP1+TAM,
@@ -629,7 +629,7 @@ panels:
   - differential-expression
   script_path: code/panels/fig03/fig03_F.R
   input_tables:
-  - data_small/fig03_libra_ln_deg.tsv
+  - data_small/fig03/fig03_libra_ln_deg.tsv
   notes_file: notes/fig03_notes.md
   description: 'Iron Law 7 pure-canvas Libra DEG delta_pct vs logFC: saturated red/steel/grey
     points, dashed crosshairs, crisp white-fill black-bordered geom_label_repel boxes,
@@ -651,8 +651,8 @@ panels:
   - cell-proportion-composition
   script_path: code/panels/fig03/fig03_G.R
   input_tables:
-  - data_small/fig03_macro_heatmap_summary.tsv
-  - data_small/fig03_macro_m1_m2_hypoxia.tsv
+  - data_small/fig03/fig03_macro_heatmap_summary.tsv
+  - data_small/fig03/fig03_macro_m1_m2_hypoxia.tsv
   notes_file: notes/fig03_notes.md
   description: Dual-scale M1/M2 + CancerSEA white-gap heatmaps + black outer frame
     + Tissue/Sample/Count white-bordered stacked bars + native keys + true superscript
@@ -673,7 +673,7 @@ panels:
   - trajectory-inference
   script_path: code/panels/fig03/fig03_H.R
   input_tables:
-  - data_small/fig03_monocle2_macro_cds.rds
+  - data_small/fig03/fig03_monocle2_macro_cds.rds
   notes_file: notes/fig03_notes.md
   description: Native monocle::plot_cell_trajectory on fig03_monocle2_macro_cds.rds
     (Pseudotime top, subtype bottom) with real DDRTree backbone & numbered black branch
@@ -693,7 +693,7 @@ panels:
   - trajectory-inference
   script_path: code/panels/fig03/fig03_I.R
   input_tables:
-  - data_small/fig03_macro_m1_m2_hypoxia.tsv
+  - data_small/fig03/fig03_macro_m1_m2_hypoxia.tsv
   notes_file: notes/fig03_notes.md
   description: Iron Law 7 pure-canvas dual-facet M1 vs M2 polarization LOESS scatter
     (Tissue left, Subtype right), y=x dashed diagonal, crisp black frames, pure-black
@@ -712,7 +712,7 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig03/fig03_J.R
   input_tables:
-  - data_small/fig03_macro_m1_m2_hypoxia.tsv
+  - data_small/fig03/fig03_macro_m1_m2_hypoxia.tsv
   - data_small/step05_myeloid_annotated.rds
   notes_file: notes/fig03_notes.md
   description: Iron Law 7 pure-canvas Native Seurat::VlnPlot(pt.size=0) borderless
@@ -732,7 +732,7 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig03/fig03_K.R
   input_tables:
-  - data_small/fig03_macro_m1_m2_hypoxia.tsv
+  - data_small/fig03/fig03_macro_m1_m2_hypoxia.tsv
   - data_small/step05_myeloid_annotated.rds
   notes_file: notes/fig03_notes.md
   description: Iron Law 7 pure-canvas Native Seurat::VlnPlot(pt.size=0) borderless
@@ -752,7 +752,7 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig03/fig03_L.R
   input_tables:
-  - data_small/fig03_macro_m1_m2_hypoxia.tsv
+  - data_small/fig03/fig03_macro_m1_m2_hypoxia.tsv
   notes_file: notes/fig03_notes.md
   description: Iron Law 7 pure-canvas seamless split half-violin (royal blue LN- left,
     light grass green LN+ right, colour=NA) + paired black dot-whisker pointranges,
@@ -773,7 +773,7 @@ panels:
   - differential-expression
   script_path: code/panels/fig03/fig03_M.R
   input_tables:
-  - data_small/fig03_spp1_deg_rank.tsv
+  - data_small/fig03/fig03_spp1_deg_rank.tsv
   notes_file: notes/fig03_notes.md
   description: Silver-grey to teal to deep-navy continuous dense dot ribbon, theme_bw
     light grey gridlines, upright gene callouts with straight black leaders, boxed
@@ -793,7 +793,7 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig03/fig03_N.R
   input_tables:
-  - data_small/fig03_immune_functions.tsv
+  - data_small/fig03/fig03_immune_functions.tsv
   notes_file: notes/fig03_notes.md
   description: Open classic axes + subtle grey hgrid + hairline vsep (no box frame,
     no zebra), outlier.shape=NA, exact 4-color order with bold black median bars,
@@ -814,9 +814,9 @@ panels:
   - gene-set-enrichment
   script_path: code/panels/fig03/fig03_O.R
   input_tables:
-  - data_small/fig03_spp1_deg_rank.tsv
-  - data_small/fig03_spp1_gsea_curves.tsv
-  - data_small/fig03_spp1_gsea_hallmark.tsv
+  - data_small/fig03/fig03_spp1_deg_rank.tsv
+  - data_small/fig03/fig03_spp1_gsea_curves.tsv
+  - data_small/fig03/fig03_spp1_gsea_hallmark.tsv
   notes_file: notes/fig03_notes.md
   description: Native GseaVis::gseaNb 2x2 Hallmark GSEA plots with crimson curve,
     zero line, fused barcode + red-blue rank strip, exact original title case & compact
@@ -837,8 +837,8 @@ panels:
   - cell-cell-communication
   script_path: code/panels/fig04/fig04_A.R
   input_tables:
-  - data_small/fig04_cellchat_list.rds
-  - data_small/fig04_cellchat_net_counts.tsv
+  - data_small/fig04/fig04_cellchat_list.rds
+  - data_small/fig04/fig04_cellchat_net_counts.tsv
   notes_file: notes/fig04_notes.md
   description: Native CellChat::netVisual_circle dual 3-node tumor<->TAM comparison
     networks (LN- 48/45/25/15 vs LN+ 20/14/6/3) with zero self-loops and zero label
@@ -859,8 +859,8 @@ panels:
   - cell-cell-communication
   script_path: code/panels/fig04/fig04_B.R
   input_tables:
-  - data_small/fig04_cellchat_list.rds
-  - data_small/fig04_cellchat_net_weights.tsv
+  - data_small/fig04/fig04_cellchat_list.rds
+  - data_small/fig04/fig04_cellchat_net_weights.tsv
   notes_file: notes/fig04_notes.md
   description: Iron Law 7 pure-canvas Native CellChat::netVisual_circle LN+ TAM-hub
     weight network in ORIG orientation with true superscript title (zero grey footnote
@@ -879,8 +879,8 @@ panels:
   - cell-cell-communication
   script_path: code/panels/fig04/fig04_C.R
   input_tables:
-  - data_small/fig04_cellchat_lr_tm4sf1_to_spp1.tsv
-  - data_small/fig04_cellchat_merged.rds
+  - data_small/fig04/fig04_cellchat_lr_tm4sf1_to_spp1.tsv
+  - data_small/fig04/fig04_cellchat_merged.rds
   notes_file: notes/fig04_notes.md
   description: Native CellChat::netVisual_bubble(comparison=c(1,2), line.on=FALSE)
     flipped horizontal with ORIG sequential green-teal-navy ramp & real numeric colorbar
@@ -901,8 +901,8 @@ panels:
   - cell-cell-communication
   script_path: code/panels/fig04/fig04_D.R
   input_tables:
-  - data_small/fig04_cellchat_lr_spp1_to_tm4sf1.tsv
-  - data_small/fig04_cellchat_merged.rds
+  - data_small/fig04/fig04_cellchat_lr_spp1_to_tm4sf1.tsv
+  - data_small/fig04/fig04_cellchat_merged.rds
   notes_file: notes/fig04_notes.md
   description: Native CellChat::netVisual_bubble(comparison=c(1,2), line.on=FALSE)
     flipped horizontal with ORIG diverging blue-white-red ramp, real numeric ticks
@@ -923,8 +923,8 @@ panels:
   - dimensionality-reduction
   script_path: code/panels/fig04/fig04_E.R
   input_tables:
-  - data_small/fig04_spatial_spots.tsv
-  - data_small/fig04_spatial_umap.tsv
+  - data_small/fig04/fig04_spatial_spots.tsv
+  - data_small/fig04/fig04_spatial_umap.tsv
   notes_file: notes/fig04_notes.md
   description: 16-cluster Visium spot UMAP (borderless theme_void) with focal stat_density_2d
     dashed contours on enriched TAM/Malig clusters & compact right 2-col legend
@@ -944,7 +944,7 @@ panels:
   - dimensionality-reduction
   script_path: code/panels/fig04/fig04_F.R
   input_tables:
-  - data_small/fig04_spatial_umap.tsv
+  - data_small/fig04/fig04_spatial_umap.tsv
   notes_file: notes/fig04_notes.md
   description: Visium spot UMAP colored by PTC(LN-) charcoal black vs PTC(LN+) olive-yellow
     with native tidydr::theme_dr corner L-axes
@@ -962,7 +962,7 @@ panels:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/fig04/fig04_G.R
   input_tables:
-  - data_small/fig04_spatial_spots.tsv
+  - data_small/fig04/fig04_spatial_spots.tsv
   notes_file: notes/fig04_notes.md
   description: 2x4 Visium H&E spatial sections (row 1 clusters, row 2 SPP1+TAM/TM4SF1+Malig/Same-spot
     Co-enriched) with crisp black frames & LN-/LN+ headers
@@ -981,7 +981,7 @@ panels:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/fig04/fig04_H.R
   input_tables:
-  - data_small/fig04_spatial_pathways.tsv
+  - data_small/fig04/fig04_spatial_pathways.tsv
   notes_file: notes/fig04_notes.md
   description: Iron Law 7 pure-canvas 3x4 pure-black high-contrast inferno spatial
     pathway heatmaps (Hypoxia, Stem Cell Markers, TNFα/NF-κB) with white dashed ellipse
@@ -1000,10 +1000,10 @@ panels:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/fig04/fig04_I.R
   input_tables:
-  - data_small/fig04_phenoptr_nn_reconciliation.tsv
-  - data_small/fig04_spatial_coenrichment_summary.tsv
-  - data_small/fig04_spatial_nn_distances.tsv
-  - data_small/fig04_spatial_nn_overlap.tsv
+  - data_small/fig04/fig04_phenoptr_nn_reconciliation.tsv
+  - data_small/fig04/fig04_spatial_coenrichment_summary.tsv
+  - data_small/fig04/fig04_spatial_nn_distances.tsv
+  - data_small/fig04/fig04_spatial_nn_overlap.tsv
   notes_file: notes/fig04_notes.md
   description: 2-row open-axis spatial NN distance KDE reproducing exact Step 07 common-BW
     unit-area overlap (0.987/0.986) with phenoptr cross-spot & same-spot co-enrichment
@@ -1023,8 +1023,8 @@ panels:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/fig04/fig04_J.R
   input_tables:
-  - data_small/fig04_spatial_nn_pairs_ptc4.tsv
-  - data_small/fig04_spatial_spots.tsv
+  - data_small/fig04/fig04_spatial_nn_pairs_ptc4.tsv
+  - data_small/fig04/fig04_spatial_spots.tsv
   notes_file: notes/fig04_notes.md
   description: 2 stacked zoomed PTC_4 H&E proximity insets with bright yellow/black
     Visium spots, white cross-spot NN arrows & Spot X/Y Position (Visium 55 um) L-bracket
@@ -1042,7 +1042,7 @@ panels:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/fig04/fig04_K.R
   input_tables:
-  - data_small/fig04_spagene_spp1_cd44_ptc4.tsv
+  - data_small/fig04/fig04_spagene_spp1_cd44_ptc4.tsv
   notes_file: notes/fig04_notes.md
   description: Iron Law 7 pure-canvas SpaGene SPP1-CD44 map on pure black canvas with
     medium-grey tissue & scarlet-crimson hotspots + left colorbar (>=4.75; zero grey
@@ -1064,8 +1064,8 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig05/fig05_A.R
   input_tables:
-  - data_small/fig05_group_stats_fdr.tsv
-  - data_small/fig05_tcga_gtex_abundance.tsv
+  - data_small/fig05/fig05_group_stats_fdr.tsv
+  - data_small/fig05/fig05_tcga_gtex_abundance.tsv
   notes_file: notes/fig05_notes.md
   description: Iron Law 7 pure-canvas ggbeeswarm 4-group TCGA+GTEx SPP1+TAM abundance
     with 2.0x optical typography, heavy median/IQR & runs/fig05_notes.md companion
@@ -1086,8 +1086,8 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig05/fig05_B.R
   input_tables:
-  - data_small/fig05_group_stats_fdr.tsv
-  - data_small/fig05_tcga_gtex_abundance.tsv
+  - data_small/fig05/fig05_group_stats_fdr.tsv
+  - data_small/fig05/fig05_tcga_gtex_abundance.tsv
   notes_file: notes/fig05_notes.md
   description: Iron Law 7 pure-canvas ggbeeswarm 4-group TCGA+GTEx TM4SF1+Malig abundance
     with 2.0x optical typography, heavy median/IQR & runs/fig05_notes.md companion
@@ -1106,8 +1106,8 @@ panels:
   - immune-infiltration-tme
   script_path: code/panels/fig05/fig05_C.R
   input_tables:
-  - data_small/fig05_group_stats_fdr.tsv
-  - data_small/fig05_tcga_gtex_abundance.tsv
+  - data_small/fig05/fig05_group_stats_fdr.tsv
+  - data_small/fig05/fig05_tcga_gtex_abundance.tsv
   notes_file: notes/fig05_notes.md
   description: Iron Law 7 pure-canvas TCGA+GTEx Spearman scatter (N=1,167) with 2.0x
     optical typography, 0 dot-text intersections & compact bottom-right legend
@@ -1128,8 +1128,8 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig05/fig05_D.R
   input_tables:
-  - data_small/fig05_group_stats_fdr.tsv
-  - data_small/fig05_meta_ptc_abundance.tsv
+  - data_small/fig05/fig05_group_stats_fdr.tsv
+  - data_small/fig05/fig05_meta_ptc_abundance.tsv
   notes_file: notes/fig05_notes.md
   description: 'Iron Law 7 pure-canvas ggbeeswarm 3-group Meta-PTC SPP1+TAM abundance
     (n=183, ORIG #5E7177/#E5A76D/#37B5DE palette) with 2.0x optical typography & runs/fig05_notes.md
@@ -1150,8 +1150,8 @@ panels:
   - gene-set-scoring
   script_path: code/panels/fig05/fig05_E.R
   input_tables:
-  - data_small/fig05_group_stats_fdr.tsv
-  - data_small/fig05_meta_ptc_abundance.tsv
+  - data_small/fig05/fig05_group_stats_fdr.tsv
+  - data_small/fig05/fig05_meta_ptc_abundance.tsv
   notes_file: notes/fig05_notes.md
   description: 'Iron Law 7 pure-canvas ggbeeswarm 3-group Meta-PTC TM4SF1+Malig abundance
     (n=183, ORIG #5E7177/#E5A76D/#37B5DE palette) with 2.0x optical typography & runs/fig05_notes.md
@@ -1171,8 +1171,8 @@ panels:
   - immune-infiltration-tme
   script_path: code/panels/fig05/fig05_F.R
   input_tables:
-  - data_small/fig05_group_stats_fdr.tsv
-  - data_small/fig05_meta_ptc_abundance.tsv
+  - data_small/fig05/fig05_group_stats_fdr.tsv
+  - data_small/fig05/fig05_meta_ptc_abundance.tsv
   notes_file: notes/fig05_notes.md
   description: Iron Law 7 pure-canvas Meta-PTC Spearman scatter (N=331) with 2.0x
     optical typography, 0 dot-text intersections & runs/fig05_notes.md companion
@@ -1192,8 +1192,8 @@ panels:
   - survival-prognosis-analysis
   script_path: code/panels/fig05/fig05_G.R
   input_tables:
-  - data_small/fig05_km_stats_sensitivity.tsv
-  - data_small/fig05_survival_data.tsv
+  - data_small/fig05/fig05_km_stats_sensitivity.tsv
+  - data_small/fig05/fig05_survival_data.tsv
   notes_file: notes/fig05_notes.md
   description: Iron Law 7 pure-canvas native survminer::ggsurvplot pN0 | pN1 OS curves
     with 2.0x optical typography, zero grey text & runs/fig05_notes.md companion
@@ -1213,8 +1213,8 @@ panels:
   - survival-prognosis-analysis
   script_path: code/panels/fig05/fig05_H.R
   input_tables:
-  - data_small/fig05_km_stats_sensitivity.tsv
-  - data_small/fig05_survival_data.tsv
+  - data_small/fig05/fig05_km_stats_sensitivity.tsv
+  - data_small/fig05/fig05_survival_data.tsv
   notes_file: notes/fig05_notes.md
   description: Iron Law 7 pure-canvas native survminer::ggsurvplot pN0 | pN1 PFI curves
     with matched 10.4pt legends, ORIG slate/orange colors & 0 curve-text collision
@@ -1233,7 +1233,7 @@ panels:
   - survival-prognosis-analysis
   script_path: code/panels/fig05/fig05_I.R
   input_tables:
-  - data_small/fig05_logistic_or_forest.tsv
+  - data_small/fig05/fig05_logistic_or_forest.tsv
   notes_file: notes/fig05_notes.md
   description: Iron Law 7 pure-canvas 60-mo OS forest plot (62/38 tight proportion,
     14.2pt ORIG-matched ink height, bolditalic SPP1+TAM, crimson/blue dots & runs/fig05_notes.md
@@ -1253,7 +1253,7 @@ panels:
   - survival-prognosis-analysis
   script_path: code/panels/fig05/fig05_J.R
   input_tables:
-  - data_small/fig05_logistic_or_forest.tsv
+  - data_small/fig05/fig05_logistic_or_forest.tsv
   notes_file: notes/fig05_notes.md
   description: Iron Law 7 pure-canvas 60-mo PFI forest plot (62/38 tight proportion,
     14.2pt ORIG-matched ink height, orange/slate dots & runs/fig05_notes.md companion)
@@ -1479,7 +1479,7 @@ panels:
   - set-intersection-and-group-stats
   script_path: code/panels/fig07/fig07_A.R
   input_tables:
-  - data_small/fig07_feature_selection_upset.tsv
+  - data_small/fig07/fig07_feature_selection_upset.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas flat-2x2 aligned nested 3-circle funnel (422/382/175)
     + 12-algorithm UpSet with 0.000pt bar<->dot vertical alignment & zero tofu
@@ -1499,7 +1499,7 @@ panels:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_B.R
   input_tables:
-  - data_small/fig07_111_models_auc.tsv
+  - data_small/fig07/fig07_111_models_auc.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas native ComplexHeatmap 111x4 AUC matrix with
     10.2pt ORIG-matched row names & 0.000pt centered bottom AUC colorbar
@@ -1519,7 +1519,7 @@ panels:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_C.R
   input_tables:
-  - data_small/fig07_111_models_auc.tsv
+  - data_small/fig07/fig07_111_models_auc.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas framed Top-5 TCGA Testing ROC curves with 1.5x
     optical typography & colored bottom-right AUROC rows
@@ -1538,7 +1538,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_D.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas framed Top-5 TCGA Testing PR curves with 1.5x
     optical typography & colored bottom-left AUPRC rows
@@ -1557,7 +1560,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_E.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 full-canvas native rmda::plot_decision_curve(standardize=TRUE,
     ylim=c(-0.13,1.02)) + rmda:::Add_CostBenefit_Axis with 1.5x optical typography,
@@ -1577,7 +1583,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_F.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas 4-facet threshold trade-off curves with bold-italic
     strips & 1.5x optical typography
@@ -1596,7 +1605,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_G.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas framed Top-5 TCGA Testing calibration curves
     with 1.5x optical typography & boxed bottom-right legend
@@ -1615,7 +1627,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_H.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas open-axis hollow boxplot + jitter for TCGA Training
     Ridge with top black P-bracket & 1.5x optical typography
@@ -1634,7 +1649,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_I.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas native pROC (direction='<') TCGA Training Ridge
     ROC with 1.5x optical typography & 95% CI ribbon
@@ -1653,7 +1671,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_J.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas ultra-thick white-gap 2x2 CM (115/48/46/109)
     + enlarged black-framed 7-metric card for TCGA Training Ridge
@@ -1672,7 +1693,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_K.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas open-axis hollow boxplot + jitter for TCGA Testing
     Ridge with top black P-bracket & 1.5x optical typography
@@ -1689,7 +1713,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_L.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas native pROC (direction='<') TCGA Testing Ridge
     ROC with 1.5x optical typography & 95% CI ribbon
@@ -1707,7 +1734,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_M.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas ultra-thick white-gap 2x2 CM (50/23/19/45) +
     enlarged black-framed 7-metric card for TCGA Testing Ridge
@@ -1725,7 +1755,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_N.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas open-axis hollow boxplot + jitter for Meta-PTC
     Frozen Ridge with top black P-bracket & 1.5x optical typography
@@ -1743,7 +1776,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_O.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas native pROC (direction='<') Meta-PTC Frozen
     Ridge ROC with 1.5x optical typography & 95% CI ribbon
@@ -1761,7 +1797,10 @@ panels:
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_P.R
-  input_tables: []
+  input_tables:
+  - data_small/fig07/fig07_best_model_preds_cm.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
+  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas ultra-thick white-gap 2x2 CM (0/1/14/18) + enlarged
     black-framed 7-metric card for Meta-PTC Frozen Ridge (zero red footer)
@@ -1781,7 +1820,7 @@ panels:
   - dimensionality-reduction
   script_path: code/panels/sfig01/sfig01_A.R
   input_tables:
-  - data_small/fig01_umap_cells.tsv
+  - data_small/fig01/fig01_umap_cells.tsv
   notes_file: notes/sfig01_notes.md
   description: 25-cluster 28,963-cell UMAP with native tidydr::theme_dr corner L-axes,
     saturated 25-cluster palette, bold cluster numbers
@@ -1800,7 +1839,7 @@ panels:
   - set-intersection-and-group-stats
   script_path: code/panels/sfig01/sfig01_B.R
   input_tables:
-  - data_small/sfig01_irgsea_ant.rds
+  - data_small/fig01/sfig01_irgsea_ant.rds
   notes_file: notes/sfig01_notes.md
   description: Iron Law 7 pure-canvas native irGSEA::irGSEA.upset on ANT RRA strictly
     filtered to direction=='up' (68 cell-type x pathway records / 36 unique Hallmark
@@ -1820,7 +1859,7 @@ panels:
   - gene-set-scoring
   script_path: code/panels/sfig01/sfig01_C.R
   input_tables:
-  - data_small/sfig01_irgsea_ln_neg.rds
+  - data_small/fig01/sfig01_irgsea_ln_neg.rds
   notes_file: notes/sfig01_notes.md
   description: Native irGSEA::irGSEA.bubble on sfig01_irgsea_ln_neg.rds with left
     dendrogram, dual Cluster + Direction(down/up) top bars, red/blue RRA bubbles,
@@ -1841,7 +1880,7 @@ panels:
   - gene-set-scoring
   script_path: code/panels/sfig01/sfig01_D.R
   input_tables:
-  - data_small/sfig01_irgsea_ln_pos.rds
+  - data_small/fig01/sfig01_irgsea_ln_pos.rds
   notes_file: notes/sfig01_notes.md
   description: Iron Law 7 pure-canvas Native irGSEA::irGSEA.bubble on sfig01_irgsea_ln_pos.rds
     with left dendrogram, dual Cluster + Direction(down/up) top bars, full right legends
@@ -1861,7 +1900,8 @@ panels:
   methods:
   - molecular-subtyping-clustering
   script_path: code/panels/sfig02/sfig02_A.R
-  input_tables: []
+  input_tables:
+  - data_small/fig02/sfig02_nmp_sensitivity.tsv
   notes_file: notes/sfig02_notes.md
   description: Iron Law 7 pure-canvas slate-blue GeneNMF sample_coverage sensitivity
     boxplot across nMP=4..12
@@ -1880,7 +1920,8 @@ panels:
   methods:
   - molecular-subtyping-clustering
   script_path: code/panels/sfig02/sfig02_B.R
-  input_tables: []
+  input_tables:
+  - data_small/fig02/sfig02_nmp_sensitivity.tsv
   notes_file: notes/sfig02_notes.md
   description: Iron Law 7 pure-canvas warm-apricot GeneNMF silhouette sensitivity
     boxplot across nMP=4..12
@@ -1899,7 +1940,8 @@ panels:
   methods:
   - molecular-subtyping-clustering
   script_path: code/panels/sfig02/sfig02_C.R
-  input_tables: []
+  input_tables:
+  - data_small/fig02/sfig02_nmp_sensitivity.tsv
   notes_file: notes/sfig02_notes.md
   description: Iron Law 7 pure-canvas sky-cyan GeneNMF within-MP similarity sensitivity
     boxplot across nMP=4..12
@@ -1918,7 +1960,8 @@ panels:
   methods:
   - molecular-subtyping-clustering
   script_path: code/panels/sfig02/sfig02_D.R
-  input_tables: []
+  input_tables:
+  - data_small/fig02/sfig02_nmp_sensitivity.tsv
   notes_file: notes/sfig02_notes.md
   description: Iron Law 7 pure-canvas dusty-rose GeneNMF consensus-gene count sensitivity
     boxplot across nMP=4..12
@@ -1937,7 +1980,8 @@ panels:
   methods:
   - molecular-subtyping-clustering
   script_path: code/panels/sfig02/sfig02_E.R
-  input_tables: []
+  input_tables:
+  - data_small/fig02/sfig02_nmp_sensitivity.tsv
   notes_file: notes/sfig02_notes.md
   description: Iron Law 7 pure-canvas sage-green GeneNMF constituent NMF program count
     sensitivity boxplot across nMP=4..12
@@ -1958,8 +2002,8 @@ panels:
   - gene-set-scoring
   script_path: code/panels/sfig03/sfig03_A.R
   input_tables:
-  - data_small/fig02_mp_ucell_scores.tsv
-  - data_small/fig02_mp_umap.tsv
+  - data_small/fig02/fig02_mp_ucell_scores.tsv
+  - data_small/fig02/fig02_mp_umap.tsv
   notes_file: notes/sfig03_notes.md
   description: Iron Law 7 pure-canvas 2x4 dense epithelial MP1-MP7 UCell UMAP grid
     with untruncated colorbars & empty slot 8
@@ -1978,8 +2022,8 @@ panels:
   - gene-set-scoring
   script_path: code/panels/sfig03/sfig03_B.R
   input_tables:
-  - data_small/fig02_mp_ucell_scores.tsv
-  - data_small/fig02_mp_umap.tsv
+  - data_small/fig02/fig02_mp_ucell_scores.tsv
+  - data_small/fig02/fig02_mp_umap.tsv
   notes_file: notes/sfig03_notes.md
   description: Iron Law 7 pure-canvas 2x4 pure filled violin grid for MP1-MP7 with
     Unicode minus & zero internal boxes/grey notes
@@ -1997,7 +2041,7 @@ panels:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/sfig04/sfig04_A.R
   input_tables:
-  - data_small/sfig04_rctd_cluster_zscore.tsv
+  - data_small/fig04/sfig04_rctd_cluster_zscore.tsv
   notes_file: notes/sfig04_notes.md
   description: Iron Law 7 pure-canvas native ComplexHeatmap 16x11 RCTD Z-score matrix
     with 0.000pt centered 'Z-score' colorbar & red true-superscript highlights
@@ -2017,7 +2061,7 @@ panels:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/sfig04/sfig04_B.R
   input_tables:
-  - data_small/sfig04_rctd_spot_props.tsv
+  - data_small/fig04/sfig04_rctd_spot_props.tsv
   notes_file: notes/sfig04_notes.md
   description: Iron Law 7 pure-canvas 2-row stacked RCTD spot-proportion violins with
     true superscripts & percentage ticks
@@ -2035,7 +2079,7 @@ panels:
   - spatial-transcriptomics-microenvironment
   script_path: code/panels/sfig04/sfig04_C.R
   input_tables:
-  - data_small/sfig04_rctd_cluster_pie.tsv
+  - data_small/fig04/sfig04_rctd_cluster_pie.tsv
   notes_file: notes/sfig04_notes.md
   description: Iron Law 7 pure-canvas 4x4 RCTD cluster pie grid with clean Cluster
     0-15 titles, red wedge arrows & 2-row true-superscript legend
@@ -2053,7 +2097,7 @@ panels:
   - gene-set-scoring
   script_path: code/panels/sfig05/sfig05_A.R
   input_tables:
-  - data_small/sfig05_metastasis_5methods.tsv
+  - data_small/fig02/sfig05_metastasis_5methods.tsv
   notes_file: notes/sfig05_notes.md
   description: Iron Law 7 pure-canvas zero-gap 5-row stacked pure violins for CancerSEA_Metastasis
     matching Seurat VlnPlot stack aesthetic 1:1 with ORIG-matched 17.6pt method strips
@@ -2072,9 +2116,9 @@ panels:
   - gene-set-scoring
   script_path: code/panels/sfig06/sfig06_A.R
   input_tables:
-  - data_small/sfig06_pathway_fdr.tsv
-  - data_small/sfig06_substitution_counts.tsv
-  - data_small/sfig06_tcga_oncoplot_cancersea.tsv
+  - data_small/fig05/sfig06_pathway_fdr.tsv
+  - data_small/fig05/sfig06_substitution_counts.tsv
+  - data_small/fig05/sfig06_tcga_oncoplot_cancersea.tsv
   notes_file: notes/sfig06_notes.md
   description: Iron Law 7 pure-canvas native ComplexHeatmap::oncoPrint + Heatmap +
     HeatmapAnnotation complete 5-section TCGA-THCA multi-track panorama

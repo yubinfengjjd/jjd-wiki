@@ -11,7 +11,7 @@
       "script_path": "code/panels/fig01/fig01_B.R",
       "script_sha256": "5c409e1af0112ac55d3774b65e147984ba3d9c36b633126b1897bda4fc7f898c",
       "input_tables": [
-        "data_small/fig01_umap_cells.tsv"
+        "data_small/fig01/fig01_umap_cells.tsv"
       ],
       "notes_file": "notes/fig01_notes.md",
       "status": "verified",
@@ -37,7 +37,7 @@
       "script_path": "code/panels/fig01/fig01_D.R",
       "script_sha256": "fa9dcef80a458ae57ebdaa4bdec4b46b151a066656def7c742208f71842ca87a",
       "input_tables": [
-        "data_small/fig01_dotplot_markers.tsv",
+        "data_small/fig01/fig01_dotplot_markers.tsv",
         "data_small/step01_scrna_full_qc.rds"
       ],
       "notes_file": "notes/fig01_notes.md",
@@ -51,7 +51,7 @@
       "script_path": "code/panels/fig01/fig01_E.R",
       "script_sha256": "9cf634aa4f9b0efad34dc973b7b68254a9f2d5b0506072d294627b04c0b1d703",
       "input_tables": [
-        "data_small/fig01_umap_cells.tsv"
+        "data_small/fig01/fig01_umap_cells.tsv"
       ],
       "notes_file": "notes/fig01_notes.md",
       "status": "verified",
@@ -64,8 +64,8 @@
       "script_path": "code/panels/fig01/fig01_F.R",
       "script_sha256": "6ac4aff8a339270b92eb03d6a789cb16a8eb68169c8965671e9cc70a3a30002a",
       "input_tables": [
-        "data_small/fig01_composition_sample.tsv",
-        "data_small/fig01_composition_tissue.tsv"
+        "data_small/fig01/fig01_composition_sample.tsv",
+        "data_small/fig01/fig01_composition_tissue.tsv"
       ],
       "notes_file": "notes/fig01_notes.md",
       "status": "verified",
@@ -78,8 +78,8 @@
       "script_path": "code/panels/fig01/fig01_G.R",
       "script_sha256": "5f0f67197372beab3c910fc6f718845b9890b92818a62dfaef9d311f8352cefc",
       "input_tables": [
-        "data_small/fig01_roe.tsv",
-        "data_small/fig01_scdist_summary.tsv"
+        "data_small/fig01/fig01_roe.tsv",
+        "data_small/fig01/fig01_scdist_summary.tsv"
       ],
       "notes_file": "notes/fig01_notes.md",
       "status": "verified",
@@ -92,7 +92,7 @@
       "script_path": "code/panels/fig01/fig01_H.R",
       "script_sha256": "3614fd09c1c1a50b3d990543bd16ce6d169b721666dbe08437171266de608485",
       "input_tables": [
-        "data_small/fig01_scdist_myeloid_genes.tsv"
+        "data_small/fig01/fig01_scdist_myeloid_genes.tsv"
       ],
       "notes_file": "notes/fig01_notes.md",
       "status": "verified",
@@ -105,7 +105,7 @@
       "script_path": "code/panels/fig01/fig01_I.R",
       "script_sha256": "e34fd51b7355bdef193e56b2f947e665258836c97fdfa1f98249e7f60861a6c9",
       "input_tables": [
-        "data_small/sfig01_irgsea_ln_neg.rds"
+        "data_small/fig01/sfig01_irgsea_ln_neg.rds"
       ],
       "notes_file": "notes/fig01_notes.md",
       "status": "verified",
@@ -118,7 +118,7 @@
       "script_path": "code/panels/fig01/fig01_J.R",
       "script_sha256": "3d8ded69cadf8a8f49f928761ba6060062f2316fbca462cd7ce8757a9ddd9504",
       "input_tables": [
-        "data_small/sfig01_irgsea_ln_pos.rds"
+        "data_small/fig01/sfig01_irgsea_ln_pos.rds"
       ],
       "notes_file": "notes/fig01_notes.md",
       "status": "verified",
@@ -131,9 +131,9 @@
       "script_path": "code/panels/fig02/fig02_A.R",
       "script_sha256": "5292a7a21ecc6b7b8e68801b1fd66662eb674da5cea16fd8c0638a4a974f60c7",
       "input_tables": [
-        "data_small/fig02_mp_composition.tsv",
-        "data_small/fig02_mp_genes.tsv",
-        "data_small/fig02_mp_similarity.tsv"
+        "data_small/fig02/fig02_mp_composition.tsv",
+        "data_small/fig02/fig02_mp_genes.tsv",
+        "data_small/fig02/fig02_mp_similarity.tsv"
       ],
       "notes_file": "notes/fig02_notes.md",
       "status": "verified",
@@ -146,7 +146,7 @@
       "script_path": "code/panels/fig02/fig02_B.R",
       "script_sha256": "69b8e5b447d1b1e05432ac76a0a66ac4c860c45f8e3448c1a07929ca48ef1be9",
       "input_tables": [
-        "data_small/fig02_mp_umap.tsv"
+        "data_small/fig02/fig02_mp_umap.tsv"
       ],
       "notes_file": "notes/fig02_notes.md",
       "status": "verified",
@@ -159,8 +159,8 @@
       "script_path": "code/panels/fig02/fig02_C.R",
       "script_sha256": "c9471fe7519b86ad83c2d4bd31d4cf63034782ff9fa12079b53e1e6dc869f239",
       "input_tables": [
-        "data_small/fig02_mp_ucell_scores.tsv",
-        "data_small/fig02_mp_umap.tsv"
+        "data_small/fig02/fig02_mp_ucell_scores.tsv",
+        "data_small/fig02/fig02_mp_umap.tsv"
       ],
       "notes_file": "notes/fig02_notes.md",
       "status": "verified",
@@ -173,7 +173,7 @@
       "script_path": "code/panels/fig02/fig02_D.R",
       "script_sha256": "2ae39fdabbbb0f74939d8f1dfed68fb9e8ee1b2c241c1f14d34e4f2baf731487",
       "input_tables": [
-        "data_small/fig02_mp_ucell_scores.tsv",
+        "data_small/fig02/fig02_mp_ucell_scores.tsv",
         "data_small/step04_epi_annotated.rds"
       ],
       "notes_file": "notes/fig02_notes.md",
@@ -187,7 +187,7 @@
       "script_path": "code/panels/fig02/fig02_E.R",
       "script_sha256": "0694f195995728aad321ba613087c1553478383f5df95eac32ee465cca723b6c",
       "input_tables": [
-        "data_small/fig02_mp8_enrichment.tsv"
+        "data_small/fig02/fig02_mp8_enrichment.tsv"
       ],
       "notes_file": "notes/fig02_notes.md",
       "status": "verified",
@@ -200,7 +200,7 @@
       "script_path": "code/panels/fig02/fig02_F.R",
       "script_sha256": "a60e30d41fc8abc2ee8e996cc8df459d69810c43559b487d5c0fb29aa2703fb6",
       "input_tables": [
-        "data_small/fig02_tsne_cells.tsv"
+        "data_small/fig02/fig02_tsne_cells.tsv"
       ],
       "notes_file": "notes/fig02_notes.md",
       "status": "verified",
@@ -213,8 +213,8 @@
       "script_path": "code/panels/fig02/fig02_G.R",
       "script_sha256": "0847aa02764f0cb7662cac1ce8e1cf62dc051faadff7bf120a7f4963879181de",
       "input_tables": [
-        "data_small/fig02_infercnv_col_chr.tsv",
-        "data_small/fig02_infercnv_matrix.tsv"
+        "data_small/fig02/fig02_infercnv_col_chr.tsv",
+        "data_small/fig02/fig02_infercnv_matrix.tsv"
       ],
       "notes_file": "notes/fig02_notes.md",
       "status": "verified",
@@ -227,7 +227,7 @@
       "script_path": "code/panels/fig02/fig02_H.R",
       "script_sha256": "e1287e5d5d1b6453b2c9237676782599ecd9517f2a4805633452d39333ced42d",
       "input_tables": [
-        "data_small/fig02_tsne_cells.tsv"
+        "data_small/fig02/fig02_tsne_cells.tsv"
       ],
       "notes_file": "notes/fig02_notes.md",
       "status": "verified",
@@ -240,7 +240,7 @@
       "script_path": "code/panels/fig02/fig02_I.R",
       "script_sha256": "a50be284d1a7b3b4ec0d1dfdad2ab4744856be7c9b8b3e31d1fae724543b43b9",
       "input_tables": [
-        "data_small/fig02_epi_roe.tsv"
+        "data_small/fig02/fig02_epi_roe.tsv"
       ],
       "notes_file": "notes/fig02_notes.md",
       "status": "verified",
@@ -253,7 +253,7 @@
       "script_path": "code/panels/fig02/fig02_J.R",
       "script_sha256": "e3e3c5f5a5167662f036dd61676f47a26b31597246df380358f963b87ad3228e",
       "input_tables": [
-        "data_small/fig02_cytotrace2.tsv",
+        "data_small/fig02/fig02_cytotrace2.tsv",
         "data_small/step04_epi_annotated.rds"
       ],
       "notes_file": "notes/fig02_notes.md",
@@ -267,7 +267,7 @@
       "script_path": "code/panels/fig02/fig02_K.R",
       "script_sha256": "2b031a05b2c39989652e757de91032b6cdd46c8abbe188628e41dc0177c7750d",
       "input_tables": [
-        "data_small/fig02_cancersea_stemness.tsv",
+        "data_small/fig02/fig02_cancersea_stemness.tsv",
         "data_small/step04_epi_annotated.rds"
       ],
       "notes_file": "notes/fig02_notes.md",
@@ -281,7 +281,7 @@
       "script_path": "code/panels/fig02/fig02_L.R",
       "script_sha256": "4ac76d825ced86c104b74f764fb55235dd1fedbe4a54794a11b2bf7e4e16d290",
       "input_tables": [
-        "data_small/fig02_monocle2_epi_cds.rds"
+        "data_small/fig02/fig02_monocle2_epi_cds.rds"
       ],
       "notes_file": "notes/fig02_notes.md",
       "status": "verified",
@@ -294,7 +294,7 @@
       "script_path": "code/panels/fig02/fig02_M.R",
       "script_sha256": "20cf0bc9e2e3968056543fb15673513ffa248b9c3a644172f9f9b538af22e78c",
       "input_tables": [
-        "data_small/fig02_monocle2_epi_cds.rds"
+        "data_small/fig02/fig02_monocle2_epi_cds.rds"
       ],
       "notes_file": "notes/fig02_notes.md",
       "status": "verified",
@@ -307,7 +307,7 @@
       "script_path": "code/panels/fig02/fig02_N.R",
       "script_sha256": "9e4f8497ec80113f0a5bbcd308b2d9a73d9b702c9d5de54b1c833b33832c10a5",
       "input_tables": [
-        "data_small/fig02_irgsea_cancersea.rds"
+        "data_small/fig02/fig02_irgsea_cancersea.rds"
       ],
       "notes_file": "notes/fig02_notes.md",
       "status": "verified",
@@ -320,7 +320,7 @@
       "script_path": "code/panels/fig02/fig02_O.R",
       "script_sha256": "e4badce05a1cdd05a8e1841eb871bc999744a68d82642a0e7e4b3caa08b58199",
       "input_tables": [
-        "data_small/fig02_metastasis_aucell.tsv"
+        "data_small/fig02/fig02_metastasis_aucell.tsv"
       ],
       "notes_file": "notes/fig02_notes.md",
       "status": "verified",
@@ -333,7 +333,7 @@
       "script_path": "code/panels/fig03/fig03_A.R",
       "script_sha256": "52d157919b4b73acfdce6eaffe2ce392a82a7f09aee8ec7e9c67243b6c94c52d",
       "input_tables": [
-        "data_small/fig03_tsne_cells.tsv"
+        "data_small/fig03/fig03_tsne_cells.tsv"
       ],
       "notes_file": "notes/fig03_notes.md",
       "status": "verified",
@@ -346,7 +346,7 @@
       "script_path": "code/panels/fig03/fig03_B.R",
       "script_sha256": "8e7c7606d081c9475dedc0513fc507e5e78d0b57a6f1b377ba598e50848e93ae",
       "input_tables": [
-        "data_small/fig03_dotplot_markers.tsv",
+        "data_small/fig03/fig03_dotplot_markers.tsv",
         "data_small/step05_myeloid_annotated.rds"
       ],
       "notes_file": "notes/fig03_notes.md",
@@ -360,7 +360,7 @@
       "script_path": "code/panels/fig03/fig03_C.R",
       "script_sha256": "08f89e4bbd6671f24525344b1ac5b28dcbc9d7ba85bd87d7bb63c4a019402355",
       "input_tables": [
-        "data_small/fig03_subtype_corr.tsv"
+        "data_small/fig03/fig03_subtype_corr.tsv"
       ],
       "notes_file": "notes/fig03_notes.md",
       "status": "verified",
@@ -373,7 +373,7 @@
       "script_path": "code/panels/fig03/fig03_D.R",
       "script_sha256": "446319e3dcc0c97f8f79aece03d2d48978d4c507d1b2d2e704c2e552e4491ce9",
       "input_tables": [
-        "data_small/fig03_myeloid_roe.tsv"
+        "data_small/fig03/fig03_myeloid_roe.tsv"
       ],
       "notes_file": "notes/fig03_notes.md",
       "status": "verified",
@@ -386,7 +386,7 @@
       "script_path": "code/panels/fig03/fig03_E.R",
       "script_sha256": "3ea66ee5ae9aafa15fdab3c368f9167d326b5d4e1c687b3a1901660c385baa7b",
       "input_tables": [
-        "data_small/fig03_myeloid_scdist.tsv"
+        "data_small/fig03/fig03_myeloid_scdist.tsv"
       ],
       "notes_file": "notes/fig03_notes.md",
       "status": "verified",
@@ -399,7 +399,7 @@
       "script_path": "code/panels/fig03/fig03_F.R",
       "script_sha256": "af5cd9777180cf1b2ebad0c3b4c829c1cb4c59eb07add6461bc782165f76c09a",
       "input_tables": [
-        "data_small/fig03_libra_ln_deg.tsv"
+        "data_small/fig03/fig03_libra_ln_deg.tsv"
       ],
       "notes_file": "notes/fig03_notes.md",
       "status": "verified",
@@ -412,8 +412,8 @@
       "script_path": "code/panels/fig03/fig03_G.R",
       "script_sha256": "98c6f529b405c3d610823cc3b1ae263e1eb5c171a9252f5c2915ed5c52306b89",
       "input_tables": [
-        "data_small/fig03_macro_heatmap_summary.tsv",
-        "data_small/fig03_macro_m1_m2_hypoxia.tsv"
+        "data_small/fig03/fig03_macro_heatmap_summary.tsv",
+        "data_small/fig03/fig03_macro_m1_m2_hypoxia.tsv"
       ],
       "notes_file": "notes/fig03_notes.md",
       "status": "verified",
@@ -426,7 +426,7 @@
       "script_path": "code/panels/fig03/fig03_H.R",
       "script_sha256": "1ec6b60a690216698e7fdcbead865c26f6356f957339eeb7b0b74a50121180df",
       "input_tables": [
-        "data_small/fig03_monocle2_macro_cds.rds"
+        "data_small/fig03/fig03_monocle2_macro_cds.rds"
       ],
       "notes_file": "notes/fig03_notes.md",
       "status": "verified",
@@ -439,7 +439,7 @@
       "script_path": "code/panels/fig03/fig03_I.R",
       "script_sha256": "96cfdea6f285406990834a7e48745ba8bd1d9e4a2296f36ec60594136d6e5693",
       "input_tables": [
-        "data_small/fig03_macro_m1_m2_hypoxia.tsv"
+        "data_small/fig03/fig03_macro_m1_m2_hypoxia.tsv"
       ],
       "notes_file": "notes/fig03_notes.md",
       "status": "verified",
@@ -452,7 +452,7 @@
       "script_path": "code/panels/fig03/fig03_J.R",
       "script_sha256": "01d5fc0f550bd4c109dca9a02df7a21c646a80b89e66fe82031d491577df6e44",
       "input_tables": [
-        "data_small/fig03_macro_m1_m2_hypoxia.tsv",
+        "data_small/fig03/fig03_macro_m1_m2_hypoxia.tsv",
         "data_small/step05_myeloid_annotated.rds"
       ],
       "notes_file": "notes/fig03_notes.md",
@@ -466,7 +466,7 @@
       "script_path": "code/panels/fig03/fig03_K.R",
       "script_sha256": "dfbfb5918be5b5e0cbafbc98ce65c04381e435a0324977252677a30915adfec2",
       "input_tables": [
-        "data_small/fig03_macro_m1_m2_hypoxia.tsv",
+        "data_small/fig03/fig03_macro_m1_m2_hypoxia.tsv",
         "data_small/step05_myeloid_annotated.rds"
       ],
       "notes_file": "notes/fig03_notes.md",
@@ -480,7 +480,7 @@
       "script_path": "code/panels/fig03/fig03_L.R",
       "script_sha256": "aee19a5df76a27b9ea2d93715accfd677eaeaad2cc2f8be505cb08747d37c9f8",
       "input_tables": [
-        "data_small/fig03_macro_m1_m2_hypoxia.tsv"
+        "data_small/fig03/fig03_macro_m1_m2_hypoxia.tsv"
       ],
       "notes_file": "notes/fig03_notes.md",
       "status": "verified",
@@ -493,7 +493,7 @@
       "script_path": "code/panels/fig03/fig03_M.R",
       "script_sha256": "62d821dcf12dd88216556634f748e94cb42b4e8bc147cef909621d4ed3c50919",
       "input_tables": [
-        "data_small/fig03_spp1_deg_rank.tsv"
+        "data_small/fig03/fig03_spp1_deg_rank.tsv"
       ],
       "notes_file": "notes/fig03_notes.md",
       "status": "verified",
@@ -506,7 +506,7 @@
       "script_path": "code/panels/fig03/fig03_N.R",
       "script_sha256": "c07bdea51549eb9be7efc3b402214f71d3eeece524c2ab279cae8598a4292415",
       "input_tables": [
-        "data_small/fig03_immune_functions.tsv"
+        "data_small/fig03/fig03_immune_functions.tsv"
       ],
       "notes_file": "notes/fig03_notes.md",
       "status": "verified",
@@ -519,9 +519,9 @@
       "script_path": "code/panels/fig03/fig03_O.R",
       "script_sha256": "f6be9efafa898f8803a542ab3bad065c69afb7268520b335dde7dce9e55bc0e7",
       "input_tables": [
-        "data_small/fig03_spp1_deg_rank.tsv",
-        "data_small/fig03_spp1_gsea_curves.tsv",
-        "data_small/fig03_spp1_gsea_hallmark.tsv"
+        "data_small/fig03/fig03_spp1_deg_rank.tsv",
+        "data_small/fig03/fig03_spp1_gsea_curves.tsv",
+        "data_small/fig03/fig03_spp1_gsea_hallmark.tsv"
       ],
       "notes_file": "notes/fig03_notes.md",
       "status": "verified",
@@ -534,8 +534,8 @@
       "script_path": "code/panels/fig04/fig04_A.R",
       "script_sha256": "8f786ca833c8636cdce64d6c27df210756470cc3bf88d3cf5ac720a0cbfb6eca",
       "input_tables": [
-        "data_small/fig04_cellchat_list.rds",
-        "data_small/fig04_cellchat_net_counts.tsv"
+        "data_small/fig04/fig04_cellchat_list.rds",
+        "data_small/fig04/fig04_cellchat_net_counts.tsv"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -548,8 +548,8 @@
       "script_path": "code/panels/fig04/fig04_B.R",
       "script_sha256": "9b9ed185a1384d4b1ee30e54d9f098478249fbca89d02b7ab51951fdd718e873",
       "input_tables": [
-        "data_small/fig04_cellchat_list.rds",
-        "data_small/fig04_cellchat_net_weights.tsv"
+        "data_small/fig04/fig04_cellchat_list.rds",
+        "data_small/fig04/fig04_cellchat_net_weights.tsv"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -562,8 +562,8 @@
       "script_path": "code/panels/fig04/fig04_C.R",
       "script_sha256": "b5421c785a91ef0e1fe688b1e2ce0082517743b995269aa96c18f9b5cb7b1d2e",
       "input_tables": [
-        "data_small/fig04_cellchat_lr_tm4sf1_to_spp1.tsv",
-        "data_small/fig04_cellchat_merged.rds"
+        "data_small/fig04/fig04_cellchat_lr_tm4sf1_to_spp1.tsv",
+        "data_small/fig04/fig04_cellchat_merged.rds"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -576,8 +576,8 @@
       "script_path": "code/panels/fig04/fig04_D.R",
       "script_sha256": "df2f43395d6e57ee14535b925ab352aa43a18ddcce11674e05d4ce15ba2d3372",
       "input_tables": [
-        "data_small/fig04_cellchat_lr_spp1_to_tm4sf1.tsv",
-        "data_small/fig04_cellchat_merged.rds"
+        "data_small/fig04/fig04_cellchat_lr_spp1_to_tm4sf1.tsv",
+        "data_small/fig04/fig04_cellchat_merged.rds"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -590,8 +590,8 @@
       "script_path": "code/panels/fig04/fig04_E.R",
       "script_sha256": "f999c7385e101f5d61975b4c031d262a7fb1ced3992f597730ce7b3fc745ab98",
       "input_tables": [
-        "data_small/fig04_spatial_spots.tsv",
-        "data_small/fig04_spatial_umap.tsv"
+        "data_small/fig04/fig04_spatial_spots.tsv",
+        "data_small/fig04/fig04_spatial_umap.tsv"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -604,7 +604,7 @@
       "script_path": "code/panels/fig04/fig04_F.R",
       "script_sha256": "e527df7cfb6cb053840f1543b79fb90ef182af9e4f86c02f85235b60e00b3dd0",
       "input_tables": [
-        "data_small/fig04_spatial_umap.tsv"
+        "data_small/fig04/fig04_spatial_umap.tsv"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -617,7 +617,7 @@
       "script_path": "code/panels/fig04/fig04_G.R",
       "script_sha256": "0f7fb0be83cb5b35d8843161db455eece3d16d044a9a6fdccbd15981b78bd7b4",
       "input_tables": [
-        "data_small/fig04_spatial_spots.tsv"
+        "data_small/fig04/fig04_spatial_spots.tsv"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -630,7 +630,7 @@
       "script_path": "code/panels/fig04/fig04_H.R",
       "script_sha256": "d86270665023e35aed3af35898783f9ee319646d4a38bda49a86d1db6b1f3782",
       "input_tables": [
-        "data_small/fig04_spatial_pathways.tsv"
+        "data_small/fig04/fig04_spatial_pathways.tsv"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -643,10 +643,10 @@
       "script_path": "code/panels/fig04/fig04_I.R",
       "script_sha256": "0074e9bd379e10351754c8c347045a876765a8540fe60d86cc70a0714c4fe625",
       "input_tables": [
-        "data_small/fig04_phenoptr_nn_reconciliation.tsv",
-        "data_small/fig04_spatial_coenrichment_summary.tsv",
-        "data_small/fig04_spatial_nn_distances.tsv",
-        "data_small/fig04_spatial_nn_overlap.tsv"
+        "data_small/fig04/fig04_phenoptr_nn_reconciliation.tsv",
+        "data_small/fig04/fig04_spatial_coenrichment_summary.tsv",
+        "data_small/fig04/fig04_spatial_nn_distances.tsv",
+        "data_small/fig04/fig04_spatial_nn_overlap.tsv"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -659,8 +659,8 @@
       "script_path": "code/panels/fig04/fig04_J.R",
       "script_sha256": "ef40f957e36ad6361a7fef38004764f482e5a02eef648bae816d714d24c73eb3",
       "input_tables": [
-        "data_small/fig04_spatial_nn_pairs_ptc4.tsv",
-        "data_small/fig04_spatial_spots.tsv"
+        "data_small/fig04/fig04_spatial_nn_pairs_ptc4.tsv",
+        "data_small/fig04/fig04_spatial_spots.tsv"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -673,7 +673,7 @@
       "script_path": "code/panels/fig04/fig04_K.R",
       "script_sha256": "56fbbd5b656fec2360d93d03e3261642272a697642bc853b90e8180e840ba84c",
       "input_tables": [
-        "data_small/fig04_spagene_spp1_cd44_ptc4.tsv"
+        "data_small/fig04/fig04_spagene_spp1_cd44_ptc4.tsv"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -686,8 +686,8 @@
       "script_path": "code/panels/fig05/fig05_A.R",
       "script_sha256": "3a1ec9911203cc5e59a4b16ac5ceb67122576180b04fc1db233e1417eb1708c5",
       "input_tables": [
-        "data_small/fig05_group_stats_fdr.tsv",
-        "data_small/fig05_tcga_gtex_abundance.tsv"
+        "data_small/fig05/fig05_group_stats_fdr.tsv",
+        "data_small/fig05/fig05_tcga_gtex_abundance.tsv"
       ],
       "notes_file": "notes/fig05_notes.md",
       "status": "verified",
@@ -700,8 +700,8 @@
       "script_path": "code/panels/fig05/fig05_B.R",
       "script_sha256": "a6426a8739676faf311aafe79abed01733113baa1c39abfe040976e63539d7a2",
       "input_tables": [
-        "data_small/fig05_group_stats_fdr.tsv",
-        "data_small/fig05_tcga_gtex_abundance.tsv"
+        "data_small/fig05/fig05_group_stats_fdr.tsv",
+        "data_small/fig05/fig05_tcga_gtex_abundance.tsv"
       ],
       "notes_file": "notes/fig05_notes.md",
       "status": "verified",
@@ -714,8 +714,8 @@
       "script_path": "code/panels/fig05/fig05_C.R",
       "script_sha256": "ac46beffdc4dee34736fe654f2980b4c00ccd021664bd71e47ef0e3288caec6a",
       "input_tables": [
-        "data_small/fig05_group_stats_fdr.tsv",
-        "data_small/fig05_tcga_gtex_abundance.tsv"
+        "data_small/fig05/fig05_group_stats_fdr.tsv",
+        "data_small/fig05/fig05_tcga_gtex_abundance.tsv"
       ],
       "notes_file": "notes/fig05_notes.md",
       "status": "verified",
@@ -728,8 +728,8 @@
       "script_path": "code/panels/fig05/fig05_D.R",
       "script_sha256": "d84aa558bb7d62198fbc48f94ed320651252f39207d3bc6ad942b6b3220244f1",
       "input_tables": [
-        "data_small/fig05_group_stats_fdr.tsv",
-        "data_small/fig05_meta_ptc_abundance.tsv"
+        "data_small/fig05/fig05_group_stats_fdr.tsv",
+        "data_small/fig05/fig05_meta_ptc_abundance.tsv"
       ],
       "notes_file": "notes/fig05_notes.md",
       "status": "verified",
@@ -742,8 +742,8 @@
       "script_path": "code/panels/fig05/fig05_E.R",
       "script_sha256": "3b8f75136a125516ce90c973e89873548672b306f2aa28152d20f165109b109e",
       "input_tables": [
-        "data_small/fig05_group_stats_fdr.tsv",
-        "data_small/fig05_meta_ptc_abundance.tsv"
+        "data_small/fig05/fig05_group_stats_fdr.tsv",
+        "data_small/fig05/fig05_meta_ptc_abundance.tsv"
       ],
       "notes_file": "notes/fig05_notes.md",
       "status": "verified",
@@ -756,8 +756,8 @@
       "script_path": "code/panels/fig05/fig05_F.R",
       "script_sha256": "39cfae8c17649d6ff142f4dc2fa884ab06d6a4fea47d24e8e161cddc41de55cc",
       "input_tables": [
-        "data_small/fig05_group_stats_fdr.tsv",
-        "data_small/fig05_meta_ptc_abundance.tsv"
+        "data_small/fig05/fig05_group_stats_fdr.tsv",
+        "data_small/fig05/fig05_meta_ptc_abundance.tsv"
       ],
       "notes_file": "notes/fig05_notes.md",
       "status": "verified",
@@ -770,8 +770,8 @@
       "script_path": "code/panels/fig05/fig05_G.R",
       "script_sha256": "60d19ee50006aa87e2f7c9a826c00e60dde39c966bcde53ebc488626fe2531fe",
       "input_tables": [
-        "data_small/fig05_km_stats_sensitivity.tsv",
-        "data_small/fig05_survival_data.tsv"
+        "data_small/fig05/fig05_km_stats_sensitivity.tsv",
+        "data_small/fig05/fig05_survival_data.tsv"
       ],
       "notes_file": "notes/fig05_notes.md",
       "status": "verified",
@@ -784,8 +784,8 @@
       "script_path": "code/panels/fig05/fig05_H.R",
       "script_sha256": "0fc450b7db331ec72699b0c702d9556c30c19cffa36d68c288b9a651b6b39177",
       "input_tables": [
-        "data_small/fig05_km_stats_sensitivity.tsv",
-        "data_small/fig05_survival_data.tsv"
+        "data_small/fig05/fig05_km_stats_sensitivity.tsv",
+        "data_small/fig05/fig05_survival_data.tsv"
       ],
       "notes_file": "notes/fig05_notes.md",
       "status": "verified",
@@ -798,7 +798,7 @@
       "script_path": "code/panels/fig05/fig05_I.R",
       "script_sha256": "c33faa38d18dd60d5dbd33c4f2e833900bc995da15a18d1cca7fc032cb598137",
       "input_tables": [
-        "data_small/fig05_logistic_or_forest.tsv"
+        "data_small/fig05/fig05_logistic_or_forest.tsv"
       ],
       "notes_file": "notes/fig05_notes.md",
       "status": "verified",
@@ -811,7 +811,7 @@
       "script_path": "code/panels/fig05/fig05_J.R",
       "script_sha256": "7255c4164566b0e170c8f105f09a12f77ee8eba91f8cbc9771b81a5f25ef2d32",
       "input_tables": [
-        "data_small/fig05_logistic_or_forest.tsv"
+        "data_small/fig05/fig05_logistic_or_forest.tsv"
       ],
       "notes_file": "notes/fig05_notes.md",
       "status": "verified",
@@ -824,7 +824,7 @@
       "script_path": "code/panels/fig07/fig07_A.R",
       "script_sha256": "996895e7aa66de676f516bceb47372cb4251790e94cf6aaa256e59e468cae705",
       "input_tables": [
-        "data_small/fig07_feature_selection_upset.tsv"
+        "data_small/fig07/fig07_feature_selection_upset.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
@@ -837,7 +837,7 @@
       "script_path": "code/panels/fig07/fig07_B.R",
       "script_sha256": "161060feb66f09f31cf0169572156b6d479ca6dea5d67e8605f732ff08c011e0",
       "input_tables": [
-        "data_small/fig07_111_models_auc.tsv"
+        "data_small/fig07/fig07_111_models_auc.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
@@ -850,7 +850,7 @@
       "script_path": "code/panels/fig07/fig07_C.R",
       "script_sha256": "42c5f4aedf3107349cc09607d3dad3ebee87f75eeefeb865160640a762db9cd5",
       "input_tables": [
-        "data_small/fig07_111_models_auc.tsv"
+        "data_small/fig07/fig07_111_models_auc.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
@@ -862,7 +862,11 @@
       "panel_key": "fig07/D",
       "script_path": "code/panels/fig07/fig07_D.R",
       "script_sha256": "84e99e4dfbb3147f40d58de3d6a0db6159db6aa4bbbde34908ab51f28a0e4d01",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -873,7 +877,11 @@
       "panel_key": "fig07/E",
       "script_path": "code/panels/fig07/fig07_E.R",
       "script_sha256": "9d3d3a98d032c688066bdbc9133e999603c71d0206cb9f74e43d46cea6c274fd",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -884,7 +892,11 @@
       "panel_key": "fig07/F",
       "script_path": "code/panels/fig07/fig07_F.R",
       "script_sha256": "a71d92230135797b759916d338ccad1f21dfa033aba78c760329bd0538022fc5",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -895,7 +907,11 @@
       "panel_key": "fig07/G",
       "script_path": "code/panels/fig07/fig07_G.R",
       "script_sha256": "f32f722e7ffd33eb233b6e0adf588836df6909920ad7023ca58dbcca00b0a4ad",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -906,7 +922,11 @@
       "panel_key": "fig07/H",
       "script_path": "code/panels/fig07/fig07_H.R",
       "script_sha256": "fe554d70b0c225749011b8841748d531f9318d8d010acc509e32c235f9c8c23b",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -917,7 +937,11 @@
       "panel_key": "fig07/I",
       "script_path": "code/panels/fig07/fig07_I.R",
       "script_sha256": "d2ef67d3db3e6c716b0f9fba28c1d0d8a196b1da2ccc22ba79ec1de5f106e0c8",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -928,7 +952,11 @@
       "panel_key": "fig07/J",
       "script_path": "code/panels/fig07/fig07_J.R",
       "script_sha256": "32824bbad2192ca95e355954dbae8e12b379596fd7f1cb4d5f4034803c8d264a",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -939,7 +967,11 @@
       "panel_key": "fig07/K",
       "script_path": "code/panels/fig07/fig07_K.R",
       "script_sha256": "ccbd303ddb79c67074e3814dc04c70bc85f59440f1aede277c340cc362215c7f",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -950,7 +982,11 @@
       "panel_key": "fig07/L",
       "script_path": "code/panels/fig07/fig07_L.R",
       "script_sha256": "73a5ff4e7880c2c9c5f2572d9713f88ab0fa8353e40b914e6a8b8d2e38355f50",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -961,7 +997,11 @@
       "panel_key": "fig07/M",
       "script_path": "code/panels/fig07/fig07_M.R",
       "script_sha256": "06f77fde11462bfd3e1d1522b43fd4ab045a7412c25760b37c134bc4ddfb4a55",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -972,7 +1012,11 @@
       "panel_key": "fig07/N",
       "script_path": "code/panels/fig07/fig07_N.R",
       "script_sha256": "1fb8b74cce25cf6ca94b755a3bb1082d6cc4d9a0b25f0d0d8e9b31270d28cac3",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -983,7 +1027,11 @@
       "panel_key": "fig07/O",
       "script_path": "code/panels/fig07/fig07_O.R",
       "script_sha256": "75a36d23753276729dfd26b2caabaa62d18bcc1414f293c9b91833f62fe064ee",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -994,7 +1042,11 @@
       "panel_key": "fig07/P",
       "script_path": "code/panels/fig07/fig07_P.R",
       "script_sha256": "23af57b76c491f49f5727edc89e980ce540c48098064a8a8a881c2822a7f51a3",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig07/fig07_best_model_preds_cm.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
+        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+      ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
       "state": "verified",
@@ -1006,7 +1058,7 @@
       "script_path": "code/panels/sfig01/sfig01_A.R",
       "script_sha256": "3e895c9c062e945b13ce52df38da79eb9f89735488dc0983fea284467dacead3",
       "input_tables": [
-        "data_small/fig01_umap_cells.tsv"
+        "data_small/fig01/fig01_umap_cells.tsv"
       ],
       "notes_file": "notes/sfig01_notes.md",
       "status": "verified",
@@ -1019,7 +1071,7 @@
       "script_path": "code/panels/sfig01/sfig01_B.R",
       "script_sha256": "5b43c023af61b0c7bc8f5753351ad046a7532276a04ec519de0359b115ad92b2",
       "input_tables": [
-        "data_small/sfig01_irgsea_ant.rds"
+        "data_small/fig01/sfig01_irgsea_ant.rds"
       ],
       "notes_file": "notes/sfig01_notes.md",
       "status": "verified",
@@ -1032,7 +1084,7 @@
       "script_path": "code/panels/sfig01/sfig01_C.R",
       "script_sha256": "1aa7166fd8988fb76a46f092c217d0368f7ab792fe51fcb25066359c0f0a9dc0",
       "input_tables": [
-        "data_small/sfig01_irgsea_ln_neg.rds"
+        "data_small/fig01/sfig01_irgsea_ln_neg.rds"
       ],
       "notes_file": "notes/sfig01_notes.md",
       "status": "verified",
@@ -1045,7 +1097,7 @@
       "script_path": "code/panels/sfig01/sfig01_D.R",
       "script_sha256": "cce33997d9ab55b4104607f061fe1f83205d3fec17727c7f7076883f5b88818e",
       "input_tables": [
-        "data_small/sfig01_irgsea_ln_pos.rds"
+        "data_small/fig01/sfig01_irgsea_ln_pos.rds"
       ],
       "notes_file": "notes/sfig01_notes.md",
       "status": "verified",
@@ -1057,7 +1109,9 @@
       "panel_key": "sfig02-41698-2026-1774-moesm1-e/A",
       "script_path": "code/panels/sfig02/sfig02_A.R",
       "script_sha256": "2e969ba0da9342fa2b67b4fc6c4a05d71160051fa975dee99a954ae2954a43db",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig02/sfig02_nmp_sensitivity.tsv"
+      ],
       "notes_file": "notes/sfig02_notes.md",
       "status": "verified",
       "state": "verified",
@@ -1068,7 +1122,9 @@
       "panel_key": "sfig02-41698-2026-1774-moesm1-e/B",
       "script_path": "code/panels/sfig02/sfig02_B.R",
       "script_sha256": "8a2f522d69c3ab360ab61b95477284530cd43494e4a3c38916b151d28052eed2",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig02/sfig02_nmp_sensitivity.tsv"
+      ],
       "notes_file": "notes/sfig02_notes.md",
       "status": "verified",
       "state": "verified",
@@ -1079,7 +1135,9 @@
       "panel_key": "sfig02-41698-2026-1774-moesm1-e/C",
       "script_path": "code/panels/sfig02/sfig02_C.R",
       "script_sha256": "4623c2bcf1c04c0888f7f8522f9b49989184a38dd236e538738a1938db4f3b64",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig02/sfig02_nmp_sensitivity.tsv"
+      ],
       "notes_file": "notes/sfig02_notes.md",
       "status": "verified",
       "state": "verified",
@@ -1090,7 +1148,9 @@
       "panel_key": "sfig02-41698-2026-1774-moesm1-e/D",
       "script_path": "code/panels/sfig02/sfig02_D.R",
       "script_sha256": "b1358f327865d15d42b22f3519a33c2aca0247113479fa8c7f46671c835251ba",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig02/sfig02_nmp_sensitivity.tsv"
+      ],
       "notes_file": "notes/sfig02_notes.md",
       "status": "verified",
       "state": "verified",
@@ -1101,7 +1161,9 @@
       "panel_key": "sfig02-41698-2026-1774-moesm1-e/E",
       "script_path": "code/panels/sfig02/sfig02_E.R",
       "script_sha256": "d1ce10affbfb335fff6c027cbb31807d28d64a44bcc8a63dbecbbf3074a2a50c",
-      "input_tables": [],
+      "input_tables": [
+        "data_small/fig02/sfig02_nmp_sensitivity.tsv"
+      ],
       "notes_file": "notes/sfig02_notes.md",
       "status": "verified",
       "state": "verified",
@@ -1113,8 +1175,8 @@
       "script_path": "code/panels/sfig03/sfig03_A.R",
       "script_sha256": "56f990bd381aa71e59c5bc4d912bf60d634ebe9778cb5b04287698068009a6af",
       "input_tables": [
-        "data_small/fig02_mp_ucell_scores.tsv",
-        "data_small/fig02_mp_umap.tsv"
+        "data_small/fig02/fig02_mp_ucell_scores.tsv",
+        "data_small/fig02/fig02_mp_umap.tsv"
       ],
       "notes_file": "notes/sfig03_notes.md",
       "status": "verified",
@@ -1127,8 +1189,8 @@
       "script_path": "code/panels/sfig03/sfig03_B.R",
       "script_sha256": "e5624edb293248f544f2f65292c94c4bdb41516ba929c87ae2ddbbefb544f608",
       "input_tables": [
-        "data_small/fig02_mp_ucell_scores.tsv",
-        "data_small/fig02_mp_umap.tsv"
+        "data_small/fig02/fig02_mp_ucell_scores.tsv",
+        "data_small/fig02/fig02_mp_umap.tsv"
       ],
       "notes_file": "notes/sfig03_notes.md",
       "status": "verified",
@@ -1141,7 +1203,7 @@
       "script_path": "code/panels/sfig04/sfig04_A.R",
       "script_sha256": "62b67e270454da3475c5dafe8c13117093fc9d81831e0482cb98a344d1f64cf2",
       "input_tables": [
-        "data_small/sfig04_rctd_cluster_zscore.tsv"
+        "data_small/fig04/sfig04_rctd_cluster_zscore.tsv"
       ],
       "notes_file": "notes/sfig04_notes.md",
       "status": "verified",
@@ -1154,7 +1216,7 @@
       "script_path": "code/panels/sfig04/sfig04_B.R",
       "script_sha256": "30d8abe0aab4b65d043f932115b499e43af6670d1c90894765a73e2d1fabbbd1",
       "input_tables": [
-        "data_small/sfig04_rctd_spot_props.tsv"
+        "data_small/fig04/sfig04_rctd_spot_props.tsv"
       ],
       "notes_file": "notes/sfig04_notes.md",
       "status": "verified",
@@ -1167,7 +1229,7 @@
       "script_path": "code/panels/sfig04/sfig04_C.R",
       "script_sha256": "2df3e7bded5e57708ab2687c93360e0b6ed9790cf9b8715b3bd61ccc47ec148e",
       "input_tables": [
-        "data_small/sfig04_rctd_cluster_pie.tsv"
+        "data_small/fig04/sfig04_rctd_cluster_pie.tsv"
       ],
       "notes_file": "notes/sfig04_notes.md",
       "status": "verified",
@@ -1180,7 +1242,7 @@
       "script_path": "code/panels/sfig05/sfig05_A.R",
       "script_sha256": "878e8835c0ad94c2d1363246baf193a0b4fbf4bab86d23cc6a14046eaaecb299",
       "input_tables": [
-        "data_small/sfig05_metastasis_5methods.tsv"
+        "data_small/fig02/sfig05_metastasis_5methods.tsv"
       ],
       "notes_file": "notes/sfig05_notes.md",
       "status": "verified",
@@ -1193,9 +1255,9 @@
       "script_path": "code/panels/sfig06/sfig06_A.R",
       "script_sha256": "8b3276176ac1de2520399a9e4e813ff83f964e75de7b93c1e821599d3a297c30",
       "input_tables": [
-        "data_small/sfig06_pathway_fdr.tsv",
-        "data_small/sfig06_substitution_counts.tsv",
-        "data_small/sfig06_tcga_oncoplot_cancersea.tsv"
+        "data_small/fig05/sfig06_pathway_fdr.tsv",
+        "data_small/fig05/sfig06_substitution_counts.tsv",
+        "data_small/fig05/sfig06_tcga_oncoplot_cancersea.tsv"
       ],
       "notes_file": "notes/sfig06_notes.md",
       "status": "verified",
