@@ -13,6 +13,7 @@ style_tier: variant
 craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
+- survival-analysis
 - transcriptomics
 - multi-omics
 chart_types:
@@ -34,7 +35,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/survival-prognosis-analysis|生存分析与临床预后建模]]
 - 语言：r
-- 标签：transcriptomics、multi-omics
+- 标签：survival-analysis、transcriptomics、multi-omics
 - 图型：[[chart-types/forest]]
 - 输入接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/drug-sensitivity-repositioning|药物敏感性预测、CMap 重定位与靶点关联分析]]（ready） · [[methods/molecular-subtyping-clustering|表达谱无监督聚类、分子分型与降维排序]]（ready） · [[methods/survival-prognosis-analysis|生存分析与临床预后建模]]（ready）

@@ -1212,3 +1212,5 @@
 ## [2026-11-27 21:54 UTC] promote default template grouped-spearman-lm-scatter
 
 ## [2026-11-27 21:54 UTC] promote default template km-paired-topbox-survminer
+
+## [2026-11-27 21:57 UTC] Stage 7 Wave B2 fix: inherit survival-analysis tag on aligned-table-arrow-forest
