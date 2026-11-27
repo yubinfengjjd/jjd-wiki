@@ -1026,3 +1026,5 @@
 ## [2026-11-27 20:24 UTC] scaffold native template roe-centered-colorbar-heatmap
 
 ## [2026-11-27 20:24 UTC] scaffold native template scdist-perturbation-diverging-bar
+
+## [2026-11-27 20:25 UTC] scaffold native template scdist-perturbation-ci-forest
