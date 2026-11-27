@@ -1028,3 +1028,5 @@
 ## [2026-11-27 20:24 UTC] scaffold native template scdist-perturbation-diverging-bar
 
 ## [2026-11-27 20:25 UTC] scaffold native template scdist-perturbation-ci-forest
+
+## [2026-11-27 20:25 UTC] scaffold native template irgsea-activated-upset
