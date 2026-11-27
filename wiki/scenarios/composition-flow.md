@@ -87,7 +87,7 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[templates/cell-prop-flow-bar|细胞比例堆叠流带图]] | L2 | ready | 细胞比例堆叠流带（L2） |
+| [[templates/cell-prop-flow-bar|细胞比例堆叠流带图]] | L2 | ready · 可用 | 细胞比例堆叠流带（L2） |
 <!-- facts:end -->
 
 ## 注意
