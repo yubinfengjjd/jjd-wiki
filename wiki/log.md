@@ -1092,3 +1092,5 @@
 ## [2026-11-27 20:50 UTC] verify irgsea-activated-upset
 
 ## [2026-11-27 20:51 UTC] verify irgsea-bidirectional-rra-bubble
+
+## [2026-11-27 20:51 UTC] verify borderless-violin-pointrange

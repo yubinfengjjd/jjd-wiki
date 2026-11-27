@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-27T20:37:57.830455+00:00",
+  "timestamp": "2026-11-27T20:51:10.716967+00:00",
   "exit_code": 0,
   "inputs": {
     "templates/borderless-violin-pointrange/spec.json": "53ffef171ba6a915000e5c5288ac3158791357caebda0c7e340def7d42b445e8",
-    "templates/borderless-violin-pointrange/code/render.R": "f63450dadc3e116a47253020c6473d5cb2db6b4cbe25c3c093abee668374008d",
+    "templates/borderless-violin-pointrange/code/render.R": "a0dafb7ab423fb78d076581b796e855686e4b155b2abede763ee73bd57340fae",
     "interfaces/render-grouped-values#columns": "a6c4f9415f7187efd79577cc42833d9ec5302dce9a62cc09aa4a67a54d073fe3",
     "templates/borderless-violin-pointrange/example/render-grouped-values.csv": "cbb8554b41e81fe028969cbaccadfadff5744462a1a93e35264a410cd70fa26f"
   },
   "outputs": {
-    "png": "f29e7fee678b97d487c7e25cdc1352237feb940487ecc6c5c9c9d3d72256eb4a",
-    "pdf": "b9515edff69d43ce91798f77c41628bd4a5635c0afc3a660cac5928c1d758192",
-    "svg": "43d559e60ebb27ca492a5957cce16f37099c34c24ea958ddc15c3805d91b7078"
+    "png": "f9b13a90e714dfe1cbbe15e83c08318eb30cffb6b2e2554b8a81a0260aa623ed",
+    "pdf": "01b23f4cf9c88113d119061df1ce39d76176cf440208c453f6f77d7fcde0a505",
+    "svg": "4bb86c1a2dcf677e4cfd0ec37ad2881e3dd29a044db6057061b73f64f1fce658"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
