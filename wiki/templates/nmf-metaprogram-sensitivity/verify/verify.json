@@ -1,17 +1,18 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-26T18:53:53.639614+00:00",
+  "timestamp": "2026-11-27T20:07:55.590470+00:00",
   "exit_code": 0,
   "inputs": {
-    "templates/nmf-metaprogram-sensitivity/spec.json": "cc45f32aa32300ff63b3e7cead5193bd7cfe206d997fc598383520d377e2faa0",
-    "templates/nmf-metaprogram-sensitivity/code/render.R": "93417be3b32344641d7738ec1f8ce22db770918a4e5d3c59037a315a6a184866",
-    "inline/sensitivity#columns": "e62c9972597d4ed994a33d31b515ddbc146bc5d4e55389697056e51df199cab9",
+    "templates/nmf-metaprogram-sensitivity/spec.json": "24f04dcf11d8e01704e15837ee341df47e6bb57bbec67d757b4d83a3c5a847ee",
+    "templates/nmf-metaprogram-sensitivity/code/render.R": "ea2fcecbc464b5b321c16dc468448faaea162fb2902a308fb047cc22f1d7ccf9",
+    "interfaces/nmf-k-sensitivity-metrics#columns": "95f8068affa7d64918b3deceeecd278b9fdbe2f754c36e4c68b68433e3f18f62",
+    "templates/nmf-metaprogram-sensitivity/example/nmf-k-sensitivity-metrics.csv": "73a89f36dea7b582dbc5f89000a7e6d6c6d7108ec6774ef219cd7f9d1dd05eeb",
     "templates/nmf-metaprogram-sensitivity/example/nmp_sensitivity.csv": "2bf4262309735d0af274981278975df6d752c4f5c98373b7059259c8034be76e"
   },
   "outputs": {
-    "png": "817fff184726dc0272da92015e4d8f3cde898a6d63ddb60c6460ad97721dff6c",
-    "pdf": "149293d29aa07e46af49b84ce96cb3b2c38c3650a8a0a0396029cc0256e984a4",
-    "svg": "0d54b4ae5e310bf6c6471d7b859aa821e4f34e8ca4319272a5307c7d686bfb06"
+    "png": "d7a4638137ff30b3723254bcba5913153b68e34680f911b21fd13bfab6a7839c",
+    "pdf": "62157c1abde3e594438146e52e4cfd725089da6e11a8701a2b04d96d106f9c2a",
+    "svg": "4b6599a8eb484575c6811c1796e15e27236e4eb0649c81be1d7e9ef670246754"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",

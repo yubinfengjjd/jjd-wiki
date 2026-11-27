@@ -996,3 +996,5 @@
 ## [2026-11-27 20:07 UTC] verify ml-111-combo-auc-heatmap
 
 ## [2026-11-27 20:07 UTC] verify cancersea-multitrack-oncoplot
+
+## [2026-11-27 20:08 UTC] verify nmf-metaprogram-sensitivity
