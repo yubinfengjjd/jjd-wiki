@@ -41,6 +41,7 @@
 - [[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]
 - [[templates/scdist-perturbation-diverging-bar|双向条件扰动基因贡献水平条形图（scDist风格）]]
 - [[templates/irgsea-activated-upset|左彩色集合条与斑马点阵多集合交集 UpSet 图（irGSEA风格）]]
+- [[templates/borderless-violin-pointrange|无描边纯色小提琴与内嵌点须均值标准差图（顶标注中位数）]]
 - [[templates/roe-centered-colorbar-heatmap|顶居中色条 Ro/e 与有符号 Z-score 富集矩阵热图]]
 
 ### ready
