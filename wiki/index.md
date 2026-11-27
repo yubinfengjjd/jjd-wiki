@@ -40,6 +40,7 @@
 - [[templates/grouped-spearman-lm-scatter|多分组色彩形状散点线性回归与Spearman注记图]]
 - [[templates/ml-multimodel-roc-panel|多模型对比ROC曲线与右下阶梯彩字AUROC图]]
 - [[templates/ml-multimodel-pr-curve|多模型对比精确率召回率PR曲线与梯形AUPRC图]]
+- [[templates/rmda-dual-axis-dca|多模型标准化临床决策曲线DCA（双底轴费效比）]]
 - [[templates/beeswarm-median-iqr-brackets|密集蜜蜂群中位数四分位距与阶梯显著性括号图]]
 - [[templates/concentric-funnel-ml-upset|底对齐同心圆筛选漏斗与多算法特征交集UpSet图]]
 - [[templates/km-paired-topbox-survminer|白底黑框顶栏并排分层KM生存曲线（零碰撞图例）]]
