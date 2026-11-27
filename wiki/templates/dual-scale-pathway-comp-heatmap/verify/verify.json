@@ -1,19 +1,21 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-26T18:56:32.610085+00:00",
+  "timestamp": "2026-11-27T20:08:29.120307+00:00",
   "exit_code": 0,
   "inputs": {
-    "templates/dual-scale-pathway-comp-heatmap/spec.json": "0cbe90c6c234caf2aef84922f3aab0c288f0e0dd9cfa8808930885496ad8e341",
-    "templates/dual-scale-pathway-comp-heatmap/code/render.R": "d7b6ea5dfeb02cb0049b2e4910e2e559860cb5282f46d1f96c2fe5ea5dcad890",
-    "inline/pathway_summary#columns": "c62b67e7dbd2567e4068a9b9f81643892de5b38c7246dd735437f86e8bbc8089",
-    "inline/cell_metadata#columns": "52075ea15f93c36cad6c3302f45c54017d1eccbbcfd1b02edf150e7e275ed0c9",
+    "templates/dual-scale-pathway-comp-heatmap/spec.json": "6de109dd844b8bf93ccbdf65896938bf1248adf05017ded9ec135f60c6f520ff",
+    "templates/dual-scale-pathway-comp-heatmap/code/render.R": "70b54b11623e74f0e6e926ea344a2a70e66bd0e68292c18831ce3a8c9ebfb8b7",
+    "interfaces/pathway-score-table#columns": "c1fb328954f53d8a3ff429f2a9d839fbaaee3cf6d343f52aea002c64e7dc8137",
+    "interfaces/render-cell-proportions#columns": "0b4224dc426796ee7350f028c6efcaad60b78c3c629714b3366d08d3a6ca51f1",
     "templates/dual-scale-pathway-comp-heatmap/example/macro_cell_metadata.csv": "8edf8f201f644713928b0f43a82c4f33cf35031234c2a953b9b6eca45faf4716",
-    "templates/dual-scale-pathway-comp-heatmap/example/macro_pathway_summary.csv": "7629e7e1fa87db7bdf1b040342e276f4bd4217e97047c19e80ee36e7bc78c949"
+    "templates/dual-scale-pathway-comp-heatmap/example/macro_pathway_summary.csv": "7629e7e1fa87db7bdf1b040342e276f4bd4217e97047c19e80ee36e7bc78c949",
+    "templates/dual-scale-pathway-comp-heatmap/example/pathway-score-table.csv": "8b37af260c985e1dc6e4aad21cc88edee0a1c673ce0306c17e5f885a836ce802",
+    "templates/dual-scale-pathway-comp-heatmap/example/render-cell-proportions.csv": "f6bc92d41c8fee75268b5d183284b5b30c7821c470e6ecd2797bca01498c358d"
   },
   "outputs": {
-    "png": "784496a5ce065105447195777db85d012f6024b24f13cd890b685e6a3bf05930",
-    "pdf": "1b49376714b554875a650743347ecbccc2d084da5170b2d0b8f6e21141cb8d4d",
-    "svg": "d4e4af0a5b599d6c3314623828be869dba8f1ff6e6a3a42af676ee0ae675c119"
+    "png": "632d70ad8d6661849a6b05f3ee65b7535625c727bae1fcdb609c472264c45b19",
+    "pdf": "8b65d58442b0ce436afcdd3a0c3e21f25c83df5d67518518bb34a279d92f9e3f",
+    "svg": "9291f5cd7a3055b5166b0e4e796f4ff991ef0954e44d4fb1c2de5a0dc8c30ef8"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
