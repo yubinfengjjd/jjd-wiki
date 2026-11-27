@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T20:36:21.981960+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/scdist-perturbation-diverging-bar/spec.json": "b296df7331abaa6b51fcb80082684591fc5277d27071932ef9bbd4474cbccd5f",
+    "templates/scdist-perturbation-diverging-bar/code/render.R": "ae10dde276e7e7cdac9919cf5ce782cf481856721dafba9deaeb3ad8a0903e43",
+    "interfaces/deg-result-table#columns": "9ed7fc1854459b0950332ca020b29620b944260d17e391b27e20941c6c64eb21",
+    "templates/scdist-perturbation-diverging-bar/example/deg-result-table.csv": "9cca1723ac82ad96cad3007988e0190ffe75aa70f9fc018c759c090f02ae1c64"
+  },
+  "outputs": {
+    "png": "263294005c50e83cfec08cfb9878a425486d21a199bde42f9ec0a11662b76c54",
+    "pdf": "42233fd27180846fb3bc70874621348342ae7e74e1136db7ad2402b70c392c0e",
+    "svg": "586c7395b02d30b5c3717f28eb3ccb5040de599886f19c487ab2d6eec622464f"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
