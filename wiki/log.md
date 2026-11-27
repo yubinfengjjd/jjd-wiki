@@ -1172,3 +1172,5 @@
 ## [2026-11-27 21:31 UTC] verify ml-decile-calibration-curve
 
 ## [2026-11-27 21:32 UTC] verify ml-prob-threshold-boxplot
+
+## [2026-11-27 21:32 UTC] verify ml-thick-gap-confusion-card

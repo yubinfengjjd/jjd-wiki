@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-27T21:23:48.633725+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:32:23.110100+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/ml-thick-gap-confusion-card/spec.json": "3c59466a41e6adaa1e46380620d4691380c548749ba1c053a7116a9e23d95b92",
+    "templates/ml-thick-gap-confusion-card/code/render.R": "65e870e912dd258f8e6e5378666d9424b797b67d7b3e9b8bf9bbdf6bb5f7f8d5",
+    "interfaces/binary-ml-predictions#columns": "97785f56db440a7ae8793f20b1578f6bcd96b8c5790a19582069c51caf973e21",
+    "templates/ml-thick-gap-confusion-card/example/binary-ml-predictions.csv": "4793c4d6f28c47d5017b0cd9b7683899f3d53bf8168df271c9f8067d6e0f8ac5"
+  },
+  "outputs": {
+    "png": "87303656496dd477f34fec4de9d4a6688418f38fd635c2f364f4bd2c845170e2",
+    "pdf": "ff1c2b4fc4a88993b5d0722e244f121ccdcd7a5ddaf7d2e4d168268f801b56e4",
+    "svg": "b59ea31bcaf52278ac4cf34f8187ee31b7711df922e73835bf8f6c39198adc90"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
