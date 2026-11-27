@@ -119,7 +119,7 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[methods/cell-type-annotation|细胞类型注释]] | note | ready | Step 1：单细胞注释与关键病变亚群锁定 |
+| [[methods/cell-type-annotation|细胞类型注释]] | L2 | ready · 可用 | Step 1：单细胞注释与关键病变亚群锁定 |
 | [[methods/differential-expression|差异表达分析]] | note | ready | Step 2：提取关键亚群特异 Marker 与拟时序分支基因 |
 | [[methods/gene-set-scoring|基因集与通路签名打分]] | note | ready | Step 4A：ssGSEA / 反卷积将单细胞亚群丰度投射至 Bulk 队列 |
 | [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | note | draft | Step 4B：联合核心基因构建临床诊断/预后机器学习模型 |
