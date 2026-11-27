@@ -1312,3 +1312,5 @@
 ## [2026-11-27 23:19 UTC] acceptance check templates/aligned-table-arrow-forest
 
 ## [2026-11-27 23:19 UTC] acceptance check templates/beeswarm-median-iqr-brackets
+
+## [2026-11-27 23:19 UTC] acceptance check templates/borderless-violin-pointrange

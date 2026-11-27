@@ -105,7 +105,7 @@ steps:
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
 | [[methods/gene-set-scoring|基因集与通路签名打分]] | L2 | ready · 可用 | Step 1-2：多算法（AUCell/UCell/ssGSEA/AddModuleScore）基因集活性打分 |
-| [[templates/borderless-violin-pointrange|无描边纯色小提琴与内嵌点须均值标准差图（顶标注中位数）]] | L2 | ready | 分组/亚群主题打分小提琴箱线图（L2） |
+| [[templates/borderless-violin-pointrange|无描边纯色小提琴与内嵌点须均值标准差图（顶标注中位数）]] | L2 | ready · 可用 | 分组/亚群主题打分小提琴箱线图（L2） |
 | [[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]] | L2 | ready | 高/低活性亚群 CellChat 通讯差异 |
 <!-- facts:end -->
 
