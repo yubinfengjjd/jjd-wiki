@@ -1352,3 +1352,5 @@
 ## [2026-11-27 23:20 UTC] acceptance check templates/libra-deltapct-volcano
 
 ## [2026-11-27 23:20 UTC] acceptance check templates/ml-decile-calibration-curve
+
+## [2026-11-27 23:20 UTC] acceptance check templates/ml-multimodel-pr-curve
