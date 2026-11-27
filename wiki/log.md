@@ -1112,3 +1112,5 @@
 ## [2026-11-27 21:06 UTC] promote default template roe-centered-colorbar-heatmap
 
 ## [2026-11-27 21:07 UTC] promote default template irgsea-activated-upset
+
+## [2026-11-27 21:07 UTC] promote default template borderless-violin-pointrange

@@ -13,6 +13,7 @@ language: r
 tags:
 - 单细胞分析
 - 实验统计
+- single-cell
 chart_types:
 - violin
 favorite: false
@@ -20,7 +21,7 @@ keywords:
 - GSE251716
 - pathway
 primary_method: gene-set-scoring
-style_tier: default
+style_tier: variant
 journal_style: Standard
 ---
 # 分组小提琴图（含统计标注）
@@ -31,7 +32,7 @@ journal_style: Standard
 - 来源：[[layouts/2026-10-22-glaucoma-scrna__fig06-pathway-violin|分组小提琴与统计标注（GSE251716）]]
 - 面板（来源版式）：A
 - 语言：r
-- 标签：单细胞分析、实验统计
+- 标签：单细胞分析、实验统计、single-cell
 - 图型：[[chart-types/violin]]
 - 输入接口：[[interfaces/render-grouped-values|分组细胞级数值表]] · [[interfaces/render-group-summaries|预计算分组分布摘要表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
