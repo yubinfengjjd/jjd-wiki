@@ -1372,3 +1372,5 @@
 ## [2026-11-27 23:20 UTC] acceptance check templates/pred-density-scatter
 
 ## [2026-11-27 23:21 UTC] acceptance check templates/resampling-metric-box
+
+## [2026-11-27 23:21 UTC] acceptance check templates/rmda-dual-axis-dca
