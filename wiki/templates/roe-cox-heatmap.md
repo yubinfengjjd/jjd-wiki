@@ -16,7 +16,7 @@ chart_types:
 - heatmap
 keywords: []
 favorite: false
-style_tier: default
+style_tier: variant
 journal_style: Cai2026-npjPO
 ---
 # 多因素Cox与Ro/e热图
