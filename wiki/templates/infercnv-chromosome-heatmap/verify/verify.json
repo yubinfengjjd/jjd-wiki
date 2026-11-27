@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T20:40:40.573726+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/infercnv-chromosome-heatmap/spec.json": "7149f057b26dada7393c092bc9552028b3ffb38c0fd1a78849311620cc80781f",
+    "templates/infercnv-chromosome-heatmap/code/render.R": "62601feb0435e332c16352721fc10d6b4c3c05794eb9958a363e715de302a7d4",
+    "interfaces/cnv-chromosome-matrix#columns": "70d0997181aac47070d49b6c579981724fcc1c4e38a08b8d1972c8d7364a1ccc",
+    "templates/infercnv-chromosome-heatmap/example/cnv-chromosome-matrix.csv": "cc76b18674e9218ee986cba92bb56ee0921d4667dd58c0ddefcfd883fae8eb20"
+  },
+  "outputs": {
+    "png": "8bdddf0ac6594889d45eff0e08b4da3039d1b8cfd231ea64589f8af37a6f49c5",
+    "pdf": "74cc2abc09e8dd05bee4ca03316bdab3e32c4939fb1cbb7952be0ae47a6d37c0",
+    "svg": "1206deb279785df892f12d4a8118f2b7a891645cd974e024b2f9f43f148aea64"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

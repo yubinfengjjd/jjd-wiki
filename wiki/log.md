@@ -1070,3 +1070,5 @@
 ## [2026-11-27 20:39 UTC] verify stacked-zero-gap-multi-method-violin
 
 ## [2026-11-27 20:40 UTC] verify outlier-free-classic-grouped-boxplot
+
+## [2026-11-27 20:41 UTC] verify infercnv-chromosome-heatmap
