@@ -1304,3 +1304,5 @@
 ## [2026-11-27 23:19 UTC] acceptance check methods/spatial-transcriptomics-microenvironment
 
 ## [2026-11-27 23:19 UTC] acceptance check methods/survival-prognosis-analysis
+
+## [2026-11-27 23:19 UTC] acceptance check methods/trajectory-inference
