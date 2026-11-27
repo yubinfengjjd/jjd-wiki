@@ -1,0 +1,1611 @@
+# ==============================================================================
+# pmc13788201 — Atomic Panel-by-Panel Visual Micro-Grammar Specification
+# Skill: panel-by-panel-viz-craft (Iron Laws 1-7 · 12/12 Full-Paper Gold)
+# Journal: npj Precision Oncology (2026) 10:452 | DOI: 10.1038/s41698-026-01774-7
+# ==============================================================================
+schema_version: 1
+paper_id: pmc13788201
+revision: 11
+journal_style: npj Precision Oncology (2026)
+base_font_family: sans
+default_dpi: 300
+
+figures:
+  fig01:
+    canvas_in: [14.40, 16.05]
+    orig_pdf: intake/paper.pdf
+    orig_page_index: 2
+    orig_crop_norm: [0.095, 0.155, 0.905, 0.835]
+    panel_tag_pt: 17.0
+    panels_layout:
+      B: { x: 0.00, y: 0.00,  w: 3.85,  h: 3.55, tag_dx: 0.08, tag_dy: 0.22 }
+      C: { x: 3.85, y: 0.00,  w: 4.15,  h: 3.55, tag_dx: 0.06, tag_dy: 0.22 }
+      D: { x: 8.00, y: 0.00,  w: 6.40,  h: 3.55, tag_dx: 0.06, tag_dy: 0.22 }
+      E: { x: 0.00, y: 3.55,  w: 14.40, h: 3.30, tag_dx: 0.08, tag_dy: 0.22 }
+      F: { x: 0.00, y: 6.85,  w: 7.90,  h: 4.80, tag_dx: 0.08, tag_dy: 0.22 }
+      G: { x: 7.90, y: 6.85,  w: 3.55,  h: 4.80, tag_dx: 0.04, tag_dy: 0.22 }
+      H: { x: 11.45, y: 6.85, w: 2.95,  h: 4.80, tag_dx: 0.04, tag_dy: 0.22 }
+      I: { x: 0.00, y: 11.65, w: 7.20,  h: 4.40, tag_dx: 0.08, tag_dy: 0.22 }
+      J: { x: 7.20, y: 11.65, w: 7.20,  h: 4.40, tag_dx: 0.06, tag_dy: 0.22 }
+
+  fig02:
+    canvas_in: [14.40, 16.50]
+    orig_pdf: intake/paper.pdf
+    orig_page_index: 4
+    orig_crop_norm: [0.095, 0.060, 0.915, 0.768]
+    panel_tag_pt: 17.0
+    panels_layout:
+      A: { x: 0.00,  y: 0.00,  w: 8.60, h: 4.70, tag_dx: 0.08, tag_dy: 0.22 }
+      B: { x: 8.60,  y: 0.00,  w: 2.85, h: 2.25, tag_dx: 0.04, tag_dy: 0.22 }
+      C: { x: 11.45, y: 0.00,  w: 2.95, h: 2.25, tag_dx: 0.04, tag_dy: 0.22 }
+      D: { x: 8.60,  y: 2.25,  w: 2.35, h: 2.45, tag_dx: 0.04, tag_dy: 0.22 }
+      E: { x: 10.95, y: 2.25,  w: 3.45, h: 2.45, tag_dx: 0.04, tag_dy: 0.22 }
+      F: { x: 0.00,  y: 4.70,  w: 4.95, h: 4.20, tag_dx: 0.08, tag_dy: 0.22 }
+      G: { x: 4.95,  y: 4.70,  w: 6.20, h: 4.20, tag_dx: 0.06, tag_dy: 0.22 }
+      H: { x: 11.15, y: 4.70,  w: 3.25, h: 4.20, tag_dx: 0.04, tag_dy: 0.22 }
+      I: { x: 0.00,  y: 8.90,  w: 3.15, h: 3.85, tag_dx: 0.08, tag_dy: 0.22 }
+      J: { x: 3.15,  y: 8.90,  w: 4.00, h: 3.85, tag_dx: 0.04, tag_dy: 0.22 }
+      K: { x: 7.15,  y: 8.90,  w: 3.85, h: 3.85, tag_dx: 0.04, tag_dy: 0.22 }
+      L: { x: 11.00, y: 8.90,  w: 3.40, h: 3.85, tag_dx: 0.04, tag_dy: 0.22 }
+      M: { x: 0.00,  y: 12.75, w: 5.10, h: 3.75, tag_dx: 0.08, tag_dy: 0.22 }
+      N: { x: 5.10,  y: 12.75, w: 4.90, h: 3.75, tag_dx: 0.04, tag_dy: 0.22 }
+      O: { x: 10.00, y: 12.75, w: 4.40, h: 3.75, tag_dx: 0.04, tag_dy: 0.22 }
+
+  fig03:
+    canvas_in: [14.40, 19.30]
+    orig_pdf: intake/paper.pdf
+    orig_page_index: 5
+    orig_crop_norm: [0.128, 0.058, 0.888, 0.825]
+    panel_tag_pt: 17.0
+    panels_layout:
+      A: { x: 0.00, y: 0.00, w: 4.90, h: 3.85, tag_dx: 0.08, tag_dy: 0.22 }
+      B: { x: 4.90, y: 0.00, w: 9.50, h: 3.85, tag_dx: 0.06, tag_dy: 0.22 }
+      C: { x: 0.00, y: 3.85, w: 4.45, h: 4.65, tag_dx: 0.08, tag_dy: 0.22 }
+      D: { x: 4.45, y: 3.85, w: 2.95, h: 4.65, tag_dx: 0.04, tag_dy: 0.22 }
+      E: { x: 7.40, y: 3.85, w: 2.25, h: 4.65, tag_dx: 0.04, tag_dy: 0.22 }
+      F: { x: 9.65, y: 3.85, w: 4.75, h: 4.65, tag_dx: 0.06, tag_dy: 0.22 }
+      G: { x: 0.00, y: 8.50, w: 11.15, h: 3.15, tag_dx: 0.08, tag_dy: 0.22 }
+      H: { x: 11.15, y: 8.50, w: 3.25, h: 3.15, tag_dx: 0.04, tag_dy: 0.22 }
+      I: { x: 0.00, y: 11.65, w: 5.65, h: 3.05, tag_dx: 0.08, tag_dy: 0.22 }
+      J: { x: 5.65, y: 11.65, w: 2.95, h: 3.05, tag_dx: 0.04, tag_dy: 0.22 }
+      K: { x: 8.60, y: 11.65, w: 2.95, h: 3.05, tag_dx: 0.04, tag_dy: 0.22 }
+      L: { x: 11.55, y: 11.65, w: 2.85, h: 3.05, tag_dx: 0.04, tag_dy: 0.22 }
+      M: { x: 0.00, y: 14.70, w: 3.05, h: 4.60, tag_dx: 0.08, tag_dy: 0.22 }
+      N: { x: 3.05, y: 14.70, w: 6.45, h: 4.60, tag_dx: 0.06, tag_dy: 0.22 }
+      O: { x: 9.50, y: 14.70, w: 4.90, h: 4.60, tag_dx: 0.06, tag_dy: 0.22 }
+
+  fig04:
+    canvas_in: [14.40, 20.25]
+    orig_pdf: intake/paper.pdf
+    orig_page_index: 7
+    orig_crop_norm: [0.130, 0.056, 0.870, 0.840]
+    panel_tag_pt: 17.0
+    panels_layout:
+      A: { x: 0.00,  y: 0.00,  w: 3.60,  h: 2.55, tag_dx: 0.08, tag_dy: 0.22 }
+      B: { x: 0.00,  y: 2.55,  w: 3.60,  h: 2.65, tag_dx: 0.08, tag_dy: 0.22 }
+      C: { x: 3.60,  y: 0.00,  w: 7.35,  h: 2.60, tag_dx: 0.06, tag_dy: 0.22 }
+      D: { x: 3.60,  y: 2.60,  w: 7.35,  h: 2.60, tag_dx: 0.06, tag_dy: 0.22 }
+      E: { x: 10.95, y: 0.00,  w: 3.45,  h: 2.65, tag_dx: 0.04, tag_dy: 0.22 }
+      F: { x: 10.95, y: 2.65,  w: 3.45,  h: 2.55, tag_dx: 0.04, tag_dy: 0.22 }
+      G: { x: 0.00,  y: 5.20,  w: 10.75, h: 6.15, tag_dx: 0.08, tag_dy: 0.22 }
+      H: { x: 0.00,  y: 11.35, w: 10.75, h: 8.90, tag_dx: 0.08, tag_dy: 0.22 }
+      I: { x: 10.75, y: 5.20,  w: 3.65,  h: 5.95, tag_dx: 0.04, tag_dy: 0.22 }
+      J: { x: 10.75, y: 11.15, w: 3.65,  h: 5.55, tag_dx: 0.04, tag_dy: 0.22 }
+      K: { x: 10.75, y: 16.70, w: 3.65,  h: 3.55, tag_dx: 0.04, tag_dy: 0.22 }
+
+  fig05:
+    canvas_in: [14.40, 11.90]
+    orig_pdf: intake/paper.pdf
+    orig_page_index: 9
+    orig_crop_norm: [0.095, 0.056, 0.910, 0.562]
+    panel_tag_pt: 17.0
+    panels_layout:
+      A: { x: 0.00, y: 0.00, w: 3.15, h: 3.85, tag_dx: 0.08, tag_dy: 0.22 }
+      B: { x: 3.15, y: 0.00, w: 3.15, h: 3.85, tag_dx: 0.06, tag_dy: 0.22 }
+      C: { x: 6.30, y: 0.00, w: 3.20, h: 3.85, tag_dx: 0.06, tag_dy: 0.22 }
+      D: { x: 0.00, y: 3.85, w: 3.15, h: 3.85, tag_dx: 0.08, tag_dy: 0.22 }
+      E: { x: 3.15, y: 3.85, w: 3.15, h: 3.85, tag_dx: 0.06, tag_dy: 0.22 }
+      F: { x: 6.30, y: 3.85, w: 3.20, h: 3.85, tag_dx: 0.06, tag_dy: 0.22 }
+      G: { x: 9.50, y: 0.00, w: 4.90, h: 3.85, tag_dx: 0.06, tag_dy: 0.22 }
+      H: { x: 9.50, y: 3.85, w: 4.90, h: 3.85, tag_dx: 0.06, tag_dy: 0.22 }
+      I: { x: 0.00, y: 7.70, w: 7.20, h: 4.20, tag_dx: 0.08, tag_dy: 0.22 }
+      J: { x: 7.20, y: 7.70, w: 7.20, h: 4.20, tag_dx: 0.06, tag_dy: 0.22 }
+
+  fig07:
+    canvas_in: [14.40, 20.05]
+    orig_pdf: intake/paper.pdf
+    orig_page_index: 13
+    orig_crop_norm: [0.1431, 0.0629, 0.8664, 0.8215]
+    panel_tag_pt: 17.0
+    panels_layout:
+      A: { x: 0.00, y: 0.00,  w: 8.85, h: 4.75,  tag_dx: 0.08, tag_dy: 0.22 }
+      B: { x: 8.85, y: 0.00,  w: 5.55, h: 20.05, tag_dx: 0.06, tag_dy: 0.22 }
+      C: { x: 0.00, y: 4.75,  w: 2.85, h: 3.30,  tag_dx: 0.08, tag_dy: 0.22 }
+      D: { x: 2.85, y: 4.75,  w: 2.85, h: 3.30,  tag_dx: 0.04, tag_dy: 0.22 }
+      E: { x: 5.70, y: 4.75,  w: 3.15, h: 3.30,  tag_dx: 0.04, tag_dy: 0.22 }
+      F: { x: 0.00, y: 8.05,  w: 5.65, h: 3.10,  tag_dx: 0.08, tag_dy: 0.22 }
+      G: { x: 5.65, y: 8.05,  w: 3.20, h: 3.10,  tag_dx: 0.04, tag_dy: 0.22 }
+      H: { x: 0.00, y: 11.15, w: 2.55, h: 2.90,  tag_dx: 0.08, tag_dy: 0.22 }
+      I: { x: 2.55, y: 11.15, w: 3.00, h: 2.90,  tag_dx: 0.04, tag_dy: 0.22 }
+      J: { x: 5.55, y: 11.15, w: 3.30, h: 2.90,  tag_dx: 0.04, tag_dy: 0.22 }
+      K: { x: 0.00, y: 14.05, w: 2.55, h: 2.90,  tag_dx: 0.08, tag_dy: 0.22 }
+      L: { x: 2.55, y: 14.05, w: 3.00, h: 2.90,  tag_dx: 0.04, tag_dy: 0.22 }
+      M: { x: 5.55, y: 14.05, w: 3.30, h: 2.90,  tag_dx: 0.04, tag_dy: 0.22 }
+      N: { x: 0.00, y: 16.95, w: 2.55, h: 3.10,  tag_dx: 0.08, tag_dy: 0.22 }
+      O: { x: 2.55, y: 16.95, w: 3.00, h: 3.10,  tag_dx: 0.04, tag_dy: 0.22 }
+      P: { x: 5.55, y: 16.95, w: 3.30, h: 3.10,  tag_dx: 0.04, tag_dy: 0.22 }
+
+  sfig01:
+    canvas_in: [13.20, 10.20]
+    orig_pdf: intake/supp/41698_2026_1774_MOESM1_ESM.pdf
+    orig_page_index: 0
+    orig_crop_norm: [0.180, 0.120, 0.842, 0.478]
+    panel_tag_pt: 16.0
+    panels_layout:
+      A: { x: 0.00, y: 0.00, w: 5.60, h: 3.60, tag_dx: 0.08, tag_dy: 0.22 }
+      B: { x: 5.60, y: 0.00, w: 7.60, h: 3.60, tag_dx: 0.06, tag_dy: 0.22 }
+      C: { x: 0.00, y: 3.60, w: 6.00, h: 6.60, tag_dx: 0.08, tag_dy: 0.22 }
+      D: { x: 6.00, y: 3.60, w: 7.20, h: 6.60, tag_dx: 0.06, tag_dy: 0.22 }
+
+  sfig02:
+    canvas_in: [12.00, 7.25]
+    orig_pdf: intake/supp/41698_2026_1774_MOESM1_ESM.pdf
+    orig_page_index: 1
+    orig_crop_norm: [0.1544, 0.0942, 0.8485, 0.3879]
+    panel_tag_pt: 15.0
+    panels_layout:
+      A: { x: 0.00, y: 0.000, w: 4.00, h: 3.625, tag_dx: 0.06, tag_dy: 0.22 }
+      B: { x: 4.00, y: 0.000, w: 4.00, h: 3.625, tag_dx: 0.04, tag_dy: 0.22 }
+      C: { x: 8.00, y: 0.000, w: 4.00, h: 3.625, tag_dx: 0.04, tag_dy: 0.22 }
+      D: { x: 0.00, y: 3.625, w: 4.00, h: 3.625, tag_dx: 0.06, tag_dy: 0.22 }
+      E: { x: 4.00, y: 3.625, w: 4.00, h: 3.625, tag_dx: 0.04, tag_dy: 0.22 }
+
+  sfig03:
+    canvas_in: [10.60, 11.60]
+    orig_pdf: intake/supp/41698_2026_1774_MOESM1_ESM.pdf
+    orig_page_index: 2
+    orig_crop_norm: [0.1842, 0.0884, 0.8488, 0.6009]
+    panel_tag_pt: 16.0
+    panels_layout:
+      A: { x: 0.00, y: 0.00, w: 10.60, h: 5.35, tag_dx: 0.06, tag_dy: 0.22 }
+      B: { x: 0.00, y: 5.35, w: 10.60, h: 6.25, tag_dx: 0.06, tag_dy: 0.22 }
+
+  sfig04:
+    canvas_in: [11.00, 12.40]
+    orig_pdf: intake/supp/41698_2026_1774_MOESM1_ESM.pdf
+    orig_page_index: 3
+    orig_crop_norm: [0.1867, 0.1056, 0.8078, 0.6004]
+    panel_tag_pt: 16.0
+    panels_layout:
+      A: { x: 0.00, y: 0.00, w: 5.90,  h: 5.10, tag_dx: 0.06, tag_dy: 0.22 }
+      B: { x: 5.90, y: 0.00, w: 5.10,  h: 5.10, tag_dx: 0.04, tag_dy: 0.22 }
+      C: { x: 0.00, y: 5.10, w: 11.00, h: 7.30, tag_dx: 0.06, tag_dy: 0.22 }
+
+  sfig05:
+    canvas_in: [7.50, 5.60]
+    orig_pdf: intake/supp/41698_2026_1774_MOESM1_ESM.pdf
+    orig_page_index: 4
+    orig_crop_norm: [0.4197, 0.1080, 0.7080, 0.2603]
+    panel_tag_pt: 0.0
+    panels_layout:
+      A: { x: 0.00, y: 0.00, w: 7.50, h: 5.60 }
+
+  sfig06:
+    canvas_in: [13.20, 8.00]
+    orig_pdf: intake/supp/41698_2026_1774_MOESM1_ESM.pdf
+    orig_page_index: 5
+    orig_crop_norm: [0.1512, 0.1013, 0.8488, 0.3938]
+    panel_tag_pt: 0.0
+    panels_layout:
+      A: { x: 0.00, y: 0.00, w: 13.20, h: 8.00 }
+
+panels:
+  fig01_B:
+    script: src/panels/fig01/fig01_B.R
+    native_packages: [tidydr, ggplot2, ggrepel]
+    native_fn: tidydr::theme_dr
+    native_tier: L2
+    physical_size_in: { width: 3.85, height: 3.55 }
+    geometry_topology: "embedding_umap_scatter (28,963-cell global UMAP colored by 8 lineages)"
+    frame_grid_separator: "open_corner_L_axes (tidydr::theme_dr short L-arrows, blank grid)"
+    stroke_and_outliers: "geom_stroke: none (borderless points size=0.34); outliers: N/A"
+    legend_alignment: "none (direct bold centroid labels on clusters + bold italic n=28,963 cells)"
+    palette_eyedropper: ["#425785", "#409079", "#9F2B39", "#B2DB87", "#92B8DA", "#D6873B", "#C65341", "#52A5C1"]
+    typography_callouts: "bold sans-serif centroid labels with crisp white halo, bold italic cell count"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig01_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 0.00) size 3.85x3.55in on 14.40x16.05in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "28,963-cell global UMAP with native tidydr::theme_dr corner L-axes, saturated 8-lineage palette, bold cluster labels, n=28,963 cells"
+  fig01_C:
+    script: src/panels/fig01/fig01_C.R
+    native_packages: [Seurat, ggplot2, patchwork]
+    native_fn: Seurat::FeaturePlot
+    native_tier: L2
+    native_object_rds: data_small/step01_scrna_full_qc.rds
+    physical_size_in: { width: 4.15, height: 3.55 }
+    geometry_topology: "3x3_feature_umap_grid (9 canonical markers CD3D..VWF via native Seurat::FeaturePlot)"
+    frame_grid_separator: "borderless_3x3_subpanels (theme_void, compact spacing)"
+    stroke_and_outliers: "geom_stroke: none (borderless points order=TRUE); outliers: per-gene q98 cap"
+    legend_alignment: "right_single_vertical_colorbar (clean Exp. min..max slender framed bar; zero grey canvas note -> per-gene q98 cap archived in runs/fig01_notes.md)"
+    palette_eyedropper: ["#EBEBEB", "#E4B2B2", "#C75656", "#9B1D2C"]
+    typography_callouts: "bold centered gene titles above each UMAP, min/max ticks; zero grey canvas disclaimer (per-gene q98 cap archived in runs/fig01_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig01_notes.md)"
+    spatial_proportion_anchors: "slot (3.85, 0.00) size 4.15x3.55in on 14.40x16.05in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas Native Seurat::FeaturePlot 3x3 canonical markers on step01_scrna_full_qc.rds, grey-to-crimson scale + compact right Exp. colorbar (zero grey canvas text -> runs/fig01_notes.md)"
+  fig01_D:
+    script: src/panels/fig01/fig01_D.R
+    native_packages: [Seurat, ggplot2, cowplot]
+    native_fn: Seurat::DotPlot
+    native_tier: L2
+    native_object_rds: data_small/step01_scrna_full_qc.rds
+    physical_size_in: { width: 6.40, height: 3.55 }
+    geometry_topology: "faceted_multibox_dotplot (5 lineage gene-block facets via Seurat::DotPlot(features = named_list_5) + facet_grid(~feature.groups, scales='free_x', space='free_x') + 1:1 aligned bottom lineage color strip; 240/240 dots bound to frozen fig01_dotplot_markers.tsv scaled_exp & pct_exp with max_abs_diff < 1e-12)"
+    frame_grid_separator: "white_gap_facets (panel.spacing=3.2pt, crisp per-facet black border linewidth=0.55, hidden grey facet strips, zero dashed vlines)"
+    stroke_and_outliers: "geom_stroke: none (clean borderless solid circles shape=16); outliers: scales::squish visual cap on [-0.5, 2.5]"
+    legend_alignment: "top_horizontal_dual (left Average Expression yellow-to-purple bar, right Percent Expressed 25/50/75 black dots)"
+    palette_eyedropper: ["#FDE725", "#5DC863", "#21908C", "#3B528B", "#2D1E5E"]
+    typography_callouts: "italic celltype y-labels, vertical italic gene x-labels, bold 5-lineage Defining genes of: strip"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig01_notes.md)"
+    spatial_proportion_anchors: "slot (8.00, 0.00) size 6.40x3.55in on 14.40x16.05in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Native Seurat::DotPlot(features=named_list_5) 5 white-gap framed sub-boxes with 240/240 exact frozen fig01_dotplot_markers.tsv color/pct binding (max_abs_diff < 1e-12) + exact 1:1 faceted bottom 5-lineage color strip"
+  fig01_E:
+    script: src/panels/fig01/fig01_E.R
+    native_packages: [ggplot2]
+    native_fn: ggplot2::facet_wrap
+    native_tier: L2
+    physical_size_in: { width: 14.40, height: 3.30 }
+    geometry_topology: "5_sample_faceted_umap (1x5 horizontal facet row of individual patient UMAPs)"
+    frame_grid_separator: "open_classic_axes (left/bottom black axis lines with numeric ticks, blank strip backgrounds)"
+    stroke_and_outliers: "geom_stroke: none (borderless points size=0.28); outliers: N/A"
+    legend_alignment: "right_vertical_borderless (8 celltypes italic)"
+    palette_eyedropper: ["#425785", "#409079", "#9F2B39", "#B2DB87", "#92B8DA", "#D6873B", "#C65341", "#52A5C1"]
+    typography_callouts: "true plotmath superscript LN-/LN+ via label_parsed, zero tofu glyphs"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig01_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 3.55) size 14.40x3.30in on 14.40x16.05in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "5-sample faceted UMAP with true plotmath superscript LN-/LN+ strip labels, saturated 8-celltype palette, crisp numeric axes & right legend"
+  fig01_F:
+    script: src/panels/fig01/fig01_F.R
+    native_packages: [ggplot2, patchwork]
+    native_fn: ggplot2::geom_col
+    native_tier: L2
+    physical_size_in: { width: 7.90, height: 4.80 }
+    geometry_topology: "dual_stacked_composition_bars_with_ribbons (left 5-sample horizontal fill bars Endo-left to T-cell-right matching ORIG + right 3-tissue vertical fill bars connected by translucent geom_polygon ribbons alpha=0.34 across ANT -> Tumor(LN−) -> Tumor(LN+))"
+    frame_grid_separator: "open_classic_axes (crisp black left/bottom axes linewidth=0.70, blank grid)"
+    stroke_and_outliers: "geom_stroke: none on stacked bar segments & ribbons; outliers: N/A"
+    legend_alignment: "top_center_shared_1row (single Celltype 8-swatch horizontal legend above both subpanels)"
+    palette_eyedropper: ["#425785", "#409079", "#9F2B39", "#B2DB87", "#92B8DA", "#D6873B", "#C65341", "#52A5C1"]
+    typography_callouts: "true Unicode minus in Tumor(LN−), 0.00-1.00 and 0%-100% percentage ticks"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig01_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 6.85) size 7.90x4.80in on 14.40x16.05in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Left 5-sample horizontal stacked bars (original stacking order) + right 3-tissue vertical stacked bars joined by translucent composition ribbons, single top shared 8-celltype legend"
+  fig01_G:
+    script: src/panels/fig01/fig01_G.R
+    native_packages: [ComplexHeatmap, circlize, ggplot2]
+    native_fn: ComplexHeatmap::Heatmap
+    native_tier: L2
+    physical_size_in: { width: 3.55, height: 4.80 }
+    geometry_topology: "annotated_tile_heatmap + row_aligned_scdist_forest (8x3 Ro/e matrix fused 1:1 with right Dist. 95% CI errorbar panel colored per celltype via W2_PAL_FIG1_CT8)"
+    frame_grid_separator: "outer_thick_black (#111111 lwd=1.8) + inner_thin_charcoal (#3D3D3D lwd=0.75) + left/bottom black ticks + framed right forest box"
+    stroke_and_outliers: "tile charcoal 0.75, outer black 1.8, celltype-colored W2_PAL_FIG1_CT8 forest dots (pch=21, black outline) & matched-color CI whiskers; outliers: N/A"
+    legend_alignment: "heatmap_body_center (standalone titleless top Ro/e colorbar anchored at exact x=0.5 npc of roe_1g body, measured 0.000000pt error, Ro/e text 2.0mm left)"
+    palette_eyedropper: ["#26355C", "#42709B", "#89B7D6", "#D9E8F2", "#F4DCD9", "#D1695D", "#9B2F32", "#631722"]
+    typography_callouts: "true minus in Tumor(LN−), bold in-cell +/++++ symbols, exact Dist. (lo-hi) labels; zero grey canvas footnote (Throcytes x Tumor(LN+) max Ro/e=2.8853 & P02 LN+ n=1 archived in runs/fig01_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig01_notes.md)"
+    spatial_proportion_anchors: "slot (7.90, 6.85) size 3.55x4.80in on 14.40x16.05in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas ComplexHeatmap Ro/e with 0.0000pt centered top colorbar + row-aligned TOKEN_PAL_FIG1_CT8 celltype-colored scDist forest annotation (zero grey footnote -> runs/fig01_notes.md)"
+  fig01_H:
+    script: src/panels/fig01/fig01_H.R
+    native_packages: [ggplot2]
+    native_fn: ggplot2::geom_col
+    native_tier: L2
+    physical_size_in: { width: 2.95, height: 4.80 }
+    geometry_topology: "bidirectional_horizontal_bar (Myeloid scDist condition difference scores Positive vs Negative with crisp bidirectional black arrows)"
+    frame_grid_separator: "full_box (crisp black outer border linewidth=0.80 + solid zero vline, blank grid)"
+    stroke_and_outliers: "geom_stroke: thin dark bar edge (linewidth=0.25) + closed-head black directional arrows; outliers: N/A"
+    legend_alignment: "inside_bottom_right_boxed (Negative/Positive white-fill black-bordered box)"
+    palette_eyedropper: ["#296097", "#B2DB87"]
+    typography_callouts: "italic gene y-labels, Higher in Tumor(LN−)/Tumor(LN+) directional annotations + black arrows; zero grey canvas footnote (P02 LN+ n=1 descriptive boundary archived in runs/fig01_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig01_notes.md)"
+    spatial_proportion_anchors: "slot (11.45, 6.85) size 2.95x4.80in on 14.40x16.05in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas Myeloid scDist bidirectional condition difference horizontal bars (green Positive / steel-blue Negative), zero line, bidirectional black arrows, crisp black border (zero grey footnote -> runs/fig01_notes.md)"
+  fig01_I:
+    script: src/panels/fig01/fig01_I.R
+    native_packages: [irGSEA, ComplexHeatmap]
+    native_fn: irGSEA::irGSEA.upset
+    native_tier: L1
+    native_object_rds: data_small/fig01/sfig01_irgsea_ln_neg.rds
+    physical_size_in: { width: 7.20, height: 4.40 }
+    geometry_topology: "native_irgsea_upset_up_only (explicitly subsetted to direction == 'up' & nominal RRA p < 0.05 -> strictly 69 activated entries; left set-size bars + zebra dot-connection matrix + top intersection counts)"
+    frame_grid_separator: "native_zebra_matrix + black-bordered left and top bars"
+    stroke_and_outliers: "black outlines on left/top bars, solid black active dots; outliers: N/A"
+    legend_alignment: "none (celltypes directly labeled between left bars and matrix, unified W2_PAL_FIG1_CT8 palette)"
+    palette_eyedropper: ["#409079", "#52A5C1", "#B2DB87", "#C65341", "#92B8DA", "#D6873B", "#425785", "#9F2B39"]
+    typography_callouts: "plotmath bold superscript title HallMark pathways activated in Tumor/LN− (RRA); zero grey canvas caption (nominal RRA p<0.05 direction=='up' n=69 & P02 boundary archived in runs/fig01_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig01_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 11.65) size 7.20x4.40in on 14.40x16.05in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas Native irGSEA::irGSEA.upset on direction=='up' subset of sfig01_irgsea_ln_neg.rds (asserted n=69), unified TOKEN_PAL_FIG1_CT8 bars, zebra dot matrix (zero grey caption -> runs/fig01_notes.md)"
+  fig01_J:
+    script: src/panels/fig01/fig01_J.R
+    native_packages: [irGSEA, ComplexHeatmap]
+    native_fn: irGSEA::irGSEA.upset
+    native_tier: L1
+    native_object_rds: data_small/fig01/sfig01_irgsea_ln_pos.rds
+    physical_size_in: { width: 7.20, height: 4.40 }
+    geometry_topology: "native_irgsea_upset_up_only (explicitly subsetted to direction == 'up' & nominal RRA p < 0.05 -> strictly 45 activated entries; left set-size bars + zebra dot-connection matrix + top intersection counts)"
+    frame_grid_separator: "native_zebra_matrix + black-bordered left and top bars"
+    stroke_and_outliers: "black outlines on left/top bars, solid black active dots; outliers: N/A"
+    legend_alignment: "none (celltypes directly labeled between left bars and matrix, unified W2_PAL_FIG1_CT8 palette)"
+    palette_eyedropper: ["#409079", "#52A5C1", "#B2DB87", "#C65341", "#92B8DA", "#D6873B", "#425785", "#9F2B39"]
+    typography_callouts: "plotmath bold superscript title HallMark pathways activated in Tumor/LN+ (RRA); zero grey canvas caption (nominal RRA p<0.05 direction=='up' n=45 & P02 boundary archived in runs/fig01_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig01_notes.md)"
+    spatial_proportion_anchors: "slot (7.20, 11.65) size 7.20x4.40in on 14.40x16.05in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas Native irGSEA::irGSEA.upset on direction=='up' subset of sfig01_irgsea_ln_pos.rds (asserted n=45), unified TOKEN_PAL_FIG1_CT8 bars, zebra dot matrix (zero grey caption -> runs/fig01_notes.md)"
+  fig02_A:
+    script: src/panels/fig02/fig02_A.R
+    native_packages: [ComplexHeatmap, circlize, ggplot2]
+    native_fn: ComplexHeatmap::Heatmap
+    native_tier: L2
+    physical_size_in: { width: 8.60, height: 4.70 }
+    geometry_topology: "split_block_similarity_heatmap + flush_right_mp_gene_card + far_right_legends (117-program Ward.D2 matrix bijectively locked 8/8 to frozen fig02_mp_composition.tsv: MP8=P02x16, MP6=P03x8; 3 strict non-overlapping grid viewports 0.47|0.39|0.14)"
+    frame_grid_separator: "white_gap_8block_splits (row_split/column_split=mp_factor, 0.8mm gaps) + 8 diagonal block frames (black lwd=0.85, crimson #AD002B lwd=1.55 on MP8) + dashed horizontal dividers between MP1-MP8 text rows"
+    stroke_and_outliers: "raster similarity matrix, solid black MP strip & diagonal block frames; outliers: N/A"
+    legend_alignment: "far_right_stacked (Similarity colorbar above Meta Program 8-color swatch legend in dedicated 0.14 right viewport, zero overlap)"
+    palette_eyedropper: ["#F8F8F6", "#B6D2E6", "#588BC0", "#2A548E", "#0C2B54"]
+    typography_callouts: "bold MP1-MP8 headers + italic top genes from frozen fig02_mp_genes.tsv, bold crimson MP8 highlight; zero grey canvas footnote (de novo 35-gene MP8 vs paper 37-gene MP8 17/37 overlap & 2B-D vs 2E attribution archived in runs/fig02_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 0.00) size 8.60x4.70in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas ComplexHeatmap 117-program 8/8 bijective Step 03 split heatmap (MP8=P02x16, MP6=P03x8, 0.8mm white gaps, diagonal frames) + flush 8-row MP card + far-right legends (zero grey footnote -> runs/fig02_notes.md)"
+  fig02_B:
+    script: src/panels/fig02/fig02_B.R
+    native_packages: [tidydr, ggplot2]
+    native_fn: tidydr::theme_dr
+    native_tier: L2
+    physical_size_in: { width: 2.85, height: 2.25 }
+    geometry_topology: "embedding_umap_scatter + dashed_niche_ellipse (epithelial MP-UMAP by tissue_group)"
+    frame_grid_separator: "open_corner_L_axes (tidydr::theme_dr short L-arrows, blank grid)"
+    stroke_and_outliers: "geom_stroke: none on scatter points; dashed dark ellipse linewidth=0.55; outliers: N/A"
+    legend_alignment: "inside_bottom_left_borderless (ANT / Tumor(LN−) / Tumor(LN+))"
+    palette_eyedropper: ["#92B8DA", "#296098", "#B1DB87"]
+    typography_callouts: "umap_mp_1 / umap_mp_2 corner axis labels, true Unicode minus"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (8.60, 0.00) size 2.85x2.25in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Epithelial MP-UMAP by tissue_group with native tidydr::theme_dr corner L-axes, dashed ellipse around MP8/LN+ niche, crisp bottom-left legend"
+  fig02_C:
+    script: src/panels/fig02/fig02_C.R
+    native_packages: [tidydr, ggplot2]
+    native_fn: tidydr::theme_dr
+    native_tier: L2
+    physical_size_in: { width: 2.95, height: 2.25 }
+    geometry_topology: "continuous_feature_umap + dashed_niche_ellipse (epithelial MP-UMAP colored by MP8_UCell)"
+    frame_grid_separator: "open_corner_L_axes (tidydr::theme_dr short L-arrows, blank grid)"
+    stroke_and_outliers: "geom_stroke: none on scatter points; dashed ellipse; outliers: N/A"
+    legend_alignment: "right_vertical_framed_colorbar (MP8)"
+    palette_eyedropper: ["#E8F3EC", "#88C9A1", "#3B7EA8", "#1B2E5C"]
+    typography_callouts: "bold MP8 bottom-left annotation, umap_mp_1 / umap_mp_2"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (11.45, 0.00) size 2.95x2.25in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Epithelial MP-UMAP colored by continuous MP8 UCell score with native tidydr::theme_dr corner L-axes, dashed ellipse, crisp framed colorbar"
+  fig02_D:
+    script: src/panels/fig02/fig02_D.R
+    native_packages: [Seurat, ggplot2]
+    native_fn: Seurat::VlnPlot
+    native_tier: L2
+    native_object_rds: data_small/step04_epi_annotated.rds
+    physical_size_in: { width: 2.35, height: 2.45 }
+    geometry_topology: "borderless_violin + black_pointrange (native Seurat::VlnPlot(pt.size=0) colour=NA + internal solid black dot mean & SD vertical whisker; NO white boxplot)"
+    frame_grid_separator: "open_classic_axes (clean left/bottom black axes matching ORIG Fig 2D, blank grid)"
+    stroke_and_outliers: "geom_stroke: none on violins; solid black pointrange (size=2.0, lwd=0.72); outliers: hidden_NA"
+    legend_alignment: "none (3 tissue groups directly on x-axis)"
+    palette_eyedropper: ["#92B8DA", "#296098", "#B1DB87"]
+    typography_callouts: "bold MP8 title, true minus in Tumor(LN−), exact medians; zero grey canvas subtitle (cell-level 3-donor / LN+ n=1 boundary archived in runs/fig02_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (8.60, 2.25) size 2.35x2.45in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas Native Seurat::VlnPlot(pt.size=0) borderless violins + internal black dot-whisker pointrange, medians, open classic axes (zero grey subtitle -> runs/fig02_notes.md)"
+  fig02_E:
+    script: src/panels/fig02/fig02_E.R
+    native_packages: [ggplot2]
+    native_fn: ggplot2::geom_col
+    native_tier: L2
+    physical_size_in: { width: 3.45, height: 2.45 }
+    geometry_topology: "dual_xaxis_bar_and_polyline (bottom -log10(pvalue) horizontal bars + top Rich Factor polyline & dots)"
+    frame_grid_separator: "full_box (crisp thin black border linewidth=0.75, blank grid)"
+    stroke_and_outliers: "sky-blue bars with matched edge + navy polyline & white-rimmed dots; outliers: N/A"
+    legend_alignment: "none (dual top/bottom x-axes encode bar vs line directly)"
+    palette_eyedropper: ["#92B9DA", "#1F4E85"]
+    typography_callouts: "italic pathway names with proper TNFα/NF-κB/UV Response (DN) casing, bold top navy Rich Factor axis"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (10.95, 2.25) size 3.45x2.45in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Dual-x-axis MP8 Hallmark enrichment: bottom -log10(pvalue) sky-blue bars + top Rich Factor navy polyline & dots, crisp black border"
+  fig02_F:
+    script: src/panels/fig02/fig02_F.R
+    native_packages: [tidydr, ggplot2, cowplot]
+    native_fn: tidydr::theme_dr
+    native_tier: L2
+    physical_size_in: { width: 4.95, height: 4.20 }
+    geometry_topology: "cluster_tsne + pure_circular_cluster_badges + right_grouped_badge_legend (13 clusters c00-c12 with lush point density size=1.08 & pure circular badges geom_point(shape=21, size=5.4, stroke=0.40) + centered bold geom_text matching right legend 1:1)"
+    frame_grid_separator: "open_corner_L_axes (tidydr::theme_dr short L-arrows, blank grid)"
+    stroke_and_outliers: "geom_stroke: none on scatter points (size=1.08), crisp dark border (stroke=0.40) on pure circular badges; outliers: N/A"
+    legend_alignment: "right_grouped_6subtype_badges (Epithelial Clusters: circular badges paired with 6 italic superscript subtype names)"
+    palette_eyedropper: ["#408F79", "#51A5C1", "#B1DB87", "#C75240", "#92B9DA", "#D6873C", "#435786", "#9F2B38", "#B6AA82", "#E5C64B"]
+    typography_callouts: "bold high-contrast white/dark lowercase c00-c12 centered inside pure circular badges, true plotmath superscript + on 6 epithelial subtypes"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 4.70) size 4.95x4.20in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Epithelial cluster t-SNE with lush point density, native tidydr L-axes, pure circular colored badges (1:1 with right circular legend) + true superscript +"
+  fig02_G:
+    script: src/panels/fig02/fig02_G.R
+    native_packages: [ComplexHeatmap, circlize]
+    native_fn: ComplexHeatmap::Heatmap
+    native_tier: L2
+    physical_size_in: { width: 6.20, height: 4.20 }
+    geometry_topology: "chromosomal_cnv_heatmap (B/T reference top + epithelial clusters C00-C12 split by chr1-22)"
+    frame_grid_separator: "chromosome_column_splits + row_cluster_splits (thin charcoal border lwd=0.65)"
+    stroke_and_outliers: "raster CNV body capped at q98.5 = ±0.146 (full matrix range −0.25 to +0.51 & saturation archived in runs/fig02_notes.md)"
+    legend_alignment: "top_horizontal_topcenter_title (clean 'Inferred CNV' title with −0.146 (loss) / 0 (ref) / +0.146 (gain) ticks; saturation & full range archived in runs/fig02_notes.md)"
+    palette_eyedropper: ["#214D86", "#FFFFFF", "#B5242B"]
+    typography_callouts: "non-overlapping chr1-22 labels, clean top 'Inferred CNV' & bottom 'Genomic Region (Chromosome)' titles; zero canvas disclaimer (infercnvpy & saturation range archived in runs/fig02_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (4.95, 4.70) size 6.20x4.20in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas infercnvpy full-chromosome ComplexHeatmap with clean 'Inferred CNV' & 'Genomic Region (Chromosome)' titles (q98.5 saturation & full range archived in runs/fig02_notes.md)"
+  fig02_H:
+    script: src/panels/fig02/fig02_H.R
+    native_packages: [tidydr, ggplot2, patchwork]
+    native_fn: tidydr::theme_dr
+    native_tier: L2
+    physical_size_in: { width: 3.25, height: 4.20 }
+    geometry_topology: "stacked_2panel_feature_tsne_independent_scales (top nTFCs AddModuleScore benign_score + bottom MP8 UCell score with dashed ellipses & 4 external whitespace C01/C02/C05/C08 leader-line labels)"
+    frame_grid_separator: "open_corner_L_axes (tidydr::theme_dr on both stacked subpanels)"
+    stroke_and_outliers: "geom_stroke: none on points; colored dashed ellipses + straight colored geom_segment leader lines; outliers: q2–q98 visual cap (exact ranges archived in runs/fig02_notes.md)"
+    legend_alignment: "independent_right_numeric_colorbars (clean titles: top 'AddModuleScore', bottom 'UCell score'; q2–q98 caps & full ranges archived in runs/fig02_notes.md)"
+    palette_eyedropper: ["#ECECEC", "#E0A3A3", "#C2595E", "#8E1B28"]
+    typography_callouts: "bold nTFCs and MP8 titles, numeric ticks on each independent colorbar, external whitespace C01/C02/C05/C08 labels with colored straight leader lines"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (11.15, 4.70) size 3.25x4.20in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas stacked nTFCs (AddModuleScore) & MP8 (UCell) t-SNE with clean algorithm-labeled numeric colorbars + 4 external C01/C02/C05/C08 leader-line labels (cap ranges -> runs/fig02_notes.md)"
+  fig02_I:
+    script: src/panels/fig02/fig02_I.R
+    native_packages: [ComplexHeatmap, circlize]
+    native_fn: ComplexHeatmap::Heatmap
+    native_tier: L2
+    physical_size_in: { width: 3.15, height: 3.85 }
+    geometry_topology: "annotated_tile_heatmap (6 epithelial subtypes x 3 tissues Ro/e matrix with in-cell +/++++ symbols)"
+    frame_grid_separator: "outer_thick_black (#111111 lwd=1.8) + inner_thin_charcoal (#3D3D3D lwd=0.75) + left 6 and bottom 3 short black ticks"
+    stroke_and_outliers: "tile charcoal 0.75, outer black 1.8; outliers: N/A"
+    legend_alignment: "heatmap_body_center (standalone titleless top R o/e colorbar anchored at exact x=0.5 npc of roe_2i body, measured 0.000000pt error, R o/e text 2.0mm left)"
+    palette_eyedropper: ["#F4F9FC", "#C9E3F1", "#8ABCE0", "#5B8EC2", "#3B5E9E", "#243970"]
+    typography_callouts: "true plotmath superscript + on row names, crimson bolditalic TM4SF1+Malig, true minus in Tumor(LN−); zero grey canvas footnote (FN1+ Malig x Tumor(LN−) max Ro/e=2.776165 & P02 LN+ n=1 archived in runs/fig02_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 8.90) size 3.15x3.85in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas ComplexHeatmap 6-epithelial-subtype Ro/e with 0.0000pt centered top colorbar, left+bottom ticks, true superscript +, ocean-blue ramp (zero grey footnote -> runs/fig02_notes.md)"
+  fig02_J:
+    script: src/panels/fig02/fig02_J.R
+    native_packages: [Seurat, ggplot2]
+    native_fn: Seurat::VlnPlot
+    native_tier: L2
+    native_object_rds: data_small/step04_epi_annotated.rds
+    physical_size_in: { width: 4.00, height: 3.85 }
+    geometry_topology: "borderless_violin + black_pointrange (native Seurat::VlnPlot(pt.size=0) colour=NA + internal solid black dot mean & SD vertical whisker; NO white boxplot)"
+    frame_grid_separator: "open_classic_axes (clean left/bottom black axes matching ORIG Fig 2J, blank grid)"
+    stroke_and_outliers: "geom_stroke: none on violins; solid black pointrange (size=2.1, lwd=0.75); outliers: hidden_NA"
+    legend_alignment: "none (6 subtypes ordered by ascending median on x-axis)"
+    palette_eyedropper: ["#92B9DA", "#B1DB87", "#7CC07A", "#8A8D91", "#296098", "#408F79"]
+    typography_callouts: "true plotmath superscript + on x-axis, exact medians above violins; zero grey canvas subtitle (n=2,528 cell-level descriptive boundary archived in runs/fig02_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (3.15, 8.90) size 4.00x3.85in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Native Seurat::VlnPlot(pt.size=0) borderless violins + black dot-whisker pointrange on CytoTRACE2_Score, medians, open classic axes, true superscript x-labels"
+  fig02_K:
+    script: src/panels/fig02/fig02_K.R
+    native_packages: [Seurat, ggplot2]
+    native_fn: Seurat::VlnPlot
+    native_tier: L2
+    native_object_rds: data_small/step04_epi_annotated.rds
+    physical_size_in: { width: 3.85, height: 3.85 }
+    geometry_topology: "borderless_violin + black_pointrange (native Seurat::VlnPlot(pt.size=0) colour=NA + internal solid black dot mean & SD vertical whisker; NO white boxplot)"
+    frame_grid_separator: "open_classic_axes (clean left/bottom black axes matching ORIG Fig 2K, blank grid)"
+    stroke_and_outliers: "geom_stroke: none on violins; solid black pointrange (size=2.1, lwd=0.75); outliers: hidden_NA"
+    legend_alignment: "none (6 subtypes ordered by ascending median on x-axis)"
+    palette_eyedropper: ["#408F79", "#296098", "#8A8D91", "#7CC07A", "#92B9DA", "#B1DB87"]
+    typography_callouts: "true plotmath superscript + on x-axis, exact medians above violins; zero grey canvas subtitle (n=2,528 cell-level descriptive boundary archived in runs/fig02_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (7.15, 8.90) size 3.85x3.85in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Native Seurat::VlnPlot(pt.size=0) borderless violins + black dot-whisker pointrange on CancerSEA_Stemness, medians, open classic axes, true superscript x-labels"
+  fig02_L:
+    script: src/panels/fig02/fig02_L.R
+    native_packages: [monocle, tidydr, ggridges, patchwork]
+    native_fn: monocle::plot_cell_trajectory
+    native_tier: L2
+    native_object_rds: data_small/fig02/fig02_monocle2_epi_cds.rds
+    physical_size_in: { width: 3.40, height: 3.85 }
+    geometry_topology: "ddrtree_trajectory + stacked_pseudotime_ridges (top native monocle DDRTree with 1 branch node Y_12 + bottom native ggridges 6-subtype density ridges)"
+    frame_grid_separator: "open_short_L_axes on top trajectory (tidydr::theme_dr open L-axis, zero closed box) + clean bottom classic x-axis on ridges"
+    stroke_and_outliers: "black DDRTree backbone & branch node 1; thin dark ridge outline lwd=0.35; outliers: N/A"
+    legend_alignment: "left_vertical_colorbar (Pseudotime on left of top trajectory)"
+    palette_eyedropper: ["#162B4E", "#376A96", "#7FB3D5", "#D6ECF8"]
+    typography_callouts: "Component 1/2 open L-axes, true plotmath superscript + on ridge y-labels; zero grey canvas caption (frozen Monocle2 single branch node Y_12 vs original 2-node topology archived in runs/fig02_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (11.00, 8.90) size 3.40x3.85in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas native monocle::plot_cell_trajectory with tidydr open short L-axes + bottom native ggridges ridges (zero grey caption -> runs/fig02_notes.md)"
+  fig02_M:
+    script: src/panels/fig02/fig02_M.R
+    native_packages: [monocle, patchwork]
+    native_fn: monocle::plot_cell_trajectory
+    native_tier: L2
+    native_object_rds: data_small/fig02/fig02_monocle2_epi_cds.rds
+    physical_size_in: { width: 5.10, height: 3.75 }
+    geometry_topology: "2x2_ddrtree_trajectory_grid (Celltype + CD44, CAV1, EPCAM expression via native monocle::plot_cell_trajectory)"
+    frame_grid_separator: "borderless_subpanels with bottom-left open L-axis on CAV1 matching ORIG Fig 2M"
+    stroke_and_outliers: "black DDRTree backbone & branch node 1; outliers: q98 expression cap"
+    legend_alignment: "right_compact (Celltype legend on top-left panel, Exp. Low-High colorbar on bottom-right EPCAM)"
+    palette_eyedropper: ["#3B2870", "#2C7BB6", "#4BB39A", "#C7E968", "#FDE725"]
+    typography_callouts: "bold italic CD44/CAV1/EPCAM titles, true plotmath superscript + on Celltype legend; zero grey canvas caption (frozen Monocle2 single branch node Y_12 vs original 2-node topology archived in runs/fig02_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 12.75) size 5.10x3.75in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas 2x2 native monocle::plot_cell_trajectory on fig02_monocle2_epi_cds.rds (zero grey caption -> runs/fig02_notes.md)"
+  fig02_N:
+    script: src/panels/fig02/fig02_N.R
+    native_packages: [irGSEA, ggplot2, gtable]
+    native_fn: irGSEA::irGSEA.bubble
+    native_tier: L2
+    native_object_rds: data_small/fig02/fig02_irgsea_cancersea.rds
+    physical_size_in: { width: 4.90, height: 3.75 }
+    geometry_topology: "native_irgsea_bidirectional_bubble_with_untested_crosses (5 malignant subtypes x 14 CancerSEA states x 2 directions = 140 cells: 10 tested p<0.05 coral dots, 74 tested p>=0.05 teal dots, 56 untested/no-RRA-record cells explicitly masked as faint grey 'x' in native pointsGrob)"
+    frame_grid_separator: "thin black matrix border + top dual Cluster & Direction annotation strips"
+    stroke_and_outliers: "borderless scaled RRA bubbles (84 tested) + crisp faint grey pch=4 'x' marks (56 untested, asserted exact 56/74/10 split); outliers: N/A"
+    legend_alignment: "right_2x2_compact_grid_plus_untested_key (Cluster/Direction | RRA/P Value + dedicated pure-black 'untested / no RRA record' legend key, zero clipping)"
+    palette_eyedropper: ["#3B6BA5", "#DE2D26", "#A8DEE0", "#F8766D", "#B2BAC2"]
+    typography_callouts: "pure-black bold title 'CancerSEA Pathway Enrichment (irGSEA RRA)' & pure-black 'untested / no RRA record' legend key; zero grey canvas subtitle/caption (10/6/84/56 RRA breakdown archived in runs/fig02_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (5.10, 12.75) size 4.90x3.75in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Native irGSEA::irGSEA.bubble on fig02_irgsea_cancersea.rds with exact 56/74/10 vector-level distinction ('x' untested vs teal non-sig vs coral sig) and dedicated right legend key"
+  fig02_O:
+    script: src/panels/fig02/fig02_O.R
+    native_packages: [ggplot2]
+    native_fn: ggplot2::geom_tile
+    native_tier: L2
+    physical_size_in: { width: 4.40, height: 3.75 }
+    geometry_topology: "5_discrete_vertical_1d_kde_columns + quantile_polylines + right_endpoint_leaders (5 independent per-subtype vertical 1D KDE columns via geom_tile, zero cross-category horizontal interpolation + 0/25/50/75/100% dashed polylines + solid crimson mean + 6 straight geom_segment leader lines from exact col-5 right edge x=5.50)"
+    frame_grid_separator: "full_box (crisp black outer frame linewidth=0.65 around [0.5, 5.5] + subtle white vertical column hairlines at 1.5/2.5/3.5/4.5, blank grid)"
+    stroke_and_outliers: "discrete vertical KDE tiles + crisp dashed quantile lines, solid crimson mean & 6 straight right-side leader lines; outliers: full range 0-100%"
+    legend_alignment: "right_vertical_framed_colorbar (Density spectral ramp cleanly offset right of 6 leader labels via legend.box.margin)"
+    palette_eyedropper: ["#5E4FA2", "#398CBC", "#62B8AA", "#E2F39A", "#F46D43", "#D53E4F"]
+    typography_callouts: "bold AUCell's Distribution title, non-overlapping right-side 100%/75%/mean/50%/25%/0% labels linked by straight leaders to exact x=5.50 endpoints, true plotmath superscript + & crimson TM4SF1+Malig"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig02_notes.md)"
+    spatial_proportion_anchors: "slot (10.00, 12.75) size 4.40x3.75in on 14.40x16.50in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "AUCell's Distribution (CancerSEA_Metastasis) 5 discrete per-subtype vertical 1D KDE columns (geom_tile, zero horizontal interpolation) + quantile/mean polylines + 6 exact-endpoint leader lines"
+  fig03_A:
+    script: src/panels/fig03/fig03_A.R
+    native_packages: [tidydr, ggplot2, ggrepel]
+    native_fn: tidydr::theme_dr
+    native_tier: L2
+    physical_size_in: { width: 4.90, height: 3.85 }
+    geometry_topology: "tidydr::theme_dr (tidydr corner L-axes, saturated 11-subtype palette, bold superscript labels, dashed TAM ellipse)"
+    frame_grid_separator: "npj Precision Oncology crisp panel framing/axes matching original panel topology"
+    stroke_and_outliers: "theme_tokens.R calibrated strokes & clean publication outlier handling matching original panel"
+    legend_alignment: "compact publication legend aligned to panel body; zero grey disclaimers (archived in runs/fig03_notes.md)"
+    palette_eyedropper: "theme_tokens.R eyedropper-locked palette matching original panel"
+    typography_callouts: "pure #111111 primary ink with true plotmath superscripts & standard minus; Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 0.00) size 4.90x3.85in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "tidydr corner L-axes, saturated 11-subtype palette, bold superscript labels, dashed TAM ellipse"
+  fig03_B:
+    script: src/panels/fig03/fig03_B.R
+    native_packages: [Seurat, ggplot2]
+    native_fn: Seurat::DotPlot
+    native_tier: L2
+    native_object_rds: data_small/step05_myeloid_annotated.rds
+    physical_size_in: { width: 9.50, height: 3.85 }
+    geometry_topology: "faceted_multibox_dotplot (11 diagonal gene-block facets via Seurat::DotPlot(features = named_list) + facet_grid(~feature.groups, scales='free_x', space='free_x'))"
+    frame_grid_separator: "white_gap_facets (panel.spacing=3.2pt, per-facet crisp thin black border linewidth=0.55, hidden grey facet strips, zero internal dashed vlines)"
+    stroke_and_outliers: "geom_stroke: none (clean solid filled circles shape=16 without heavy black dot outlines); outliers: N/A"
+    legend_alignment: "right_stacked_order: [size_top: Percentage Expressed (0/25/50/75 solid black circles), color_bottom: Relative Expression (vertical black-bordered colorbar)]"
+    palette_eyedropper: ["#1B4985", "#6CA0C8", "#F2F2F2", "#D86A5A", "#8B0F1A"]
+    typography_callouts: "true plotmath superscript + on y-axis subtype labels, crimson bolditalic SPP1+TAM, vertical italic gene names unclipped"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (4.90, 0.00) size 9.50x3.85in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Native Seurat::DotPlot(features=named_list) 11 white-gap framed sub-boxes, borderless solid dots, Percentage top / Relative Expression bottom legends, true superscript y-labels"
+  fig03_C:
+    script: src/panels/fig03/fig03_C.R
+    native_packages: [ComplexHeatmap, circlize]
+    native_fn: ComplexHeatmap::Heatmap
+    native_tier: L2
+    physical_size_in: { width: 4.45, height: 4.65 }
+    geometry_topology: "ComplexHeatmap::Heatmap (ComplexHeatmap Spearman corr, charcoal inner grid + thick black diagonal cluster highlight frames, * stars, bold-framed colorbar, true superscript labels)"
+    frame_grid_separator: "npj Precision Oncology crisp panel framing/axes matching original panel topology"
+    stroke_and_outliers: "theme_tokens.R calibrated strokes & clean publication outlier handling matching original panel"
+    legend_alignment: "compact publication legend aligned to panel body; zero grey disclaimers (archived in runs/fig03_notes.md)"
+    palette_eyedropper: "theme_tokens.R eyedropper-locked palette matching original panel"
+    typography_callouts: "pure #111111 primary ink with true plotmath superscripts & standard minus; Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 3.85) size 4.45x4.65in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "ComplexHeatmap Spearman corr, charcoal inner grid + thick black diagonal cluster highlight frames, * stars, bold-framed colorbar, true superscript labels"
+  fig03_D:
+    script: src/panels/fig03/fig03_D.R
+    native_packages: [ComplexHeatmap, circlize]
+    native_fn: ComplexHeatmap::Heatmap
+    native_tier: L2
+    physical_size_in: { width: 2.95, height: 4.65 }
+    locked_gold_standard: true
+    geometry_topology: "annotated_tile_heatmap (11 subtypes x 3 tissues Ro/e matrix with in-cell +/++ symbols)"
+    frame_grid_separator: "outer_thick_black (#111111 lwd=1.8) + inner_thin_charcoal (#3D3D3D lwd=0.75) + left 11 and bottom 3 short black ticks (lwd=1.6)"
+    stroke_and_outliers: "tile border charcoal 0.75, outer border black 1.8; outliers: N/A"
+    legend_alignment: "heatmap_body_center (top horizontal R o/e colorbar centered directly over the 3-column heatmap body, matching ORIG Fig 3D)"
+    palette_eyedropper: ["#26355C", "#39638C", "#6C9FC1", "#C2D6E2", "#F4E3E4", "#D67B6B", "#A63F37", "#631722", "#4E0F19"]
+    typography_callouts: "true plotmath superscript + on row names, crimson bolditalic SPP1+TAM, true minus in Tumor(LN−), 10.8pt in-cell symbols; zero grey canvas footnote (Neut x Tumor(LN+) max Ro/e=3.205789 & P02 LN+ n=1 archived in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (4.45, 3.85) size 2.95x4.65in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Owner e371 + e422 aligned: outer #111 1.8 / inner #3D3D3D 0.75, top R o/e colorbar centered over heatmap body, 9-stop Ro/e=1.0 ramp uncapped 3.21, left+bottom ticks, plotmath superscript+"
+  fig03_E:
+    script: src/panels/fig03/fig03_E.R
+    native_packages: [ggplot2]
+    native_fn: ggplot2::geom_errorbar
+    native_tier: L3
+    native_fn_escalation_reason: "scDist::DistPlot/FDRDistPlot require a raw scDist S3 fit object not persisted in data_small/; fig03_myeloid_scdist.tsv stores frozen Dist. and 95% CI table, rendered with saturated outlined shape=21 dots, horizontal guides, crimson bold SPP1+TAM (P02 LN+ n=1 archived in runs/fig03_notes.md)."
+    physical_size_in: { width: 2.25, height: 4.65 }
+    geometry_topology: "ggplot2::geom_errorbar (scDist perturbation distance: dark-grey horizontal guides, large saturated shape=21 outlined dots + crisp CI bars, crimson bold SPP1+TAM, tight x-axis; zero grey subtitle -> runs/fig03_notes.md)"
+    frame_grid_separator: "npj Precision Oncology crisp panel framing/axes matching original panel topology"
+    stroke_and_outliers: "theme_tokens.R calibrated strokes & clean publication outlier handling matching original panel"
+    legend_alignment: "compact publication legend aligned to panel body; zero grey disclaimers (archived in runs/fig03_notes.md)"
+    palette_eyedropper: "theme_tokens.R eyedropper-locked palette matching original panel"
+    typography_callouts: "pure #111111 primary ink with true plotmath superscripts & standard minus; Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (7.40, 3.85) size 2.25x4.65in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas scDist perturbation distance: dark-grey horizontal guides, large saturated shape=21 outlined dots + crisp CI bars, crimson bold SPP1+TAM, pure-black ns labels (zero grey subtitle -> runs/fig03_notes.md)"
+  fig03_F:
+    script: src/panels/fig03/fig03_F.R
+    native_packages: [ggplot2, ggrepel]
+    native_fn: ggrepel::geom_label_repel
+    native_tier: L2
+    physical_size_in: { width: 4.75, height: 4.65 }
+    geometry_topology: "ggrepel::geom_label_repel (Libra DEG delta_pct vs logFC: saturated red/steel/grey points, dashed crosshairs, crisp white-fill black-bordered geom_label_repel boxes, outer black border; zero grey subtitle -> runs/fig03_notes.md)"
+    frame_grid_separator: "npj Precision Oncology crisp panel framing/axes matching original panel topology"
+    stroke_and_outliers: "theme_tokens.R calibrated strokes & clean publication outlier handling matching original panel"
+    legend_alignment: "compact publication legend aligned to panel body; zero grey disclaimers (archived in runs/fig03_notes.md)"
+    palette_eyedropper: "theme_tokens.R eyedropper-locked palette matching original panel"
+    typography_callouts: "pure #111111 primary ink with true plotmath superscripts & standard minus; Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (9.65, 3.85) size 4.75x4.65in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas Libra DEG delta_pct vs logFC: saturated red/steel/grey points, dashed crosshairs, crisp white-fill black-bordered geom_label_repel boxes, outer black border (zero grey subtitle -> runs/fig03_notes.md)"
+  fig03_G:
+    script: src/panels/fig03/fig03_G.R
+    native_packages: [ggplot2, patchwork]
+    native_fn: patchwork::wrap_plots
+    native_tier: L3
+    native_fn_escalation_reason: "Heterogeneous 5-track composite (2 separate UCell heatmap color scales + 3 Tissue/Sample/Count stacked bar tracks with exact cell counts) cannot be generated by a single native wrapper; assembled on locked 4-subtype y-order with white tile gaps and crisp black frames."
+    physical_size_in: { width: 11.15, height: 3.15 }
+    geometry_topology: "patchwork::wrap_plots (Dual-scale M1/M2 + CancerSEA white-gap heatmaps + black outer frame + Tissue/Sample/Count white-bordered stacked bars + native keys + true superscript row labels)"
+    frame_grid_separator: "npj Precision Oncology crisp panel framing/axes matching original panel topology"
+    stroke_and_outliers: "theme_tokens.R calibrated strokes & clean publication outlier handling matching original panel"
+    legend_alignment: "compact publication legend aligned to panel body; zero grey disclaimers (archived in runs/fig03_notes.md)"
+    palette_eyedropper: "theme_tokens.R eyedropper-locked palette matching original panel"
+    typography_callouts: "pure #111111 primary ink with true plotmath superscripts & standard minus; Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 8.50) size 11.15x3.15in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Dual-scale M1/M2 + CancerSEA white-gap heatmaps + black outer frame + Tissue/Sample/Count white-bordered stacked bars + native keys + true superscript row labels"
+  fig03_H:
+    script: src/panels/fig03/fig03_H.R
+    native_packages: [monocle, patchwork]
+    native_fn: monocle::plot_cell_trajectory
+    native_tier: L2
+    native_object_rds: data_small/fig03/fig03_monocle2_macro_cds.rds
+    physical_size_in: { width: 3.25, height: 3.15 }
+    geometry_topology: "monocle::plot_cell_trajectory (Native monocle::plot_cell_trajectory on fig03_monocle2_macro_cds.rds (Pseudotime top, subtype bottom) with real DDRTree backbone & numbered black branch nodes)"
+    frame_grid_separator: "npj Precision Oncology crisp panel framing/axes matching original panel topology"
+    stroke_and_outliers: "theme_tokens.R calibrated strokes & clean publication outlier handling matching original panel"
+    legend_alignment: "compact publication legend aligned to panel body; zero grey disclaimers (archived in runs/fig03_notes.md)"
+    palette_eyedropper: "theme_tokens.R eyedropper-locked palette matching original panel"
+    typography_callouts: "pure #111111 primary ink with true plotmath superscripts & standard minus; Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (11.15, 8.50) size 3.25x3.15in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Native monocle::plot_cell_trajectory on fig03_monocle2_macro_cds.rds (Pseudotime top, subtype bottom) with real DDRTree backbone & numbered black branch nodes"
+  fig03_I:
+    script: src/panels/fig03/fig03_I.R
+    native_packages: [ggplot2, patchwork]
+    native_fn: ggplot2::geom_smooth
+    native_tier: L2
+    physical_size_in: { width: 5.65, height: 3.05 }
+    geometry_topology: "ggplot2::geom_smooth (Dual-facet M1 vs M2 polarization LOESS scatter (Tissue left, Subtype right), y=x dashed diagonal, crisp black frames, pure-black 3-group Spearman R callout; zero grey prefix -> runs/fig03_notes.md)"
+    frame_grid_separator: "npj Precision Oncology crisp panel framing/axes matching original panel topology"
+    stroke_and_outliers: "theme_tokens.R calibrated strokes & clean publication outlier handling matching original panel"
+    legend_alignment: "compact publication legend aligned to panel body; zero grey disclaimers (archived in runs/fig03_notes.md)"
+    palette_eyedropper: "theme_tokens.R eyedropper-locked palette matching original panel"
+    typography_callouts: "pure #111111 primary ink with true plotmath superscripts & standard minus; Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 11.65) size 5.65x3.05in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas dual-facet M1 vs M2 polarization LOESS scatter (Tissue left, Subtype right), y=x dashed diagonal, crisp black frames, pure-black Spearman R callout (zero grey prefix -> runs/fig03_notes.md)"
+  fig03_J:
+    script: src/panels/fig03/fig03_J.R
+    native_packages: [Seurat, ggplot2]
+    native_fn: Seurat::VlnPlot
+    native_tier: L2
+    native_object_rds: data_small/step05_myeloid_annotated.rds
+    physical_size_in: { width: 2.95, height: 3.05 }
+    geometry_topology: "borderless_violin + black_pointrange (native Seurat::VlnPlot(pt.size=0) with colour=NA + internal solid black dot mean and vertical SD whisker; NO white inner boxplot)"
+    frame_grid_separator: "full_box (crisp thin black rectangular border linewidth=0.65, blank background grid)"
+    stroke_and_outliers: "geom_stroke: none on violins; solid black pointrange (point size=2.2, line lwd=0.75); outliers: hidden_NA"
+    legend_alignment: "none (4 subtypes encoded directly on x-axis)"
+    palette_eyedropper: ["#C84C37", "#9DCE78", "#8EBAD9", "#305A88"]
+    typography_callouts: "true plotmath superscript + on x-axis, crimson bolditalic SPP1+TAM, exact medians above violins; zero grey canvas subtitle (n=1,142 cell-level descriptive boundary archived in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (5.65, 11.65) size 2.95x3.05in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas Native Seurat::VlnPlot(pt.size=0) borderless saturated violins + internal black dot-whisker pointrange, medians, true superscript x-labels (zero grey subtitle -> runs/fig03_notes.md)"
+  fig03_K:
+    script: src/panels/fig03/fig03_K.R
+    native_packages: [Seurat, ggplot2]
+    native_fn: Seurat::VlnPlot
+    native_tier: L2
+    native_object_rds: data_small/step05_myeloid_annotated.rds
+    physical_size_in: { width: 2.95, height: 3.05 }
+    geometry_topology: "borderless_violin + black_pointrange (native Seurat::VlnPlot(pt.size=0) with colour=NA + internal solid black dot mean and vertical SD whisker; NO white inner boxplot)"
+    frame_grid_separator: "full_box (crisp thin black rectangular border linewidth=0.65, blank background grid)"
+    stroke_and_outliers: "geom_stroke: none on violins; solid black pointrange (point size=2.2, line lwd=0.75); outliers: hidden_NA"
+    legend_alignment: "none (4 subtypes encoded directly on x-axis)"
+    palette_eyedropper: ["#C84C37", "#9DCE78", "#8EBAD9", "#305A88"]
+    typography_callouts: "true plotmath superscript + on x-axis, crimson bolditalic SPP1+TAM, exact medians above violins; zero grey canvas subtitle (n=1,142 cell-level descriptive boundary archived in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (8.60, 11.65) size 2.95x3.05in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas Native Seurat::VlnPlot(pt.size=0) borderless saturated violins + internal black dot-whisker pointrange, medians, true superscript x-labels (zero grey subtitle -> runs/fig03_notes.md)"
+  fig03_L:
+    script: src/panels/fig03/fig03_L.R
+    native_packages: [gghalves, ggplot2]
+    native_fn: gghalves::geom_half_violin
+    native_tier: L2
+    physical_size_in: { width: 2.85, height: 3.05 }
+    geometry_topology: "split_half_violin + black_pointrange (left half Tumor(LN−) and right half Tumor(LN+) fused seamlessly at x-center + paired offset solid black dot mean & vertical SD whiskers; NO dodged full violins or white boxplots)"
+    frame_grid_separator: "full_box (crisp thin black rectangular border linewidth=0.65, blank background grid)"
+    stroke_and_outliers: "geom_stroke: none on half-violins (colour=NA); solid black pointrange (point size=2.2, line lwd=0.75); outliers: hidden_NA"
+    legend_alignment: "top_center_borderless (2 borderless color squares: Tumor(LN⁻) royal blue, Tumor(LN⁺) light grass green)"
+    palette_eyedropper: ["#2E6095", "#99CE78"]
+    typography_callouts: "true plotmath superscript −/+ on Tumor(LN⁻)/Tumor(LN⁺) legend, delta-median labels above pairs; zero grey canvas subtitle (LN− 2 donors vs LN+ 1 donor P02 archived in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (11.55, 11.65) size 2.85x3.05in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas seamless split half-violin (royal blue LN- left, light grass green LN+ right, colour=NA) + paired black dot-whisker pointranges, top borderless legend (zero grey subtitle -> runs/fig03_notes.md)"
+  fig03_M:
+    script: src/panels/fig03/fig03_M.R
+    native_packages: [ggplot2, ggrepel]
+    native_fn: ggrepel::geom_text_repel
+    native_tier: L2
+    physical_size_in: { width: 3.05, height: 4.60 }
+    geometry_topology: "continuous_dense_dot_ribbon (ranked 18,111-gene waterfall scatter, large dense dots size=1.8 forming smooth ribbon colored by -log10(padj))"
+    frame_grid_separator: "full_box + subtle_major_grid (theme_bw light grey major gridlines #E6E8EC linewidth=0.35, crisp thin black outer frame linewidth=0.75)"
+    stroke_and_outliers: "geom_stroke: none on ribbon points; crisp straight black leader lines (min.segment.length=0, linewidth=0.38); outliers: N/A"
+    legend_alignment: "inside_top_right_boxed (white-fill black-bordered box at c(0.76, 0.78), crisp title -log10(padj) unclipped)"
+    palette_eyedropper: ["#E6EAEF", "#C6DDD9", "#8BC2C0", "#5388A8", "#224A72"]
+    typography_callouts: "true plotmath superscript + in title SPP1+TAM and em-dash, upright non-italic black sans-serif gene labels with straight leader lines in whitespace"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 14.70) size 3.05x4.60in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Silver-grey to teal to deep-navy continuous dense dot ribbon, theme_bw light grey gridlines, upright gene callouts with straight black leaders, boxed top-right colorbar, true superscript title"
+  fig03_N:
+    script: src/panels/fig03/fig03_N.R
+    native_packages: [ggplot2]
+    native_fn: ggplot2::geom_boxplot
+    native_tier: L2
+    physical_size_in: { width: 6.45, height: 4.60 }
+    geometry_topology: "grouped_clean_boxplot (13 immune functions x 4 macrophage subtypes, borderless/thin-matched boxes with crisp thin whiskers and bold horizontal black median bars)"
+    frame_grid_separator: "open_classic + subtle_hgrid + hairline_vsep (theme_classic left/bottom black axes only, NO outer box border, NO heavy grey zebra bands, light grey horizontal major gridlines #E5E7EB + thin vertical group separators #D5D8DD)"
+    stroke_and_outliers: "geom_stroke: colored-match thin/none box edges + crisp thin dark whiskers + bold black median bar; outliers: hidden_NA (outlier.shape=NA, zero black dot clutter)"
+    legend_alignment: "top_center_borderless (4 solid borderless color rectangles in exact original order: SPP1+TAM royal blue, APOC1+TAM grass green, C1Q+TAM coral red, Cycling Mye sky blue)"
+    palette_eyedropper: ["#2E5F95", "#9DD17A", "#D64E3C", "#7EB0D5"]
+    typography_callouts: "true plotmath superscript + on top legend, space-separated 45-deg x-axis function labels, 0.00-1.00 y-ticks; zero grey canvas subtitle (n=1,142 cell-level descriptive boundary archived in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (3.05, 14.70) size 6.45x4.60in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Open classic axes + subtle grey hgrid + hairline vsep (no box frame, no zebra), outlier.shape=NA, exact 4-color order with bold black median bars, borderless top legend"
+  fig03_O:
+    script: src/panels/fig03/fig03_O.R
+    native_packages: [GseaVis, DOSE, patchwork]
+    native_fn: GseaVis::gseaNb
+    native_tier: L2
+    native_object_note: "Deterministic DOSE::gseaResult S4 constructed from frozen Step 05 fig03_spp1_gsea_{hallmark,curves}.tsv + fig03_spp1_deg_rank.tsv to guarantee 0.000 numerical drift vs audited Step 05 stats (native RDS fig03_spp1_gsea_obj.rds also available)."
+    physical_size_in: { width: 4.90, height: 4.60 }
+    geometry_topology: "GseaVis::gseaNb (Native GseaVis::gseaNb 2x2 Hallmark GSEA plots with crimson curve, zero line, fused barcode + red-blue rank strip, exact original title case & compact x-axis title, italic NES/P/Adj.P)"
+    frame_grid_separator: "npj Precision Oncology crisp panel framing/axes matching original panel topology"
+    stroke_and_outliers: "theme_tokens.R calibrated strokes & clean publication outlier handling matching original panel"
+    legend_alignment: "compact publication legend aligned to panel body; zero grey disclaimers (archived in runs/fig03_notes.md)"
+    palette_eyedropper: "theme_tokens.R eyedropper-locked palette matching original panel"
+    typography_callouts: "pure #111111 primary ink with true plotmath superscripts & standard minus; Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig03_notes.md)"
+    spatial_proportion_anchors: "slot (9.50, 14.70) size 4.90x4.60in on 14.40x19.30in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Native GseaVis::gseaNb 2x2 Hallmark GSEA plots with crimson curve, zero line, fused barcode + red-blue rank strip, exact original title case & compact x-axis title, italic NES/P/Adj.P"
+  sfig01_A:
+    script: src/panels/sfig01/sfig01_A.R
+    native_packages: [tidydr, ggplot2, ggrepel]
+    native_fn: tidydr::theme_dr
+    native_tier: L2
+    physical_size_in: { width: 5.60, height: 3.60 }
+    geometry_topology: "tidydr::theme_dr (25-cluster 28,963-cell UMAP with native tidydr::theme_dr corner L-axes, saturated 25-cluster palette, bold cluster numbers)"
+    frame_grid_separator: "npj Precision Oncology crisp panel framing/axes matching original panel topology"
+    stroke_and_outliers: "theme_tokens.R calibrated strokes & clean publication outlier handling matching original panel"
+    legend_alignment: "compact publication legend aligned to panel body; zero grey disclaimers (archived in runs/sfig01_notes.md)"
+    palette_eyedropper: "theme_tokens.R eyedropper-locked palette matching original panel"
+    typography_callouts: "pure #111111 primary ink with true plotmath superscripts & standard minus; Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/sfig01_notes.md)"
+    typography_optical_scale: "canvas_scale=1.83x (13.20in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/sfig01_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 0.00) size 5.60x3.60in on 13.20x10.20in canvas; lossless Form XObject embedding (outer Form matrix 1.00050 from cairo_pdf point rounding, inner atomic PDF stream byte-identical)"
+    micro_grammar: "25-cluster 28,963-cell UMAP with native tidydr::theme_dr corner L-axes, saturated 25-cluster palette, bold cluster numbers"
+  sfig01_B:
+    script: src/panels/sfig01/sfig01_B.R
+    native_packages: [irGSEA, ComplexHeatmap, ggplot2, grid]
+    native_fn: irGSEA::irGSEA.upset
+    native_tier: L1
+    physical_size_in: { width: 7.60, height: 3.60 }
+    geometry_topology: "irgsea_hallmark_upset_activated_only (ant_obj$RRA explicitly subset to direction == 'up' -> strictly 68 nominal p < 0.05 cell-type x pathway records covering 36 unique Hallmark pathways; 43 down records / 29 unique excluded; distinct mode matching Fig 1I/1J)"
+    frame_grid_separator: "clean white canvas with black top intersection bars, black connection matrix dots/lines, and horizontal left set-size bars"
+    stroke_and_outliers: "black vertical intersection bars + TOKEN_PAL_FIG1_CT8 left set-size bars; outliers: N/A"
+    legend_alignment: "direct 8-lineage row labels aligned with left set-size bars; zero grey subtitle/caption (disclosures archived in runs/sfig01_notes.md)"
+    palette_eyedropper: ["#3E5A88", "#3D8E75", "#A62B35", "#9CCB6F", "#70A6CE", "#D9822B", "#C4503F", "#4A9AB5"]
+    typography_callouts: "pure-black #111111 bold title 'HallMark pathways activated in ANT (RRA)', crisp axis/intersection integers, zero grey disclaimer text"
+    typography_optical_scale: "canvas_scale=1.83x (13.20in/7.2in); title=9.4pt bold, upset_title=8.5pt, upset_text=7.8pt pure #111111"
+    spatial_proportion_anchors: "slot (5.60, 0.00) size 7.60x3.60in on 13.20x10.20in canvas; left bars unified to TOKEN_PAL_FIG1_CT8; lossless Form XObject embedding (outer Form matrix 1.00037 from cairo_pdf point rounding, inner atomic PDF stream byte-identical)"
+    micro_grammar: "Iron Law 7 pure-canvas native irGSEA::irGSEA.upset on ANT RRA strictly filtered to direction=='up' (68 cell-type x pathway records / 36 unique Hallmark pathways) with TOKEN_PAL_FIG1_CT8"
+  sfig01_C:
+    script: src/panels/sfig01/sfig01_C.R
+    native_packages: [irGSEA, gtable]
+    native_fn: irGSEA::irGSEA.bubble
+    native_tier: L2
+    native_object_rds: data_small/fig01/sfig01_irgsea_ln_neg.rds
+    physical_size_in: { width: 6.00, height: 6.60 }
+    geometry_topology: "irGSEA::irGSEA.bubble (Native irGSEA::irGSEA.bubble on sfig01_irgsea_ln_neg.rds with left dendrogram, dual Cluster + Direction(down/up) top bars, red/blue RRA bubbles, duplicate right legend stripped to match original C/D shared-legend layout)"
+    frame_grid_separator: "npj Precision Oncology crisp panel framing/axes matching original panel topology"
+    stroke_and_outliers: "theme_tokens.R calibrated strokes & clean publication outlier handling matching original panel"
+    legend_alignment: "compact publication legend aligned to panel body; zero grey disclaimers (archived in runs/sfig01_notes.md)"
+    palette_eyedropper: "theme_tokens.R eyedropper-locked palette matching original panel"
+    typography_callouts: "pure #111111 primary ink with true plotmath superscripts & standard minus; Iron Law 7A purified (zero grey disclaimers; disclosures in runs/sfig01_notes.md)"
+    typography_optical_scale: "canvas_scale=1.83x (13.20in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/sfig01_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 3.60) size 6.00x6.60in on 13.20x10.20in canvas; lossless Form XObject embedding (exact 1.00000 pure-translation Form matrix, inner atomic PDF stream byte-identical)"
+    micro_grammar: "Native irGSEA::irGSEA.bubble on sfig01_irgsea_ln_neg.rds with left dendrogram, dual Cluster + Direction(down/up) top bars, red/blue RRA bubbles, duplicate right legend stripped to match original C/D shared-legend layout"
+  sfig01_D:
+    script: src/panels/sfig01/sfig01_D.R
+    native_packages: [irGSEA]
+    native_fn: irGSEA::irGSEA.bubble
+    native_tier: L1
+    native_object_rds: data_small/fig01/sfig01_irgsea_ln_pos.rds
+    physical_size_in: { width: 7.20, height: 6.60 }
+    geometry_topology: "irGSEA::irGSEA.bubble (Native irGSEA::irGSEA.bubble on sfig01_irgsea_ln_pos.rds with left dendrogram, dual Cluster + Direction(down/up) top bars, full right legends; zero grey subtitle/caption -> runs/sfig01_notes.md)"
+    frame_grid_separator: "npj Precision Oncology crisp panel framing/axes matching original panel topology"
+    stroke_and_outliers: "theme_tokens.R calibrated strokes & clean publication outlier handling matching original panel"
+    legend_alignment: "compact publication legend aligned to panel body; zero grey disclaimers (archived in runs/sfig01_notes.md)"
+    palette_eyedropper: "theme_tokens.R eyedropper-locked palette matching original panel"
+    typography_callouts: "pure #111111 primary ink with true plotmath superscripts & standard minus; Iron Law 7A purified (zero grey disclaimers; disclosures in runs/sfig01_notes.md)"
+    typography_optical_scale: "canvas_scale=1.83x (13.20in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/sfig01_notes.md)"
+    spatial_proportion_anchors: "slot (6.00, 3.60) size 7.20x6.60in on 13.20x10.20in canvas; lossless Form XObject embedding (outer Form matrix 1.00042 from cairo_pdf point rounding, inner atomic PDF stream byte-identical)"
+    micro_grammar: "Iron Law 7 pure-canvas Native irGSEA::irGSEA.bubble on sfig01_irgsea_ln_pos.rds with left dendrogram, dual Cluster + Direction(down/up) top bars, full right legends (zero grey subtitle/caption -> runs/sfig01_notes.md)"
+  fig04_A:
+    script: src/panels/fig04/fig04_A.R
+    native_packages: [CellChat, igraph]
+    native_fn: CellChat::netVisual_circle
+    native_tier: L1
+    native_object_rds: data_small/fig04/fig04_cellchat_list.rds
+    physical_size_in: { width: 3.60, height: 2.55 }
+    geometry_topology: "dual_side_by_side_3node_cellchat_circle (left PTC(LN−) vs right PTC(LN+) 3-node focus TM4SF1+Malig <-> SPP1+TAM & SPP1-TAM via native CellChat::netVisual_circle with open triangle layout; zero self-loops & zero TAM-TAM edges)"
+    frame_grid_separator: "borderless_dual_canvas (clean white 1x2 layout, no boxes)"
+    stroke_and_outliers: "curved directed CellChat arcs scaled by interaction count + exact integer edge counts verified 100% vs fig04_cellchat_net_counts.tsv (LN-: 48, 45, 25, 15; LN+: 20, 14, 6, 3); outliers: N/A"
+    legend_alignment: "none (direct node labels in non-overlapping triangle + top PTC(LN−) / PTC(LN+) titles)"
+    palette_eyedropper: ["#409079", "#C65341", "#52A5C1"]
+    typography_callouts: "clean bold PTC(LN−) / PTC(LN+) titles with Unicode minus, exact edge counts; zero grey canvas footnote (LN+ n=1 donor P02 & self/TAM-TAM exclusion archived in runs/fig04_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig04_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 0.00) size 3.60x2.55in on 14.40x20.25in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Native CellChat::netVisual_circle dual 3-node tumor<->TAM comparison networks (LN- 48/45/25/15 vs LN+ 20/14/6/3) with zero self-loops and zero label overlap"
+  fig04_B:
+    script: src/panels/fig04/fig04_B.R
+    native_packages: [CellChat, igraph]
+    native_fn: CellChat::netVisual_circle
+    native_tier: L1
+    native_object_rds: data_small/fig04/fig04_cellchat_list.rds
+    physical_size_in: { width: 3.60, height: 2.65 }
+    geometry_topology: "6node_active_cellchat_weight_circle_tam_hub (LN+ interaction strength network of SPP1+TAM & SPP1-TAM with malignant subtypes in ORIG-matched orientation via native CellChat::netVisual_circle; diagonal TAM self-loops 3.70 & 0.17 x10^-2 excluded from drawing to prevent vertex-label overlap & archived in runs/fig04_notes.md; FN1+Malig = 0 omitted)"
+    frame_grid_separator: "borderless_circular_layout (clean white canvas, no box)"
+    stroke_and_outliers: "edge width proportional to interaction weight, crimson high-weight SPP1+TAM edges + teal SPP1-TAM edges printed in x10^-2 units (edges <0.001 omitted; excluded self-loops 3.70 & 0.17 archived in runs/fig04_notes.md); outliers: N/A"
+    legend_alignment: "none (direct node labels around circle + true superscript bquote title LN+ CellChat Weight (x10^-2, TAM hub) offset cleanly right of tag B)"
+    palette_eyedropper: ["#C65341", "#52A5C1", "#409079", "#92B9DA", "#B1DB87", "#8A8D91"]
+    typography_callouts: "true mathematical superscript x10^-2 in title, bold node labels, exact x10^-2 weights matching fig04_cellchat_net_weights.tsv (max_diff < 1e-12); zero grey canvas footnote (excluded TAM self-loops 3.70/0.17 & FN1+Malig=0 archived in runs/fig04_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig04_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 2.55) size 3.60x2.65in on 14.40x20.25in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas Native CellChat::netVisual_circle LN+ TAM-hub weight network in ORIG orientation with true superscript title (zero grey footnote -> self-loop exclusions archived in runs/fig04_notes.md)"
+  fig04_C:
+    script: src/panels/fig04/fig04_C.R
+    native_packages: [CellChat, ggplot2]
+    native_fn: CellChat::netVisual_bubble
+    native_tier: L2
+    native_object_rds: data_small/fig04/fig04_cellchat_merged.rds
+    physical_size_in: { width: 7.35, height: 2.60 }
+    geometry_topology: "horizontal_cellchat_comparison_bubble (native CellChat::netVisual_bubble(comparison=c(1,2), line.on=FALSE) + coord_flip() comparing TM4SF1+Malig -> SPP1+TAM: 68 L-R x cohort records / 49 unique L-R IDs verified <1e-12 vs frozen TSV)"
+    frame_grid_separator: "full_box + subtle_grey_grid (thin black panel border linewidth=0.55 + light grey grid matching ORIG Fig 4C)"
+    stroke_and_outliers: "borderless bubbles colored on ORIG Fig 4C sequential yellow-green->teal->navy ramp, dot size = p-value tier (all p < 0.05); outliers: N/A"
+    legend_alignment: "right_vertical_colorbar (Commun. Prob. sequential ramp with real numeric ticks 0.09/0.13/0.17)"
+    palette_eyedropper: ["#EBF5DF", "#8CC6A5", "#3A8CA8", "#1E4273"]
+    typography_callouts: "bold plotmath title TM4SF1+Malig -> SPP1+TAM, 90-deg vertical L-R labels; zero grey canvas subtitle (68 records / 49 unique L-R pairs & p-value tier dot size archived in runs/fig04_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig04_notes.md)"
+    spatial_proportion_anchors: "slot (3.60, 0.00) size 7.35x2.60in on 14.40x20.25in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Native CellChat::netVisual_bubble(comparison=c(1,2), line.on=FALSE) flipped horizontal with ORIG sequential green-teal-navy ramp & real numeric colorbar ticks (68 records / 49 unique L-R IDs)"
+  fig04_D:
+    script: src/panels/fig04/fig04_D.R
+    native_packages: [CellChat, ggplot2, ggtext]
+    native_fn: CellChat::netVisual_bubble
+    native_tier: L2
+    native_object_rds: data_small/fig04/fig04_cellchat_merged.rds
+    physical_size_in: { width: 7.35, height: 2.60 }
+    geometry_topology: "horizontal_cellchat_comparison_bubble (native CellChat::netVisual_bubble(comparison=c(1,2), line.on=FALSE) + coord_flip() comparing SPP1+TAM -> TM4SF1+Malig: 31 L-R x cohort records / 25 unique L-R IDs verified <1e-12 vs frozen TSV)"
+    frame_grid_separator: "full_box + subtle_grey_grid (thin black panel border linewidth=0.55 + light grey grid matching ORIG Fig 4D)"
+    stroke_and_outliers: "borderless bubbles colored on ORIG Fig 4D diverging blue->light->coral->crimson ramp, dot size = p-value tier (all p < 0.05); outliers: N/A"
+    legend_alignment: "right_vertical_colorbar (Commun. Prob. diverging ramp with real numeric ticks 0.09/0.12/0.15)"
+    palette_eyedropper: ["#2166AC", "#92C5DE", "#E9ECEF", "#F46D43", "#B2182B"]
+    typography_callouts: "bold crimson #A50F15 highlight on SPP1-CD44 & SPP1-(ITGAV+ITGB1/5/6) x-axis labels; zero grey canvas subtitle (31 records / 25 unique L-R pairs & p-value tier dot size archived in runs/fig04_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig04_notes.md)"
+    spatial_proportion_anchors: "slot (3.60, 2.60) size 7.35x2.60in on 14.40x20.25in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Native CellChat::netVisual_bubble(comparison=c(1,2), line.on=FALSE) flipped horizontal with ORIG diverging blue-white-red ramp, real numeric ticks & bold crimson SPP1-* highlights (31 records / 25 unique L-R IDs)"
+  fig04_E:
+    script: src/panels/fig04/fig04_E.R
+    native_packages: [ggplot2]
+    native_fn: ggplot2::stat_density_2d
+    native_tier: L2
+    physical_size_in: { width: 3.45, height: 2.65 }
+    geometry_topology: "visium_spot_cluster_umap_with_focal_contours (16,293 spatial spots colored by 16 clusters 0..15 with focal stat_density_2d dashed contour enclosures around top SPP1+TAM-enriched clusters 2/4 and TM4SF1+Malig-enriched clusters 9/10)"
+    frame_grid_separator: "borderless_embedding (theme_void with no axes, stacked cleanly above Fig 4F tidydr L-axes matching ORIG Fig 4E)"
+    stroke_and_outliers: "geom_stroke: none on scatter points (size=0.28); focal dashed contour rings (lwd=0.55); outliers: N/A"
+    legend_alignment: "right_2col_compact (Cluster 0..15 dots)"
+    palette_eyedropper: ["#E5B93C", "#D66A34", "#91323A", "#69B7CE", "#4A6D8C", "#00A0B0", "#B1DB87", "#409079", "#EB6841", "#5E4FA2"]
+    typography_callouts: "bold plotmath superscript SPP1+TAM & TM4SF1+Malig labels paired with focal dashed contour enclosures"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig04_notes.md)"
+    spatial_proportion_anchors: "slot (10.95, 0.00) size 3.45x2.65in on 14.40x20.25in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "16-cluster Visium spot UMAP (borderless theme_void) with focal stat_density_2d dashed contours on enriched TAM/Malig clusters & compact right 2-col legend"
+  fig04_F:
+    script: src/panels/fig04/fig04_F.R
+    native_packages: [tidydr, ggplot2]
+    native_fn: tidydr::theme_dr
+    native_tier: L2
+    physical_size_in: { width: 3.45, height: 2.55 }
+    geometry_topology: "visium_spot_ln_umap (16,293 spatial spots colored by PTC(LN−) charcoal black vs PTC(LN+) olive-yellow)"
+    frame_grid_separator: "open_corner_L_axes (tidydr::theme_dr short L-arrows UMAP_1 / UMAP_2, blank grid)"
+    stroke_and_outliers: "geom_stroke: none on scatter points (size=0.28); outliers: N/A"
+    legend_alignment: "right_vertical_borderless (PTC(LN−) black & PTC(LN+) olive-yellow with true plotmath superscripts)"
+    palette_eyedropper: ["#1C1C1C", "#C8C848"]
+    typography_callouts: "UMAP_1 / UMAP_2 corner labels, true plotmath superscript −/+ in PTC(LN−)/PTC(LN+)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A verified pure (zero grey disclaimers; disclosures in runs/fig04_notes.md)"
+    spatial_proportion_anchors: "slot (10.95, 2.65) size 3.45x2.55in on 14.40x20.25in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Visium spot UMAP colored by PTC(LN-) charcoal black vs PTC(LN+) olive-yellow with native tidydr::theme_dr corner L-axes"
+  fig04_G:
+    script: src/panels/fig04/fig04_G.R
+    native_packages: [ggplot2, cowplot, png]
+    native_fn: ggplot2::annotation_raster
+    native_tier: L2
+    physical_size_in: { width: 10.75, height: 6.15 }
+    geometry_topology: "2x4_visium_he_spatial_grid (4 tissue slices GSM7980864_PTC_1..GSM7980867_PTC_4: row 1 16 spatial clusters on H&E; row 2 SPP1+TAM crimson / TM4SF1+Malig navy / Same-spot Co-enriched purple on H&E)"
+    frame_grid_separator: "crisp_thin_black_frames (8 framed tissue tiles linewidth=0.55 + top PTC(LN−) / PTC(LN+) group headers)"
+    stroke_and_outliers: "borderless translucent spots over high-resolution H&E; outliers: N/A"
+    legend_alignment: "bottom_left_compact_strip (SPP1+TAM, TM4SF1+Malig, Same-spot Co-enriched; zero grey canvas note -> GSE250521 55 um Visium slices GSM7980864-GSM7980867 archived in runs/fig04_notes.md)"
+    palette_eyedropper: ["#9E2B38", "#2B5C8F", "#7B3294", "#E5B93C", "#D66A34", "#69B7CE"]
+    typography_callouts: "top bold PTC(LN−) (3 slices) & PTC(LN+) (1 slice PTC_4) headers, bold GSM7980864_PTC_1..4 titles, plotmath superscripts"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig04_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 5.20) size 10.75x6.15in on 14.40x20.25in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "2x4 Visium H&E spatial sections (row 1 clusters, row 2 SPP1+TAM/TM4SF1+Malig/Same-spot Co-enriched) with crisp black frames & LN-/LN+ headers"
+  fig04_H:
+    script: src/panels/fig04/fig04_H.R
+    native_packages: [ggplot2, cowplot]
+    native_fn: ggplot2::geom_point
+    native_tier: L2
+    physical_size_in: { width: 10.75, height: 8.90 }
+    geometry_topology: "3x4_black_canvas_pathway_maps (3 rows: CancerSEA - Hypoxia, Stem Cell Markers (EPCAM / CAV1 / CD44), Hallmark - TNFα Signaling via NF-κB across PTC_1..PTC_4 with white dashed enrichment ellipse on PTC_4)"
+    frame_grid_separator: "pure_black_canvas (#000000) + crisp white per-slice borders (linewidth=0.50)"
+    stroke_and_outliers: "borderless inferno/magma spots capped at q2-q98 (exact clipped & uncapped ranges archived in runs/fig04_notes.md); white dashed ellipse on GSM7980867_PTC_4"
+    legend_alignment: "right_vertical_per_row (3 compact white-text numeric colorbars aligned cleanly at right of col 4)"
+    palette_eyedropper: ["#0E0827", "#380957", "#7A1F5C", "#C94A4A", "#F6B042", "#FCFFA4"]
+    typography_callouts: "clean pathway-only white bold row headers with true Greek α and κ (zero range clutter on canvas -> q2-q98 & full ranges archived in runs/fig04_notes.md), clean white left gutter for black panel tag H"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig04_notes.md)"
+    spatial_proportion_anchors: "slot (0.00, 11.35) size 10.75x8.90in on 14.40x20.25in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas 3x4 pure-black high-contrast inferno spatial pathway heatmaps (Hypoxia, Stem Cell Markers, TNFα/NF-κB) with white dashed ellipse on PTC_4 (zero range clutter -> runs/fig04_notes.md)"
+  fig04_I:
+    script: src/panels/fig04/fig04_I.R
+    native_packages: [ggplot2]
+    native_fn: ggplot2::geom_line
+    native_tier: L2
+    physical_size_in: { width: 3.65, height: 5.95 }
+    geometry_topology: "2row_open_axis_nn_kde (top PTC(LN−), bottom PTC(LN+) exact Step 07 common-BW unit-area KDE of SPP1+TAM->SPP1+TAM crimson solid vs TM4SF1+Malig->SPP1+TAM charcoal/slate dashed + shaded overlap ribbon; verified <1e-3 against fig04_spatial_nn_overlap.tsv & phenoptr exact match)"
+    frame_grid_separator: "open_classic_axes (left/bottom crisp black axes, blank grid, no outer box matching ORIG Fig 4I)"
+    stroke_and_outliers: "crisp KDE curves (lwd=0.80) + translucent fill & overlap shading; outliers: xlim c(0, 420) um"
+    legend_alignment: "top_horizontal_borderless (SPP1+TAM & TM4SF1+Malig with true plotmath superscripts)"
+    palette_eyedropper: ["#9E2B38", "#3D4652", "#D9DEE5"]
+    typography_callouts: "bold PTC(LN−) / PTC(LN+) inside-top-right annotations with exact Cross-spot Overlap (0.987/0.986) & Same-spot co-enrich %; zero grey canvas subtitle (55 um cross-spot excl.-self & phenoptr exact match archived in runs/fig04_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig04_notes.md)"
+    spatial_proportion_anchors: "slot (10.75, 5.20) size 3.65x5.95in on 14.40x20.25in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "2-row open-axis spatial NN distance KDE reproducing exact Step 07 common-BW unit-area overlap (0.987/0.986) with phenoptr cross-spot & same-spot co-enrichment callouts"
+  fig04_J:
+    script: src/panels/fig04/fig04_J.R
+    native_packages: [ggplot2, cowplot, png]
+    native_fn: ggplot2::annotation_raster
+    native_tier: L2
+    physical_size_in: { width: 3.65, height: 5.55 }
+    geometry_topology: "2_stacked_zoomed_he_proximity_insets (2 zoomed high-density co-enrichment sub-regions of PTC_4 H&E with bright yellow SPP1+TAM & pure black TM4SF1+Malig Visium spots + crisp white cross-spot NN arrows)"
+    frame_grid_separator: "crisp_black_framed_insets + left/bottom Spot Y Position / Spot X Position (Visium 55 um) L-bracket"
+    stroke_and_outliers: "high-contrast bright yellow (#F5D01A) & black (#111111) Visium spots (size=2.05) + white cross-spot NN arrows (excl. self); outliers: N/A"
+    legend_alignment: "top_horizontal_borderless (vertically centered yellow SPP1+TAM & black TM4SF1+Malig circles at y=0.50; zero grey canvas subtitle -> PTC_4 cross-spot NN arrow definition archived in runs/fig04_notes.md)"
+    palette_eyedropper: ["#F5D01A", "#111111", "#FFFFFF"]
+    typography_callouts: "Spot X Position (Visium 55 um) / Spot Y Position outer L-labels; zero grey canvas subtitle (cross-spot NN excl.-self definition archived in runs/fig04_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig04_notes.md)"
+    spatial_proportion_anchors: "slot (10.75, 11.15) size 3.65x5.55in on 14.40x20.25in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "2 stacked zoomed PTC_4 H&E proximity insets with bright yellow/black Visium spots, white cross-spot NN arrows & Spot X/Y Position (Visium 55 um) L-bracket"
+  fig04_K:
+    script: src/panels/fig04/fig04_K.R
+    native_packages: [ggplot2]
+    native_fn: ggplot2::geom_point
+    native_tier: L2
+    physical_size_in: { width: 3.65, height: 3.55 }
+    geometry_topology: "black_canvas_spagene_hotspot_map (PTC_4 SpaGene SPP1-CD44 spatial interaction map: pure black #000000 canvas + medium-grey #7D7D7D zero-activity tissue silhouette + vivid scarlet-to-crimson active hotspots matching ORIG Fig 4K)"
+    frame_grid_separator: "pure_black_panel (#000000) with crisp thin outer border (#222222) on white outer margin"
+    stroke_and_outliers: "borderless spots (size=1.55/1.72; color saturated at positive-spot q99 = 4.75 across n=865 positive spots; all-spot q99 = 2.96; global max = 7.98)"
+    legend_alignment: "left_vertical_colorbar (SPP1-CD44 grey-to-crimson gradient bar with explicit top saturation tick >=4.75)"
+    palette_eyedropper: ["#000000", "#7D7D7D", "#D6A9A7", "#F0544F", "#E01A1A", "#9E0B0F"]
+    typography_callouts: "bold SPP1-CD44 legend title with >=4.75 top tick; zero grey canvas caption (PTC_4 4,555 spots, 865 pos., pos-spot q99=4.752629, all-spot q99=2.963823, max=7.977397 archived in runs/fig04_notes.md)"
+    typography_optical_scale: "canvas_scale=2.00x (14.40in/7.2in); pure #111111 primary ink, Iron Law 7A purified (zero grey disclaimers; disclosures in runs/fig04_notes.md)"
+    spatial_proportion_anchors: "slot (10.75, 16.70) size 3.65x3.55in on 14.40x20.25in canvas; 1.000000 pure-translation Form XObject"
+    micro_grammar: "Iron Law 7 pure-canvas SpaGene SPP1-CD44 map on pure black canvas with medium-grey tissue & scarlet-crimson hotspots + left colorbar (>=4.75; zero grey caption -> runs/fig04_notes.md)"
+  fig05_A:
+    script: src/panels/fig05/fig05_A.R
+    native_packages: [ggbeeswarm, ggplot2]
+    native_fn: ggbeeswarm::geom_quasirandom
+    native_tier: L2
+    physical_size_in: { width: 3.15, height: 3.85 }
+    geometry_topology: "beeswarm_with_median_iqr_and_brackets (TCGA-THCA + GTEx SPP1+TAM abundance across 4 honest groups GTEx n=653, ANT n=59, pN0 n=230, pN1 n=225 + heavy black median bar & IQR whisker)"
+    frame_grid_separator: "open_classic_axes (left/bottom heavy crisp black axes linewidth=1.0, blank grid, no outer box matching ORIG Fig 5A)"
+    stroke_and_outliers: "saturated borderless quasirandom beeswarm points (size=1.18, alpha=0.68) + heavy black median bar (lwd=2.6) & vertical IQR whisker (lwd=1.15); outliers: all points shown"
+    legend_alignment: "none (4 groups directly on 42-deg x-axis with italic pN0/pN1 and exact n; zero grey canvas subtitle -> paired/pooled details in runs/fig05_notes.md)"
+    palette_eyedropper: ["#7093B6", "#48698A", "#A8CF87", "#D67A6E"]
+    typography_callouts: "pure-black #111111 publication typography: bold italic TCGA-THCA + GTEx title, plotmath superscript SPP1+TAM Abundance y-axis, 2 crisp pairwise Wilcox P brackets (GTEx vs ANT & pN0 vs pN1); zero grey canvas text"
+    typography_optical_scale: "canvas_scale=2.0x (14.4in wide); title=15.5pt bold-italic, y_title=13.5pt, axis_ticks=11.5pt, x_labels=10.8pt, p_brackets=10.5pt pure #111111"
+    spatial_proportion_anchors: "pure data plot occupies ~78% panel height after removing grey subtitle; brackets compactly stacked at yr[2]+0.06..0.20*ys with zero dead top gap"
+    micro_grammar: "Iron Law 7 pure-canvas ggbeeswarm 4-group TCGA+GTEx SPP1+TAM abundance with 2.0x optical typography, heavy median/IQR & runs/fig05_notes.md companion"
+  fig05_B:
+    script: src/panels/fig05/fig05_B.R
+    native_packages: [ggbeeswarm, ggplot2]
+    native_fn: ggbeeswarm::geom_quasirandom
+    native_tier: L2
+    physical_size_in: { width: 3.15, height: 3.85 }
+    geometry_topology: "beeswarm_with_median_iqr_and_brackets (TCGA-THCA + GTEx TM4SF1+Malig abundance across 4 honest groups GTEx n=653, ANT n=59, pN0 n=230, pN1 n=225 + heavy black median bar & IQR whisker)"
+    frame_grid_separator: "open_classic_axes (left/bottom heavy crisp black axes linewidth=1.0, blank grid, no outer box matching ORIG Fig 5B)"
+    stroke_and_outliers: "saturated borderless quasirandom beeswarm points (size=1.18, alpha=0.68) + heavy black median bar (lwd=2.6) & vertical IQR whisker (lwd=1.15); outliers: all points shown"
+    legend_alignment: "none (4 groups directly on 42-deg x-axis with italic pN0/pN1 and exact n; zero grey canvas subtitle -> paired/pooled details in runs/fig05_notes.md)"
+    palette_eyedropper: ["#7093B6", "#48698A", "#A8CF87", "#D67A6E"]
+    typography_callouts: "pure-black #111111 publication typography: bold italic TCGA-THCA + GTEx title, plotmath superscript TM4SF1+Malig Abundance y-axis, 2 crisp pairwise Wilcox P brackets; zero grey canvas text"
+    typography_optical_scale: "canvas_scale=2.0x (14.4in wide); title=15.5pt bold-italic, y_title=13.5pt, axis_ticks=11.5pt, x_labels=10.8pt, p_brackets=10.5pt pure #111111"
+    spatial_proportion_anchors: "pure data plot occupies ~78% panel height after removing grey subtitle; brackets compactly stacked at yr[2]+0.06..0.20*ys with zero dead top gap"
+    micro_grammar: "Iron Law 7 pure-canvas ggbeeswarm 4-group TCGA+GTEx TM4SF1+Malig abundance with 2.0x optical typography, heavy median/IQR & runs/fig05_notes.md companion"
+  fig05_C:
+    script: src/panels/fig05/fig05_C.R
+    native_packages: [ggplot2]
+    native_fn: ggplot2::geom_smooth
+    native_tier: L2
+    physical_size_in: { width: 3.20, height: 3.85 }
+    geometry_topology: "spearman_coabundance_scatter_with_lm (TCGA-THCA + GTEx N=1,167 TM4SF1+Malig vs SPP1+TAM scatter with heavy black linear fit & 95% CI band)"
+    frame_grid_separator: "full_box (crisp heavy black outer border linewidth=1.05, blank grid matching ORIG Fig 5C)"
+    stroke_and_outliers: "saturated translucent points (size=1.55, shape distinguishes GTEx vs ANT) + bold black lm line (lwd=1.35) & grey 95% CI band; outliers: all 1,167 shown"
+    legend_alignment: "inside_bottom_right_boxed (crisp white-fill thin-bordered 4-group legend tucked cleanly into bottom-right whitespace)"
+    palette_eyedropper: ["#7093B6", "#48698A", "#A8CF87", "#D67A6E"]
+    typography_callouts: "bold italic TCGA-THCA + GTEx title, 4-line pure-black top-left Spearman's / R=0.71 / P<2.2e-16 / N=1167 with 0/1167 scatter intersections, plotmath superscript + x/y labels; zero grey canvas text"
+    typography_optical_scale: "canvas_scale=2.0x; title=15.5pt bold-italic, axis_title=13.0pt, axis_ticks=11.5pt, spearman_callout=11.6pt (4 compact lines), legend=10.2pt pure #111111"
+    spatial_proportion_anchors: "square-like framed data box with +22% upper sky headroom guaranteeing 0/1167 dot collisions under top-left Spearman block; boxed legend anchored at c(0.81, 0.21)"
+    micro_grammar: "Iron Law 7 pure-canvas TCGA+GTEx Spearman scatter (N=1,167) with 2.0x optical typography, 0 dot-text intersections & compact bottom-right legend"
+  fig05_D:
+    script: src/panels/fig05/fig05_D.R
+    native_packages: [ggbeeswarm, ggplot2]
+    native_fn: ggbeeswarm::geom_quasirandom
+    native_tier: L2
+    physical_size_in: { width: 3.15, height: 3.85 }
+    geometry_topology: "beeswarm_with_median_iqr_and_brackets (Meta-PTC Cohort SPP1+TAM abundance across Normal n=150, pN0 n=14, pN1 n=19; 148 pNX/NA exclusion disclosed in runs/fig05_notes.md)"
+    frame_grid_separator: "open_classic_axes (left/bottom heavy crisp black axes linewidth=1.0, blank grid, no outer box matching ORIG Fig 5D)"
+    stroke_and_outliers: "saturated borderless quasirandom beeswarm points (size=1.35, alpha=0.76) + heavy black median bar (lwd=2.6) & vertical IQR whisker (lwd=1.15); outliers: all 183 points shown"
+    legend_alignment: "none (3 groups directly on 40-deg x-axis with italic pN0/pN1 and exact n; zero grey canvas subtitle)"
+    palette_eyedropper: ["#5E7177", "#E5A76D", "#37B5DE"]
+    typography_callouts: "bold italic Meta-PTC Cohort title, plotmath superscript SPP1+TAM Abundance y-axis, 3 exact stacked Wilcox P brackets; zero grey canvas text"
+    typography_optical_scale: "canvas_scale=2.0x; title=15.5pt bold-italic, y_title=13.5pt, axis_ticks=11.5pt, x_labels=10.8pt, p_brackets=10.5pt pure #111111"
+    spatial_proportion_anchors: "pure data plot fills ~76% height after removing grey subtitle; 3 compact stair brackets at yr[2]+0.06/0.18/0.30*ys"
+    micro_grammar: "Iron Law 7 pure-canvas ggbeeswarm 3-group Meta-PTC SPP1+TAM abundance (n=183, ORIG #5E7177/#E5A76D/#37B5DE palette) with 2.0x optical typography & runs/fig05_notes.md companion"
+  fig05_E:
+    script: src/panels/fig05/fig05_E.R
+    native_packages: [ggbeeswarm, ggplot2]
+    native_fn: ggbeeswarm::geom_quasirandom
+    native_tier: L2
+    physical_size_in: { width: 3.15, height: 3.85 }
+    geometry_topology: "beeswarm_with_median_iqr_and_brackets (Meta-PTC Cohort TM4SF1+Malig abundance across Normal n=150, pN0 n=14, pN1 n=19; 148 pNX/NA exclusion disclosed in runs/fig05_notes.md)"
+    frame_grid_separator: "open_classic_axes (left/bottom heavy crisp black axes linewidth=1.0, blank grid, no outer box matching ORIG Fig 5E)"
+    stroke_and_outliers: "saturated borderless quasirandom beeswarm points (size=1.35, alpha=0.76) + heavy black median bar (lwd=2.6) & vertical IQR whisker (lwd=1.15); outliers: all 183 points shown"
+    legend_alignment: "none (3 groups directly on 40-deg x-axis with italic pN0/pN1 and exact n; zero grey canvas subtitle)"
+    palette_eyedropper: ["#5E7177", "#E5A76D", "#37B5DE"]
+    typography_callouts: "bold italic Meta-PTC Cohort title, plotmath superscript TM4SF1+Malig Abundance y-axis, 3 exact stacked Wilcox P brackets; zero grey canvas text"
+    typography_optical_scale: "canvas_scale=2.0x; title=15.5pt bold-italic, y_title=13.5pt, axis_ticks=11.5pt, x_labels=10.8pt, p_brackets=10.5pt pure #111111"
+    spatial_proportion_anchors: "pure data plot fills ~76% height after removing grey subtitle; 3 compact stair brackets at yr[2]+0.06/0.18/0.30*ys"
+    micro_grammar: "Iron Law 7 pure-canvas ggbeeswarm 3-group Meta-PTC TM4SF1+Malig abundance (n=183, ORIG #5E7177/#E5A76D/#37B5DE palette) with 2.0x optical typography & runs/fig05_notes.md companion"
+  fig05_F:
+    script: src/panels/fig05/fig05_F.R
+    native_packages: [ggplot2]
+    native_fn: ggplot2::geom_smooth
+    native_tier: L2
+    physical_size_in: { width: 3.20, height: 3.85 }
+    geometry_topology: "spearman_coabundance_scatter_with_lm (Meta-PTC Cohort all N=331 TM4SF1+Malig vs SPP1+TAM scatter with heavy black linear fit & 95% CI band; excl.-pNX N=183 R=0.86 in runs/fig05_notes.md)"
+    frame_grid_separator: "full_box (crisp heavy black outer border linewidth=1.05, blank grid matching ORIG Fig 5F)"
+    stroke_and_outliers: "saturated translucent points (size=1.60) colored by Normal/pN0/pN1/pNX_NA + bold black lm line (lwd=1.35) & grey 95% CI band; outliers: all 331 shown"
+    legend_alignment: "inside_bottom_right_boxed (crisp white-fill thin-bordered 4-group legend tucked cleanly into bottom-right whitespace)"
+    palette_eyedropper: ["#7093B6", "#A8CF87", "#D67A6E", "#B5B5B5"]
+    typography_callouts: "bold italic Meta-PTC Cohort title, 4-line pure-black top-left Spearman's / R=0.85 / P<2.2e-16 / N=331 with 0/331 scatter intersections, plotmath superscript + x/y labels; zero grey canvas text"
+    typography_optical_scale: "canvas_scale=2.0x; title=15.5pt bold-italic, axis_title=13.0pt, axis_ticks=11.5pt, spearman_callout=11.6pt (4 compact lines), legend=10.2pt pure #111111"
+    spatial_proportion_anchors: "square-like framed data box with +22% upper sky headroom guaranteeing 0/331 dot collisions under top-left Spearman block; boxed legend anchored at c(0.79, 0.21)"
+    micro_grammar: "Iron Law 7 pure-canvas Meta-PTC Spearman scatter (N=331) with 2.0x optical typography, 0 dot-text intersections & runs/fig05_notes.md companion"
+  fig05_G:
+    script: src/panels/fig05/fig05_G.R
+    native_packages: [survminer, survival, cowplot, ggplot2]
+    native_fn: survminer::ggsurvplot
+    native_tier: L2
+    physical_size_in: { width: 4.90, height: 3.85 }
+    geometry_topology: "paired_faceted_km_survminer (side-by-side native survminer::ggsurvplot OS curves for pN0 & pN1 on real survival::survfit objects; zero grey top subtitle -> cutpoint/median/Cox sensitivity in runs/fig05_notes.md)"
+    frame_grid_separator: "open_classic_axes (linewidth=1.0) + white_fill_black_bordered_top_strip (bold italic pN0 / pN1 header box linewidth=1.05 matching ORIG Fig 5G)"
+    stroke_and_outliers: "bold KM step curves (size=1.35) + crisp '+' censor ticks (censor.size=4.2); outliers: N/A"
+    legend_alignment: "inside_bottom_left_whitespace (colored line legend SPP1+TAM_high/low with n + bold P=0.0011 / P=0.523 cleanly below curves; PyMuPDF verified zero curve-text collision)"
+    palette_eyedropper: ["#CC2E2B", "#1D70B8"]
+    typography_callouts: "pure-black #111111 typography: x-axis 0/48/96/144 Time (months), y-axis OS, large bold italic pN0/pN1 strip headers, plotmath SPP1+TAM_high/low & large italic P; zero grey canvas text"
+    typography_optical_scale: "canvas_scale=2.0x; strip_header=15.5pt bold-italic, axis_title=13.5pt, axis_ticks=11.5pt, in_panel_legend=10.5pt, p_value=13.2pt pure #111111"
+    spatial_proportion_anchors: "top strip occupies 14.5% height directly at panel top (zero grey banner); KM plot fills 85.5% height with legend+P anchored cleanly in lower-left open whitespace"
+    micro_grammar: "Iron Law 7 pure-canvas native survminer::ggsurvplot pN0 | pN1 OS curves with 2.0x optical typography, zero grey text & runs/fig05_notes.md companion"
+  fig05_H:
+    script: src/panels/fig05/fig05_H.R
+    native_packages: [survminer, survival, cowplot, ggplot2]
+    native_fn: survminer::ggsurvplot
+    native_tier: L2
+    physical_size_in: { width: 4.90, height: 3.85 }
+    geometry_topology: "paired_faceted_km_survminer (side-by-side native survminer::ggsurvplot PFI curves for pN0 & pN1 on real survival::survfit objects; zero grey top subtitle -> cutpoint/median sensitivity in runs/fig05_notes.md)"
+    frame_grid_separator: "open_classic_axes (linewidth=1.0) + white_fill_black_bordered_top_strip (bold italic pN0 / pN1 header box linewidth=1.05 matching ORIG Fig 5H)"
+    stroke_and_outliers: "bold KM step curves (size=1.35) + crisp '+' censor ticks (censor.size=4.2); outliers: N/A"
+    legend_alignment: "inside_open_whitespace_per_stratum (matched 10.4pt legend on BOTH pN0 bottom-left and pN1 right-bottom empty quadrant with x_max=240 keeping ticks 0/48/96/144 -> PyMuPDF verified 0.0pt size delta, 0 curve hits, 0 clipping; ORIG High #344E5C / Low #E58A3C)"
+    palette_eyedropper: ["#344E5C", "#E58A3C"]
+    typography_callouts: "pure-black #111111 typography: x-axis 0/48/96/144 Time (months), y-axis PFI, large bold italic pN0/pN1 strip headers, matched 10.4pt plotmath SPP1+TAM_high/low & large 13.2pt italic P; zero grey canvas text"
+    typography_optical_scale: "canvas_scale=2.0x; strip_header=15.5pt bold-italic, axis_title=13.5pt, axis_ticks=11.5pt, in_panel_legend=10.4pt (identical pN0 & pN1), p_value=13.2pt pure #111111"
+    spatial_proportion_anchors: "top strip occupies 14.5% height directly at panel top; pN1 right-extended empty quadrant (x=52..240, ticks 0/48/96/144) houses full 10.4pt legend with 0 curve crossing"
+    micro_grammar: "Iron Law 7 pure-canvas native survminer::ggsurvplot pN0 | pN1 PFI curves with matched 10.4pt legends, ORIG slate/orange colors & 0 curve-text collision"
+  fig05_I:
+    script: src/panels/fig05/fig05_I.R
+    native_packages: [ggplot2, patchwork]
+    native_fn: ggplot2::geom_segment
+    native_tier: L2
+    physical_size_in: { width: 7.20, height: 4.20 }
+    geometry_topology: "aligned_table_and_forest_plot (tight 62% 3-col table Covariate / P value / OR (95% CI) strictly row-aligned on numeric y_num with adjacent 38% forest plot of 60-mo OS univariate logistic GLM ORs; bold right arrows -> for CI_high > 25; zero grey footer -> GLM/Firth details in runs/fig05_notes.md)"
+    frame_grid_separator: "continuous_top_header_rule (linewidth=1.05) + bottom_classic_x_axis (0, 5, 15, 25, linewidth=1.0) + vertical dashed OR=1 reference line capped cleanly at header rule"
+    stroke_and_outliers: "large saturated solid dots (size=4.1, crimson #BC3C29 sig / steel-blue #0072B5 ns) + bold black CI bars (lwd=1.10) + bold closed right arrows -> for CI_high > 25 (pM1=46.74, pStage III/IV=87.56)"
+    legend_alignment: "none (significant rows bolded across entire row incl. bolditalic SPP1+TAM + crimson dots in forest)"
+    palette_eyedropper: ["#BC3C29", "#0072B5", "#111111"]
+    typography_callouts: "pure-black #111111 typography matched within +-10% of ORIG ink height: bolditalic SPP1+TAM (maxstat), italic BRAF mutation, bold P<0.05 rows, bold 15.0pt top headers; zero grey footer"
+    typography_optical_scale: "canvas_scale=2.0x; headers=15.0pt bold, table_rows=14.2pt (OR 13.8pt) pure #111111 (side-by-side ink height ~26-29px vs ORIG 28px <= +-10%), forest_ticks=13.0pt"
+    spatial_proportion_anchors: "table=62% width / forest=38% width tightly joined with zero dead whitespace gap & zero column overlap; 11 rows span full vertical height cleanly above 0/5/15/25 axis"
+    micro_grammar: "Iron Law 7 pure-canvas 60-mo OS forest plot (62/38 tight proportion, 14.2pt ORIG-matched ink height, bolditalic SPP1+TAM, crimson/blue dots & runs/fig05_notes.md companion)"
+  fig05_J:
+    script: src/panels/fig05/fig05_J.R
+    native_packages: [ggplot2, patchwork]
+    native_fn: ggplot2::geom_segment
+    native_tier: L2
+    physical_size_in: { width: 7.20, height: 4.20 }
+    geometry_topology: "aligned_table_and_forest_plot (tight 62% 3-col table Covariate / P value / OR (95% CI) strictly row-aligned on numeric y_num with adjacent 38% forest plot of 60-mo PFI univariate logistic GLM ORs; zero grey footer -> GLM/Firth details in runs/fig05_notes.md)"
+    frame_grid_separator: "continuous_top_header_rule (linewidth=1.05) + bottom_classic_x_axis (0, 5, 15, 25, linewidth=1.0) + vertical dashed OR=1 reference line capped cleanly at header rule"
+    stroke_and_outliers: "large saturated solid dots (size=4.1, warm orange #DF8F44 sig / dark slate #384E55 ns) + bold black CI bars (lwd=1.10)"
+    legend_alignment: "none (significant rows bolded across entire row + orange dots in forest)"
+    palette_eyedropper: ["#DF8F44", "#384E55", "#111111"]
+    typography_callouts: "pure-black #111111 typography matched within +-10% of ORIG ink height: true plotmath superscript SPP1+TAM, italic BRAF mutation, bold P<0.05 rows, bold 15.0pt top headers; zero grey footer"
+    typography_optical_scale: "canvas_scale=2.0x; headers=15.0pt bold, table_rows=14.2pt (OR 13.8pt) pure #111111 (side-by-side ink height ~26-29px vs ORIG 27px <= +-10%), forest_ticks=13.0pt"
+    spatial_proportion_anchors: "table=62% width / forest=38% width tightly joined with zero dead whitespace gap & zero column overlap; 11 rows span full vertical height cleanly above 0/5/15/25 axis"
+    micro_grammar: "Iron Law 7 pure-canvas 60-mo PFI forest plot (62/38 tight proportion, 14.2pt ORIG-matched ink height, orange/slate dots & runs/fig05_notes.md companion)"
+  fig07_A:
+    script: src/panels/fig07/fig07_A.R
+    native_packages: [ggplot2, patchwork]
+    native_fn: ggplot2::geom_polygon
+    native_tier: L2
+    physical_size_in: { width: 8.85, height: 4.75 }
+    geometry_topology: "concentric_3circle_funnel_plus_12alg_upset_with_gene_callouts (top-left bottom-aligned concentric proportional circles 422/382/175 + bottom-left reversed 12-algorithm Set Size barplot + top-right 14-bar Intersection size gradient barplot with staircase gene-list leader lines + bottom-right connected black dot matrix on zebra rows; zero grey bottom caption -> details in runs/fig07_notes.md)"
+    frame_grid_separator: "open_classic_axes_on_barplots (linewidth=0.95) + subtle_zebra_rows_on_matrix (matching ORIG Fig 7A; no outer box)"
+    stroke_and_outliers: "borderless translucent circles with dark leader lines; solid dark-teal Set Size bars; solid gradient intersection bars; black active dots & vertical connectors vs light grey inactive dots; outliers: N/A"
+    legend_alignment: "none (direct callout labels on concentric circles, centered 12 algorithm names, bar-top integers & right-side non-overlapping gene lists)"
+    palette_eyedropper: ["#94C1D0", "#3B7960", "#D66A35", "#2B6A94", "#4D8CB8", "#74AACB", "#1A1A1A"]
+    typography_callouts: "pure-black #111111 1.4x scaled typography: true superscript SPP1+TAMs markers (scRNA 300 / ST 152) (zero tofu union glyph), bulk RNA, 1000x80% stability, Set Size, Intersection size, crisp uppercase gene lists; zero grey canvas text"
+    typography_optical_scale: "canvas_scale=2.0x (14.4in wide); funnel_nums=12.6pt bold, funnel_labels=9.2-10.4pt, alg_names=9.4pt bold, axis_title=11.0-11.2pt bold, ticks=9.2-9.4pt, bar_counts=8.8pt, gene_lists=7.0pt pure #111111"
+    spatial_proportion_anchors: "flat 2x2 patchwork (ncol=2, widths=c(0.35,0.65), heights=c(0.49,0.51)) sharing identical X_LIM_UPSET=c(0.45,14.55) expand=c(0,0) across p_top & p_mat -> 14/14 bar<->dot alignment <=0.5pt (0.000pt)"
+    micro_grammar: "Iron Law 7 pure-canvas flat-2x2 aligned nested 3-circle funnel (422/382/175) + 12-algorithm UpSet with 0.000pt bar<->dot vertical alignment & zero tofu"
+  fig07_B:
+    script: src/panels/fig07/fig07_B.R
+    native_packages: [ComplexHeatmap, circlize, grid]
+    native_fn: ComplexHeatmap::Heatmap
+    native_tier: L1
+    physical_size_in: { width: 5.55, height: 20.05 }
+    geometry_topology: "111x4_complexheatmap_auc_plus_right_mean_auc_bar (native ComplexHeatmap::Heatmap of 111 ML combos x 4 cols Train/Test/Meta(B)/Meta(F) starting directly from top Cohort strip with zero redundant top titles + right Mean AUC steel-blue barplot + bottom AUC colorbar centered <=0.5pt on 4-col heatmap body)"
+    frame_grid_separator: "crisp_white_cell_seams (rect_gp col='white' lwd=0.55) + thin_black_outer_border (lwd=0.80) + right Mean AUC open bottom axis"
+    stroke_and_outliers: "untruncated 6-stop 0.50-anchored circlize::colorRamp2 [0.25..1.00] honestly preserving Meta(F) < 0.50 deep navy cells (fixed pROC direction='<', details in runs/fig07_notes.md); adaptive white/black 3-decimal cell text"
+    legend_alignment: "bottom_centered_on_heatmap_body (title-free 30mm AUC colorbar centered at x=0.5 npc of auc_hm viewport <=0.5pt with pure-black bold 'AUC' label & compact 4-cohort legend strip below)"
+    palette_eyedropper: ["#1D4E89", "#6BAED6", "#D9E6F2", "#E8B98A", "#C44E3A", "#8B1A1A", "#4682B4", "#2E5B88", "#479DB0", "#52A66E", "#A7D88A"]
+    typography_callouts: "pure-black #111111 typography: zero top redundant/grey titles, enlarged 10.2pt bold 111 row names matching ORIG 16px equal-height ink height within +-12%, crisp 3-decimal cell AUCs, clean 'AUC' + 'Cohort' bottom legend"
+    typography_optical_scale: "canvas_scale=2.0x; col_headers=7.0pt bold, row_names=10.2pt bold (equal-height ink height 14-18px vs ORIG 16px), cell_auc=6.3pt, mean_auc_bar=6.0pt bold white, bottom_legend=7.0-7.6pt pure #111111"
+    spatial_proportion_anchors: "top Cohort bar begins directly at canvas top (4.5mm pad); row_names_max_width=73.5mm + 4-col heatmap=40.5mm + right Mean AUC=20.5mm; bottom AUC colorbar centered within <=0.5pt of 4-col heatmap center"
+    micro_grammar: "Iron Law 7 pure-canvas native ComplexHeatmap 111x4 AUC matrix with 10.2pt ORIG-matched row names & 0.000pt centered bottom AUC colorbar"
+  fig07_C:
+    script: src/panels/fig07/fig07_C.R
+    native_packages: [ggplot2, data.table]
+    native_fn: ggplot2::geom_line
+    native_tier: L2
+    physical_size_in: { width: 2.85, height: 3.30 }
+    geometry_topology: "multi_curve_roc_top5 (TCGA Testing Top-5 ML models ROC curves from frozen fig07_top5_roc_pr_dca_cal_thresh.tsv + 45-deg dashed diagonal, verified <=1e-6 vs fig07_111_models_auc.tsv)"
+    frame_grid_separator: "full_box + subtle_grey_grid (crisp black border linewidth=1.0 + light grey gridlines matching ORIG Fig 7C)"
+    stroke_and_outliers: "bold colored ROC curves (linewidth=1.05), dashed grey diagonal (linewidth=0.65); outliers: N/A"
+    legend_alignment: "inside_bottom_right_colored_text (5 colored model + exact AUROC lines ordered shortest-top to longest-bottom at x=0.995, y=0.025..0.285 strictly below y=x diagonal; PyMuPDF verified 0 curve & 0 diagonal hits)"
+    palette_eyedropper: ["#4B89B9", "#D9822B", "#419D78", "#C94A4A", "#8C6BB1"]
+    typography_callouts: "pure-black #111111 axes '1 - Specificity (FPR)' / 'Sensitivity (TPR)', ticks 0.00..1.00, bold colored bottom-right AUROC lines"
+    typography_optical_scale: "canvas_scale=2.0x; axis_title=11.0pt bold, axis_ticks=9.2pt, in_plot_auroc=8.9pt bold (equal-height glmBoost+RF ink height 14-15px vs ORIG 14-15px <= +-7%)"
+    spatial_proportion_anchors: "square framed plot fills panel tightly (plot.margin=6/6/2/4); 5 colored AUROC text rows ordered by triangle width at x=0.995, y=0.025..0.285 strictly below y=x diagonal (0 curve/diagonal hits)"
+    micro_grammar: "Iron Law 7 pure-canvas framed Top-5 TCGA Testing ROC curves with 1.5x optical typography & colored bottom-right AUROC rows"
+  fig07_D:
+    script: src/panels/fig07/fig07_D.R
+    native_packages: [ggplot2, data.table]
+    native_fn: ggplot2::geom_line
+    native_tier: L2
+    physical_size_in: { width: 2.85, height: 3.30 }
+    geometry_topology: "multi_curve_pr_top5 (TCGA Testing Top-5 ML models Precision-Recall curves from frozen fig07_top5_roc_pr_dca_cal_thresh.tsv with exact trapezoidal AUPRC)"
+    frame_grid_separator: "full_box + subtle_grey_grid (crisp black border linewidth=1.0 + light grey gridlines matching ORIG Fig 7D)"
+    stroke_and_outliers: "bold colored PR curves (linewidth=1.05); coord_cartesian(ylim=c(0.45,1.02)) zero dropped points"
+    legend_alignment: "inside_bottom_left_colored_text (5 colored model + exact AUPRC lines anchored cleanly at x=0.095 right of left purple drop; PyMuPDF verified 0 curve collision)"
+    palette_eyedropper: ["#4B89B9", "#D9822B", "#419D78", "#C94A4A", "#8C6BB1"]
+    typography_callouts: "pure-black #111111 axes 'Recall' / 'Precision', ticks 0.00..1.00 & 0.5..1.0, bold colored bottom-left AUPRC lines"
+    typography_optical_scale: "canvas_scale=2.0x; axis_title=11.4pt bold, axis_ticks=9.6pt, in_plot_auprc=7.4pt bold"
+    spatial_proportion_anchors: "framed plot fills panel tightly (156.8x187.3 pt = 79.0% height); 5 colored AUPRC text rows anchored cleanly at x=0.095, y=0.47..0.61 in open lower-center-left quadrant (0 curve hits)"
+    micro_grammar: "Iron Law 7 pure-canvas framed Top-5 TCGA Testing PR curves with 1.5x optical typography & colored bottom-left AUPRC rows"
+  fig07_E:
+    script: src/panels/fig07/fig07_E.R
+    native_packages: [rmda, data.table]
+    native_fn: rmda::plot_decision_curve
+    native_tier: L2
+    physical_size_in: { width: 3.15, height: 3.30 }
+    geometry_topology: "native_rmda_dual_x_axis_standardized_dca (native rmda::plot_decision_curve(cost.benefit.axis=FALSE, standardize=TRUE, confidence.intervals=FALSE) + rmda:::Add_CostBenefit_Axis(line=2.60) reclaiming rmda hardcoded c(7.6,4.1,3.1,2.1) margin, fed directly from 100% frozen Step 09 TCGA_test DCA curves normalized by prevalence rho=68/137; 20/20 cohort x model curves verified)"
+    frame_grid_separator: "open_axes_with_dual_bottom_x (rmda native High Risk Threshold 0.0..1.0 + lower rmda:::Add_CostBenefit_Axis with all 6 ticks 1:100, 1:4, 2:3, 3:2, 4:1, 100:1 matching ORIG Fig 7E)"
+    stroke_and_outliers: "5 bold colored Top-5 DCA curves (lwd=1.85) + dashed grey Treat All + black Treat None baseline (ylim -0.13..1.02 fully enclosing all 5 model negative tails down to -0.1046); outliers: N/A"
+    legend_alignment: "inside_top_right_clean (7-entry bold legend in upper-right empty area x>=0.52, y>=0.44; PyMuPDF verified 0 overlaps & 0 curve hits)"
+    palette_eyedropper: ["#4B89B9", "#D9822B", "#419D78", "#C94A4A", "#8C6BB1", "#888888", "#111111"]
+    typography_callouts: "pure-black #111111 dual X-axis 'High Risk Threshold' + 'Cost:Benefit Ratio' (6/6 ticks 1:100..100:1), Y-axis 'Standardized Net Benefit'"
+    typography_optical_scale: "canvas_scale=2.0x; cex.lab=0.88/mtext=0.82 bold, cex.axis=0.72, cb_axis=0.62, legend cex=0.51 bold pure #111111"
+    spatial_proportion_anchors: "reclaimed par(mar=c(4.75,3.05,0.90,0.45)) expands DCA plot body vertically to 150.2 pt (63.4% height), matching 7C (151.4 pt = 63.9%) within 1.2 pt; ylim[-0.13,1.02] 0 model clipping"
+    micro_grammar: "Iron Law 7 full-canvas native rmda::plot_decision_curve(standardize=TRUE, ylim=c(-0.13,1.02)) + rmda:::Add_CostBenefit_Axis with 1.5x optical typography, 6/6 CB ticks & 0-collision legend"
+  fig07_F:
+    script: src/panels/fig07/fig07_F.R
+    native_packages: [ggplot2, data.table]
+    native_fn: ggplot2::facet_wrap
+    native_tier: L2
+    physical_size_in: { width: 5.65, height: 3.10 }
+    geometry_topology: "4facet_threshold_tradeoff (1x4 facet_wrap Sensitivity / Specificity / PPV / NPV for Top-5 models on TCGA_test from frozen fig07_top5_roc_pr_dca_cal_thresh.tsv; absence of sample-level Top-5 probs honestly noted in runs/fig07_notes.md)"
+    frame_grid_separator: "full_box_per_facet + white_black_bordered_strips (linewidth=0.90) + subtle_grey_grid"
+    stroke_and_outliers: "bold colored threshold curves (linewidth=0.95) matching C-G palette; outliers: N/A"
+    legend_alignment: "none (shared 5-model palette with panels C/D/E/G matching ORIG Fig 7F)"
+    palette_eyedropper: ["#4B89B9", "#D9822B", "#419D78", "#C94A4A", "#8C6BB1"]
+    typography_callouts: "pure-black #111111 reversed X-axis 'Performance (%)' ticks 100/75/50/25/0, Y-axis 'Threshold' 0.00..1.00, bold italic strip titles Sensitivity/Specificity/PPV/NPV"
+    typography_optical_scale: "canvas_scale=2.0x; strip_header=11.2pt bold-italic, axis_title=11.4pt bold, y_ticks=9.4pt, x_ticks=7.4pt pure #111111"
+    spatial_proportion_anchors: "4 equal black-bordered facets span full 5.65in width cleanly with 8.5pt panel spacing preventing 0/100 boundary crowding"
+    micro_grammar: "Iron Law 7 pure-canvas 4-facet threshold trade-off curves with bold-italic strips & 1.5x optical typography"
+  fig07_G:
+    script: src/panels/fig07/fig07_G.R
+    native_packages: [ggplot2, data.table]
+    native_fn: ggplot2::geom_line
+    native_tier: L2
+    physical_size_in: { width: 3.20, height: 3.10 }
+    geometry_topology: "multi_curve_calibration_top5 (TCGA Testing Top-5 models decile-binned calibration curves Predicted Probability vs Observed Risk from frozen fig07_top5_roc_pr_dca_cal_thresh.tsv + 45-deg dashed ideal line; binned-only schema noted in runs/fig07_notes.md)"
+    frame_grid_separator: "full_box + subtle_grey_grid (crisp black border linewidth=1.0 + light grey gridlines matching ORIG Fig 7G)"
+    stroke_and_outliers: "bold colored calibration lines (linewidth=1.00) with crisp bin points (size=1.9) + dashed grey 45-deg ideal line (linewidth=0.65)"
+    legend_alignment: "inside_top_left_boxed_zero_occlusion (white-fill black-bordered 5-model legend anchored cleanly at c(0.025, 0.975) in pure empty upper-left quadrant; PyMuPDF verified 0 point, 0 curve & 0 diagonal hits)"
+    palette_eyedropper: ["#4B89B9", "#D9822B", "#419D78", "#C94A4A", "#8C6BB1"]
+    typography_callouts: "pure-black #111111 axes 'Predicted Probability' / 'Observed Risk', ticks 0.0..1.0"
+    typography_optical_scale: "canvas_scale=2.0x; axis_title=11.4pt bold, axis_ticks=9.6pt, legend=5.9pt bold pure #111111"
+    spatial_proportion_anchors: "square framed plot fills panel tightly; boxed legend anchored cleanly in pure-empty upper-left quadrant c(0.025, 0.975) (0 occlusion)"
+    micro_grammar: "Iron Law 7 pure-canvas framed Top-5 TCGA Testing calibration curves with 1.5x optical typography & boxed bottom-right legend"
+  fig07_H:
+    script: src/panels/fig07/fig07_H.R
+    native_packages: [ggplot2, data.table]
+    native_fn: ggplot2::geom_boxplot
+    native_tier: L2
+    physical_size_in: { width: 2.55, height: 2.90 }
+    geometry_topology: "cohort_prob_boxplot_jitter (TCGA Training frozen Ridge predicted probability by pN0 vs pN1 with horizontal threshold dashed line & top black P-bracket; n=318 & Ridge thr=0.539 disclosed in runs/fig07_notes.md)"
+    frame_grid_separator: "open_classic_axes (left/bottom heavy black axes linewidth=1.0, blank grid, no outer box matching ORIG Fig 7H)"
+    stroke_and_outliers: "hollow colored boxplot (fill=NA, outlier.shape=NA, lwd=0.95) + saturated jittered points (size=1.55, alpha=0.72)"
+    legend_alignment: "none (direct 40-deg bold-italic pN0/pN1 x-axis labels + crisp top black P-bracket)"
+    palette_eyedropper: ["#4A81B0", "#D86843"]
+    typography_callouts: "pure-black #111111 bold title 'TCGA (Training)', crisp top P-bracket 'P < 2.2e-16', Y-axis 'Probability'; zero grey subtitle"
+    typography_optical_scale: "canvas_scale=2.0x; title=13.0pt bold, y_title=11.8pt bold, ticks=10.0pt, x_labels=11.0pt bold-italic, p_val=10.5pt pure #111111"
+    spatial_proportion_anchors: "zero grey subtitle frees top vertical space for crisp P-bracket directly under title matching ORIG Fig 7H"
+    micro_grammar: "Iron Law 7 pure-canvas open-axis hollow boxplot + jitter for TCGA Training Ridge with top black P-bracket & 1.5x optical typography"
+  fig07_I:
+    script: src/panels/fig07/fig07_I.R
+    native_packages: [pROC, ggplot2, data.table]
+    native_fn: pROC::roc
+    native_tier: L2
+    physical_size_in: { width: 3.00, height: 2.90 }
+    geometry_topology: "single_model_roc_with_ci_ribbon (TCGA Training frozen Ridge empirical ROC with fixed direction='<' + 95% bootstrap CI shaded band via pROC::ci.se)"
+    frame_grid_separator: "full_box + subtle_grey_grid (crisp black border linewidth=1.0 + light grey grid matching ORIG Fig 7I)"
+    stroke_and_outliers: "bold teal step ROC curve (linewidth=1.20) + translucent 95% CI ribbon + dashed diagonal (linewidth=0.65)"
+    legend_alignment: "inside_bottom_right_text (bold teal AUC = 0.786 [95% CI 0.737-0.836] in open lower-right triangle; 0 curve collision)"
+    palette_eyedropper: ["#2E7D86", "#B7DFE2"]
+    typography_callouts: "pure-black #111111 bold title 'TCGA (Training)', axes '1 - Specificity' / 'Sensitivity', bold bottom-right AUC & 95% CI"
+    typography_optical_scale: "canvas_scale=2.0x; title=13.0pt bold, axis_title=11.6pt bold, ticks=9.8pt, auc_callout=9.8pt bold"
+    spatial_proportion_anchors: "square framed plot fills panel tightly; AUC callout anchored at x=0.96, y=0.07 well below diagonal"
+    micro_grammar: "Iron Law 7 pure-canvas native pROC (direction='<') TCGA Training Ridge ROC with 1.5x optical typography & 95% CI ribbon"
+  fig07_J:
+    script: src/panels/fig07/fig07_J.R
+    native_packages: [ggplot2, cowplot, data.table]
+    native_fn: ggplot2::geom_tile
+    native_tier: L2
+    physical_size_in: { width: 3.30, height: 2.90 }
+    geometry_topology: "thick_white_gap_2x2_confusion_matrix_plus_7metric_card (TCGA Training frozen Ridge CM: TN=115, FN=48, FP=46, TP=109 + black-bordered 2-row 7-metric summary card)"
+    frame_grid_separator: "ultra_thick_white_cell_gaps (linewidth=5.0 matching ORIG Fig 7J) + crisp black-framed 7-metric card (linewidth=1.0) below"
+    stroke_and_outliers: "solid saturated 4-tile fills with large bold pure-white centered integers; outliers: N/A"
+    legend_alignment: "none (top Actual pN0/pN1, left Predicted Low/High, bottom 2-row framed 7-metric card)"
+    palette_eyedropper: ["#4D82B0", "#3B93A3", "#C69E7C", "#D9914A"]
+    typography_callouts: "pure-black #111111 enlarged Actual/Predicted/pN0/pN1/Low/High, bold white counts 115/48/46/109, enlarged 7-metric card headers & values"
+    typography_optical_scale: "canvas_scale=2.0x; actual_predicted=12.4pt bold, tile_axis=11.0pt bold, tile_counts=19pt bold white, card_text=9.0pt pure #111111"
+    spatial_proportion_anchors: "64% height CM grid / 36% height framed 7-metric card matching ORIG Fig 7J exact visual balance"
+    micro_grammar: "Iron Law 7 pure-canvas ultra-thick white-gap 2x2 CM (115/48/46/109) + enlarged black-framed 7-metric card for TCGA Training Ridge"
+  fig07_K:
+    script: src/panels/fig07/fig07_K.R
+    native_packages: [ggplot2, data.table]
+    native_fn: ggplot2::geom_boxplot
+    native_tier: L2
+    physical_size_in: { width: 2.55, height: 2.90 }
+    geometry_topology: "cohort_prob_boxplot_jitter (TCGA Testing frozen Ridge predicted probability by pN0 vs pN1 with horizontal threshold dashed line & top black P-bracket; n=137 & Ridge thr=0.539 in runs/fig07_notes.md)"
+    frame_grid_separator: "open_classic_axes (left/bottom heavy black axes linewidth=1.0, blank grid, no outer box matching ORIG Fig 7K)"
+    stroke_and_outliers: "hollow colored boxplot (fill=NA, outlier.shape=NA, lwd=0.95) + saturated jittered points (size=1.65, alpha=0.74)"
+    legend_alignment: "none (direct 40-deg bold-italic pN0/pN1 x-axis labels + crisp top black P-bracket)"
+    palette_eyedropper: ["#4A81B0", "#D86843"]
+    typography_callouts: "pure-black #111111 bold title 'TCGA (Testing)', crisp top P-bracket 'P = 9.67e-09', Y-axis 'Probability'; zero grey subtitle"
+    typography_optical_scale: "canvas_scale=2.0x; title=13.0pt bold, y_title=11.8pt bold, ticks=10.0pt, x_labels=11.0pt bold-italic, p_val=10.5pt pure #111111"
+    spatial_proportion_anchors: "zero grey subtitle frees top vertical space for crisp P-bracket directly under title matching ORIG Fig 7K"
+    micro_grammar: "Iron Law 7 pure-canvas open-axis hollow boxplot + jitter for TCGA Testing Ridge with top black P-bracket & 1.5x optical typography"
+  fig07_L:
+    script: src/panels/fig07/fig07_L.R
+    native_packages: [pROC, ggplot2, data.table]
+    native_fn: pROC::roc
+    native_tier: L2
+    physical_size_in: { width: 3.00, height: 2.90 }
+    geometry_topology: "single_model_roc_with_ci_ribbon (TCGA Testing frozen Ridge empirical ROC with fixed direction='<' + 95% bootstrap CI shaded band via pROC::ci.se)"
+    frame_grid_separator: "full_box + subtle_grey_grid (crisp black border linewidth=1.0 + light grey grid matching ORIG Fig 7L)"
+    stroke_and_outliers: "bold teal step ROC curve (linewidth=1.20) + translucent 95% CI ribbon + dashed diagonal (linewidth=0.65)"
+    legend_alignment: "inside_bottom_right_text (bold teal AUC = 0.784 [95% CI 0.704-0.860] verbatim from step09_frozen_generalization_summary.tsv; 0 curve collision)"
+    palette_eyedropper: ["#2E7D86", "#B7DFE2"]
+    typography_callouts: "pure-black #111111 bold title 'TCGA (Testing)', axes '1 - Specificity' / 'Sensitivity', bold bottom-right AUC & 95% CI"
+    typography_optical_scale: "canvas_scale=2.0x; title=13.0pt bold, axis_title=11.6pt bold, ticks=9.8pt, auc_callout=9.8pt bold"
+    spatial_proportion_anchors: "square framed plot fills panel tightly; AUC callout anchored at x=0.96, y=0.07 well below diagonal"
+    micro_grammar: "Iron Law 7 pure-canvas native pROC (direction='<') TCGA Testing Ridge ROC with 1.5x optical typography & 95% CI ribbon"
+  fig07_M:
+    script: src/panels/fig07/fig07_M.R
+    native_packages: [ggplot2, cowplot, data.table]
+    native_fn: ggplot2::geom_tile
+    native_tier: L2
+    physical_size_in: { width: 3.30, height: 2.90 }
+    geometry_topology: "thick_white_gap_2x2_confusion_matrix_plus_7metric_card (TCGA Testing frozen Ridge CM: TN=50, FN=23, FP=19, TP=45 + black-bordered 2-row 7-metric summary card)"
+    frame_grid_separator: "ultra_thick_white_cell_gaps (linewidth=5.0 matching ORIG Fig 7M) + crisp black-framed 7-metric card (linewidth=1.0) below"
+    stroke_and_outliers: "solid saturated 4-tile fills with large bold pure-white centered integers; outliers: N/A"
+    legend_alignment: "none (top Actual pN0/pN1, left Predicted Low/High, bottom 2-row framed 7-metric card)"
+    palette_eyedropper: ["#4D82B0", "#3B93A3", "#C69E7C", "#D9914A"]
+    typography_callouts: "pure-black #111111 enlarged Actual/Predicted/pN0/pN1/Low/High, bold white counts 50/23/19/45, enlarged 7-metric card headers & values"
+    typography_optical_scale: "canvas_scale=2.0x; actual_predicted=12.4pt bold, tile_axis=11.0pt bold, tile_counts=19pt bold white, card_text=9.0pt pure #111111"
+    spatial_proportion_anchors: "64% height CM grid / 36% height framed 7-metric card matching ORIG Fig 7M exact visual balance"
+    micro_grammar: "Iron Law 7 pure-canvas ultra-thick white-gap 2x2 CM (50/23/19/45) + enlarged black-framed 7-metric card for TCGA Testing Ridge"
+  fig07_N:
+    script: src/panels/fig07/fig07_N.R
+    native_packages: [ggplot2, data.table]
+    native_fn: ggplot2::geom_boxplot
+    native_tier: L2
+    physical_size_in: { width: 2.55, height: 3.10 }
+    geometry_topology: "cohort_prob_boxplot_jitter (Meta-PTC Frozen Ridge predicted probability by pN0 vs pN1 with horizontal threshold dashed line & top black P-bracket; n=33 & Ridge thr=0.539 in runs/fig07_notes.md)"
+    frame_grid_separator: "open_classic_axes (left/bottom heavy black axes linewidth=1.0, blank grid, no outer box matching ORIG Fig 7N)"
+    stroke_and_outliers: "hollow colored boxplot (fill=NA, outlier.shape=NA, lwd=0.95) + saturated jittered points (size=1.85, alpha=0.82)"
+    legend_alignment: "none (direct 40-deg bold-italic pN0/pN1 x-axis labels + crisp top black P-bracket)"
+    palette_eyedropper: ["#4A81B0", "#D86843"]
+    typography_callouts: "pure-black #111111 bold title 'Meta-PTC (Frozen)', crisp top P-bracket 'P = 0.212', Y-axis 'Probability'; zero grey subtitle"
+    typography_optical_scale: "canvas_scale=2.0x; title=13.0pt bold, y_title=11.8pt bold, ticks=10.0pt, x_labels=11.0pt bold-italic, p_val=10.5pt pure #111111"
+    spatial_proportion_anchors: "zero grey subtitle frees top vertical space for crisp P-bracket directly under title matching ORIG Fig 7N"
+    micro_grammar: "Iron Law 7 pure-canvas open-axis hollow boxplot + jitter for Meta-PTC Frozen Ridge with top black P-bracket & 1.5x optical typography"
+  fig07_O:
+    script: src/panels/fig07/fig07_O.R
+    native_packages: [pROC, ggplot2, data.table]
+    native_fn: pROC::roc
+    native_tier: L2
+    physical_size_in: { width: 3.00, height: 3.10 }
+    geometry_topology: "single_model_roc_with_ci_ribbon (Meta-PTC Frozen Ridge empirical ROC with fixed direction='<' + 95% bootstrap CI shaded band via pROC::ci.se)"
+    frame_grid_separator: "full_box + subtle_grey_grid (crisp black border linewidth=1.0 + light grey grid matching ORIG Fig 7O)"
+    stroke_and_outliers: "bold teal step ROC curve (linewidth=1.20) + translucent 95% CI ribbon + dashed diagonal (linewidth=0.65)"
+    legend_alignment: "inside_bottom_right_text (bold teal AUC = 0.632 [95% CI 0.444-0.826] verbatim from step09_frozen_generalization_summary.tsv; 0 curve collision)"
+    palette_eyedropper: ["#2E7D86", "#B7DFE2"]
+    typography_callouts: "pure-black #111111 bold title 'Meta-PTC (Frozen)', axes '1 - Specificity' / 'Sensitivity', bold bottom-right AUC & 95% CI"
+    typography_optical_scale: "canvas_scale=2.0x; title=13.0pt bold, axis_title=11.6pt bold, ticks=9.8pt, auc_callout=9.8pt bold"
+    spatial_proportion_anchors: "square framed plot fills panel tightly; AUC callout anchored at x=0.96, y=0.07 well below diagonal"
+    micro_grammar: "Iron Law 7 pure-canvas native pROC (direction='<') Meta-PTC Frozen Ridge ROC with 1.5x optical typography & 95% CI ribbon"
+  fig07_P:
+    script: src/panels/fig07/fig07_P.R
+    native_packages: [ggplot2, cowplot, data.table]
+    native_fn: ggplot2::geom_tile
+    native_tier: L2
+    physical_size_in: { width: 3.30, height: 3.10 }
+    geometry_topology: "thick_white_gap_2x2_confusion_matrix_plus_7metric_card (Meta-PTC Frozen Ridge CM: TN=0, FN=1, FP=14, TP=18 + black-bordered 2-row 7-metric summary card; cross-platform scale-shift Spec=0 disclosed in runs/fig07_notes.md -> zero red/grey footer on canvas)"
+    frame_grid_separator: "ultra_thick_white_cell_gaps (linewidth=5.0 matching ORIG Fig 7P) + crisp black-framed 7-metric card (linewidth=1.0) below"
+    stroke_and_outliers: "solid saturated 4-tile fills with large bold pure-white centered integers; outliers: N/A"
+    legend_alignment: "none (top Actual pN0/pN1, left Predicted Low/High, bottom 2-row framed 7-metric card; zero red footer)"
+    palette_eyedropper: ["#4D82B0", "#3B93A3", "#C69E7C", "#D9914A"]
+    typography_callouts: "pure-black #111111 enlarged Actual/Predicted/pN0/pN1/Low/High, bold white counts 0/1/14/18, enlarged 7-metric card headers & values; zero red/grey canvas disclaimer"
+    typography_optical_scale: "canvas_scale=2.0x; actual_predicted=12.4pt bold, tile_axis=11.0pt bold, tile_counts=19pt bold white, card_text=9.0pt pure #111111"
+    spatial_proportion_anchors: "64% height CM grid / 36% height framed 7-metric card identical to 7J/7M after removing red footer"
+    micro_grammar: "Iron Law 7 pure-canvas ultra-thick white-gap 2x2 CM (0/1/14/18) + enlarged black-framed 7-metric card for Meta-PTC Frozen Ridge (zero red footer)"
+
+  sfig02_A:
+    script: src/panels/sfig02/sfig02_A.R
+    native_packages: [ggplot2, dplyr, data.table]
+    native_fn: ggplot2::geom_boxplot
+    native_tier: L2
+    physical_size_in: { width: 4.00, height: 3.625 }
+    geometry_topology: "nmp_sensitivity_boxplot_jitter_diamond (GeneNMF sample_coverage across nMP=4..12 from frozen sfig02_nmp_sensitivity.tsv with pastel box, open circle jitter & solid black diamond median)"
+    frame_grid_separator: "open_classic_axes (left/bottom black axes linewidth=0.80, blank grid, no outer box matching ORIG SFig 2A)"
+    stroke_and_outliers: "slate-blue fill #D6DBE0 with #68737E stroke (linewidth=0.68, outlier.shape=NA) + open white-fill jitter circles + solid black diamond medians"
+    legend_alignment: "none (direct nMP 4..12 x-axis & title 'Sample coverage')"
+    palette_eyedropper: ["#68737E", "#D6DBE0", "#111111"]
+    typography_callouts: "pure-black #111111 enlarged title 'Sample coverage', axes 'Number of consensus metaprograms (nMP)' / 'Sample coverage'; zero grey text"
+    typography_optical_scale: "canvas_scale=1.67x; title=12.6pt, axis_title=10.6-10.8pt, ticks=9.8pt pure #111111"
+    spatial_proportion_anchors: "row-1 col-1 of 2x3 grid (4.00x3.625in); ylim=c(0,1.04) breaks 0..1 by 0.25"
+    micro_grammar: "Iron Law 7 pure-canvas slate-blue GeneNMF sample_coverage sensitivity boxplot across nMP=4..12"
+  sfig02_B:
+    script: src/panels/sfig02/sfig02_B.R
+    native_packages: [ggplot2, dplyr, data.table]
+    native_fn: ggplot2::geom_boxplot
+    native_tier: L2
+    physical_size_in: { width: 4.00, height: 3.625 }
+    geometry_topology: "nmp_sensitivity_boxplot_jitter_diamond (GeneNMF silhouette across nMP=4..12 from frozen sfig02_nmp_sensitivity.tsv with warm-apricot box, open circle jitter & solid black diamond median)"
+    frame_grid_separator: "open_classic_axes (left/bottom black axes linewidth=0.80, blank grid, no outer box matching ORIG SFig 2B)"
+    stroke_and_outliers: "warm-apricot fill #F3D3B3 with #DF9046 stroke (linewidth=0.68, outlier.shape=NA) + open white-fill jitter circles + solid black diamond medians"
+    legend_alignment: "none (direct nMP 4..12 x-axis & title 'Average silhouette width')"
+    palette_eyedropper: ["#DF9046", "#F3D3B3", "#111111"]
+    typography_callouts: "pure-black #111111 enlarged title 'Average silhouette width', axes 'Number of consensus metaprograms (nMP)' / 'Silhouette width'; zero grey text"
+    typography_optical_scale: "canvas_scale=1.67x; title=12.6pt, axis_title=10.6-10.8pt, ticks=9.8pt pure #111111"
+    spatial_proportion_anchors: "row-1 col-2 of 2x3 grid (4.00x3.625in); ylim=c(0,1.04) breaks 0..1 by 0.25"
+    micro_grammar: "Iron Law 7 pure-canvas warm-apricot GeneNMF silhouette sensitivity boxplot across nMP=4..12"
+  sfig02_C:
+    script: src/panels/sfig02/sfig02_C.R
+    native_packages: [ggplot2, dplyr, data.table]
+    native_fn: ggplot2::geom_boxplot
+    native_tier: L2
+    physical_size_in: { width: 4.00, height: 3.625 }
+    geometry_topology: "nmp_sensitivity_boxplot_jitter_diamond (GeneNMF within_similarity across nMP=4..12 from frozen sfig02_nmp_sensitivity.tsv with sky-cyan box, open circle jitter & solid black diamond median)"
+    frame_grid_separator: "open_classic_axes (left/bottom black axes linewidth=0.80, blank grid, no outer box matching ORIG SFig 2C)"
+    stroke_and_outliers: "sky-cyan fill #C3E9F4 with #2DB1DC stroke (linewidth=0.68, outlier.shape=NA) + open white-fill jitter circles + solid black diamond medians"
+    legend_alignment: "none (direct nMP 4..12 x-axis & title 'Within-metaprogram similarity')"
+    palette_eyedropper: ["#2DB1DC", "#C3E9F4", "#111111"]
+    typography_callouts: "pure-black #111111 enlarged title 'Within-metaprogram similarity', axes 'Number of consensus metaprograms (nMP)' / 'Mean cosine similarity'; zero grey text"
+    typography_optical_scale: "canvas_scale=1.67x; title=12.6pt, axis_title=10.6-10.8pt, ticks=9.8pt pure #111111"
+    spatial_proportion_anchors: "row-1 col-3 of 2x3 grid (4.00x3.625in); ylim=c(0,1.04) breaks 0..1 by 0.25"
+    micro_grammar: "Iron Law 7 pure-canvas sky-cyan GeneNMF within-MP similarity sensitivity boxplot across nMP=4..12"
+  sfig02_D:
+    script: src/panels/sfig02/sfig02_D.R
+    native_packages: [ggplot2, dplyr, data.table]
+    native_fn: ggplot2::geom_boxplot
+    native_tier: L2
+    physical_size_in: { width: 4.00, height: 3.625 }
+    geometry_topology: "nmp_sensitivity_boxplot_jitter_diamond (GeneNMF n_consensus_genes across nMP=4..12 from frozen sfig02_nmp_sensitivity.tsv with dusty-rose box, open circle jitter & solid black diamond median)"
+    frame_grid_separator: "open_classic_axes (left/bottom black axes linewidth=0.80, blank grid, no outer box matching ORIG SFig 2D)"
+    stroke_and_outliers: "dusty-rose fill #EACECE with #C26F6D stroke (linewidth=0.68, outlier.shape=NA) + open white-fill jitter circles + solid black diamond medians"
+    legend_alignment: "none (direct nMP 4..12 x-axis & title 'Number of consensus genes')"
+    palette_eyedropper: ["#C26F6D", "#EACECE", "#111111"]
+    typography_callouts: "pure-black #111111 enlarged title 'Number of consensus genes', axes 'Number of consensus metaprograms (nMP)' / 'Number of genes'; zero grey text"
+    typography_optical_scale: "canvas_scale=1.67x; title=12.6pt, axis_title=10.6-10.8pt, ticks=9.8pt pure #111111"
+    spatial_proportion_anchors: "row-2 col-1 of 2x3 grid (4.00x3.625in); y breaks 0..100 by 25"
+    micro_grammar: "Iron Law 7 pure-canvas dusty-rose GeneNMF consensus-gene count sensitivity boxplot across nMP=4..12"
+  sfig02_E:
+    script: src/panels/sfig02/sfig02_E.R
+    native_packages: [ggplot2, dplyr, data.table]
+    native_fn: ggplot2::geom_boxplot
+    native_tier: L2
+    physical_size_in: { width: 4.00, height: 3.625 }
+    geometry_topology: "nmp_sensitivity_boxplot_jitter_diamond (GeneNMF n_constituent_programs across nMP=4..12 from frozen sfig02_nmp_sensitivity.tsv with sage-green box, open circle jitter & solid black diamond median)"
+    frame_grid_separator: "open_classic_axes (left/bottom black axes linewidth=0.80, blank grid, no outer box matching ORIG SFig 2E)"
+    stroke_and_outliers: "sage-green fill #C4DFD2 with #69A68B stroke (linewidth=0.68, outlier.shape=NA) + open white-fill jitter circles + solid black diamond medians"
+    legend_alignment: "none (direct nMP 4..12 x-axis & title 'Number of constituent NMF programs')"
+    palette_eyedropper: ["#69A68B", "#C4DFD2", "#111111"]
+    typography_callouts: "pure-black #111111 enlarged title 'Number of constituent NMF programs', axes 'Number of consensus metaprograms (nMP)' / 'Number of programs'; zero grey text"
+    typography_optical_scale: "canvas_scale=1.67x; title=12.6pt, axis_title=10.6-10.8pt, ticks=9.8pt pure #111111"
+    spatial_proportion_anchors: "row-2 col-2 of 2x3 grid (4.00x3.625in, row-2 col-3 blank matching ORIG); y breaks 0..50 by 10"
+    micro_grammar: "Iron Law 7 pure-canvas sage-green GeneNMF constituent NMF program count sensitivity boxplot across nMP=4..12"
+
+  sfig03_A:
+    script: src/panels/sfig03/sfig03_A.R
+    native_packages: [ggplot2, patchwork, data.table]
+    native_fn: ggplot2::geom_point
+    native_tier: L2
+    physical_size_in: { width: 10.60, height: 5.35 }
+    geometry_topology: "2x4_dense_umap_gradient_grid (MP1..MP7 full observed untruncated UCell score UMAPs across 2,528 epithelial cells; slot 8 intentionally blank matching ORIG SFig 3A; MP8 & ranges in runs/sfig03_notes.md)"
+    frame_grid_separator: "open_classic_L_axes_no_ticks (linewidth=0.80, blank grid, zero tick numbers matching ORIG SFig 3A)"
+    stroke_and_outliers: "dense saturated borderless manifold points (size=1.38, alpha=0.94, stroke=0); untruncated 5-stop mint-to-navy gradient"
+    legend_alignment: "right_vertical_colorbar_per_mp (0.28x2.05cm tick-free colorbar per MP with 8.8pt pure-black labels)"
+    palette_eyedropper: ["#EDF5EE", "#B5DDC7", "#6FB1BA", "#3B70A2", "#1E3668"]
+    typography_callouts: "pure-black #111111 bold MP1..MP7 titles, umapmp_1 / umapmp_2 axis titles; ZERO slot-8 grey note box"
+    typography_optical_scale: "canvas_scale=1.47x; mp_title=13.5pt bold, axis_title=10.4pt, colorbar_ticks=8.8pt pure #111111"
+    spatial_proportion_anchors: "2x4 patchwork grid (10.60x5.35in) with plot_spacer() in slot 8 matching ORIG SFig 3A exact proportions"
+    micro_grammar: "Iron Law 7 pure-canvas 2x4 dense epithelial MP1-MP7 UCell UMAP grid with untruncated colorbars & empty slot 8"
+  sfig03_B:
+    script: src/panels/sfig03/sfig03_B.R
+    native_packages: [ggplot2, patchwork, data.table]
+    native_fn: ggplot2::geom_violin
+    native_tier: L2
+    physical_size_in: { width: 10.60, height: 6.25 }
+    geometry_topology: "2x4_pure_filled_violin_grid (MP1..MP7 UCell distributions across ANT / Tumor(LN-) / Tumor(LN+) matching ORIG SFig 3B 1:1: pure filled violins ONLY, zero internal white boxplots, zero floating median text, zero repeated y-axis titles, zero grey banners/notes)"
+    frame_grid_separator: "open_classic_L_axes (left/bottom black axes linewidth=0.85, crisp ticks, blank grid)"
+    stroke_and_outliers: "pure filled violins (colour='#555555', linewidth=0.50, scale='width', width=0.84) with zero internal boxes or outlier dots"
+    legend_alignment: "none (direct 45-deg ANT / Tumor(LN-) / Tumor(LN+) labels with standard Unicode minus U+2212)"
+    palette_eyedropper: ["#B5C8D6", "#276098", "#B0DB86"]
+    typography_callouts: "pure-black #111111 bold MP1..MP7 titles (14.2pt), 45-deg x-labels (10.6pt), y-ticks (10.2pt); ZERO grey banners or slot-8 notes (archived in runs/sfig03_notes.md)"
+    typography_optical_scale: "canvas_scale=1.47x; mp_title=14.2pt bold, x_labels=10.6pt, y_ticks=10.2pt pure #111111"
+    spatial_proportion_anchors: "2x4 patchwork grid (10.60x6.25in) with plot_spacer() in slot 8 matching ORIG SFig 3B exact proportions"
+    micro_grammar: "Iron Law 7 pure-canvas 2x4 pure filled violin grid for MP1-MP7 with Unicode minus & zero internal boxes/grey notes"
+
+  sfig04_A:
+    script: src/panels/sfig04/sfig04_A.R
+    native_packages: [ComplexHeatmap, circlize, grid, data.table]
+    native_fn: ComplexHeatmap::Heatmap
+    native_tier: L1
+    physical_size_in: { width: 5.90, height: 5.10 }
+    geometry_topology: "native_complexheatmap_rctd_zscore (16 spatial clusters 15..0 x 11 cell types uncapped RCTD Z-score heatmap [-1.89..3.74] with top 'Z-score' colorbar centered <=0.5pt on heatmap body)"
+    frame_grid_separator: "crisp_white_cell_seams (rect_gp col='white' lwd=0.70, border=FALSE matching airy ORIG SFig 4A)"
+    stroke_and_outliers: "uncapped 5-stop 0-anchored circlize::colorRamp2 [-1.90..3.75] (full range documented in runs/sfig04_notes.md); red highlights on SPP1+TAM, TM4SF1+Malig & top enriched clusters"
+    legend_alignment: "top_centered_on_heatmap_body (smooth horizontal colorbar with pure-black bold 'Z-score' title centered at x=0.5 npc of rctd_hm viewport <=0.5pt)"
+    palette_eyedropper: ["#2C5784", "#8AB4D4", "#F7F7F7", "#EB9B8E", "#C6362B"]
+    typography_callouts: "pure-black #111111 row/col names with true superscript SPP1+TAM & TM4SF1+Malig highlighted red #C63B2B, clean 'Z-score' legend title (zero parenthetical range text)"
+    typography_optical_scale: "canvas_scale=1.53x; row_title=11.4pt, row_names=9.8pt, col_names=9.8pt (rot=42), legend_title=10.6pt bold, legend_ticks=9.0pt"
+    spatial_proportion_anchors: "top-left 5.90x5.10in slot; top Z-score colorbar centered <=0.5pt on 11-col heatmap body"
+    micro_grammar: "Iron Law 7 pure-canvas native ComplexHeatmap 16x11 RCTD Z-score matrix with 0.000pt centered 'Z-score' colorbar & red true-superscript highlights"
+  sfig04_B:
+    script: src/panels/sfig04/sfig04_B.R
+    native_packages: [ggplot2, dplyr, tidyr, scales, data.table]
+    native_fn: ggplot2::geom_violin
+    native_tier: L2
+    physical_size_in: { width: 5.10, height: 5.10 }
+    geometry_topology: "2row_stacked_rctd_proportion_violins (spot-level RCTD inferred proportions for SPP1+ TAM top & TM4SF1+ malignant bottom across Spatial clusters 0..15 with black median dots)"
+    frame_grid_separator: "open_classic_L_axes_per_facet (linewidth=0.80, blank strip background, 10pt vertical spacing)"
+    stroke_and_outliers: "16-cluster palette violins (colour='#333333', linewidth=0.35, width=0.86) + black median points (size=1.25)"
+    legend_alignment: "none (direct 0..15 cluster x-axis & bold true-superscript facet titles)"
+    palette_eyedropper: ["#E5B93C", "#D66A34", "#91323A", "#69B7CE", "#409079", "#C8E5ED", "#CA8298", "#5E4FA2"]
+    typography_callouts: "pure-black #111111 bold true-superscript strip titles 'SPP1+ TAM' & 'TM4SF1+ malignant', 'RCTD-inferred spot proportion' (percent ticks), 'Spatial cluster'"
+    typography_optical_scale: "canvas_scale=1.53x; strip=11.8pt bold, axis_title=11.2pt, y_ticks=9.2pt, x_ticks=8.6pt pure #111111"
+    spatial_proportion_anchors: "top-right 5.10x5.10in slot aligned horizontally with SFig 4A"
+    micro_grammar: "Iron Law 7 pure-canvas 2-row stacked RCTD spot-proportion violins with true superscripts & percentage ticks"
+  sfig04_C:
+    script: src/panels/sfig04/sfig04_C.R
+    native_packages: [ggplot2, cowplot, grid, data.table]
+    native_fn: ggplot2::coord_polar
+    native_tier: L2
+    physical_size_in: { width: 11.00, height: 7.30 }
+    geometry_topology: "4x4_spatial_cluster_pie_grid_with_red_callout_arrows (mean RCTD composition across Cluster 0..Cluster 15 with clean titles, geometric red arrows pointing to top enriched SPP1+TAM Cluster 10 & TM4SF1+Malig Clusters 1/9/13 wedges, and compact 2-row bottom legend; spot counts archived in runs/sfig04_notes.md)"
+    frame_grid_separator: "thin_white_wedge_seams (linewidth=0.25) + borderless pie canvas + bordered square legend swatches"
+    stroke_and_outliers: "11-color NPG/Lancet composition palette + red closed callout arrows (r=1.34->1.03, 0 text collision); zero red footer text"
+    legend_alignment: "bottom_2row_compact_square_swatches (11 cell types with true superscript SPP1+TAM & TM4SF1+Malig)"
+    palette_eyedropper: ["#64B5CD", "#F2CE5A", "#D97A6D", "#F39B7F", "#00A087", "#8C6BB1", "#E64B35", "#3C5488", "#6F99AD", "#B4C77C", "#B7BCD0"]
+    typography_callouts: "pure-black #111111 bold 'Cluster 0'..'Cluster 15' titles (zero n=..., zero */dagger, zero bottom red disclaimer)"
+    typography_optical_scale: "canvas_scale=1.53x; pie_title=11.4pt bold, bottom_legend=10.0pt pure #111111"
+    spatial_proportion_anchors: "bottom full-width 11.00x7.30in slot (89% 4x4 pie grid / 11% crisp 2-row legend)"
+    micro_grammar: "Iron Law 7 pure-canvas 4x4 RCTD cluster pie grid with clean Cluster 0-15 titles, red wedge arrows & 2-row true-superscript legend"
+
+  sfig05_A:
+    script: src/panels/sfig05/sfig05_A.R
+    native_packages: [ggplot2, ggtext, dplyr, data.table]
+    native_fn: ggplot2::facet_grid
+    native_tier: L2
+    physical_size_in: { width: 7.50, height: 5.60 }
+    geometry_topology: "zero_gap_5row_stacked_pure_violins (Seurat::VlnPlot(stack=TRUE,flip=TRUE) aesthetic across AUCell/UCell/singscore/ssGSEA/AddModuleScore x 5 malignant subtypes, n=1,936 cells; zero internal white boxplots, zero grey subtitle, zero bottom disclaimer -> archived in runs/sfig05_notes.md)"
+    frame_grid_separator: "zero_gap_solid_black_panel_boxes (panel.spacing=0pt, panel.border linewidth=0.90 matching ORIG SFig 5 1:1)"
+    stroke_and_outliers: "pure filled violins (colour='#222222', linewidth=0.55, width=0.84, scale='width') with zero internal boxes or outlier dots"
+    legend_alignment: "right_vertical_cluster_legend (bold 'Cluster' title + 15.5pt black-bordered square swatches + true-superscript APOE+Malig..TM4SF1+Malig)"
+    palette_eyedropper: ["#4B52E8", "#CF3937", "#75995C", "#ECE68D", "#446880", "#C63B2B"]
+    typography_callouts: "pure-black #111111 bold 'CancerSEA_Metastasis' title, 'Expression Level' y-title, bold 5-method right labels, 42-deg bold true-superscript x-labels with red TM4SF1+Malig, Unicode minus on singscore"
+    typography_optical_scale: "canvas_scale=1.04x; title=16.5pt bold, y_title=13.8pt bold, strips=17.6pt bold (equal-height AUCell 42-52px / UCell 38-48px matching ORIG 47/43px <= +-12%), x_labels=12.2pt bold, legend=11.8-13.2pt pure #111111"
+    spatial_proportion_anchors: "single full-canvas 7.50x5.60in panel (aspect 1.339 matching ORIG trimmed 1.344 within 0.4%); clean gap between enlarged 17.6pt right method strips and Cluster legend"
+    micro_grammar: "Iron Law 7 pure-canvas zero-gap 5-row stacked pure violins for CancerSEA_Metastasis matching Seurat VlnPlot stack aesthetic 1:1 with ORIG-matched 17.6pt method strips"
+
+  sfig06_A:
+    script: src/panels/sfig06/sfig06_A.R
+    native_packages: [ComplexHeatmap, circlize, grid, dplyr, data.table]
+    native_fn: ComplexHeatmap::oncoPrint
+    native_tier: L1
+    physical_size_in: { width: 13.20, height: 8.00 }
+    geometry_topology: "native_complexheatmap_multi_track_oncoprint (505 TCGA-THCA patients strictly ordered ascending by SPP1+ TAM score: 1) top Substitution stacked proportion barplot from sfig06_substitution_counts.tsv; 2) native oncoPrint Top-10 mutated genes + left % + right mutation-count bars + nominal Fisher stars; 3) 14 CancerSEA ssGSEA pathways uncapped Z heatmap + BH-FDR stars; 4) 4 continuous scatter tracks Age/Mutation Count/SPP1+ TAM/TM4SF1+ Malig with genuine stats::loess(span=0.75) vector polylines overlaid via decorate_annotation (raw uncapped Mutation Count fit); 5) 9 clinical ribbons Sex/pT/pN/pM/pStage/OS/DFS/PFS/SPP1+ TAM with unified Missing/NA #E5E5E5 key; 6) compact 2-column right-side legends; zero top/bottom grey banners -> runs/sfig06_notes.md)"
+    frame_grid_separator: "crisp_thin_borders_per_track (1.8mm vertical ht_gap between stacked ComplexHeatmap tracks, border='#333333', 100% locked 505-column alignment)"
+    stroke_and_outliers: "native oncoPrint alteration bars + uncapped green-cream-gold ssGSEA ramp [-4.2..+4.2] + 4 real black vector LOESS polylines (lwd=1.65 via decorate_annotation, Mutation Count LOESS fitted on raw uncapped values; display capped at 60 & 154 Missing/NA clinical cells disclosed in runs/sfig06_notes.md)"
+    legend_alignment: "right_2col_packed_legends (packLegend horizontal 2-column stack: Col1 Alterations/Substitution/Sex/pT/pN/pM, Col2 ssGSEA colorbar/pStage/OS/DFS/PFS/SPP1+ TAM/Missing NA #E5E5E5)"
+    palette_eyedropper: ["#3A5F82", "#E5A468", "#C63B2B", "#8C6BB1", "#409079", "#D97A6D", "#23543A", "#F3EED9", "#A86214", "#5D8AA8", "#D88A8A", "#E6B84C"]
+    typography_callouts: "pure-black #111111 bold/italic gene names + Fisher stars, 14 pathway names + BH-FDR stars, true superscript SPP1+ TAM & TM4SF1+ Malig, compact 2-col right legends; ZERO top/bottom grey disclaimers"
+    typography_optical_scale: "canvas_scale=1.83x; track_names=7.6-8.4pt bold, gene_names=7.6pt bold-italic, pct=7.4pt, axis_ticks=6.2-6.5pt, legend=7.0-7.6pt pure #111111"
+    spatial_proportion_anchors: "single full-canvas 13.20x8.00in native ComplexHeatmap stack (aspect 1.650 vs ORIG 1.685, 0% column drift across all 505 patients)"
+    micro_grammar: "Iron Law 7 pure-canvas native ComplexHeatmap::oncoPrint + Heatmap + HeatmapAnnotation complete 5-section TCGA-THCA multi-track panorama"
