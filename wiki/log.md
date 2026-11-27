@@ -1046,3 +1046,5 @@
 ## [2026-11-27 20:31 UTC] scaffold native template monocle2-ddrtree-pseudotime-ridges
 
 ## [2026-11-27 20:31 UTC] scaffold native template gseavis-multigrid-running-es
+
+## [2026-11-27 20:31 UTC] scaffold native template cellchat-zero-collision-circle
