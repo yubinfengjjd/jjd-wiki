@@ -1038,3 +1038,5 @@
 ## [2026-11-27 20:26 UTC] scaffold native template split-half-violin-pointrange
 
 ## [2026-11-27 20:27 UTC] scaffold native template stacked-zero-gap-multi-method-violin
+
+## [2026-11-27 20:27 UTC] scaffold native template outlier-free-classic-grouped-boxplot
