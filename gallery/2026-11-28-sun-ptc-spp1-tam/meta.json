@@ -1,0 +1,287 @@
+{
+  "slug": "2026-11-28-sun-ptc-spp1-tam",
+  "paper_id": "pmc13788201",
+  "pmcid": "PMC13788201",
+  "pmid": "43064763",
+  "doi": "10.1038/s41698-026-01774-7",
+  "journal": "npj Precision Oncology",
+  "year": 2026,
+  "license": "CC-BY-NC-ND-4.0",
+  "upstream_repo": null,
+  "local_workspace": "<sources_root>/papers/pmc13788201/",
+  "workflow_id": "ptc-spp1-tam-multiomics-ml-workflow",
+  "excluded_schematic": [
+    "Fig. 1A"
+  ],
+  "excluded_imaging": [
+    "Fig. 5K",
+    "Fig. 5M",
+    "Fig. 5N",
+    "Fig. 6E",
+    "Fig. 6G",
+    "Fig. 6I",
+    "Fig. 6K",
+    "Fig. 6M",
+    "Fig. 6N",
+    "Fig. 6O",
+    "Fig. 6P"
+  ],
+  "excluded_wet_lab": [
+    "Fig. 5L",
+    "Fig. 6F",
+    "Fig. 6H",
+    "Fig. 6J",
+    "Fig. 6L"
+  ],
+  "workflow_exclusions_note": "Fig. 6A-D excluded per Owner e157 approval: PDB 3CXD is the anti-OPN 23C3 Fab bound to a short peptide epitope rather than full-length human SPP1 receptor structure, and GROMACS MD trajectories were not published.",
+  "figures": [
+    {
+      "slug": "fig01",
+      "base_slug": "fig01",
+      "label": "Fig. 1 (B–J; 1A schematic excluded)",
+      "caption": "Single-cell profiling of PTC and tumor microenvironment heterogeneity (28,963 cells across 5 samples / 3 donors)",
+      "panels": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "replica": "figures/fig01_replica.png",
+      "side_by_side": "figures/fig01_side_by_side.png",
+      "replica_px": "4320x4815",
+      "side_by_side_px": "3663x2102",
+      "visual_review": "PASS (Reviewer-QA Gate 3 12/12 Iron Laws 1-7 verified)"
+    },
+    {
+      "slug": "fig02",
+      "base_slug": "fig02",
+      "label": "Fig. 2",
+      "caption": "Tumor stemness meta-programs (GeneNMF MP1–MP8), infercnvpy CNV landscape, Monocle 2 DDRTree trajectory, and CancerSEA RRA",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O"
+      ],
+      "replica": "figures/fig02_replica.png",
+      "side_by_side": "figures/fig02_side_by_side.png",
+      "replica_px": "4320x4950",
+      "side_by_side_px": "3740x2202",
+      "visual_review": "PASS (Reviewer-QA Gate 3 12/12 Iron Laws 1-7 verified)"
+    },
+    {
+      "slug": "fig03",
+      "base_slug": "fig03",
+      "label": "Fig. 3",
+      "caption": "Myeloid subtyping, SPP1+ TAM M2-polarization and hypoxia characterization, Libra DEG, Monocle 2 macrophage trajectory, and GseaVis Hallmark GSEA",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O"
+      ],
+      "replica": "figures/fig03_replica.png",
+      "side_by_side": "figures/fig03_side_by_side.png",
+      "replica_px": "4320x5790",
+      "side_by_side_px": "3358x2302",
+      "visual_review": "PASS (Reviewer-QA Gate 3 12/12 Iron Laws 1-7 verified)"
+    },
+    {
+      "slug": "fig04",
+      "base_slug": "fig04",
+      "label": "Fig. 4",
+      "caption": "CellChat SPP1–CD44 crosstalk and GSE250521 10x Visium spatial niche organization (RCTD, phenoptr nearest-neighbor KDE, SpaGene)",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K"
+      ],
+      "replica": "figures/fig04_replica.png",
+      "side_by_side": "figures/fig04_side_by_side.png",
+      "replica_px": "1728x2430",
+      "side_by_side_px": "2306x1657",
+      "visual_review": "PASS (Reviewer-QA Gate 3 12/12 Iron Laws 1-7 verified)"
+    },
+    {
+      "slug": "fig05",
+      "base_slug": "fig05",
+      "label": "Fig. 5 (A–J; 5K/M/N IHC/mIHC imaging & 5L wet-lab H-score excluded)",
+      "caption": "Multi-cohort Bulk ssGSEA infiltration (TCGA-THCA + GTEx + Meta-PTC), KM survival stratification, and 60-month Logistic/Firth OR forest plots",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "replica": "figures/fig05_replica.png",
+      "side_by_side": "figures/fig05_side_by_side.png",
+      "replica_px": "4320x3570",
+      "side_by_side_px": "4437x1902",
+      "visual_review": "PASS (Reviewer-QA Gate 3 12/12 Iron Laws 1-7 verified)"
+    },
+    {
+      "slug": "fig07",
+      "base_slug": "fig07",
+      "label": "Fig. 7",
+      "caption": "12-algorithm 111-combination leakage-free nested-CV machine-learning benchmark for lymph node metastasis prediction (TCGA Train/Test + Meta-PTC dual-track)",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P"
+      ],
+      "replica": "figures/fig07_replica.png",
+      "side_by_side": "figures/fig07_side_by_side.png",
+      "replica_px": "4320x6015",
+      "side_by_side_px": "3523x2504",
+      "visual_review": "PASS (Reviewer-QA Gate 3 12/12 Iron Laws 1-7 verified)"
+    },
+    {
+      "slug": "sfig01-41698-2026-1774-moesm1-e",
+      "base_slug": "sfig01",
+      "label": "Supp. Fig. 1",
+      "caption": "Single-cell cluster UMAP, native irGSEA activated Hallmark UpSet, and bidirectional RRA bubble enrichment in Tumor(LN−) and Tumor(LN+)",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "replica": "figures/sfig01_replica.png",
+      "side_by_side": "figures/sfig01_side_by_side.png",
+      "replica_px": "3960x3060",
+      "side_by_side_px": "4758x1900",
+      "visual_review": "PASS (Reviewer-QA Gate 3 12/12 Iron Laws 1-7 verified)"
+    },
+    {
+      "slug": "sfig02-41698-2026-1774-moesm1-e",
+      "base_slug": "sfig02",
+      "label": "Supp. Fig. 2",
+      "caption": "Sensitivity analysis of GeneNMF consensus metaprogram count (nMP = 4–12) across five clustering quality metrics",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "replica": "figures/sfig02_replica.png",
+      "side_by_side": "figures/sfig02_side_by_side.png",
+      "replica_px": "3600x2175",
+      "side_by_side_px": "5398x1700",
+      "visual_review": "PASS (Reviewer-QA Gate 3 12/12 Iron Laws 1-7 verified)"
+    },
+    {
+      "slug": "sfig03-41698-2026-1774-moesm1-e",
+      "base_slug": "sfig03",
+      "label": "Supp. Fig. 3",
+      "caption": "Activity gradients and tissue-group UCell distributions of epithelial metaprograms MP1–MP7 across ANT, Tumor(LN−), and Tumor(LN+)",
+      "panels": [
+        "A",
+        "B"
+      ],
+      "replica": "figures/sfig03_replica.png",
+      "side_by_side": "figures/sfig03_side_by_side.png",
+      "replica_px": "3180x3480",
+      "side_by_side_px": "3739x2100",
+      "visual_review": "PASS (Reviewer-QA Gate 3 12/12 Iron Laws 1-7 verified)"
+    },
+    {
+      "slug": "sfig04-41698-2026-1774-moesm1-e",
+      "base_slug": "sfig04",
+      "label": "Supp. Fig. 4",
+      "caption": "Pooled 4-slice Visium RCTD cell-type enrichment Z-score heatmap, per-cluster spot proportion violins, and 16-cluster spatial composition pies",
+      "panels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "replica": "figures/sfig04_replica.png",
+      "side_by_side": "figures/sfig04_side_by_side.png",
+      "replica_px": "3300x3720",
+      "side_by_side_px": "3624x2100",
+      "visual_review": "PASS (Reviewer-QA Gate 3 12/12 Iron Laws 1-7 verified)"
+    },
+    {
+      "slug": "sfig05-41698-2026-1774-moesm1-e",
+      "base_slug": "sfig05",
+      "label": "Supp. Fig. 5",
+      "caption": "Five-method stacked violin comparison of CancerSEA Metastasis activity across malignant epithelial subtypes",
+      "panels": [
+        "A"
+      ],
+      "replica": "figures/sfig05_replica.png",
+      "side_by_side": "figures/sfig05_side_by_side.png",
+      "replica_px": "2250x1680",
+      "side_by_side_px": "3821x1500",
+      "visual_review": "PASS (Reviewer-QA Gate 3 12/12 Iron Laws 1-7 verified)"
+    },
+    {
+      "slug": "sfig06-41698-2026-1774-moesm1-e",
+      "base_slug": "sfig06",
+      "label": "Supp. Fig. 6",
+      "caption": "TCGA-THCA (n = 505) multi-track oncoplot integrating Ti/Tv substitution spectrum, top-10 somatic mutations, 14 CancerSEA pathways, LOESS trends, and clinical tracks",
+      "panels": [
+        "A"
+      ],
+      "replica": "figures/sfig06_replica.png",
+      "side_by_side": "figures/sfig06_side_by_side.png",
+      "replica_px": "3960x2400",
+      "side_by_side_px": "6080x1900",
+      "visual_review": "PASS (Reviewer-QA Gate 3 12/12 Iron Laws 1-7 verified)"
+    }
+  ]
+}
