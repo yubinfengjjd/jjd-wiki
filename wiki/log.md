@@ -1306,3 +1306,5 @@
 ## [2026-11-27 23:19 UTC] acceptance check methods/survival-prognosis-analysis
 
 ## [2026-11-27 23:19 UTC] acceptance check methods/trajectory-inference
+
+## [2026-11-27 23:19 UTC] acceptance check methods/uc-spatial-workflows
