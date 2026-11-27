@@ -1006,3 +1006,5 @@
 ## [2026-11-27 20:10 UTC] promote default template cancersea-multitrack-oncoplot
 
 ## [2026-11-27 20:14 UTC] acceptance check differential-expression
+
+## [2026-11-27 20:14 UTC] acceptance check gene-set-scoring

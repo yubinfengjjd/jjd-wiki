@@ -255,7 +255,7 @@ steps:
 | [[templates/nmf-niche-dotbar-combo|空间 NMF 微生态因子点阵与通路富集联动图]] | L2 | ready · 可用 | 主推默认 · 空间 NMF 微生态因子点阵与通路富集联动图 |
 | [[methods/cell-cell-communication|细胞通讯与配受体网络分析]] | L2 | ready · 可用 | Stage 4：CellChat + CellPhoneDB 置换检验 + Visium 空间共定位锁定 CAF–LMIC SEMA3A–NRP1 轴 |
 | [[templates/spatial-lr-coloc-dual|空间配受体四态共定位与连续互作评分双联图]] | L2 | ready · 可用 | 主推默认 · 空间配受体四态共定位与连续互作评分双联图 |
-| [[methods/gene-set-scoring|基因集与通路签名打分]] | note | ready | Stage 5：AUCell + PROGENy + DoRothEA/VIPER（YY1）+ scFEA + scMetabolism/VISION 通路与代谢重编程 |
+| [[methods/gene-set-scoring|基因集与通路签名打分]] | L2 | ready · 可用 | Stage 5：AUCell + PROGENy + DoRothEA/VIPER（YY1）+ scFEA + scMetabolism/VISION 通路与代谢重编程 |
 | [[templates/raincloud-box-combo|叠层核密度-地毯须线-水平箱线组合图（Raincloud Combo）]] | L2 | ready · 可用 | 可切换画风 · 叠层核密度-地毯须线-水平箱线组合图（Raincloud Combo） |
 | [[templates/marginal-hist-scatter|分组线性回归置信带与双边缘直方图散点图]] | L2 | ready · 可用 | 主推默认 · 分组线性回归置信带与双边缘直方图散点图 |
 | [[methods/immune-infiltration-tme|肿瘤微环境与免疫浸润评估]] | L2 | ready · 可用 | Stage 6：BayesPrism 单细胞参考 Bulk 反卷积与跨队列临床生存验证 |
