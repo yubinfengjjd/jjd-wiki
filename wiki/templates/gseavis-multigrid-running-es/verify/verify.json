@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-27T20:42:03.898415+00:00",
+  "timestamp": "2026-11-27T20:52:33.173106+00:00",
   "exit_code": 0,
   "inputs": {
     "templates/gseavis-multigrid-running-es/spec.json": "bca967bbb987faa912ce7fc47c46797dad29384efac6b6aa240a280268119414",
-    "templates/gseavis-multigrid-running-es/code/render.R": "2a1352b38a110ea7eecc88cfd10b9fc7b81e52a53d673bb56c8ec48e436c1e7b",
+    "templates/gseavis-multigrid-running-es/code/render.R": "09f9c00304bdd762da52e730cbc73a85290c165bccf8f1380e57d05cba4f0f7e",
     "interfaces/deg-result-table#columns": "9ed7fc1854459b0950332ca020b29620b944260d17e391b27e20941c6c64eb21",
     "templates/gseavis-multigrid-running-es/example/deg-result-table.csv": "b74986f447a5ea53c60566bbac1405d3aab18d1606c87e7ff5d5f740812a58ab"
   },
   "outputs": {
-    "png": "84974944921ab82188c995d001d221a40b8f37a928dc20c5930a9e87f2168a14",
-    "pdf": "8e90df41661a9e7d6de47bc14bad417d6d73f7534eab6936a86a364480726571",
-    "svg": "4167d2b5c847966c66c2e07019a707c5fd7a3af870e15d1cb7bb8d50b02dbdda"
+    "png": "82f6a0b900e63ea5f0de5254abdb44846138aace5c7bacf05a81b7499d873d7d",
+    "pdf": "fd8d4f01fb7bcb282e08647671117f8476b37a190e35908208e4f04a0751a774",
+    "svg": "6aeab00a95b21abe39c08c7547cc0cb859a60d128ed5bcdd33e92eeecd75bd02"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
