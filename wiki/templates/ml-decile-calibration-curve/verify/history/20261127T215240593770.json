@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:31:20.922932+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/ml-decile-calibration-curve/spec.json": "e0ede8d9dc88df36f95c334a5c268dc7ceac2a9cd88d2d872516c9b9735b2318",
+    "templates/ml-decile-calibration-curve/code/render.R": "b698dbea5827a32776b8a9fcb3bf400a018eebc7399e738a253098ac42ed2d8a",
+    "interfaces/binary-ml-predictions#columns": "97785f56db440a7ae8793f20b1578f6bcd96b8c5790a19582069c51caf973e21",
+    "templates/ml-decile-calibration-curve/example/binary-ml-predictions.csv": "db03d642c8ee19fafa5ff57cf3af6a8732ecc8ac22dafb999f7733ce02c52d8b"
+  },
+  "outputs": {
+    "png": "dfb8934b84f6557f900364182899cb4ee4cac209b5c099cb82115afba9c33462",
+    "pdf": "51355d4f02c6fc59fe315becfeb081f9ca0752e5911b7ad777b396835804b027",
+    "svg": "b8d80e095e11e4b5ec525eeb1431fd4a7d8b593efaa0fae9fd2581e3f12fa9bf"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
