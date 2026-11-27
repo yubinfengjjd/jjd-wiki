@@ -88,7 +88,7 @@ steps:
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
 | [[templates/borderless-violin-pointrange|无描边纯色小提琴与内嵌点须均值标准差图（顶标注中位数）]] | L2 | ready · 可用 | 半小提琴 + 箱线 + 散点 |
-| [[templates/resampling-metric-box|箱线、散点与均值]] | L2 | ready | 箱线、散点与均值（L2） |
+| [[templates/resampling-metric-box|箱线、散点与均值]] | L2 | ready · 可用 | 箱线、散点与均值（L2） |
 <!-- facts:end -->
 
 ## 注意
