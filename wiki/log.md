@@ -1422,3 +1422,5 @@
 ## [2026-11-27 23:48 UTC] acceptance check methods/reference-mapping
 
 ## [2026-11-27 23:48 UTC] acceptance check methods/dynamic-feature-analysis
+
+## [2026-11-27 23:51 UTC] Item #74 Wave 2 R2: reword closure_rebind_note to remove retired branch token
