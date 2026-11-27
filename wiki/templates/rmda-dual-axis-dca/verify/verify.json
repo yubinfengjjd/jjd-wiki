@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-27T21:30:44.232926+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:35:41.876378+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/rmda-dual-axis-dca/spec.json": "e462d0ba116433a350e619e38705017b1a85d19c8fdbd087cd87f24916b4870c",
+    "templates/rmda-dual-axis-dca/code/render.R": "2d1b95f25403afe69ffc453c9889fc6f7daea555f85c70584bb3df72e2ccdb5b",
+    "interfaces/binary-ml-predictions#columns": "97785f56db440a7ae8793f20b1578f6bcd96b8c5790a19582069c51caf973e21",
+    "templates/rmda-dual-axis-dca/example/binary-ml-predictions.csv": "b945dc54e5475863c7e76ef4ade33b7852c6ab3265dc0559cfe9c1a05d906a2c"
+  },
+  "outputs": {
+    "png": "316a0e7ba8a3ce794cc7f1ff78541e378a3fa8827c2a877f08e54e75c6fc71a1",
+    "pdf": "5a56244f0fcf1ffe87c52c1473954aaf8ef413943fc5ffcfc7ca7e4ef9db0c7f",
+    "svg": "7996268cbe5e62f1978461efddf0255545b21788ddc494965dfc4d11a197986b"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
