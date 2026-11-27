@@ -36,6 +36,7 @@
 
 ### draft
 
+- [[templates/deg-rank-waterfall-ribbon|全基因秩次瀑布散点带与直引线基因标注图]]
 - [[templates/ml-single-roc-bootstrap-ci|单模型锁定方向阶梯ROC与Bootstrap置信带图]]
 - [[templates/ml-threshold-tradeoff-facets|四分面阈值权衡曲线图（敏感度特异度PPV与NPV）]]
 - [[templates/grouped-spearman-lm-scatter|多分组色彩形状散点线性回归与Spearman注记图]]
