@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-27T21:34:41.996730+00:00",
+  "timestamp": "2026-11-27T21:41:56.258310+00:00",
   "exit_code": 0,
   "inputs": {
     "templates/ml-multimodel-roc-panel/spec.json": "a24a3ea349018469946e126b364588441644fba3ba8097f4faed91ddad82723a",
-    "templates/ml-multimodel-roc-panel/code/render.R": "89a77115e9872284a70a9e914344dae3340ca6b05ff7cd7b27e0b2799de7e7fd",
+    "templates/ml-multimodel-roc-panel/code/render.R": "7ba4c39b39b59536a9e3073cb27c9713e411b3ceb0108ff3b215eecd0db095fc",
     "interfaces/binary-ml-predictions#columns": "97785f56db440a7ae8793f20b1578f6bcd96b8c5790a19582069c51caf973e21",
     "templates/ml-multimodel-roc-panel/example/binary-ml-predictions.csv": "c2e4a67b10a0dbd52c8b62246d7efd3889512fe2e398839d831e743300aed040"
   },
   "outputs": {
-    "png": "f920ee99d495a594ee26f76b2dd362205f86e6ac34aba263061542e243cf95f9",
-    "pdf": "29bbd4e1027747fcde3a9192ba65eeae5a5c369c92a06d96de288d57482bc395",
-    "svg": "935d20dd114846112768849c3754fbf6edd6178739ee3c9784d17812544f6a1d"
+    "png": "327aa3191e60a975633cd283e1242f28032f437b4aa885ac28493650cd7e480a",
+    "pdf": "f7c9d62e0bc879a6263bbf69a30a5e93283c499c85532232f516df5c211a2aea",
+    "svg": "cb5e1103b024122fd8a0a6f286c44fa825c7432e9ec7e58776bafe8f40809e7d"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
