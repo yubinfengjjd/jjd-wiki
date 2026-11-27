@@ -1364,3 +1364,5 @@
 ## [2026-11-27 23:20 UTC] acceptance check templates/ml-thick-gap-confusion-card
 
 ## [2026-11-27 23:20 UTC] acceptance check templates/ml-threshold-tradeoff-facets
+
+## [2026-11-27 23:20 UTC] acceptance check templates/monocle2-ddrtree-pseudotime-ridges
