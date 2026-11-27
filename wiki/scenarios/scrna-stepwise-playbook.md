@@ -243,7 +243,7 @@ steps:
 | [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]] | L2 | ready | 细胞类型注释 UMAP 主图（主推默认） |
 | [[templates/cell-prop-flow-bar|细胞比例堆叠流带图]] | L2 | ready | 分支 1：细胞组成比例堆叠流带图（主推默认） |
 | [[templates/roe-centered-colorbar-heatmap|顶居中色条 Ro/e 与有符号 Z-score 富集矩阵热图]] | L2 | ready | 分支 1：多因素 Cox 与 Ro/e 组织/亚型偏好热图 |
-| [[methods/differential-expression|差异表达分析]] | note | ready | 分支 2：亚群间/组间差异表达与 Marker 分析 |
+| [[methods/differential-expression|差异表达分析]] | L2 | ready · 可用 | 分支 2：亚群间/组间差异表达与 Marker 分析 |
 | [[methods/gene-set-scoring|基因集与通路签名打分]] | note | ready | 分支 3：主题基因集多算法活性打分（AUCell/UCell/ssGSEA） |
 | [[methods/trajectory-inference|拟时序与轨迹推断]] | note | ready | 分支 4：关键亚群拟时序轨迹与动态基因 |
 | [[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]] | L2 | ready | 分支 5：CellChat 细胞通讯配受体互作弦图 |
