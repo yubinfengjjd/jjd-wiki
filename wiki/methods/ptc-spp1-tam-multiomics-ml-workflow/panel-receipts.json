@@ -617,7 +617,11 @@
       "script_path": "code/panels/fig04/fig04_G.R",
       "script_sha256": "0f7fb0be83cb5b35d8843161db455eece3d16d044a9a6fdccbd15981b78bd7b4",
       "input_tables": [
-        "data_small/fig04/fig04_spatial_spots.tsv"
+        "data_small/fig04/fig04_spatial_spots.tsv",
+        "data_small/spatial_images/GSM7980864_hires.png",
+        "data_small/spatial_images/GSM7980865_hires.png",
+        "data_small/spatial_images/GSM7980866_hires.png",
+        "data_small/spatial_images/GSM7980867_hires.png"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -660,7 +664,8 @@
       "script_sha256": "ef40f957e36ad6361a7fef38004764f482e5a02eef648bae816d714d24c73eb3",
       "input_tables": [
         "data_small/fig04/fig04_spatial_nn_pairs_ptc4.tsv",
-        "data_small/fig04/fig04_spatial_spots.tsv"
+        "data_small/fig04/fig04_spatial_spots.tsv",
+        "data_small/spatial_images/GSM7980867_hires.png"
       ],
       "notes_file": "notes/fig04_notes.md",
       "status": "verified",
@@ -850,7 +855,8 @@
       "script_path": "code/panels/fig07/fig07_C.R",
       "script_sha256": "42c5f4aedf3107349cc09607d3dad3ebee87f75eeefeb865160640a762db9cd5",
       "input_tables": [
-        "data_small/fig07/fig07_111_models_auc.tsv"
+        "data_small/fig07/fig07_111_models_auc.tsv",
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
@@ -863,9 +869,7 @@
       "script_path": "code/panels/fig07/fig07_D.R",
       "script_sha256": "84e99e4dfbb3147f40d58de3d6a0db6159db6aa4bbbde34908ab51f28a0e4d01",
       "input_tables": [
-        "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
-        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
@@ -878,9 +882,7 @@
       "script_path": "code/panels/fig07/fig07_E.R",
       "script_sha256": "9d3d3a98d032c688066bdbc9133e999603c71d0206cb9f74e43d46cea6c274fd",
       "input_tables": [
-        "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
-        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
@@ -893,9 +895,7 @@
       "script_path": "code/panels/fig07/fig07_F.R",
       "script_sha256": "a71d92230135797b759916d338ccad1f21dfa033aba78c760329bd0538022fc5",
       "input_tables": [
-        "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
-        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
@@ -908,9 +908,7 @@
       "script_path": "code/panels/fig07/fig07_G.R",
       "script_sha256": "f32f722e7ffd33eb233b6e0adf588836df6909920ad7023ca58dbcca00b0a4ad",
       "input_tables": [
-        "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
-        "data_small/fig07/step09_frozen_generalization_summary.tsv"
+        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
       "status": "verified",
@@ -924,7 +922,6 @@
       "script_sha256": "fe554d70b0c225749011b8841748d531f9318d8d010acc509e32c235f9c8c23b",
       "input_tables": [
         "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
         "data_small/fig07/step09_frozen_generalization_summary.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
@@ -939,7 +936,6 @@
       "script_sha256": "d2ef67d3db3e6c716b0f9fba28c1d0d8a196b1da2ccc22ba79ec1de5f106e0c8",
       "input_tables": [
         "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
         "data_small/fig07/step09_frozen_generalization_summary.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
@@ -954,7 +950,6 @@
       "script_sha256": "32824bbad2192ca95e355954dbae8e12b379596fd7f1cb4d5f4034803c8d264a",
       "input_tables": [
         "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
         "data_small/fig07/step09_frozen_generalization_summary.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
@@ -969,7 +964,6 @@
       "script_sha256": "ccbd303ddb79c67074e3814dc04c70bc85f59440f1aede277c340cc362215c7f",
       "input_tables": [
         "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
         "data_small/fig07/step09_frozen_generalization_summary.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
@@ -984,7 +978,6 @@
       "script_sha256": "73a5ff4e7880c2c9c5f2572d9713f88ab0fa8353e40b914e6a8b8d2e38355f50",
       "input_tables": [
         "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
         "data_small/fig07/step09_frozen_generalization_summary.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
@@ -999,7 +992,6 @@
       "script_sha256": "06f77fde11462bfd3e1d1522b43fd4ab045a7412c25760b37c134bc4ddfb4a55",
       "input_tables": [
         "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
         "data_small/fig07/step09_frozen_generalization_summary.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
@@ -1014,7 +1006,6 @@
       "script_sha256": "1fb8b74cce25cf6ca94b755a3bb1082d6cc4d9a0b25f0d0d8e9b31270d28cac3",
       "input_tables": [
         "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
         "data_small/fig07/step09_frozen_generalization_summary.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
@@ -1029,7 +1020,6 @@
       "script_sha256": "75a36d23753276729dfd26b2caabaa62d18bcc1414f293c9b91833f62fe064ee",
       "input_tables": [
         "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
         "data_small/fig07/step09_frozen_generalization_summary.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",
@@ -1044,7 +1034,6 @@
       "script_sha256": "23af57b76c491f49f5727edc89e980ce540c48098064a8a8a881c2822a7f51a3",
       "input_tables": [
         "data_small/fig07/fig07_best_model_preds_cm.tsv",
-        "data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv",
         "data_small/fig07/step09_frozen_generalization_summary.tsv"
       ],
       "notes_file": "notes/fig07_notes.md",

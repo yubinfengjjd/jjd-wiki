@@ -963,6 +963,10 @@ panels:
   script_path: code/panels/fig04/fig04_G.R
   input_tables:
   - data_small/fig04/fig04_spatial_spots.tsv
+  - data_small/spatial_images/GSM7980864_hires.png
+  - data_small/spatial_images/GSM7980865_hires.png
+  - data_small/spatial_images/GSM7980866_hires.png
+  - data_small/spatial_images/GSM7980867_hires.png
   notes_file: notes/fig04_notes.md
   description: 2x4 Visium H&E spatial sections (row 1 clusters, row 2 SPP1+TAM/TM4SF1+Malig/Same-spot
     Co-enriched) with crisp black frames & LN-/LN+ headers
@@ -1025,6 +1029,7 @@ panels:
   input_tables:
   - data_small/fig04/fig04_spatial_nn_pairs_ptc4.tsv
   - data_small/fig04/fig04_spatial_spots.tsv
+  - data_small/spatial_images/GSM7980867_hires.png
   notes_file: notes/fig04_notes.md
   description: 2 stacked zoomed PTC_4 H&E proximity insets with bright yellow/black
     Visium spots, white cross-spot NN arrows & Spot X/Y Position (Visium 55 um) L-bracket
@@ -1520,6 +1525,7 @@ panels:
   script_path: code/panels/fig07/fig07_C.R
   input_tables:
   - data_small/fig07/fig07_111_models_auc.tsv
+  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas framed Top-5 TCGA Testing ROC curves with 1.5x
     optical typography & colored bottom-right AUROC rows
@@ -1539,9 +1545,7 @@ panels:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_D.R
   input_tables:
-  - data_small/fig07/fig07_best_model_preds_cm.tsv
   - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
-  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas framed Top-5 TCGA Testing PR curves with 1.5x
     optical typography & colored bottom-left AUPRC rows
@@ -1561,9 +1565,7 @@ panels:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_E.R
   input_tables:
-  - data_small/fig07/fig07_best_model_preds_cm.tsv
   - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
-  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 full-canvas native rmda::plot_decision_curve(standardize=TRUE,
     ylim=c(-0.13,1.02)) + rmda:::Add_CostBenefit_Axis with 1.5x optical typography,
@@ -1584,9 +1586,7 @@ panels:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_F.R
   input_tables:
-  - data_small/fig07/fig07_best_model_preds_cm.tsv
   - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
-  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas 4-facet threshold trade-off curves with bold-italic
     strips & 1.5x optical typography
@@ -1606,9 +1606,7 @@ panels:
   - binary-ml-benchmark
   script_path: code/panels/fig07/fig07_G.R
   input_tables:
-  - data_small/fig07/fig07_best_model_preds_cm.tsv
   - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
-  - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas framed Top-5 TCGA Testing calibration curves
     with 1.5x optical typography & boxed bottom-right legend
@@ -1629,7 +1627,6 @@ panels:
   script_path: code/panels/fig07/fig07_H.R
   input_tables:
   - data_small/fig07/fig07_best_model_preds_cm.tsv
-  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
   - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas open-axis hollow boxplot + jitter for TCGA Training
@@ -1651,7 +1648,6 @@ panels:
   script_path: code/panels/fig07/fig07_I.R
   input_tables:
   - data_small/fig07/fig07_best_model_preds_cm.tsv
-  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
   - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas native pROC (direction='<') TCGA Training Ridge
@@ -1673,7 +1669,6 @@ panels:
   script_path: code/panels/fig07/fig07_J.R
   input_tables:
   - data_small/fig07/fig07_best_model_preds_cm.tsv
-  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
   - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas ultra-thick white-gap 2x2 CM (115/48/46/109)
@@ -1695,7 +1690,6 @@ panels:
   script_path: code/panels/fig07/fig07_K.R
   input_tables:
   - data_small/fig07/fig07_best_model_preds_cm.tsv
-  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
   - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas open-axis hollow boxplot + jitter for TCGA Testing
@@ -1715,7 +1709,6 @@ panels:
   script_path: code/panels/fig07/fig07_L.R
   input_tables:
   - data_small/fig07/fig07_best_model_preds_cm.tsv
-  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
   - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas native pROC (direction='<') TCGA Testing Ridge
@@ -1736,7 +1729,6 @@ panels:
   script_path: code/panels/fig07/fig07_M.R
   input_tables:
   - data_small/fig07/fig07_best_model_preds_cm.tsv
-  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
   - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas ultra-thick white-gap 2x2 CM (50/23/19/45) +
@@ -1757,7 +1749,6 @@ panels:
   script_path: code/panels/fig07/fig07_N.R
   input_tables:
   - data_small/fig07/fig07_best_model_preds_cm.tsv
-  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
   - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas open-axis hollow boxplot + jitter for Meta-PTC
@@ -1778,7 +1769,6 @@ panels:
   script_path: code/panels/fig07/fig07_O.R
   input_tables:
   - data_small/fig07/fig07_best_model_preds_cm.tsv
-  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
   - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas native pROC (direction='<') Meta-PTC Frozen
@@ -1799,7 +1789,6 @@ panels:
   script_path: code/panels/fig07/fig07_P.R
   input_tables:
   - data_small/fig07/fig07_best_model_preds_cm.tsv
-  - data_small/fig07/fig07_top5_roc_pr_dca_cal_thresh.tsv
   - data_small/fig07/step09_frozen_generalization_summary.tsv
   notes_file: notes/fig07_notes.md
   description: Iron Law 7 pure-canvas ultra-thick white-gap 2x2 CM (0/1/14/18) + enlarged
