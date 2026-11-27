@@ -1368,3 +1368,5 @@
 ## [2026-11-27 23:20 UTC] acceptance check templates/monocle2-ddrtree-pseudotime-ridges
 
 ## [2026-11-27 23:20 UTC] acceptance check templates/outlier-free-classic-grouped-boxplot
+
+## [2026-11-27 23:20 UTC] acceptance check templates/pred-density-scatter
