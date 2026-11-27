@@ -1020,3 +1020,5 @@
 ## [2026-11-27 20:16 UTC] acceptance check dual-scale-pathway-comp-heatmap
 
 ## [2026-11-27 20:17 UTC] acceptance check spatial-nn-kde-overlap
+
+## [2026-11-27 20:23 UTC] scaffold native template seurat-faceted-multibox-dotplot
