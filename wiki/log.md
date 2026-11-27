@@ -1072,3 +1072,5 @@
 ## [2026-11-27 20:40 UTC] verify outlier-free-classic-grouped-boxplot
 
 ## [2026-11-27 20:41 UTC] verify infercnv-chromosome-heatmap
+
+## [2026-11-27 20:41 UTC] verify monocle2-ddrtree-pseudotime-ridges
