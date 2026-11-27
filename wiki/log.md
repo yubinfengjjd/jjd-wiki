@@ -1182,3 +1182,5 @@
 ## [2026-11-27 21:34 UTC] verify deg-rank-waterfall-ribbon
 
 ## [2026-11-27 21:35 UTC] verify ml-multimodel-roc-panel
+
+## [2026-11-27 21:35 UTC] verify ml-multimodel-pr-curve
