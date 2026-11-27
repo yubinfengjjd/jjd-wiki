@@ -1278,3 +1278,5 @@
 ## [2026-11-27 23:18 UTC] acceptance check methods/gene-set-enrichment
 
 ## [2026-11-27 23:18 UTC] acceptance check methods/gene-set-scoring
+
+## [2026-11-27 23:18 UTC] acceptance check methods/genomic-epigenomic-landscape
