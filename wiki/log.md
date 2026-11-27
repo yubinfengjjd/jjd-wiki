@@ -1420,3 +1420,5 @@
 ## [2026-11-27 23:48 UTC] acceptance check methods/rna-velocity
 
 ## [2026-11-27 23:48 UTC] acceptance check methods/reference-mapping
+
+## [2026-11-27 23:48 UTC] acceptance check methods/dynamic-feature-analysis
