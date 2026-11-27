@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-27T21:23:41.452057+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:28:37.689981+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/concentric-funnel-ml-upset/spec.json": "c70df8ee4add00d43bb699910e86fe23b98ceb589eaa8bd2fc275d015277f420",
+    "templates/concentric-funnel-ml-upset/code/render.R": "163b62795cd353646051b6b337472e2690ed28d2eb532e2a532898d148f58625",
+    "interfaces/render-cell-membership#columns": "22f36309fd557d5a39453c667a0dec4e1fb4df61a690e110dbf29dfac60bdf85",
+    "templates/concentric-funnel-ml-upset/example/render-cell-membership.csv": "47c087906df9b5ece0e3ffa29c78d8d7f65bdbb48268aba61c875750b9da6006"
+  },
+  "outputs": {
+    "png": "495fc1278e0b9f47bdb34a93b503297520dc9a570dba21ed43759ce8394b041f",
+    "pdf": "aa9b40b7a23e5d18ed44b2c630d61959cd2d6dd5ad682a80e53e9d962c5b7b1d",
+    "svg": "5bac5d1833f5fd9773cbefd2978611efc32623376ed23e3f0b7e0a5beefe3494"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
