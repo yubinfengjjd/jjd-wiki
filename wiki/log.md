@@ -1186,3 +1186,5 @@
 ## [2026-11-27 21:35 UTC] verify ml-multimodel-pr-curve
 
 ## [2026-11-27 21:36 UTC] verify rmda-dual-axis-dca
+
+## [2026-11-27 21:36 UTC] verify beeswarm-median-iqr-brackets
