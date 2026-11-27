@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T20:39:34.651936+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/outlier-free-classic-grouped-boxplot/spec.json": "3683bdb545799c0d838ca982be574ebd0f4248d68d9700ed105c9f2e31220a8e",
+    "templates/outlier-free-classic-grouped-boxplot/code/render.R": "f0197d2f09e939af9d8d3290fc6e9fba7996b9f48c9470e9f41b157b1e5a68f0",
+    "interfaces/pathway-score-table#columns": "c1fb328954f53d8a3ff429f2a9d839fbaaee3cf6d343f52aea002c64e7dc8137",
+    "templates/outlier-free-classic-grouped-boxplot/example/pathway-score-table.csv": "cf88bf5025639c3d8669663b21e4a852dd0ec21998261e495a9a29db157932df"
+  },
+  "outputs": {
+    "png": "219145a115021162ee27e7552a825ee1f6971dc8918d3fec175c219bd154eaa8",
+    "pdf": "0ab8cd2e78cf322509d7da3acbdb863f6533dfbbe05631addf089ee7b0199e60",
+    "svg": "98952d9c1602a7534d3e233da34fd750a1e08d3a2f003b9931c94d14006eda8c"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

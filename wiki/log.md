@@ -1094,3 +1094,5 @@
 ## [2026-11-27 20:51 UTC] verify irgsea-bidirectional-rra-bubble
 
 ## [2026-11-27 20:51 UTC] verify borderless-violin-pointrange
+
+## [2026-11-27 20:52 UTC] verify outlier-free-classic-grouped-boxplot

@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-27T20:39:34.651936+00:00",
+  "timestamp": "2026-11-27T20:51:43.391315+00:00",
   "exit_code": 0,
   "inputs": {
     "templates/outlier-free-classic-grouped-boxplot/spec.json": "3683bdb545799c0d838ca982be574ebd0f4248d68d9700ed105c9f2e31220a8e",
-    "templates/outlier-free-classic-grouped-boxplot/code/render.R": "f0197d2f09e939af9d8d3290fc6e9fba7996b9f48c9470e9f41b157b1e5a68f0",
+    "templates/outlier-free-classic-grouped-boxplot/code/render.R": "100cd5f68d18d384c3c0181c0603a239a9b33d7b574058467a1a926f560ccd8c",
     "interfaces/pathway-score-table#columns": "c1fb328954f53d8a3ff429f2a9d839fbaaee3cf6d343f52aea002c64e7dc8137",
     "templates/outlier-free-classic-grouped-boxplot/example/pathway-score-table.csv": "cf88bf5025639c3d8669663b21e4a852dd0ec21998261e495a9a29db157932df"
   },
   "outputs": {
-    "png": "219145a115021162ee27e7552a825ee1f6971dc8918d3fec175c219bd154eaa8",
-    "pdf": "0ab8cd2e78cf322509d7da3acbdb863f6533dfbbe05631addf089ee7b0199e60",
-    "svg": "98952d9c1602a7534d3e233da34fd750a1e08d3a2f003b9931c94d14006eda8c"
+    "png": "895b88f53f70156faa2abd2611cc39e61432da2f3592d1c46c02e37145b5b6c6",
+    "pdf": "0c5edcc36838942a7e0c815414e7f3670b0f03be9e3ffc8b8568311fb269e020",
+    "svg": "c1ebdee95a694216f305970ea03fe8d90d0210d6ac27112ee584e6101f123f03"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
