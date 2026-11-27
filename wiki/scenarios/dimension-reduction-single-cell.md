@@ -130,7 +130,7 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（标准版）]] | L2 | ready · 可用 | 细胞类型 UMAP（L2） |
+| [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]] | L2 | ready | 细胞类型 UMAP（L2） |
 | [[templates/marker-bubble-dotplot|细胞类型 × 基因气泡点图]] | L2 | ready · 可用 | 细胞类型 × 基因气泡点图（L2） |
 | [[methods/scp-standard-workflow|单细胞标准预处理、降维与聚类]] | note | ready | 单细胞标准预处理、降维与聚类 |
 | `figureya:FigureYa229PCOA` | L0 | catalog | PCoA 图（L0） |

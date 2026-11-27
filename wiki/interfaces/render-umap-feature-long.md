@@ -36,7 +36,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：[[templates/scrna-feature-umap-grid|marker 特征 UMAP 小多图]]
+- 使用的模板：[[templates/feature-umap-contrast-grid|独立色条异量纲特征 UMAP 网格（铁律7金标版）]] · [[templates/scrna-feature-umap-grid|标志基因表达 UMAP 网格（铁律7金标版）]]
 - 经模板关联的方法（经读取该接口的模板；不是 direct，按方法页准备数据）：[[methods/cell-type-annotation|细胞类型注释]]（adaptable） · [[methods/dimensionality-reduction|单细胞降维分析]]（adaptable） · [[methods/dynamic-feature-analysis|拟时序动态特征分析]]（adaptable） · [[methods/gene-set-scoring|基因集与通路签名打分]]（adaptable） · [[methods/trajectory-inference|拟时序与轨迹推断]]（adaptable）
 <!-- facts:end -->
 

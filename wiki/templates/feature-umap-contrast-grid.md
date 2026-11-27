@@ -1,7 +1,7 @@
 ---
 type: template
 id: feature-umap-contrast-grid
-title: 高对比度连续特征 UMAP 网格
+title: 独立色条异量纲特征 UMAP 网格（铁律7金标版）
 status: ready
 layouts: []
 sources:
@@ -10,7 +10,8 @@ panels: []
 language: r
 primary_method: cell-type-annotation
 style_tier: variant
-journal_style: Cai2026-npjPO
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
 chart_types:
@@ -18,11 +19,13 @@ chart_types:
 keywords:
 - UMAP
 - feature-grid
+- independent-colorbar
+- meta-program
 - module-score
-- marker-expression
+- 铁律7
 favorite: false
 ---
-# 高对比度连续特征 UMAP 网格
+# 独立色条异量纲特征 UMAP 网格（铁律7金标版）
 
 ![[templates/feature-umap-contrast-grid/preview.png]]
 
@@ -31,7 +34,7 @@ favorite: false
 - 语言：r
 - 标签：single-cell
 - 图型：[[chart-types/umap]]
-- 输入接口：未声明
+- 输入接口：[[interfaces/render-umap-feature-long|UMAP 坐标与特征长表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
@@ -42,39 +45,32 @@ favorite: false
 
 ## 适用
 
-将多个功能模块评分（如 lpCAF/mCAF/tCAF/ifnCAF）或谱系标志基因表达量投射在单细胞 UMAP 流形上，按高表达置顶排序渲染为高对比度连续色阶（光谱蓝-黄-深红 `Spectral` 或浅灰-胭脂红 `#E8E8E8 -> #D53E4F`）多面板网格，每子图右侧附带独立 `Min`/`Max` 垂直色标条。对应 Cai et al. (*npj Precision Oncology*, 2026) Fig. 1C / 2B / 4B / 5B / S2C / S4C 画风。
+适用于将 2–9+ 个不同量纲的基因程序得分（如 Meta-Program UCell 得分、通路活性或连续特征）投射于单细胞 UMAP 密集网格：每子图高值点置顶绘制、独立右侧黑框色条精确展示各自实测刻度（自动精简至 3–4 刻度零遮挡）、非满格网格自动 `plot_spacer()` 留白，对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) SFig. 3A 铁律 7 标杆画风。
 
 ## 不适用
 
-不适用于离散细胞类型分群展示（请用 [[templates/scrna-celltype-umap]] 或 [[templates/stromal-hull-umap]]）；模板仅对连续特征作 `[0, 1]` 分位数缩放与视觉映射，不执行上游模块打分或差异表达检验。
+不适用于离散细胞类型分群展示（请使用 [[templates/scrna-celltype-umap]]）或仅需单一共享 `min/max` 色条的标志基因表达矩阵（请使用 [[templates/scrna-feature-umap-grid]]）。
 
 ## 知识关联检查
 
-2026-11-20：新建模板主归属方法 [[methods/cell-type-annotation]]，同时与 [[methods/gene-set-scoring]] 语义关联；挂入 `(cell-type-annotation, umap)` 输出槽位（`style_tier: variant`, `journal_style: Cai2026-npjPO`），区别于常规单色透明特征图 [[templates/scrna-feature-umap-grid]]，本模板提供高对比度置顶渲染与 `Min`/`Max` 端点色标。
+2026-11-28：Item #74 Wave 1 彻底脱壳升级为铁律 7 `craft_tier: gold`（`journal_style: npj Precision Oncology 2026`），归属主方法 [[methods/cell-type-annotation]] 并作为 `(cell-type-annotation, umap)` 变体模板（继承主标签 `single-cell`）；完整迁移绑定标准接口 [[interfaces/render-umap-feature-long]]，示例数据取自 PMC13788201 脱敏抽样（MP1–MP7 连续 UCell 得分），彻底剥离历史旧文残留。
 
 ## 数据要求
 
-### cells（feature_umap_scores.csv）：单细胞 UMAP 坐标与多列连续特征/模块评分宽表（cell_id, umap_1, umap_2 及 2-9 个连续特征列） （模板内联表结构）
-
-| 列 | 类型 | 必需 | 含义 |
-|---|---|---|---|
-| cell_id | str | 必需 | 细胞唯一标识 |
-| umap_1 | float | 必需 | UMAP 横坐标 |
-| umap_2 | float | 必需 | UMAP 纵坐标 |
-| lpCAF | float | 可选 | 示例特征 1（可替换为任意基因或模块名） |
-| mCAF | float | 可选 | 示例特征 2 |
-| tCAF | float | 可选 | 示例特征 3 |
-| ifnCAF | float | 可选 | 示例特征 4 |
+- `feature_umap` → 标准接口 [[interfaces/render-umap-feature-long]]（必需）：单细胞 UMAP 坐标与多特征/程序连续得分标准长表（cell_id, umap_1, umap_2, group, feature, value）
 
 ### 可覆盖的 style
 
-- `palette_mode`：`"module_spectral"`
-- `ncol`：`2`
-- `dot_size`：`0.62`
-- `gamma`：`1.6`
+- `width_in`：`10.2`
+- `height_in`：`5.4`
 - `dpi`：`300`
-- `width_in`：`5.6`
-- `height_in`：`4.8`
+- `title`：`""`
+- `palette_mode`：`"teal_navy"`
+- `ncol`：`4`
+- `genes`：`[]`
+- `dot_size`：`1.05`
+- `winsor_q`：`1.0`
+- `font_size`：`10.2`
 
 ## 使用记录
 

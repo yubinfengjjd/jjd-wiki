@@ -6,17 +6,34 @@
   "language": "r",
   "runtime_mode": "standalone",
   "files": [
-    "code/render.R",
-    "spec.json"
+    "code/render.R"
   ],
+  "resources": [],
   "required_packages": {
     "R": [
-      "ggplot2",
-      "patchwork",
       "jsonlite",
-      "RColorBrewer",
-      "grid",
-      "scales"
+      "ggplot2",
+      "dplyr",
+      "patchwork",
+      "scales",
+      "grid"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "svglite": "vector SVG device when installed; otherwise grDevices::svg"
+    }
+  },
+  "source": {
+    "package": "pmc13788201-ironlaw7",
+    "version": "2.0.0",
+    "license": "CC-BY-4.0",
+    "functions": [
+      "pmc13788201 src/panels/sfig03/sfig03_A.R"
+    ],
+    "modifications": [
+      "Item #74 Wave 1 Iron Law 7 gold de-shelled upgrade bound to standard wiki/interfaces/",
+      "zero legacy paper/workflow residuals, zero hardcoded group/gene lists, zero grey QA canvas text"
     ]
   }
 }

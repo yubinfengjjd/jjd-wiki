@@ -1,7 +1,7 @@
 ---
 type: template
 id: split-condition-umap
-title: 双条件并排分面亚群 UMAP
+title: 多条件分面共享图例 UMAP（铁律7金标版）
 status: ready
 layouts: []
 sources:
@@ -10,7 +10,8 @@ panels: []
 language: r
 primary_method: cell-type-annotation
 style_tier: variant
-journal_style: Cai2026-npjPO
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
 chart_types:
@@ -18,11 +19,12 @@ chart_types:
 keywords:
 - UMAP
 - condition-split
-- stromal-subcluster
-- Normal-vs-Tumor
+- facet-wrap
+- shared-legend
+- 铁律7
 favorite: false
 ---
-# 双条件并排分面亚群 UMAP
+# 多条件分面共享图例 UMAP（铁律7金标版）
 
 ![[templates/split-condition-umap/preview.png]]
 
@@ -31,7 +33,7 @@ favorite: false
 - 语言：r
 - 标签：single-cell
 - 图型：[[chart-types/umap]]
-- 输入接口：未声明
+- 输入接口：[[interfaces/render-umap-groups|UMAP 坐标与分组表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
@@ -42,36 +44,35 @@ favorite: false
 
 ## 适用
 
-将同一单细胞降维流形按组织/实验条件（如 Adjacent normal tissue vs Tumor）并排拆分为多子图：每个子图以浅灰全集流形（`#DCDCDC`）为背景衬底，仅高亮当前条件下的细胞亚群彩点，并在左下角绘制 L 形坐标短箭头，底部排布多列圆点亚群图例。对应 Cai et al. (*npj Precision Oncology*, 2026) Fig. 2A / 4A / 5A 画风。
+适用于将同一单细胞 UMAP 流形按组织/临床状态/样本条件（2–6+ 条件，由可选 `condition` 列指定）并排或网格分面展示：支持浅灰全集背景衬底 + 当前条件高亮彩点、长条件标题自动折行白底黑框面头及底部/右侧共享紧凑图例，对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 1E 铁律 7 标杆画风。
 
 ## 不适用
 
-不适用于单一整体细胞类型展示（请用默认模板 [[templates/scrna-celltype-umap]]）或含红色功能包络的整体图谱（请用 [[templates/stromal-hull-umap]]）；各条件细胞数差异悬殊时仅反映采样分布，不等同于统计学丰度显著性检验（请配合 [[templates/roe-cox-heatmap]] 或 [[templates/tissue-ratio-prop-combo]]）。
+不适用于单画布无分面的整体细胞类型图谱（请使用默认模板 [[templates/scrna-celltype-umap]]）；各分面细胞密度差异仅作可视化呈现，不等同于统计学丰度显著性检验（请配合 [[templates/roe-centered-colorbar-heatmap]] 或 [[templates/beeswarm-median-iqr-brackets]]）。
 
 ## 知识关联检查
 
-2026-11-20：新建模板主归属方法 [[methods/cell-type-annotation]]，挂入 `(cell-type-annotation, umap)` 输出槽位（`style_tier: variant`, `journal_style: Cai2026-npjPO`），与同槽位默认模板 [[templates/scrna-celltype-umap]]、包络变体 [[templates/stromal-hull-umap]] 及三联分期变体 [[templates/tri-panel-stage-umap]] 共享受控主标签 `single-cell` 并支持一键切换。
+2026-11-28：Item #74 Wave 1 彻底脱壳升级为铁律 7 `craft_tier: gold`（`journal_style: npj Precision Oncology 2026`），归属主方法 [[methods/cell-type-annotation]] 并作为 `(cell-type-annotation, umap)` 变体模板（继承主标签 `single-cell`）；完整迁移绑定标准接口 [[interfaces/render-umap-groups]]，示例数据取自 PMC13788201 脱敏抽样（3 组织条件），彻底剥离历史旧文残留。
 
 ## 数据要求
 
-### cells（split_condition_umap_cells.csv）：单细胞 UMAP 坐标、精细亚群与条件分组表（cell_id, umap_1, umap_2, subcluster, condition） （模板内联表结构）
-
-| 列 | 类型 | 含义 |
-|---|---|---|
-| cell_id | str | 细胞唯一标识 |
-| umap_1 | float | UMAP 横坐标 |
-| umap_2 | float | UMAP 纵坐标 |
-| subcluster | str | 细胞亚群名称 |
-| condition | str | 并排分面条件标签（如 Adjacent normal tissue / Tumor） |
+- `umap` → 标准接口 [[interfaces/render-umap-groups]]（必需）：单细胞 UMAP 坐标、细胞类型分组及可选分面条件列标准表（cell_id, umap_1, umap_2, group, [condition]）
 
 ### 可覆盖的 style
 
-- `bg_color`：`"#DCDCDC"`
-- `dot_size`：`0.65`
-- `legend_cols`：`2`
+- `width_in`：`8.4`
+- `height_in`：`3.8`
 - `dpi`：`300`
-- `width_in`：`6.2`
-- `height_in`：`4.8`
+- `title`：`""`
+- `condition_col`：`"condition"`
+- `show_bg`：`true`
+- `bg_color`：`"#E4E6EA"`
+- `dot_size`：`0.55`
+- `legend_position`：`"bottom"`
+- `legend_cols`：`0`
+- `ncol`：`0`
+- `palette`：`["#4B89B9", "#E68A3E", "#44A07B", "#C84B4B", "#8C6BB1", "#D9B44A", "#3B93A3", "#D67A9E", "#6F99AD", "#20854E", "#B85C38", "#5C6BC0", "#7E6148", "#8491B4"]`
+- `font_size`：`10.0`
 
 ## 使用记录
 

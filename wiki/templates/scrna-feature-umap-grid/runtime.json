@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "scrna-feature-umap-grid",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "jsonlite",
+      "ggplot2",
+      "dplyr",
+      "patchwork",
+      "cowplot",
+      "scales",
+      "grid"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "svglite": "vector SVG device when installed; otherwise grDevices::svg"
+    }
+  },
+  "source": {
+    "package": "pmc13788201-ironlaw7",
+    "version": "2.0.0",
+    "license": "CC-BY-4.0",
+    "functions": [
+      "pmc13788201 src/panels/fig01/fig01_C.R & fig02/fig02_C.R"
+    ],
+    "modifications": [
+      "Item #74 Wave 1 Iron Law 7 gold de-shelled upgrade bound to standard wiki/interfaces/",
+      "zero legacy paper/workflow residuals, zero hardcoded group/gene lists, zero grey QA canvas text"
+    ]
+  }
+}

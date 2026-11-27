@@ -1,27 +1,21 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-04T04:20:45.230536+00:00",
+  "timestamp": "2026-11-27T23:00:14.590418+00:00",
   "exit_code": 0,
   "inputs": {
-    "templates/scrna-celltype-umap/spec.json": "eec04f55b6a827d34ff734a79cb61727d1c7bb0182af5c53512aca9f4b2f92ae",
-    "templates/scrna-celltype-umap/code/render.R": "ebe66a007345c5951b7ca6bf4a83193fc72eda3f61a096141fb63f9578247981",
-    "templates/scrna-celltype-umap/code/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "templates/scrna-celltype-umap/code/core.R": "af484db9c46cbfbe285c8c0e65f52e3e6747c968b544b8d55eac1eaaa04784e2",
-    "templates/scrna-celltype-umap/code/panel.R": "ac6a6de3dd47964454ad8000536935039807f48b924f302055402ace1af0d067",
-    "templates/scrna-celltype-umap/code/sizing.R": "93eae341ed0c366cff206d57171341d5a8dfcb724a38902cf7f8994bb8e1c6ee",
+    "templates/scrna-celltype-umap/spec.json": "c22ce4dee77819ce4d758d695ad8fe4eefb76480913010edf59c1f1db5b3587b",
+    "templates/scrna-celltype-umap/code/render.R": "fd4b3ac7e19968807ea8224e165ac68afa6e620c5c857d2b41fc02884fa7ee2e",
     "interfaces/render-umap-groups#columns": "cf1987a23260380478ab2ab2c122bbe1723a19182d057af1a701a70ca3a34a7f",
-    "templates/scrna-celltype-umap/example/estimated_data.csv": "6b7b44ffa48c4e6a2e85153128104b997ed8888e6a79784ed8cd3ba068f4207a",
-    "templates/scrna-celltype-umap/example/render-umap-groups.csv": "6b7b44ffa48c4e6a2e85153128104b997ed8888e6a79784ed8cd3ba068f4207a",
-    "templates/scrna-celltype-umap/example/style.json": "2f5685120af86b20f644984f823316f1ef5322a12599ddc6e8fb10ddeac20ea2"
+    "templates/scrna-celltype-umap/example/render-umap-groups.csv": "9da9d95be56bcd298c1d4134ec352c67eac7c922efe9f777daaac70fdec7258a"
   },
   "outputs": {
-    "png": "2c4563641e59931e99f069e6bbb8e74868dbba35ec57c3d0e605b17a0342ed7f",
-    "pdf": "afa764e88660318298f3a8d5cf564b3acfbaa5c2e173efdbbad2b1717df3410b",
-    "svg": "024f3f67bf63f01e60d5aca1119de010a82ad2f75c705d355c34100c3b75fcaa"
+    "png": "d138e62d095eee5edefc7638487ffb254bb1ac56d89656e263a6837ba22d2687",
+    "pdf": "fd3d572f408e90f93269287e46b6f95bc87668ec7eaeb1775301641a8ae86dc2",
+    "svg": "48ef716fd469f6baeb51eff64fcb46fc6b666e8d65ec1e2ae68c67be48e50a6f"
   },
   "environment": {
-    "executable": "<ENV_ROOT>/R-4.5.0/bin/x64/Rscript.exe",
-    "controller_python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
-    "scope": "当前代码与示例的执行证据；不证明科学有效或任意数据适用"
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
   }
 }

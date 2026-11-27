@@ -1,104 +1,187 @@
-# High-Contrast Continuous Feature / Module Score UMAP Grid Renderer (Cai 2026 style)
-# Usage: Rscript code/render.R --data <dir> --out <dir> [--style <json>]
+#!/usr/bin/env Rscript
+suppressPackageStartupMessages({
+  library(jsonlite)
+  library(ggplot2)
+  library(dplyr)
+})
+
+parse_cli <- function() {
+  args <- commandArgs(trailingOnly = TRUE)
+  res <- list(data = NULL, out = NULL, style = NULL)
+  i <- 1L
+  while (i <= length(args)) {
+    k <- args[i]
+    if (k == "--data"  && i < length(args)) { res$data  <- args[i + 1L]; i <- i + 2L; next }
+    if (k == "--out"   && i < length(args)) { res$out   <- args[i + 1L]; i <- i + 2L; next }
+    if (k == "--style" && i < length(args)) { res$style <- args[i + 1L]; i <- i + 2L; next }
+    i <- i + 1L
+  }
+  stopifnot(!is.null(res$data), !is.null(res$out))
+  res
+}
+
+load_style <- function(style_path, defaults) {
+  st <- defaults
+  script_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+  if (length(script_arg) > 0L) {
+    tpl_root <- dirname(dirname(normalizePath(sub("^--file=", "", script_arg[1]), mustWork = FALSE)))
+    sp_file <- file.path(tpl_root, "spec.json")
+    if (file.exists(sp_file)) {
+      sp <- jsonlite::fromJSON(sp_file, simplifyVector = TRUE)
+      if (is.list(sp$style)) {
+        for (nm in names(sp$style)) if (!is.null(sp$style[[nm]])) st[[nm]] <- sp$style[[nm]]
+      }
+    }
+  }
+  if (!is.null(style_path) && nzchar(style_path) && file.exists(style_path)) {
+    ov <- jsonlite::fromJSON(style_path, simplifyVector = TRUE)
+    if (is.list(ov)) {
+      for (nm in names(ov)) if (!is.null(ov[[nm]])) st[[nm]] <- ov[[nm]]
+    }
+  }
+  st
+}
+
+save_ggplot_all <- function(p, out_dir, width_in, height_in, dpi = 300L) {
+  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+  ggplot2::ggsave(file.path(out_dir, "figure.png"), plot = p, width = width_in, height = height_in, dpi = dpi, bg = "white")
+  grDevices::cairo_pdf(file.path(out_dir, "figure.pdf"), width = width_in, height = height_in, bg = "white")
+  print(p)
+  grDevices::dev.off()
+  grDevices::svg(file.path(out_dir, "figure.svg"), width = width_in, height = height_in, bg = "white")
+  print(p)
+  grDevices::dev.off()
+}
+
+pt2mm <- function(pt) pt / ggplot2::.pt
+
+recycle_pal <- function(pal, n) {
+  if (length(pal) >= n) return(pal[seq_len(n)])
+  grDevices::colorRampPalette(pal)(n)
+}
 
 suppressPackageStartupMessages({
-  library(ggplot2)
   library(patchwork)
-  library(jsonlite)
   library(scales)
   library(grid)
 })
 
-args <- commandArgs(trailingOnly = TRUE)
-get_arg <- function(name, default = NULL) {
-  i <- match(name, args)
-  if (is.na(i) || i >= length(args)) default else args[i + 1L]
-}
-script_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
-tpl_root <- dirname(dirname(normalizePath(sub("^--file=", "", script_arg[1L]))))
+cli <- parse_cli()
+st <- load_style(cli$style, list(
+  width_in = 10.2, height_in = 5.4, dpi = 300,
+  title = "",
+  palette_mode = "teal_navy",
+  ncol = 4,
+  genes = character(0),
+  dot_size = 1.05,
+  winsor_q = 1.0,
+  font_size = 10.2
+))
 
-data_dir <- get_arg("--data")
-out_dir <- get_arg("--out")
-style_file <- get_arg("--style", NULL)
-if (is.null(data_dir) || is.null(out_dir)) {
-  stop("Usage: Rscript code/render.R --data <dir> --out <dir> [--style <json>]")
-}
-dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+df <- utils::read.csv(file.path(cli$data, "render-umap-feature-long.csv"), stringsAsFactors = FALSE, check.names = FALSE)
+stopifnot(all(c("cell_id", "umap_1", "umap_2", "group", "feature", "value") %in% colnames(df)))
+df <- df[is.finite(df$umap_1) & is.finite(df$umap_2) & is.finite(df$value) & !is.na(df$feature), , drop = FALSE]
+stopifnot(nrow(df) >= 3L)
 
-spec <- jsonlite::fromJSON(file.path(tpl_root, "spec.json"), simplifyVector = FALSE)
-style <- if (is.null(spec$style)) list() else spec$style
-if (!is.null(style_file) && file.exists(style_file)) {
-  override <- jsonlite::fromJSON(style_file, simplifyVector = FALSE)
-  for (k in names(override)) if (!is.null(override[[k]])) style[[k]] <- override[[k]]
-}
-
-fname <- if (!is.null(spec$tables$cells$filename)) spec$tables$cells$filename else "feature_umap_scores.csv"
-df <- utils::read.csv(file.path(data_dir, fname), check.names = FALSE, stringsAsFactors = FALSE)
-df$x <- as.numeric(df$umap_1)
-df$y <- as.numeric(df$umap_2)
-df <- df[is.finite(df$x) & is.finite(df$y), , drop = FALSE]
-
-meta_cols <- c("cell_id", "cell", "umap_1", "umap_2", "UMAP_1", "UMAP_2", "x", "y", "subcluster", "condition", "compartment")
-feat_cols <- setdiff(names(df), meta_cols)
-if (length(feat_cols) == 0L) stop("No continuous feature columns found in input table.")
-
-pal_mode <- if (!is.null(style$palette_mode)) as.character(style$palette_mode) else "module_spectral"
-pal_cols <- if (pal_mode == "marker_crimson") {
-  c("#E8E8E8", "#D6D4D2", "#E6DDDE", "#F1CED2", "#D53E4F")
+obs_feats <- unique(as.character(df$feature))
+req_feats <- as.character(unlist(st$genes))
+feats <- if (length(req_feats) > 0L && any(req_feats %in% obs_feats)) {
+  req_feats[req_feats %in% obs_feats]
 } else {
-  c("#3288BD", "#9ECAE1", "#FFFFBF", "#FDAE61", "#D53E4F")
+  obs_feats
+}
+n_f <- length(feats)
+stopifnot(n_f >= 1L)
+
+pal_mode <- tolower(as.character(st$palette_mode))
+pal_cols <- if (pal_mode == "spectral" || pal_mode == "module_spectral") {
+  c("#3288BD", "#66C2A5", "#E6F598", "#FDAE61", "#D53E4F")
+} else if (pal_mode == "crimson" || pal_mode == "marker_crimson") {
+  c("#EBEBEB", "#E4B2B2", "#C75656", "#9B1D2C")
+} else {
+  # Default sfig03_A teal-navy high-contrast ramp
+  c("#EDF5EE", "#B5DDC7", "#6FB1BA", "#3B70A2", "#1E3668")
 }
 
-ncol_val <- if (!is.null(style$ncol)) as.integer(style$ncol) else 2L
-dot_sz <- if (!is.null(style$dot_size)) as.numeric(style$dot_size) else 0.62
-gamma_val <- if (!is.null(style$gamma)) as.numeric(style$gamma) else 1.6
+n_cells_per <- nrow(df) / max(1L, n_f)
+pt_sz <- as.numeric(st$dot_size)
+if (n_cells_per > 4000) pt_sz <- min(pt_sz, 0.55)
+fs <- as.numeric(st$font_size)
+wq <- as.numeric(st$winsor_q)
 
-scale01 <- function(v) {
-  ok <- is.finite(v)
-  if (!any(ok)) return(rep(0, length(v)))
-  rng <- range(v[ok])
-  if (diff(rng) == 0) return(rep(0, length(v)))
-  (v - rng[1L]) / diff(rng)
-}
+panels <- lapply(feats, function(fn) {
+  d <- df[df$feature == fn, , drop = FALSE]
+  d <- d[order(d$value), , drop = FALSE]
+  if (wq < 1.0 && wq > 0.5) {
+    lo <- as.numeric(stats::quantile(d$value, 1 - wq, na.rm = TRUE))
+    hi <- as.numeric(stats::quantile(d$value, wq, na.rm = TRUE))
+  } else {
+    lo <- min(d$value, na.rm = TRUE)
+    hi <- max(d$value, na.rm = TRUE)
+  }
+  if (!is.finite(lo) || !is.finite(hi) || abs(hi - lo) < 1e-9) {
+    lo <- lo - 0.5
+    hi <- hi + 0.5
+  }
+  # Strictly 3-4 crisp pretty ticks inside [lo, hi] so independent colorbars NEVER crowd!
+  brks <- scales::pretty_breaks(n = 4)(c(lo, hi))
+  brks <- brks[brks >= lo - 1e-9 & brks <= hi + 1e-9]
+  if (length(brks) < 2L) brks <- c(lo, (lo + hi) / 2, hi)
+  if (length(brks) > 4L) brks <- brks[round(seq(1, length(brks), length.out = 4L))]
 
-plots <- lapply(feat_cols, function(fc) {
-  raw_v <- as.numeric(df[[fc]])
-  s_v <- scale01(raw_v)^gamma_val
-  sub <- data.frame(x = df$x, y = df$y, val = s_v)
-  sub <- sub[order(sub$val, na.last = FALSE), , drop = FALSE]
-  ggplot(sub, aes(x = x, y = y, colour = val)) +
-    geom_point(size = dot_sz * 1.55, stroke = 0, alpha = 0.95) +
-    scale_colour_gradientn(
-      colours = pal_cols,
-      limits = c(0, 1),
-      breaks = c(0, 1),
-      labels = c("Min", "Max"),
-      oob = scales::squish,
-      name = NULL
+  ggplot2::ggplot(d, ggplot2::aes(x = umap_1, y = umap_2, colour = value)) +
+    ggplot2::geom_point(size = pt_sz, alpha = 0.94, shape = 16, stroke = 0) +
+    ggplot2::scale_colour_gradientn(
+      colors = pal_cols,
+      limits = c(lo, hi),
+      breaks = brks,
+      labels = scales::label_number(accuracy = if ((hi - lo) < 1.2) 0.1 else if ((hi - lo) < 8) 0.5 else 1),
+      oob    = scales::squish,
+      name   = NULL
     ) +
-    guides(colour = guide_colourbar(
-      direction = "vertical",
-      barwidth = grid::unit(2.2, "mm"),
-      barheight = grid::unit(14, "mm"),
-      ticks = FALSE
+    ggplot2::labs(title = fn, x = "UMAP_1", y = "UMAP_2") +
+    ggplot2::guides(colour = ggplot2::guide_colorbar(
+      barwidth = grid::unit(0.28, "cm"),
+      barheight = grid::unit(2.05, "cm"),
+      frame.colour = "#111111",
+      frame.linewidth = 0.40,
+      ticks.colour = "#111111"
     )) +
-    coord_equal() +
-    labs(title = fc) +
-    theme_void(base_size = 8.5) +
-    theme(
-      plot.title = element_text(hjust = 0.5, face = "plain", size = 9.5, margin = margin(b = 2)),
-      legend.position = "right",
-      legend.text = element_text(size = 6.8),
-      plot.margin = margin(4, 6, 4, 6)
+    ggplot2::theme_classic(base_size = fs, base_family = "sans") +
+    ggplot2::theme(
+      plot.background  = ggplot2::element_rect(fill = "white", colour = NA),
+      panel.background = ggplot2::element_rect(fill = "white", colour = NA),
+      axis.line        = ggplot2::element_line(colour = "#111111", linewidth = 0.78),
+      axis.text        = ggplot2::element_blank(),
+      axis.ticks       = ggplot2::element_blank(),
+      plot.title       = ggplot2::element_text(size = fs * 1.18, face = "bold", colour = "#111111", hjust = 0.5, margin = ggplot2::margin(b = 3)),
+      axis.title.x     = ggplot2::element_text(size = fs * 0.90, colour = "#111111", margin = ggplot2::margin(t = 3)),
+      axis.title.y     = ggplot2::element_text(size = fs * 0.90, colour = "#111111", margin = ggplot2::margin(r = 3)),
+      legend.position  = "right",
+      legend.text      = ggplot2::element_text(size = fs * 0.80, colour = "#111111"),
+      legend.margin    = ggplot2::margin(0, 3, 0, -2),
+      plot.margin      = ggplot2::margin(6, 5, 6, 8)
     )
 })
 
-combined <- patchwork::wrap_plots(plots, ncol = ncol_val)
+ncol_in <- as.integer(st$ncol)
+ncol_use <- if (ncol_in > 0L) min(ncol_in, n_f) else if (n_f <= 4L) n_f else if (n_f <= 6L) 3L else 4L
+nrow_use <- ceiling(n_f / ncol_use)
+n_slots <- ncol_use * nrow_use
+if (n_f < n_slots) {
+  for (k in seq_len(n_slots - n_f)) panels[[length(panels) + 1L]] <- patchwork::plot_spacer()
+}
 
-w_in <- if (!is.null(style$width_in)) as.numeric(style$width_in) else 5.6
-h_in <- if (!is.null(style$height_in)) as.numeric(style$height_in) else 4.8
-dpi_val <- if (!is.null(style$dpi)) as.integer(style$dpi) else 300L
+p_all <- patchwork::wrap_plots(panels, ncol = ncol_use, nrow = nrow_use) +
+  patchwork::plot_annotation(
+    title = if (nzchar(st$title)) st$title else NULL,
+    theme = ggplot2::theme(
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      plot.title      = ggplot2::element_text(size = fs * 1.24, face = "bold", hjust = 0.5, colour = "#111111", margin = ggplot2::margin(b = 5))
+    )
+  ) &
+  ggplot2::theme(plot.background = ggplot2::element_rect(fill = "white", colour = NA))
 
-ggsave(file.path(out_dir, "figure.png"), combined, width = w_in, height = h_in, dpi = dpi_val, bg = "white")
-ggsave(file.path(out_dir, "figure.pdf"), combined, width = w_in, height = h_in, device = grDevices::cairo_pdf, bg = "white")
-ggsave(file.path(out_dir, "figure.svg"), combined, width = w_in, height = h_in, device = grDevices::svg, bg = "white")
+w_use <- max(as.numeric(st$width_in), ncol_use * 2.60)
+h_use <- max(as.numeric(st$height_in), nrow_use * 2.55 + (if (nzchar(st$title)) 0.45 else 0.10))
+save_ggplot_all(p_all, cli$out, w_use, h_use, as.integer(st$dpi))

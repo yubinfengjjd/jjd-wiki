@@ -1,33 +1,35 @@
 ---
 type: template
 id: scrna-celltype-umap
-aliases:
-- 2026-10-22-glaucoma-scrna__fig01-cns-umap--umap
-title: 单细胞细胞类型 UMAP（标准版）
+title: 单细胞细胞类型 UMAP（铁律7金标版）
 status: ready
-layouts:
-- 2026-10-22-glaucoma-scrna__fig01-cns-umap
-panels:
-- A
+layouts: []
+sources:
+- methods/cell-type-annotation
+panels: []
 language: r
+primary_method: cell-type-annotation
+style_tier: default
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
 chart_types:
 - umap
-favorite: false
 keywords:
-- GSE251716
-primary_method: cell-type-annotation
-style_tier: default
-journal_style: Standard
+- UMAP
+- cell-type-annotation
+- tidydr
+- ggrepel
+- 铁律7
+favorite: false
 ---
-# 单细胞细胞类型 UMAP（标准版）
+# 单细胞细胞类型 UMAP（铁律7金标版）
 
 ![[templates/scrna-celltype-umap/preview.png]]
 
 <!-- facts:start -->
-- 来源：[[layouts/2026-10-22-glaucoma-scrna__fig01-cns-umap|CNS 细胞类型 UMAP（GSE251716）]]
-- 面板（来源版式）：A
+- 来源：[[methods/cell-type-annotation|细胞类型注释]]
 - 语言：r
 - 标签：single-cell
 - 图型：[[chart-types/umap]]
@@ -63,50 +65,37 @@ journal_style: Standard
 
 ## 适用
 
-单细胞 UMAP 的分组/细胞类型展示：输入 `cell_id, umap_1, umap_2, group`，group 可为 cluster 或 celltype。画点、虚线非凸包、簇中心标签、左下短箭头和右侧图例。组数由 `style.group_levels` 控制（示例固定 9 组）；换数据必须覆盖或置空，否则新组可能报错或被丢弃。
+适用于单细胞转录组全局或亚群细胞类型 UMAP 展示，输入标准接口 [[interfaces/render-umap-groups]]（`cell_id, umap_1, umap_2, group`），采用原生 `tidydr::theme_dr()` 左下短 L 箭头轴、白晕防遮挡 `ggrepel` 光学字号簇标签（自适应 12+ 长名亚群与极小簇 `n=15`）、可选虚线轮廓包络及纯白画布，对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 1B / 2B / 3A / 4F / SFig. 1A 铁律 7 黄金标杆画风。
 
 ## 不适用
 
-没有 UMAP 坐标或分组列；需要组间统计检验；组数过多且标签无法排布；不能用包络形状证明群间差异。模板不读 Seurat 对象，也不重新聚类；坐标和分组必须来自同一嵌入。
+不适用于按多样本/多条件并排拆分对比（请使用 [[templates/split-condition-umap]]）或连续基因表达梯度网格展示（请使用 [[templates/scrna-feature-umap-grid]] / [[templates/feature-umap-contrast-grid]]）。模板仅渲染既有 UMAP 坐标，不重算降维或聚类。
 
 ## 知识关联检查
 
-2026-10-22 查过 [[methods/scrna-preprocess-doublet-qc-harmony|M1 预处理/聚类]]、[[methods/scrna-marker-annotation|M2 注释]] 和 UMAP 图型页。M1 提供坐标和 cluster，M2 提供 celltype；同一模板可着两种 group。示例为合成数据，真实 GSE251716 尚未在本机回放（Seurat 不可加载）。方法侧 `figure_relations` 已登记为 adaptable；模板只读接口表，不重算分析。
+2026-11-28：Item #74 Wave 1 脱壳升级为铁律 7 `craft_tier: gold`（`journal_style: npj Precision Oncology 2026`），归属主方法 [[methods/cell-type-annotation]] 并保持 `(cell-type-annotation, umap)` 默认模板地位；绑定标准接口 [[interfaces/render-umap-groups]]，示例数据取自 PMC13788201 脱敏抽样（2,400 细胞 × 8 谱系），已彻底清理旧文献依赖。
 
 ## 数据要求
 
-### umap（render-umap-groups.csv）：UMAP 坐标与分组；同一图内坐标和分组来自同一嵌入 [[interfaces/render-umap-groups|UMAP 坐标与分组表]]
-
-| 列 | 类型 | 含义 |
-|---|---|---|
-| cell_id | str | 细胞标识；同一图内唯一 |
-| umap_1 | float | UMAP 第一维坐标 |
-| umap_2 | float | UMAP 第二维坐标 |
-| group | str | 分组或细胞类型；用于着色、包络和标签 |
+- `umap` → 标准接口 [[interfaces/render-umap-groups]]（必需）：单细胞 UMAP 坐标与细胞类型/聚类分组标准表（cell_id, umap_1, umap_2, group）
 
 ### 可覆盖的 style
 
-- `font_family`：`"sans"`
-- `dpi`：`192`
-- `width_in`：`9`
-- `height_in`：`7`
-- `sizing`：`mode` 为 `adaptive`（换数据）或 `fixed`（固定示例回放）；base/per-item/min/max 参数见 `spec.json`。
-- `point_size`：`0.9`
-- `point_alpha`：`0.85`
-- `hull_alpha`：`0.22`
-- `hull_delta`：`0.45`
-- `hull_size`：`0.35`
-- `axis_len_ratio`：`0.12`
-- `pad_ratio`：`0.04`
-- `label_size`：`4.5`
-- `legend_text_size`：`9`
-- `group_levels`：`["Muller_Glia", "Rod_Photoreceptor", "Bipolar", "Cone_Photoreceptor", "RGC_like", "RPE", "Vascular_Pericyte", "Amacrine", "Amacrine_Horizontal_like"]`
-- `palette`：`["#E64B35", "#4DBBD5", "#00A087", "#3C5488", "#F39B7F", "#8491B4", "#91D1C2", "#DC0000", "#7E6148", "#B09C85", "#E18727", "#20854E", "#7876B1", "#6F99AD", "#FFDC91", "#EE4C97", "#A6CEE3", "#BC80BD", "#FFED6F", "#8DD3C7"]`
+- `width_in`：`5.4`
+- `height_in`：`4.6`
+- `dpi`：`300`
+- `title`：`""`
+- `point_size`：`0.65`
+- `point_alpha`：`0.88`
+- `show_hull`：`false`
+- `show_n_cells`：`true`
+- `show_legend`：`false`
+- `label_size`：`9.4`
+- `group_levels`：`[]`
+- `palette`：`["#4B89B9", "#E68A3E", "#44A07B", "#C84B4B", "#8C6BB1", "#D9B44A", "#3B93A3", "#D67A9E", "#6F99AD", "#20854E", "#B85C38", "#5C6BC0", "#7E6148", "#8491B4", "#E18727", "#74B8AF"]`
+- `font_size`：`10.5`
 
 ## 使用记录
-
-2026-10-22 建模板；用 R 4.3.1 回放 PNG/PDF/SVG，`verify-template` 通过；preview 已生成。
-2026-10-22 作者确认模板可用；补 adaptive sizing，固定示例用 `example/style.json` 的 fixed 模式；`check-entry --record` 已更新。
 
 <!-- user:start -->
 <!-- user:end -->

@@ -1,34 +1,35 @@
 ---
 type: template
 id: scrna-feature-umap-grid
-aliases:
-- 2026-10-22-glaucoma-scrna__fig02-marker-feature-umap--umap
-title: marker 特征 UMAP 小多图
+title: 标志基因表达 UMAP 网格（铁律7金标版）
 status: ready
-layouts:
-- 2026-10-22-glaucoma-scrna__fig02-marker-feature-umap
-panels:
-- A
+layouts: []
+sources:
+- methods/cell-type-annotation
+panels: []
 language: r
+primary_method: cell-type-annotation
+style_tier: variant
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
 chart_types:
 - umap
-favorite: false
 keywords:
-- GSE251716
-- marker
-primary_method: cell-type-annotation
-style_tier: variant
-journal_style: Standard · Marker Grid
+- UMAP
+- marker-expression
+- feature-grid
+- shared-colorbar
+- 铁律7
+favorite: false
 ---
-# marker 特征 UMAP 小多图
+# 标志基因表达 UMAP 网格（铁律7金标版）
 
 ![[templates/scrna-feature-umap-grid/preview.png]]
 
 <!-- facts:start -->
-- 来源：[[layouts/2026-10-22-glaucoma-scrna__fig02-marker-feature-umap|marker 特征 UMAP 小多图（GSE251716）]]
-- 面板（来源版式）：A
+- 来源：[[methods/cell-type-annotation|细胞类型注释]]
 - 语言：r
 - 标签：single-cell
 - 图型：[[chart-types/umap]]
@@ -55,57 +56,36 @@ journal_style: Standard · Marker Grid
 
 ## 适用
 
-多个 marker 在同一 UMAP 上的小多图：输入 `cell_id, umap_1, umap_2, group, feature, value` 长表；每个小图保留灰底、表达渐变、目标群虚线轮廓、独立 colorbar 和短箭头。基因数/网格列数由 style 识别，示例 9 个基因不是限制。
+适用于 3×3 或任意 N 个谱系标志基因在同一 UMAP 流形上的连续表达小多图展示：低表达背景灰底 + 高表达置顶排序猩红渐变、`q98` 分位防极端值压缩、全零稀疏基因防崩溃安全渲染、非满方阵自动留白槽、斜体光学字号基因名及右侧统一黑框 `Exp.`（min/max）色条，对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 1C / 2C 铁律 7 标杆画风。
 
 ## 不适用
 
-没有坐标或表达长表；基因全为零；基因/组数过多导致网格不可读；不能把特征图当差异表达或统计检验。不同基因的 colorbar 各自裁剪 q05/q98，不能比较绝对表达量。
+不适用于需要每个子图各自展示真实绝对数值刻度的异量纲通路/程序得分（请使用 [[templates/feature-umap-contrast-grid]]）；不同基因按各自 `q98` 归一化映射至统一色条，不能跨基因直接比较绝对表达量。
 
 ## 知识关联检查
 
-2026-10-22 查过 [[methods/scrna-preprocess-doublet-qc-harmony|M1]]、[[methods/scrna-marker-annotation|M2]] 和 UMAP 图型页。M1 提供坐标，M2 提供 marker→目标细胞类型映射。示例为合成数据；模板回放只说明画法可运行，不证明真实 marker 特异性。方法侧关系已登记为 adaptable；模板只读接口表，不重算分析。
+2026-11-28：Item #74 Wave 1 脱壳升级为铁律 7 `craft_tier: gold`（`journal_style: npj Precision Oncology 2026`），归属主方法 [[methods/cell-type-annotation]] 并保持 `(cell-type-annotation, umap)` 变体模板（继承主标签 `single-cell`）；绑定标准接口 [[interfaces/render-umap-feature-long]]，示例数据取自 PMC13788201 脱敏抽样（9 经典谱系标志基因），彻底清理旧文献依赖。
 
 ## 数据要求
 
-### feature_umap（render-umap-feature-long.csv）：UMAP 坐标 + 基因表达长表 + 细胞类型；同一图内来自同一嵌入 [[interfaces/render-umap-feature-long|UMAP 坐标与特征长表]]
-
-| 列 | 类型 | 含义 |
-|---|---|---|
-| cell_id | str | 细胞标识；同一图内唯一 |
-| umap_1 | float | UMAP 第一维坐标 |
-| umap_2 | float | UMAP 第二维坐标 |
-| group | str | 细胞类型或分组；用于背景点和目标群轮廓 |
-| feature | str | 基因/marker 名称 |
-| value | float | 该细胞在该 feature 上的表达值；0 表示不画前景点 |
+- `feature_umap` → 标准接口 [[interfaces/render-umap-feature-long]]（必需）：单细胞 UMAP 坐标与多基因连续表达标准长表（cell_id, umap_1, umap_2, group, feature, value）
 
 ### 可覆盖的 style
 
-- `font_family`：`"sans"`
-- `dpi`：`192`
-- `width_in`：`11`
-- `height_in`：`10`
-- `sizing`：`mode` 为 `adaptive`（换数据）或 `fixed`（固定示例回放）；base/per-item/min/max 参数见 `spec.json`。
+- `width_in`：`7.4`
+- `height_in`：`6.2`
+- `dpi`：`300`
+- `title`：`""`
 - `ncol`：`3`
-- `genes`：`["Pou4f1", "Gad1", "Onecut1", "Vsx2", "Rho", "Opn1mw", "Glul", "Rpe65", "Pdgfrb"]`
-- `gene_to_group`：`{"Pou4f1": "RGC_like", "Gad1": "Amacrine", "Onecut1": "Amacrine_Horizontal_like", "Vsx2": "Bipolar", "Rho": "Rod_Photoreceptor", "Opn1mw": "Cone_Photoreceptor", "Glul": "Muller_Glia", "Rpe65": "RPE", "Pdgfrb": "Vascular_Pericyte"}`
-- `bg_color`：`"#CFCFCF"`
-- `pt_size_bg`：`0.24`
-- `pt_size_fg`：`0.3`
-- `alpha_bg`：`0.32`
-- `alpha_fg`：`0.96`
-- `exp_palette`：`["#74B8AF", "#CFE0C7", "#F1E8AE"]`
-- `min_cutoff`：`"q05"`
-- `max_cutoff`：`"q98"`
-- `title_size`：`13.5`
-- `legend_text_size`：`7`
-- `xpad_ratio`：`0.018`
-- `ypad_ratio`：`0.018`
-- `panel_margin`：`7`
+- `genes`：`[]`
+- `bg_color`：`"#EAEAEA"`
+- `pt_size`：`0.5`
+- `exp_palette`：`["#EBEBEB", "#E4B2B2", "#C75656", "#9B1D2C"]`
+- `max_cutoff_q`：`0.98`
+- `italic_titles`：`true`
+- `font_size`：`10.5`
 
 ## 使用记录
-
-2026-10-22 建模板；R 4.3.1 回放通过；preview 已生成；小多图 panel 尺寸/间距为已知差异。
-2026-10-22 作者确认模板可用；补 adaptive sizing，固定示例用 `example/style.json` 的 fixed 模式；`check-entry --record` 已更新。
 
 <!-- user:start -->
 <!-- user:end -->

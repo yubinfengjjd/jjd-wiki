@@ -213,7 +213,7 @@ steps:
 |---|---|---|---|
 | [[methods/cell-type-annotation|细胞类型注释]] | L2 | ready · 可用 | Stage 1：CyCIF/CODEX 轮间 DNA 质控、GMM 重标度与层级门控表型注释 |
 | [[templates/tri-panel-stage-umap|三联分群分期患者 UMAP]] | L2 | ready · 可用 | 主推变体 · 细胞类型/进展分期/患者三联 UMAP 图谱（Cancer Discovery 风格） |
-| [[templates/scrna-feature-umap-grid|marker 特征 UMAP 小多图]] | L2 | ready · 可用 | 配套检查 · 多蛋白/标志物特征强度 UMAP 网格 |
+| [[templates/scrna-feature-umap-grid|标志基因表达 UMAP 网格（铁律7金标版）]] | L2 | ready | 配套检查 · 多蛋白/标志物特征强度 UMAP 网格 |
 | [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] | L2 | ready · 可用 | Stage 2（双上游汇合）：20 μm 局部邻域 Spatial LDA（RCN）与 Voronoi 拓扑分析 |
 | [[templates/rcn-composition-stacked-heatmap|RCN 聚簇与分期堆叠复合热图]] | L2 | ready · 可用 | 主推默认 · 邻域聚簇 Z-score + 患者/分期堆叠注释复合热图 |
 | [[templates/voronoi-neighborhood-mosaic|Voronoi 细胞空间邻域镶嵌图]] | L2 | ready · 可用 | 可切换画风 · 高密 Voronoi 细胞邻域镶嵌与矩形/圆形放大框图 |

@@ -1,128 +1,164 @@
-# Split-Condition Side-by-Side UMAP with Gray Manifold Background & Multi-Column Dot Legend
-# Usage: Rscript code/render.R --data <dir> --out <dir> [--style <json>]
+#!/usr/bin/env Rscript
+suppressPackageStartupMessages({
+  library(jsonlite)
+  library(ggplot2)
+  library(dplyr)
+})
+
+parse_cli <- function() {
+  args <- commandArgs(trailingOnly = TRUE)
+  res <- list(data = NULL, out = NULL, style = NULL)
+  i <- 1L
+  while (i <= length(args)) {
+    k <- args[i]
+    if (k == "--data"  && i < length(args)) { res$data  <- args[i + 1L]; i <- i + 2L; next }
+    if (k == "--out"   && i < length(args)) { res$out   <- args[i + 1L]; i <- i + 2L; next }
+    if (k == "--style" && i < length(args)) { res$style <- args[i + 1L]; i <- i + 2L; next }
+    i <- i + 1L
+  }
+  stopifnot(!is.null(res$data), !is.null(res$out))
+  res
+}
+
+load_style <- function(style_path, defaults) {
+  st <- defaults
+  script_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+  if (length(script_arg) > 0L) {
+    tpl_root <- dirname(dirname(normalizePath(sub("^--file=", "", script_arg[1]), mustWork = FALSE)))
+    sp_file <- file.path(tpl_root, "spec.json")
+    if (file.exists(sp_file)) {
+      sp <- jsonlite::fromJSON(sp_file, simplifyVector = TRUE)
+      if (is.list(sp$style)) {
+        for (nm in names(sp$style)) if (!is.null(sp$style[[nm]])) st[[nm]] <- sp$style[[nm]]
+      }
+    }
+  }
+  if (!is.null(style_path) && nzchar(style_path) && file.exists(style_path)) {
+    ov <- jsonlite::fromJSON(style_path, simplifyVector = TRUE)
+    if (is.list(ov)) {
+      for (nm in names(ov)) if (!is.null(ov[[nm]])) st[[nm]] <- ov[[nm]]
+    }
+  }
+  st
+}
+
+save_ggplot_all <- function(p, out_dir, width_in, height_in, dpi = 300L) {
+  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+  ggplot2::ggsave(file.path(out_dir, "figure.png"), plot = p, width = width_in, height = height_in, dpi = dpi, bg = "white")
+  grDevices::cairo_pdf(file.path(out_dir, "figure.pdf"), width = width_in, height = height_in, bg = "white")
+  print(p)
+  grDevices::dev.off()
+  grDevices::svg(file.path(out_dir, "figure.svg"), width = width_in, height = height_in, bg = "white")
+  print(p)
+  grDevices::dev.off()
+}
+
+pt2mm <- function(pt) pt / ggplot2::.pt
+
+recycle_pal <- function(pal, n) {
+  if (length(pal) >= n) return(pal[seq_len(n)])
+  grDevices::colorRampPalette(pal)(n)
+}
 
 suppressPackageStartupMessages({
-  library(ggplot2)
-  library(patchwork)
-  library(jsonlite)
-  library(RColorBrewer)
   library(grid)
 })
 
-args <- commandArgs(trailingOnly = TRUE)
-get_arg <- function(name, default = NULL) {
-  i <- match(name, args)
-  if (is.na(i) || i >= length(args)) default else args[i + 1L]
+cli <- parse_cli()
+st <- load_style(cli$style, list(
+  width_in = 8.4, height_in = 3.8, dpi = 300,
+  title = "",
+  condition_col = "condition",
+  show_bg = TRUE,
+  bg_color = "#E4E6EA",
+  dot_size = 0.55,
+  legend_position = "bottom",
+  legend_cols = 0,
+  ncol = 0,
+  palette = c(
+    "#4B89B9", "#E68A3E", "#44A07B", "#C84B4B", "#8C6BB1",
+    "#D9B44A", "#3B93A3", "#D67A9E", "#6F99AD", "#20854E",
+    "#B85C38", "#5C6BC0", "#7E6148", "#8491B4"
+  ),
+  font_size = 10.0
+))
+
+df <- utils::read.csv(file.path(cli$data, "render-umap-groups.csv"), stringsAsFactors = FALSE, check.names = FALSE)
+stopifnot(all(c("cell_id", "umap_1", "umap_2", "group") %in% colnames(df)))
+df <- df[is.finite(df$umap_1) & is.finite(df$umap_2) & !is.na(df$group) & nzchar(trimws(as.character(df$group))), , drop = FALSE]
+stopifnot(nrow(df) >= 3L)
+
+ccol <- as.character(st$condition_col)
+if (!(ccol %in% colnames(df))) {
+  cand <- intersect(c("condition", "sample_id", "tissue_group", "batch", "stratum"), colnames(df))
+  ccol <- if (length(cand) > 0L) cand[1] else ""
 }
-script_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
-tpl_root <- dirname(dirname(normalizePath(sub("^--file=", "", script_arg[1L]))))
-
-data_dir <- get_arg("--data")
-out_dir <- get_arg("--out")
-style_file <- get_arg("--style", NULL)
-if (is.null(data_dir) || is.null(out_dir)) {
-  stop("Usage: Rscript code/render.R --data <dir> --out <dir> [--style <json>]")
-}
-dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-
-spec <- jsonlite::fromJSON(file.path(tpl_root, "spec.json"), simplifyVector = FALSE)
-style <- if (is.null(spec$style)) list() else spec$style
-if (!is.null(style_file) && file.exists(style_file)) {
-  override <- jsonlite::fromJSON(style_file, simplifyVector = FALSE)
-  for (k in names(override)) if (!is.null(override[[k]])) style[[k]] <- override[[k]]
-}
-
-fname <- if (!is.null(spec$tables$cells$filename)) spec$tables$cells$filename else "split_condition_umap_cells.csv"
-df <- utils::read.csv(file.path(data_dir, fname), check.names = FALSE, stringsAsFactors = FALSE)
-df$x <- as.numeric(df$umap_1)
-df$y <- as.numeric(df$umap_2)
-df$subcluster <- as.character(df$subcluster)
-df$condition <- as.character(df$condition)
-df <- df[is.finite(df$x) & is.finite(df$y) & !is.na(df$subcluster) & !is.na(df$condition), , drop = FALSE]
-
-known_pal <- c(
-  C1_mFib_ACTA2="#A3C9DC", C2_ifnFib_HSPA6="#327EB0", C3_lpFib_PLA2G2A="#81B992",
-  C4_iFib_BNC2="#6BB458", C5_iFib_CXCL8="#7DA545", C6_iFib_NFKB1="#F2AA56",
-  C7_lpFib_APOD="#EF7E1E", C8_iFib_CCL19="#F1958A", C9_mFib_COL12A1="#DA3539",
-  C10_lpFib_ABCA8="#9578B2", C11_tFib_ENO1="#937694", C12_apFib_CD74="#ECDE86",
-  C13_lpFib_LUM="#AA5829", C14_tFib_A2M="#4867A0",
-  C1_ArtEC_SEMA3G="#3A97C2", C2_ArtEC_DLL4="#B9719F", C3_CapEC_CD36="#AA95BE",
-  C4_TipEC_PGF="#D19570", C5_VenEC_HIF1A="#517188", C6_VenEC_CD74="#4B6C8B",
-  C7_tEC_DOCK4="#A58882", "C8_emtEC_CD24+"="#8D6798", C9_emtEC_COL1A1="#6E6370",
-  C10_nEC_IL6="#C88B68", C11_nEC_HMOX1="#D55635", C12_LEC_CCL21="#B14E53",
-  C1_SMC_MYL9="#AA5244", C2_SMC_FN1="#B7987C", C3_SMC_MYH11="#DECCD8",
-  C4_tPC_COL3A1="#D39CBB", C5_tPC_CCL19="#C9B2C5", C6_tPC_CD74="#E0B483",
-  C7_tPC_SEPT7="#A66155", C8_tPC_PRKG1="#D19855", C9_nPC_CXCL8="#60A274",
-  C10_nPC_GJA5="#C7D4A6"
-)
-
-subs <- unique(df$subcluster)
-pal <- setNames(rep(NA_character_, length(subs)), subs)
-m_idx <- subs %in% names(known_pal)
-pal[m_idx] <- known_pal[subs[m_idx]]
-if (any(!m_idx)) {
-  pal[!m_idx] <- grDevices::colorRampPalette(RColorBrewer::brewer.pal(12, "Paired"))(sum(!m_idx))
+if (nzchar(ccol) && ccol %in% colnames(df)) {
+  df$cond_raw <- as.character(df[[ccol]])
+} else {
+  df$cond_raw <- "All Cells"
 }
 
-bg_col <- if (!is.null(style$bg_color)) as.character(style$bg_color) else "#DCDCDC"
-dot_sz <- if (!is.null(style$dot_size)) as.numeric(style$dot_size) else 0.65
-leg_cols <- if (!is.null(style$legend_cols)) as.integer(style$legend_cols) else 2L
-
-conds <- unique(df$condition)
-if (all(c("Adjacent normal tissue", "Tumor") %in% conds)) {
-  conds <- c("Adjacent normal tissue", "Tumor", setdiff(conds, c("Adjacent normal tissue", "Tumor")))
+cond_lvls <- unique(df$cond_raw)
+n_cond <- length(cond_lvls)
+# Wrap long condition titles cleanly (<= 24 chars/line) so 5-facet headers NEVER clip!
+wrap_str <- function(s, w = 24L) {
+  vapply(s, function(x) paste(strwrap(gsub("_", " ", x), width = w), collapse = "\n"), character(1))
 }
+cond_disp <- wrap_str(cond_lvls, w = if (n_cond >= 4L) 22L else 28L)
+df$cond_f <- factor(df$cond_raw, levels = cond_lvls, labels = cond_disp)
 
-axis_grob <- grid::grobTree(
-  grid::segmentsGrob(x0 = c(0.22, 0.22), x1 = c(0.88, 0.22), y0 = c(0.22, 0.22), y1 = c(0.22, 0.88),
-                     arrow = grid::arrow(length = grid::unit(1.1, "mm")), gp = grid::gpar(lwd = 0.85, col = "#222222")),
-  grid::textGrob("UMAP2D_1", x = 0.56, y = 0.06, gp = grid::gpar(fontsize = 6.2, col = "#222222")),
-  grid::textGrob("UMAP2D_2", x = 0.08, y = 0.56, rot = 90, gp = grid::gpar(fontsize = 6.2, col = "#222222"))
-)
+grp_lvls <- unique(as.character(df$group))
+df$group_f <- factor(as.character(df$group), levels = grp_lvls)
+n_grp <- length(grp_lvls)
+pal <- stats::setNames(recycle_pal(unlist(st$palette), n_grp), grp_lvls)
 
-views <- lapply(seq_along(conds), function(i) {
-  cn <- conds[i]
-  act <- df[df$condition == cn, , drop = FALSE]
-  p <- ggplot(df, aes(x = x, y = y)) +
-    geom_point(size = dot_sz * 1.55, stroke = 0, alpha = 0.92, colour = bg_col) +
-    geom_point(data = act, aes(colour = subcluster), size = dot_sz * 1.48, stroke = 0, alpha = 0.95) +
-    scale_colour_manual(values = pal, guide = "none") +
-    coord_equal() +
-    labs(title = cn) +
-    theme_void(base_size = 8.5) +
-    theme(
-      plot.title = element_text(hjust = 0.5, face = "plain", size = 9.5, margin = margin(b = 3)),
-      plot.margin = margin(4, 6, 4, 6)
-    )
-  if (i == 1L) {
-    p <- p + patchwork::inset_element(axis_grob, 0.01, 0.01, 0.36, 0.26, align_to = "full")
-  }
-  p
-})
+bg_df <- df[, c("umap_1", "umap_2"), drop = FALSE]
+pt_sz <- as.numeric(st$dot_size)
+if (nrow(df) > 8000L) pt_sz <- min(pt_sz, 0.30)
+fs <- as.numeric(st$font_size)
 
-n_sub <- length(subs)
-n_rows <- ceiling(n_sub / leg_cols)
-leg_df <- data.frame(
-  label = subs,
-  col = (seq_len(n_sub) - 1L) %/% n_rows,
-  row = n_rows - (seq_len(n_sub) - 1L) %% n_rows,
-  stringsAsFactors = FALSE
-)
-leg_p <- ggplot(leg_df, aes(x = col, y = row)) +
-  geom_point(aes(colour = label), size = 2.4) +
-  geom_text(aes(x = col + 0.06, label = label), hjust = 0, size = 2.65, colour = "#222222") +
-  scale_colour_manual(values = pal, guide = "none") +
-  coord_cartesian(xlim = c(-0.08, leg_cols - 0.05), ylim = c(0.4, n_rows + 0.6), expand = FALSE, clip = "off") +
-  theme_void() +
-  theme(plot.margin = margin(2, 10, 4, 12))
+ncol_in <- as.integer(st$ncol)
+ncol_use <- if (ncol_in > 0L) ncol_in else if (n_cond <= 5L) n_cond else ceiling(n_cond / 2)
+nrow_use <- ceiling(n_cond / ncol_use)
 
-top_row <- patchwork::wrap_plots(views, nrow = 1L)
-combined <- patchwork::wrap_plots(top_row, leg_p, ncol = 1L, heights = c(0.68, 0.32))
+leg_pos <- as.character(st$legend_position)
+leg_cols_in <- as.integer(st$legend_cols)
+leg_cols <- if (leg_cols_in > 0L) leg_cols_in else if (leg_pos == "bottom") min(n_grp, if (max(nchar(grp_lvls)) > 14L) 4L else 6L) else 1L
 
-w_in <- if (!is.null(style$width_in)) as.numeric(style$width_in) else 6.2
-h_in <- if (!is.null(style$height_in)) as.numeric(style$height_in) else 4.8
-dpi_val <- if (!is.null(style$dpi)) as.integer(style$dpi) else 300L
+p <- ggplot2::ggplot(df, ggplot2::aes(x = umap_1, y = umap_2, colour = group_f))
+if (isTRUE(st$show_bg) && n_cond > 1L) {
+  p <- p + ggplot2::geom_point(data = bg_df, ggplot2::aes(x = umap_1, y = umap_2),
+                               inherit.aes = FALSE, colour = st$bg_color, size = pt_sz * 0.85, alpha = 0.60, shape = 16, stroke = 0)
+}
+p <- p +
+  ggplot2::geom_point(size = pt_sz, alpha = 0.90, shape = 16, stroke = 0) +
+  ggplot2::facet_wrap(~cond_f, ncol = ncol_use) +
+  ggplot2::scale_colour_manual(values = pal, name = NULL) +
+  ggplot2::labs(title = if (nzchar(st$title)) st$title else NULL, x = "UMAP_1", y = "UMAP_2") +
+  ggplot2::guides(colour = ggplot2::guide_legend(ncol = leg_cols, override.aes = list(size = 3.2, alpha = 1))) +
+  ggplot2::theme_classic(base_size = fs, base_family = "sans") +
+  ggplot2::theme(
+    plot.background   = ggplot2::element_rect(fill = "white", colour = NA),
+    panel.background  = ggplot2::element_rect(fill = "white", colour = NA),
+    axis.line         = ggplot2::element_line(colour = "#111111", linewidth = 0.78),
+    axis.ticks        = ggplot2::element_blank(),
+    axis.text         = ggplot2::element_blank(),
+    axis.title        = ggplot2::element_text(size = fs * 0.92, face = "bold", colour = "#111111"),
+    strip.background  = ggplot2::element_rect(fill = "white", colour = "#111111", linewidth = 0.75),
+    strip.text        = ggplot2::element_text(size = if (n_cond >= 5L) fs * 0.84 else fs * 0.96, face = "bold", colour = "#111111",
+                                              lineheight = 1.02, margin = ggplot2::margin(t = 3.5, b = 3.5, l = 4, r = 4)),
+    panel.spacing     = grid::unit(9, "pt"),
+    legend.position   = leg_pos,
+    legend.text       = ggplot2::element_text(size = fs * 0.88, colour = "#111111"),
+    legend.key.height = grid::unit(12, "pt"),
+    legend.key.width  = grid::unit(12, "pt"),
+    legend.margin     = ggplot2::margin(t = 2, b = 2),
+    plot.title        = ggplot2::element_text(size = fs * 1.15, face = "bold", hjust = 0.5, colour = "#111111", margin = ggplot2::margin(b = 5)),
+    plot.margin       = ggplot2::margin(10, 10, 6, 10)
+  )
 
-ggsave(file.path(out_dir, "figure.png"), combined, width = w_in, height = h_in, dpi = dpi_val, bg = "white")
-ggsave(file.path(out_dir, "figure.pdf"), combined, width = w_in, height = h_in, device = grDevices::cairo_pdf, bg = "white")
-ggsave(file.path(out_dir, "figure.svg"), combined, width = w_in, height = h_in, device = grDevices::svg, bg = "white")
+max_title_lines <- max(vapply(strsplit(cond_disp, "\n", fixed = TRUE), length, integer(1)))
+w_use <- max(as.numeric(st$width_in), ncol_use * 2.35 + (if (leg_pos == "right") 1.8 else 0.6))
+h_use <- max(as.numeric(st$height_in), nrow_use * 2.65 + (max_title_lines - 1) * 0.25 + (if (leg_pos == "bottom") 0.85 else 0.35))
+save_ggplot_all(p, cli$out, w_use, h_use, as.integer(st$dpi))
