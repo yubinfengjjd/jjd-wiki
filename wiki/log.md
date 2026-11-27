@@ -1356,3 +1356,5 @@
 ## [2026-11-27 23:20 UTC] acceptance check templates/ml-multimodel-pr-curve
 
 ## [2026-11-27 23:20 UTC] acceptance check templates/ml-multimodel-roc-panel
+
+## [2026-11-27 23:20 UTC] acceptance check templates/ml-prob-threshold-boxplot
