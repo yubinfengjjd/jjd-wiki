@@ -1322,3 +1322,5 @@
 ## [2026-11-27 23:19 UTC] acceptance check templates/cellchat-dual-cohort-highlight-bubble
 
 ## [2026-11-27 23:19 UTC] acceptance check templates/cellchat-zero-collision-circle
+
+## [2026-11-27 23:19 UTC] acceptance check templates/coexpr-module-enrich-bars
