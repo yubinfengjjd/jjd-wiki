@@ -249,7 +249,7 @@ steps:
 | [[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]] | L2 | ready · 可用 | 分支 5：CellChat 细胞通讯配受体互作弦图 |
 | [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | note | draft | 分支 6：投射 Bulk 临床队列验证与机器学习建模 |
 | [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] | L2 | ready · 可用 | 分支 7（专题子树）：汇合 Visium 空转切片解析空间微环境与免疫排斥 |
-| [[templates/spatial-black-canvas-hotspot|纯黑底高对比空间转录组活性热点图（单特征/多通路）]] | L2 | ready | 分支 7：空间转录组特征分布网格（主推默认） |
+| [[templates/spatial-black-canvas-hotspot|纯黑底高对比空间转录组活性热点图（单特征/多通路）]] | L2 | ready · 可用 | 分支 7：空间转录组特征分布网格（主推默认） |
 <!-- facts:end -->
 
 ## 步进决策树（走一步看一步）
