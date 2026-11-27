@@ -1118,3 +1118,5 @@
 ## [2026-11-27 21:08 UTC] promote default template monocle2-ddrtree-pseudotime-ridges
 
 ## [2026-11-27 21:08 UTC] promote default template gseavis-multigrid-running-es
+
+## [2026-11-27 21:13 UTC] scaffold native template beeswarm-median-iqr-brackets
