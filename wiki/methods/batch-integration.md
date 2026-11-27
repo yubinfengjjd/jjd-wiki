@@ -58,8 +58,6 @@ figure_relations:
   adaptation: 导出 render-umap-groups.csv（cell_id, umap_1, umap_2, group）；模板不读 RDS。
   evidence:
   - methods/batch-integration.md#输出
-  - methods/scp-integration.md#知识关联检查
-  - methods/scp-integration.md#输出
   - templates/scrna-celltype-umap/spec.json
   - templates/scrna-celltype-umap/verify/verify.json
   verification:
@@ -75,8 +73,6 @@ figure_relations:
   adaptation: 导出 render-cell-proportions.csv（group, celltype, proportion）；比例只作描述。
   evidence:
   - methods/batch-integration.md#输出
-  - methods/scp-integration.md#知识关联检查
-  - methods/scp-integration.md#输出
   - templates/cell-prop-flow-bar/spec.json
   - templates/cell-prop-flow-bar/verify/verify.json
   verification:
@@ -132,10 +128,10 @@ data_domains:
 - 方法配图关系（语义审查）：
   - [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     - 依据：整合后的嵌入可按 batch 或 celltype 着色，复用现有 UMAP 单 panel；模板不做整合。；前提：坐标与 group 来自同一整合嵌入；cell_id 唯一；坐标无 NA。；group 明确为 batch 或 celltype；group_levels 由课题给出。；适配：导出 render-umap-groups.csv（cell_id, umap_1, umap_2, group）；模板不读 RDS。
-    - 关系证据：methods/batch-integration.md#输出；methods/scp-integration.md#知识关联检查；methods/scp-integration.md#输出；templates/scrna-celltype-umap/spec.json；templates/scrna-celltype-umap/verify/verify.json；运行证据：无
+    - 关系证据：methods/batch-integration.md#输出；templates/scrna-celltype-umap/spec.json；templates/scrna-celltype-umap/verify/verify.json；运行证据：无
   - [[templates/cell-prop-flow-bar|细胞比例堆叠流带图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     - 依据：按 batch/样本统计细胞类型比例，可检查整合前后组成是否被过度改变；模板不做统计检验。；前提：每个 group 的比例归一化到 1；group 为 batch/样本，celltype 为注释类型。；比例是描述性；组间差异不能由该图直接推断。；适配：导出 render-cell-proportions.csv（group, celltype, proportion）；比例只作描述。
-    - 关系证据：methods/batch-integration.md#输出；methods/scp-integration.md#知识关联检查；methods/scp-integration.md#输出；templates/cell-prop-flow-bar/spec.json；templates/cell-prop-flow-bar/verify/verify.json；运行证据：无
+    - 关系证据：methods/batch-integration.md#输出；templates/cell-prop-flow-bar/spec.json；templates/cell-prop-flow-bar/verify/verify.json；运行证据：无
 <!-- facts:end -->
 
 ## 用途

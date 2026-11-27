@@ -16,7 +16,9 @@ chart_types:
 - network
 templates:
 - coexpr-sphere-network
-template_panels: {}
+template_panels:
+  coexpr-sphere-network:
+  - A
 favorite: false
 keywords:
 - hdWGCNA
@@ -28,7 +30,7 @@ archived_from: pending_template
 ![[layouts/2026-11-19-hdwgcna-network__fig01/thumb.png]]
 
 <!-- facts:start -->
-- 来源：scRNA-hdWGCNA共表达网络分析【2】:富集分析及大型球体网络图构建可视化
+- 来源：hdWGCNA 共表达模块球体网络图（Panel A）
 - 公众号：KS生信科研课
 - 日期：2026-08-10
 - URL：https://mp.weixin.qq.com/s/LOpSnqiK3nfG-wVU8urzVw
@@ -39,7 +41,7 @@ archived_from: pending_template
 - 标签：单细胞分析、转录组
 - 关键词：hdWGCNA、coexpression-network
 - 图型：[[chart-types/network]]
-- 面板：尚未拆分（A）
+- 面板：[[templates/coexpr-sphere-network|hdWGCNA 共表达模块球体网络图]]（A）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。

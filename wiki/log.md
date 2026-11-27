@@ -1396,3 +1396,5 @@
 ## [2026-11-27 23:21 UTC] acceptance check templates/split-half-violin-pointrange
 
 ## [2026-11-27 23:21 UTC] acceptance check templates/stacked-zero-gap-multi-method-violin
+
+## [2026-11-27 23:23 UTC] acceptance check methods/batch-integration

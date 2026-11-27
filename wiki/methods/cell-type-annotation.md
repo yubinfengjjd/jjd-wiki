@@ -77,8 +77,6 @@ figure_relations:
   adaptation: 导出 render-umap-groups.csv（group=predicted celltype）。
   evidence:
   - methods/cell-type-annotation.md#输出
-  - methods/scp-annotation-projection.md#知识关联检查
-  - methods/scp-annotation-projection.md#输出
   - templates/scrna-celltype-umap/spec.json
   - templates/scrna-celltype-umap/verify/verify.json
   verification:
@@ -95,8 +93,6 @@ figure_relations:
     value）。
   evidence:
   - methods/cell-type-annotation.md#输出
-  - methods/scp-annotation-projection.md#知识关联检查
-  - methods/scp-annotation-projection.md#输出
   - templates/scrna-feature-umap-grid/spec.json
   - templates/scrna-feature-umap-grid/verify/verify.json
   verification:
@@ -112,8 +108,6 @@ figure_relations:
   adaptation: 导出 render-cell-proportions.csv（group, celltype, proportion）。
   evidence:
   - methods/cell-type-annotation.md#输出
-  - methods/scp-annotation-projection.md#知识关联检查
-  - methods/scp-annotation-projection.md#输出
   - templates/cell-prop-flow-bar/spec.json
   - templates/cell-prop-flow-bar/verify/verify.json
   verification:
@@ -211,7 +205,7 @@ next_steps:
   - templates/outlier-free-classic-grouped-boxplot
   - templates/shap-beeswarm
 - direction: 方向 7：单细胞 × Visium 空间转录组基质微环境联合解析（Branch 7 子树）
-  when: 同时具备已注释单细胞图谱与 Visium 空间切片，需要开展空间反卷积/签名映射、H&E 分区对齐与空间配受体共定位时（详见 scenarios/stromal-tme-scrna-st-playbook）
+  when: 同时具备已注释单细胞图谱与 Visium 空间切片，需要开展空间反卷积/签名映射、H&E 分区对齐与空间配受体共定位时
   analysis_templates:
   - methods/spatial-transcriptomics-microenvironment
   intermediate_interface: scrna-annotated-cells
@@ -256,18 +250,18 @@ render_bridges:
   - **方向 4：关键亚群拟时序轨迹与 RNA 速率演化**（触发条件：提取目标谱系亚群做精细亚聚类，追踪细胞状态分化路径与动态驱动基因时；中间表：pseudotime-trajectory-table；分析模版：methods/trajectory-inference、methods/rna-velocity、methods/dynamic-feature-analysis；可视化模版：templates/monocle2-ddrtree-pseudotime-ridges、templates/scrna-celltype-umap、templates/scrna-feature-umap-grid）
   - **方向 5：细胞通讯配受体网络分析（CellChat / CellPhoneDB）**（触发条件：解析目标亚群与免疫/基质微环境之间的旁分泌或接触式信号通路重塑时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication；可视化模版：templates/cellchat-zero-collision-circle、templates/cellchat-circos-multi）
   - **方向 6：关键亚群 Marker 投射 Bulk 临床队列与预后建模**（触发条件：将单细胞核心靶基因带入 TCGA/GEO Bulk 队列验证免疫排斥、检查点或构建诊断/预后模型与 SHAP 解释时；中间表：candidate-biomarker-list；分析模版：methods/immune-infiltration-tme、methods/survival-prognosis-analysis、methods/binary-ml-benchmark、methods/regression-resampling-evaluation、methods/shap-explanation；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest、templates/outlier-free-classic-grouped-boxplot、templates/shap-beeswarm）
-  - **方向 7：单细胞 × Visium 空间转录组基质微环境联合解析（Branch 7 子树）**（触发条件：同时具备已注释单细胞图谱与 Visium 空间切片，需要开展空间反卷积/签名映射、H&E 分区对齐与空间配受体共定位时（详见 scenarios/stromal-tme-scrna-st-playbook）；中间表：scrna-annotated-cells；分析模版：methods/spatial-transcriptomics-microenvironment；可视化模版：templates/spatial-black-canvas-hotspot）
+  - **方向 7：单细胞 × Visium 空间转录组基质微环境联合解析（Branch 7 子树）**（触发条件：同时具备已注释单细胞图谱与 Visium 空间切片，需要开展空间反卷积/签名映射、H&E 分区对齐与空间配受体共定位时；中间表：scrna-annotated-cells；分析模版：methods/spatial-transcriptomics-microenvironment；可视化模版：templates/spatial-black-canvas-hotspot）
 
 - 方法配图关系（语义审查）：
   - [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     - 依据：预测细胞类型可作为 UMAP 着色变量；模板不执行注释。；前提：预测标签与 UMAP 坐标来自同一查询对象；cell_id 一致。；标签不是 cluster 编号；group_levels 按注释顺序给出。；适配：导出 render-umap-groups.csv（group=predicted celltype）。
-    - 关系证据：methods/cell-type-annotation.md#输出；methods/scp-annotation-projection.md#知识关联检查；methods/scp-annotation-projection.md#输出；templates/scrna-celltype-umap/spec.json；templates/scrna-celltype-umap/verify/verify.json；运行证据：无
+    - 关系证据：methods/cell-type-annotation.md#输出；templates/scrna-celltype-umap/spec.json；templates/scrna-celltype-umap/verify/verify.json；运行证据：无
   - [[templates/scrna-feature-umap-grid|标志基因表达 UMAP 网格（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     - 依据：用 marker 表达检查预测标签是否落在对应群，可复用特征 UMAP 网格；模板不做注释或检验。；前提：marker 表达长表与 UMAP 坐标同源；cell_id 一致。；每个 feature 至少有一个正表达细胞；目标类型在 group 中存在。；适配：导出 render-umap-feature-long.csv（cell_id, umap_1, umap_2, group, feature, value）。
-    - 关系证据：methods/cell-type-annotation.md#输出；methods/scp-annotation-projection.md#知识关联检查；methods/scp-annotation-projection.md#输出；templates/scrna-feature-umap-grid/spec.json；templates/scrna-feature-umap-grid/verify/verify.json；运行证据：无
+    - 关系证据：methods/cell-type-annotation.md#输出；templates/scrna-feature-umap-grid/spec.json；templates/scrna-feature-umap-grid/verify/verify.json；运行证据：无
   - [[templates/cell-prop-flow-bar|细胞比例堆叠流带图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     - 依据：按样本/条件统计预测类型比例，检查注释组成；模板不做统计检验。；前提：每个 group 的比例归一化到 1；group 为样本/条件，celltype 为预测标签。；比例是描述性；组间差异不能由该图直接推断。；适配：导出 render-cell-proportions.csv（group, celltype, proportion）。
-    - 关系证据：methods/cell-type-annotation.md#输出；methods/scp-annotation-projection.md#知识关联检查；methods/scp-annotation-projection.md#输出；templates/cell-prop-flow-bar/spec.json；templates/cell-prop-flow-bar/verify/verify.json；运行证据：无
+    - 关系证据：methods/cell-type-annotation.md#输出；templates/cell-prop-flow-bar/spec.json；templates/cell-prop-flow-bar/verify/verify.json；运行证据：无
   - [[templates/split-condition-umap|多条件分面共享图例 UMAP（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：注释后的精细细胞亚群可按组织/实验条件（如 Normal vs Tumor）并排分面展示（灰色全集背景 + 当前条件高亮彩点）；模板不执行注释。；前提：umap_1/umap_2、subcluster 与 condition 来自同一整合注释对象；cell_id 唯一。；适配：导出 split_condition_umap_cells.csv（cell_id, umap_1, umap_2, subcluster, condition）。
     - 关系证据：methods/cell-type-annotation.md#输出；templates/split-condition-umap/spec.json；运行证据：无

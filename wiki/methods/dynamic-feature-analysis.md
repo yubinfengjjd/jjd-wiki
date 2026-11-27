@@ -43,8 +43,6 @@ figure_relations:
   adaptation: 导出 render-umap-feature-long.csv（feature=基因/特征, value=表达或拟合值）。
   evidence:
   - methods/dynamic-feature-analysis.md#输出
-  - methods/scp-de-enrichment-dynamic.md#知识关联检查
-  - methods/scp-de-enrichment-dynamic.md#输出
   - templates/scrna-feature-umap-grid/spec.json
   - templates/scrna-feature-umap-grid/verify/verify.json
   verification:
@@ -91,7 +89,7 @@ data_domains:
 - 方法配图关系（语义审查）：
   - [[templates/scrna-feature-umap-grid|标志基因表达 UMAP 网格（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     - 依据：动态特征值可作为 feature 长表画在 UMAP 上；模板只画值，不拟合 GAM。；前提：值与 UMAP 坐标来自同一细胞集合；cell_id 一致。；value 的含义/单位明确；无 NA。；适配：导出 render-umap-feature-long.csv（feature=基因/特征, value=表达或拟合值）。
-    - 关系证据：methods/dynamic-feature-analysis.md#输出；methods/scp-de-enrichment-dynamic.md#知识关联检查；methods/scp-de-enrichment-dynamic.md#输出；templates/scrna-feature-umap-grid/spec.json；templates/scrna-feature-umap-grid/verify/verify.json；运行证据：无
+    - 关系证据：methods/dynamic-feature-analysis.md#输出；templates/scrna-feature-umap-grid/spec.json；templates/scrna-feature-umap-grid/verify/verify.json；运行证据：无
 <!-- facts:end -->
 
 ## 用途

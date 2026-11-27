@@ -48,8 +48,6 @@ figure_relations:
   adaptation: 导出 render-umap-groups.csv（group=predicted label）；不得把查询 UMAP 说成参考投影。
   evidence:
   - methods/reference-mapping.md#输出
-  - methods/scp-annotation-projection.md#知识关联检查
-  - methods/scp-annotation-projection.md#输出
   - templates/scrna-celltype-umap/spec.json
   - templates/scrna-celltype-umap/verify/verify.json
   verification:
@@ -65,8 +63,6 @@ figure_relations:
   adaptation: 导出 render-cell-proportions.csv（group=样本, celltype=predicted label, proportion）。
   evidence:
   - methods/reference-mapping.md#输出
-  - methods/scp-annotation-projection.md#知识关联检查
-  - methods/scp-annotation-projection.md#输出
   - templates/cell-prop-flow-bar/spec.json
   - templates/cell-prop-flow-bar/verify/verify.json
   verification:
@@ -114,10 +110,10 @@ next_steps:
 - 方法配图关系（语义审查）：
   - [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     - 依据：查询细胞可按预测标签着色自身 UMAP；这不是参考 UMAP 投影，模板也不执行映射。；前提：预测标签与 UMAP 坐标来自同一查询对象；cell_id 一致。；标签不是 cluster 编号；group_levels 按注释顺序给出。；适配：导出 render-umap-groups.csv（group=predicted label）；不得把查询 UMAP 说成参考投影。
-    - 关系证据：methods/reference-mapping.md#输出；methods/scp-annotation-projection.md#知识关联检查；methods/scp-annotation-projection.md#输出；templates/scrna-celltype-umap/spec.json；templates/scrna-celltype-umap/verify/verify.json；运行证据：无
+    - 关系证据：methods/reference-mapping.md#输出；templates/scrna-celltype-umap/spec.json；templates/scrna-celltype-umap/verify/verify.json；运行证据：无
   - [[templates/cell-prop-flow-bar|细胞比例堆叠流带图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     - 依据：按样本统计预测标签比例，检查映射组成；模板不做映射或检验。；前提：每个 group 的比例归一化到 1；group 为样本/条件，celltype 为预测标签。；比例是描述性；组间差异不能由该图直接推断。；适配：导出 render-cell-proportions.csv（group=样本, celltype=predicted label, proportion）。
-    - 关系证据：methods/reference-mapping.md#输出；methods/scp-annotation-projection.md#知识关联检查；methods/scp-annotation-projection.md#输出；templates/cell-prop-flow-bar/spec.json；templates/cell-prop-flow-bar/verify/verify.json；运行证据：无
+    - 关系证据：methods/reference-mapping.md#输出；templates/cell-prop-flow-bar/spec.json；templates/cell-prop-flow-bar/verify/verify.json；运行证据：无
 <!-- facts:end -->
 
 ## 用途
