@@ -1332,3 +1332,5 @@
 ## [2026-11-27 23:19 UTC] acceptance check templates/deg-rank-waterfall-ribbon
 
 ## [2026-11-27 23:20 UTC] acceptance check templates/discrete-1dkde-quantile-band
+
+## [2026-11-27 23:20 UTC] acceptance check templates/dual-scale-pathway-comp-heatmap
