@@ -46,6 +46,7 @@
 - [[templates/beeswarm-median-iqr-brackets|密集蜜蜂群中位数四分位距与阶梯显著性括号图]]
 - [[templates/concentric-funnel-ml-upset|底对齐同心圆筛选漏斗与多算法特征交集UpSet图]]
 - [[templates/km-paired-topbox-survminer|白底黑框顶栏并排分层KM生存曲线（零碰撞图例）]]
+- [[templates/discrete-1dkde-quantile-band|离散独立竖向1D-KDE分位折线与右端引线密度图]]
 - [[templates/ml-prob-threshold-boxplot|空心彩框预测概率分布箱线图与冻结阈值虚线]]
 - [[templates/aligned-table-arrow-forest|紧凑表图行锁对齐森林图（OR/HR与截断右箭头）]]
 - [[templates/libra-deltapct-volcano|表达比例差双向差异火山图（截尾菱形与白框标注）]]
