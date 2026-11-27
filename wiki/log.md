@@ -1016,3 +1016,5 @@
 ## [2026-11-27 20:16 UTC] acceptance check cancersea-multitrack-oncoplot
 
 ## [2026-11-27 20:16 UTC] acceptance check nmf-metaprogram-sensitivity
+
+## [2026-11-27 20:16 UTC] acceptance check dual-scale-pathway-comp-heatmap
