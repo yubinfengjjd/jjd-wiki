@@ -1384,3 +1384,5 @@
 ## [2026-11-27 23:21 UTC] acceptance check templates/scrna-celltype-umap
 
 ## [2026-11-27 23:21 UTC] acceptance check templates/scrna-feature-umap-grid
+
+## [2026-11-27 23:21 UTC] acceptance check templates/seurat-faceted-multibox-dotplot
