@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-27T21:23:51.775350+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:33:59.012727+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/deg-rank-waterfall-ribbon/spec.json": "3928252c1c6cc1d124f6b71a90f3e4349230524647009547e71eb05de512f73c",
+    "templates/deg-rank-waterfall-ribbon/code/render.R": "4d46f28c8ee7c070659d0b40ead1ea5aa34c4db2138c5cb7bd0f7b267a08da11",
+    "interfaces/render-de-results#columns": "434494bc418309e4fbda1ccea8123b7d88eeb29fa3a1593d0a6bf9dce3f01f5f",
+    "templates/deg-rank-waterfall-ribbon/example/render-de-results.csv": "32980f469320cbb1bbddb3bf03d1fc432ae5d4cfc11f369e4c00a26c3c56567c"
+  },
+  "outputs": {
+    "png": "ca0be34f268e324c5c74bb368865fbde17fcb23996c92bf4bd2ad751bea51cfb",
+    "pdf": "ae58cf3fedd8582bf0e3ff22653a797f5a9f2d755f3194116db8eb0fac9b33d9",
+    "svg": "24be6381a5cafa8aff04e6d5240837de017d50cf04654ea0ee2c84b5c488d6e2"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
