@@ -1022,3 +1022,5 @@
 ## [2026-11-27 20:17 UTC] acceptance check spatial-nn-kde-overlap
 
 ## [2026-11-27 20:23 UTC] scaffold native template seurat-faceted-multibox-dotplot
+
+## [2026-11-27 20:24 UTC] scaffold native template roe-centered-colorbar-heatmap
