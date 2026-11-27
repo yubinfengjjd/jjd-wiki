@@ -1400,3 +1400,5 @@
 ## [2026-11-27 23:23 UTC] acceptance check methods/batch-integration
 
 ## [2026-11-27 23:23 UTC] acceptance check methods/cell-clustering
+
+## [2026-11-27 23:23 UTC] acceptance check methods/cell-quality-control
