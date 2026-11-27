@@ -1,6 +1,24 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "predictions": {
+      "interface": "binary-ml-predictions",
+      "description": "单模型逐样本真实标签、预测概率与判定阈值标准表（cohort, model_id, y_true, y_prob, [threshold]）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 3.8,
+    "height": 3.4,
+    "dpi": 300,
+    "cohort": "",
+    "model_id": "",
+    "neg_label": "pN0",
+    "pos_label": "pN1",
+    "pred_low_label": "Low",
+    "pred_high_label": "High",
+    "font_size": 10.6
+  },
+  "parameters": {}
 }

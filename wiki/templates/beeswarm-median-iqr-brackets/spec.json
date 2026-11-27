@@ -1,6 +1,33 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "grouped_values": {
+      "interface": "render-grouped-values",
+      "description": "分组样本签名丰度或免疫浸润得分长表（celltype, group, value）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 4.2,
+    "height": 4.4,
+    "dpi": 300,
+    "title": "TCGA-THCA + GTEx",
+    "ylab": "SPP1+ TAM Abundance",
+    "feature": "",
+    "palette": [
+      "#7093B6",
+      "#48698A",
+      "#A8CF87",
+      "#D67A6E",
+      "#8C6BB1",
+      "#E69F00",
+      "#56B4E9",
+      "#009E73"
+    ],
+    "show_n": true,
+    "max_brackets": 3,
+    "font_size": 11.0
+  },
+  "parameters": {}
 }

@@ -1,6 +1,44 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "de_results": {
+      "interface": "render-de-results",
+      "description": "全基因差异表达排序标准表（gene, group1, group2, avg_log2FC, pct_1, pct_2, p_val, p_val_adj）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 3.8,
+    "height": 5.0,
+    "dpi": 300,
+    "title": "TAM cells - most DEGs in SPP1+TAM",
+    "xlab": "Genes",
+    "ylab": "avg_log2FC",
+    "n_label_up": 8,
+    "n_label_down": 8,
+    "highlight_up": [
+      "CCL2",
+      "CCL20",
+      "TIMP1",
+      "VCAN",
+      "IL1B",
+      "PHLDA1",
+      "FCN1",
+      "SPP1"
+    ],
+    "highlight_down": [
+      "A2M",
+      "HLA-DQA1",
+      "CXCL9",
+      "HLA-DPA1",
+      "FOLR2",
+      "C1QC",
+      "C1QB",
+      "CXCL10"
+    ],
+    "p_cap": 100,
+    "font_size": 9.4
+  },
+  "parameters": {}
 }

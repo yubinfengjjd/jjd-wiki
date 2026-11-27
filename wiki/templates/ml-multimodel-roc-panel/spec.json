@@ -1,6 +1,31 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "predictions": {
+      "interface": "binary-ml-predictions",
+      "description": "多模型 ROC 曲线坐标（curve_type='roc'）或逐样本预测概率表（y_true, y_prob）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 3.8,
+    "height": 4.0,
+    "dpi": 300,
+    "title": "Top-5 ML ROC (Test)",
+    "cohort": "",
+    "palette": [
+      "#4B89B9",
+      "#D9822B",
+      "#419D78",
+      "#C94A4A",
+      "#8C6BB1",
+      "#E69F00",
+      "#0072B2",
+      "#CC79A7"
+    ],
+    "max_models": 8,
+    "font_size": 10.2
+  },
+  "parameters": {}
 }

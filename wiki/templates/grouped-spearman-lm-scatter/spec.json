@@ -1,6 +1,33 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "grouped_values": {
+      "interface": "render-grouped-values",
+      "description": "两配对特征按样本/分组的共丰度长表（sample_id, celltype, group, value）或宽表（含 x_value 列）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 4.2,
+    "height": 4.4,
+    "dpi": 300,
+    "title": "TCGA-THCA + GTEx",
+    "xlab": "TM4SF1+ Malig Abundance",
+    "ylab": "SPP1+ TAM Abundance",
+    "x_feature": "",
+    "y_feature": "",
+    "palette": [
+      "#7093B6",
+      "#48698A",
+      "#A8CF87",
+      "#D67A6E",
+      "#8C6BB1",
+      "#E69F00",
+      "#56B4E9",
+      "#009E73"
+    ],
+    "font_size": 11.0
+  },
+  "parameters": {}
 }

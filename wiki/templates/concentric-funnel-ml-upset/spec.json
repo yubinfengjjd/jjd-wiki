@@ -1,6 +1,32 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "membership": {
+      "interface": "render-cell-membership",
+      "description": "特征/基因×机器学习算法二进制筛选成员关系长表（cell, set, member）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 8.9,
+    "height": 4.9,
+    "dpi": 300,
+    "funnel_title": "SPP1+ TAMs markers",
+    "funnel_subtitle": "(scRNA 300 / ST 152)",
+    "funnel_counts": [
+      422,
+      382,
+      175
+    ],
+    "funnel_labels": [
+      "Union markers",
+      "bulk RNA",
+      "1000x80%\nstability"
+    ],
+    "max_combos": 14,
+    "max_callouts": 7,
+    "font_size": 9.4
+  },
+  "parameters": {}
 }

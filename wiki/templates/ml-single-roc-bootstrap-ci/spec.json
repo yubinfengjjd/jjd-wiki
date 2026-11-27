@@ -1,6 +1,24 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "predictions": {
+      "interface": "binary-ml-predictions",
+      "description": "二分类模型逐样本真实标签与预测概率标准表（cohort, eval_track, model_id, y_true, y_prob）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 3.8,
+    "height": 3.8,
+    "dpi": 300,
+    "title": "TCGA (Training)",
+    "cohort": "",
+    "model_id": "",
+    "curve_color": "#246B73",
+    "ci_color": "#3D939B",
+    "boot_n": 500,
+    "font_size": 10.6
+  },
+  "parameters": {}
 }

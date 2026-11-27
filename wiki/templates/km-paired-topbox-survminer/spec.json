@@ -1,6 +1,28 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "survival_table": {
+      "interface": "survival-time-event-group",
+      "description": "临床生存时间、结局事件、高低分组及可选分层面（stratum）标准表（time, event, group, [stratum]）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 5.6,
+    "height": 4.1,
+    "dpi": 300,
+    "xlab": "Time (months)",
+    "ylab": "OS",
+    "stratum_title": "Overall",
+    "palette": [
+      "#CC2E2B",
+      "#1D70B8",
+      "#2CA02C",
+      "#9467BD"
+    ],
+    "censor_size": 3.8,
+    "font_size": 11.0
+  },
+  "parameters": {}
 }

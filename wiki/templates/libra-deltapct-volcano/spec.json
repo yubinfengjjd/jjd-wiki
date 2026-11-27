@@ -1,6 +1,35 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "de_results": {
+      "interface": "render-de-results",
+      "description": "单细胞伪批量或两群差异表达标准表（gene, group1, group2, avg_log2FC, pct_1, pct_2, p_val, p_val_adj）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 5.2,
+    "height": 4.9,
+    "dpi": 300,
+    "title": "Myeloid cells (LN+ vs. LN-)",
+    "fc_cut": 0.5,
+    "delta_cut": 0.08,
+    "padj_cut": 0.05,
+    "win_cap": 3.6,
+    "n_label_up": 9,
+    "n_label_down": 8,
+    "highlight_genes": [
+      "SPP1",
+      "CCL18",
+      "MARCO",
+      "GPNMB",
+      "S100A9",
+      "HLA-DRB5",
+      "HLA-B",
+      "FCGR3A"
+    ],
+    "font_size": 9.5
+  },
+  "parameters": {}
 }

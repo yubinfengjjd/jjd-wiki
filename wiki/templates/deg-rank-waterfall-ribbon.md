@@ -1,7 +1,7 @@
 ---
 type: template
 id: deg-rank-waterfall-ribbon
-title: 全基因秩次瀑布散点带与直引线基因标注图
+title: DEG排序渐变瀑布丝带图
 status: draft
 layouts: []
 sources:
@@ -9,20 +9,33 @@ sources:
 panels: []
 language: r
 primary_method: differential-expression
-tags: []
+style_tier: default
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
+tags:
+- single-cell
+- transcriptomics
 chart_types:
 - waterfall
-keywords: []
+keywords:
+- waterfall
+- DEG-rank
+- ribbon
+- padj-gradient
+- ggrepel
+- 铁律7
 favorite: false
 ---
-# 全基因秩次瀑布散点带与直引线基因标注图
+# DEG排序渐变瀑布丝带图
+
+![[templates/deg-rank-waterfall-ribbon/preview.png]]
 
 <!-- facts:start -->
 - 来源：[[methods/differential-expression|差异表达分析]]
 - 语言：r
-- 标签：
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/waterfall]]
-- 输入接口：未声明
+- 输入接口：[[interfaces/render-de-results|差异表达结果表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
@@ -31,15 +44,34 @@ favorite: false
 
 ## 适用
 
+适用于全基因组（500 至 20,000+ 基因）按 `avg_log2FC` 降序排列的连续瀑布丝带图，以银灰→浅青→湖蓝→深海蓝连续映射 `-log10(padj)`，配右上角白底黑框色条及左右两侧等比例偏移的直引线极值基因标注，对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 3M 铁律 7 标杆画风。
+
 ## 不适用
+
+不适用于少于 20 个候选基因的条形贡献展示（请使用 `scdist-perturbation-diverging-bar`）。
 
 ## 知识关联检查
 
-2026-11-27：新建模板主归属方法 [[methods/differential-expression]]。查重说明：铁律7 gold空槽默认：万级基因rank vs logFC连续瀑布带+顶右盒装色条+直引线标注
+2026-11-28：归属主方法 [[methods/differential-expression]]，填补空白槽位 `(differential-expression, waterfall)` 设为 `style_tier: default` (`craft_tier: gold`)；绑定标准接口 [[interfaces/render-de-results]]；真实小样本取自 PMC13788201 `fig03_spp1_deg_rank.tsv`。
 
 ## 数据要求
 
-待填写 spec.json。
+- `de_results` → 标准接口 [[interfaces/render-de-results]]（必需）：全基因差异表达排序标准表（gene, group1, group2, avg_log2FC, pct_1, pct_2, p_val, p_val_adj）
+
+### 可覆盖的 style
+
+- `width`：`3.8`
+- `height`：`5.0`
+- `dpi`：`300`
+- `title`：`"TAM cells - most DEGs in SPP1+TAM"`
+- `xlab`：`"Genes"`
+- `ylab`：`"avg_log2FC"`
+- `n_label_up`：`8`
+- `n_label_down`：`8`
+- `highlight_up`：`["CCL2", "CCL20", "TIMP1", "VCAN", "IL1B", "PHLDA1", "FCN1", "SPP1"]`
+- `highlight_down`：`["A2M", "HLA-DQA1", "CXCL9", "HLA-DPA1", "FOLR2", "C1QC", "C1QB", "CXCL10"]`
+- `p_cap`：`100`
+- `font_size`：`9.4`
 
 ## 使用记录
 

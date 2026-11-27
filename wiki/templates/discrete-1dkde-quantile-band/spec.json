@@ -1,6 +1,22 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "grouped_values": {
+      "interface": "render-grouped-values",
+      "description": "多亚群单细胞基因集打分长表（celltype, group, value）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 5.0,
+    "height": 4.2,
+    "dpi": 300,
+    "title": "AUCell's Distribution",
+    "ylab": "CancerSEA_Metastasis",
+    "feature": "",
+    "highlight_group": "TM4SF1+ Malig",
+    "font_size": 9.0
+  },
+  "parameters": {}
 }

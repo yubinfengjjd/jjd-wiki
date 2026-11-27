@@ -1150,3 +1150,5 @@
 ## [2026-11-27 21:20 UTC] scaffold native template discrete-1dkde-quantile-band
 
 ## [2026-11-27 21:20 UTC] scaffold native template deg-rank-waterfall-ribbon
+
+## [2026-11-27 21:26 UTC] verify beeswarm-median-iqr-brackets

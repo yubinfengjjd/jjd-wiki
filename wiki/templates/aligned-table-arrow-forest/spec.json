@@ -1,6 +1,24 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "effect_table": {
+      "interface": "subgroup-effect-table",
+      "description": "临床变量效应量（OR/HR/RR）、95% 置信区间与显著性 P 值汇总表（label, estimate, lower, upper, [n, percent, p]）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 7.4,
+    "height": 4.3,
+    "dpi": 300,
+    "effect_label": "OR",
+    "forest_title": "Odds Ratio (60-mo OS)",
+    "null_value": 1.0,
+    "x_cap": 25.0,
+    "sig_color": "#BC3C29",
+    "ns_color": "#0072B5",
+    "font_size": 12.2
+  },
+  "parameters": {}
 }

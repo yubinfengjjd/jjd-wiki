@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:26:16.968970+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/beeswarm-median-iqr-brackets/spec.json": "609796e9119b8bbd97f1fc955d53688f5efdec039fc2b33b0171a0acfe2a7645",
+    "templates/beeswarm-median-iqr-brackets/code/render.R": "47ffe2ffbf06ef9110065eb9f6db46935921e50aec7ec21dcab0f4b476fa1951",
+    "interfaces/render-grouped-values#columns": "a6c4f9415f7187efd79577cc42833d9ec5302dce9a62cc09aa4a67a54d073fe3",
+    "templates/beeswarm-median-iqr-brackets/example/render-grouped-values.csv": "96947718eebc317edb12d899d08cb8b87228b5d0f07b7ac95c87cc11ea2ef86e"
+  },
+  "outputs": {
+    "png": "4e3457b8f41aabc4de0b90c39b266c8bf6aede4f98b3bf29e844a0d379ba9200",
+    "pdf": "fcc1ffc9483e7ca2fdfbf760b0e0a1048520dc064695b988d92eb3cc419dd80c",
+    "svg": "f1fe0b0a37aae47a7789b9cad693b630fa035ee10d76b706b03268faa6a39a2c"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

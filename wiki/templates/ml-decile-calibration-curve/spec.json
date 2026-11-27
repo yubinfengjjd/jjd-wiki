@@ -1,6 +1,30 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "predictions": {
+      "interface": "binary-ml-predictions",
+      "description": "多模型校准分箱坐标（curve_type='calibration'）或逐样本预测概率表（按 n_bins 自动分箱）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 3.9,
+    "height": 3.9,
+    "dpi": 300,
+    "title": "Calibration Curves (Test)",
+    "cohort": "",
+    "palette": [
+      "#4B89B9",
+      "#D9822B",
+      "#419D78",
+      "#C94A4A",
+      "#8C6BB1",
+      "#E69F00",
+      "#0072B2"
+    ],
+    "n_bins": 10,
+    "font_size": 10.2
+  },
+  "parameters": {}
 }

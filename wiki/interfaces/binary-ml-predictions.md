@@ -94,7 +94,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/ml-decile-calibration-curve|十分位校准曲线+左上框图例]] · [[templates/ml-multimodel-pr-curve|多模型PR曲线+精确AUPRC]] · [[templates/ml-multimodel-roc-panel|多模型ROC+下三角阶梯AUC]] · [[templates/ml-prob-threshold-boxplot|预测概率空心箱线+冻结阈值]] · [[templates/ml-single-roc-bootstrap-ci|单模型pROC+Bootstrap置信带]] · [[templates/ml-thick-gap-confusion-card|粗白缝4色混淆矩阵+7指标卡]] · [[templates/ml-threshold-tradeoff-facets|四指标阈值权衡白框分面图]] · [[templates/rmda-dual-axis-dca|rmda双底轴临床决策曲线]]
 <!-- facts:end -->
 
 ## 含义

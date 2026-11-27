@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "rmda-dual-axis-dca",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "jsonlite",
+      "ggplot2",
+      "dplyr",
+      "rmda"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "svglite": "vector SVG device when installed; otherwise grDevices::svg"
+    }
+  },
+  "source": {
+    "package": "pmc13788201-ironlaw7",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": [
+      "pmc13788201 src/panels/fig07/fig07_E.R"
+    ],
+    "modifications": [
+      "parameterized standalone Iron Law 7 pure-canvas renderer bound to standard wiki/interfaces/",
+      "zero hardcoded paper paths, group labels, cutpoints, y-axis limits, or grey QA disclaimers"
+    ]
+  }
+}

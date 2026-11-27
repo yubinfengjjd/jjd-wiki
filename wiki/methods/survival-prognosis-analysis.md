@@ -187,7 +187,7 @@ next_steps:
 - 分析用途：生存与预后建模
 - 输入接口：[[interfaces/survival-time-event-group|个体随访生存表]]
 - 输出接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]] · [[interfaces/candidate-biomarker-list|多算法筛选候选特征基因表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready） · [[templates/subgroup-hazard-forest|亚组分析森林图]]（ready）
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]（draft） · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready） · [[templates/subgroup-hazard-forest|亚组分析森林图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R](/files/wiki/methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R) · [methods/survival-prognosis-analysis/code/meta_prognosis_forest.R](/files/wiki/methods/survival-prognosis-analysis/code/meta_prognosis_forest.R)
 - 下一步分析导航（Step N → Step N+1）：

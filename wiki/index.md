@@ -36,22 +36,22 @@
 
 ### draft
 
-- [[templates/deg-rank-waterfall-ribbon|全基因秩次瀑布散点带与直引线基因标注图]]
-- [[templates/ml-single-roc-bootstrap-ci|单模型锁定方向阶梯ROC与Bootstrap置信带图]]
-- [[templates/ml-threshold-tradeoff-facets|四分面阈值权衡曲线图（敏感度特异度PPV与NPV）]]
-- [[templates/grouped-spearman-lm-scatter|多分组色彩形状散点线性回归与Spearman注记图]]
-- [[templates/ml-multimodel-roc-panel|多模型对比ROC曲线与右下阶梯彩字AUROC图]]
-- [[templates/ml-multimodel-pr-curve|多模型对比精确率召回率PR曲线与梯形AUPRC图]]
-- [[templates/rmda-dual-axis-dca|多模型标准化临床决策曲线DCA（双底轴费效比）]]
-- [[templates/ml-decile-calibration-curve|多模型等分分箱预测概率校准曲线与理想参考线图]]
-- [[templates/beeswarm-median-iqr-brackets|密集蜜蜂群中位数四分位距与阶梯显著性括号图]]
-- [[templates/concentric-funnel-ml-upset|底对齐同心圆筛选漏斗与多算法特征交集UpSet图]]
-- [[templates/km-paired-topbox-survminer|白底黑框顶栏并排分层KM生存曲线（零碰撞图例）]]
-- [[templates/discrete-1dkde-quantile-band|离散独立竖向1D-KDE分位折线与右端引线密度图]]
-- [[templates/ml-prob-threshold-boxplot|空心彩框预测概率分布箱线图与冻结阈值虚线]]
-- [[templates/aligned-table-arrow-forest|紧凑表图行锁对齐森林图（OR/HR与截断右箭头）]]
-- [[templates/libra-deltapct-volcano|表达比例差双向差异火山图（截尾菱形与白框标注）]]
-- [[templates/ml-thick-gap-confusion-card|超厚白缝二分类混淆矩阵与底部七指标黑框摘要卡]]
+- [[templates/deg-rank-waterfall-ribbon|DEG排序渐变瀑布丝带图]]
+- [[templates/libra-deltapct-volcano|Libra双向DeltaPct火山图]]
+- [[templates/rmda-dual-axis-dca|rmda双底轴临床决策曲线]]
+- [[templates/grouped-spearman-lm-scatter|分组Spearman回归散点图]]
+- [[templates/ml-decile-calibration-curve|十分位校准曲线+左上框图例]]
+- [[templates/ml-single-roc-bootstrap-ci|单模型pROC+Bootstrap置信带]]
+- [[templates/km-paired-topbox-survminer|双栏顶框分层KM生存曲线]]
+- [[templates/concentric-funnel-ml-upset|同心漏斗+ML特征UpSet图]]
+- [[templates/ml-threshold-tradeoff-facets|四指标阈值权衡白框分面图]]
+- [[templates/ml-multimodel-pr-curve|多模型PR曲线+精确AUPRC]]
+- [[templates/ml-multimodel-roc-panel|多模型ROC+下三角阶梯AUC]]
+- [[templates/discrete-1dkde-quantile-band|离散分列1D-KDE分位带图]]
+- [[templates/ml-thick-gap-confusion-card|粗白缝4色混淆矩阵+7指标卡]]
+- [[templates/beeswarm-median-iqr-brackets|蜂群散点+中位IQR与P括号]]
+- [[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]
+- [[templates/ml-prob-threshold-boxplot|预测概率空心箱线+冻结阈值]]
 
 ### ready
 

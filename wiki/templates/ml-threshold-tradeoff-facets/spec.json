@@ -1,6 +1,30 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "predictions": {
+      "interface": "binary-ml-predictions",
+      "description": "多模型阈值-指标权衡曲线（curve_type='threshold', metric_name in {sens,spec,ppv,npv}）或逐样本预测概率表",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 6.6,
+    "height": 3.5,
+    "dpi": 300,
+    "title": "",
+    "cohort": "",
+    "palette": [
+      "#4B89B9",
+      "#D9822B",
+      "#419D78",
+      "#C94A4A",
+      "#8C6BB1",
+      "#E69F00",
+      "#0072B2"
+    ],
+    "show_legend": true,
+    "font_size": 10.2
+  },
+  "parameters": {}
 }

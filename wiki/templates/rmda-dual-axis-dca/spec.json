@@ -1,6 +1,31 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "predictions": {
+      "interface": "binary-ml-predictions",
+      "description": "多模型 DCA 净获益曲线标准表（curve_type='dca', curve_role in {model, treat_all, treat_none}, x_val, y_val）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 4.2,
+    "height": 4.1,
+    "dpi": 300,
+    "title": "",
+    "cohort": "",
+    "palette": [
+      "#4B89B9",
+      "#D9822B",
+      "#419D78",
+      "#C94A4A",
+      "#8C6BB1",
+      "#E69F00",
+      "#0072B2"
+    ],
+    "standardize": true,
+    "ylim_min": -999,
+    "font_size": 10.0
+  },
+  "parameters": {}
 }

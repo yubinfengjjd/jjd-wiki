@@ -1,6 +1,27 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "predictions": {
+      "interface": "binary-ml-predictions",
+      "description": "单模型逐样本真实二分类标签、预测概率与冻结判定阈值标准表（cohort, model_id, y_true, y_prob, [threshold]）",
+      "required": true
+    }
+  },
+  "style": {
+    "width": 3.2,
+    "height": 3.6,
+    "dpi": 300,
+    "title": "TCGA (Training)",
+    "cohort": "",
+    "model_id": "",
+    "neg_label": "pN0",
+    "pos_label": "pN1",
+    "palette": [
+      "#4A81B0",
+      "#D86843"
+    ],
+    "font_size": 10.6
+  },
+  "parameters": {}
 }
