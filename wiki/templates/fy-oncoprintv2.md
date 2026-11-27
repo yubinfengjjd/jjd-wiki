@@ -20,7 +20,7 @@ keywords:
 - 01矩阵
 favorite: false
 primary_method: genomic-epigenomic-landscape
-style_tier: default
+style_tier: variant
 journal_style: FigureYa
 ---
 # 按通路分组的突变瀑布图

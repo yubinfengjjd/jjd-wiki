@@ -9,7 +9,7 @@ sources:
 panels: []
 language: r
 primary_method: genomic-epigenomic-landscape
-style_tier: variant
+style_tier: default
 craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
