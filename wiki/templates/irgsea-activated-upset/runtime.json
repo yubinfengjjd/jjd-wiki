@@ -11,11 +11,13 @@
   "resources": [],
   "required_packages": {
     "R": [
-      "ComplexHeatmap",
+      "ggplot2",
       "dplyr",
       "tidyr",
       "readr",
       "jsonlite",
+      "patchwork",
+      "scales",
       "grid"
     ]
   },

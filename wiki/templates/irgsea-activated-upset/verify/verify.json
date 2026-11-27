@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-27T20:37:22.087491+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T20:45:14.182516+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/irgsea-activated-upset/spec.json": "be5c34dbffce5c8d90849d07efa52afa26115a2ba834c23c3b21dd2a84bfcbcb",
+    "templates/irgsea-activated-upset/code/render.R": "17b081c0391352f61b374c12a59fcc889412ae1c050dea7da1be678040382751",
+    "interfaces/render-cell-membership#columns": "22f36309fd557d5a39453c667a0dec4e1fb4df61a690e110dbf29dfac60bdf85",
+    "templates/irgsea-activated-upset/example/render-cell-membership.csv": "ef52f49e0a3eb1c8f03506bb5c73b72e1e87e3985d0e35e212f005b26056a01a"
+  },
+  "outputs": {
+    "png": "c2c7b73949c5537138f55a51504450cd03844f95ef4b3abb1227fcb33d123f30",
+    "pdf": "f99d9ca6885e8a60ee542b97dd45ac7e3b571048c14f58cd19ef2f39a1e97f55",
+    "svg": "ba25d9057cff802fbb7dbeae26a4bcf67fe71cd6c57f83d5e1212e1acde606de"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
