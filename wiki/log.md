@@ -1078,3 +1078,5 @@
 ## [2026-11-27 20:42 UTC] verify gseavis-multigrid-running-es
 
 ## [2026-11-27 20:43 UTC] verify cellchat-zero-collision-circle
+
+## [2026-11-27 20:43 UTC] verify cellchat-dual-cohort-highlight-bubble
