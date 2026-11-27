@@ -9,7 +9,7 @@ sources:
 panels: []
 language: r
 primary_method: trajectory-inference
-style_tier: default
+style_tier: variant
 journal_style: Cai2026-npjPO
 tags:
 - single-cell
