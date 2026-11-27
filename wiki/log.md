@@ -1060,3 +1060,5 @@
 ## [2026-11-27 20:36 UTC] verify scdist-perturbation-diverging-bar
 
 ## [2026-11-27 20:37 UTC] verify scdist-perturbation-ci-forest
+
+## [2026-11-27 20:37 UTC] verify irgsea-bidirectional-rra-bubble
