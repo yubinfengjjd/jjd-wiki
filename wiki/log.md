@@ -1226,3 +1226,5 @@
 ## [2026-11-27 22:52 UTC] ready ptc-spp1-tam-multiomics-ml-workflow
 
 ## [2026-11-27 23:00 UTC] verify scrna-celltype-umap
+
+## [2026-11-27 23:00 UTC] verify split-condition-umap

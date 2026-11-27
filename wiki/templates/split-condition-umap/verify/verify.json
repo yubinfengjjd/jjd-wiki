@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-20T18:46:18.651477+00:00",
+  "timestamp": "2026-11-27T23:00:40.454985+00:00",
   "exit_code": 0,
   "inputs": {
-    "templates/split-condition-umap/spec.json": "06ae35408d3cd446b61ab7abcf812f408e83645b878f05e1c4c0ad8b7a196aee",
-    "templates/split-condition-umap/code/render.R": "d7100884678cb951d4e7f48f278869ed6f45946decc6dae3eec6076934ef6283",
-    "inline/cells#columns": "cb9d87c2fe7082711e50f4821162d0547afbf8fb55ef12ce3a67a02482972b04",
-    "templates/split-condition-umap/example/split_condition_umap_cells.csv": "6cc8264d6dc8535eafaa1da73e88434a77076278c4bc1e269f2ce75be5cdf8f5"
+    "templates/split-condition-umap/spec.json": "730c217ac0a41448bcf889ef0a9da2974bc765b501a24c8eadb77384b8252e5b",
+    "templates/split-condition-umap/code/render.R": "19c219aa6e2a921e4a230377b7d64b98af26e4e565deb1dd0567b38cdad33ecd",
+    "interfaces/render-umap-groups#columns": "cf1987a23260380478ab2ab2c122bbe1723a19182d057af1a701a70ca3a34a7f",
+    "templates/split-condition-umap/example/render-umap-groups.csv": "58341eab6590c445f735ab9fd29b1f976db5576f8565eafe12703c872abef86c"
   },
   "outputs": {
-    "png": "ecb0678d749c180b7588ab8d470270e8e52bf67366d93b2be634f8f1a73fb34d",
-    "pdf": "1b57f4ec7059c0f63d28ea8da5adc423bc54a5524607eac6476dbbea9a951677",
-    "svg": "6a006ae8482a1f5fb6191f28851d96bcd9608c2acebf81748379ae64b947960c"
+    "png": "eb80ce3db8ebc4e32088dee2b2a24542d56ac707a254498c0caf0f9a42acca97",
+    "pdf": "75430a3a4a900280a88350e52db5f7fe7df9784d4442bd7c7ecb5ced8ee3e47e",
+    "svg": "7140fd4f869753c6b415118c84322514b5d36a186ebcbc01968f6934c9fa4129"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
