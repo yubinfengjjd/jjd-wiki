@@ -1050,3 +1050,5 @@
 ## [2026-11-27 20:31 UTC] scaffold native template cellchat-zero-collision-circle
 
 ## [2026-11-27 20:32 UTC] scaffold native template cellchat-dual-cohort-highlight-bubble
+
+## [2026-11-27 20:32 UTC] scaffold native template spatial-black-canvas-hotspot
