@@ -1030,3 +1030,5 @@
 ## [2026-11-27 20:25 UTC] scaffold native template scdist-perturbation-ci-forest
 
 ## [2026-11-27 20:25 UTC] scaffold native template irgsea-activated-upset
+
+## [2026-11-27 20:25 UTC] scaffold native template irgsea-bidirectional-rra-bubble
