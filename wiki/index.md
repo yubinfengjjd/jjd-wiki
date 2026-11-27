@@ -36,6 +36,7 @@
 
 ### draft
 
+- [[templates/grouped-spearman-lm-scatter|多分组色彩形状散点线性回归与Spearman注记图]]
 - [[templates/beeswarm-median-iqr-brackets|密集蜜蜂群中位数四分位距与阶梯显著性括号图]]
 
 ### ready

@@ -1120,3 +1120,5 @@
 ## [2026-11-27 21:08 UTC] promote default template gseavis-multigrid-running-es
 
 ## [2026-11-27 21:13 UTC] scaffold native template beeswarm-median-iqr-brackets
+
+## [2026-11-27 21:14 UTC] scaffold native template grouped-spearman-lm-scatter
