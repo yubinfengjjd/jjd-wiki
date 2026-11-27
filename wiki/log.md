@@ -1308,3 +1308,5 @@
 ## [2026-11-27 23:19 UTC] acceptance check methods/trajectory-inference
 
 ## [2026-11-27 23:19 UTC] acceptance check methods/uc-spatial-workflows
+
+## [2026-11-27 23:19 UTC] acceptance check templates/aligned-table-arrow-forest
