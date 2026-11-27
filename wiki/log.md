@@ -1062,3 +1062,5 @@
 ## [2026-11-27 20:37 UTC] verify scdist-perturbation-ci-forest
 
 ## [2026-11-27 20:37 UTC] verify irgsea-bidirectional-rra-bubble
+
+## [2026-11-27 20:38 UTC] verify borderless-violin-pointrange
