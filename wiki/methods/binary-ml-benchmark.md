@@ -78,8 +78,8 @@ next_steps:
   - methods/survival-prognosis-analysis
   intermediate_interface: survival-time-event-group
   viz_templates:
-  - templates/km-survival-curve
-  - templates/subgroup-hazard-forest
+  - templates/km-paired-topbox-survminer
+  - templates/aligned-table-arrow-forest
 ---
 # 二分类机器学习多算法组合基准与嵌套防泄漏泛化评估
 
@@ -96,7 +96,7 @@ next_steps:
 - 代码模板：[methods/binary-ml-benchmark/code/nested_cv_ml_benchmark.R](/files/wiki/methods/binary-ml-benchmark/code/nested_cv_ml_benchmark.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：最优分类模型的 SHAP 可解释性归因**（触发条件：经嵌套交叉验证与冻结泛化锁定最优二分类模型后，量化各关键标志基因对个体转移概率的边际贡献时；中间表：model-prediction-shap；分析模版：methods/shap-explanation；可视化模版：templates/shap-beeswarm、templates/shap-importance-bar）
-  - **方向 2：预测风险分层与队列预后生存验证**（触发条件：将冻结模型输出的二分类风险概率投射至临床随访队列评估 OS/PFI 预后价值时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-survival-curve、templates/subgroup-hazard-forest）
+  - **方向 2：预测风险分层与队列预后生存验证**（触发条件：将冻结模型输出的二分类风险概率投射至临床随访队列评估 OS/PFI 预后价值时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。

@@ -27,20 +27,6 @@ data_contract:
   input: 已标准化/注释的 Seurat 对象 + 分组列；比较组与参照组显式给出，组内细胞数足够。
   output: SCP tools 中的 gene×contrast 表：gene、group1、group2、avg_log2FC、p_val、p_val_adj、pct.1、pct.2。
 implementations:
-- id: scp-detest
-  title: SCP RunDEtest 封装
-  impl_tier: default
-  language: R
-  modality: scRNA-seq
-  source_paper: SCP
-  entrypoint: code/analysis.R:run_differential_expression
-  dependencies:
-  - Seurat
-  - SeuratObject
-  - Matrix
-  - BiocParallel
-  - rlang
-  verification: verification/scp-detest-session-isolation-20261112.json
 - id: deseq2-mrseq-de
   title: Bulk / PickSeq mrSEQ 原始计数 DESeq2 负二项差异表达检验
   impl_tier: variant
@@ -55,7 +41,7 @@ implementations:
   verification: verification/deseq2-mrseq-de.json
 - id: limma-bulk-de
   title: 原生 limma 经验贝叶斯 Bulk 差异表达分析
-  impl_tier: variant
+  impl_tier: default
   language: R
   modality: Bulk RNA-seq / Microarray
   source_paper: 2026-li-pdac-lmic
@@ -102,130 +88,34 @@ keywords:
 - eBayes
 - Bulk差异分析
 - 差异表达
-figure_relations:
-- figure: templates/marker-bubble-dotplot
-  compatibility: adaptable
-  reason: DE 选出的 marker 可整理成 group/feature/avg_expression/pct_expressed，复用气泡点图；模板不重算
-    DE。
-  prerequisites:
-  - avg_expression 与 pct_expressed 由表达矩阵按组计算，不能用 avg_log2FC 代替。
-  - group/feature 顺序由课题给出；target_group 只用于排序。
-  adaptation: 导出 render-dotplot-long.csv（group, feature, avg_expression, pct_expressed,
-    target_group）。
-  evidence:
-  - methods/differential-expression.md#输出
-  - methods/scp-de-enrichment-dynamic.md#知识关联检查
-  - methods/scp-de-enrichment-dynamic.md#输出
-  - templates/marker-bubble-dotplot/spec.json
-  - templates/marker-bubble-dotplot/verify/verify.json
-  verification:
-    state: not_run
-    scope: 2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
-    evidence: []
-- figure: templates/scp-de-volcano
-  compatibility: adaptable
-  reason: DE 表可整理成 render-de-results，火山图模板消费该表；模板不重跑检验。
-  prerequisites:
-  - group1 单一；pct_1/pct_2 为 0–1；p_val_adj >0；gene 组内唯一。
-  - 模板不重跑 DE 或 p 值校正；阈值由 style 显式给出。
-  adaptation: 从 AllMarkers 表导出 gene、avg_log2FC、p_val_adj 等字段到 render-de-results。
-  evidence:
-  - methods/differential-expression.md#输出
-  - methods/scp-de-enrichment-dynamic.md#知识关联检查
-  - methods/scp-de-enrichment-dynamic.md#输出
-  - templates/scp-de-volcano/spec.json
-  - templates/scp-de-volcano/verify/verify.json
-  verification:
-    state: not_run
-    scope: 2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
-    evidence: []
-- figure: templates/pathway-zscore-heatmap
-  compatibility: adaptable
-  reason: 差异基因（如趋化因子、MHC-I/II）在各亚群的 Z-score 标准化表达可与 DE 显著圆圈标记联合绘制为 variant 分组热图；模板不重算
-    DE。
-  prerequisites:
-  - Z-score 为跨亚群行标准化均值；DE 圆圈标记须显式注明筛选阈值与对比口径。
-  adaptation: 导出 pathway_zscore_heatmap.csv（cluster, feature, block, zscore, is_deg）。
-  evidence:
-  - methods/differential-expression.md#输出
-  - templates/pathway-zscore-heatmap/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/group-bar-jitter-sig
-  compatibility: adaptable
-  reason: 候选差异标志基因在多组样本间的对数表达分布可绘制为多基因分面均值±SEM 柱状图 + 个体抖动散点 + 红色显著性星号横线。
-  prerequisites:
-  - 输入为样本级归一化对数表达长表（gene, sample_id, group, log2_expr）。
-  adaptation: 导出 gene_group_expression_long.csv。
-  evidence:
-  - methods/differential-expression.md#输出
-  - templates/group-bar-jitter-sig/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/monochrome-deseq-volcano
-  compatibility: adaptable
-  reason: DESeq2 差异表达结果表可切换为 Cancer Discovery 极简棕褐单色显著点（#9E623E）+ 浅灰背景 + 斜体 Top 基因标注火山图。
-  prerequisites:
-  - log2FoldChange 与 padj 由上游 DESeq2/limma 给定，模板不重跑差异检验。
-  adaptation: 导出 deseq2_volcano_results.csv（gene_symbol, log2FoldChange, padj）。
-  evidence:
-  - methods/differential-expression.md#输出
-  - templates/monochrome-deseq-volcano/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/multicluster-deg-manhattan
-  compatibility: adaptable
-  reason: 多细胞亚群 FindAllMarkers 差异表达结果可绘制为默认（default）多亚群曼哈顿散点图并高亮各亚群 Top N 标志基因；模板不执行差异检验。
-  prerequisites:
-  - 所有亚群使用统一的 log2FC 阈值与校正口径。
-  adaptation: 导出 multicluster_deg.csv（cluster, gene, avg_log2FC, p_val_adj）。
-  evidence:
-  - methods/differential-expression.md#输出
-  - templates/multicluster-deg-manhattan/spec.json
-  verification:
-    state: not_run
-    scope: '2026-11-23 核对契约并通过 Paper #4 真实滑膜 DEG 表 verify-template 验证。'
-    evidence:
-    - templates/multicluster-deg-manhattan/verify/figure.png
+figure_relations: []
 next_steps:
 - direction: 方向 1：功能富集分析（ORA / GSEA 通路定位）
   when: 已获得显著上/下调差异基因或完整 log2FC 排序列表，需要解析富集通路时
   analysis_templates:
   - methods/gene-set-enrichment
-  - recipes/figureya-60gsea-clusterprofilerv2
-  - recipes/figureya-52goplot
   intermediate_interface: pathway-score-table
   viz_templates:
-  - templates/marker-bubble-dotplot
-  - templates/pathway-zscore-heatmap
+  - templates/seurat-faceted-multibox-dotplot
+  - templates/roe-centered-colorbar-heatmap
 - direction: 方向 2：火山图、气泡图与分组表达热图渲染
   when: 需要直接展示差异检验显著性、效应量及目标基因在各亚群的表达分布时
   analysis_templates:
-  - recipes/figureya-59volcanov2
+  - templates/libra-deltapct-volcano
   intermediate_interface: deg-result-table
   viz_templates:
-  - templates/scp-de-volcano
-  - templates/bulk-de-volcano
-  - templates/marker-bubble-dotplot
+  - templates/libra-deltapct-volcano
+  - templates/seurat-faceted-multibox-dotplot
 - direction: 方向 3：多集合交集筛选与生存/机器学习预后建模
   when: 将 DEG 与 WGCNA 模块或单细胞靶基因取交集，进入生存分析或 LASSO/SVM/RF 特征筛选时
   analysis_templates:
   - methods/set-intersection-and-group-stats
   - methods/survival-prognosis-analysis
-  - recipes/figureya-112venn
-  - recipes/figureya-31lasso-update
-  - recipes/figureya-293plus-binaryclassificationml
+  - methods/binary-ml-benchmark
   intermediate_interface: candidate-biomarker-list
   viz_templates:
-  - templates/set-venn
-  - templates/set-upset
-  - templates/km-survival-curve
+  - templates/irgsea-activated-upset
+  - templates/km-paired-topbox-survminer
 - direction: 方向 4：差异基因关联免疫微环境浸润或细胞通讯信号轴
   when: 进一步评估核心差异基因与 Bulk 免疫细胞浸润或单细胞配受体互作网络的关联时
   analysis_templates:
@@ -268,30 +158,13 @@ render_bridges:
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/gene-set-enrichment|基因集富集分析]]（ready）
 - 代码模板：[methods/differential-expression/code/analysis.R](/files/wiki/methods/differential-expression/code/analysis.R) · [methods/differential-expression/code/de_native.R](/files/wiki/methods/differential-expression/code/de_native.R) · [methods/differential-expression/code/deseq2_mrseq_de.R](/files/wiki/methods/differential-expression/code/deseq2_mrseq_de.R) · [methods/differential-expression/code/libra_singlecell_donor_boundary.R](/files/wiki/methods/differential-expression/code/libra_singlecell_donor_boundary.R) · [methods/differential-expression/code/limma_bulk_de.R](/files/wiki/methods/differential-expression/code/limma_bulk_de.R) · [methods/differential-expression/code/scdist_perturbation_distance.R](/files/wiki/methods/differential-expression/code/scdist_perturbation_distance.R)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：功能富集分析（ORA / GSEA 通路定位）**（触发条件：已获得显著上/下调差异基因或完整 log2FC 排序列表，需要解析富集通路时；中间表：pathway-score-table；分析模版：methods/gene-set-enrichment、recipes/figureya-60gsea-clusterprofilerv2、recipes/figureya-52goplot；可视化模版：templates/marker-bubble-dotplot、templates/pathway-zscore-heatmap）
-  - **方向 2：火山图、气泡图与分组表达热图渲染**（触发条件：需要直接展示差异检验显著性、效应量及目标基因在各亚群的表达分布时；中间表：deg-result-table；分析模版：recipes/figureya-59volcanov2；可视化模版：templates/scp-de-volcano、templates/bulk-de-volcano、templates/marker-bubble-dotplot）
-  - **方向 3：多集合交集筛选与生存/机器学习预后建模**（触发条件：将 DEG 与 WGCNA 模块或单细胞靶基因取交集，进入生存分析或 LASSO/SVM/RF 特征筛选时；中间表：candidate-biomarker-list；分析模版：methods/set-intersection-and-group-stats、methods/survival-prognosis-analysis、recipes/figureya-112venn、recipes/figureya-31lasso-update、recipes/figureya-293plus-binaryclassificationml；可视化模版：templates/set-venn、templates/set-upset、templates/km-survival-curve）
+  - **方向 1：功能富集分析（ORA / GSEA 通路定位）**（触发条件：已获得显著上/下调差异基因或完整 log2FC 排序列表，需要解析富集通路时；中间表：pathway-score-table；分析模版：methods/gene-set-enrichment；可视化模版：templates/seurat-faceted-multibox-dotplot、templates/roe-centered-colorbar-heatmap）
+  - **方向 2：火山图、气泡图与分组表达热图渲染**（触发条件：需要直接展示差异检验显著性、效应量及目标基因在各亚群的表达分布时；中间表：deg-result-table；分析模版：templates/libra-deltapct-volcano；可视化模版：templates/libra-deltapct-volcano、templates/seurat-faceted-multibox-dotplot）
+  - **方向 3：多集合交集筛选与生存/机器学习预后建模**（触发条件：将 DEG 与 WGCNA 模块或单细胞靶基因取交集，进入生存分析或 LASSO/SVM/RF 特征筛选时；中间表：candidate-biomarker-list；分析模版：methods/set-intersection-and-group-stats、methods/survival-prognosis-analysis、methods/binary-ml-benchmark；可视化模版：templates/irgsea-activated-upset、templates/km-paired-topbox-survminer）
   - **方向 4：差异基因关联免疫微环境浸润或细胞通讯信号轴**（触发条件：进一步评估核心差异基因与 Bulk 免疫细胞浸润或单细胞配受体互作网络的关联时；中间表：pathway-score-table；分析模版：methods/immune-infiltration-tme、methods/cell-cell-communication；可视化模版：templates/cellchat-circos-multi）
 
 - 方法配图关系（语义审查）：
-  - [[templates/marker-bubble-dotplot|细胞类型 × 基因气泡点图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
-    - 依据：DE 选出的 marker 可整理成 group/feature/avg_expression/pct_expressed，复用气泡点图；模板不重算 DE。；前提：avg_expression 与 pct_expressed 由表达矩阵按组计算，不能用 avg_log2FC 代替。；group/feature 顺序由课题给出；target_group 只用于排序。；适配：导出 render-dotplot-long.csv（group, feature, avg_expression, pct_expressed, target_group）。
-    - 关系证据：methods/differential-expression.md#输出；methods/scp-de-enrichment-dynamic.md#知识关联检查；methods/scp-de-enrichment-dynamic.md#输出；templates/marker-bubble-dotplot/spec.json；templates/marker-bubble-dotplot/verify/verify.json；运行证据：无
-  - [[templates/scp-de-volcano|差异表达火山图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
-    - 依据：DE 表可整理成 render-de-results，火山图模板消费该表；模板不重跑检验。；前提：group1 单一；pct_1/pct_2 为 0–1；p_val_adj >0；gene 组内唯一。；模板不重跑 DE 或 p 值校正；阈值由 style 显式给出。；适配：从 AllMarkers 表导出 gene、avg_log2FC、p_val_adj 等字段到 render-de-results。
-    - 关系证据：methods/differential-expression.md#输出；methods/scp-de-enrichment-dynamic.md#知识关联检查；methods/scp-de-enrichment-dynamic.md#输出；templates/scp-de-volcano/spec.json；templates/scp-de-volcano/verify/verify.json；运行证据：无
-  - [[templates/pathway-zscore-heatmap|功能基因与通路Zscore热图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：差异基因（如趋化因子、MHC-I/II）在各亚群的 Z-score 标准化表达可与 DE 显著圆圈标记联合绘制为 variant 分组热图；模板不重算 DE。；前提：Z-score 为跨亚群行标准化均值；DE 圆圈标记须显式注明筛选阈值与对比口径。；适配：导出 pathway_zscore_heatmap.csv（cluster, feature, block, zscore, is_deg）。
-    - 关系证据：methods/differential-expression.md#输出；templates/pathway-zscore-heatmap/spec.json；运行证据：无
-  - [[templates/group-bar-jitter-sig|多基因分面均值柱状抖动散点显著性图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：候选差异标志基因在多组样本间的对数表达分布可绘制为多基因分面均值±SEM 柱状图 + 个体抖动散点 + 红色显著性星号横线。；前提：输入为样本级归一化对数表达长表（gene, sample_id, group, log2_expr）。；适配：导出 gene_group_expression_long.csv。
-    - 关系证据：methods/differential-expression.md#输出；templates/group-bar-jitter-sig/spec.json；运行证据：无
-  - [[templates/monochrome-deseq-volcano|极简棕褐单色差异表达火山图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：DESeq2 差异表达结果表可切换为 Cancer Discovery 极简棕褐单色显著点（#9E623E）+ 浅灰背景 + 斜体 Top 基因标注火山图。；前提：log2FoldChange 与 padj 由上游 DESeq2/limma 给定，模板不重跑差异检验。；适配：导出 deseq2_volcano_results.csv（gene_symbol, log2FoldChange, padj）。
-    - 关系证据：methods/differential-expression.md#输出；templates/monochrome-deseq-volcano/spec.json；运行证据：无
-  - [[templates/multicluster-deg-manhattan|多亚群差异基因曼哈顿散点图（jjVolcano风格）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实滑膜 DEG 表 verify-template 验证。
-    - 依据：多细胞亚群 FindAllMarkers 差异表达结果可绘制为默认（default）多亚群曼哈顿散点图并高亮各亚群 Top N 标志基因；模板不执行差异检验。；前提：所有亚群使用统一的 log2FC 阈值与校正口径。；适配：导出 multicluster_deg.csv（cluster, gene, avg_log2FC, p_val_adj）。
-    - 关系证据：methods/differential-expression.md#输出；templates/multicluster-deg-manhattan/spec.json；运行证据：templates/multicluster-deg-manhattan/verify/figure.png
+  - 暂无已记录关系；接口或标签相同不代表语义已核实。
 <!-- facts:end -->
 
 ## 用途
@@ -308,7 +181,7 @@ SCP `RunDEtest` 默认调用 Seurat `FindMarkers` 的 Wilcoxon 分支，并按�
 
 | 策略 / 实现 | 原始来源 | 输入与目标 | 本库状态 |
 |---|---|---|---|
-| SCP `RunDEtest`：Seurat `FindMarkers` + p 校正 | [[methods/scp-de-enrichment-dynamic]]；`SCP-local/R/SCP-analysis.R` | 标准化 Seurat、分组列；gene×contrast 表 | 已封装并 verified（Ductal vs Endocrine） |
+| SCP `RunDEtest`：Seurat `FindMarkers` + p 校正 | ；`SCP-local/R/SCP-analysis.R` | 标准化 Seurat、分组列；gene×contrast 表 | 已封装并 verified（Ductal vs Endocrine） |
 | conserved/disturbed marker 等分支 | 同上 | 多分组/配对设计 | 未实现、未运行 |
 | 青光眼课题 | `source/` 中未发现独立 DE 脚本；旧 SCP 技术页只归档 SCP 实现 | — | 不声称有独立课题实现 |
 ## 适用
@@ -339,7 +212,7 @@ SCP `RunDEtest` 默认调用 Seurat `FindMarkers` 的 Wilcoxon 分支，并按�
 
 本目录是所选分支的最小调用闭包：复制 `code/`（以及 `runtime.json` 列出的资源）即可在课题环境运行，不再需要完整 `SCP-local`。`bundle` 参数仅为兼容旧调用而接受，函数不会读取；必要/可选依赖、复制清单和独立性证据见 `runtime.json` 与 `verification/*-portability.json`。
 
-入口 `methods/differential-expression/code/analysis.R:run_differential_expression(srt, bundle = NULL, parameters)`，封装 SCP `RunDEtest`，统计逻辑未改。2026-10-23 在 `pancreas_sub` 全数据、`Ductal` vs `Endocrine`、wilcox 上实际调用；`AllMarkers_wilcox` 表与保留的完整 bundle 参考一致（异目录复制、新进程、`BiocParallel::SerialParam()`）。scope 仅软件调用，不代表这些基因在真实研究中显著或可重复。
+入口 `methods/differential-expression/code/analysis.R:run_differential_expression(srt, bundle = NULL, parameters)`，封装 SCP `RunDEtest`，统计逻辑未改。2026-10-23 在 `pancreas_sub` 全数据、`Ductal` vs `Endocrine`、wilcox 上实际调用；`AllMarkers_wilcox` 表与保留的完整 bundle 参考一致（异目录复制、新进程、`BiocParallel::SerialParam`）。scope 仅软件调用，不代表这些基因在真实研究中显著或可重复。
 
 输出对象是 Seurat；DE 表在 `result$result@tools$DEtest_custom$AllMarkers_wilcox`，不是直接 CSV。页面不把对象存在当成科学结论。
 
@@ -354,7 +227,7 @@ SCP `RunDEtest` 默认调用 Seurat `FindMarkers` 的 Wilcoxon 分支，并按�
 
 ### scop 候选来源（未运行）
 
-另有 [[methods/scop-analysis-guide|scop 0.9.2 候选来源]]：`RunDEtest`、`FindMarkers`、`FindAllMarkers`。scop 的 Seurat 和 SummarizedExperiment 方法、细胞级检验和样本级伪批量检验要分开；sample_col/condition_col/design/contrast 不能靠猜测补齐。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
+另有 ：`RunDEtest`、`FindMarkers`、`FindAllMarkers`。scop 的 Seurat 和 SummarizedExperiment 方法、细胞级检验和样本级伪批量检验要分开；sample_col/condition_col/design/contrast 不能靠猜测补齐。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
 
 ## 使用记录
 
@@ -369,9 +242,9 @@ limma 与 Seurat FindMarkers/FindAllMarkers 的新增来源；保留样本/细�
 
 ## 2026-11-12 会话隔离修复
 
-当前公开入口每次调用启动同一 R 安装的新 Rscript 进程，使用调用方 `.libPaths()` 后才反序列化输入；原生 `de_native.R` 的计算字节未改。成功返回原结构，错误保留子进程日志并向调用方抛出异常，临时输入、结果与日志在返回/失败时清理。`diagnostics` 中的 search/options 恢复标识比较父进程真实状态，worker 的原标识另存，不把 worker 的命名空间初始化称为父会话污染。
+当前公开入口每次调用启动同一 R 安装的新 Rscript 进程，使用调用方 `.libPaths` 后才反序列化输入；原生 `de_native.R` 的计算字节未改。成功返回原结构，错误保留子进程日志并向调用方抛出异常，临时输入、结果与日志在返回/失败时清理。`diagnostics` 中的 search/options 恢复标识比较父进程真实状态，worker 的原标识另存，不把 worker 的命名空间初始化称为父会话污染。
 
-**跨进程参数契约**：worker 不继承父会话 `.GlobalEnv`、options、future 或 BiocParallel 的默认配置。输入与 `parameters` 必须能跨进程序列化；`mean.fxn` 等函数应自行闭合其依赖或使用明确的包命名空间，不能依赖只存在于父全局环境的自由变量、连接或外部指针。检验方式、assay/slot、`BPPARAM`、seed 等计算/并行配置通过 `parameters` 显式传入；当前验证用 `SerialParam()` 和 seed 11。不承诺复现父会话的隐式统计配置，也不把未测试的自定义闭包视作已支持。
+**跨进程参数契约**：worker 不继承父会话 `.GlobalEnv`、options、future 或 BiocParallel 的默认配置。输入与 `parameters` 必须能跨进程序列化；`mean.fxn` 等函数应自行闭合其依赖或使用明确的包命名空间，不能依赖只存在于父全局环境的自由变量、连接或外部指针。检验方式、assay/slot、`BPPARAM`、seed 等计算/并行配置通过 `parameters` 显式传入；当前验证用 `SerialParam` 和 seed 11。不承诺复现父会话的隐式统计配置，也不把未测试的自定义闭包视作已支持。
 
 公开 pancreas 的同一 Wilcoxon 用例完成两次实际调用，完整结果彼此相同；与修复前实现的 `DEtest_custom` tools 内容精确一致。父进程全部 options（包含新增项）、search、库路径、RNG 和原输入不变；缺失分组的子进程错误正确传播，临时目录清理通过。测试从含空格的另一个工作目录调用隔离副本；新收据仅绑定该闭包和该检验用例，不覆盖 limma、edgeR、DESeq2、pseudobulk 或真实课题推断。
 

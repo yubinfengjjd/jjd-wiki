@@ -3,16 +3,8 @@ type: scenario
 id: correlation
 title: 相关性分析
 picks:
-- id: recipes/figureya-92immune-gene-update
+- id: templates/grouped-spearman-lm-scatter
   note: 基因 × 免疫浸润相关点图与散点
-- id: recipes/figureya-228linkcor
-  note: 相关热图 + 连线蝴蝶图
-- id: recipes/figureya-76corrgram
-  note: 多变量相关矩阵散点热图
-- id: recipes/figureya-37correlationv2-update
-  note: 圆形布局基因相关连线
-- id: recipes/figureya-143survcor-update
-  note: 相关散点叠加最佳截断四象限（重）
 - id: templates/pred-density-scatter
   note: 密度散点与边缘分布（L2）
 tags:
@@ -41,10 +33,9 @@ steps:
   - 确认观测单位相互独立（严禁将同一供体的重复细胞/技术重复直接拼入相关性计算虚增自由度），多对比较须执行 FDR/BH 校正
   templates:
   - methods/set-intersection-and-group-stats
-  - templates/fy-corrgram
-  - templates/fy-twovarcor
+  - templates/roe-centered-colorbar-heatmap
+  - templates/grouped-spearman-lm-scatter
   - templates/pred-density-scatter
-  - templates/marginal-hist-scatter
   next_steps:
   - immune-pathway-correlation
   - coexpression-network-build
@@ -63,10 +54,7 @@ steps:
   - 相关性仅提示伴随关系，结论中不得直接表述为因果调控
   templates:
   - methods/immune-infiltration-tme
-  - templates/fy-immune-gene
-  - templates/clustered-corr-boxes
-  - templates/complexheatmap-split-corr
-  - templates/mosaic-marginal-corr-grid
+  - templates/grouped-spearman-lm-scatter
   next_steps: []
 - id: coexpression-network-build
   step: 3
@@ -83,12 +71,10 @@ steps:
   - 跨队列合并建网前必须核验批次效应，防止将平台差异伪装为高相关共表达模块
   templates:
   - methods/coexpression-ppi-network
-  - templates/fy-linkcor
-  - templates/coexpr-hub-radial-network
+  - templates/grouped-spearman-lm-scatter
   - templates/coexpr-sphere-network
   next_steps: []
 ---
-
 # 相关性分析
 
 ## 什么时候用
@@ -104,8 +90,8 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[recipes/figureya-37correlationv2-update|圆形布局基因相关连线图]] | L1 | ready · 运行 pass | 圆形布局基因相关连线 |
-| [[templates/pred-density-scatter|密度散点与边缘分布]] | L2 | ready · 可用 | 密度散点与边缘分布（L2） |
+| [[templates/grouped-spearman-lm-scatter|分组Spearman回归散点图]] | L2 | ready | 基因 × 免疫浸润相关点图与散点 |
+| [[templates/pred-density-scatter|密度散点与边缘分布]] | L2 | ready | 密度散点与边缘分布（L2） |
 <!-- facts:end -->
 
 ## 注意

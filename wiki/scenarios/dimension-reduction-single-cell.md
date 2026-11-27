@@ -5,20 +5,8 @@ title: 降维与单细胞
 picks:
 - id: templates/scrna-celltype-umap
   note: 细胞类型 UMAP（L2）
-- id: templates/marker-bubble-dotplot
+- id: templates/seurat-faceted-multibox-dotplot
   note: 细胞类型 × 基因气泡点图（L2）
-- id: methods/scp-standard-workflow
-  note: 单细胞标准预处理、降维与聚类
-- id: figureya:FigureYa244PCAPlot
-  note: bulk PCA 图（L0）
-- id: figureya:FigureYa229PCOA
-  note: PCoA 图（L0）
-- id: figureya:FigureYa254scViolin
-  note: 单细胞小提琴（L0）
-- id: figureya:FigureYa267scCellChat
-  note: CellChat 细胞通讯（L0）
-- id: figureya:FigureYa178receptorLigand
-  note: 受体—配体图（L0）
 tags:
 - single-cell
 keywords:
@@ -49,9 +37,6 @@ steps:
   - methods/doublet-detection
   - methods/batch-integration
   - methods/dimensionality-reduction
-  - templates/pca-scree-loadings-panel
-  - templates/group-hull-pca
-  - templates/fy-pca
   next_steps:
   - clustering-annotation
 - id: clustering-annotation
@@ -70,9 +55,8 @@ steps:
   - methods/cell-clustering
   - methods/cell-type-annotation
   - templates/scrna-celltype-umap
-  - templates/marker-bubble-dotplot
+  - templates/seurat-faceted-multibox-dotplot
   - templates/scrna-feature-umap-grid
-  - templates/nebulosa-kde-umap
   next_steps:
   - downstream-trajectory
   - downstream-communication
@@ -92,9 +76,8 @@ steps:
   templates:
   - methods/trajectory-inference
   - methods/dynamic-feature-analysis
-  - templates/diffusion-trajectory-overlay
-  - templates/pseudotime-branch-curves
-  - templates/scp-feature-heatmap
+  - templates/monocle2-ddrtree-pseudotime-ridges
+  - templates/dual-scale-pathway-comp-heatmap
   next_steps: []
 - id: downstream-communication
   step: 4
@@ -110,12 +93,9 @@ steps:
   - 单细胞配受体通讯缺乏物理空间邻近约束，对极低细胞数亚群（如 <10–20 个细胞）应过滤或降级解读，优先结合空转共定位印证
   templates:
   - methods/cell-cell-communication
-  - templates/lr-bubble-matrix
-  - templates/cellchat-signaling-ring
-  - templates/cellchat-count-heatmap
+  - templates/cellchat-zero-collision-circle
   next_steps: []
 ---
-
 # 降维与单细胞
 
 ## 什么时候用
@@ -130,10 +110,8 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]] | L2 | ready · 可用 | 细胞类型 UMAP（L2） |
-| [[templates/marker-bubble-dotplot|细胞类型 × 基因气泡点图]] | L2 | ready · 可用 | 细胞类型 × 基因气泡点图（L2） |
-| [[methods/scp-standard-workflow|单细胞标准预处理、降维与聚类]] | note | ready | 单细胞标准预处理、降维与聚类 |
-| `figureya:FigureYa229PCOA` | L0 | catalog | PCoA 图（L0） |
+| [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]] | L2 | ready | 细胞类型 UMAP（L2） |
+| [[templates/seurat-faceted-multibox-dotplot|分面独立多框标志基因气泡点图（Seurat风格+谱系色条）]] | L2 | ready | 细胞类型 × 基因气泡点图（L2） |
 <!-- facts:end -->
 
 ## 注意

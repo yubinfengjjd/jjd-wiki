@@ -85,7 +85,7 @@ next_steps:
   - methods/reference-mapping
   intermediate_interface: scrna-annotated-cells
   viz_templates:
-  - templates/marker-bubble-dotplot
+  - templates/seurat-faceted-multibox-dotplot
   - templates/scrna-feature-umap-grid
 - direction: 方向 2：比较不同样本/条件下的 cluster 组成比例
   when: 评估各聚类簇在不同实验组或样本间的分布占比及组织偏好时
@@ -94,7 +94,6 @@ next_steps:
   intermediate_interface: cell-proportion-stats
   viz_templates:
   - templates/cell-prop-flow-bar
-  - templates/scp-count-bar
 - direction: 方向 3：聚类簇间差异表达与功能富集初探
   when: 计算各 cluster 相对于其他细胞的差异基因以辅助人工判读亚群功能时
   analysis_templates:
@@ -102,8 +101,8 @@ next_steps:
   - methods/gene-set-enrichment
   intermediate_interface: deg-result-table
   viz_templates:
-  - templates/scp-de-volcano
-  - templates/scp-group-heatmap
+  - templates/libra-deltapct-volcano
+  - templates/dual-scale-pathway-comp-heatmap
 ---
 # 单细胞聚类分析
 
@@ -119,9 +118,9 @@ next_steps:
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/cell-clustering/code/clustering.R](/files/wiki/methods/cell-clustering/code/clustering.R)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：cluster 标记基因检查与细胞类型注释**（触发条件：完成多分辨率聚类敏感性核查后，利用 FindAllMarkers 或参考图谱赋予生物学细胞身份时；中间表：scrna-annotated-cells；分析模版：methods/cell-type-annotation、methods/reference-mapping；可视化模版：templates/marker-bubble-dotplot、templates/scrna-feature-umap-grid）
-  - **方向 2：比较不同样本/条件下的 cluster 组成比例**（触发条件：评估各聚类簇在不同实验组或样本间的分布占比及组织偏好时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition；可视化模版：templates/cell-prop-flow-bar、templates/scp-count-bar）
-  - **方向 3：聚类簇间差异表达与功能富集初探**（触发条件：计算各 cluster 相对于其他细胞的差异基因以辅助人工判读亚群功能时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment；可视化模版：templates/scp-de-volcano、templates/scp-group-heatmap）
+  - **方向 1：cluster 标记基因检查与细胞类型注释**（触发条件：完成多分辨率聚类敏感性核查后，利用 FindAllMarkers 或参考图谱赋予生物学细胞身份时；中间表：scrna-annotated-cells；分析模版：methods/cell-type-annotation、methods/reference-mapping；可视化模版：templates/seurat-faceted-multibox-dotplot、templates/scrna-feature-umap-grid）
+  - **方向 2：比较不同样本/条件下的 cluster 组成比例**（触发条件：评估各聚类簇在不同实验组或样本间的分布占比及组织偏好时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition；可视化模版：templates/cell-prop-flow-bar）
+  - **方向 3：聚类簇间差异表达与功能富集初探**（触发条件：计算各 cluster 相对于其他细胞的差异基因以辅助人工判读亚群功能时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment；可视化模版：templates/libra-deltapct-volcano、templates/dual-scale-pathway-comp-heatmap）
 
 - 方法配图关系（语义审查）：
   - [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
@@ -146,7 +145,7 @@ Seurat 先 `FindNeighbors` 构建 SNN 图，再用 Louvain/Leiden 等算法划�
 
 | 策略 / 实现 | 原始来源 | 输入与目标 | 本库状态 |
 |---|---|---|---|
-| 显式 Seurat `FindNeighbors` + `FindClusters`（SCP Standard_SCP 分支） | [[methods/scp-standard-workflow]]；`SCP-local/R/SCP-workflow.R` | 已有 PCA/UMAP、dims/resolution；cluster 标签 | 已提炼并 verified（200 细胞/PCA 1:20） |
+| 显式 Seurat `FindNeighbors` + `FindClusters`（SCP Standard_SCP 分支） | ；`SCP-local/R/SCP-workflow.R` | 已有 PCA/UMAP、dims/resolution；cluster 标签 | 已提炼并 verified（200 细胞/PCA 1:20） |
 | 青光眼 `preprocess.R` 的 FindClusters/clustree | [[methods/scrna-preprocess-doublet-qc-harmony]]；`source/preprocess.R` | Seurat 流程、多分辨率 | 原脚本未函数化；未在本库验证 |
 | Louvain/Leiden/SLM | Seurat 分支 | 图聚类算法 | 仅验证默认 Louvain 分支；其他未运行 |
 ## 适用
@@ -190,7 +189,7 @@ data.frame，一行一个细胞：`cell_id`、`cluster`、`reduction`、`resolut
 
 ### scop 候选来源（未运行）
 
-另有 [[methods/scop-analysis-guide|scop 0.9.2 候选来源]]：`FindNeighbors`、`FindClusters`、`RunCHOIR`。聚类标签不是细胞类型；图构建、分辨率与显著性聚类路径分别核对。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
+另有 ：`FindNeighbors`、`FindClusters`、`RunCHOIR`。聚类标签不是细胞类型；图构建、分辨率与显著性聚类路径分别核对。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
 
 ## 使用记录
 

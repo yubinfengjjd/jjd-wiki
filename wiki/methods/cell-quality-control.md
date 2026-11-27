@@ -24,22 +24,9 @@ data_contract:
   input: Seurat RNA assay 的原始 counts（基因×细胞）；每个细胞一列，每个基因一行。
   output: 每细胞一行的 QC 结果：nCount_RNA、nFeature_RNA、percent.mito、percent.ribo、CellQC=Pass/Fail。
 implementations:
-- id: scp-runcellqc
-  title: SCP RunCellQC 封装
-  language: R
-  entrypoint: code/analysis.R:run_cell_quality_control
-  dependencies:
-  - Seurat
-  - SeuratObject
-  - Matrix
-  - rlang
-  verification: verification/scp-runcellqc-standalone.json
-  modality: scRNA-seq
-  source_paper: SCP
-  impl_tier: default
 - id: rogue-cluster-purity
   title: 原生 ROGUE 单细胞亚群转录组纯度评估
-  impl_tier: variant
+  impl_tier: default
   language: R
   modality: scRNA-seq
   source_paper: 2026-li-pdac-lmic
@@ -97,31 +84,13 @@ figure_relations:
     state: not_run
     scope: 2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     evidence: []
-- figure: templates/pathway-stat-violin
-  compatibility: adaptable
-  reason: QC 指标按样本或细胞类型分组的分布可用分组小提琴展示；模板不重算阈值。
-  prerequisites:
-  - 每个值有明确的采样单位（细胞或样本）；细胞级分布不能当样本级推断。
-  - p/mean/SD 若展示，必须由分析阶段预计算并说明来源。
-  adaptation: 导出 render-grouped-values.csv 和可选的 render-group-summaries.csv。
-  evidence:
-  - methods/cell-quality-control.md#输出
-  - methods/scp-cellqc-doublet.md#知识关联检查
-  - methods/scp-cellqc-doublet.md#输出
-  - templates/pathway-stat-violin/spec.json
-  - templates/pathway-stat-violin/verify/verify.json
-  verification:
-    state: not_run
-    scope: 2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
-    evidence: []
 next_steps:
 - direction: 方向 1：双细胞检测与样本级过滤
   when: 多样本高上样量（>5,000 细胞/样本）需排除异型双细胞干扰时
   analysis_templates:
   - methods/doublet-detection
   intermediate_interface: scrna-annotated-cells
-  viz_templates:
-  - templates/scp-count-bar
+  viz_templates: []
 - direction: 方向 2：多样本去批次整合（Harmony / Seurat Anchor）
   when: 存在多供体、多批次或跨研究合并的技术混杂效应时
   analysis_templates:
@@ -144,7 +113,7 @@ next_steps:
   intermediate_interface: cell-proportion-stats
   viz_templates:
   - templates/cell-prop-flow-bar
-  - templates/pathway-stat-violin
+  - templates/borderless-violin-pointrange
 data_domains:
 - single-cell
 ---
@@ -162,10 +131,10 @@ data_domains:
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/cell-quality-control/code/analysis.R](/files/wiki/methods/cell-quality-control/code/analysis.R) · [methods/cell-quality-control/code/cellqc_native.R](/files/wiki/methods/cell-quality-control/code/cellqc_native.R) · [methods/cell-quality-control/code/rogue_cluster_purity.R](/files/wiki/methods/cell-quality-control/code/rogue_cluster_purity.R)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：双细胞检测与样本级过滤**（触发条件：多样本高上样量（>5,000 细胞/样本）需排除异型双细胞干扰时；中间表：scrna-annotated-cells；分析模版：methods/doublet-detection；可视化模版：templates/scp-count-bar）
+  - **方向 1：双细胞检测与样本级过滤**（触发条件：多样本高上样量（>5,000 细胞/样本）需排除异型双细胞干扰时；中间表：scrna-annotated-cells；分析模版：methods/doublet-detection；可视化模版：无）
   - **方向 2：多样本去批次整合（Harmony / Seurat Anchor）**（触发条件：存在多供体、多批次或跨研究合并的技术混杂效应时；中间表：scrna-annotated-cells；分析模版：methods/batch-integration；可视化模版：templates/scrna-celltype-umap）
   - **方向 3：标准化、PCA 与 UMAP 降维聚类**（触发条件：单批次或去批次后，准备计算低维嵌入与细胞分群时；中间表：scrna-annotated-cells；分析模版：methods/dimensionality-reduction、methods/cell-clustering；可视化模版：templates/scrna-celltype-umap）
-  - **方向 4：样本级 QC 通过率与保留细胞组成核查**（触发条件：过滤后需对比各样本 QC Pass/Fail 比例与保留细胞数是否失衡时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition；可视化模版：templates/cell-prop-flow-bar、templates/pathway-stat-violin）
+  - **方向 4：样本级 QC 通过率与保留细胞组成核查**（触发条件：过滤后需对比各样本 QC Pass/Fail 比例与保留细胞数是否失衡时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition；可视化模版：templates/cell-prop-flow-bar、templates/borderless-violin-pointrange）
 
 - 方法配图关系（语义审查）：
   - [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
@@ -174,9 +143,6 @@ data_domains:
   - [[templates/cell-prop-flow-bar|细胞比例堆叠流带图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     - 依据：按样本/条件统计 QC Pass/Fail 比例，可复用比例堆叠与流带模板；模板不做统计检验。；前提：每个 group 的 celltype 比例归一化到 1；group 为样本或条件，celltype 为 CellQC。；组间比较只作描述，不能当样本级推断。；适配：导出 render-cell-proportions.csv（group, celltype, proportion）；比例只作描述。
     - 关系证据：methods/cell-quality-control.md#输出；methods/scp-cellqc-doublet.md#知识关联检查；methods/scp-cellqc-doublet.md#输出；templates/cell-prop-flow-bar/spec.json；templates/cell-prop-flow-bar/verify/verify.json；运行证据：无
-  - [[templates/pathway-stat-violin|分组小提琴图（含统计标注）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
-    - 依据：QC 指标按样本或细胞类型分组的分布可用分组小提琴展示；模板不重算阈值。；前提：每个值有明确的采样单位（细胞或样本）；细胞级分布不能当样本级推断。；p/mean/SD 若展示，必须由分析阶段预计算并说明来源。；适配：导出 render-grouped-values.csv 和可选的 render-group-summaries.csv。
-    - 关系证据：methods/cell-quality-control.md#输出；methods/scp-cellqc-doublet.md#知识关联检查；methods/scp-cellqc-doublet.md#输出；templates/pathway-stat-violin/spec.json；templates/pathway-stat-violin/verify/verify.json；运行证据：无
 <!-- facts:end -->
 
 ## 用途
@@ -193,7 +159,7 @@ data_domains:
 
 | 策略 / 实现 | 原始来源 | 输入与目标 | 本库状态 |
 |---|---|---|---|
-| SCP `RunCellQC`：UMI、基因数、线粒体/核糖体比例、可选双细胞/离群点 | [[methods/scp-cellqc-doublet]]；`SCP-local/R/SCP-cellqc.R` | 原始 counts，按样本；输出细胞级 QC 指标与 CellQC | UMI/基因数/线粒体阈值分支已封装并 verified；双细胞/离群点未运行 |
+| SCP `RunCellQC`：UMI、基因数、线粒体/核糖体比例、可选双细胞/离群点 | ；`SCP-local/R/SCP-cellqc.R` | 原始 counts，按样本；输出细胞级 QC 指标与 CellQC | UMI/基因数/线粒体阈值分支已封装并 verified；双细胞/离群点未运行 |
 | 青光眼 `preprocess.R`：Seurat 指标 + MAD 3× 离群点 | [[methods/scrna-preprocess-doublet-qc-harmony]]；`source/preprocess.R` | 原始 counts，按样本；MAD 阈值 | 原脚本未函数化，未在本库验证；阈值是课题设定 |
 ## 适用
 
@@ -238,7 +204,7 @@ Seurat 对象（`RNA` assay 的 `counts`），或能转为同样基因×细胞�
 
 ### scop 候选来源（未运行）
 
-另有 [[methods/scop-analysis-guide|scop 0.9.2 候选来源]]：`RunCellQC`、`RunATACQC`、`RunSpotQC`、`RunSpotSweeper`。RNA 细胞、ATAC 细胞与空间 spot 的 QC 指标和阈值分开；不能沿用旧 RNA 阈值覆盖其他平台。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
+另有 ：`RunCellQC`、`RunATACQC`、`RunSpotQC`、`RunSpotSweeper`。RNA 细胞、ATAC 细胞与空间 spot 的 QC 指标和阈值分开；不能沿用旧 RNA 阈值覆盖其他平台。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
 
 ## 使用记录
 

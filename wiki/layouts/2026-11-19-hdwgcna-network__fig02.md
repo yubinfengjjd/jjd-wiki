@@ -2,7 +2,7 @@
 type: layout
 id: 2026-11-19-hdwgcna-network__fig02
 title: hdWGCNA 模块 GO 富集分面条图
-status: pending_template
+status: archived
 gallery_entry: 2026-11-19-hdwgcna-network/figures/fig02
 gallery_version: 1
 signedoff_version: 1
@@ -14,12 +14,14 @@ panels:
   B: bar
 chart_types:
 - bar
-templates: []
+templates:
+- coexpr-module-enrich-bars
 template_panels: {}
 favorite: false
 keywords:
 - hdWGCNA
 - enrichment-barplot
+archived_from: pending_template
 ---
 # hdWGCNA 模块 GO 富集分面条图
 

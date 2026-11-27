@@ -43,7 +43,7 @@ columns:
 
 - 产出方法：[[methods/drug-sensitivity-repositioning|药物敏感性预测、CMap 重定位与靶点关联分析]] · [[methods/molecular-subtyping-clustering|表达谱无监督聚类、分子分型与降维排序]] · [[methods/survival-prognosis-analysis|生存分析与临床预后建模]]
 - 读取方法：无
-- 使用的模板：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]] · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]] · [[templates/subgroup-hazard-forest|亚组分析森林图]]
+- 使用的模板：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]] · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]
 <!-- facts:end -->
 
 ## 含义

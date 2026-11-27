@@ -24,22 +24,9 @@ data_contract:
   input: 按样本的 Seurat 原始 counts；显式预期双细胞率；scDblFinder 或 DoubletFinder 分支及其预处理前提。
   output: 每细胞 doublet class/score（scDblFinder 公开用例已产生 77 singlet / 3 doublet）；其他分支未产生结果。
 implementations:
-- id: scp-rundoublet
-  title: SCP RunDoubletCalling 的 scDblFinder 分支
-  language: R
-  entrypoint: code/analysis.R:run_doublet_detection
-  dependencies:
-  - Seurat
-  - SeuratObject
-  - Matrix
-  - rlang
-  verification: verification/scp-rundoublet-standalone.json
-  modality: scRNA-seq
-  source_paper: SCP
-  impl_tier: default
 - id: scdblfinder-doublet
   title: 原生 scDblFinder 按样本双细胞打分与过滤
-  impl_tier: variant
+  impl_tier: default
   language: R
   modality: scRNA-seq
   source_paper: 2026-li-pdac-lmic
@@ -163,7 +150,7 @@ scDblFinder 通过模拟双细胞/表达距离并参考预期双细胞率判断�
 
 | 策略 / 实现 | 原始来源 | 输入与目标 | 本库状态 |
 |---|---|---|---|
-| SCP `RunDoubletCalling` 的 scDblFinder 分支 | [[methods/scp-cellqc-doublet]]；`SCP-local/R/SCP-cellqc.R` | 原始 counts、按样本、预期双细胞率；输出 class/score | 已封装；scDblFinder 缺失，`not_run` |
+| SCP `RunDoubletCalling` 的 scDblFinder 分支 | ；`SCP-local/R/SCP-cellqc.R` | 原始 counts、按样本、预期双细胞率；输出 class/score | 已封装；scDblFinder 缺失，`not_run` |
 | 青光眼 `preprocess.R` 的 DoubletFinder | [[methods/scrna-preprocess-doublet-qc-harmony]]；`source/preprocess.R` | 预处理对象、按样本；paramSweep 选 pK、modelHomotypic、7.5% 预期率 | 原脚本未函数化；DoubletFinder 缺失，未验证 |
 | SCP 的 Scrublet / DoubletDetection / scds 分支 | `SCP-local/R/SCP-cellqc.R` | 原始 counts；不同算法假设不同 | 已保留可选入口，依赖缺失，未运行；不能与 scDblFinder 互换 |
 
@@ -206,12 +193,12 @@ scDblFinder 通过模拟双细胞/表达距离并参考预期双细胞率判断�
 
 ## 知识关联检查
 
-2026-10-23 检查了 UMAP 分组图与细胞比例图模板。双细胞标签可作为 UMAP 着色或样本比例，模板不执行检测，关系为 adaptable；没有 direct。双细胞 score 的分布图本库暂无专用模板。来源页 [[methods/scp-cellqc-doublet]] 与 [[methods/scrna-preprocess-doublet-qc-harmony]] 提供 SCP 与 DoubletFinder 原始实现，双向链接已建立。
+2026-10-23 检查了 UMAP 分组图与细胞比例图模板。双细胞标签可作为 UMAP 着色或样本比例，模板不执行检测，关系为 adaptable；没有 direct。双细胞 score 的分布图本库暂无专用模板。来源页  与 [[methods/scrna-preprocess-doublet-qc-harmony]] 提供 SCP 与 DoubletFinder 原始实现，双向链接已建立。
 
 
 ### scop 候选来源（未运行）
 
-另有 [[methods/scop-analysis-guide|scop 0.9.2 候选来源]]：`RunDoubletDetection`、`RunDoubletCalling`、`RunscDblFinder`、`RunScrublet`、`Runscds`。按所选后端核对真实 counts、样本批次和预期双细胞率；不是同一后端的不同名称。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
+另有 ：`RunDoubletDetection`、`RunDoubletCalling`、`RunscDblFinder`、`RunScrublet`、`Runscds`。按所选后端核对真实 counts、样本批次和预期双细胞率；不是同一后端的不同名称。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
 
 ## 使用记录
 

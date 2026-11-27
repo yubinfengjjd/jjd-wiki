@@ -101,7 +101,7 @@ Seurat SpatialFeaturePlot/SpatialDimPlot、CellChat netVisual/netAnalysis 属依
 
 ## 知识关联检查
 
-来源见 [[methods/uc-ptm-source-catalog]]；方法选择见 [[methods/local-omics-analysis-guide]]；图形分流见 [[methods/local-omics-visualization-guide]]。可对照 [[methods/scop-analysis-guide]] / [[methods/scop-visualization-guide]] 的相关候选，但 scop 与本项目/SCP 不继承接口和运行证据。
+来源见 [[methods/uc-ptm-source-catalog]]；方法选择见 [[methods/local-omics-analysis-guide]]；图形分流见 [[methods/local-omics-visualization-guide]]。可对照  /  的相关候选，但 scop 与本项目/SCP 不继承接口和运行证据。
 
 ## 使用记录
 

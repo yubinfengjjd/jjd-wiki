@@ -43,7 +43,7 @@ favorite: false
 
 ## 适用
 
-适用于在多个通路/特征上直观并置比较两组条件（如 `LN−` vs `LN+`、`Control` vs `Treatment`）的分布形态，基于原生 `gghalves::geom_half_violin()` 无缝左右拼合半小提琴、偏置黑点 `mean±SD` 须线与顶部精确 `Δ` 中位数差值标注，严格遵循铁律 7 纯画布（不含伪重复括号），对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 3L 铁律 7 标杆画风。
+适用于在多个通路/特征上直观并置比较两组条件（如 `LN−` vs `LN+`、`Control` vs `Treatment`）的分布形态，基于原生 `gghalves::geom_half_violin` 无缝左右拼合半小提琴、偏置黑点 `mean±SD` 须线与顶部精确 `Δ` 中位数差值标注，严格遵循铁律 7 纯画布（不含伪重复括号），对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 3L 铁律 7 标杆画风。
 
 ## 不适用
 

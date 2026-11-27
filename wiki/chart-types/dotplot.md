@@ -27,4 +27,4 @@ title: dotplot
 
 ## 本库模板
 
-- [[templates/marker-bubble-dotplot|dotplot · 单panel：顶刊气泡点图 青光眼单细胞项目（GSE251716）图表复刻]]
+- [[templates/seurat-faceted-multibox-dotplot|分面独立多框标志基因气泡点图（Seurat风格+谱系色条）]]

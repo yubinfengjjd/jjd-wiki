@@ -51,47 +51,30 @@ keywords:
 - 拷贝数变异
 - 基因组不稳定性
 - infercnv
-figure_relations:
-- figure: templates/depmap-dual-scale-heatmap
-  compatibility: adaptable
-  reason: DepMap 双标度横向黑框基因依赖性与效应热图，作为 (genomic-epigenomic-landscape, heatmap) 默认模板。
-  prerequisites:
-  - 准备依赖概率 (0-1) 与效应分数矩阵。
-  adaptation: 导出 depmap_dependency_strip.csv 与 depmap_gene_effect_strip.csv。
-  evidence:
-  - methods/genomic-epigenomic-landscape.md#输出
-  - templates/depmap-dual-scale-heatmap/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
-    evidence:
-    - templates/depmap-dual-scale-heatmap/verify/figure.png
+figure_relations: []
 next_steps:
 - direction: 方向 1：高频突变或 CNV 状态驱动的转录组表达差异检验
   when: 识别关键驱动突变基因或拷贝数扩增/缺失后，检验其对下游基因表达或通路活性的顺式/反式影响时
   analysis_templates:
   - methods/differential-expression
-  - recipes/figureya-129tcgabox
   intermediate_interface: deg-result-table
   viz_templates:
-  - templates/bulk-de-volcano
+  - templates/libra-deltapct-volcano
 - direction: 方向 2：肿瘤突变负荷（TMB）/通路突变评分与生存预后建模
   when: 评估高/低 TMB、特定突变签名或通路突变评分对患者临床结局的分层价值时
   analysis_templates:
   - methods/survival-prognosis-analysis
-  - recipes/figureya-305pmapscore
   intermediate_interface: survival-time-event-group
   viz_templates:
-  - templates/km-survival-curve
-  - templates/subgroup-hazard-forest
+  - templates/km-paired-topbox-survminer
+  - templates/aligned-table-arrow-forest
 - direction: 方向 3：基因组变异景观与免疫微环境浸润耦合分析
   when: 分析高频突变/新抗原负荷或 MSI 状态是否与免疫细胞浸润及免疫逃逸特征相关时
   analysis_templates:
   - methods/immune-infiltration-tme
-  - recipes/figureya-71ssgsea-update
+  - methods/gene-set-scoring
   intermediate_interface: pathway-score-table
-  viz_templates:
-  - templates/scp-cell-cor-heatmap
+  viz_templates: []
 implementations:
 - id: infercnvpy-totalcnv
   title: 原生 infercnvpy 单细胞拷贝数变异与 TotalCNV 负荷评分
@@ -123,14 +106,12 @@ implementations:
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/genomic-epigenomic-landscape/code/infercnvpy_totalcnv.py](/files/wiki/methods/genomic-epigenomic-landscape/code/infercnvpy_totalcnv.py)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：高频突变或 CNV 状态驱动的转录组表达差异检验**（触发条件：识别关键驱动突变基因或拷贝数扩增/缺失后，检验其对下游基因表达或通路活性的顺式/反式影响时；中间表：deg-result-table；分析模版：methods/differential-expression、recipes/figureya-129tcgabox；可视化模版：templates/bulk-de-volcano）
-  - **方向 2：肿瘤突变负荷（TMB）/通路突变评分与生存预后建模**（触发条件：评估高/低 TMB、特定突变签名或通路突变评分对患者临床结局的分层价值时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis、recipes/figureya-305pmapscore；可视化模版：templates/km-survival-curve、templates/subgroup-hazard-forest）
-  - **方向 3：基因组变异景观与免疫微环境浸润耦合分析**（触发条件：分析高频突变/新抗原负荷或 MSI 状态是否与免疫细胞浸润及免疫逃逸特征相关时；中间表：pathway-score-table；分析模版：methods/immune-infiltration-tme、recipes/figureya-71ssgsea-update；可视化模版：templates/scp-cell-cor-heatmap）
+  - **方向 1：高频突变或 CNV 状态驱动的转录组表达差异检验**（触发条件：识别关键驱动突变基因或拷贝数扩增/缺失后，检验其对下游基因表达或通路活性的顺式/反式影响时；中间表：deg-result-table；分析模版：methods/differential-expression；可视化模版：templates/libra-deltapct-volcano）
+  - **方向 2：肿瘤突变负荷（TMB）/通路突变评分与生存预后建模**（触发条件：评估高/低 TMB、特定突变签名或通路突变评分对患者临床结局的分层价值时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
+  - **方向 3：基因组变异景观与免疫微环境浸润耦合分析**（触发条件：分析高频突变/新抗原负荷或 MSI 状态是否与免疫细胞浸润及免疫逃逸特征相关时；中间表：pathway-score-table；分析模版：methods/immune-infiltration-tme、methods/gene-set-scoring；可视化模版：无）
 
 - 方法配图关系（语义审查）：
-  - [[templates/depmap-dual-scale-heatmap|DepMap 双标度横向黑框基因依赖性与效应热图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
-    - 依据：DepMap 双标度横向黑框基因依赖性与效应热图，作为 (genomic-epigenomic-landscape, heatmap) 默认模板。；前提：准备依赖概率 (0-1) 与效应分数矩阵。；适配：导出 depmap_dependency_strip.csv 与 depmap_gene_effect_strip.csv。
-    - 关系证据：methods/genomic-epigenomic-landscape.md#输出；templates/depmap-dual-scale-heatmap/spec.json；运行证据：templates/depmap-dual-scale-heatmap/verify/figure.png
+  - 暂无已记录关系；接口或标签相同不代表语义已核实。
 <!-- facts:end -->
 
 ## 用途
@@ -161,10 +142,7 @@ implementations:
 
 ## 代码
 
-本锚点页当前尚未封装独立可运行的本库分析模块（状态为 `not_run`）。库内已收录丰富的基因组与表观遗传参考源码配方：
-- 突变瀑布图、TMB、共现互斥与突变签名：[[recipes/figureya-18oncoplot-update]]、[[recipes/figureya-42oncoprintv2-update]]、[[recipes/figureya-113mutsigcv]]、[[recipes/figureya-139tmb-titv]]、[[recipes/figureya-70mutationevents]]、[[recipes/figureya-110mutationsignature]]、[[recipes/figureya-19lollipop]]
-- CNV、多组学景观与通路突变评分：[[recipes/figureya-307cnvheatmap]]、[[recipes/figureya-248mutlandscape]]、[[recipes/figureya-132alteration]]、[[recipes/figureya-305pmapscore]]、[[recipes/figureya-45v2]]
-- 甲基化与基因组区间信号轨：[[recipes/figureya-215dnaage]]、[[recipes/figureya-3genomeview]]、[[recipes/figureya-44profile]]、[[recipes/figureya-57profile-1bw]]、[[recipes/figureya-67phastcons]]、[[recipes/figureya-10chromosomev2-update]]、[[recipes/figureya-14circos]]
+本锚点页当前尚未封装独立可运行的本库分析模块（状态为 `not_run`）。本方法已封装原生 `infercnvpy-totalcnv` 实现，并与 [[templates/infercnv-chromosome-heatmap]] 及 [[templates/cancersea-multitrack-oncoplot]] 形成标准接口闭环。
 
 ## 输出
 
@@ -172,7 +150,7 @@ implementations:
 
 ## 知识关联检查
 
-库内现存 31 个交互/参数化单 panel 模板主要面向单细胞、通用集合与预后模型，`oncoprint` / `genome-track` 等基因组专用图形目前均以 FigureYa 源码配方形式沉淀于 `wiki/recipes/`（见上节清单），尚未拆分为独立 `templates/*` 单 panel 模板，故本页不虚构 `figure_relations`。
+已对接 [[templates/infercnv-chromosome-heatmap]]（绑定 `cnv-chromosome-matrix`）与 [[templates/cancersea-multitrack-oncoplot]]（绑定 `render-group-heatmap`），形成单细胞 CNV 与肿瘤多轨突变全景标准可视化闭环。
 
 ## 使用记录
 

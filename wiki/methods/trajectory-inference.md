@@ -30,86 +30,6 @@ data_contract:
   output: 共同语义是每细胞 pseudotime/State 与轨迹对象，但各实现返回结构不同：Slingshot 写 Seurat metadata（Lineage/BranchID）和
     tools 曲线；Monocle2/3 core 返回 CDS、State、Pseudotime 和嵌入，Seurat 适配入口再写回 metadata。不能用一张标准表冒充所有实现。
 implementations:
-- id: scp-slingshot
-  title: SCP RunSlingshot 封装
-  language: R
-  entrypoint: code/analysis.R:run_trajectory_inference
-  dependencies:
-  - slingshot
-  - Seurat
-  - SeuratObject
-  - Matrix
-  - rlang
-  verification: verification/scp-slingshot-standalone.json
-  modality: scRNA-seq
-  source_paper: SCP
-  impl_tier: default
-- id: scp-monocle2
-  title: Monocle2 Seurat 适配分支
-  language: R
-  entrypoint: code/monocle2.R:run_trajectory_monocle2
-  dependencies:
-  - monocle
-  - DDRTree
-  - VGAM
-  - BiocGenerics
-  - Biobase
-  - igraph
-  - Matrix
-  - rlang
-  - Seurat
-  - SeuratObject
-  verification: verification/scp-monocle2-standalone.json
-  modality: scRNA-seq
-  source_paper: SCP
-  impl_tier: variant
-- id: scp-monocle3
-  title: Monocle3 Seurat 适配分支
-  language: R
-  entrypoint: code/monocle3.R:run_trajectory_monocle3
-  dependencies:
-  - monocle3
-  - SingleCellExperiment
-  - SummarizedExperiment
-  - igraph
-  - Matrix
-  - Seurat
-  - SeuratObject
-  verification: verification/scp-monocle3-standalone.json
-  modality: scRNA-seq
-  source_paper: SCP
-  impl_tier: variant
-- id: scp-monocle2-core
-  title: Monocle2 分析核心（counts + 元数据）
-  language: R
-  entrypoint: code/monocle2_core.R:run_monocle2_core
-  dependencies:
-  - monocle
-  - DDRTree
-  - VGAM
-  - BiocGenerics
-  - Biobase
-  - igraph
-  - Matrix
-  - rlang
-  verification: verification/scp-monocle2-core-standalone.json
-  modality: scRNA-seq
-  source_paper: SCP
-  impl_tier: variant
-- id: scp-monocle3-core
-  title: Monocle3 分析核心（counts + 元数据）
-  language: R
-  entrypoint: code/monocle3_core.R:run_monocle3_core
-  dependencies:
-  - monocle3
-  - SingleCellExperiment
-  - SummarizedExperiment
-  - igraph
-  - Matrix
-  verification: verification/scp-monocle3-core-standalone.json
-  modality: scRNA-seq
-  source_paper: SCP
-  impl_tier: variant
 - id: cytotrace2-potency
   title: 原生 CytoTRACE2 单细胞发育潜能（干性）评分
   impl_tier: variant
@@ -146,7 +66,7 @@ implementations:
   verification: verification/sctour-vae-ode.json
 - id: monocle2-ddrtree-trajectory
   title: 原生 Monocle 2（DDRTree）客观定根分支拟时序与 CellDataSet 直通
-  impl_tier: variant
+  impl_tier: default
   language: R
   modality: scRNA-seq
   source_paper: pmc13788201
@@ -220,49 +140,6 @@ figure_relations:
     state: not_run
     scope: 2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     evidence: []
-- figure: templates/pathway-stat-violin
-  compatibility: adaptable
-  reason: pseudotime 按 cluster/lineage 分组的分布可用分组小提琴展示；模板不做轨迹或检验。
-  prerequisites:
-  - 同一 pseudotime/lineage 定义；celltype/group 标签一致。
-  - p/mean/SD 若展示，由分析阶段预计算；细胞级 p 不能当样本级推断。
-  adaptation: 导出 render-grouped-values.csv（celltype/group, value=pseudotime）。
-  evidence:
-  - methods/trajectory-inference.md#输出
-  - methods/scp-trajectory-velocity.md#知识关联检查
-  - methods/scp-trajectory-velocity.md#输出
-  - templates/pathway-stat-violin/spec.json
-  - templates/pathway-stat-violin/verify/verify.json
-  verification:
-    state: not_run
-    scope: 2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
-    evidence: []
-- figure: templates/diffusion-trajectory-overlay
-  compatibility: adaptable
-  reason: Diffusion Map 或 Slingshot 降维流形、有向分化轨迹箭头与多模块主导活性叠色可作为 default 主推轨迹图；模板不推断拟时序。
-  prerequisites:
-  - 坐标（dim1, dim2）、cluster 与 pseudotime 来自同一细胞轨迹对象；有向边须有起点依据。
-  adaptation: 导出 diffusion_trajectory_cells.csv、可选 diffusion_module_scores.csv 与 trajectory_edges.csv。
-  evidence:
-  - methods/trajectory-inference.md#输出
-  - templates/diffusion-trajectory-overlay/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/pseudotime-branch-curves
-  compatibility: adaptable
-  reason: 沿多分支拟时序平滑拟合的动态基因表达趋势可切换为 variant 分面曲线网格；模板不执行 GAM 拟合。
-  prerequisites:
-  - pseudotime_norm 已归一化至同一 [0, 1] 区间；各基因纵轴独立缩放需在图注说明。
-  adaptation: 导出 pseudotime_branch_genes.csv（gene, branch, pseudotime_norm, smoothed_expr）。
-  evidence:
-  - methods/trajectory-inference.md#输出
-  - templates/pseudotime-branch-curves/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
 next_steps:
 - direction: 方向 1：拟时序动态特征基因识别与热图
   when: 沿推断 pseudotime 拟合 GAM 平滑曲线，筛选分支分化关键动态表达基因时
@@ -270,10 +147,9 @@ next_steps:
   - methods/dynamic-feature-analysis
   intermediate_interface: pseudotime-trajectory-table
   viz_templates:
-  - templates/scp-feature-heatmap
+  - templates/dual-scale-pathway-comp-heatmap
   - templates/scrna-feature-umap-grid
-  - templates/diffusion-trajectory-overlay
-  - templates/pseudotime-branch-curves
+  - templates/monocle2-ddrtree-pseudotime-ridges
 - direction: 方向 2：RNA 速率方向性交叉验证
   when: 拥有 spliced/unspliced 计数层，需要独立检验拟时序起止方向合理性时
   analysis_templates:
@@ -285,12 +161,11 @@ next_steps:
   when: 提取特定终末或分支转换状态的核心基因进入生存建模或机器学习特征筛选时
   analysis_templates:
   - methods/survival-prognosis-analysis
-  - recipes/figureya-31lasso-update
   - methods/shap-explanation
   intermediate_interface: candidate-biomarker-list
   viz_templates:
-  - templates/km-survival-curve
-  - templates/pathway-stat-violin
+  - templates/km-paired-topbox-survminer
+  - templates/borderless-violin-pointrange
 - direction: 方向 4：分化终末亚群与微环境细胞通讯互作演化
   when: 对比轨迹起点与终末分化状态亚群对外信号发送/接收网络的切换时
   analysis_templates:
@@ -298,7 +173,6 @@ next_steps:
   intermediate_interface: cellchat-lr-table
   viz_templates:
   - templates/cellchat-circos-multi
-  - templates/scp-flow-chord
 data_domains:
 - single-cell
 ---
@@ -316,10 +190,10 @@ data_domains:
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]（ready）
 - 代码模板：[methods/trajectory-inference/code/analysis.R](/files/wiki/methods/trajectory-inference/code/analysis.R) · [methods/trajectory-inference/code/cytotrace2_potency.R](/files/wiki/methods/trajectory-inference/code/cytotrace2_potency.R) · [methods/trajectory-inference/code/data/palette_list.rda](/files/wiki/methods/trajectory-inference/code/data/palette_list.rda) · [methods/trajectory-inference/code/destiny_diffusionmap.R](/files/wiki/methods/trajectory-inference/code/destiny_diffusionmap.R) · [methods/trajectory-inference/code/monocle2.R](/files/wiki/methods/trajectory-inference/code/monocle2.R) · [methods/trajectory-inference/code/monocle2_core.R](/files/wiki/methods/trajectory-inference/code/monocle2_core.R) · [methods/trajectory-inference/code/monocle2_core_helpers.R](/files/wiki/methods/trajectory-inference/code/monocle2_core_helpers.R) · [methods/trajectory-inference/code/monocle2_ddrtree_trajectory.R](/files/wiki/methods/trajectory-inference/code/monocle2_ddrtree_trajectory.R) · [methods/trajectory-inference/code/monocle3.R](/files/wiki/methods/trajectory-inference/code/monocle3.R) · [methods/trajectory-inference/code/monocle3_core.R](/files/wiki/methods/trajectory-inference/code/monocle3_core.R) · [methods/trajectory-inference/code/sctour_vae_ode.py](/files/wiki/methods/trajectory-inference/code/sctour_vae_ode.py) · [methods/trajectory-inference/code/slingshot_native.R](/files/wiki/methods/trajectory-inference/code/slingshot_native.R)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：拟时序动态特征基因识别与热图**（触发条件：沿推断 pseudotime 拟合 GAM 平滑曲线，筛选分支分化关键动态表达基因时；中间表：pseudotime-trajectory-table；分析模版：methods/dynamic-feature-analysis；可视化模版：templates/scp-feature-heatmap、templates/scrna-feature-umap-grid、templates/diffusion-trajectory-overlay、templates/pseudotime-branch-curves）
+  - **方向 1：拟时序动态特征基因识别与热图**（触发条件：沿推断 pseudotime 拟合 GAM 平滑曲线，筛选分支分化关键动态表达基因时；中间表：pseudotime-trajectory-table；分析模版：methods/dynamic-feature-analysis；可视化模版：templates/dual-scale-pathway-comp-heatmap、templates/scrna-feature-umap-grid、templates/monocle2-ddrtree-pseudotime-ridges）
   - **方向 2：RNA 速率方向性交叉验证**（触发条件：拥有 spliced/unspliced 计数层，需要独立检验拟时序起止方向合理性时；中间表：pseudotime-trajectory-table；分析模版：methods/rna-velocity；可视化模版：templates/scrna-celltype-umap）
-  - **方向 3：分支关键基因进入候选标志物与临床预后筛选**（触发条件：提取特定终末或分支转换状态的核心基因进入生存建模或机器学习特征筛选时；中间表：candidate-biomarker-list；分析模版：methods/survival-prognosis-analysis、recipes/figureya-31lasso-update、methods/shap-explanation；可视化模版：templates/km-survival-curve、templates/pathway-stat-violin）
-  - **方向 4：分化终末亚群与微环境细胞通讯互作演化**（触发条件：对比轨迹起点与终末分化状态亚群对外信号发送/接收网络的切换时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication；可视化模版：templates/cellchat-circos-multi、templates/scp-flow-chord）
+  - **方向 3：分支关键基因进入候选标志物与临床预后筛选**（触发条件：提取特定终末或分支转换状态的核心基因进入生存建模或机器学习特征筛选时；中间表：candidate-biomarker-list；分析模版：methods/survival-prognosis-analysis、methods/shap-explanation；可视化模版：templates/km-paired-topbox-survminer、templates/borderless-violin-pointrange）
+  - **方向 4：分化终末亚群与微环境细胞通讯互作演化**（触发条件：对比轨迹起点与终末分化状态亚群对外信号发送/接收网络的切换时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication；可视化模版：templates/cellchat-circos-multi）
 
 - 方法配图关系（语义审查）：
   - [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
@@ -328,15 +202,6 @@ data_domains:
   - [[templates/scrna-feature-umap-grid|标志基因表达 UMAP 网格（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     - 依据：pseudotime 可作为 feature 长表画在 UMAP 上；模板不拟合轨迹。；前提：值与 UMAP 坐标来自同一细胞集合；cell_id 一致。；value 的含义/单位明确；无 NA。；适配：导出 render-umap-feature-long.csv（feature=pseudotime, value=Lineage1）。
     - 关系证据：methods/trajectory-inference.md#输出；methods/scp-trajectory-velocity.md#知识关联检查；methods/scp-trajectory-velocity.md#输出；templates/scrna-feature-umap-grid/spec.json；templates/scrna-feature-umap-grid/verify/verify.json；运行证据：无
-  - [[templates/pathway-stat-violin|分组小提琴图（含统计标注）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
-    - 依据：pseudotime 按 cluster/lineage 分组的分布可用分组小提琴展示；模板不做轨迹或检验。；前提：同一 pseudotime/lineage 定义；celltype/group 标签一致。；p/mean/SD 若展示，由分析阶段预计算；细胞级 p 不能当样本级推断。；适配：导出 render-grouped-values.csv（celltype/group, value=pseudotime）。
-    - 关系证据：methods/trajectory-inference.md#输出；methods/scp-trajectory-velocity.md#知识关联检查；methods/scp-trajectory-velocity.md#输出；templates/pathway-stat-violin/spec.json；templates/pathway-stat-violin/verify/verify.json；运行证据：无
-  - [[templates/diffusion-trajectory-overlay|降维轨迹与功能模块叠图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：Diffusion Map 或 Slingshot 降维流形、有向分化轨迹箭头与多模块主导活性叠色可作为 default 主推轨迹图；模板不推断拟时序。；前提：坐标（dim1, dim2）、cluster 与 pseudotime 来自同一细胞轨迹对象；有向边须有起点依据。；适配：导出 diffusion_trajectory_cells.csv、可选 diffusion_module_scores.csv 与 trajectory_edges.csv。
-    - 关系证据：methods/trajectory-inference.md#输出；templates/diffusion-trajectory-overlay/spec.json；运行证据：无
-  - [[templates/pseudotime-branch-curves|拟时序多分支基因曲线网格]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：沿多分支拟时序平滑拟合的动态基因表达趋势可切换为 variant 分面曲线网格；模板不执行 GAM 拟合。；前提：pseudotime_norm 已归一化至同一 [0, 1] 区间；各基因纵轴独立缩放需在图注说明。；适配：导出 pseudotime_branch_genes.csv（gene, branch, pseudotime_norm, smoothed_expr）。
-    - 关系证据：methods/trajectory-inference.md#输出；templates/pseudotime-branch-curves/spec.json；运行证据：无
 <!-- facts:end -->
 
 ## 用途
@@ -353,9 +218,9 @@ Slingshot 在嵌入空间对 cluster 建最小生成树，再拟合 lineage 曲�
 
 | 策略 / 实现 | 原始来源 | 输入与目标 | 本库状态 |
 |---|---|---|---|
-| SCP `RunSlingshot` | [[methods/scp-trajectory-velocity]]；`SCP-local/R/SCP-analysis.R` | 嵌入 + cluster + 起点/终点；lineage/pseudotime | 已封装并 verified（80 细胞，CellType 分组） |
+| SCP `RunSlingshot` | ；`SCP-local/R/SCP-analysis.R` | 嵌入 + cluster + 起点/终点；lineage/pseudotime | 已封装并 verified（80 细胞，CellType 分组） |
 | Monocle2 / Monocle3 / PAGA / Palantir / WOT | 同上 | 不同轨迹模型与输入 | Monocle2/3 已从固定源码提取核心与 Seurat 适配入口，本机缺包 `not_run`；PAGA/Palantir/WOT 未实现。不能与 Slingshot 互换 |
-| Diffusion Map + Slingshot 组合参考 | [[methods/breast-cancer-stromal-tme-workflow]]；`code/04_trajectory_pseudotime.R` | 降维流形 + 拟时序 + 模块得分 | 已在工作流中跑通并对接可切换模板 |
+| Diffusion Map + Slingshot 组合参考 | ；`code/04_trajectory_pseudotime.R` | 降维流形 + 拟时序 + 模块得分 | 已在工作流中跑通并对接可切换模板 |
 | 青光眼课题 | `source/` 中未发现独立轨迹脚本 | — | 不声称有独立课题实现 |
 ## 适用
 
@@ -395,14 +260,14 @@ Slingshot：Seurat metadata 增加 `Lineage1`（pseudotime）和 `BranchID`，`r
 
 ## 知识关联检查
 
-2026-10-23 检查了 UMAP 分组、特征 UMAP 和分组小提琴模板。cluster/lineage 可着色 UMAP，pseudotime 可作 feature 或分组分布；均为 adaptable。2026-11-19 更新：已补充专用轨迹模板 [[templates/diffusion-trajectory-overlay]]（default，含 Diffusion Map/Slingshot 轨迹箭头与多模块叠色）与 [[templates/pseudotime-branch-curves]]（variant，分支动态基因曲线网格），均登记为 adaptable。动态特征分析见 [[methods/dynamic-feature-analysis]]。
+2026-10-23 检查了 UMAP 分组、特征 UMAP 和分组小提琴模板。cluster/lineage 可着色 UMAP，pseudotime 可作 feature 或分组分布；均为 adaptable。2026-11-19 更新：已补充专用轨迹模板 （default，含 Diffusion Map/Slingshot 轨迹箭头与多模块叠色）与 （variant，分支动态基因曲线网格），均登记为 adaptable。动态特征分析见 [[methods/dynamic-feature-analysis]]。
 
 复用分组小提琴模板时，当前 spec 要求同时提供 [[interfaces/render-grouped-values]] 与 [[interfaces/render-group-summaries]]。摘要表的均值、SD、p 标签及标注位置须由课题上游明确提供，并核对同源数据、分组及推断层级；本方法不自动生成这些统计或补值。缺少合法摘要时，当前模板不能直接调用；关系仍为 adaptable，未验证真实课题分析到绘图。
 
 
 ### scop 候选来源（未运行）
 
-另有 [[methods/scop-analysis-guide|scop 0.9.2 候选来源]]：`RunSlingshot`、`RunMonocle2`、`RunMonocle3`、`RunPAGA`、`RunPalantir`、`RunCellRank`、`RunWOT`。拟时序、命运概率、RNA 速度和 WOT 的真实时间输运分别记录；不按 README 章节标题将它们视为同一种算法。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
+另有 ：`RunSlingshot`、`RunMonocle2`、`RunMonocle3`、`RunPAGA`、`RunPalantir`、`RunCellRank`、`RunWOT`。拟时序、命运概率、RNA 速度和 WOT 的真实时间输运分别记录；不按 README 章节标题将它们视为同一种算法。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
 
 ## 使用记录
 

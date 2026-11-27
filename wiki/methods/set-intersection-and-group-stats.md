@@ -49,67 +49,21 @@ keywords:
 - set intersection
 - 集合交集
 - 组间统计
-figure_relations:
-- figure: templates/set-venn
-  compatibility: adaptable
-  reason: 2–7 个集合（推荐 2–4 个）的 0/1 成员关系可整理为 render-cell-membership 驱动维恩图模板；模板仅统计重叠区域并着色，不做超几何富集检验。
-  prerequisites:
-  - 所有集合必须基于同一实体全集并先做唯一性去重，缺失实体×集合组合行会导致计数失真。
-  - 圆/椭圆面积不与集合大小成比例，解读须依据区域标注计数；超过 5 个集合改用 UpSet 图。
-  adaptation: 将各集合的 0/1 成员表展开为完整长表 render-cell-membership.csv（cell, set, member）。
-  evidence:
-  - methods/set-intersection-and-group-stats.md#输出
-  - templates/set-venn/spec.json
-  - templates/set-venn/verify/verify.json
-  verification:
-    state: not_run
-    scope: 仅核对 render-cell-membership 接口契约与维恩图模板 spec.json，尚未执行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/set-upset
-  compatibility: adaptable
-  reason: 多集合（尤其 4 个以上集合）的复杂交集可整理为 render-cell-membership 驱动 UpSet 图模板；模板按交集大小排序展示，不做统计检验。
-  prerequisites:
-  - 所有集合来自同一全集，member 仅允许 0/1 且无 NA。
-  - 各集合的筛选阈值与口径须在分析阶段固定，避免因阈值不一致导致伪交集差异。
-  adaptation: 导出完整实体的 0/1 成员长表 render-cell-membership.csv（cell, set, member）。
-  evidence:
-  - methods/set-intersection-and-group-stats.md#输出
-  - templates/set-upset/spec.json
-  - templates/set-upset/verify/verify.json
-  verification:
-    state: not_run
-    scope: 仅核对 render-cell-membership 接口契约与 UpSet 模板 spec.json，尚未执行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/scp-cell-cor-heatmap
-  compatibility: adaptable
-  reason: 计算好的两两相关性或余弦相似度矩阵可展平为 render-correlation-heatmap 驱动聚类热图模板；模板不重算相关系数或距离。
-  prerequisites:
-  - 输入必须为完整的 row × column 笛卡尔积；不同相似度度量（Pearson/Spearman/Cosine）不能混入同一色标。
-  - 相关热图只展示线性/单调关联程度，不构成细胞类型相同或因果机制的证明。
-  adaptation: 将完整相似度/相关性矩阵展平并附带分组与排序信息，导出 render-correlation-heatmap.csv。
-  evidence:
-  - methods/set-intersection-and-group-stats.md#输出
-  - templates/scp-cell-cor-heatmap/spec.json
-  - templates/scp-cell-cor-heatmap/verify/verify.json
-  verification:
-    state: not_run
-    scope: 仅核对 render-correlation-heatmap 接口契约与相似度热图模板 spec.json，尚未执行真实课题分析→出图端到端联调。
-    evidence: []
+figure_relations: []
 next_steps:
 - direction: 方向 1：交集核心基因的功能富集（ORA / GO / KEGG）
   when: 从多集合交集（如 DEG ∩ WGCNA ∩ 单细胞 Marker）提取核心候选基因列表后，解析其功能通路富集时
   analysis_templates:
   - methods/gene-set-enrichment
-  - recipes/figureya-52goplot
   intermediate_interface: pathway-score-table
   viz_templates:
-  - templates/marker-bubble-dotplot
+  - templates/seurat-faceted-multibox-dotplot
 - direction: 方向 2：交集候选标志物进入机器学习特征筛选与评估
   when: 将交集筛选出的稳健候选特征送入 LASSO/SVM-RFE/随机森林建模及交叉验证评估时
   analysis_templates:
   - methods/regression-resampling-evaluation
   - methods/shap-explanation
-  - recipes/figureya-65svm
+  - methods/binary-ml-benchmark
   intermediate_interface: candidate-biomarker-list
   viz_templates:
   - templates/resampling-metric-box
@@ -120,8 +74,8 @@ next_steps:
   - methods/survival-prognosis-analysis
   intermediate_interface: survival-time-event-group
   viz_templates:
-  - templates/km-survival-curve
-  - templates/subgroup-hazard-forest
+  - templates/km-paired-topbox-survminer
+  - templates/aligned-table-arrow-forest
 ---
 # 集合交集与通用组间统计分析
 
@@ -137,20 +91,12 @@ next_steps:
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：无
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：交集核心基因的功能富集（ORA / GO / KEGG）**（触发条件：从多集合交集（如 DEG ∩ WGCNA ∩ 单细胞 Marker）提取核心候选基因列表后，解析其功能通路富集时；中间表：pathway-score-table；分析模版：methods/gene-set-enrichment、recipes/figureya-52goplot；可视化模版：templates/marker-bubble-dotplot）
-  - **方向 2：交集候选标志物进入机器学习特征筛选与评估**（触发条件：将交集筛选出的稳健候选特征送入 LASSO/SVM-RFE/随机森林建模及交叉验证评估时；中间表：candidate-biomarker-list；分析模版：methods/regression-resampling-evaluation、methods/shap-explanation、recipes/figureya-65svm；可视化模版：templates/resampling-metric-box、templates/shap-importance-bar）
-  - **方向 3：交集标志物的临床生存分层与亚组效应验证**（触发条件：检验交集候选基因或分组变量在独立随访队列中的生存分层与预后风险比时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-survival-curve、templates/subgroup-hazard-forest）
+  - **方向 1：交集核心基因的功能富集（ORA / GO / KEGG）**（触发条件：从多集合交集（如 DEG ∩ WGCNA ∩ 单细胞 Marker）提取核心候选基因列表后，解析其功能通路富集时；中间表：pathway-score-table；分析模版：methods/gene-set-enrichment；可视化模版：templates/seurat-faceted-multibox-dotplot）
+  - **方向 2：交集候选标志物进入机器学习特征筛选与评估**（触发条件：将交集筛选出的稳健候选特征送入 LASSO/SVM-RFE/随机森林建模及交叉验证评估时；中间表：candidate-biomarker-list；分析模版：methods/regression-resampling-evaluation、methods/shap-explanation、methods/binary-ml-benchmark；可视化模版：templates/resampling-metric-box、templates/shap-importance-bar）
+  - **方向 3：交集标志物的临床生存分层与亚组效应验证**（触发条件：检验交集候选基因或分组变量在独立随访队列中的生存分层与预后风险比时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
 
 - 方法配图关系（语义审查）：
-  - [[templates/set-venn|多集合交集维恩图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：仅核对 render-cell-membership 接口契约与维恩图模板 spec.json，尚未执行真实课题分析→出图端到端联调。
-    - 依据：2–7 个集合（推荐 2–4 个）的 0/1 成员关系可整理为 render-cell-membership 驱动维恩图模板；模板仅统计重叠区域并着色，不做超几何富集检验。；前提：所有集合必须基于同一实体全集并先做唯一性去重，缺失实体×集合组合行会导致计数失真。；圆/椭圆面积不与集合大小成比例，解读须依据区域标注计数；超过 5 个集合改用 UpSet 图。；适配：将各集合的 0/1 成员表展开为完整长表 render-cell-membership.csv（cell, set, member）。
-    - 关系证据：methods/set-intersection-and-group-stats.md#输出；templates/set-venn/spec.json；templates/set-venn/verify/verify.json；运行证据：无
-  - [[templates/set-upset|多集合交集 UpSet 图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：仅核对 render-cell-membership 接口契约与 UpSet 模板 spec.json，尚未执行真实课题分析→出图端到端联调。
-    - 依据：多集合（尤其 4 个以上集合）的复杂交集可整理为 render-cell-membership 驱动 UpSet 图模板；模板按交集大小排序展示，不做统计检验。；前提：所有集合来自同一全集，member 仅允许 0/1 且无 NA。；各集合的筛选阈值与口径须在分析阶段固定，避免因阈值不一致导致伪交集差异。；适配：导出完整实体的 0/1 成员长表 render-cell-membership.csv（cell, set, member）。
-    - 关系证据：methods/set-intersection-and-group-stats.md#输出；templates/set-upset/spec.json；templates/set-upset/verify/verify.json；运行证据：无
-  - [[templates/scp-cell-cor-heatmap|细胞相似度热图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：仅核对 render-correlation-heatmap 接口契约与相似度热图模板 spec.json，尚未执行真实课题分析→出图端到端联调。
-    - 依据：计算好的两两相关性或余弦相似度矩阵可展平为 render-correlation-heatmap 驱动聚类热图模板；模板不重算相关系数或距离。；前提：输入必须为完整的 row × column 笛卡尔积；不同相似度度量（Pearson/Spearman/Cosine）不能混入同一色标。；相关热图只展示线性/单调关联程度，不构成细胞类型相同或因果机制的证明。；适配：将完整相似度/相关性矩阵展平并附带分组与排序信息，导出 render-correlation-heatmap.csv。
-    - 关系证据：methods/set-intersection-and-group-stats.md#输出；templates/scp-cell-cor-heatmap/spec.json；templates/scp-cell-cor-heatmap/verify/verify.json；运行证据：无
+  - 暂无已记录关系；接口或标签相同不代表语义已核实。
 <!-- facts:end -->
 
 ## 用途
@@ -182,9 +128,7 @@ next_steps:
 
 ## 代码
 
-本锚点页当前尚未封装独立可运行的本库分析模块（状态为 `not_run`）。常用集合交集、相关性矩阵、箱线/小提琴比较与 PCA 参考源码配方见：
-- 集合与相关：[[recipes/figureya-112venn]]、[[recipes/figureya-65svm]]、[[recipes/figureya-76corrgram]]、[[recipes/figureya-9heatmap]]、[[recipes/figureya-228linkcor]]
-- 组间比较、PCA 与倾向得分匹配：[[recipes/figureya-162boxviolin]]、[[recipes/figureya-227boxdensity]]、[[recipes/figureya-38pca]]、[[recipes/figureya-229pcoa]]、[[recipes/figureya-7psm]]
+本锚点页当前尚未封装独立可运行的本库分析模块（状态为 `not_run`）。本方法通过 `render-cell-membership` 与 [[templates/irgsea-activated-upset]]、[[templates/concentric-funnel-ml-upset]] 对接，支撑多集合交集与特征筛选可视化。
 
 ## 输出
 
@@ -192,10 +136,7 @@ next_steps:
 
 ## 知识关联检查
 
-已核对通用统计与集合模板 [[templates/set-venn]]、[[templates/set-upset]] 与 [[templates/scp-cell-cor-heatmap]]：
-- `set-venn` 与 `set-upset` 均读取 `render-cell-membership`；2–4 集合推荐维恩图，5 个及以上集合或需按交集规模排序时推荐 UpSet 图，均已登记为 `adaptable`（`verification.state: not_run`）。
-- `scp-cell-cor-heatmap` 读取 `render-correlation-heatmap`，已登记为 `adaptable`（`verification.state: not_run`）。
-- 三个模板均消费 `render-*` 绘图专用长表，严格保持在 `render_bridges` 与 `adaptable` 语义边界内，不虚构 `direct` 或已运行结论。
+已核对多集合交集模板 [[templates/irgsea-activated-upset]] 与 [[templates/concentric-funnel-ml-upset]]，均消费 `render-cell-membership` 标准 0/1 成员长表，不虚构超几何检验。
 
 ## 使用记录
 

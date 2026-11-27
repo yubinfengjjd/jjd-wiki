@@ -1248,3 +1248,5 @@
 ## [2026-11-27 23:05 UTC] acceptance check scrna-feature-umap-grid
 
 ## [2026-11-27 23:05 UTC] acceptance check feature-umap-contrast-grid
+
+## [2026-11-27 23:17 UTC] acceptance check methods/batch-integration

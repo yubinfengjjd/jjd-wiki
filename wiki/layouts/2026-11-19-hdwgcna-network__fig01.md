@@ -2,7 +2,7 @@
 type: layout
 id: 2026-11-19-hdwgcna-network__fig01
 title: hdWGCNA 共表达模块球体网络图
-status: pending_template
+status: archived
 gallery_entry: 2026-11-19-hdwgcna-network/figures/fig01
 gallery_version: 1
 signedoff_version: 1
@@ -14,12 +14,14 @@ panels:
   A: network
 chart_types:
 - network
-templates: []
+templates:
+- coexpr-sphere-network
 template_panels: {}
 favorite: false
 keywords:
 - hdWGCNA
 - coexpression-network
+archived_from: pending_template
 ---
 # hdWGCNA 共表达模块球体网络图
 

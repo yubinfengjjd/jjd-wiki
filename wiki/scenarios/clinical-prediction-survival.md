@@ -3,34 +3,18 @@ type: scenario
 id: clinical-prediction-survival
 title: 临床预测与生存分析
 picks:
-- id: recipes/figureya-1survivalcurve-update
+- id: templates/km-paired-topbox-survminer
   note: 两组/多组 KM 曲线 + 风险表，最常用起点
-- id: recipes/figureya-284pairwiselogrank
-  note: ≥3 组时加两两 log-rank 表
-- id: recipes/figureya-6rhrsv2
-  note: 已算好 HR 的临床亚组森林图
-- id: recipes/figureya-193risktable
-  note: 训练/验证集 riskscore 多因素森林表
-- id: recipes/figureya-31lasso-update
-  note: LASSO Cox 筛基因、建签名
-- id: recipes/figureya-141risk
-  note: 风险评分分布 + 生存状态 + 签名热图
-- id: recipes/figureya-30nomogram-update
-  note: 列线图与校准曲线
-- id: recipes/figureya-85timeroc
+- id: templates/ml-single-roc-bootstrap-ci
   note: 时间依赖 ROC
-- id: recipes/figureya-138nicecalibration
+- id: templates/ml-decile-calibration-curve
   note: Logistic 诊断模型校准（不用于预后模型）
-- id: recipes/figureya-33dca-update
+- id: templates/rmda-dual-axis-dca
   note: 决策曲线 / 净获益
-- id: recipes/figureya-99smoothhrv2
-  note: RCS 非线性 HR 曲线
-- id: recipes/figureya-102multipanelroc
+- id: templates/ml-multimodel-roc-panel
   note: 多变量 Logistic 训练/测试 ROC
-- id: recipes/figureya-293machinelearning
+- id: methods/binary-ml-benchmark
   note: 多算法组合预后模型 C 指数比较（重）
-- id: figureya:FigureYa186swimmerplot
-  note: 治疗时间线泳道图（L0，未在 Wiki 运行）
 tags:
 - survival-analysis
 - diagnostic-roc
@@ -68,9 +52,7 @@ steps:
   - ≥3 组两两 log-rank 比较必须做多重检验校正（BH/Holm），并校验比例风险假设（Schoenfeld 残差）
   templates:
   - methods/survival-prognosis-analysis
-  - templates/km-survival-curve
-  - templates/fy-pairwiselogrank
-  - templates/km-survival-risk-grid
+  - templates/km-paired-topbox-survminer
   next_steps:
   - cox-feature-selection
   - nonlinear-rcs-risk
@@ -90,9 +72,8 @@ steps:
   - 多因素 Cox 建模前须检查协变量共线性（VIF/相关性），防止回归系数方向反转
   templates:
   - methods/survival-prognosis-analysis
-  - templates/fy-lasso
-  - templates/subgroup-hazard-forest
-  - templates/fy-risktable
+  - templates/aligned-table-arrow-forest
+  - templates/km-paired-topbox-survminer
   next_steps:
   - model-discrimination-calibration
 - id: nonlinear-rcs-risk
@@ -109,7 +90,6 @@ steps:
   - 连续暴露变量须检查极端离群值对样条尾部的扭曲影响，节点数（通常 3–5）须事前设定并报告非线性检验 P 值
   templates:
   - methods/survival-prognosis-analysis
-  - templates/fy-smoothhrv2
   next_steps:
   - model-discrimination-calibration
 - id: model-discrimination-calibration
@@ -127,15 +107,13 @@ steps:
   - Logistic 二分类校准曲线（HL 检验）禁止直接套用于含删失的生存预后模型，生存模型应使用时间点 bootstrap 校准
   - 内部验证（交叉验证/bootstrap）与独立外部队列性能必须分开报告，不可仅凭训练集 AUC/C-index 宣称临床价值
   templates:
-  - templates/fy-nomogram
-  - templates/fy-timeroc
-  - templates/fy-multipanelroc
-  - templates/fy-nicecalibration
-  - templates/fy-dca
-  - templates/meta-forest-hr
+  - templates/ml-single-roc-bootstrap-ci
+  - templates/ml-multimodel-roc-panel
+  - templates/ml-decile-calibration-curve
+  - templates/rmda-dual-axis-dca
+  - templates/aligned-table-arrow-forest
   next_steps: []
 ---
-
 # 临床预测与生存分析
 
 ## 什么时候用
@@ -151,13 +129,12 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[recipes/figureya-1survivalcurve-update|多组 KM 生存曲线与风险表]] | L1 | ready · 运行 pass | 两组/多组 KM 曲线 + 风险表，最常用起点 |
-| [[recipes/figureya-284pairwiselogrank|三组以上 KM 曲线与两两比较表]] | L1 | ready · 运行 pass | ≥3 组时加两两 log-rank 表 |
-| [[recipes/figureya-6rhrsv2|临床亚组分析森林图]] | L1 | ready · 运行 pass | 已算好 HR 的临床亚组森林图 |
-| [[recipes/figureya-30nomogram-update|Cox/Logistic 列线图与校准曲线]] | L1 | ready · 运行 pass | 列线图与校准曲线 |
-| [[recipes/figureya-138nicecalibration|Logistic 模型校准曲线与 HL 检验]] | L1 | ready · 运行 pass | Logistic 诊断模型校准（不用于预后模型） |
-| [[recipes/figureya-33dca-update|决策曲线与净获益分析]] | L1 | ready · 运行 pass | 决策曲线 / 净获益 |
-| [[recipes/figureya-99smoothhrv2|限制性立方样条 HR 曲线]] | L1 | ready · 运行 pass | RCS 非线性 HR 曲线 |
+| [[templates/km-paired-topbox-survminer|双栏顶框分层KM生存曲线]] | L2 | ready | 两组/多组 KM 曲线 + 风险表，最常用起点 |
+| [[templates/ml-single-roc-bootstrap-ci|单模型pROC+Bootstrap置信带]] | L2 | ready | 时间依赖 ROC |
+| [[templates/ml-decile-calibration-curve|十分位校准曲线+左上框图例]] | L2 | ready | Logistic 诊断模型校准（不用于预后模型） |
+| [[templates/rmda-dual-axis-dca|rmda双底轴临床决策曲线]] | L2 | ready | 决策曲线 / 净获益 |
+| [[templates/ml-multimodel-roc-panel|多模型ROC+下三角阶梯AUC]] | L2 | ready | 多变量 Logistic 训练/测试 ROC |
+| [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | note | draft | 多算法组合预后模型 C 指数比较（重） |
 <!-- facts:end -->
 
 ## 注意

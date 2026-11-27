@@ -23,25 +23,9 @@ data_contract:
   input: 已标准化、选 HVF 并缩放的 Seurat 对象；features 或 reduction_use 显式。
   output: PCA/UMAP 嵌入，每细胞一行坐标。
 implementations:
-- id: scp-dimreduction
-  title: SCP RunDimReduction 封装
-  impl_tier: default
-  language: R
-  modality: scRNA-seq
-  source_paper: SCP
-  entrypoint: code/analysis.R:run_dimensionality_reduction
-  dependencies:
-  - Seurat
-  - SeuratObject
-  - Matrix
-  - rlang
-  - data.table
-  - uwot
-  - intrinsicDimension
-  verification: verification/scp-dimreduction-standalone.json
 - id: cycif-pca-umap-embedding
   title: CyCIF PCA 方差贡献/载荷排序与 UMAP 降维嵌入
-  impl_tier: variant
+  impl_tier: default
   language: Python
   modality: Spatial Proteomics (CyCIF)
   source_paper: 2022-nirmal-melanoma-spatial
@@ -95,76 +79,6 @@ figure_relations:
     state: not_run
     scope: 2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     evidence: []
-- figure: templates/tri-panel-stage-umap
-  compatibility: adaptable
-  reason: 降维生成的 UMAP 坐标可联合细胞类型、进展分期与患者编号按 Cancer Discovery 风格三联并排展示；模板不重算 UMAP。
-  prerequisites:
-  - 坐标与三列离散注释来自同一降维对象；cell_id 唯一且坐标无 NA。
-  adaptation: 导出 umap_tripanel_cells.csv（cell_id, umap_1, umap_2, cell_type, stage,
-    patient_id）。
-  evidence:
-  - methods/dimensionality-reduction.md#输出
-  - templates/tri-panel-stage-umap/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/group-hull-pca
-  compatibility: adaptable
-  reason: 空间微区域（PickSeq/GeoMx）或样本级主成分坐标（PC1, PC2）可绘制为带 Chaikin 光滑半透明虚线凸包包络与内嵌组名的 PCA
-    散点图。
-  prerequisites:
-  - PC1/PC2 坐标及解释方差比由上游 PCA 给定；每组至少 3 个样本以拟合凸包。
-  adaptation: 导出 pca_sample_coords.csv（sample_id, site, PC1, PC2, pc1_var_pct, pc2_var_pct）。
-  evidence:
-  - methods/dimensionality-reduction.md#输出
-  - templates/group-hull-pca/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/pca-scree-loadings-panel
-  compatibility: adaptable
-  reason: PCA 各主成分解释方差比衰减碎石图与 PC1/PC2 特征绝对载荷排序谱可组合为双联诊断面板。
-  prerequisites:
-  - 方差贡献率表与特征载荷表来自同一 PCA 拟合结果。
-  adaptation: 导出 pca_variance_scree.csv 与 pca_feature_loadings.csv。
-  evidence:
-  - methods/dimensionality-reduction.md#输出
-  - templates/pca-scree-loadings-panel/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/nebulosa-kde-umap
-  compatibility: adaptable
-  reason: 以深色背景 magma 二维核密度（Nebulosa）呈现降维坐标上的稀疏基因/通路富集热点，作为 (dimensionality-reduction,
-    umap) 默认模板。
-  prerequisites:
-  - 提供 UMAP_1、UMAP_2 与非负连续 feature_value 列。
-  adaptation: 导出 nebulosa_umap_cells.csv（cell_id, UMAP_1, UMAP_2, feature_value）。
-  evidence:
-  - methods/dimensionality-reduction.md#输出
-  - templates/nebulosa-kde-umap/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-22 核对方法输出语义与模板 spec.json 契约并通过真实 PDAC 切片 verify-template 验证。
-    evidence:
-    - templates/nebulosa-kde-umap/verify/figure.png
-- figure: templates/nebulosa-white-kde-umap
-  compatibility: adaptable
-  reason: 白底无框 Nebulosa::plot_density 风格连续 magma 密度流形图，可切换为 variant 核密度 UMAP。
-  prerequisites:
-  - 提供 UMAP 坐标与非负连续特征值。
-  adaptation: 导出 nebulosa_white_cells.csv。
-  evidence:
-  - methods/dimensionality-reduction.md#输出
-  - templates/nebulosa-white-kde-umap/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
-    evidence:
-    - templates/nebulosa-white-kde-umap/verify/figure.png
 data_domains:
 - single-cell
 next_steps:
@@ -183,7 +97,7 @@ next_steps:
   intermediate_interface: scrna-annotated-cells
   viz_templates:
   - templates/scrna-feature-umap-grid
-  - templates/marker-bubble-dotplot
+  - templates/seurat-faceted-multibox-dotplot
 - direction: 方向 3：在降维流形上推断细胞拟时序分化轨迹
   when: 已锁定连续发育或激活谱系亚群，准备基于 PCA/UMAP 坐标构建 lineage 与 pseudotime 时
   analysis_templates:
@@ -207,7 +121,7 @@ next_steps:
 - 代码模板：[methods/dimensionality-reduction/code/analysis.R](/files/wiki/methods/dimensionality-reduction/code/analysis.R) · [methods/dimensionality-reduction/code/cycif_pca_umap.py](/files/wiki/methods/dimensionality-reduction/code/cycif_pca_umap.py) · [methods/dimensionality-reduction/code/dimreduction_native.R](/files/wiki/methods/dimensionality-reduction/code/dimreduction_native.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：基于低维嵌入构建 SNN 图与无监督聚类**（触发条件：PCA/UMAP 嵌入稳定后，划分离散细胞 cluster 作为注释和比较单位时；中间表：scrna-annotated-cells；分析模版：methods/cell-clustering；可视化模版：templates/scrna-celltype-umap）
-  - **方向 2：结合 Marker 表达与参考图谱开展细胞类型注释**（触发条件：在降维嵌入上叠加经典 marker 分布、SingleR 或 Seurat 锚点标签转移完成细胞注释时；中间表：scrna-annotated-cells；分析模版：methods/cell-type-annotation、methods/reference-mapping；可视化模版：templates/scrna-feature-umap-grid、templates/marker-bubble-dotplot）
+  - **方向 2：结合 Marker 表达与参考图谱开展细胞类型注释**（触发条件：在降维嵌入上叠加经典 marker 分布、SingleR 或 Seurat 锚点标签转移完成细胞注释时；中间表：scrna-annotated-cells；分析模版：methods/cell-type-annotation、methods/reference-mapping；可视化模版：templates/scrna-feature-umap-grid、templates/seurat-faceted-multibox-dotplot）
   - **方向 3：在降维流形上推断细胞拟时序分化轨迹**（触发条件：已锁定连续发育或激活谱系亚群，准备基于 PCA/UMAP 坐标构建 lineage 与 pseudotime 时；中间表：pseudotime-trajectory-table；分析模版：methods/trajectory-inference；可视化模版：templates/scrna-celltype-umap）
 
 - 方法配图关系（语义审查）：
@@ -217,21 +131,6 @@ next_steps:
   - [[templates/scrna-feature-umap-grid|标志基因表达 UMAP 网格（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
     - 依据：降维嵌入可与 marker 表达长表拼成特征 UMAP 网格；模板不重做降维或表达。；前提：UMAP 坐标与表达来自同一 Seurat 对象；cell_id 一致。；目标细胞类型映射由注释步骤给出；每个 feature 至少有一个正表达细胞。；适配：导出 render-umap-feature-long.csv（cell_id, umap_1, umap_2, group, feature, value）。
     - 关系证据：methods/dimensionality-reduction.md#输出；methods/scp-standard-workflow.md#知识关联检查；methods/scp-standard-workflow.md#输出；templates/scrna-feature-umap-grid/spec.json；templates/scrna-feature-umap-grid/verify/verify.json；运行证据：无
-  - [[templates/tri-panel-stage-umap|三联分群分期患者 UMAP]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：降维生成的 UMAP 坐标可联合细胞类型、进展分期与患者编号按 Cancer Discovery 风格三联并排展示；模板不重算 UMAP。；前提：坐标与三列离散注释来自同一降维对象；cell_id 唯一且坐标无 NA。；适配：导出 umap_tripanel_cells.csv（cell_id, umap_1, umap_2, cell_type, stage, patient_id）。
-    - 关系证据：methods/dimensionality-reduction.md#输出；templates/tri-panel-stage-umap/spec.json；运行证据：无
-  - [[templates/group-hull-pca|微区域样本半透明凸包包络 PCA 图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：空间微区域（PickSeq/GeoMx）或样本级主成分坐标（PC1, PC2）可绘制为带 Chaikin 光滑半透明虚线凸包包络与内嵌组名的 PCA 散点图。；前提：PC1/PC2 坐标及解释方差比由上游 PCA 给定；每组至少 3 个样本以拟合凸包。；适配：导出 pca_sample_coords.csv（sample_id, site, PC1, PC2, pc1_var_pct, pc2_var_pct）。
-    - 关系证据：methods/dimensionality-reduction.md#输出；templates/group-hull-pca/spec.json；运行证据：无
-  - [[templates/pca-scree-loadings-panel|主成分方差碎石图与特征载荷排序面板]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：PCA 各主成分解释方差比衰减碎石图与 PC1/PC2 特征绝对载荷排序谱可组合为双联诊断面板。；前提：方差贡献率表与特征载荷表来自同一 PCA 拟合结果。；适配：导出 pca_variance_scree.csv 与 pca_feature_loadings.csv。
-    - 关系证据：methods/dimensionality-reduction.md#输出；templates/pca-scree-loadings-panel/spec.json；运行证据：无
-  - [[templates/nebulosa-kde-umap|深色背景 Nebulosa 核密度加权 UMAP 图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对方法输出语义与模板 spec.json 契约并通过真实 PDAC 切片 verify-template 验证。
-    - 依据：以深色背景 magma 二维核密度（Nebulosa）呈现降维坐标上的稀疏基因/通路富集热点，作为 (dimensionality-reduction, umap) 默认模板。；前提：提供 UMAP_1、UMAP_2 与非负连续 feature_value 列。；适配：导出 nebulosa_umap_cells.csv（cell_id, UMAP_1, UMAP_2, feature_value）。
-    - 关系证据：methods/dimensionality-reduction.md#输出；templates/nebulosa-kde-umap/spec.json；运行证据：templates/nebulosa-kde-umap/verify/figure.png
-  - [[templates/nebulosa-white-kde-umap|白底无框 Nebulosa 核密度 UMAP 图（药敏/基因富集）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
-    - 依据：白底无框 Nebulosa::plot_density 风格连续 magma 密度流形图，可切换为 variant 核密度 UMAP。；前提：提供 UMAP 坐标与非负连续特征值。；适配：导出 nebulosa_white_cells.csv。
-    - 关系证据：methods/dimensionality-reduction.md#输出；templates/nebulosa-white-kde-umap/spec.json；运行证据：templates/nebulosa-white-kde-umap/verify/figure.png
 <!-- facts:end -->
 
 ## 用途
@@ -248,7 +147,7 @@ SCP `RunDimReduction` 支持 PCA/SVD/ICA/NMF/MDS/glmpca 等线性降维和 UMAP/
 
 | 策略 / 实现 | 原始来源 | 输入与目标 | 本库状态 |
 |---|---|---|---|
-| SCP `RunDimReduction` 的 PCA + UMAP | [[methods/scp-standard-workflow]]；`SCP-local/R/SCP-workflow.R` | 标准化/缩放对象/HVF；嵌入 | 已封装并 verified（200 细胞/100 HVF/20 PC） |
+| SCP `RunDimReduction` 的 PCA + UMAP | ；`SCP-local/R/SCP-workflow.R` | 标准化/缩放对象/HVF；嵌入 | 已封装并 verified（200 细胞/100 HVF/20 PC） |
 | 其他线性/非线性分支 | 同上 | ICA/NMF/tSNE/DM/PHATE 等 | 未运行；不能因 PCA/UMAP 通过而声称全部支持 |
 | 青光眼 `preprocess.R` 的 PCA/UMAP/Harmony | [[methods/scrna-preprocess-doublet-qc-harmony]]；`source/preprocess.R` | Seurat 流程 | 原脚本未函数化；未在本库验证 |
 ## 适用
@@ -294,7 +193,7 @@ Seurat 对象增加 `PCA`/`UMAP` 等 reduction；每细胞一行坐标。可导�
 
 ### scop 候选来源（未运行）
 
-另有 [[methods/scop-analysis-guide|scop 0.9.2 候选来源]]：`RunDimsReduction`、`RunPCA`、`RunUMAP`、`RunLargeVis`、`RunFR`。RunFR 是图布局；低维图相邻不等于生物学相近或完成批次校正。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
+另有 ：`RunDimsReduction`、`RunPCA`、`RunUMAP`、`RunLargeVis`、`RunFR`。RunFR 是图布局；低维图相邻不等于生物学相近或完成批次校正。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
 
 ## 使用记录
 

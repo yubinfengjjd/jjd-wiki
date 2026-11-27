@@ -43,7 +43,7 @@ favorite: false
 
 ## 适用
 
-适用于细胞亚群跨组织/分组的 `Ro/e` 富集偏好矩阵（`mode='roe'`，以 `Ro/e=1.0` 为中性锚点、内嵌 `+`/`++++` 符号、顶部精确 0.000pt 相对热图主体居中水平色条）或有符号 `Z-score` 富集热图（`mode='zscore'`，以 `0` 为中性锚点），对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 3D / Fig. 1G / SFig. 4A 铁律 7 标杆画风。
+适用于细胞亚群跨组织/分组的 `Ro/e` 富集偏好矩阵（`mode='roe'`，以 `Ro/e=1.0` 为中性锚点、内嵌 `+`/` +  + ` 符号、顶部精确 0.000pt 相对热图主体居中水平色条）或有符号 `Z-score` 富集热图（`mode='zscore'`，以 `0` 为中性锚点），对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 3D / Fig. 1G / SFig. 4A 铁律 7 标杆画风。
 
 ## 不适用
 

@@ -46,7 +46,7 @@ next_steps:
   - methods/differential-expression
   intermediate_interface: deg-result-table
   viz_templates:
-  - templates/bulk-de-volcano
+  - templates/libra-deltapct-volcano
 - direction: 方向 2：肿瘤微环境与免疫浸润评估（使用线性 TPM）
   when: 表达矩阵已转换为非负线性 TPM 且消除跨队列批次后，推断免疫与基质细胞浸润丰度时
   analysis_templates:
@@ -87,7 +87,7 @@ implementations:
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/bulk-expression-preprocessing/code/limma_batch_correct.R](/files/wiki/methods/bulk-expression-preprocessing/code/limma_batch_correct.R)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：进入组间差异表达分析（使用原始 Counts）**（触发条件：完成探针重注释或筛选出目标队列后，进行两两或临床分组差异表达检验时；中间表：deg-result-table；分析模版：methods/differential-expression；可视化模版：templates/bulk-de-volcano）
+  - **方向 1：进入组间差异表达分析（使用原始 Counts）**（触发条件：完成探针重注释或筛选出目标队列后，进行两两或临床分组差异表达检验时；中间表：deg-result-table；分析模版：methods/differential-expression；可视化模版：templates/libra-deltapct-volcano）
   - **方向 2：肿瘤微环境与免疫浸润评估（使用线性 TPM）**（触发条件：表达矩阵已转换为非负线性 TPM 且消除跨队列批次后，推断免疫与基质细胞浸润丰度时；中间表：pathway-score-table；分析模版：methods/immune-infiltration-tme；可视化模版：无）
   - **方向 3：构建 WGCNA 共表达网络或分子分型聚类**（触发条件：对归一化与批次校正后的表达矩阵识别共表达基因模块或无监督患者亚型时；中间表：candidate-biomarker-list；分析模版：methods/coexpression-ppi-network、methods/molecular-subtyping-clustering；可视化模版：无）
 
@@ -123,7 +123,7 @@ implementations:
 
 ## 代码
 
-本锚点页当前尚未封装独立可运行的本库 R/Python 分析模块。请参考下方的 FigureYa L1 参考源码配方（如 `figureya-23count2tpm`、`figureya-34count2fpkmv2`、`figureya-41geo2lncrna-update`、`figureya-58lncrnareannotation`、`figureya-203combat`）执行表达量换算、探针重注释与批次校正。
+本锚点页当前尚未封装独立可运行的本库 R/Python 分析模块。请参考下方的 FigureYa L1 参考源码配方（如 、）执行表达量换算、探针重注释与批次校正。
 
 ## 输出
 

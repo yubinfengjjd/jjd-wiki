@@ -3,16 +3,10 @@ type: scenario
 id: group-comparison
 title: 组间比较
 picks:
-- id: recipes/figureya-162boxviolin
+- id: templates/borderless-violin-pointrange
   note: 半小提琴 + 箱线 + 散点
-- id: recipes/figureya-227boxdensity
-  note: 箱线叠加密度（两组）
-- id: recipes/figureya-173fancybar
-  note: 含亚组的均值柱（mean ± se）
 - id: templates/resampling-metric-box
   note: 箱线、散点与均值（L2）
-- id: templates/pathway-stat-violin
-  note: 分组小提琴含统计标注（L2）
 tags:
 - experimental-statistics
 keywords:
@@ -36,12 +30,13 @@ steps:
   interface: render-grouped-values
   preconditions:
   - 必须先核实独立生物学重复样本量（n）与配对/独立设计：小样本（如每组 n < 10）严禁只画均值柱状图掩盖分布，必须叠加原始数据点
-  - 须依据研究设计（配对/独立）、目标估计量（均值差 vs 中位数/秩次）与分布模型假设事前指定参数（如 t 检验/ANOVA）或非参数（如 Wilcoxon/Kruskal-Wallis）方法，严禁以正态性/方差齐性预检结果临时切换检验策略；误差棒定义（SD vs SE vs 95% CI）须明确统一
+  - 须依据研究设计（配对/独立）、目标估计量（均值差 vs 中位数/秩次）与分布模型假设事前指定参数（如 t 检验/ANOVA）或非参数（如 Wilcoxon/Kruskal-Wallis）方法，严禁以正态性/方差齐性预检结果临时切换检验策略；误差棒定义（SD
+    vs SE vs 95% CI）须明确统一
   templates:
   - methods/set-intersection-and-group-stats
-  - templates/fy-boxviolin
-  - templates/fy-boxdensity
-  - templates/raincloud-box-combo
+  - templates/borderless-violin-pointrange
+  - templates/discrete-1dkde-quantile-band
+  - templates/split-half-violin-pointrange
   next_steps:
   - hypothesis-testing-compare
   - subgroup-multi-factor
@@ -54,13 +49,14 @@ steps:
   outputs: []
   interface: render-box-summaries
   preconditions:
-  - ≥3 组两两比较须选用与检验模型匹配的事后成对检验（如非参数 Dunn 检验、参数 Tukey/Games-Howell），并明确多重检验校正方法（如 BH-FDR、Bonferroni/Holm），在图注写明检验名称、校正方式及各组样本量 n
+  - ≥3 组两两比较须选用与检验模型匹配的事后成对检验（如非参数 Dunn 检验、参数 Tukey/Games-Howell），并明确多重检验校正方法（如 BH-FDR、Bonferroni/Holm），在图注写明检验名称、校正方式及各组样本量
+    n
   - 当观测值来自少数供体的重复细胞或空间 Spot 时，严禁将细胞数当作独立样本量做患者级组间显著性宣称
   templates:
   - templates/resampling-metric-box
-  - templates/pathway-stat-violin
-  - templates/stage-boxplot-jitter-sig
-  - templates/checkpoint-group-boxplot
+  - templates/borderless-violin-pointrange
+  - templates/beeswarm-median-iqr-brackets
+  - templates/outlier-free-classic-grouped-boxplot
   next_steps: []
 - id: subgroup-multi-factor
   step: 3
@@ -74,12 +70,9 @@ steps:
   preconditions:
   - 多亚组/泛癌比较中遇到极小样本亚组（如正常对照 n < 3）时须显式标注样本数并跳过无效显著性检验
   templates:
-  - templates/fy-fancybar
-  - templates/fy-pancancer-boxplot-plus
-  - templates/group-bar-jitter-sig
+  - templates/scdist-perturbation-diverging-bar
   next_steps: []
 ---
-
 # 组间比较
 
 ## 什么时候用
@@ -94,10 +87,8 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[recipes/figureya-162boxviolin|半小提琴箱线散点组合图]] | L1 | ready · 运行 pass | 半小提琴 + 箱线 + 散点 |
-| [[recipes/figureya-227boxdensity|箱线图叠加密度分布图]] | L1 | ready · 运行 pass | 箱线叠加密度（两组） |
-| [[templates/resampling-metric-box|箱线、散点与均值]] | L2 | ready · 可用 | 箱线、散点与均值（L2） |
-| [[templates/pathway-stat-violin|分组小提琴图（含统计标注）]] | L2 | ready · 可用 | 分组小提琴含统计标注（L2） |
+| [[templates/borderless-violin-pointrange|无描边纯色小提琴与内嵌点须均值标准差图（顶标注中位数）]] | L2 | ready | 半小提琴 + 箱线 + 散点 |
+| [[templates/resampling-metric-box|箱线、散点与均值]] | L2 | ready | 箱线、散点与均值（L2） |
 <!-- facts:end -->
 
 ## 注意

@@ -44,8 +44,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：[[templates/deg-rank-waterfall-ribbon|DEG排序渐变瀑布丝带图]] · [[templates/libra-deltapct-volcano|Libra双向DeltaPct火山图]] · [[templates/scp-de-volcano|差异表达火山图]]
-- 经模板关联的方法（经读取该接口的模板；不是 direct，按方法页准备数据）：[[methods/differential-expression|差异表达分析]]（adaptable）
+- 使用的模板：[[templates/deg-rank-waterfall-ribbon|DEG排序渐变瀑布丝带图]] · [[templates/libra-deltapct-volcano|Libra双向DeltaPct火山图]]
 <!-- facts:end -->
 
 ## 含义

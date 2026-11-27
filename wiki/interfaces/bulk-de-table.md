@@ -24,7 +24,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：[[methods/drug-sensitivity-repositioning|药物敏感性预测、CMap 重定位与靶点关联分析]] · [[methods/immune-infiltration-tme|肿瘤微环境与免疫浸润评估]]
-- 使用的模板：[[templates/bulk-de-volcano|bulk 差异火山图（分级着色）]]
+- 使用的模板：无
 <!-- facts:end -->
 
 ## 含义

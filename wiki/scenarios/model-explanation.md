@@ -9,9 +9,7 @@ picks:
   note: SHAP 条形图（L2）
 - id: methods/shap-explanation
   note: SHAP 模型解释方法页
-- id: figureya:FigureYa316RF_XGBoost_Boruta
-  note: RF / XGBoost / Boruta 特征筛选（L0）
-- id: recipes/figureya-293machinelearning
+- id: methods/binary-ml-benchmark
   note: 多算法组合预后模型比较（重）
 tags:
 - model-explanation-shap
@@ -39,7 +37,8 @@ steps:
   preconditions:
   - 所有标准化、缺失值填补、去批次、特征筛选与超参数调优必须严格限定在训练折内（嵌套交叉验证），严禁划分前对全量数据做特征筛选或缩放导致数据泄漏
   - 多算法组合搜索（如 101/111 组合）不可仅凭内部验证最高分宣称泛化性能，必须保留锁定测试集或独立外部队列一次性评估
-  - 二分类基准须改用 methods/binary-ml-benchmark，强制锁定阳性类与 roc_direction="<" 防 AUC 翻转，并严格区分 frozen 与 exploratory_batch 外部评估轨
+  - 二分类基准须改用 methods/binary-ml-benchmark，强制锁定阳性类与 roc_direction="<" 防 AUC 翻转，并严格区分
+    frozen 与 exploratory_batch 外部评估轨
   templates:
   - methods/binary-ml-benchmark
   - methods/regression-resampling-evaluation
@@ -84,7 +83,6 @@ steps:
   - templates/shap-beeswarm
   next_steps: []
 ---
-
 # 模型解释与特征重要性
 
 ## 什么时候用
@@ -101,7 +99,8 @@ steps:
 |---|---|---|---|
 | [[templates/shap-beeswarm|SHAP 蜂群图]] | L2 | ready · 可用 | SHAP 蜂群图（L2） |
 | [[templates/shap-importance-bar|SHAP 条形图（含环形 inset）]] | L2 | ready · 可用 | SHAP 条形图（L2） |
-| [[methods/shap-explanation|基于 SHAP 的模型解释]] | L2 | ready · 可用 | SHAP 模型解释方法页 |
+| [[methods/shap-explanation|基于 SHAP 的模型解释]] | note | ready | SHAP 模型解释方法页 |
+| [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | note | draft | 多算法组合预后模型比较（重） |
 <!-- facts:end -->
 
 ## 注意

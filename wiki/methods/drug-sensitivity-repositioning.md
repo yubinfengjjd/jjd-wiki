@@ -54,22 +54,7 @@ keywords:
 - CRISPR
 - in silico
 - 治疗靶点
-figure_relations:
-- figure: templates/beyondcell-quadrant-volcano
-  compatibility: adaptable
-  reason: Beyondcell 双阈值（Log2FC × pct.1-pct.2）象限药敏筛选散点图，作为 (drug-sensitivity-repositioning,
-    volcano) 默认模板。
-  prerequisites:
-  - 完成目标亚群药敏差异统计。
-  adaptation: 导出 beyondcell_quadrant_drugs.csv。
-  evidence:
-  - methods/drug-sensitivity-repositioning.md#输出
-  - templates/beyondcell-quadrant-volcano/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
-    evidence:
-    - templates/beyondcell-quadrant-volcano/verify/figure.png
+figure_relations: []
 next_steps:
 - direction: 方向 1：联合高风险亚组生存特征筛选获益人群
   when: 验证候选药物敏感组或目标基因抑制表型与患者临床预后的关系时
@@ -77,8 +62,8 @@ next_steps:
   - methods/survival-prognosis-analysis
   intermediate_interface: survival-time-event-group
   viz_templates:
-  - templates/km-survival-curve
-  - templates/subgroup-hazard-forest
+  - templates/km-paired-topbox-survminer
+  - templates/aligned-table-arrow-forest
 - direction: 方向 2：探索候选药物靶点在共表达/PPI 网络中的拓扑位置
   when: 进一步分析敏感药物对应靶蛋白在核心互作模块或信号通路中的协同调控角色时
   analysis_templates:
@@ -109,17 +94,15 @@ implementations:
 - 分析用途：差异与功能分析
 - 输入接口：[[interfaces/bulk-de-table|bulk 差异表达结果表]] · [[interfaces/candidate-biomarker-list|多算法筛选候选特征基因表]]
 - 输出接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]（ready） · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready） · [[templates/subgroup-hazard-forest|亚组分析森林图]]（ready）
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]（ready） · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/drug-sensitivity-repositioning/code/beyondcell_scrna_drug.R](/files/wiki/methods/drug-sensitivity-repositioning/code/beyondcell_scrna_drug.R)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：联合高风险亚组生存特征筛选获益人群**（触发条件：验证候选药物敏感组或目标基因抑制表型与患者临床预后的关系时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-survival-curve、templates/subgroup-hazard-forest）
+  - **方向 1：联合高风险亚组生存特征筛选获益人群**（触发条件：验证候选药物敏感组或目标基因抑制表型与患者临床预后的关系时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
   - **方向 2：探索候选药物靶点在共表达/PPI 网络中的拓扑位置**（触发条件：进一步分析敏感药物对应靶蛋白在核心互作模块或信号通路中的协同调控角色时；中间表：highlight-gene-sets；分析模版：methods/coexpression-ppi-network、methods/gene-set-enrichment；可视化模版：无）
 
 - 方法配图关系（语义审查）：
-  - [[templates/beyondcell-quadrant-volcano|单细胞药敏双阈值象限散点/火山图（Beyondcell）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
-    - 依据：Beyondcell 双阈值（Log2FC × pct.1-pct.2）象限药敏筛选散点图，作为 (drug-sensitivity-repositioning, volcano) 默认模板。；前提：完成目标亚群药敏差异统计。；适配：导出 beyondcell_quadrant_drugs.csv。
-    - 关系证据：methods/drug-sensitivity-repositioning.md#输出；templates/beyondcell-quadrant-volcano/spec.json；运行证据：templates/beyondcell-quadrant-volcano/verify/figure.png
+  - 暂无已记录关系；接口或标签相同不代表语义已核实。
 <!-- facts:end -->
 
 ## 用途
@@ -149,7 +132,7 @@ implementations:
 
 ## 代码
 
-本锚点页当前尚未封装独立可运行的本库 R/Python 分析模块。请参考下方的 FigureYa L1 参考源码配方（`figureya-131cmap-update`、`figureya-212drugtargetv2`、`figureya-294hccdrug`）查看 CMap 化合物富集、亚组药敏预测与药物靶点火山图源码。
+本锚点页当前尚未封装独立可运行的本库 R/Python 分析模块。请参考下方的 FigureYa L1 参考源码配方（、）查看 CMap 化合物富集、亚组药敏预测与药物靶点火山图源码。
 
 ## 输出
 

@@ -3,7 +3,8 @@ type: template
 id: coexpr-module-enrich-bars
 title: 共表达模块功能富集分面条图
 status: ready
-layouts: []
+layouts:
+- 2026-11-19-hdwgcna-network__fig02
 sources:
 - layouts/2026-11-19-hdwgcna-network__fig02
 panels: []
@@ -31,7 +32,8 @@ journal_style: hdWGCNA
 ![[templates/coexpr-module-enrich-bars/preview.png]]
 
 <!-- facts:start -->
-- 来源：[[layouts/2026-11-19-hdwgcna-network__fig02|hdWGCNA 模块 GO 富集分面条图]]
+- 来源：[[layouts/2026-11-19-hdwgcna-network__fig02|hdWGCNA 模块 GO 富集分面条图]] · [[layouts/2026-11-19-hdwgcna-network__fig02|hdWGCNA 模块 GO 富集分面条图]]
+- 面板（来源版式）：
 - 语言：r
 - 标签：single-cell
 - 图型：[[chart-types/bar]]

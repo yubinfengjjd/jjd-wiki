@@ -20,7 +20,7 @@ columns:
 
 - 产出方法：[[methods/coexpression-ppi-network|共表达网络（WGCNA）与分子互作网络分析]]
 - 读取方法：无
-- 使用的模板：[[templates/bulk-de-volcano|bulk 差异火山图（分级着色）]]
+- 使用的模板：无
 <!-- facts:end -->
 
 ## 含义

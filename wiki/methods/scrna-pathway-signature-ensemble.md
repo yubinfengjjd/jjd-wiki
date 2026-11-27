@@ -109,7 +109,6 @@ data_contract:
 
 - `GSE251716_seurat_annotated_pathway_scored.rds`：含 10 个通路综合分。
 - `pathway_score_gene_overlaps.csv`：审计表，列为 `pathway, go_ids, kegg_ids, marker_genes, raw_gene_count, overlap_gene_count, overlap_genes`。
-- 课题内可导出为下游表：
   - `cell-pathway-scores.csv`：`cell_id, celltype, condition, pathway, score`（长表；score 为五方法原始和）。
   - `pathway-heatmap.csv`：`pathway, column_id, value`（celltype×condition 平均分；是否 row z-score 要注明）。
   - `pathway-heatmap-columns.csv`：`column_id, celltype, condition`。

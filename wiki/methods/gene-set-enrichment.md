@@ -27,18 +27,6 @@ data_contract:
   input: geneID 向量（可选分组）+ 显式 TERM2GENE/TERM2NAME，或由 DE 表派生的基因列表；背景/物种/ID 类型明确。
   output: 每个基因集一行的 ORA 表：ID、Description、GeneRatio、BgRatio、pvalue、p.adjust、qvalue、geneID、Count。
 implementations:
-- id: scp-enrichment
-  title: SCP RunEnrichment 的 ORA 分支
-  impl_tier: default
-  language: R
-  modality: scRNA-seq
-  source_paper: SCP
-  entrypoint: code/analysis.R:run_gene_set_enrichment
-  dependencies:
-  - clusterProfiler
-  - BiocParallel
-  - rlang
-  verification: verification/scp-enrichment-standalone.json
 - id: preranked-gsea-scoring
   title: Bulk / mrSEQ Preranked GSEA Running ES、NES 与置换检验
   impl_tier: variant
@@ -52,7 +40,7 @@ implementations:
   verification: verification/preranked-gsea-scoring.json
 - id: fgsea-msigdb-enrichment
   title: 原生 fgsea + msigdbr 多层级预排序 GSEA 富集分析
-  impl_tier: variant
+  impl_tier: default
   language: R
   modality: scRNA-seq / Bulk
   source_paper: 2026-li-pdac-lmic
@@ -90,32 +78,6 @@ keywords:
 - Hallmark
 - 排序富集
 figure_relations:
-- figure: templates/kegg-cluster-bubble
-  compatibility: adaptable
-  reason: 多亚群 KEGG/GO 通路富集结果可整理为气泡矩阵（default 主推跨亚群对比画风）；模板不执行富集检验。
-  prerequisites:
-  - 所有亚群须采用一致的背景基因集、显著性阈值与多重检验校正规则。
-  adaptation: 导出 kegg_cluster_bubble.csv（pathway, cluster, count, logp）。
-  evidence:
-  - methods/gene-set-enrichment.md#输出
-  - templates/kegg-cluster-bubble/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/cluster-kegg-bars
-  compatibility: adaptable
-  reason: 各细胞亚群各自 Top N 显著 KEGG 通路及命中基因数可切换为 variant 分面深酒红横向条形图，保留亚群独立排序。
-  prerequisites:
-  - 每个亚群内按 p_adjust 升序排序；count 为非负整数命中基因数。
-  adaptation: 导出 kegg_cluster_bars.csv（cluster, pathway, p_adjust, count）。
-  evidence:
-  - methods/gene-set-enrichment.md#输出
-  - templates/cluster-kegg-bars/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
 - figure: templates/coexpr-module-enrich-bars
   compatibility: adaptable
   reason: WGCNA 或共表达模块富集条形图可切换为 variant 模块配色条形图；模板不执行富集检验。
@@ -129,72 +91,22 @@ figure_relations:
     state: not_run
     scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     evidence: []
-- figure: templates/metabolism-lollipop-dotplot
-  compatibility: adaptable
-  reason: 代谢通路富集结果（Fold enrichment + -log10(P) + 亚群彩点）可切换为 variant 棒棒糖点图展示；模板不执行富集检验。
-  prerequisites:
-  - GeneRatio 与 BgRatio 比值计算透明一致，不混用原始 P 与校正 P。
-  adaptation: 导出 metabolism_lollipop.csv（cluster, pathway, neg_log10_pval, fold_enrichment）。
-  evidence:
-  - methods/gene-set-enrichment.md#输出
-  - templates/metabolism-lollipop-dotplot/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/gsea-running-enrichment
-  compatibility: adaptable
-  reason: 全基因排序 GSEA 富集分析的逐位置 Running Enrichment Score 曲线、峰值位置、命中条码与 NES/FDR 统计可整理为
-    default 跑分曲线图；模板不重算 GSEA 置换检验。
-  prerequisites:
-  - 须明确基因排序依据（如 DESeq2 Wald stat / log2FC）及 GSEA 统计摘要中的基因集名称、NES 与校正口径。
-  adaptation: 导出 gsea_running_es_curves.csv（x, runningScore, position, 可选 panel）与
-    gsea_summary.csv（Description, NES, p.adjust）。
-  evidence:
-  - methods/gene-set-enrichment.md#输出
-  - templates/gsea-running-enrichment/spec.json
-  - templates/gsea-running-enrichment/verify/verify.json
-  verification:
-    state: not_run
-    scope: 2026-11-21 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/gseavis-tri-track
-  compatibility: adaptable
-  reason: GseaVis 三轨跑分曲线（曲线+条码红蓝梯度+Ranked Metric 面积图），可切换为 variant GSEA 曲线。
-  prerequisites:
-  - 提供按统计量排序基因与命中标记。
-  adaptation: 导出 gseavis_ranked_genes.csv。
-  evidence:
-  - methods/gene-set-enrichment.md#输出
-  - templates/gseavis-tri-track/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
-    evidence:
-    - templates/gseavis-tri-track/verify/figure.png
 next_steps:
 - direction: 方向 1：锁定关键基因集做逐细胞/逐样本活性打分
   when: 从富集通路锁定核心功能基因集后，需定量每个细胞或样本的活性得分时
   analysis_templates:
   - methods/gene-set-scoring
-  - recipes/figureya-61gsva
-  - recipes/figureya-71ssgsea-update
   intermediate_interface: pathway-score-table
   viz_templates:
-  - templates/pathway-stat-violin
-  - templates/scp-expr-ridge
-  - templates/kegg-cluster-bubble
-  - templates/cluster-kegg-bars
+  - templates/borderless-violin-pointrange
   - templates/coexpr-module-enrich-bars
-  - templates/metabolism-lollipop-dotplot
 - direction: 方向 2：PPI 互作网络与 Hub 候选基因挖掘
   when: 需要围绕富集通路核心基因构建蛋白互作模块并筛选关键枢纽基因时
   analysis_templates:
-  - recipes/figureya-53ppimodule
-  - recipes/figureya-147plus-string
+  - templates/coexpr-sphere-network
   intermediate_interface: candidate-biomarker-list
   viz_templates:
-  - templates/scp-flow-chord
+  - templates/cellchat-circos-multi
 data_domains:
 - single-cell
 - bulk-transcriptomics
@@ -213,28 +125,13 @@ data_domains:
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/gene-set-enrichment/code/analysis.R](/files/wiki/methods/gene-set-enrichment/code/analysis.R) · [methods/gene-set-enrichment/code/clusterprofiler_gseavis.R](/files/wiki/methods/gene-set-enrichment/code/clusterprofiler_gseavis.R) · [methods/gene-set-enrichment/code/enrichment_native.R](/files/wiki/methods/gene-set-enrichment/code/enrichment_native.R) · [methods/gene-set-enrichment/code/fgsea_msigdb_enrichment.R](/files/wiki/methods/gene-set-enrichment/code/fgsea_msigdb_enrichment.R) · [methods/gene-set-enrichment/code/preranked_gsea_scoring.py](/files/wiki/methods/gene-set-enrichment/code/preranked_gsea_scoring.py)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：锁定关键基因集做逐细胞/逐样本活性打分**（触发条件：从富集通路锁定核心功能基因集后，需定量每个细胞或样本的活性得分时；中间表：pathway-score-table；分析模版：methods/gene-set-scoring、recipes/figureya-61gsva、recipes/figureya-71ssgsea-update；可视化模版：templates/pathway-stat-violin、templates/scp-expr-ridge、templates/kegg-cluster-bubble、templates/cluster-kegg-bars、templates/coexpr-module-enrich-bars、templates/metabolism-lollipop-dotplot）
-  - **方向 2：PPI 互作网络与 Hub 候选基因挖掘**（触发条件：需要围绕富集通路核心基因构建蛋白互作模块并筛选关键枢纽基因时；中间表：candidate-biomarker-list；分析模版：recipes/figureya-53ppimodule、recipes/figureya-147plus-string；可视化模版：templates/scp-flow-chord）
+  - **方向 1：锁定关键基因集做逐细胞/逐样本活性打分**（触发条件：从富集通路锁定核心功能基因集后，需定量每个细胞或样本的活性得分时；中间表：pathway-score-table；分析模版：methods/gene-set-scoring；可视化模版：templates/borderless-violin-pointrange、templates/coexpr-module-enrich-bars）
+  - **方向 2：PPI 互作网络与 Hub 候选基因挖掘**（触发条件：需要围绕富集通路核心基因构建蛋白互作模块并筛选关键枢纽基因时；中间表：candidate-biomarker-list；分析模版：templates/coexpr-sphere-network；可视化模版：templates/cellchat-circos-multi）
 
 - 方法配图关系（语义审查）：
-  - [[templates/kegg-cluster-bubble|多亚群KEGG通路气泡矩阵]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：多亚群 KEGG/GO 通路富集结果可整理为气泡矩阵（default 主推跨亚群对比画风）；模板不执行富集检验。；前提：所有亚群须采用一致的背景基因集、显著性阈值与多重检验校正规则。；适配：导出 kegg_cluster_bubble.csv（pathway, cluster, count, logp）。
-    - 关系证据：methods/gene-set-enrichment.md#输出；templates/kegg-cluster-bubble/spec.json；运行证据：无
-  - [[templates/cluster-kegg-bars|亚群富集条形图与命中数]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：各细胞亚群各自 Top N 显著 KEGG 通路及命中基因数可切换为 variant 分面深酒红横向条形图，保留亚群独立排序。；前提：每个亚群内按 p_adjust 升序排序；count 为非负整数命中基因数。；适配：导出 kegg_cluster_bars.csv（cluster, pathway, p_adjust, count）。
-    - 关系证据：methods/gene-set-enrichment.md#输出；templates/cluster-kegg-bars/spec.json；运行证据：无
   - [[templates/coexpr-module-enrich-bars|共表达模块功能富集分面条图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：WGCNA 或共表达模块富集条形图可切换为 variant 模块配色条形图；模板不执行富集检验。；前提：明确模块归属与统一校正口径（FDR / p.adjust）。；适配：导出模块富集 CSV（module, term, count, p_adjust）。
     - 关系证据：methods/gene-set-enrichment.md#输出；templates/coexpr-module-enrich-bars/spec.json；运行证据：无
-  - [[templates/metabolism-lollipop-dotplot|多亚群代谢通路棒棒糖图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：代谢通路富集结果（Fold enrichment + -log10(P) + 亚群彩点）可切换为 variant 棒棒糖点图展示；模板不执行富集检验。；前提：GeneRatio 与 BgRatio 比值计算透明一致，不混用原始 P 与校正 P。；适配：导出 metabolism_lollipop.csv（cluster, pathway, neg_log10_pval, fold_enrichment）。
-    - 关系证据：methods/gene-set-enrichment.md#输出；templates/metabolism-lollipop-dotplot/spec.json；运行证据：无
-  - [[templates/gsea-running-enrichment|富集跑分曲线与条码图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-21 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：全基因排序 GSEA 富集分析的逐位置 Running Enrichment Score 曲线、峰值位置、命中条码与 NES/FDR 统计可整理为 default 跑分曲线图；模板不重算 GSEA 置换检验。；前提：须明确基因排序依据（如 DESeq2 Wald stat / log2FC）及 GSEA 统计摘要中的基因集名称、NES 与校正口径。；适配：导出 gsea_running_es_curves.csv（x, runningScore, position, 可选 panel）与 gsea_summary.csv（Description, NES, p.adjust）。
-    - 关系证据：methods/gene-set-enrichment.md#输出；templates/gsea-running-enrichment/spec.json；templates/gsea-running-enrichment/verify/verify.json；运行证据：无
-  - [[templates/gseavis-tri-track|GseaVis 三轨跑分曲线-红蓝排序梯度-指标分布图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
-    - 依据：GseaVis 三轨跑分曲线（曲线+条码红蓝梯度+Ranked Metric 面积图），可切换为 variant GSEA 曲线。；前提：提供按统计量排序基因与命中标记。；适配：导出 gseavis_ranked_genes.csv。
-    - 关系证据：methods/gene-set-enrichment.md#输出；templates/gseavis-tri-track/spec.json；运行证据：templates/gseavis-tri-track/verify/figure.png
 <!-- facts:end -->
 
 ## 用途
@@ -251,7 +148,7 @@ ORA 用超几何/富集检验比较列表内外的基因集命中；GSEA 则使�
 
 | 策略 / 实现 | 原始来源 | 输入与目标 | 本库状态 |
 |---|---|---|---|
-| SCP `RunEnrichment` 的 ORA + 显式 TERM2GENE | [[methods/scp-de-enrichment-dynamic]]；`SCP-local/R/SCP-analysis.R` | 基因列表/背景、基因集；ORA 表 | 已封装并 verified（两个自定义基因集） |
+| SCP `RunEnrichment` 的 ORA + 显式 TERM2GENE | ；`SCP-local/R/SCP-analysis.R` | 基因列表/背景、基因集；ORA 表 | 已封装并 verified（两个自定义基因集） |
 | 在线 GO/KEGG 数据库、GO simplify、GSEA | 同上 | 物种/ID 资源、排序列表 | 未运行；GSEA 是不同策略，未实现 |
 | 青光眼 `score_pathway_signatures.R` | [[methods/scrna-pathway-signature-ensemble]] | GO/KEGG 用于构建签名基因集，随后打分 | 是打分来源，不是 ORA 实现；未函数化为富集 |
 ## 适用
@@ -292,12 +189,12 @@ ORA 用超几何/富集检验比较列表内外的基因集命中；GSEA 则使�
 
 ## 知识关联检查
 
-2026-10-23 检查了现有单 panel 模板。ORA 结果是 gene-set×ontology 表，现有 dotplot 的 group×feature 语义不匹配，分组小提琴也不表达富集比例；本库暂无 ORA/GSEA 专用模板，因此不建立 figure_relations。2026-11-19 更新：已补齐专用富集可视化模板 [[templates/kegg-cluster-bubble]]（default）、[[templates/cluster-kegg-bars]]、[[templates/coexpr-module-enrich-bars]] 与 [[templates/metabolism-lollipop-dotplot]]（adaptable），并按统一背景集与多重校正口径接入。
+2026-10-23 检查了现有单 panel 模板。ORA 结果是 gene-set×ontology 表，现有 dotplot 的 group×feature 语义不匹配，分组小提琴也不表达富集比例；本库暂无 ORA/GSEA 专用模板，因此不建立 figure_relations。2026-11-19 更新：已补齐专用富集可视化模板 （default） · [[templates/coexpr-module-enrich-bars]] 与 （adaptable），并按统一背景集与多重校正口径接入。
 
 
 ### scop 候选来源（未运行）
 
-另有 [[methods/scop-analysis-guide|scop 0.9.2 候选来源]]：`RunEnrichment`、`RunGSEA`、`RunDynamicEnrichment`。ORA、GSEA 和动态富集不是同一估计目标；基因背景、排序、物种与 ID 类型需显式确定。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
+另有 ：`RunEnrichment`、`RunGSEA`、`RunDynamicEnrichment`。ORA、GSEA 和动态富集不是同一估计目标；基因背景、排序、物种与 ID 类型需显式确定。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
 
 ## 使用记录
 

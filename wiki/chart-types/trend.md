@@ -27,4 +27,5 @@ title: trend
 
 ## 本库模板
 
-- [[templates/scp-comp-trend|trend · 单panel：Trend composition (count) SCP v0.5.6 示例数据图型]]
+- [[templates/ml-threshold-tradeoff-facets|四指标阈值权衡白框分面图]]
+- [[templates/nmf-metaprogram-sensitivity|GeneNMF 共识元程序数量（nMP）多指标敏感性趋势图]]

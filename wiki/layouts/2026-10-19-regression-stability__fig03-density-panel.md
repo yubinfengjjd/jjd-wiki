@@ -2,7 +2,7 @@
 type: layout
 id: 2026-10-19-regression-stability__fig03-density-panel
 title: 六模型验证预测：密度散点与边缘分布
-status: pending_template
+status: archived
 gallery_entry: 2026-10-19-regression-stability/figures/fig03-density-panel
 gallery_version: 1
 language: python
@@ -26,6 +26,7 @@ keywords:
 - 回归评估
 - 模型比较
 - 折外预测
+archived_from: pending_template
 ---
 # 六模型验证预测：密度散点与边缘分布
 

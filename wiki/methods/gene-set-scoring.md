@@ -28,21 +28,6 @@ data_contract:
   input: Seurat 对象 + 命名基因集列表；同一数据集、同一 assay/slot 内比较。
   output: 每细胞×基因集的相对分数（Seurat metadata）或长表；不产出富集 p 值。
 implementations:
-- id: scp-cellscoring
-  title: SCP CellScoring 的 Seurat/AddModuleScore 分支
-  impl_tier: default
-  language: R
-  modality: scRNA-seq
-  source_paper: SCP
-  entrypoint: code/analysis.R:run_gene_set_scoring
-  dependencies:
-  - Seurat
-  - SeuratObject
-  - Matrix
-  - BiocParallel
-  - rlang
-  - ggplot2
-  verification: verification/scp-cellscoring-standalone.json
 - id: progeny-pathway-activity
   title: PROGENy 14 经典信号通路活性推断与亚群 Z-score 汇总
   impl_tier: variant
@@ -57,7 +42,7 @@ implementations:
   verification: verification/progeny-pathway-activity.json
 - id: aucell-scrna-scoring
   title: 原生 AUCell 单细胞秩次基因集活性打分
-  impl_tier: variant
+  impl_tier: default
   language: R
   modality: scRNA-seq
   source_paper: 2026-li-pdac-lmic
@@ -152,24 +137,6 @@ keywords:
 - 动力学模拟
 - 通路活性
 figure_relations:
-- figure: templates/pathway-stat-violin
-  compatibility: adaptable
-  reason: 通路签名分数按细胞类型/组展示分布，可复用小提琴模板；模板不重算分数或检验。
-  prerequisites:
-  - 同一 pathway 定义和单位；celltype/group 标签一致。
-  - p/mean/SD 由分析阶段预计算并说明来源；细胞水平 p 仅作描述，不能当样本级推断。
-  adaptation: 导出 render-grouped-values.csv 和可选的 render-group-summaries.csv；细胞级 p 只作描述。
-  evidence:
-  - methods/gene-set-scoring.md#输出
-  - methods/scrna-pathway-signature-ensemble.md#知识关联检查
-  - methods/scrna-pathway-signature-ensemble.md#输出
-  - layouts/2026-10-22-glaucoma-scrna__fig06-pathway-violin.md#适用
-  - templates/pathway-stat-violin/spec.json
-  - templates/pathway-stat-violin/verify/verify.json
-  verification:
-    state: not_run
-    scope: 2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
-    evidence: []
 - figure: templates/scrna-feature-umap-grid
   compatibility: adaptable
   reason: 多条基因集打分结果可按特征展开为单细胞 UMAP 网格（default 主推连续分布画风）；模板不重算打分。
@@ -184,88 +151,6 @@ figure_relations:
     state: not_run
     scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     evidence: []
-- figure: templates/pathway-zscore-heatmap
-  compatibility: adaptable
-  reason: PROGENy 等通路活性或功能模块基因集跨亚群 Z-score 均值可切换为 variant 分块矩阵热图；模板不重算打分。
-  prerequisites:
-  - Z-score 按亚群聚合后跨群标准化；不同打分算法的分数不可直接混在同一标尺。
-  adaptation: 导出 pathway_zscore_heatmap.csv（cluster, feature, block, zscore, 可选 is_deg）。
-  evidence:
-  - methods/gene-set-scoring.md#输出
-  - templates/pathway-zscore-heatmap/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/metabolism-lollipop-dotplot
-  compatibility: adaptable
-  reason: 各亚群 Top 代谢通路富集/打分强度与倍数变化可切换为 variant 棒棒糖点图；模板不重算打分。
-  prerequisites:
-  - 统一背景与归一化口径；相同通路跨亚群横向比较须保持同一评分标准。
-  adaptation: 导出 metabolism_lollipop.csv（cluster, pathway, neg_log10_pval, fold_enrichment）。
-  evidence:
-  - methods/gene-set-scoring.md#输出
-  - templates/metabolism-lollipop-dotplot/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/stage-track-block-heatmap
-  compatibility: adaptable
-  reason: 跨临床分期/微区样本的 ssGSEA 通路活性或特征基因 Z-score 可切换为 variant 顶部分期色带+分块热图（Cancer Discovery
-    画风）；模板不重算打分。
-  prerequisites:
-  - 得分矩阵列名与 sample_meta.sample_id 按键严格对齐；同块特征采用一致的标准化与截断尺度。
-  adaptation: 导出 stage_heatmap_scores.csv 与 stage_sample_meta.csv（sample_id, site）。
-  evidence:
-  - methods/gene-set-scoring.md#输出
-  - templates/stage-track-block-heatmap/spec.json
-  - templates/stage-track-block-heatmap/verify/verify.json
-  verification:
-    state: not_run
-    scope: 2026-11-21 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/faceted-overlap-density
-  compatibility: adaptable
-  reason: 特征基因或基因集签名在两组样本（如 MIS vs EM/IM）间的分布差异可绘制为分面半透明重叠高斯核密度图与顶部红色显著性星号横线。
-  prerequisites:
-  - 每组样本量 >= 3 且方差非零以支持高斯 KDE 拟合。
-  adaptation: 导出 gene_group_density_long.csv（gene, sample_id, group, log2_expr）。
-  evidence:
-  - methods/gene-set-scoring.md#输出
-  - templates/faceted-overlap-density/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/pheatmap-grouped-bordered
-  compatibility: adaptable
-  reason: pheatmap 紧凑黑框 4 组热图（顶部注释条+左侧竖色条+完整通路名），可切换为 variant 代谢/通路热图。
-  prerequisites:
-  - 提供分组特征均值矩阵。
-  adaptation: 导出 pheatmap_grouped_scores.csv。
-  evidence:
-  - methods/gene-set-scoring.md#输出
-  - templates/pheatmap-grouped-bordered/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
-    evidence:
-    - templates/pheatmap-grouped-bordered/verify/figure.png
-- figure: templates/circos-tf-pathway-ring
-  compatibility: adaptable
-  reason: DoRothEA/VIPER 或 SCENIC 推断的转录因子-靶基因-通路调控关系可绘制为默认（default）半圆双环关联图；模板不执行调控子推断。
-  prerequisites:
-  - 已筛选核心转录因子及其高置信靶基因与调控方向（mor）。
-  adaptation: 导出 tf_target_ring.csv（tf, target, mor, pathway）。
-  evidence:
-  - methods/gene-set-scoring.md#输出
-  - templates/circos-tf-pathway-ring/spec.json
-  verification:
-    state: not_run
-    scope: '2026-11-23 核对契约并通过 Paper #4 真实 PB CNBP+ TF 靶基因表 verify-template 验证。'
-    evidence:
-    - templates/circos-tf-pathway-ring/verify/figure.png
 next_steps:
 - direction: 方向 1：按高/低活性得分分组深挖差异与轨迹
   when: 识别出高活性细胞亚群（如 High-Lactylation 亚群）后，比较高低分组差异或拟时序动态时
@@ -274,33 +159,28 @@ next_steps:
   - methods/trajectory-inference
   intermediate_interface: deg-result-table
   viz_templates:
-  - templates/pathway-stat-violin
-  - templates/scp-expr-ridge
-  - templates/scp-feature-heatmap
+  - templates/borderless-violin-pointrange
+  - templates/dual-scale-pathway-comp-heatmap
   - templates/scrna-feature-umap-grid
-  - templates/pathway-zscore-heatmap
-  - templates/metabolism-lollipop-dotplot
+  - templates/roe-centered-colorbar-heatmap
 - direction: 方向 2：高/低活性亚群间 CellChat 细胞通讯比较
   when: 探究主题打分高活性亚群与微环境其他细胞的配受体信号差异时
   analysis_templates:
   - methods/cell-cell-communication
-  - recipes/figureya-310cpdbchordgramv2
+  - templates/cellchat-circos-multi
   intermediate_interface: cellchat-lr-table
   viz_templates:
   - templates/cellchat-circos-multi
-  - templates/scp-flow-chord
-  - templates/scp-flow-sankey
 - direction: 方向 3：主题基因集投射 Bulk 队列分型与预后建模
   when: 将主题基因集用于 Bulk 队列分子分型、生存分层与机器学习建模时
   analysis_templates:
   - methods/survival-prognosis-analysis
-  - recipes/figureya-69cancersubtype
-  - recipes/figureya-293plus-binaryclassificationml
+  - methods/binary-ml-benchmark
   - methods/shap-explanation
   intermediate_interface: model-prediction-shap
   viz_templates:
-  - templates/km-survival-curve
-  - templates/subgroup-hazard-forest
+  - templates/km-paired-topbox-survminer
+  - templates/aligned-table-arrow-forest
   - templates/shap-beeswarm
 data_domains:
 - single-cell
@@ -335,35 +215,14 @@ render_bridges:
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/gene-set-scoring/code/analysis.R](/files/wiki/methods/gene-set-scoring/code/analysis.R) · [methods/gene-set-scoring/code/aucell_scrna_scoring.R](/files/wiki/methods/gene-set-scoring/code/aucell_scrna_scoring.R) · [methods/gene-set-scoring/code/dorothea_viper_tf.R](/files/wiki/methods/gene-set-scoring/code/dorothea_viper_tf.R) · [methods/gene-set-scoring/code/gsva_bulk_scoring.R](/files/wiki/methods/gene-set-scoring/code/gsva_bulk_scoring.R) · [methods/gene-set-scoring/code/irgsea_multi_method_rra.R](/files/wiki/methods/gene-set-scoring/code/irgsea_multi_method_rra.R) · [methods/gene-set-scoring/code/progeny_pathway_activity.R](/files/wiki/methods/gene-set-scoring/code/progeny_pathway_activity.R) · [methods/gene-set-scoring/code/scfea_gnn_flux.py](/files/wiki/methods/gene-set-scoring/code/scfea_gnn_flux.py) · [methods/gene-set-scoring/code/scmetabolism_vision.R](/files/wiki/methods/gene-set-scoring/code/scmetabolism_vision.R) · [methods/gene-set-scoring/code/scoring_native.R](/files/wiki/methods/gene-set-scoring/code/scoring_native.R)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：按高/低活性得分分组深挖差异与轨迹**（触发条件：识别出高活性细胞亚群（如 High-Lactylation 亚群）后，比较高低分组差异或拟时序动态时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/trajectory-inference；可视化模版：templates/pathway-stat-violin、templates/scp-expr-ridge、templates/scp-feature-heatmap、templates/scrna-feature-umap-grid、templates/pathway-zscore-heatmap、templates/metabolism-lollipop-dotplot）
-  - **方向 2：高/低活性亚群间 CellChat 细胞通讯比较**（触发条件：探究主题打分高活性亚群与微环境其他细胞的配受体信号差异时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication、recipes/figureya-310cpdbchordgramv2；可视化模版：templates/cellchat-circos-multi、templates/scp-flow-chord、templates/scp-flow-sankey）
-  - **方向 3：主题基因集投射 Bulk 队列分型与预后建模**（触发条件：将主题基因集用于 Bulk 队列分子分型、生存分层与机器学习建模时；中间表：model-prediction-shap；分析模版：methods/survival-prognosis-analysis、recipes/figureya-69cancersubtype、recipes/figureya-293plus-binaryclassificationml、methods/shap-explanation；可视化模版：templates/km-survival-curve、templates/subgroup-hazard-forest、templates/shap-beeswarm）
+  - **方向 1：按高/低活性得分分组深挖差异与轨迹**（触发条件：识别出高活性细胞亚群（如 High-Lactylation 亚群）后，比较高低分组差异或拟时序动态时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/trajectory-inference；可视化模版：templates/borderless-violin-pointrange、templates/dual-scale-pathway-comp-heatmap、templates/scrna-feature-umap-grid、templates/roe-centered-colorbar-heatmap）
+  - **方向 2：高/低活性亚群间 CellChat 细胞通讯比较**（触发条件：探究主题打分高活性亚群与微环境其他细胞的配受体信号差异时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication、templates/cellchat-circos-multi；可视化模版：templates/cellchat-circos-multi）
+  - **方向 3：主题基因集投射 Bulk 队列分型与预后建模**（触发条件：将主题基因集用于 Bulk 队列分子分型、生存分层与机器学习建模时；中间表：model-prediction-shap；分析模版：methods/survival-prognosis-analysis、methods/binary-ml-benchmark、methods/shap-explanation；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest、templates/shap-beeswarm）
 
 - 方法配图关系（语义审查）：
-  - [[templates/pathway-stat-violin|分组小提琴图（含统计标注）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
-    - 依据：通路签名分数按细胞类型/组展示分布，可复用小提琴模板；模板不重算分数或检验。；前提：同一 pathway 定义和单位；celltype/group 标签一致。；p/mean/SD 由分析阶段预计算并说明来源；细胞水平 p 仅作描述，不能当样本级推断。；适配：导出 render-grouped-values.csv 和可选的 render-group-summaries.csv；细胞级 p 只作描述。
-    - 关系证据：methods/gene-set-scoring.md#输出；methods/scrna-pathway-signature-ensemble.md#知识关联检查；methods/scrna-pathway-signature-ensemble.md#输出；layouts/2026-10-22-glaucoma-scrna__fig06-pathway-violin.md#适用；templates/pathway-stat-violin/spec.json；templates/pathway-stat-violin/verify/verify.json；运行证据：无
   - [[templates/scrna-feature-umap-grid|标志基因表达 UMAP 网格（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：多条基因集打分结果可按特征展开为单细胞 UMAP 网格（default 主推连续分布画风）；模板不重算打分。；前提：同一细胞集与同源 UMAP 坐标；各特征得分尺度与截取上限说明。；适配：导出 render-umap-feature-long.csv（cell_id, umap_1, umap_2, group, feature, value）。
     - 关系证据：methods/gene-set-scoring.md#输出；templates/scrna-feature-umap-grid/spec.json；运行证据：无
-  - [[templates/pathway-zscore-heatmap|功能基因与通路Zscore热图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：PROGENy 等通路活性或功能模块基因集跨亚群 Z-score 均值可切换为 variant 分块矩阵热图；模板不重算打分。；前提：Z-score 按亚群聚合后跨群标准化；不同打分算法的分数不可直接混在同一标尺。；适配：导出 pathway_zscore_heatmap.csv（cluster, feature, block, zscore, 可选 is_deg）。
-    - 关系证据：methods/gene-set-scoring.md#输出；templates/pathway-zscore-heatmap/spec.json；运行证据：无
-  - [[templates/metabolism-lollipop-dotplot|多亚群代谢通路棒棒糖图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：各亚群 Top 代谢通路富集/打分强度与倍数变化可切换为 variant 棒棒糖点图；模板不重算打分。；前提：统一背景与归一化口径；相同通路跨亚群横向比较须保持同一评分标准。；适配：导出 metabolism_lollipop.csv（cluster, pathway, neg_log10_pval, fold_enrichment）。
-    - 关系证据：methods/gene-set-scoring.md#输出；templates/metabolism-lollipop-dotplot/spec.json；运行证据：无
-  - [[templates/stage-track-block-heatmap|分期色带分块通路热图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-21 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：跨临床分期/微区样本的 ssGSEA 通路活性或特征基因 Z-score 可切换为 variant 顶部分期色带+分块热图（Cancer Discovery 画风）；模板不重算打分。；前提：得分矩阵列名与 sample_meta.sample_id 按键严格对齐；同块特征采用一致的标准化与截断尺度。；适配：导出 stage_heatmap_scores.csv 与 stage_sample_meta.csv（sample_id, site）。
-    - 关系证据：methods/gene-set-scoring.md#输出；templates/stage-track-block-heatmap/spec.json；templates/stage-track-block-heatmap/verify/verify.json；运行证据：无
-  - [[templates/faceted-overlap-density|多基因分面双组半透明重叠核密度图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：特征基因或基因集签名在两组样本（如 MIS vs EM/IM）间的分布差异可绘制为分面半透明重叠高斯核密度图与顶部红色显著性星号横线。；前提：每组样本量 >= 3 且方差非零以支持高斯 KDE 拟合。；适配：导出 gene_group_density_long.csv（gene, sample_id, group, log2_expr）。
-    - 关系证据：methods/gene-set-scoring.md#输出；templates/faceted-overlap-density/spec.json；运行证据：无
-  - [[templates/pheatmap-grouped-bordered|pheatmap 紧凑黑框分组注释热图（代谢/通路活性）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
-    - 依据：pheatmap 紧凑黑框 4 组热图（顶部注释条+左侧竖色条+完整通路名），可切换为 variant 代谢/通路热图。；前提：提供分组特征均值矩阵。；适配：导出 pheatmap_grouped_scores.csv。
-    - 关系证据：methods/gene-set-scoring.md#输出；templates/pheatmap-grouped-bordered/spec.json；运行证据：templates/pheatmap-grouped-bordered/verify/figure.png
-  - [[templates/circos-tf-pathway-ring|半圆双环转录因子-靶基因-通路关联图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实 PB CNBP+ TF 靶基因表 verify-template 验证。
-    - 依据：DoRothEA/VIPER 或 SCENIC 推断的转录因子-靶基因-通路调控关系可绘制为默认（default）半圆双环关联图；模板不执行调控子推断。；前提：已筛选核心转录因子及其高置信靶基因与调控方向（mor）。；适配：导出 tf_target_ring.csv（tf, target, mor, pathway）。
-    - 关系证据：methods/gene-set-scoring.md#输出；templates/circos-tf-pathway-ring/spec.json；运行证据：templates/circos-tf-pathway-ring/verify/figure.png
 <!-- facts:end -->
 
 ## 用途
@@ -380,7 +239,7 @@ Seurat `AddModuleScore` 用同表达量分箱的对照基因校正背景；AUCel
 
 | 策略 / 实现 | 原始来源 | 输入与目标 | 本库状态 |
 |---|---|---|---|
-| SCP `CellScoring` 的 Seurat/AddModuleScore 分支 | [[methods/scp-de-enrichment-dynamic]]；`SCP-local/R/SCP-analysis.R` | Seurat + 命名基因集；每细胞分数 | 已封装并 verified（显式 `name="X"`） |
+| SCP `CellScoring` 的 Seurat/AddModuleScore 分支 | ；`SCP-local/R/SCP-analysis.R` | Seurat + 命名基因集；每细胞分数 | 已封装并 verified（显式 `name="X"`） |
 | AUCell / UCell 分支 | 同上 | 排序或签名分数 | 未运行；依赖缺失 |
 | 青光眼 `score_pathway_signatures.R` 的五种分数相加 | [[methods/scrna-pathway-signature-ensemble]]；`source/score_pathway_signatures.R` | AddModuleScore/AUCell/ssGSEA/UCell/singscore 求和 | 课题特定组合，不是通用标准；原脚本未函数化、未验证 |
 ## 适用
@@ -411,7 +270,7 @@ Seurat 对象、命名基因集列表（list）、`assay`/`slot`；基因集内�
 
 本目录是所选分支的最小调用闭包：复制 `code/`（以及 `runtime.json` 列出的资源）即可在课题环境运行，不再需要完整 `SCP-local`。`bundle` 参数仅为兼容旧调用而接受，函数不会读取；必要/可选依赖、复制清单和独立性证据见 `runtime.json` 与 `verification/*-portability.json`。
 
-入口 `methods/gene-set-scoring/code/analysis.R:run_gene_set_scoring(srt, bundle = NULL, parameters)`，封装 SCP `CellScoring` 的 Seurat 分支。2026-10-23 在 `pancreas_sub` 80 细胞、两个命名基因集上实际调用，分数与保留的完整 bundle 参考一致（异目录复制、新进程、`BiocParallel::SerialParam()`）；调用参数含 `name="X"`，这是对上游空 name 列名缺陷的显式适配，不改变打分算法。
+入口 `methods/gene-set-scoring/code/analysis.R:run_gene_set_scoring(srt, bundle = NULL, parameters)`，封装 SCP `CellScoring` 的 Seurat 分支。2026-10-23 在 `pancreas_sub` 80 细胞、两个命名基因集上实际调用，分数与保留的完整 bundle 参考一致（异目录复制、新进程、`BiocParallel::SerialParam`）；调用参数含 `name="X"`，这是对上游空 name 列名缺陷的显式适配，不改变打分算法。
 
 AUCell、UCell 分支未运行（本机缺包）；原始课题的五种分数求和脚本保留在来源页，不作为本页通用实现。
 
@@ -426,7 +285,7 @@ AUCell、UCell 分支未运行（本机缺包）；原始课题的五种分数�
 
 ### scop 候选来源（未运行）
 
-另有 [[methods/scop-analysis-guide|scop 0.9.2 候选来源]]：`CellScoring`、`RunGSVA`、`RunMetabolism`。各打分方法的量纲和假设不同，不能将分数相加或直接作相同尺度比较。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
+另有 ：`CellScoring`、`RunGSVA`、`RunMetabolism`。各打分方法的量纲和假设不同，不能将分数相加或直接作相同尺度比较。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
 
 ## 使用记录
 

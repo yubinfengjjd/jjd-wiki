@@ -3,7 +3,8 @@ type: template
 id: coexpr-sphere-network
 title: hdWGCNA 共表达模块球体网络图
 status: ready
-layouts: []
+layouts:
+- 2026-11-19-hdwgcna-network__fig01
 sources:
 - layouts/2026-11-19-hdwgcna-network__fig01
 panels: []
@@ -24,7 +25,7 @@ keywords:
 - ggrepel
 - 共表达网络
 favorite: false
-style_tier: variant
+style_tier: default
 journal_style: hdWGCNA
 ---
 # hdWGCNA 共表达模块球体网络图
@@ -32,7 +33,8 @@ journal_style: hdWGCNA
 ![[templates/coexpr-sphere-network/preview.png]]
 
 <!-- facts:start -->
-- 来源：[[layouts/2026-11-19-hdwgcna-network__fig01|hdWGCNA 共表达模块球体网络图]]
+- 来源：[[layouts/2026-11-19-hdwgcna-network__fig01|hdWGCNA 共表达模块球体网络图]] · [[layouts/2026-11-19-hdwgcna-network__fig01|hdWGCNA 共表达模块球体网络图]]
+- 面板（来源版式）：
 - 语言：r
 - 标签：transcriptomics、single-cell
 - 图型：[[chart-types/network]]

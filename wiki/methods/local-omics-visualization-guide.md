@@ -47,7 +47,7 @@ implementations: []
 ## 适用
 
 - 查阅历史本地组学绘图包装脚本的归档位置。
-- 跳转至规范可视化模板库（`wiki/templates/`）与原生绘图入口（如 [[methods/scp-viz-dimplots]]、[[methods/scp-viz-statplots]]）。
+- 跳转至规范可视化模板库（`wiki/templates/`）与原生绘图入口（如 、）。
 
 ## 不适用
 
@@ -73,7 +73,7 @@ implementations: []
 
 ## 知识关联检查
 
-已与 `wiki/templates/` 规范可视化模板及 [[methods/scp-viz-dimplots]] 等入口对齐，本页仅作归档摘要保留以维持历史引用不断链。
+已与 `wiki/templates/` 规范可视化模板及  等入口对齐，本页仅作归档摘要保留以维持历史引用不断链。
 
 <!-- user:start -->
 <!-- user:end -->

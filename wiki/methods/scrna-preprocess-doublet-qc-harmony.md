@@ -98,7 +98,6 @@ data_contract:
 ## 输出
 
 - `GSE251716_seurat.Rdata`：含 counts、样本、QC、PCA/harmony/UMAP、8 个分辨率聚类。
-- 课题内可导出为下游表（不是原脚本自动写出的 CSV）：
   - `umap-coordinates.csv`：`cell_id, umap_1, umap_2`，供 UMAP 类图使用。
   - `cell-metadata.csv`：`cell_id, sample, condition, cluster, celltype, nFeature_RNA, nCount_RNA, percent_mt`。
   - `feature-long.csv`：`cell_id, feature, value`，供 marker 特征图使用。

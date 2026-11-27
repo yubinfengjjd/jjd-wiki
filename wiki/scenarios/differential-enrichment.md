@@ -3,20 +3,12 @@ type: scenario
 id: differential-enrichment
 title: 差异表达与富集分析
 picks:
-- id: templates/scp-de-volcano
+- id: templates/libra-deltapct-volcano
   note: 已确认可换数据的火山图模板（L2）
-- id: recipes/figureya-59volcanov2
-  note: FigureYa 经典与进阶火山图
-- id: recipes/figureya-13gsea-java-update
+- id: templates/gseavis-multigrid-running-es
   note: Java GSEA 输出的多通路美化图
-- id: recipes/figureya-61gsva
+- id: methods/gene-set-scoring
   note: GSVA 通路评分 + limma 差异
-- id: recipes/figureya-39bar
-  note: 正负方向发散柱图（接 GSVA 结果）
-- id: recipes/figureya-11bubble
-  note: 多组富集对角气泡图
-- id: recipes/figureya-153ccgraph
-  note: 层级关系同心环图
 - id: methods/differential-expression
   note: 差异表达方法页
 - id: methods/gene-set-enrichment
@@ -55,10 +47,8 @@ steps:
   - 跨队列正常对照（如 GTEx 正常 vs TCGA 肿瘤）必须拆源质控与批次核验，严禁未校正直接混跑差异表达
   templates:
   - methods/differential-expression
-  - templates/scp-de-volcano
-  - templates/bulk-de-volcano
-  - templates/multicluster-deg-manhattan
-  - templates/scp-group-heatmap
+  - templates/libra-deltapct-volcano
+  - templates/dual-scale-pathway-comp-heatmap
   next_steps:
   - ora-gsea-enrichment
   - geneset-activity-scoring
@@ -77,10 +67,7 @@ steps:
   - 跨物种（人/鼠）基因符号大小写与同源映射须在富集前统一核对并检查映射覆盖率
   templates:
   - methods/gene-set-enrichment
-  - templates/gsea-running-enrichment
-  - templates/gseavis-tri-track
-  - templates/kegg-cluster-bubble
-  - templates/cluster-kegg-bars
+  - templates/gseavis-multigrid-running-es
   next_steps:
   - cross-set-integration
 - id: geneset-activity-scoring
@@ -98,10 +85,8 @@ steps:
     v5 须显式 JoinLayers 并按分层族执行 BH-FDR）
   templates:
   - methods/gene-set-scoring
-  - templates/pathway-zscore-heatmap
-  - templates/pathway-stat-violin
-  - templates/scp-expr-ridge
-  - templates/fy-bar
+  - templates/roe-centered-colorbar-heatmap
+  - templates/borderless-violin-pointrange
   next_steps:
   - cross-set-integration
 - id: cross-set-integration
@@ -118,12 +103,9 @@ steps:
   preconditions:
   - 跨队列取交集前必须核对基因 ID 版本统一且变化方向（上调/下调）一致，避免反向显著基因被误并入交集
   templates:
-  - templates/set-venn
-  - templates/set-upset
-  - templates/fy-bubble
+  - templates/irgsea-activated-upset
   next_steps: []
 ---
-
 # 差异表达与富集分析
 
 ## 什么时候用
@@ -139,13 +121,11 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[templates/scp-de-volcano|差异表达火山图]] | L2 | ready · 可用 | 已确认可换数据的火山图模板（L2） |
-| [[recipes/figureya-59volcanov2|差异表达火山图（经典与进阶）]] | L1 | ready · 运行 pass | FigureYa 经典与进阶火山图 |
-| [[recipes/figureya-13gsea-java-update|Java GSEA 结果多通路美化图]] | L1 | ready · 运行 pass | Java GSEA 输出的多通路美化图 |
-| [[recipes/figureya-61gsva|GSVA 通路评分与组间差异]] | L1 | ready · 运行 pass | GSVA 通路评分 + limma 差异 |
-| [[recipes/figureya-39bar|分组着色柱图与正负富集柱图]] | L1 | ready · 运行 pass | 正负方向发散柱图（接 GSVA 结果） |
-| [[methods/differential-expression|差异表达分析]] | L2 | ready · 可用 | 差异表达方法页 |
-| [[methods/gene-set-enrichment|基因集富集分析]] | L2 | ready · 可用 | 基因集富集方法页 |
+| [[templates/libra-deltapct-volcano|Libra双向DeltaPct火山图]] | L2 | ready | 已确认可换数据的火山图模板（L2） |
+| [[templates/gseavis-multigrid-running-es|多通路运行富集曲线网格图（GseaVis条码红蓝带）]] | L2 | ready | Java GSEA 输出的多通路美化图 |
+| [[methods/gene-set-scoring|基因集与通路签名打分]] | note | ready | GSVA 通路评分 + limma 差异 |
+| [[methods/differential-expression|差异表达分析]] | note | ready | 差异表达方法页 |
+| [[methods/gene-set-enrichment|基因集富集分析]] | note | ready | 基因集富集方法页 |
 <!-- facts:end -->
 
 ## 注意

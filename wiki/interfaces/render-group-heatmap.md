@@ -45,7 +45,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：[[templates/cancersea-multitrack-oncoplot|多轨对齐 TCGA 突变瀑布图+CancerSEA ssGSEA 热图+临床色带]] · [[templates/scp-group-dot-heatmap|分组表达点阵热图]] · [[templates/scp-group-heatmap|分组热图（多分组注释）]]
+- 使用的模板：[[templates/cancersea-multitrack-oncoplot|多轨对齐 TCGA 突变瀑布图+CancerSEA ssGSEA 热图+临床色带]]
 <!-- facts:end -->
 
 ## 含义

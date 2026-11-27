@@ -2,7 +2,7 @@
 type: layout
 id: 2026-10-19-regression-stability__fig04-boxplot-panel
 title: 多模型逐折指标：箱线、散点与均值
-status: pending_template
+status: archived
 gallery_entry: 2026-10-19-regression-stability/figures/fig04-boxplot-panel
 gallery_version: 1
 language: python
@@ -26,6 +26,7 @@ keywords:
 - 回归评估
 - 模型比较
 - 折外预测
+archived_from: pending_template
 ---
 # 多模型逐折指标：箱线、散点与均值
 

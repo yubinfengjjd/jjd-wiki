@@ -2,7 +2,7 @@
 type: layout
 id: 2026-10-22-glaucoma-scrna__fig04-cell-proportion-flow
 title: 细胞比例堆叠与流带（GSE251716）
-status: pending_template
+status: archived
 gallery_entry: 2026-10-22-glaucoma-scrna/figures/fig04-cell-proportion-flow
 gallery_version: 1
 signedoff_version: 1
@@ -22,6 +22,7 @@ favorite: false
 keywords:
 - GSE251716
 - proportion
+archived_from: pending_template
 ---
 # 细胞比例堆叠与流带（GSE251716）
 

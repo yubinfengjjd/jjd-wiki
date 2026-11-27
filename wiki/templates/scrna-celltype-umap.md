@@ -65,7 +65,7 @@ favorite: false
 
 ## 适用
 
-适用于单细胞转录组全局或亚群细胞类型 UMAP 展示，输入标准接口 [[interfaces/render-umap-groups]]（`cell_id, umap_1, umap_2, group`），采用原生 `tidydr::theme_dr()` 左下短 L 箭头轴、白晕防遮挡 `ggrepel` 光学字号簇标签（自适应 12+ 长名亚群与极小簇 `n=15`）、可选虚线轮廓包络及纯白画布，对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 1B / 2B / 3A / 4F / SFig. 1A 铁律 7 黄金标杆画风。
+适用于单细胞转录组全局或亚群细胞类型 UMAP 展示，输入标准接口 [[interfaces/render-umap-groups]]（`cell_id, umap_1, umap_2, group`），采用原生 `tidydr::theme_dr` 左下短 L 箭头轴、白晕防遮挡 `ggrepel` 光学字号簇标签（自适应 12+ 长名亚群与极小簇 `n=15`）、可选虚线轮廓包络及纯白画布，对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) Fig. 1B / 2B / 3A / 4F / SFig. 1A 铁律 7 黄金标杆画风。
 
 ## 不适用
 

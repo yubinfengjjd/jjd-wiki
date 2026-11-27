@@ -64,8 +64,8 @@ next_steps:
   - methods/survival-prognosis-analysis
   intermediate_interface: survival-time-event-group
   viz_templates:
-  - templates/km-survival-curve
-  - templates/subgroup-hazard-forest
+  - templates/km-paired-topbox-survminer
+  - templates/aligned-table-arrow-forest
 - direction: 方向 2：对比不同分子亚型间的肿瘤微环境与免疫浸润特征
   when: 刻画各分子亚型在免疫细胞丰度、免疫检查点与免疫分型上的异质性时
   analysis_templates:
@@ -79,7 +79,7 @@ next_steps:
   - methods/gene-set-enrichment
   intermediate_interface: deg-result-table
   viz_templates:
-  - templates/bulk-de-volcano
+  - templates/libra-deltapct-volcano
 ---
 # 表达谱无监督聚类、分子分型与降维排序
 
@@ -91,13 +91,13 @@ next_steps:
 - 分析用途：降维与聚类
 - 输入接口：未声明
 - 输出接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]] · [[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]（ready） · [[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]（ready） · [[templates/outlier-free-classic-grouped-boxplot|无外框去离群点经典轴多特征分组箱线图（纯画布）]]（ready） · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready） · [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]（ready） · [[templates/subgroup-hazard-forest|亚组分析森林图]]（ready）
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]（ready） · [[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]（ready） · [[templates/outlier-free-classic-grouped-boxplot|无外框去离群点经典轴多特征分组箱线图（纯画布）]]（ready） · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready） · [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R](/files/wiki/methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：检验分子亚型之间的临床生存预后差异**（触发条件：基于共识聚类确定稳健分子亚型后，比较不同亚型的生存曲线与预后风险比时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-survival-curve、templates/subgroup-hazard-forest）
+  - **方向 1：检验分子亚型之间的临床生存预后差异**（触发条件：基于共识聚类确定稳健分子亚型后，比较不同亚型的生存曲线与预后风险比时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
   - **方向 2：对比不同分子亚型间的肿瘤微环境与免疫浸润特征**（触发条件：刻画各分子亚型在免疫细胞丰度、免疫检查点与免疫分型上的异质性时；中间表：pathway-score-table；分析模版：methods/immune-infiltration-tme；可视化模版：无）
-  - **方向 3：识别各分子亚型的特异性标记基因与差异通路**（触发条件：通过一对多差异分析与功能富集解释各分型的分子生物学特征时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment；可视化模版：templates/bulk-de-volcano）
+  - **方向 3：识别各分子亚型的特异性标记基因与差异通路**（触发条件：通过一对多差异分析与功能富集解释各分型的分子生物学特征时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment；可视化模版：templates/libra-deltapct-volcano）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。
@@ -130,7 +130,7 @@ next_steps:
 
 ## 代码
 
-本锚点页当前尚未封装独立可运行的本库 R/Python 分析模块。请参考下方的 FigureYa L1 参考源码配方（如 `figureya-69cancersubtype`、`figureya-202consensusgene`、`figureya-38pca`、`figureya-229pcoa`、`figureya-48adonis`、`figureya-91cluster-heatmap`）查看共识聚类与降维排序实现。
+本锚点页当前尚未封装独立可运行的本库 R/Python 分析模块。请参考下方的 FigureYa L1 参考源码配方（如 、）查看共识聚类与降维排序实现。
 
 ## 输出
 

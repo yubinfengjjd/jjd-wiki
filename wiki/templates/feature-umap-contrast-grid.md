@@ -45,7 +45,7 @@ favorite: false
 
 ## 适用
 
-适用于将 2–9+ 个不同量纲的基因程序得分（如 Meta-Program UCell 得分、通路活性或连续特征）投射于单细胞 UMAP 密集网格：每子图高值点置顶绘制、独立右侧黑框色条精确展示各自实测刻度（自动精简至 3–4 刻度零遮挡）、非满格网格自动 `plot_spacer()` 留白，对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) SFig. 3A 铁律 7 标杆画风。
+适用于将 2–9+ 个不同量纲的基因程序得分（如 Meta-Program UCell 得分、通路活性或连续特征）投射于单细胞 UMAP 密集网格：每子图高值点置顶绘制、独立右侧黑框色条精确展示各自实测刻度（自动精简至 3–4 刻度零遮挡）、非满格网格自动 `plot_spacer` 留白，对应 Sun et al. (*npj Precision Oncology*, 2026;10:452) SFig. 3A 铁律 7 标杆画风。
 
 ## 不适用
 

@@ -3,16 +3,6 @@ type: scenario
 id: composition-flow
 title: 组成与流向
 picks:
-- id: recipes/figureya-25sankey-update
-  note: 多层分类流向桑基图
-- id: recipes/figureya-196panpie
-  note: 分组 × 临床分期扇形矩阵
-- id: recipes/figureya-236circgroup
-  note: 分型对应关系圈状热图
-- id: templates/scp-flow-sankey
-  note: 分组流向桑基图（L2）
-- id: templates/scp-comp-ring
-  note: 分组构成同心环（L2）
 - id: templates/cell-prop-flow-bar
   note: 细胞比例堆叠流带（L2）
 tags:
@@ -46,9 +36,6 @@ steps:
   templates:
   - methods/cell-proportion-composition
   - templates/cell-prop-flow-bar
-  - templates/stage-stacked-prop-bar
-  - templates/scp-comp-ring
-  - templates/scp-comp-pie
   next_steps:
   - enrichment-preference-test
   - multilayer-flow-mapping
@@ -67,10 +54,7 @@ steps:
   - 列联表期望频数 < 5 时应改用 Fisher 精确检验或合并稀疏分组
   templates:
   - methods/cell-proportion-composition
-  - templates/roe-cox-heatmap
-  - templates/roe-composition-tri-heatmap
-  - templates/tissue-ratio-prop-combo
-  - templates/cell-prop-radar
+  - templates/roe-centered-colorbar-heatmap
   next_steps: []
 - id: multilayer-flow-mapping
   step: 3
@@ -85,13 +69,9 @@ steps:
   preconditions:
   - 多层分类映射前必须确认跨层样本或细胞 ID 一一对齐，缺失标签不得静默丢弃而不说明流失比例
   templates:
-  - templates/scp-flow-sankey
-  - templates/scp-flow-chord
-  - templates/paired-donut-slopegraph
-  - templates/fy-circgroup
+  - templates/cellchat-circos-multi
   next_steps: []
 ---
-
 # 组成与流向
 
 ## 什么时候用
@@ -107,10 +87,7 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[recipes/figureya-25sankey-update|多层分类流向桑基图]] | L1 | ready · 运行 pass | 多层分类流向桑基图 |
-| [[templates/scp-flow-sankey|分组流向桑基图]] | L2 | ready · 可用 | 分组流向桑基图（L2） |
-| [[templates/scp-comp-ring|分组构成同心环图]] | L2 | ready · 可用 | 分组构成同心环（L2） |
-| [[templates/cell-prop-flow-bar|细胞比例堆叠流带图]] | L2 | ready · 可用 | 细胞比例堆叠流带（L2） |
+| [[templates/cell-prop-flow-bar|细胞比例堆叠流带图]] | L2 | ready | 细胞比例堆叠流带（L2） |
 <!-- facts:end -->
 
 ## 注意

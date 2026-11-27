@@ -6,10 +6,10 @@ playbook: scrna-stepwise-playbook
 status: active
 templates:
 - scrna-celltype-umap
-- marker-bubble-dotplot
+- seurat-faceted-multibox-dotplot
 - cell-prop-flow-bar
-- pathway-stat-violin
-- scp-flow-chord
+- borderless-violin-pointrange
+- cellchat-circos-multi
 methods:
 - cell-quality-control
 - batch-integration
@@ -29,17 +29,17 @@ summary: 哮喘气道单细胞数据集的乳酸化基因集多算法打分、�
 ### Step 1：单细胞质控、去批次整合与细胞类型注释
 
 - **【所用模版】**：[[methods/cell-quality-control]] + [[methods/batch-integration]] + [[methods/cell-type-annotation]] + [[templates/scrna-celltype-umap]]
-- **【观察结果与排坑】**：多样本整合后 UMAP 批间混合良好；结合先验气道上皮与髓系 Marker 气泡图（[[templates/marker-bubble-dotplot]]）完成主细胞类型注释，发现哮喘组单核/巨噬细胞亚群比例升高。
+- **【观察结果与排坑】**：多样本整合后 UMAP 批间混合良好；结合先验气道上皮与髓系 Marker 气泡图（[[templates/seurat-faceted-multibox-dotplot]]）完成主细胞类型注释，发现哮喘组单核/巨噬细胞亚群比例升高。
 - **【触发下一步】**：从注释完成节点进入【方向 1：组成比例校验】与【方向 3：乳酸化主题基因集多算法打分】（接口 `scrna-annotated-cells` -> `pathway-score-table`）。
 
 ### Step 2：细胞组成比例核查与乳酸化主题多算法活性打分
 
-- **【所用模版】**：[[methods/gene-set-scoring]] + [[templates/cell-prop-flow-bar]] + [[templates/pathway-stat-violin]]
+- **【所用模版】**：[[methods/gene-set-scoring]] + [[templates/cell-prop-flow-bar]] + [[templates/borderless-violin-pointrange]]
 - **【观察结果与排坑】**：AUCell/UCell/ssGSEA 多算法打分一致显示哮喘组巨噬细胞乳酸化得分最高；打分合并前需核对基因命名一致性并做 Z-score 标准化，避免单算法尺度和偏倚。
 - **【触发下一步】**：按乳酸化打分中位数将巨噬细胞划分为 High vs Low 亚群，进入【亚群内 DEG 差异分析】、【拟时序轨迹】与【CellChat 通讯比较】。
 
 ### Step 3：高乳酸化巨噬细胞拟时序分化与 CellChat 通讯互作
 
-- **【所用模版】**：[[methods/differential-expression]] + [[methods/trajectory-inference]] + [[recipes/figureya-310cpdbchordgramv2]] + [[templates/scp-flow-chord]]
+- **【所用模版】**：[[methods/differential-expression]] + [[methods/trajectory-inference]] + [[templates/cellchat-circos-multi]]
 - **【观察结果与排坑】**：高乳酸化巨噬细胞富集于炎症激活终末分支，与上皮细胞之间配受体通讯信号增强；提取单核-巨噬谱系单独重降维时去除了跨谱系伪分支干扰。
 - **【触发下一步】**：汇总交集候选靶基因表 `candidate-biomarker-list`，准备向外部哮喘 Bulk 队列投射验证。

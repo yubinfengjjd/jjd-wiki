@@ -54,48 +54,7 @@ keywords:
 - hub gene
 - 共表达网络
 - 蛋白互作网络
-figure_relations:
-- figure: templates/coexpr-hub-radial-network
-  compatibility: adaptable
-  reason: 标准化表达谱构建的 Pearson/WGCNA 共表达网络节点坐标、边表与枢纽基因一步邻域标记可直接渲染为 default 焦橙核心放射网络图；模板不拟合相关矩阵。
-  prerequisites:
-  - 节点与边来自同一相关阈值过滤后的连通分量；明确相关性阈值（如 r >= 0.6）。
-  adaptation: 导出 network_nodes.csv（gene_symbol, x, y, in_s100b_1step, is_key_label）与
-    network_edges.csv（from, to, weight）。
-  evidence:
-  - methods/coexpression-ppi-network.md#输出
-  - templates/coexpr-hub-radial-network/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/ordered-module-track-curve
-  compatibility: adaptable
-  reason: 共表达模块（如 S100B 模块）在按分期与活性排序的微区域/样本上的平均表达轨迹可与底部组织学分期色带组合展示。
-  prerequisites:
-  - mean_log2_norm 为模块内基因在各样本上的平均对数归一化表达量。
-  adaptation: 导出 ordered_module_expression.csv（sample_id, site, mean_log2_norm）。
-  evidence:
-  - methods/coexpression-ppi-network.md#输出
-  - templates/ordered-module-track-curve/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/curved-hub-pathway-net
-  compatibility: adaptable
-  reason: 贝塞尔弧线枢纽基因-信号通路相关星形网络图，可切换为 variant 枢纽网络。
-  prerequisites:
-  - 计算单枢纽基因与多通路相关系数。
-  adaptation: 导出 hub_pathway_edges.csv。
-  evidence:
-  - methods/coexpression-ppi-network.md#输出
-  - templates/curved-hub-pathway-net/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
-    evidence:
-    - templates/curved-hub-pathway-net/verify/figure.png
+figure_relations: []
 next_steps:
 - direction: 方向 1：对核心模块基因做通路富集与功能注释
   when: 识别出与关键临床性状显著相关的 WGCNA 模块或高连通度 PPI 子模块时
@@ -103,7 +62,7 @@ next_steps:
   - methods/gene-set-enrichment
   intermediate_interface: pathway-score-table
   viz_templates:
-  - templates/pathway-stat-violin
+  - templates/borderless-violin-pointrange
 - direction: 方向 2：检验模块枢纽基因的预后价值与风险建模
   when: 将网络筛选出的核心候选基因纳入单/多因素 Cox 生存分析或预后列线图评估时
   analysis_templates:
@@ -111,8 +70,8 @@ next_steps:
   - methods/regression-resampling-evaluation
   intermediate_interface: survival-time-event-group
   viz_templates:
-  - templates/km-survival-curve
-  - templates/subgroup-hazard-forest
+  - templates/km-paired-topbox-survminer
+  - templates/aligned-table-arrow-forest
 - direction: 方向 3：关联药物靶点与 CMap 候选化合物重定位
   when: 围绕核心基因模块或调控网络检索潜在靶向药物或小分子逆转特征时
   analysis_templates:
@@ -134,20 +93,12 @@ next_steps:
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/coexpression-ppi-network/code/spearman_coexpr_hub.py](/files/wiki/methods/coexpression-ppi-network/code/spearman_coexpr_hub.py)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：对核心模块基因做通路富集与功能注释**（触发条件：识别出与关键临床性状显著相关的 WGCNA 模块或高连通度 PPI 子模块时；中间表：pathway-score-table；分析模版：methods/gene-set-enrichment；可视化模版：templates/pathway-stat-violin）
-  - **方向 2：检验模块枢纽基因的预后价值与风险建模**（触发条件：将网络筛选出的核心候选基因纳入单/多因素 Cox 生存分析或预后列线图评估时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis、methods/regression-resampling-evaluation；可视化模版：templates/km-survival-curve、templates/subgroup-hazard-forest）
+  - **方向 1：对核心模块基因做通路富集与功能注释**（触发条件：识别出与关键临床性状显著相关的 WGCNA 模块或高连通度 PPI 子模块时；中间表：pathway-score-table；分析模版：methods/gene-set-enrichment；可视化模版：templates/borderless-violin-pointrange）
+  - **方向 2：检验模块枢纽基因的预后价值与风险建模**（触发条件：将网络筛选出的核心候选基因纳入单/多因素 Cox 生存分析或预后列线图评估时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis、methods/regression-resampling-evaluation；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
   - **方向 3：关联药物靶点与 CMap 候选化合物重定位**（触发条件：围绕核心基因模块或调控网络检索潜在靶向药物或小分子逆转特征时；中间表：subgroup-effect-table；分析模版：methods/drug-sensitivity-repositioning；可视化模版：无）
 
 - 方法配图关系（语义审查）：
-  - [[templates/coexpr-hub-radial-network|枢纽基因共表达放射网络图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：标准化表达谱构建的 Pearson/WGCNA 共表达网络节点坐标、边表与枢纽基因一步邻域标记可直接渲染为 default 焦橙核心放射网络图；模板不拟合相关矩阵。；前提：节点与边来自同一相关阈值过滤后的连通分量；明确相关性阈值（如 r >= 0.6）。；适配：导出 network_nodes.csv（gene_symbol, x, y, in_s100b_1step, is_key_label）与 network_edges.csv（from, to, weight）。
-    - 关系证据：methods/coexpression-ppi-network.md#输出；templates/coexpr-hub-radial-network/spec.json；运行证据：无
-  - [[templates/ordered-module-track-curve|排序样本共表达模块曲线与分期色带图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：共表达模块（如 S100B 模块）在按分期与活性排序的微区域/样本上的平均表达轨迹可与底部组织学分期色带组合展示。；前提：mean_log2_norm 为模块内基因在各样本上的平均对数归一化表达量。；适配：导出 ordered_module_expression.csv（sample_id, site, mean_log2_norm）。
-    - 关系证据：methods/coexpression-ppi-network.md#输出；templates/ordered-module-track-curve/spec.json；运行证据：无
-  - [[templates/curved-hub-pathway-net|贝塞尔弧线枢纽基因-信号通路相关星形网络图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-22 核对契约并通过真实 PDAC 切片 verify-template 验证。
-    - 依据：贝塞尔弧线枢纽基因-信号通路相关星形网络图，可切换为 variant 枢纽网络。；前提：计算单枢纽基因与多通路相关系数。；适配：导出 hub_pathway_edges.csv。
-    - 关系证据：methods/coexpression-ppi-network.md#输出；templates/curved-hub-pathway-net/spec.json；运行证据：templates/curved-hub-pathway-net/verify/figure.png
+  - 暂无已记录关系；接口或标签相同不代表语义已核实。
 <!-- facts:end -->
 
 ## 用途
@@ -181,7 +132,7 @@ next_steps:
 
 - `spearman-coexpr-hub`（`default`, Python, Bulk / mrSEQ）：`code/spearman_coexpr_hub.py:run_spearman_coexpr_hub`，计算全基因 Spearman 秩相关矩阵，按 `|r| >= r_threshold` 构建无向共表达边集、提取指定 Hub 基因（如 `S100B`）1-hop 邻域并计算逐样本模块均值与 Z-score。
 
-WGCNA 与 STRING/PPI 网络扩展流程亦可参考 FigureYa L1 源码配方（`figureya-17wgcna-heatmap`、`figureya-53ppimodule`、`figureya-147interaction`、`figureya-147plus-string`、`figureya-153ccgraph`）。
+WGCNA 与 STRING/PPI 网络扩展流程亦可参考 FigureYa L1 源码配方（、）。
 
 ## 输出
 

@@ -24,8 +24,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：[[methods/survival-prognosis-analysis|生存分析与临床预后建模]]
-- 使用的模板：[[templates/km-paired-topbox-survminer|双栏顶框分层KM生存曲线]] · [[templates/km-survival-curve|KM 生存曲线与风险表]]
-- 经模板关联的方法（经读取该接口的模板；不是 direct，按方法页准备数据）：[[methods/survival-prognosis-analysis|生存分析与临床预后建模]]（adaptable）
+- 使用的模板：[[templates/km-paired-topbox-survminer|双栏顶框分层KM生存曲线]]
 <!-- facts:end -->
 
 ## 含义

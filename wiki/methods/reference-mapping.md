@@ -31,21 +31,6 @@ implementations:
   - Seurat
   - SeuratObject
   verification: verification/seurat-label-transfer-standalone.json
-- id: scp-runseuratmap
-  title: SCP RunSeuratMap UMAP 投影分支
-  language: R
-  entrypoint: code/analysis.R:run_reference_mapping
-  dependencies:
-  - Seurat
-  - SeuratObject
-  - Matrix
-  - rlang
-  - data.table
-  - uwot
-  - intrinsicDimension
-  - dplyr
-  - proxyC
-  verification: verification/scp-runseuratmap-standalone.json
 keywords:
 - reference mapping
 - label transfer
@@ -95,11 +80,10 @@ next_steps:
   when: 核对预测细胞类型在不同临床分组或样本中的占比变化及映射置信度分布时
   analysis_templates:
   - methods/cell-proportion-composition
-  - recipes/figureya-315singlerfraction
+  - templates/cell-prop-flow-bar
   intermediate_interface: cell-proportion-stats
   viz_templates:
   - templates/cell-prop-flow-bar
-  - templates/scp-flow-sankey
 - direction: 方向 2：映射亚群内疾病 vs 对照差异表达与通路打分
   when: 在对齐后的参考注释亚群内比较条件间差异基因与关键基因集活性时
   analysis_templates:
@@ -107,8 +91,8 @@ next_steps:
   - methods/gene-set-scoring
   intermediate_interface: deg-result-table
   viz_templates:
-  - templates/marker-bubble-dotplot
-  - templates/pathway-stat-violin
+  - templates/seurat-faceted-multibox-dotplot
+  - templates/borderless-violin-pointrange
 ---
 # 参考图谱映射
 
@@ -124,8 +108,8 @@ next_steps:
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/reference-mapping/code/analysis.R](/files/wiki/methods/reference-mapping/code/analysis.R) · [methods/reference-mapping/code/reference_native.R](/files/wiki/methods/reference-mapping/code/reference_native.R) · [methods/reference-mapping/code/transfer.R](/files/wiki/methods/reference-mapping/code/transfer.R)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：按样本统计映射后细胞亚群组成比例**（触发条件：核对预测细胞类型在不同临床分组或样本中的占比变化及映射置信度分布时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition、recipes/figureya-315singlerfraction；可视化模版：templates/cell-prop-flow-bar、templates/scp-flow-sankey）
-  - **方向 2：映射亚群内疾病 vs 对照差异表达与通路打分**（触发条件：在对齐后的参考注释亚群内比较条件间差异基因与关键基因集活性时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-scoring；可视化模版：templates/marker-bubble-dotplot、templates/pathway-stat-violin）
+  - **方向 1：按样本统计映射后细胞亚群组成比例**（触发条件：核对预测细胞类型在不同临床分组或样本中的占比变化及映射置信度分布时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition、templates/cell-prop-flow-bar；可视化模版：templates/cell-prop-flow-bar）
+  - **方向 2：映射亚群内疾病 vs 对照差异表达与通路打分**（触发条件：在对齐后的参考注释亚群内比较条件间差异基因与关键基因集活性时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-scoring；可视化模版：templates/seurat-faceted-multibox-dotplot、templates/borderless-violin-pointrange）
 
 - 方法配图关系（语义审查）：
   - [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-10-23 只核对方法输出与模板接口；未运行真实课题分析→出图。
@@ -150,7 +134,7 @@ Seurat 锚点法在 query/ref 之间找相互最近邻，再用 `TransferData` �
 
 | 策略 / 实现 | 原始来源 | 输入与目标 | 本库状态 |
 |---|---|---|---|
-| Seurat `FindTransferAnchors` + `TransferData` 标签转移 | [[methods/scp-annotation-projection]]；`SCP-local/R/SCP-projection.R` 的 `RunSeuratMap` 分支 | query/reference + ref 标签；预测标签/分数 | 已从源码提取并 verified（300 ref/700 query）；不含 UMAP 投影 |
+| Seurat `FindTransferAnchors` + `TransferData` 标签转移 | ；`SCP-local/R/SCP-projection.R` 的 `RunSeuratMap` 分支 | query/reference + ref 标签；预测标签/分数 | 已从源码提取并 verified（300 ref/700 query）；不含 UMAP 投影 |
 | SCP `RunSeuratMap` 的 UMAP 投影 | 同上 | query 投影到参考 UMAP | 投影分支在 Seurat 5.6 下报 `dim.` 错误，`not_run` |
 | 青光眼 marker 手工注释 | [[methods/scrna-marker-annotation]] | marker→类型 | 是注释策略，不是参考映射；不混为同一实现 |
 ## 适用
@@ -197,7 +181,7 @@ query/reference Seurat 对象、`ref_group_col` 标签列、`dims`；reference �
 
 ### scop 候选来源（未运行）
 
-另有 [[methods/scop-analysis-guide|scop 0.9.2 候选来源]]：`RunReferenceMapping`、`RunLabelTransfer`、`RunSeuratMap`、`RunKNNMap`、`RunPCAMap`。投影位置、标签转移与批次整合分别解释；同一细胞同时出现在查询和参考中不是独立验证。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
+另有 ：`RunReferenceMapping`、`RunLabelTransfer`、`RunSeuratMap`、`RunKNNMap`、`RunPCAMap`。投影位置、标签转移与批次整合分别解释；同一细胞同时出现在查询和参考中不是独立验证。 本机尚未执行，不继承本页 SCP/其他实现的验证；未修改本页实现或统计逻辑。
 
 ## 使用记录
 

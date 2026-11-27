@@ -66,7 +66,7 @@ journal_style: Standard
 ## 知识关联检查
 
 - 上游标准接口：主要消费 [[interfaces/cellchat-lr-table|细胞通讯配受体互作表]]（必需），可选配合 [[interfaces/celltype-gene-expression|细胞类型×基因平均表达表]]。
-- 与 [[templates/scp-flow-chord|分组流向和弦图]] 的区别：后者统计单细胞二维计数矩阵，本模板专为细胞通讯的“配受体基因级连线 + 表达热图 + 强度柱状轨”设计，不互相替代。
+- 与  的区别：后者统计单细胞二维计数矩阵，本模板专为细胞通讯的“配受体基因级连线 + 表达热图 + 强度柱状轨”设计，不互相替代。
 
 ## 数据要求
 

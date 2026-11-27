@@ -27,4 +27,6 @@ title: violin
 
 ## 本库模板
 
-- [[templates/pathway-stat-violin|violin · 单panel：分组小提琴与统计标注 青光眼单细胞项目（GSE251716）图表复刻]]
+- [[templates/borderless-violin-pointrange|无描边纯色小提琴与内嵌点须均值标准差图（顶标注中位数）]]
+- [[templates/split-half-violin-pointrange|左右真拼合半小提琴与偏置点须双条件对比图（纯画布）]]
+- [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]

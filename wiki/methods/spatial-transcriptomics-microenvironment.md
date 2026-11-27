@@ -174,168 +174,7 @@ keywords:
 - 空间依赖
 - 空间邻域
 - 微生态
-figure_relations:
-- figure: templates/spatial-feature-grid
-  compatibility: adaptable
-  reason: Visium 空间 Spot 上的连续基因表达、签名密度或 RCTD 反卷积权重可作为 default 主推网格图展示；模板不执行反卷积。
-  prerequisites:
-  - Spot 坐标（x, y）对齐同一切片；各特征独立着色，色深仅在同一特征内比较。
-  adaptation: 导出 spatial_spots_long.csv（x, y, feature, value, 可选 sample）。
-  evidence:
-  - methods/spatial-transcriptomics-microenvironment.md#输出
-  - templates/spatial-feature-grid/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/spatial-coexpr-multichannel
-  compatibility: adaptable
-  reason: 2 至 4 个配受体或 TLS 淋巴细胞标志基因在同一切片/多区域上的通道共定位与高亮区域可切换为 variant 多通道图。
-  prerequisites:
-  - 同一切片内各通道共享 Spot 坐标系；高分位数截断阈值（如 P99）须一致说明。
-  adaptation: 导出 spatial_coexpr_spots.csv（spot_id, x, y, channel, value, 可选 region,
-    highlight_zone）。
-  evidence:
-  - methods/spatial-transcriptomics-microenvironment.md#输出
-  - templates/spatial-coexpr-multichannel/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/spatial-he-deconv-panel
-  compatibility: adaptable
-  reason: 配准 H&E 组织切片裁剪图像与 Visium 空间反卷积权重图并排对照可切换为 variant 组织配准面板。
-  prerequisites:
-  - Spot (x, y) 像素坐标须与 H&E 图像分辨率严格对齐（误差 < 1 像素）。
-  adaptation: 导出 spatial_deconv_spots.csv（spot_id, x, y, feature, score, 可选 region）并附对齐
-    he_image.png。
-  evidence:
-  - methods/spatial-transcriptomics-microenvironment.md#输出
-  - templates/spatial-he-deconv-panel/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/rcn-composition-stacked-heatmap
-  compatibility: adaptable
-  reason: 20 um 空间邻域 LDA/K-means（RCN）或空间滞后肿瘤群落（TCC）的特征 Z-score 可与患者、分期比例轨道合并展示为主推默认（default）复合热图；模板不执行聚类。
-  prerequisites:
-  - 主矩阵与左右轨道表须按 cluster_id 一一对齐；患者与分期比例按独立样本或连续 FOV 汇总。
-  adaptation: 导出 rcn_cluster_zscore.csv 与 rcn_cluster_tracks.csv。
-  evidence:
-  - methods/spatial-transcriptomics-microenvironment.md#输出
-  - templates/rcn-composition-stacked-heatmap/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/voronoi-neighborhood-mosaic
-  compatibility: adaptable
-  reason: 连续物理视野（FOV）单细胞坐标与 RCN/TCC 邻域标签可切换为 variant 高密 Voronoi 多边形空间镶嵌与局部放大图；模板不做空间聚类。
-  prerequisites:
-  - 输入必须为未下采样打碎连续拓扑的物理 FOV（x, y），否则 Voronoi 面积失真。
-  adaptation: 导出 spatial_cells_voronoi.csv（cell_id, x, y, neighborhood, 可选 fov_id/stage）。
-  evidence:
-  - methods/spatial-transcriptomics-microenvironment.md#输出
-  - templates/voronoi-neighborhood-mosaic/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/spatial-expression-contour
-  compatibility: adaptable
-  reason: 基于物理组织切片坐标（X_um, Y_um）插值的连续蛋白/基因表达密度可切换为 variant 二维等高线地形分面图；模板不执行空间插值或核密度估计。
-  prerequisites:
-  - 等高线网格坐标与可选单细胞散点坐标来自同一未旋转裁剪的物理视野（fov_id）。
-  adaptation: 导出 spatial_contours.csv（fov_id, X_um, Y_um 及特征列）与可选 spatial_cells.csv。
-  evidence:
-  - methods/spatial-transcriptomics-microenvironment.md#输出
-  - templates/spatial-expression-contour/spec.json
-  - templates/spatial-expression-contour/verify/verify.json
-  verification:
-    state: not_run
-    scope: 2026-11-21 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/stage-distance-boxen-grid
-  compatibility: adaptable
-  reason: 各空间细胞邻域（RCN）到目标锚点邻域（如 RCN10）的跨分期微米距离分布可绘制为对数横轴水平 Boxen 分面图。
-  prerequisites:
-  - 物理距离须基于真实微米坐标计算（> 0 μm），跨分期显著性检验须与右侧星号列对应。
-  adaptation: 导出 rcn_to_anchor_distances.csv 与 rcn_distance_ttests.csv。
-  evidence:
-  - methods/spatial-transcriptomics-microenvironment.md#输出
-  - templates/stage-distance-boxen-grid/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/spatial-cell-highlight-grid
-  compatibility: adaptable
-  reason: 单细胞空间物理坐标（X_um, Y_um）上各空间滞后簇（TCC1-10）或邻域的二值高亮空间落点可绘制为多面板网格。
-  prerequisites:
-  - 高亮表与背景视野表须共享同一物理微米坐标系与 fov_id。
-  adaptation: 导出 spatial_cluster_highlights.csv 与 spatial_fov_background.csv。
-  evidence:
-  - methods/spatial-transcriptomics-microenvironment.md#输出
-  - templates/spatial-cell-highlight-grid/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/boundary-intensity-gradient
-  compatibility: adaptable
-  reason: 沿肿瘤-基质侵袭边界有符号距离分箱的多标志物平均荧光强度梯度可绘制为带双向区室箭头的连续剖面曲线。
-  prerequisites:
-  - 距离分箱以肿瘤-基质边界为 0 μm（负值代表肿瘤侧，正值代表基质侧）。
-  adaptation: 导出 boundary_intensity_gradient.csv（dist_bin_um, compartment 及各标志物平均强度列）。
-  evidence:
-  - methods/spatial-transcriptomics-microenvironment.md#输出
-  - templates/boundary-intensity-gradient/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/pvalue-threshold-heatmap
-  compatibility: adaptable
-  reason: 各空间细胞邻域（RCN1-10）在演进分期两两比较下的统计检验 P 值可绘制为 P < 0.05 暖色渐变与 ns 灰块阈值数值热图。
-  prerequisites:
-  - P 值由上游分期两两统计检验给出（0-1），模板按 alpha_threshold 分割着色。
-  adaptation: 导出 stage_pairwise_pvalues.csv（RCN, comparison, p_value）。
-  evidence:
-  - methods/spatial-transcriptomics-microenvironment.md#输出
-  - templates/pvalue-threshold-heatmap/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/spatial-cooccurrence-matrix
-  compatibility: adaptable
-  reason: 空间滞后簇（TCC1-10）与邻近免疫/基质细胞的 1,000 次空间置换检验结果可绘制为共现/排斥/非显著离散三态矩阵。
-  prerequisites:
-  - 置换检验双侧显著性（P < 0.05）及 Z 分数方向须在上游汇总为 Co-occurrence / Avoidance / Non-Sig。
-  adaptation: 导出 spatial_cooccurrence_states.csv（TCC, neighbour, sig_state）。
-  evidence:
-  - methods/spatial-transcriptomics-microenvironment.md#输出
-  - templates/spatial-cooccurrence-matrix/spec.json
-  verification:
-    state: not_run
-    scope: 2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    evidence: []
-- figure: templates/spatial-hotspot-ternary
-  compatibility: adaptable
-  reason: SpottedPy Getis-Ord Gi* 计算的功能特征热点到三大空间锚点域的重心权重可绘制为默认（default）三元坐标图；模板不执行空间热点检验。
-  prerequisites:
-  - 三列重心权重非负且总和归一化为 1。
-  adaptation: 导出 spottedpy_ternary.csv（signature, pct_cnbp_hot, pct_cnbp_cold, pct_myeloid_hot）。
-  evidence:
-  - methods/spatial-transcriptomics-microenvironment.md#输出
-  - templates/spatial-hotspot-ternary/spec.json
-  verification:
-    state: not_run
-    scope: '2026-11-23 核对契约并通过 Paper #4 真实 GSM7146857 SpottedPy 三元表 verify-template
-      验证。'
-    evidence:
-    - templates/spatial-hotspot-ternary/verify/figure.png
+figure_relations: []
 next_steps:
 - direction: 方向 1：空间邻域细胞通讯与信号互作轴解析
   when: 在识别空间生态位与主要细胞/微环境共定位区域后，推断邻近细胞群体的配受体互作时
@@ -344,9 +183,7 @@ next_steps:
   intermediate_interface: cellchat-lr-table
   viz_templates:
   - templates/cellchat-circos-multi
-  - templates/spatial-feature-grid
-  - templates/spatial-coexpr-multichannel
-  - templates/spatial-he-deconv-panel
+  - templates/spatial-black-canvas-hotspot
 - direction: 方向 2：对比不同空间域或组织区域的细胞亚群组成偏好
   when: 量化肿瘤核心区、浸润前沿与正常边界区的细胞比例差异时
   analysis_templates:
@@ -375,47 +212,12 @@ next_steps:
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py) · [methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R) · [methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R) · [methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R) · [methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py) · [methods/spatial-transcriptomics-microenvironment/code/spagene_spatial_lr.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spagene_spatial_lr.R) · [methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py) · [methods/spatial-transcriptomics-microenvironment/code/spottedpy_gi_hotspot.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spottedpy_gi_hotspot.py) · [methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R)
 - 下一步分析导航（Step N → Step N+1）：
-  - **方向 1：空间邻域细胞通讯与信号互作轴解析**（触发条件：在识别空间生态位与主要细胞/微环境共定位区域后，推断邻近细胞群体的配受体互作时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication；可视化模版：templates/cellchat-circos-multi、templates/spatial-feature-grid、templates/spatial-coexpr-multichannel、templates/spatial-he-deconv-panel）
+  - **方向 1：空间邻域细胞通讯与信号互作轴解析**（触发条件：在识别空间生态位与主要细胞/微环境共定位区域后，推断邻近细胞群体的配受体互作时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication；可视化模版：templates/cellchat-circos-multi、templates/spatial-black-canvas-hotspot）
   - **方向 2：对比不同空间域或组织区域的细胞亚群组成偏好**（触发条件：量化肿瘤核心区、浸润前沿与正常边界区的细胞比例差异时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition；可视化模版：templates/cell-prop-flow-bar）
   - **方向 3：空间域标记基因与通路空间活性打分**（触发条件：检验局部微环境特异基因集或免疫/代谢通路在切片上的空间梯度变化时；中间表：pathway-score-table；分析模版：methods/gene-set-scoring；可视化模版：无）
 
 - 方法配图关系（语义审查）：
-  - [[templates/spatial-feature-grid|空间转录组特征分布网格]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：Visium 空间 Spot 上的连续基因表达、签名密度或 RCTD 反卷积权重可作为 default 主推网格图展示；模板不执行反卷积。；前提：Spot 坐标（x, y）对齐同一切片；各特征独立着色，色深仅在同一特征内比较。；适配：导出 spatial_spots_long.csv（x, y, feature, value, 可选 sample）。
-    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/spatial-feature-grid/spec.json；运行证据：无
-  - [[templates/spatial-coexpr-multichannel|多通道空间表达与重点区域]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：2 至 4 个配受体或 TLS 淋巴细胞标志基因在同一切片/多区域上的通道共定位与高亮区域可切换为 variant 多通道图。；前提：同一切片内各通道共享 Spot 坐标系；高分位数截断阈值（如 P99）须一致说明。；适配：导出 spatial_coexpr_spots.csv（spot_id, x, y, channel, value, 可选 region, highlight_zone）。
-    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/spatial-coexpr-multichannel/spec.json；运行证据：无
-  - [[templates/spatial-he-deconv-panel|配准组织图与反卷积对照]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：配准 H&E 组织切片裁剪图像与 Visium 空间反卷积权重图并排对照可切换为 variant 组织配准面板。；前提：Spot (x, y) 像素坐标须与 H&E 图像分辨率严格对齐（误差 < 1 像素）。；适配：导出 spatial_deconv_spots.csv（spot_id, x, y, feature, score, 可选 region）并附对齐 he_image.png。
-    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/spatial-he-deconv-panel/spec.json；运行证据：无
-  - [[templates/rcn-composition-stacked-heatmap|RCN 聚簇与分期堆叠复合热图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：20 um 空间邻域 LDA/K-means（RCN）或空间滞后肿瘤群落（TCC）的特征 Z-score 可与患者、分期比例轨道合并展示为主推默认（default）复合热图；模板不执行聚类。；前提：主矩阵与左右轨道表须按 cluster_id 一一对齐；患者与分期比例按独立样本或连续 FOV 汇总。；适配：导出 rcn_cluster_zscore.csv 与 rcn_cluster_tracks.csv。
-    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/rcn-composition-stacked-heatmap/spec.json；运行证据：无
-  - [[templates/voronoi-neighborhood-mosaic|Voronoi 细胞空间邻域镶嵌图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：连续物理视野（FOV）单细胞坐标与 RCN/TCC 邻域标签可切换为 variant 高密 Voronoi 多边形空间镶嵌与局部放大图；模板不做空间聚类。；前提：输入必须为未下采样打碎连续拓扑的物理 FOV（x, y），否则 Voronoi 面积失真。；适配：导出 spatial_cells_voronoi.csv（cell_id, x, y, neighborhood, 可选 fov_id/stage）。
-    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/voronoi-neighborhood-mosaic/spec.json；运行证据：无
-  - [[templates/spatial-expression-contour|空间蛋白表达等高线地形图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-21 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：基于物理组织切片坐标（X_um, Y_um）插值的连续蛋白/基因表达密度可切换为 variant 二维等高线地形分面图；模板不执行空间插值或核密度估计。；前提：等高线网格坐标与可选单细胞散点坐标来自同一未旋转裁剪的物理视野（fov_id）。；适配：导出 spatial_contours.csv（fov_id, X_um, Y_um 及特征列）与可选 spatial_cells.csv。
-    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/spatial-expression-contour/spec.json；templates/spatial-expression-contour/verify/verify.json；运行证据：无
-  - [[templates/stage-distance-boxen-grid|多分期对数坐标水平 Boxen 空间距离图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：各空间细胞邻域（RCN）到目标锚点邻域（如 RCN10）的跨分期微米距离分布可绘制为对数横轴水平 Boxen 分面图。；前提：物理距离须基于真实微米坐标计算（> 0 μm），跨分期显著性检验须与右侧星号列对应。；适配：导出 rcn_to_anchor_distances.csv 与 rcn_distance_ttests.csv。
-    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/stage-distance-boxen-grid/spec.json；运行证据：无
-  - [[templates/spatial-cell-highlight-grid|空间单细胞坐标表型高亮散点分面网格]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：单细胞空间物理坐标（X_um, Y_um）上各空间滞后簇（TCC1-10）或邻域的二值高亮空间落点可绘制为多面板网格。；前提：高亮表与背景视野表须共享同一物理微米坐标系与 fov_id。；适配：导出 spatial_cluster_highlights.csv 与 spatial_fov_background.csv。
-    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/spatial-cell-highlight-grid/spec.json；运行证据：无
-  - [[templates/boundary-intensity-gradient|肿瘤基质边界空间荧光强度梯度曲线]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：沿肿瘤-基质侵袭边界有符号距离分箱的多标志物平均荧光强度梯度可绘制为带双向区室箭头的连续剖面曲线。；前提：距离分箱以肿瘤-基质边界为 0 μm（负值代表肿瘤侧，正值代表基质侧）。；适配：导出 boundary_intensity_gradient.csv（dist_bin_um, compartment 及各标志物平均强度列）。
-    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/boundary-intensity-gradient/spec.json；运行证据：无
-  - [[templates/pvalue-threshold-heatmap|分期两两比较显著性阈值数值热图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：各空间细胞邻域（RCN1-10）在演进分期两两比较下的统计检验 P 值可绘制为 P < 0.05 暖色渐变与 ns 灰块阈值数值热图。；前提：P 值由上游分期两两统计检验给出（0-1），模板按 alpha_threshold 分割着色。；适配：导出 stage_pairwise_pvalues.csv（RCN, comparison, p_value）。
-    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/pvalue-threshold-heatmap/spec.json；运行证据：无
-  - [[templates/spatial-cooccurrence-matrix|空间邻域置换检验离散三态共现矩阵]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-20 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
-    - 依据：空间滞后簇（TCC1-10）与邻近免疫/基质细胞的 1,000 次空间置换检验结果可绘制为共现/排斥/非显著离散三态矩阵。；前提：置换检验双侧显著性（P < 0.05）及 Z 分数方向须在上游汇总为 Co-occurrence / Avoidance / Non-Sig。；适配：导出 spatial_cooccurrence_states.csv（TCC, neighbour, sig_state）。
-    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/spatial-cooccurrence-matrix/spec.json；运行证据：无
-  - [[templates/spatial-hotspot-ternary|空间热点重心三元坐标图（SpottedPy Ternary）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-23 核对契约并通过 Paper #4 真实 GSM7146857 SpottedPy 三元表 verify-template 验证。
-    - 依据：SpottedPy Getis-Ord Gi* 计算的功能特征热点到三大空间锚点域的重心权重可绘制为默认（default）三元坐标图；模板不执行空间热点检验。；前提：三列重心权重非负且总和归一化为 1。；适配：导出 spottedpy_ternary.csv（signature, pct_cnbp_hot, pct_cnbp_cold, pct_myeloid_hot）。
-    - 关系证据：methods/spatial-transcriptomics-microenvironment.md#输出；templates/spatial-hotspot-ternary/spec.json；运行证据：templates/spatial-hotspot-ternary/verify/figure.png
+  - 暂无已记录关系；接口或标签相同不代表语义已核实。
 <!-- facts:end -->
 
 ## 用途
@@ -452,7 +254,7 @@ next_steps:
 - `spatial-lag-tcc-clustering`（`variant`, Python, CyCIF）：`code/spatial_lag_tcc.py:run_spatial_lag_tcc`，实现反距离加权空间滞后特征矩阵与 TCC 聚类。
 - `visium-signature-spatial`（`variant`, R, Visium ST）：`code/visium_signature_spatial.R:run_visium_signature_spatial`，实现 Visium Spot 5% 分位平移非负 L1 签名加权、共富集分区与多通道几何均值共定位。
 
-另可参考历史归档模板 [[recipes/figureya-323stpathseq]]（空间转录组微生物分布与组织共定位分析）。
+另可参考历史归档模板 （空间转录组微生物分布与组织共定位分析）。
 
 ## 输出
 
@@ -469,7 +271,7 @@ next_steps:
 
 ## 知识关联检查
 
-已核对本方法接入 [[interfaces/scrna-annotated-cells]] 与输出 [[interfaces/cell-proportion-stats]] 的语义定义，并绑定三大可切换空间可视化模板：[[templates/spatial-feature-grid]]（default 特征网格）、[[templates/spatial-coexpr-multichannel]]（variant 多通道共定位）与 [[templates/spatial-he-deconv-panel]]（variant H&E 配准反卷积对照），均为 adaptable。
+已核对本方法接入 [[interfaces/scrna-annotated-cells]] 与输出 [[interfaces/cell-proportion-stats]] 的语义定义，并绑定三大可切换空间可视化模板：（default 特征网格）、（variant 多通道共定位）与 （variant H&E 配准反卷积对照），均为 adaptable。
 
 ## 使用记录
 

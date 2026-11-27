@@ -27,4 +27,4 @@ title: volcano
 
 ## 本库模板
 
-- [[templates/scp-de-volcano|volcano · 单panel：Volcano SCP v0.5.6 示例数据图型]]
+- [[templates/libra-deltapct-volcano|Libra双向DeltaPct火山图]]

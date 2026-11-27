@@ -97,7 +97,6 @@ data_contract:
 ## 输出
 
 - `GSE251716_seurat_annotated.rds`：含 `celltype`。
-- 课题内可导出为下游表：
   - `cell-metadata.csv`：`cell_id, cluster, celltype, sample, condition`。
   - `dotplot-long.csv`：`group, feature, avg_expression, pct_expressed`，供点图模板使用。
   - `umap-groups.csv`：`cell_id, umap_1, umap_2, group`（group=celltype），供 UMAP 模板使用。
