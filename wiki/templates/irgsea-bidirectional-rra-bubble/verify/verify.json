@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-27T20:37:26.653556+00:00",
+  "timestamp": "2026-11-27T20:50:38.321901+00:00",
   "exit_code": 0,
   "inputs": {
-    "templates/irgsea-bidirectional-rra-bubble/spec.json": "df22e45fb7b48dc86b4286ad2da9c985ba937537a3ffe06b98511698b6eec4da",
-    "templates/irgsea-bidirectional-rra-bubble/code/render.R": "cda84f690f0c65b568ebb318e8fcd65f1df0931ba7d099f7594370a45ea80850",
+    "templates/irgsea-bidirectional-rra-bubble/spec.json": "60d08472a1a40de8dbca0f2209606ef11848bd18f67ba68848a02d29c6928dd7",
+    "templates/irgsea-bidirectional-rra-bubble/code/render.R": "31599afc1e0e2e91e361762944eccd1f8d048311085ba369ff8b00d30fdb4c0c",
     "interfaces/pathway-score-table#columns": "c1fb328954f53d8a3ff429f2a9d839fbaaee3cf6d343f52aea002c64e7dc8137",
     "templates/irgsea-bidirectional-rra-bubble/example/pathway-score-table.csv": "120d35b6f60bc2b85b01bdc724c5354ed9efd798808e2c263cb7c4f2567f66f7"
   },
   "outputs": {
-    "png": "21aab0ba73d88e43e3ab163d53b264fa8623c33a87024b795814f9e43fecc388",
-    "pdf": "32c423f597151eebb2007eb3cc473ca1dd966c72a78ed4c12c09799116528103",
-    "svg": "8e847bbd3f6e30711b7a7dcf87dfdd2962410d46334e7d272bc96005ba716cfe"
+    "png": "06650ec7cacd169e2750d3b50248db2072444284556fc6aea89aa9098ecc2397",
+    "pdf": "5444f83bc9128745e28aa630ef778b90499a82e58922b0a7089ec74aea7ea1a4",
+    "svg": "117c615cc1d39ba2347dea8f876aaeb3bf57f756194c2ddc7520286a85feb4a9"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
