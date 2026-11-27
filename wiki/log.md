@@ -1294,3 +1294,5 @@
 ## [2026-11-27 23:19 UTC] acceptance check methods/scrna-marker-annotation
 
 ## [2026-11-27 23:19 UTC] acceptance check methods/scrna-pathway-signature-ensemble
+
+## [2026-11-27 23:19 UTC] acceptance check methods/scrna-preprocess-doublet-qc-harmony
