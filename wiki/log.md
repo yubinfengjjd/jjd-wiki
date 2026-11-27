@@ -1254,3 +1254,5 @@
 ## [2026-11-27 23:18 UTC] acceptance check methods/bulk-expression-preprocessing
 
 ## [2026-11-27 23:18 UTC] acceptance check methods/cell-cell-communication
+
+## [2026-11-27 23:18 UTC] acceptance check methods/cell-clustering
