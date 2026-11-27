@@ -1160,3 +1160,5 @@
 ## [2026-11-27 21:28 UTC] verify aligned-table-arrow-forest
 
 ## [2026-11-27 21:29 UTC] verify concentric-funnel-ml-upset
+
+## [2026-11-27 21:29 UTC] verify ml-single-roc-bootstrap-ci

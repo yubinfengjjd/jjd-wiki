@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-27T21:23:42.236205+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:29:11.151035+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/ml-single-roc-bootstrap-ci/spec.json": "a302ef27afabce8a3706a171134fb6fdd45587c130d19c93d1bd835a512a9050",
+    "templates/ml-single-roc-bootstrap-ci/code/render.R": "00d5cd83d8dd22efb3d9fa3760a891585f04ede72ae8d353276806c33fad6528",
+    "interfaces/binary-ml-predictions#columns": "97785f56db440a7ae8793f20b1578f6bcd96b8c5790a19582069c51caf973e21",
+    "templates/ml-single-roc-bootstrap-ci/example/binary-ml-predictions.csv": "4793c4d6f28c47d5017b0cd9b7683899f3d53bf8168df271c9f8067d6e0f8ac5"
+  },
+  "outputs": {
+    "png": "cb591129dc85ae40d3c527e4683d00ee9ee41322c04bc0153e981ffd4a2ab300",
+    "pdf": "69ad1e5b645980fe191bea7dcc96a579e9de18ad41276f0014ff27dc8cb26c4d",
+    "svg": "a2045b546a9f129183d1747697cc3a98a0bccef81e748af971c2c7bf956005cf"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
