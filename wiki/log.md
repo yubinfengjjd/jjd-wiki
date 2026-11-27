@@ -1326,3 +1326,5 @@
 ## [2026-11-27 23:19 UTC] acceptance check templates/coexpr-module-enrich-bars
 
 ## [2026-11-27 23:19 UTC] acceptance check templates/coexpr-sphere-network
+
+## [2026-11-27 23:19 UTC] acceptance check templates/concentric-funnel-ml-upset
