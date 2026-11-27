@@ -1,21 +1,20 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-26T18:55:39.142724+00:00",
+  "timestamp": "2026-11-27T20:09:46.920379+00:00",
   "exit_code": 0,
   "inputs": {
-    "templates/spatial-nn-kde-overlap/spec.json": "537a0da4e3a18be724ead078163e66f40adc94fe90ba6dbfbd030fc8db79c66f",
-    "templates/spatial-nn-kde-overlap/code/render.R": "a453a75088a71e897ff26d3488d6e6daa65316d72ee7df950bed733d7ec2fbea",
-    "inline/nn_distances#columns": "4c846dbea42eabfee295a39ec45456708bb11a44dd60addf9a282d75d95aa1b1",
-    "inline/nn_overlap#columns": "6e773ff76e5817735118a9b54e39da66553b9d3eed6dbe52b4a282b37c1843be",
-    "inline/coenrichment#columns": "ddc7c7ed3a56209f2325b8be41fa4864e586f9d1b655d808d7b40cf6a1e5dfe2",
+    "templates/spatial-nn-kde-overlap/spec.json": "a8d287dd504677d883d7ece77881df1f67bf3e1ba6895cb37f72d3ee1a52fd2d",
+    "templates/spatial-nn-kde-overlap/code/render.R": "0bec3399d5cb97d3f298f8d608ab476333de186791a879ca38ee80a55062bb78",
+    "interfaces/spatial-nn-distance-table#columns": "2d13ac7dc450b144587742c6139fed8057f0aa833434f4389e3fc03fbc28cc3e",
+    "templates/spatial-nn-kde-overlap/example/spatial-nn-distance-table.csv": "a3c85ab0ad68e1072cb70df0be51c619c4c58405ee187baf50e3ef45e762760d",
     "templates/spatial-nn-kde-overlap/example/spatial_coenrichment.csv": "6f9edd7d3cd5c82e982e60ef72bbbfb22c48f6095291d2dff26803ef1361e157",
     "templates/spatial-nn-kde-overlap/example/spatial_nn_distances.csv": "a1860059a88cb9bf9bb47321c6ba456fa5a0275de87213ab4e532e7e9329cee3",
     "templates/spatial-nn-kde-overlap/example/spatial_nn_overlap.csv": "68899262ab9c5be672ed16bb6f63b8200b01b6bbf55f23c80398e2f53cc50eb1"
   },
   "outputs": {
-    "png": "9ce8f2c3b32a6994d7e1e678bca378070b9a7bdba0d0ce2009c3f6ab5f1f0884",
-    "pdf": "0be83dd409b77b428bec90e394d1d0cef47ffc53bf6de95bb7ccf17fb494d3f4",
-    "svg": "a0c9e144929aa14aa2094a874484b5f4b6c2095f2f2ecf16702cbfdb875b9520"
+    "png": "53f1cf96ef846a90738af20ff541bbc54ccfcce6d66475add0e06569aa35eb3d",
+    "pdf": "dd3a1dee923fb9d9b1608ae4021c267d70dad386d48060588e679bfb24224795",
+    "svg": "be3c86e65eb8f56b2805e359bdcde9196de52d23bf539ba9dc1fb81d831445b5"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",

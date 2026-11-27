@@ -1000,3 +1000,5 @@
 ## [2026-11-27 20:08 UTC] verify nmf-metaprogram-sensitivity
 
 ## [2026-11-27 20:08 UTC] verify dual-scale-pathway-comp-heatmap
+
+## [2026-11-27 20:10 UTC] verify spatial-nn-kde-overlap

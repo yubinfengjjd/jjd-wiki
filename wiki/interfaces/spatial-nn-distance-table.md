@@ -28,7 +28,7 @@ columns:
     description: 目标端细胞类型或富集态标签（如 SPP1+TAM）
     required: true
   same_spot_flag:
-    type: bool
+    type: str
     description: 查询端与目标端是否位于同一 Spot（TRUE 同点共富集 d=0 | FALSE 跨点邻近）
     required: true
   distance_mode:
@@ -51,7 +51,7 @@ columns:
 | target_spot | str | 必需 | 命中的最近邻目标端 Spot 或细胞唯一标识 |
 | query_type | str | 必需 | 查询端细胞类型或富集态标签（如 SPP1+TAM、TM4SF1+Malig） |
 | target_type | str | 必需 | 目标端细胞类型或富集态标签（如 SPP1+TAM） |
-| same_spot_flag | bool | 必需 | 查询端与目标端是否位于同一 Spot（TRUE 同点共富集 d=0 | FALSE 跨点邻近） |
+| same_spot_flag | str | 必需 | 查询端与目标端是否位于同一 Spot（TRUE 同点共富集 d=0 | FALSE 跨点邻近） |
 | distance_mode | str | 必需 | 最近邻计算口径（cross_spot_exclude_self 跨点排除自身 | include_self 允许同点 d=0） |
 | dist_um | float | 必需 | 物理欧氏最近邻距离（单位：微米 µm，非负） |
 

@@ -12,7 +12,7 @@ columns:
     description: 细胞亚群、聚类或组织分组标签（用于热图行分裂）
     required: true
   is_reference:
-    type: bool
+    type: str
     description: 是否为非恶性参考细胞（TRUE 参照组如 T/B 细胞 | FALSE 待测上皮/肿瘤细胞）
     required: true
   window_id:
@@ -43,7 +43,7 @@ columns:
 |---|---|---|---|
 | cell_id | str | 必需 | 单细胞条形码或代表性元细胞/聚类分箱标识 |
 | group | str | 必需 | 细胞亚群、聚类或组织分组标签（用于热图行分裂） |
-| is_reference | bool | 必需 | 是否为非恶性参考细胞（TRUE 参照组如 T/B 细胞 | FALSE 待测上皮/肿瘤细胞） |
+| is_reference | str | 必需 | 是否为非恶性参考细胞（TRUE 参照组如 T/B 细胞 | FALSE 待测上皮/肿瘤细胞） |
 | window_id | str | 必需 | 按染色体顺序排列的基因组滑动窗口或基因位点标识 |
 | gene | str | 可选 | 窗口对应代表基因符号（可选） |
 | chr | str | 必需 | 常染色体编号（chr1..chr22，用于热图列分裂） |
