@@ -9,10 +9,11 @@ sources:
 panels: []
 language: python
 primary_method: gene-set-enrichment
-style_tier: default
+style_tier: variant
 journal_style: Cancer Discovery
 tags:
 - transcriptomics
+- single-cell
 chart_types:
 - gsea-curve
 keywords:
@@ -30,7 +31,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/gene-set-enrichment|基因集富集分析]]
 - 语言：python
-- 标签：transcriptomics
+- 标签：transcriptomics、single-cell
 - 图型：[[chart-types/gsea-curve]]
 - 输入接口：未声明 · 未声明
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

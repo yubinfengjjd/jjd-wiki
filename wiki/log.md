@@ -1116,3 +1116,5 @@
 ## [2026-11-27 21:07 UTC] promote default template borderless-violin-pointrange
 
 ## [2026-11-27 21:08 UTC] promote default template monocle2-ddrtree-pseudotime-ridges
+
+## [2026-11-27 21:08 UTC] promote default template gseavis-multigrid-running-es
