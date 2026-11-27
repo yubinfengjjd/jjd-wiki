@@ -2,7 +2,7 @@
 type: method
 id: ptc-spp1-tam-multiomics-ml-workflow
 title: 甲状腺乳头状癌 SPP1+ TAM 多组学与111组合ML预测流程
-status: draft
+status: ready
 method_kind: workflow
 tags:
 - single-cell

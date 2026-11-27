@@ -276,7 +276,6 @@
 - [[methods/breast-cancer-stromal-tme-workflow|乳腺癌基质单细胞与空转微环境复刻流程]] — 文献《Integration of single-cell and spatial transcriptomics reveals stromal cell features in breast cancer》（Cai et al., npj Precision Oncology 2026）纯生信方法拆解与复刻组合流程（已剔除湿实验 Fig. 3F–H，含正文-附加材料映射、面板覆盖清单与双份代码存档）。
 - [[methods/melanoma-spatial-immunoediting-workflow|原发性黑色素瘤空间蛋白组与微区转录组免疫编辑复刻流程]] — 文献《The Spatial Landscape of Progression and Immunoediting in Primary Melanoma at Single-Cell Resolution》（Nirmal et al., Cancer Discovery 2022, PMC9167783）纯生信分析与 1:1 复刻组合流程（覆盖 Fig. 1–7 + Supp. Fig. S1–S7 共 14 张图 105 条原子面板记录；已剔除全部纯显微/H&E 图与 Fig. S4 及概念图 1A/7I/7J/S2A/S2B）。
 - [[methods/arthritis-cnbp-myeloid-workflow|泛关节炎外周血与滑膜单细胞-空转 CNBP+ 髓系细胞全流程]] — 文献《Single-cell and spatial profiling of peripheral blood and synovium unveils pro-arthritis CNBP+ myeloid cells》（Wang et al., JTM 2026, PMC13169754）全原生 R/Python 复刻流程，覆盖 Fig. 1–8 与 Supp. Fig. S1–S13 共 21 张计算图（145 个计算面板 + 21 个严格诚实排除面板，含 S14 概念图整图排除）。
-- [[methods/ptc-spp1-tam-multiomics-ml-workflow|甲状腺乳头状癌 SPP1+ TAM 多组学与111组合ML预测流程]] — 文献《AI-driven multi-omics identifies SPP1⁺ tumor-associated macrophages as a therapeutic target and predicts lymph node metastasis in papillary thyroid cancer》（Sun et al., npj Precision Oncology 2026;10:452, PMID 43064763, PMC13788201）全原生 R/Python 多组学与防泄漏 111 组合机器学习复刻流程，覆盖 12 张计算主附图（92 原子 Panel + 17 诚实排除面板，Fig. 6A–D 另于 workflow.exclusions 排除）、18 份分析脚本（27 唯一 1:1 步骤）、37 套铁律 7 gold 模板及 12 份分层披露说明。
 - [[methods/pdac-liver-metastasis-spatiotemporal-workflow|胰腺导管腺癌肝转移起始细胞（LMIC）时空多组学与 SEMA3A-NRP1 轴复刻流程]] — 文献《Integrative spatiotemporal transcriptomics identifies a liver metastasis-related initial cell population associated with the SEMA3A-NRP1 axis in pancreatic ductal adenocarcinoma》（Li et al., JTM 2026, PMC13508459）全原生 R/Python 25 套生信算法包实跑复刻流程（覆盖 Fig. 1–8 + Supp. Fig. S1–S8 共 16 张计算图；剔除概念图 1A/S6A/S6C 与湿实验/IHC 8A–E/8G 及整张 Fig. S9）。
 
 ### ready
@@ -286,6 +285,7 @@
 - [[methods/scop-workflows|单细胞与空间组学工作流]] — 12 份固定版本上游 Rmd 流程的输入、执行边界和方法链；未 Knit，未作为 L1 配方运行。
 - [[methods/scp-standard-workflow|单细胞标准预处理、降维与聚类]] — SCP 标准预处理、降维与聚类的组合流程记录；单步方法见质量控制、降维、聚类和整合家族。
 - [[methods/scrna-preprocess-doublet-qc-harmony|单细胞预处理、批次校正与聚类]] — 青光眼课题的预处理、QC、双细胞与 Harmony 组合流程记录；单步方法见对应家族。
+- [[methods/ptc-spp1-tam-multiomics-ml-workflow|甲状腺乳头状癌 SPP1+ TAM 多组学与111组合ML预测流程]] — 文献《AI-driven multi-omics identifies SPP1⁺ tumor-associated macrophages as a therapeutic target and predicts lymph node metastasis in papillary thyroid cancer》（Sun et al., npj Precision Oncology 2026;10:452, PMID 43064763, PMC13788201）全原生 R/Python 多组学与防泄漏 111 组合机器学习复刻流程，覆盖 12 张计算主附图（92 原子 Panel + 17 诚实排除面板，Fig. 6A–D 另于 workflow.exclusions 排除）、18 份分析脚本（27 唯一 1:1 步骤）、37 套铁律 7 gold 模板及 12 份分层披露说明。
 - [[methods/uc-spatial-workflows|空间转录组分支与推断边界]] — 区分原空间探索、整理版主线、历史 CellTrek/伪超分辨与 RCTD+CellChat 最终来源及其后处理，保留算法替代的真实含义。
 
 ## 技术资料
