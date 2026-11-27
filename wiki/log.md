@@ -1286,3 +1286,5 @@
 ## [2026-11-27 23:18 UTC] acceptance check methods/molecular-subtyping-clustering
 
 ## [2026-11-27 23:18 UTC] acceptance check methods/reference-mapping
+
+## [2026-11-27 23:18 UTC] acceptance check methods/regression-resampling-evaluation
