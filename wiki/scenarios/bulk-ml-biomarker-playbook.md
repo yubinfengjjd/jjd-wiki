@@ -159,7 +159,7 @@ steps:
 | [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | note | draft | Step 4：101 种机器学习算法组合筛选与多队列评估 |
 | [[methods/shap-explanation|基于 SHAP 的模型解释]] | L2 | ready · 可用 | Step 5：SHAP 全局与个体可解释性分析 |
 | [[templates/shap-beeswarm|SHAP 蜂群图]] | L2 | ready · 可用 | SHAP 蜂群图（L2） |
-| [[templates/km-paired-topbox-survminer|双栏顶框分层KM生存曲线]] | L2 | ready | Step 6：高低风险组 KM 生存曲线（L2） |
+| [[templates/km-paired-topbox-survminer|双栏顶框分层KM生存曲线]] | L2 | ready · 可用 | Step 6：高低风险组 KM 生存曲线（L2） |
 <!-- facts:end -->
 
 ## 步进决策树（走一步看一步）
