@@ -1,19 +1,20 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-26T18:56:05.588956+00:00",
+  "timestamp": "2026-11-27T20:07:19.629616+00:00",
   "exit_code": 0,
   "inputs": {
-    "templates/cancersea-multitrack-oncoplot/spec.json": "7893b20f496587ed60488b5e52645be6f73c42c8afe396c2b1430773da2597e8",
-    "templates/cancersea-multitrack-oncoplot/code/render.R": "179155427041b19621f6c205e1b4431e8b6a23454b96787a31a4838c50f4d1f2",
-    "inline/oncoplot_cancersea#columns": "36c469862d7bbd98b5f86c5e599fb922949eb34943bd34edde792d0ba82134d8",
-    "inline/pathway_fdr#columns": "d0eac1b1540525bff801617b76f63a34c82d4163eb8eaefc71a090866aa84b95",
-    "templates/cancersea-multitrack-oncoplot/example/pathway_fdr.csv": "9050d824fa61388947fc8e9b36cc185123243d3c164497ede3c3568efab39f46",
-    "templates/cancersea-multitrack-oncoplot/example/tcga_oncoplot_cancersea.csv": "014d4c4ea11a2ff244a00de50e9aa42787cf78aa5af95578fea3c75cb5565a3b"
+    "templates/cancersea-multitrack-oncoplot/spec.json": "ad29c1839dd415045906cbd3cce38b474cc371e206ff6ad092dc9d1b678d32a4",
+    "templates/cancersea-multitrack-oncoplot/code/render.R": "d64a07fb3fdb63807b169f32cc078dcc85350e08ed2fd9b9fe556ddd42934c29",
+    "interfaces/render-group-heatmap#columns": "fb0dccc6d77454f55d1f29cda83aa005fae4063b2cc88a4055994f4e90259ffe",
+    "templates/cancersea-multitrack-oncoplot/example/pathway_fdr.csv": "d3acbeb1e8b2e74418c449b4d1e11be38d7196e6fc02eff5793508a5ba733626",
+    "templates/cancersea-multitrack-oncoplot/example/render-group-heatmap.csv": "c1c625a60566313a69f0ce5b5b917fa00b921347f3f0be8914b49bcc6f7c6b4c",
+    "templates/cancersea-multitrack-oncoplot/example/substitution_counts.csv": "d7a1e372504274b17201f066cd697f58917617e7da1701f614a1386bc1f9fe54",
+    "templates/cancersea-multitrack-oncoplot/example/tcga_oncoplot_cancersea.csv": "35b89d829017df2f0dc44e87dc52303121ca216a643216ef0679b855f4a50035"
   },
   "outputs": {
-    "png": "5aea7f1b35819f12058ccd36c36d8524293f7fd4823a6191416c3dbc1ee1e7d0",
-    "pdf": "3a61e79be6e2877be3c7fb88ccf89079abffa1bc3c98751954124701a03bd4fd",
-    "svg": "128b6ad42fad2670764a92cfa937a16dfdeaa9bb5032b43dc5d95b31a1358d58"
+    "png": "a82de90ba41d29a6b932599e541b561862365d2be53347d043e907e9c24d44a9",
+    "pdf": "62444ce6ffe70a7642d65e61cc7ddfe66110e5357e34cf16cee250ec311de636",
+    "svg": "b15031d6dd18733fd0157a710efc00f3bb8c06301034e210ae121aa5bbe75f7e"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",

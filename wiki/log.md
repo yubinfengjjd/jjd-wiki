@@ -994,3 +994,5 @@
 ## [2026-11-27 14:33 UTC] fix(p1): refine statistical preconditions and fix pdac trajectory interface
 
 ## [2026-11-27 20:07 UTC] verify ml-111-combo-auc-heatmap
+
+## [2026-11-27 20:07 UTC] verify cancersea-multitrack-oncoplot
