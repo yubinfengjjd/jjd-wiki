@@ -1174,3 +1174,5 @@
 ## [2026-11-27 21:32 UTC] verify ml-prob-threshold-boxplot
 
 ## [2026-11-27 21:32 UTC] verify ml-thick-gap-confusion-card
+
+## [2026-11-27 21:33 UTC] verify libra-deltapct-volcano

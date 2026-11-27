@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-27T21:23:49.737654+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:32:53.365807+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/libra-deltapct-volcano/spec.json": "6f0feda52ac87f4ed5c217bf0345620db22d88321079ff87404f09cc056b2010",
+    "templates/libra-deltapct-volcano/code/render.R": "70abda885ccccc151f1b492c5a52c857c2b78cd4d6700169cf2643812de78684",
+    "interfaces/render-de-results#columns": "434494bc418309e4fbda1ccea8123b7d88eeb29fa3a1593d0a6bf9dce3f01f5f",
+    "templates/libra-deltapct-volcano/example/render-de-results.csv": "2604cd7e1b129077617e9b97ab73f49aaf1e7a33e1c7ec04880abb67c07405f5"
+  },
+  "outputs": {
+    "png": "3d6202d4f0d12890543c9ef593585d8949a923c3fb962adbdd4419100824086a",
+    "pdf": "a5fefb2f648c08a3a5e9d68657cb43f30d0bfcd38aacc7da816f9aea856b0d0b",
+    "svg": "282a446f470de5a62551facf357e0f79ae574f4f1e975575547c37a040f8d0a5"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
