@@ -1328,3 +1328,5 @@
 ## [2026-11-27 23:19 UTC] acceptance check templates/coexpr-sphere-network
 
 ## [2026-11-27 23:19 UTC] acceptance check templates/concentric-funnel-ml-upset
+
+## [2026-11-27 23:19 UTC] acceptance check templates/deg-rank-waterfall-ribbon
