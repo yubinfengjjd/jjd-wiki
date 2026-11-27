@@ -1380,3 +1380,5 @@
 ## [2026-11-27 23:21 UTC] acceptance check templates/scdist-perturbation-ci-forest
 
 ## [2026-11-27 23:21 UTC] acceptance check templates/scdist-perturbation-diverging-bar
+
+## [2026-11-27 23:21 UTC] acceptance check templates/scrna-celltype-umap
