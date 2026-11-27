@@ -1,19 +1,26 @@
 {
-  "entrypoint": "code/analysis.R:run_dimensionality_reduction",
+  "method_id": "dimensionality-reduction",
+  "default_implementation": "cycif-pca-umap-embedding",
+  "language": "Python",
+  "entrypoint": "code/cycif_pca_umap.py:run_cycif_pca_umap",
   "required_copy": [
-    "code/analysis.R",
-    "complete SCP-local directory from methods/scp-local-source/code/"
+    "code/cycif_pca_umap.py"
   ],
-  "bundle_argument": "path to the copied SCP-local directory in the project; pinned hashes checked",
-  "input_contract": "Existing Seurat object and explicit named source-function parameters; reference/query for mapping or annotation; gene_ids for enrichment",
-  "output_contract": "list(result=<unchanged upstream return>, diagnostics=<function, versions, warnings, parameters>)",
-  "source_mapping": "methods/scp-local-source/code/SCP-local/R/SCP-workflow.R:RunDimReduction",
-  "license": "GPL-3 (SCP GPL >=3)",
+  "dependencies": [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "umap-learn"
+  ],
+  "verification": "verification/cycif-pca-umap-embedding.json",
+  "available_implementations": [
+    "cycif-pca-umap-embedding"
+  ],
+  "input_contract": "已标准化、选 HVF 并缩放的 Seurat 对象；features 或 reduction_use 显式。",
+  "output_contract": "PCA/UMAP 嵌入，每细胞一行坐标。",
   "side_effects": [
-    "source attaches installed dependencies",
-    "upstream RNG may change",
-    "upstream plotting/saving remains controlled by explicit parameters",
-    "automatic package/environment installation blocked"
+    "explicitly passes caller-supplied inputs and parameters; no hidden global state mutation",
+    "automatic package or environment installation is disabled"
   ],
-  "parameters": "Match original upstream arguments; no automatic threshold/data/split choice. Read source and family page before use."
+  "parameters": "Provide explicit dataset paths, grouping/batch/design columns, and seed; read the method page and verification receipt before execution."
 }

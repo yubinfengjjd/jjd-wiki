@@ -125,7 +125,7 @@ data_domains:
 - 输出接口：未声明
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/cell-quality-control/code/analysis.R](/files/wiki/methods/cell-quality-control/code/analysis.R) · [methods/cell-quality-control/code/cellqc_native.R](/files/wiki/methods/cell-quality-control/code/cellqc_native.R) · [methods/cell-quality-control/code/rogue_cluster_purity.R](/files/wiki/methods/cell-quality-control/code/rogue_cluster_purity.R)
+- 代码模板：[methods/cell-quality-control/code/rogue_cluster_purity.R](/files/wiki/methods/cell-quality-control/code/rogue_cluster_purity.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：双细胞检测与样本级过滤**（触发条件：多样本高上样量（>5,000 细胞/样本）需排除异型双细胞干扰时；中间表：scrna-annotated-cells；分析模版：methods/doublet-detection；可视化模版：无）
   - **方向 2：多样本去批次整合（Harmony / Seurat Anchor）**（触发条件：存在多供体、多批次或跨研究合并的技术混杂效应时；中间表：scrna-annotated-cells；分析模版：methods/batch-integration；可视化模版：templates/scrna-celltype-umap）

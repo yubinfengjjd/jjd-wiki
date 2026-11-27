@@ -1,19 +1,27 @@
 {
-  "entrypoint": "code/analysis.R:run_cell_type_annotation",
+  "method_id": "cell-type-annotation",
+  "default_implementation": "scmalignantfinder-malignant",
+  "language": "Python",
+  "entrypoint": "code/scmalignantfinder_malignant.py:run_scmalignantfinder",
   "required_copy": [
-    "code/analysis.R",
-    "complete SCP-local directory from methods/scp-local-source/code/"
+    "code/scmalignantfinder_malignant.py"
   ],
-  "bundle_argument": "path to the copied SCP-local directory in the project; pinned hashes checked",
-  "input_contract": "Existing Seurat object and explicit named source-function parameters; reference/query for mapping or annotation; gene_ids for enrichment",
-  "output_contract": "list(result=<unchanged upstream return>, diagnostics=<function, versions, warnings, parameters>)",
-  "source_mapping": "methods/scp-local-source/code/SCP-local/R/SCP-cell_annotation.R:RunSingleR",
-  "license": "GPL-3 (SCP GPL >=3)",
+  "dependencies": [
+    "anndata",
+    "scMalignantFinder",
+    "scanpy",
+    "scikit-learn"
+  ],
+  "verification": "verification/scmalignantfinder-malignant.json",
+  "available_implementations": [
+    "scimap-gmm-phenotyping",
+    "scmalignantfinder-malignant"
+  ],
+  "input_contract": "query Seurat；参考标签分支需 reference Seurat + ref_group，marker 分支需预先定义的 marker→类型映射；同物种/同基因标识。",
+  "output_contract": "每细胞 predicted label 与分数（SingleR 公开 pancreas 用例已验证输出），或手工 marker 注释标签表。",
   "side_effects": [
-    "source attaches installed dependencies",
-    "upstream RNG may change",
-    "upstream plotting/saving remains controlled by explicit parameters",
-    "automatic package/environment installation blocked"
+    "explicitly passes caller-supplied inputs and parameters; no hidden global state mutation",
+    "automatic package or environment installation is disabled"
   ],
-  "parameters": "Match original upstream arguments; no automatic threshold/data/split choice. Read source and family page before use."
+  "parameters": "Provide explicit dataset paths, grouping/batch/design columns, and seed; read the method page and verification receipt before execution."
 }

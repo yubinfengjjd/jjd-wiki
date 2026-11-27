@@ -99,7 +99,7 @@ data_domains:
 - 输出接口：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/monocle2-ddrtree-pseudotime-ridges|DDRTree 拟时序分支轨迹与亚群密度山脊组合图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]（ready）
-- 代码模板：[methods/rna-velocity/code/analysis.R](/files/wiki/methods/rna-velocity/code/analysis.R) · [methods/rna-velocity/code/data/palette_list.rda](/files/wiki/methods/rna-velocity/code/data/palette_list.rda) · [methods/rna-velocity/code/sctour_velocity_field.py](/files/wiki/methods/rna-velocity/code/sctour_velocity_field.py) · [methods/rna-velocity/code/vector_umap_flow.R](/files/wiki/methods/rna-velocity/code/vector_umap_flow.R) · [methods/rna-velocity/code/velocity_native.R](/files/wiki/methods/rna-velocity/code/velocity_native.R)
+- 代码模板：[methods/rna-velocity/code/sctour_velocity_field.py](/files/wiki/methods/rna-velocity/code/sctour_velocity_field.py) · [methods/rna-velocity/code/vector_umap_flow.R](/files/wiki/methods/rna-velocity/code/vector_umap_flow.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：结合拟时序（Slingshot / Monocle / CytoTRACE2）提取分支动态基因**（触发条件：依据细胞速率向量场锁定发育起点（summit）后，正式构建拟时序轨迹并拟合动态基因时；中间表：pseudotime-trajectory-table；分析模版：methods/trajectory-inference、methods/dynamic-feature-analysis；可视化模版：templates/scrna-celltype-umap）
 
@@ -123,7 +123,6 @@ scVelo 等模型假设剪接动力学可解释未剪接/剪接比例；steady-st
 |---|---|---|---|
 | **VECTOR** (`vector-umap-flow`, R default) | Feng Zhang (`jumphone/Vector` v0.0.4)；Li et al., JTM 2026 (PMC13508459, Fig 4B) | 常规单细胞表达矩阵 + 2D 嵌入（无需 spliced/unspliced）；PCA 分位数极化、网格邻接图、自动发育起点 summit 与方向流场箭头 | **已通过真实 PDAC 切片验证 (`passed`)** |
 | **scTour** (`sctour-velocity-field`, Python variant) | Li, Genome Biology 2023 (`sctour`)；Li et al., JTM 2026 (PMC13508459, Fig 4D/S3D) | 常规单细胞表达矩阵（无需内含子层）；PyTorch VAE + Neural ODE 潜空间细胞速率向量场与 latent time | **已通过真实 PDAC 切片验证 (`passed`)** |
-| SCP `RunSCVELO` (`scp-scvelo`, R variant) | ；`SCP-local/R/SCP-analysis.R` | spliced/unspliced + 降维；剪接动力学速度/潜时间 | 已封装（隔离 NumPy 1.23.5 环境完成真实推断，全量 SCP 等价 `not_run`） |
 | 青光眼课题 | `source/` 中未发现独立 velocity 脚本 | — | 不声称有独立课题实现 |
 ## 适用
 

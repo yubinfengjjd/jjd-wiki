@@ -1,19 +1,26 @@
 {
-  "entrypoint": "code/analysis.R:run_rna_velocity",
+  "method_id": "rna-velocity",
+  "default_implementation": "vector-umap-flow",
+  "language": "R",
+  "entrypoint": "code/vector_umap_flow.R:run_vector_umap_flow",
   "required_copy": [
-    "code/analysis.R",
-    "complete SCP-local directory from methods/scp-local-source/code/"
+    "code/vector_umap_flow.R"
   ],
-  "bundle_argument": "path to the copied SCP-local directory in the project; pinned hashes checked",
-  "input_contract": "Existing Seurat object and explicit named source-function parameters; reference/query for mapping or annotation; gene_ids for enrichment",
-  "output_contract": "list(result=<unchanged upstream return>, diagnostics=<function, versions, warnings, parameters>)",
-  "source_mapping": "methods/scp-local-source/code/SCP-local/R/SCP-analysis.R:RunSCVELO",
-  "license": "GPL-3 (SCP GPL >=3)",
+  "dependencies": [
+    "igraph",
+    "stringr",
+    "stats"
+  ],
+  "verification": "verification/vector-umap-flow.json",
+  "available_implementations": [
+    "vector-umap-flow",
+    "sctour-velocity-field"
+  ],
+  "input_contract": "含 spliced/unspliced layers 的 Seurat/AnnData 对象（scVelo），或常规单细胞成熟 mRNA 表达矩阵与降维坐标（VECTOR / scTour）。",
+  "output_contract": "每细胞或网格节点的速率向量（dx/dy 或 vf_1/vf_2）、速度幅值、latent time / VECTOR pseudotime 与发育起点（summit）表。",
   "side_effects": [
-    "source attaches installed dependencies",
-    "upstream RNG may change",
-    "upstream plotting/saving remains controlled by explicit parameters",
-    "automatic package/environment installation blocked"
+    "explicitly passes caller-supplied inputs and parameters; no hidden global state mutation",
+    "automatic package or environment installation is disabled"
   ],
-  "parameters": "Match original upstream arguments; no automatic threshold/data/split choice. Read source and family page before use."
+  "parameters": "Provide explicit dataset paths, grouping/batch/design columns, and seed; read the method page and verification receipt before execution."
 }

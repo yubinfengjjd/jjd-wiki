@@ -1414,3 +1414,5 @@
 ## [2026-11-27 23:23 UTC] acceptance check methods/reference-mapping
 
 ## [2026-11-27 23:23 UTC] acceptance check methods/trajectory-inference
+
+## [2026-11-27 23:46 UTC] acceptance check methods/differential-expression

@@ -1,19 +1,23 @@
 {
-  "entrypoint": "code/analysis.R:run_cell_quality_control",
+  "method_id": "cell-quality-control",
+  "default_implementation": "rogue-cluster-purity",
+  "language": "R",
+  "entrypoint": "code/rogue_cluster_purity.R:run_rogue_cluster_purity",
   "required_copy": [
-    "code/analysis.R",
-    "complete SCP-local directory from methods/scp-local-source/code/"
+    "code/rogue_cluster_purity.R"
   ],
-  "bundle_argument": "path to the copied SCP-local directory in the project; pinned hashes checked",
-  "input_contract": "Existing Seurat object and explicit named source-function parameters; reference/query for mapping or annotation; gene_ids for enrichment",
-  "output_contract": "list(result=<unchanged upstream return>, diagnostics=<function, versions, warnings, parameters>)",
-  "source_mapping": "methods/scp-local-source/code/SCP-local/R/SCP-cellqc.R:RunCellQC",
-  "license": "GPL-3 (SCP GPL >=3)",
+  "dependencies": [
+    "ROGUE"
+  ],
+  "verification": "verification/rogue-cluster-purity.json",
+  "available_implementations": [
+    "rogue-cluster-purity"
+  ],
+  "input_contract": "Seurat RNA assay 的原始 counts（基因×细胞）；每个细胞一列，每个基因一行。",
+  "output_contract": "每细胞一行的 QC 结果：nCount_RNA、nFeature_RNA、percent.mito、percent.ribo、CellQC=Pass/Fail。",
   "side_effects": [
-    "source attaches installed dependencies",
-    "upstream RNG may change",
-    "upstream plotting/saving remains controlled by explicit parameters",
-    "automatic package/environment installation blocked"
+    "explicitly passes caller-supplied inputs and parameters; no hidden global state mutation",
+    "automatic package or environment installation is disabled"
   ],
-  "parameters": "Match original upstream arguments; no automatic threshold/data/split choice. Read source and family page before use."
+  "parameters": "Provide explicit dataset paths, grouping/batch/design columns, and seed; read the method page and verification receipt before execution."
 }

@@ -1,19 +1,29 @@
 {
-  "entrypoint": "code/analysis.R:run_gene_set_scoring",
+  "method_id": "gene-set-scoring",
+  "default_implementation": "aucell-scrna-scoring",
+  "language": "R",
+  "entrypoint": "code/aucell_scrna_scoring.R:run_aucell_scrna_scoring",
   "required_copy": [
-    "code/analysis.R",
-    "complete SCP-local directory from methods/scp-local-source/code/"
+    "code/aucell_scrna_scoring.R"
   ],
-  "bundle_argument": "path to the copied SCP-local directory in the project; pinned hashes checked",
-  "input_contract": "Existing Seurat object and explicit named source-function parameters; reference/query for mapping or annotation; gene_ids for enrichment",
-  "output_contract": "list(result=<unchanged upstream return>, diagnostics=<function, versions, warnings, parameters>)",
-  "source_mapping": "methods/scp-local-source/code/SCP-local/R/SCP-analysis.R:CellScoring",
-  "license": "GPL-3 (SCP GPL >=3)",
+  "dependencies": [
+    "AUCell"
+  ],
+  "verification": "verification/aucell-scrna-scoring.json",
+  "available_implementations": [
+    "progeny-pathway-activity",
+    "aucell-scrna-scoring",
+    "dorothea-viper-tf",
+    "gsva-bulk-scoring",
+    "scmetabolism-vision",
+    "scfea-gnn-flux",
+    "irgsea-multi-method-rra"
+  ],
+  "input_contract": "Seurat 对象 + 命名基因集列表；同一数据集、同一 assay/slot 内比较。",
+  "output_contract": "每细胞×基因集的相对分数（Seurat metadata）或长表；不产出富集 p 值。",
   "side_effects": [
-    "source attaches installed dependencies",
-    "upstream RNG may change",
-    "upstream plotting/saving remains controlled by explicit parameters",
-    "automatic package/environment installation blocked"
+    "explicitly passes caller-supplied inputs and parameters; no hidden global state mutation",
+    "automatic package or environment installation is disabled"
   ],
-  "parameters": "Match original upstream arguments; no automatic threshold/data/split choice. Read source and family page before use."
+  "parameters": "Provide explicit dataset paths, grouping/batch/design columns, and seed; read the method page and verification receipt before execution."
 }

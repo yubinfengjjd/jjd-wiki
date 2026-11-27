@@ -81,7 +81,7 @@ data_domains:
 - 输出接口：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/monocle2-ddrtree-pseudotime-ridges|DDRTree 拟时序分支轨迹与亚群密度山脊组合图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]（ready）
-- 代码模板：[methods/dynamic-feature-analysis/code/analysis.R](/files/wiki/methods/dynamic-feature-analysis/code/analysis.R) · [methods/dynamic-feature-analysis/code/dynamic_native.R](/files/wiki/methods/dynamic-feature-analysis/code/dynamic_native.R)
+- 代码模板：无
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：动态表达基因簇的通路富集注释**（触发条件：对拟时序早/中/晚期波峰基因簇分别做 GO/KEGG 功能富集时；中间表：pathway-score-table；分析模版：methods/gene-set-enrichment；可视化模版：templates/seurat-faceted-multibox-dotplot）
   - **方向 2：核心动态驱动基因筛选与临床预后验证**（触发条件：提取沿疾病演化单调变化的关键基因作为候选标志物进入生存分析与机器学习建模时；中间表：candidate-biomarker-list；分析模版：methods/survival-prognosis-analysis、methods/shap-explanation；可视化模版：templates/borderless-violin-pointrange、templates/km-paired-topbox-survminer）

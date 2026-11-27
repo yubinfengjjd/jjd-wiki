@@ -1,19 +1,27 @@
 {
-  "entrypoint": "code/analysis.R:run_gene_set_enrichment",
+  "method_id": "gene-set-enrichment",
+  "default_implementation": "fgsea-msigdb-enrichment",
+  "language": "R",
+  "entrypoint": "code/fgsea_msigdb_enrichment.R:run_fgsea_msigdb",
   "required_copy": [
-    "code/analysis.R",
-    "complete SCP-local directory from methods/scp-local-source/code/"
+    "code/fgsea_msigdb_enrichment.R"
   ],
-  "bundle_argument": "path to the copied SCP-local directory in the project; pinned hashes checked",
-  "input_contract": "Existing Seurat object and explicit named source-function parameters; reference/query for mapping or annotation; gene_ids for enrichment",
-  "output_contract": "list(result=<unchanged upstream return>, diagnostics=<function, versions, warnings, parameters>)",
-  "source_mapping": "methods/scp-local-source/code/SCP-local/R/SCP-analysis.R:RunEnrichment",
-  "license": "GPL-3 (SCP GPL >=3)",
+  "dependencies": [
+    "fgsea",
+    "msigdbr",
+    "stats"
+  ],
+  "verification": "verification/fgsea-msigdb-enrichment.json",
+  "available_implementations": [
+    "preranked-gsea-scoring",
+    "fgsea-msigdb-enrichment",
+    "clusterprofiler-gseavis"
+  ],
+  "input_contract": "geneID 向量（可选分组）+ 显式 TERM2GENE/TERM2NAME，或由 DE 表派生的基因列表；背景/物种/ID 类型明确。",
+  "output_contract": "每个基因集一行的 ORA 表：ID、Description、GeneRatio、BgRatio、pvalue、p.adjust、qvalue、geneID、Count。",
   "side_effects": [
-    "source attaches installed dependencies",
-    "upstream RNG may change",
-    "upstream plotting/saving remains controlled by explicit parameters",
-    "automatic package/environment installation blocked"
+    "explicitly passes caller-supplied inputs and parameters; no hidden global state mutation",
+    "automatic package or environment installation is disabled"
   ],
-  "parameters": "Match original upstream arguments; no automatic threshold/data/split choice. Read source and family page before use."
+  "parameters": "Provide explicit dataset paths, grouping/batch/design columns, and seed; read the method page and verification receipt before execution."
 }
