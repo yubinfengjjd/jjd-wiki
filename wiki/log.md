@@ -990,3 +990,5 @@
 ## [2026-11-26 19:00 UTC] ready dual-scale-pathway-comp-heatmap
 
 ## [2026-11-27 13:19 UTC] feat(p1): backfill 47 template style_tier, activate 7 scenarios, inject preconditions
+
+## [2026-11-27 14:33 UTC] fix(p1): refine statistical preconditions and fix pdac trajectory interface

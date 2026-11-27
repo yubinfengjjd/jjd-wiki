@@ -106,8 +106,8 @@ steps:
   inputs:
   - scrna-annotated-cells
   outputs:
-  - trajectory-pseudotime-table
-  interface: trajectory-pseudotime-table
+  - pseudotime-trajectory-table
+  interface: pseudotime-trajectory-table
   templates:
   - methods/trajectory-inference
   - methods/differential-expression
@@ -200,7 +200,7 @@ steps:
   next_steps:
   - single-cell-drug-repurposing
   preconditions:
-  - 多队列生存 Meta 合并前必须核对各队列结局定义（OS/PFS）与随访时间单位一致，异质性显著（I² > 50%）时采用随机效应模型
+  - 多队列生存 Meta 合并前必须核对各队列结局定义（OS/PFS）与随访时间单位一致；固定效应与随机效应模型应依据临床/方法学可交换性与目标估计量事前指定，严禁以 I² 阈值（如 I² > 50%）作为切模规则，并规范报告异质性指标（τ²/I²）与效应区间（含预测区间或不确定度说明）
 - id: single-cell-drug-repurposing
   step: 7
   title: Stage 7 · beyondcell 单细胞药敏评分与靶向转移起始细胞药物重定位

@@ -36,8 +36,7 @@ steps:
   interface: render-grouped-values
   preconditions:
   - 必须先核实独立生物学重复样本量（n）与配对/独立设计：小样本（如每组 n < 10）严禁只画均值柱状图掩盖分布，必须叠加原始数据点
-  - 先检验正态性与方差齐性再决定参数（t 检验/ANOVA）或非参数（Wilcoxon/Kruskal-Wallis）方法，误差棒定义（SD vs SE vs
-    95% CI）须明确统一
+  - 须依据研究设计（配对/独立）、目标估计量（均值差 vs 中位数/秩次）与分布模型假设事前指定参数（如 t 检验/ANOVA）或非参数（如 Wilcoxon/Kruskal-Wallis）方法，严禁以正态性/方差齐性预检结果临时切换检验策略；误差棒定义（SD vs SE vs 95% CI）须明确统一
   templates:
   - methods/set-intersection-and-group-stats
   - templates/fy-boxviolin
@@ -55,7 +54,7 @@ steps:
   outputs: []
   interface: render-box-summaries
   preconditions:
-  - ≥3 组两两比较必须执行多重检验校正（BH/Bonferroni/Dunn），并在图注写明检验名称、校正方式及各组样本量 n
+  - ≥3 组两两比较须选用与检验模型匹配的事后成对检验（如非参数 Dunn 检验、参数 Tukey/Games-Howell），并明确多重检验校正方法（如 BH-FDR、Bonferroni/Holm），在图注写明检验名称、校正方式及各组样本量 n
   - 当观测值来自少数供体的重复细胞或空间 Spot 时，严禁将细胞数当作独立样本量做患者级组间显著性宣称
   templates:
   - templates/resampling-metric-box
