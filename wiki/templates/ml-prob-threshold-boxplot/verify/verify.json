@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-27T21:23:47.751443+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:31:52.848737+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/ml-prob-threshold-boxplot/spec.json": "4397b84dfd196559dd604c2effa666341ae0135d2361e83af1661d973b9e2498",
+    "templates/ml-prob-threshold-boxplot/code/render.R": "2099af92d6a0884188c6c4028cf2fcd995cf57c3ddab5c749f809833a15c91c7",
+    "interfaces/binary-ml-predictions#columns": "97785f56db440a7ae8793f20b1578f6bcd96b8c5790a19582069c51caf973e21",
+    "templates/ml-prob-threshold-boxplot/example/binary-ml-predictions.csv": "4793c4d6f28c47d5017b0cd9b7683899f3d53bf8168df271c9f8067d6e0f8ac5"
+  },
+  "outputs": {
+    "png": "b577c69932c34d1e41f6a0c50412cdf736fa33d913734a0db2afc0b33227aa8b",
+    "pdf": "a4cbd07cd438b8149b8fcbc662af749871ee16d08fc2e7402d0fa9c3129ae59d",
+    "svg": "c4668e277061d9cb72fbea605b1a839de48b9a622c51c7f108349dfbbc7e1c57"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

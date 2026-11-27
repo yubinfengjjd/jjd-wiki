@@ -1170,3 +1170,5 @@
 ## [2026-11-27 21:31 UTC] verify ml-threshold-tradeoff-facets
 
 ## [2026-11-27 21:31 UTC] verify ml-decile-calibration-curve
+
+## [2026-11-27 21:32 UTC] verify ml-prob-threshold-boxplot
