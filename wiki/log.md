@@ -1236,3 +1236,5 @@
 ## [2026-11-27 23:02 UTC] acceptance check scrna-celltype-umap
 
 ## [2026-11-27 23:03 UTC] acceptance check split-condition-umap
+
+## [2026-11-27 23:03 UTC] acceptance check scrna-feature-umap-grid
