@@ -1252,3 +1252,5 @@
 ## [2026-11-27 23:17 UTC] acceptance check methods/batch-integration
 
 ## [2026-11-27 23:18 UTC] acceptance check methods/bulk-expression-preprocessing
+
+## [2026-11-27 23:18 UTC] acceptance check methods/cell-cell-communication
