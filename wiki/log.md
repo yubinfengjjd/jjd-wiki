@@ -1122,3 +1122,5 @@
 ## [2026-11-27 21:13 UTC] scaffold native template beeswarm-median-iqr-brackets
 
 ## [2026-11-27 21:14 UTC] scaffold native template grouped-spearman-lm-scatter
+
+## [2026-11-27 21:14 UTC] scaffold native template km-paired-topbox-survminer
