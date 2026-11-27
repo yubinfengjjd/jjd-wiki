@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-27T21:23:45.981711+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T21:30:49.886598+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/ml-threshold-tradeoff-facets/spec.json": "2afe11164e23fed05e00d6a03db34fa0ad70b510e4aa9a153387c4f5cc1e9fd4",
+    "templates/ml-threshold-tradeoff-facets/code/render.R": "a3c26597651b750d19403c9bd39ffd69f112207d6db7cd271ccf7e4e8c64436f",
+    "interfaces/binary-ml-predictions#columns": "97785f56db440a7ae8793f20b1578f6bcd96b8c5790a19582069c51caf973e21",
+    "templates/ml-threshold-tradeoff-facets/example/binary-ml-predictions.csv": "32edc50e5ba437c4dc6bf646204fcf5390c8a0a6e63c3eb4212e66ed56fc130a"
+  },
+  "outputs": {
+    "png": "18fa3b470eddb6d1a3ed451323fe4bff98e8b0facaf8f43ddb5fb0174c6ea3e4",
+    "pdf": "288060865140608a65d78217bc376578ad2d0655330a1830d20d28e492a04c21",
+    "svg": "668cf42885649f2c767ca6f4a274c021b549fb9a4e07e9aedb05ef756c180ee5"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
