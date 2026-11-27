@@ -1004,3 +1004,5 @@
 ## [2026-11-27 20:10 UTC] verify spatial-nn-kde-overlap
 
 ## [2026-11-27 20:10 UTC] promote default template cancersea-multitrack-oncoplot
+
+## [2026-11-27 20:14 UTC] acceptance check differential-expression
