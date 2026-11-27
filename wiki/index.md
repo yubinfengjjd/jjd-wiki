@@ -38,6 +38,7 @@
 
 - [[templates/seurat-faceted-multibox-dotplot|分面独立多框标志基因气泡点图（Seurat风格+谱系色条）]]
 - [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]
+- [[templates/infercnv-chromosome-heatmap|单细胞全染色体拷贝数变异（inferCNV）分裂热图]]
 - [[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]
 - [[templates/scdist-perturbation-diverging-bar|双向条件扰动基因贡献水平条形图（scDist风格）]]
 - [[templates/split-half-violin-pointrange|左右真拼合半小提琴与偏置点须双条件对比图（纯画布）]]
