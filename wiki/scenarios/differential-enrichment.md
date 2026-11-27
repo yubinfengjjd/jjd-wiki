@@ -125,7 +125,7 @@ steps:
 | [[templates/gseavis-multigrid-running-es|多通路运行富集曲线网格图（GseaVis条码红蓝带）]] | L2 | ready | Java GSEA 输出的多通路美化图 |
 | [[methods/gene-set-scoring|基因集与通路签名打分]] | note | ready | GSVA 通路评分 + limma 差异 |
 | [[methods/differential-expression|差异表达分析]] | L2 | ready · 可用 | 差异表达方法页 |
-| [[methods/gene-set-enrichment|基因集富集分析]] | note | ready | 基因集富集方法页 |
+| [[methods/gene-set-enrichment|基因集富集分析]] | L2 | ready · 可用 | 基因集富集方法页 |
 <!-- facts:end -->
 
 ## 注意

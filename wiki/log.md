@@ -1274,3 +1274,5 @@
 ## [2026-11-27 23:18 UTC] acceptance check methods/drug-sensitivity-repositioning
 
 ## [2026-11-27 23:18 UTC] acceptance check methods/dynamic-feature-analysis
+
+## [2026-11-27 23:18 UTC] acceptance check methods/gene-set-enrichment
