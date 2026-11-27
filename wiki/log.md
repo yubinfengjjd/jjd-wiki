@@ -1334,3 +1334,5 @@
 ## [2026-11-27 23:20 UTC] acceptance check templates/discrete-1dkde-quantile-band
 
 ## [2026-11-27 23:20 UTC] acceptance check templates/dual-scale-pathway-comp-heatmap
+
+## [2026-11-27 23:20 UTC] acceptance check templates/feature-umap-contrast-grid
