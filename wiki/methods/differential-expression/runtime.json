@@ -128,6 +128,40 @@
           "scdist_perturbation_distance.R:run_scdist_perturbation_distance"
         ]
       }
+    },
+    {
+      "id": "libra-singlecell-donor-boundary",
+      "entry": "code/libra_singlecell_donor_boundary.R",
+      "entry_function": "run_libra_singlecell_donor_boundary",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/libra_singlecell_donor_boundary.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "Libra",
+          "Seurat",
+          "SeuratObject",
+          "Matrix",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "Libra",
+        "license": "MIT",
+        "functions": [
+          "libra_singlecell_donor_boundary.R:run_libra_singlecell_donor_boundary"
+        ],
+        "modifications": [
+          "Computes exact delta_pct and verifies empirical avg_logFC orientation sign",
+          "Enforces descriptive_singlecell_only downgrade whenever min biological donors per arm < 2"
+        ]
+      }
     }
   ]
 }

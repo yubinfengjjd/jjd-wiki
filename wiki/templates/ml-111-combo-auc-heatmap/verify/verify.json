@@ -1,17 +1,18 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-26T18:53:25.399405+00:00",
+  "timestamp": "2026-11-27T20:06:25.274859+00:00",
   "exit_code": 0,
   "inputs": {
-    "templates/ml-111-combo-auc-heatmap/spec.json": "e059b67ede788539664e9b3e88da14b9bad1ab93d9ad1f62bff2c89508302e6f",
-    "templates/ml-111-combo-auc-heatmap/code/render.R": "b7508889a605f655e26e125da82854d0b859695e127e8cca00115f71c3080aa9",
-    "inline/models_auc#columns": "9d96bafd0b8138e93019923aeaafae0d36c232f74b696d4bb5fd6b4912761d68",
+    "templates/ml-111-combo-auc-heatmap/spec.json": "d939a10b7955539daa77925047dcde8a15ee05801b1f402a78d1bfcbab5c4b90",
+    "templates/ml-111-combo-auc-heatmap/code/render.R": "b4ba26206060671a7450041550a2399c5618f78c8f1545eaf27fc4c803484c5f",
+    "interfaces/ml-multi-cohort-auc-matrix#columns": "1a16f7365d854f7d42a39979c10e7b6e0e4813d7c7a8c0eb3b8256819c33b7b6",
+    "templates/ml-111-combo-auc-heatmap/example/ml-multi-cohort-auc-matrix.csv": "438dae1f5c012f583e051ac5f3a5005bb2c21daf3a3f5331a8dfb96960391d3e",
     "templates/ml-111-combo-auc-heatmap/example/ml_111_auc.csv": "147e3e79b92f1c60a38a0da08d93232733c2af6b940f933ab7cd02f02bf0f938"
   },
   "outputs": {
-    "png": "7e552a00df22edacc2f72bb131daf0de66f6a5fd3301531d74ca6da7292d4cd0",
-    "pdf": "3104b16ac39abc7c3db11ad3c4657a4c7e162c5cf3fcf01f2977e93efc2bc96f",
-    "svg": "33960c6146e3448b9c15e51f125d59a59d0b877d5c92c55a976893bcf230b363"
+    "png": "04695f594d3ba7c6652a3b7200425327e9638c19c85d470b858dc8cf80cdd3f3",
+    "pdf": "0f56162179cf4c6b98dd016761af01ef6fb1a94c622d9efe3cf4bc981cc9cde6",
+    "svg": "3704f6b08273d74182c396c56c6da2831f924a8f86272177d51ec24d3ee93ea1"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",

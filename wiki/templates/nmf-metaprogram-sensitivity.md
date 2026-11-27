@@ -10,7 +10,8 @@ panels: []
 language: r
 primary_method: molecular-subtyping-clustering
 style_tier: default
-journal_style: npj Precision Oncology (2026)
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
 - transcriptomics
@@ -34,7 +35,7 @@ favorite: false
 - 语言：r
 - 标签：single-cell、transcriptomics
 - 图型：[[chart-types/trend]] · [[chart-types/bar]]
-- 输入接口：未声明
+- 输入接口：[[interfaces/nmf-k-sensitivity-metrics|GeneNMF 元程序数量（nMP）多指标敏感性评估表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "implementation": "irgsea-multi-method-rra",
+  "method_id": "gene-set-scoring",
+  "state": "passed",
+  "verified_at": "2026-11-27T19:59:42+00:00",
+  "scope": "Real pmc13788201 epithelial scRNA slice (2600 genes x 60 cells across 3 subtypes, 6 MSigDB Hallmark sets); verified native irGSEA 6-method Hallmark mode (incl. JASMINE) and 5-method CancerSEA mode, bidirectional up/down retention, and per-stratum BH-FDR adjustment.",
+  "command": "<RSCRIPT> --vanilla example/verify_irgsea-multi-method-rra.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "86881e2c77644dd0354aea573bfd7fc3b404f63f16d271931632aa2ceaea8e4f",
+  "checks": [
+    "mode6_rra_rows=4 (up=3, down=1)",
+    "mode5_rra_rows=4",
+    "padj_BH_finite_0_1=true, seurat_v5_joinlayers_ready=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/irgsea_multi_method_rra.R": "2290923cf6edee8b13ce776baa7b181f180692003d24ff028ae59641f80b2985"
+  },
+  "output_sha256": {
+    "checks.json": "a39688e855076f255cf2cd5358dc1f63fed6345c6b2a4151d662c5d70726b963",
+    "irgsea_rra_5method.csv": "b3fbe82413c200918cae855600a12744f77685cb6a7f7f70aca0ea7848a90b7c",
+    "irgsea_rra_6method.csv": "62385d6cb26dd1be617c67a65f4ace65b2e6fb8db163f57ab375807fae2ce2f6"
+  }
+}

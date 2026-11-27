@@ -294,6 +294,7 @@
 
 ## 接口
 
+- [[interfaces/nmf-k-sensitivity-metrics|GeneNMF 元程序数量（nMP）多指标敏感性评估表]]
 - [[interfaces/shap-summary|SHAP 特征贡献汇总表]]
 - [[interfaces/shap-samples|SHAP 逐样本值表]]
 - [[interfaces/render-umap-groups|UMAP 坐标与分组表]]
@@ -301,13 +302,16 @@
 - [[interfaces/bulk-de-table|bulk 差异表达结果表]]
 - [[interfaces/survival-time-event-group|个体随访生存表]]
 - [[interfaces/model-prediction-shap|临床模型预测风险与 SHAP 贡献表]]
+- [[interfaces/binary-ml-predictions|二分类机器学习逐样本预测与预计算评估曲线表]]
 - [[interfaces/subgroup-effect-table|亚组效应量汇总表]]
 - [[interfaces/render-category-points|分组数值与显式抖动表]]
 - [[interfaces/render-group-heatmap|分组热图长表]]
 - [[interfaces/render-grouped-values|分组细胞级数值表]]
+- [[interfaces/cnv-chromosome-matrix|单细胞全染色体拷贝数变异（CNV）窗口矩阵长表]]
 - [[interfaces/regression-fold-metrics|回归模型逐折评估指标表]]
 - [[interfaces/regression-predictions|回归模型逐样本验证预测表]]
 - [[interfaces/candidate-biomarker-list|多算法筛选候选特征基因表]]
+- [[interfaces/ml-multi-cohort-auc-matrix|多算法组合跨队列 AUC 基准矩阵表]]
 - [[interfaces/deg-result-table|差异表达标准结果表]]
 - [[interfaces/render-de-results|差异表达结果表]]
 - [[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
@@ -315,6 +319,7 @@
 - [[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - [[interfaces/render-feature-heatmap|特征×细胞表达矩阵长表]]
 - [[interfaces/render-correlation-heatmap|相似度矩阵长表]]
+- [[interfaces/spatial-nn-distance-table|空间转录组/蛋白组最近邻距离明细表]]
 - [[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
 - [[interfaces/render-dotplot-long|细胞类型 × 基因点图表]]
 - [[interfaces/celltype-gene-expression|细胞类型×基因平均表达表]]

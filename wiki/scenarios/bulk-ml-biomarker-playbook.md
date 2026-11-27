@@ -92,15 +92,19 @@ steps:
   - bulk-step-4-ml
 - id: bulk-step-4-ml
   step: 4
-  title: 特征筛选与 101 种机器学习组合建模
-  method_id: regression-resampling-evaluation
-  when: 开展 LASSO + SVM-RFE + Boruta + 随机森林或 101 种 ML 组合训练与交叉验证时
+  title: 特征筛选与 101/111 种二分类机器学习组合建模
+  method_id: binary-ml-benchmark
+  when: 开展 LASSO + SVM-RFE + Boruta + 随机森林或 101/111 种二分类 ML 组合嵌套交叉验证与零泄漏外部评估时
   inputs:
   - candidate-biomarker-list
   outputs:
+  - ml-multi-cohort-auc-matrix
+  - binary-ml-predictions
   - model-prediction-shap
-  interface: model-prediction-shap
+  interface: binary-ml-predictions
   templates:
+  - methods/binary-ml-benchmark
+  - templates/ml-111-combo-auc-heatmap
   - recipes/figureya-293plus-binaryclassificationml
   - recipes/figureya-293machinelearning
   - recipes/figureya-31lasso-update
@@ -109,7 +113,8 @@ steps:
   - bulk-step-5-shap
   - bulk-step-6-clinical-eval
   preconditions:
-  - 101 种 ML 组合建模中的特征筛选（LASSO/SVM-RFE/Boruta）、缩放与调参必须严格在训练折内完成（折内防泄漏嵌套验证），严禁窥视测试集或外部队列
+  - 101/111 种 ML 组合建模中的特征筛选（LASSO/SVM-RFE/Boruta）、缩放与调参必须严格在训练折内完成（折内防泄漏嵌套验证），严禁窥视测试集或外部队列
+  - 二分类外部验证必须显式锁定阳性类标签与 roc_direction="<"（禁止 pROC 自动翻转），并严格隔离 frozen 冻结阈值轨与 exploratory_batch 探索批次轨
 - id: bulk-step-5-shap
   step: 5
   title: 基于 SHAP 的黑箱模型可解释性拆解

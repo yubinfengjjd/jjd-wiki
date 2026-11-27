@@ -326,6 +326,42 @@
           "sctour_vae_ode.py:run_sctour_vae_ode"
         ]
       }
+    },
+    {
+      "id": "monocle2-ddrtree-trajectory",
+      "entry": "code/monocle2_ddrtree_trajectory.R",
+      "entry_function": "run_monocle2_ddrtree_trajectory",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/monocle2_ddrtree_trajectory.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "monocle",
+          "DDRTree",
+          "VGAM",
+          "Biobase",
+          "BiocGenerics",
+          "igraph",
+          "Matrix"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "monocle",
+        "license": "Artistic-2.0",
+        "functions": [
+          "monocle2_ddrtree_trajectory.R:run_monocle2_ddrtree_trajectory"
+        ],
+        "modifications": [
+          "Objective rooting enforced via prefer_root_subtype fraction or highest median CytoTRACE2 potency score",
+          "Returns native CellDataSet object for downstream monocle::plot_cell_trajectory() rendering"
+        ]
+      }
     }
   ]
 }

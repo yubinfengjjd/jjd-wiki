@@ -3,24 +3,15 @@
   "language": "r",
   "tables": {
     "sensitivity": {
-      "interface": "",
-      "filename": "nmp_sensitivity.csv",
-      "description": "GeneNMF 不同共识元程序数量（nMP）下的 5 项稳定性敏感性指标长表",
-      "required": true,
-      "columns": {
-        "nMP": { "type": "int", "description": "预设共识元程序数 K", "required": true },
-        "sample_coverage": { "type": "float", "description": "样本覆盖率", "required": true },
-        "silhouette": { "type": "float", "description": "平均轮廓系数", "required": true },
-        "within_similarity": { "type": "float", "description": "元程序内余弦相似度均值", "required": true },
-        "n_consensus_genes": { "type": "int", "description": "共识基因数", "required": true },
-        "n_constituent_programs": { "type": "int", "description": "构成子程序数", "required": true }
-      }
+      "interface": "nmf-k-sensitivity-metrics",
+      "description": "GeneNMF 不同共识元程序数量（k_nmp × mp_id）多指标敏感性长表",
+      "required": true
     }
   },
   "style": {
-    "title": "Sensitivity Analysis of Consensus Metaprograms (nMP = 4-12)",
+    "title": "",
     "width_in": 12.0,
-    "height_in": 7.2,
+    "height_in": 7.25,
     "dpi": 300
   },
   "parameters": {}

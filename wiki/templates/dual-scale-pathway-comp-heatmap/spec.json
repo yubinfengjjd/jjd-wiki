@@ -3,31 +3,18 @@
   "language": "r",
   "tables": {
     "pathway_summary": {
-      "interface": "",
-      "filename": "macro_pathway_summary.csv",
-      "description": "巨噬细胞亚群在 M1M2（M1/M2 极化）与 CancerSEA 14 条功能通路的均值热图长表",
-      "required": true,
-      "columns": {
-        "subtype": { "type": "str", "description": "巨噬细胞亚群名称", "required": true },
-        "category": { "type": "str", "description": "色阶分组（M1M2 或 CancerSEA）", "required": true },
-        "signature": { "type": "str", "description": "功能通路或极化标签名称", "required": true },
-        "mean": { "type": "float", "description": "亚群平均 UCell 活性得分", "required": true }
-      }
+      "interface": "pathway-score-table",
+      "description": "亚群在双色阶通路模块（如 M1/M2 与 CancerSEA）上的均值活性长表",
+      "required": true
     },
-    "cell_metadata": {
-      "interface": "",
-      "filename": "macro_cell_metadata.csv",
-      "description": "单细胞级亚群、组织来源与样本编号元数据表（用于构建右侧对齐的组织/样本堆叠条与细胞计数条）",
-      "required": true,
-      "columns": {
-        "mye_subtype": { "type": "str", "description": "巨噬细胞亚群名称", "required": true },
-        "tissue_group": { "type": "str", "description": "组织分组（ANT / Tumor(LN-) / Tumor(LN+)）", "required": true },
-        "sample_id": { "type": "str", "description": "样本编号", "required": true }
-      }
+    "cell_proportions": {
+      "interface": "render-cell-proportions",
+      "description": "与热图行严格对齐的亚群组织/样本构成比例与细胞计数表",
+      "required": true
     }
   },
   "style": {
-    "title": "Dual-Scale M1/M2 & CancerSEA UCell Heatmap Aligned with Tissue, Sample & Count Bars",
+    "title": "",
     "width_in": 11.4,
     "height_in": 3.4,
     "dpi": 300

@@ -94,10 +94,30 @@ steps:
   - templates/nebulosa-kde-umap
   - templates/roe-cox-heatmap
   next_steps:
+  - intratumoral-genenmf-mp
   - malignant-origin-trajectory
   - spatial-niche-deconv
   preconditions:
   - scDblFinder 必须按独立上样样本运行；infercnvpy 恶性上皮判别必须指定同平台已验证的二倍体正常参考细胞（如免疫/内皮细胞）
+- id: intratumoral-genenmf-mp
+  step: 2
+  title: Stage 1B · 恶性上皮瘤内共识元程序（GeneNMF）与 nMP 敏感性诊断
+  method_id: molecular-subtyping-clustering
+  when: 需在多供体恶性上皮中分解跨样本复现的瘤内异质性共识元程序（MP）并评估候选元程序数 nMP 稳定性时
+  inputs:
+  - scrna-annotated-cells
+  outputs:
+  - nmf-k-sensitivity-metrics
+  - pathway-score-table
+  interface: nmf-k-sensitivity-metrics
+  templates:
+  - methods/molecular-subtyping-clustering
+  - templates/nmf-metaprogram-sensitivity
+  next_steps:
+  - malignant-origin-trajectory
+  - regulatory-metabolic-reprogramming
+  preconditions:
+  - 必须逐样本拟合 NMF 再跨样本 Ward.D2 聚类构建共识元程序，并执行跨 nMP 敏感性扫描防止单供体主导元程序伪像
 - id: malignant-origin-trajectory
   step: 2
   title: Stage 2 · 恶性亚群演化与转移起始细胞（LMIC）锁定
@@ -200,7 +220,8 @@ steps:
   next_steps:
   - single-cell-drug-repurposing
   preconditions:
-  - 多队列生存 Meta 合并前必须核对各队列结局定义（OS/PFS）与随访时间单位一致；固定效应与随机效应模型应依据临床/方法学可交换性与目标估计量事前指定，严禁以 I² 阈值（如 I² > 50%）作为切模规则，并规范报告异质性指标（τ²/I²）与效应区间（含预测区间或不确定度说明）
+  - 多队列生存 Meta 合并前必须核对各队列结局定义（OS/PFS）与随访时间单位一致；固定效应与随机效应模型应依据临床/方法学可交换性与目标估计量事前指定，严禁以
+    I² 阈值（如 I² > 50%）作为切模规则，并规范报告异质性指标（τ²/I²）与效应区间（含预测区间或不确定度说明）
 - id: single-cell-drug-repurposing
   step: 7
   title: Stage 7 · beyondcell 单细胞药敏评分与靶向转移起始细胞药物重定位
@@ -226,7 +247,7 @@ steps:
 | [[methods/batch-integration|单细胞批次整合]] | L2 | ready · 可用 | Stage 1：Harmony 原发/转移/正常多中心单细胞去批次整合 |
 | [[methods/genomic-epigenomic-landscape|基因组突变、CNV 与表观遗传图谱]] | L2 | ready · 可用 | Stage 1：infercnvpy TotalCNV + scMalignantFinder 恶性上皮判别 |
 | [[templates/nebulosa-kde-umap|深色背景 Nebulosa 核密度加权 UMAP 图]] | L2 | ready · 可用 | 主推默认 · 深色背景 Nebulosa 核密度加权 UMAP 图 |
-| [[methods/trajectory-inference|拟时序与轨迹推断]] | L2 | ready · 可用 | Stage 2：VECTOR + CytoTRACE2 + destiny + scTour 联合锁定转移起始细胞群体（LMIC） |
+| [[methods/trajectory-inference|拟时序与轨迹推断]] | note | ready | Stage 2：VECTOR + CytoTRACE2 + destiny + scTour 联合锁定转移起始细胞群体（LMIC） |
 | [[templates/vector-flow-umap|VECTOR 发育向量场与分化潜能 UMAP 图]] | L2 | ready · 可用 | 可切换画风 · VECTOR 发育向量场与分化潜能 UMAP 图 |
 | [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] | L2 | ready · 可用 | Stage 3（双上游汇合）：RCTD + mistyR + 6-NN CellDegree + RcppML NMF 解析转移生态位 |
 | [[templates/misty-community-network|MISTy 多视图空间互作社区网络图]] | L2 | ready · 可用 | 主推默认 · MISTy 多视图空间互作社区网络图 |
@@ -234,7 +255,7 @@ steps:
 | [[templates/nmf-niche-dotbar-combo|空间 NMF 微生态因子点阵与通路富集联动图]] | L2 | ready · 可用 | 主推默认 · 空间 NMF 微生态因子点阵与通路富集联动图 |
 | [[methods/cell-cell-communication|细胞通讯与配受体网络分析]] | L2 | ready · 可用 | Stage 4：CellChat + CellPhoneDB 置换检验 + Visium 空间共定位锁定 CAF–LMIC SEMA3A–NRP1 轴 |
 | [[templates/spatial-lr-coloc-dual|空间配受体四态共定位与连续互作评分双联图]] | L2 | ready · 可用 | 主推默认 · 空间配受体四态共定位与连续互作评分双联图 |
-| [[methods/gene-set-scoring|基因集与通路签名打分]] | L2 | ready · 可用 | Stage 5：AUCell + PROGENy + DoRothEA/VIPER（YY1）+ scFEA + scMetabolism/VISION 通路与代谢重编程 |
+| [[methods/gene-set-scoring|基因集与通路签名打分]] | note | ready | Stage 5：AUCell + PROGENy + DoRothEA/VIPER（YY1）+ scFEA + scMetabolism/VISION 通路与代谢重编程 |
 | [[templates/raincloud-box-combo|叠层核密度-地毯须线-水平箱线组合图（Raincloud Combo）]] | L2 | ready · 可用 | 可切换画风 · 叠层核密度-地毯须线-水平箱线组合图（Raincloud Combo） |
 | [[templates/marginal-hist-scatter|分组线性回归置信带与双边缘直方图散点图]] | L2 | ready · 可用 | 主推默认 · 分组线性回归置信带与双边缘直方图散点图 |
 | [[methods/immune-infiltration-tme|肿瘤微环境与免疫浸润评估]] | L2 | ready · 可用 | Stage 6：BayesPrism 单细胞参考 Bulk 反卷积与跨队列临床生存验证 |

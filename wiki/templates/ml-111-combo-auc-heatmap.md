@@ -5,12 +5,13 @@ title: 111 种机器学习组合多队列 AUC 热图与均值条形图
 status: ready
 layouts: []
 sources:
-- methods/regression-resampling-evaluation
+- methods/binary-ml-benchmark
 panels: []
 language: r
-primary_method: regression-resampling-evaluation
+primary_method: binary-ml-benchmark
 style_tier: default
-journal_style: npj Precision Oncology (2026)
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
 tags:
 - 机器学习
 - single-cell
@@ -31,11 +32,11 @@ favorite: false
 ![[templates/ml-111-combo-auc-heatmap/preview.png]]
 
 <!-- facts:start -->
-- 来源：[[methods/regression-resampling-evaluation|回归模型的重采样评估与折外预测]]
+- 来源：[[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]]
 - 语言：r
 - 标签：机器学习、single-cell、transcriptomics
 - 图型：[[chart-types/heatmap]] · [[chart-types/bar]]
-- 输入接口：未声明
+- 输入接口：[[interfaces/ml-multi-cohort-auc-matrix|多算法组合跨队列 AUC 基准矩阵表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：

@@ -3,25 +3,15 @@
   "language": "r",
   "tables": {
     "models_auc": {
-      "interface": "",
-      "filename": "ml_111_auc.csv",
-      "description": "多算法机器学习组合在多队列（Train/Test/Meta(B)/Meta(F)/OOF）的 AUC 评估矩阵与排序均值表",
-      "required": true,
-      "columns": {
-        "model": { "type": "str", "description": "机器学习算法组合名称", "required": true },
-        "auc_train": { "type": "float", "description": "训练集 AUC", "required": true },
-        "auc_tcga_test": { "type": "float", "description": "内部测试集 AUC", "required": true },
-        "auc_meta_batch_combat_unlabeled": { "type": "float", "description": "外部批处理队列 AUC", "required": true },
-        "auc_meta_frozen_single_sample": { "type": "float", "description": "外部冻结单样本队列 AUC", "required": true },
-        "auc_nested_oof": { "type": "float", "description": "嵌套交叉验证折外 OOF AUC", "required": true },
-        "auc_mean_train_test_meta_batch": { "type": "float", "description": "模型排序用综合平均 AUC", "required": true }
-      }
+      "interface": "ml-multi-cohort-auc-matrix",
+      "description": "多算法机器学习组合在多队列（Train/Test/Meta(B)/Meta(F)）的 AUC 评估矩阵与排序均值表",
+      "required": true
     }
   },
   "style": {
-    "title": "111 ML Model Combinations · Multi-Cohort AUC Heatmap & Mean Barplot",
-    "width_in": 6.4,
-    "height_in": 13.6,
+    "title": "",
+    "width_in": 5.8,
+    "height_in": 19.6,
     "dpi": 300
   },
   "parameters": {}

@@ -39,6 +39,7 @@ steps:
   preconditions:
   - 所有标准化、缺失值填补、去批次、特征筛选与超参数调优必须严格限定在训练折内（嵌套交叉验证），严禁划分前对全量数据做特征筛选或缩放导致数据泄漏
   - 多算法组合搜索（如 101/111 组合）不可仅凭内部验证最高分宣称泛化性能，必须保留锁定测试集或独立外部队列一次性评估
+  - 二分类基准须改用 methods/binary-ml-benchmark，强制锁定阳性类与 roc_direction="<" 防 AUC 翻转，并严格区分 frozen 与 exploratory_batch 外部评估轨
   templates:
   - methods/binary-ml-benchmark
   - methods/regression-resampling-evaluation

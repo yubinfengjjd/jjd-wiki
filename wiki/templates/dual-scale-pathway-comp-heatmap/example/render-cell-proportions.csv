@@ -1,0 +1,31 @@
+group,celltype,proportion,track,cell_count
+APOC1+ TAM,ANT,0.15625,Tissue,576
+APOC1+ TAM,Tumor(LN+),0.289931,Tissue,576
+APOC1+ TAM,Tumor(LN-),0.553819,Tissue,576
+C1Q+ TAM,ANT,0.221519,Tissue,316
+C1Q+ TAM,Tumor(LN+),0.072785,Tissue,316
+C1Q+ TAM,Tumor(LN-),0.705696,Tissue,316
+Cycling Mye,ANT,0.214876,Tissue,121
+Cycling Mye,Tumor(LN+),0.123967,Tissue,121
+Cycling Mye,Tumor(LN-),0.661157,Tissue,121
+SPP1+ TAM,ANT,0.046512,Tissue,129
+SPP1+ TAM,Tumor(LN+),0.310078,Tissue,129
+SPP1+ TAM,Tumor(LN-),0.643411,Tissue,129
+APOC1+ TAM,Patient 01# ANT,0.032986,Sample,576
+APOC1+ TAM,Patient 01# Tumor(LN-),0.079861,Sample,576
+APOC1+ TAM,Patient 02# Tumor(LN+),0.289931,Sample,576
+APOC1+ TAM,Patient 03# ANT,0.123264,Sample,576
+APOC1+ TAM,Patient 03# Tumor(LN-),0.473958,Sample,576
+C1Q+ TAM,Patient 01# ANT,0.009494,Sample,316
+C1Q+ TAM,Patient 01# Tumor(LN-),0.06962,Sample,316
+C1Q+ TAM,Patient 02# Tumor(LN+),0.072785,Sample,316
+C1Q+ TAM,Patient 03# ANT,0.212025,Sample,316
+C1Q+ TAM,Patient 03# Tumor(LN-),0.636076,Sample,316
+Cycling Mye,Patient 01# Tumor(LN-),0.115702,Sample,121
+Cycling Mye,Patient 02# Tumor(LN+),0.123967,Sample,121
+Cycling Mye,Patient 03# ANT,0.214876,Sample,121
+Cycling Mye,Patient 03# Tumor(LN-),0.545455,Sample,121
+SPP1+ TAM,Patient 01# Tumor(LN-),0.007752,Sample,129
+SPP1+ TAM,Patient 02# Tumor(LN+),0.310078,Sample,129
+SPP1+ TAM,Patient 03# ANT,0.046512,Sample,129
+SPP1+ TAM,Patient 03# Tumor(LN-),0.635659,Sample,129

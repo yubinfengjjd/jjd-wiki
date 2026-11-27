@@ -50,7 +50,8 @@ steps:
   preconditions:
   - DESeq2/edgeR 必须输入原始整数 counts（禁止把 TPM/FPKM/已 log 标准化矩阵当作 counts）；芯片或 log-CPM 数据改用
     limma
-  - 单细胞跨条件（疾病 vs 对照）比较优先采用供体级 Pseudobulk，避免细胞级 Wilcoxon 伪重复放大假阳性
+  - 单细胞跨条件（疾病 vs 对照）比较优先采用供体级 Pseudobulk，避免细胞级 Wilcoxon 伪重复放大假阳性；当任一组供体 <2 或与条件共线时（如
+    Libra min_reps=1），强制降级为描述性细胞层统计，严禁将名义 P/FDR 当作可推广组间推断
   - 跨队列正常对照（如 GTEx 正常 vs TCGA 肿瘤）必须拆源质控与批次核验，严禁未校正直接混跑差异表达
   templates:
   - methods/differential-expression
@@ -93,7 +94,8 @@ steps:
   - pathway-score-table
   interface: pathway-score-table
   preconditions:
-  - AUCell/UCell/ssGSEA/GSVA 原始得分量纲互不兼容，多算法并列展示前必须各自标准化或采用秩聚合
+  - AUCell/UCell/ssGSEA/GSVA 原始得分量纲互不兼容，多算法并列展示前必须各自标准化或采用秩聚合（如 irGSEA 双向 RRA，Seurat
+    v5 须显式 JoinLayers 并按分层族执行 BH-FDR）
   templates:
   - methods/gene-set-scoring
   - templates/pathway-zscore-heatmap
@@ -142,7 +144,7 @@ steps:
 | [[recipes/figureya-13gsea-java-update|Java GSEA 结果多通路美化图]] | L1 | ready · 运行 pass | Java GSEA 输出的多通路美化图 |
 | [[recipes/figureya-61gsva|GSVA 通路评分与组间差异]] | L1 | ready · 运行 pass | GSVA 通路评分 + limma 差异 |
 | [[recipes/figureya-39bar|分组着色柱图与正负富集柱图]] | L1 | ready · 运行 pass | 正负方向发散柱图（接 GSVA 结果） |
-| [[methods/differential-expression|差异表达分析]] | L2 | ready · 可用 | 差异表达方法页 |
+| [[methods/differential-expression|差异表达分析]] | note | ready | 差异表达方法页 |
 | [[methods/gene-set-enrichment|基因集富集分析]] | L2 | ready · 可用 | 基因集富集方法页 |
 <!-- facts:end -->
 

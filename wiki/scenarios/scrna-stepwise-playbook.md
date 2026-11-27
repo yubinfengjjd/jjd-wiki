@@ -164,6 +164,9 @@ steps:
   next_steps:
   - branch-4-trajectory
   - branch-5-cellchat
+  preconditions:
+  - 多算法单细胞打分（如 irGSEA Hallmark 6 法 / CancerSEA 5 法）须在 Seurat v5 下显式 JoinLayers，完整保留
+    up/down 双向 RRA 结果并按分层族执行 BH-FDR 校正
 - id: branch-4-trajectory
   step: 4
   title: 分支 4：关键亚群拟时序轨迹与 RNA 速率
@@ -185,6 +188,8 @@ steps:
   - branch-6-bulk-projection
   preconditions:
   - 拟时序与 RNA 速率仅在存在真实连续分化关系的同一谱系内运行，禁止把无演化关系的远缘细胞大类硬连成轨迹
+  - Monocle 2（DDRTree）分支轨迹须采用客观定根规则（如正常参照亚群占比或最高 CytoTRACE2 干性得分）并留存原生 CellDataSet
+    .rds 对象，严禁人工臆断起点
 - id: branch-5-cellchat
   step: 4
   title: 分支 5：细胞通讯配受体互作网络（CellChat）
@@ -270,9 +275,9 @@ steps:
 | [[templates/cell-prop-flow-bar|细胞比例堆叠流带图]] | L2 | ready · 可用 | 分支 1：细胞组成比例堆叠流带图（主推默认） |
 | [[templates/roe-cox-heatmap|多因素Cox与Ro/e热图]] | L2 | ready · 可用 | 分支 1：多因素 Cox 与 Ro/e 组织/亚型偏好热图 |
 | [[templates/tissue-ratio-prop-combo|组织构成与样本比例组合图]] | L2 | ready · 可用 | 分支 1：组织构成比例与样本箱线检验组合图 |
-| [[methods/differential-expression|差异表达分析]] | L2 | ready · 可用 | 分支 2：亚群间/组间差异表达与 Marker 分析 |
-| [[methods/gene-set-scoring|基因集与通路签名打分]] | L2 | ready · 可用 | 分支 3：主题基因集多算法活性打分（AUCell/UCell/ssGSEA） |
-| [[methods/trajectory-inference|拟时序与轨迹推断]] | L2 | ready · 可用 | 分支 4：关键亚群拟时序轨迹与动态基因 |
+| [[methods/differential-expression|差异表达分析]] | note | ready | 分支 2：亚群间/组间差异表达与 Marker 分析 |
+| [[methods/gene-set-scoring|基因集与通路签名打分]] | note | ready | 分支 3：主题基因集多算法活性打分（AUCell/UCell/ssGSEA） |
+| [[methods/trajectory-inference|拟时序与轨迹推断]] | note | ready | 分支 4：关键亚群拟时序轨迹与动态基因 |
 | [[recipes/figureya-310cpdbchordgramv2|细胞通讯配体受体弦图]] | L1 | draft · 运行 fail | 分支 5：CellChat 细胞通讯配受体互作弦图（历史归档参考） |
 | [[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]] | L2 | ready · 可用 | 分支 5：细胞通讯多轨环形图（配受体+表达热图+柱状轨） |
 | [[recipes/figureya-293plus-binaryclassificationml|多算法二分类模型评估筛选]] | L1 | draft · 运行 fail | 分支 6：投射 Bulk 临床队列验证与机器学习建模（历史归档参考） |

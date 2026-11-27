@@ -2,30 +2,14 @@
   "entry": "code/render.R",
   "language": "r",
   "tables": {
-    "oncoplot_cancersea": {
-      "interface": "",
-      "filename": "tcga_oncoplot_cancersea.csv",
-      "description": "患者级突变类型（mut_*）、14 条 CancerSEA ssGSEA 得分（csea_*）、连续变量与临床分期注释宽表",
-      "required": true,
-      "columns": {
-        "patient_id": { "type": "str", "description": "患者唯一编号", "required": true },
-        "SPP1_TAM_score": { "type": "float", "description": "排序与分组用目标浸润评分", "required": true },
-        "SPP1_TAM_group_median": { "type": "str", "description": "中位数高低分组（Low/High）", "required": true }
-      }
-    },
-    "pathway_fdr": {
-      "interface": "",
-      "filename": "pathway_fdr.csv",
-      "description": "14 条 CancerSEA 通路组间比较 BH-FDR 与显著性星号表",
-      "required": true,
-      "columns": {
-        "pathway": { "type": "str", "description": "CancerSEA 通路名（对应 csea_<pathway> 列）", "required": true },
-        "asterisk": { "type": "str", "description": "BH-FDR 显著性星号", "required": true }
-      }
+    "oncoplot_tracks": {
+      "interface": "render-group-heatmap",
+      "description": "按目标评分升序排列的患者级多轨分组热图长表（覆盖 Substitution、Top 突变、CancerSEA ssGSEA、连续特征与临床色带）",
+      "required": true
     }
   },
   "style": {
-    "title": "TCGA-THCA Genetic Alterations & CancerSEA Pathway Activation (n = 505, ordered by SPP1+ TAM)",
+    "title": "",
     "width_in": 13.2,
     "height_in": 8.0,
     "dpi": 300

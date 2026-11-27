@@ -10,7 +10,8 @@ panels: []
 language: r
 primary_method: spatial-transcriptomics-microenvironment
 style_tier: variant
-journal_style: npj Precision Oncology (2026)
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
 - transcriptomics

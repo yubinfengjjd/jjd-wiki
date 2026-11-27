@@ -214,11 +214,11 @@ steps:
 | [[methods/cell-type-annotation|细胞类型注释]] | L2 | ready · 可用 | Stage 2：PB 单核与滑膜巨噬细胞精细注释及无根相似度树 |
 | [[templates/cluster-similarity-phylo|无根层级细胞亚群相似度系统发育树]] | L2 | ready · 可用 | 主推默认 · 无根层级细胞亚群相似度系统发育树（ape） |
 | [[methods/gene-set-enrichment|基因集富集分析]] | L2 | ready · 可用 | Stage 2：clusterProfiler::GSEA + GseaVis::gseaNb 炎症富集与 5 队列 UpSetR |
-| [[methods/gene-set-scoring|基因集与通路签名打分]] | L2 | ready · 可用 | Stage 3：AUCell 跨组织特征投射、DoRothEA/VIPER MYC 调控子与糖酵解重编程 |
+| [[methods/gene-set-scoring|基因集与通路签名打分]] | note | ready | Stage 3：AUCell 跨组织特征投射、DoRothEA/VIPER MYC 调控子与糖酵解重编程 |
 | [[templates/circos-tf-pathway-ring|半圆双环转录因子-靶基因-通路关联图]] | L2 | ready · 可用 | 主推默认 · 半圆双环转录因子-靶基因-通路关联图 |
 | [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] | L2 | ready · 可用 | Stage 4：RCTD 滑膜空转反卷积与 SpottedPy Getis-Ord Gi* 热点三元邻域解析 |
 | [[templates/spatial-hotspot-ternary|空间热点重心三元坐标图（SpottedPy Ternary）]] | L2 | ready · 可用 | 主推默认 · 空间热点重心三元坐标图（SpottedPy Ternary） |
-| [[methods/trajectory-inference|拟时序与轨迹推断]] | L2 | ready · 可用 | Stage 5：CytoTRACE2 + Slingshot 滑膜单核-巨噬细胞代谢分化轨迹 |
+| [[methods/trajectory-inference|拟时序与轨迹推断]] | note | ready | Stage 5：CytoTRACE2 + Slingshot 滑膜单核-巨噬细胞代谢分化轨迹 |
 | [[methods/cell-cell-communication|细胞通讯与配受体网络分析]] | L2 | ready · 可用 | Stage 6：CellChat + 1,000 次空间置换锁定 NK–CNBP+ 巨噬细胞–T 互作网络 |
 | [[templates/radial-arc-cor-track|四分之一圆弧相关性与比例同心轨道图]] | L2 | ready · 可用 | 主推默认 · 四分之一圆弧样本比例与相关性同心轨道图 |
 | [[templates/lodo-pr-prevalence-grid|跨队列 LODO 精准-召回曲线（PR Curve）+ 阳性率基线图]] | L2 | ready · 可用 | 主推默认 · 跨队列 LODO Precision-Recall 曲线+阳性率基线图 |

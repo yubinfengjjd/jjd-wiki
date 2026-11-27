@@ -216,6 +216,40 @@
           "scfea_gnn_flux.py:run_scfea_gnn_flux"
         ]
       }
+    },
+    {
+      "id": "irgsea-multi-method-rra",
+      "entry": "code/irgsea_multi_method_rra.R",
+      "entry_function": "run_irgsea_multi_method_rra",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/irgsea_multi_method_rra.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "irGSEA",
+          "Seurat",
+          "SeuratObject",
+          "Matrix",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "irGSEA",
+        "license": "GPL-3",
+        "functions": [
+          "irgsea_multi_method_rra.R:run_irgsea_multi_method_rra"
+        ],
+        "modifications": [
+          "Supports Hallmark 6-method mode (AUCell/UCell/singscore/ssgsea/JASMINE/AddModuleScore) and CancerSEA 5-method mode",
+          "Explicit Seurat v5 JoinLayers compatibility, bidirectional up/down retention, and per-stratum BH-FDR adjustment"
+        ]
+      }
     }
   ]
 }
