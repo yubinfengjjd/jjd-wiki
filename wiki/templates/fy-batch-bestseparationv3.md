@@ -11,6 +11,7 @@ language: r
 license: CC-BY-NC-SA-4.0
 tags:
 - survival-analysis
+- transcriptomics
 chart_types:
 - km-curve
 keywords:
@@ -33,7 +34,7 @@ journal_style: FigureYa
 - 来源：[[recipes/figureya-35batch-bestseparationv3-update|批量最佳切点生存曲线]]
 - 语言：r
 - 许可证：CC-BY-NC-SA-4.0
-- 标签：survival-analysis
+- 标签：survival-analysis、transcriptomics
 - 图型：[[chart-types/km-curve]]
 - 输入接口：未声明 · 未声明
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

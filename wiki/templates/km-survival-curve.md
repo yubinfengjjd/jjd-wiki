@@ -13,6 +13,7 @@ language: r
 license: CC-BY-NC-SA-4.0
 tags:
 - survival-analysis
+- transcriptomics
 chart_types:
 - km-curve
 keywords:
@@ -23,7 +24,7 @@ keywords:
 - survival
 favorite: false
 primary_method: survival-prognosis-analysis
-style_tier: default
+style_tier: variant
 journal_style: Standard
 ---
 # KM 生存曲线与风险表
@@ -36,7 +37,7 @@ journal_style: Standard
 - 来源：[[recipes/figureya-1survivalcurve-update|多组 KM 生存曲线与风险表]]
 - 语言：r
 - 许可证：CC-BY-NC-SA-4.0
-- 标签：survival-analysis
+- 标签：survival-analysis、transcriptomics
 - 图型：[[chart-types/km-curve]]
 - 输入接口：[[interfaces/survival-time-event-group|个体随访生存表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

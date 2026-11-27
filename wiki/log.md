@@ -1210,3 +1210,5 @@
 ## [2026-11-27 21:53 UTC] ready 16: beeswarm-median-iqr-brackets, grouped-spearman-lm-scatter, km-paired-topbox-survminer, aligned-table-arrow-forest, concentric-funnel-ml-upset, ml-single-roc-bootstrap-ci, ml-multimodel-roc-panel, ml-multimodel-pr-curve, rmda-dual-axis-dca, ml-threshold-tradeoff-facets, ml-decile-calibratio
 
 ## [2026-11-27 21:54 UTC] promote default template grouped-spearman-lm-scatter
+
+## [2026-11-27 21:54 UTC] promote default template km-paired-topbox-survminer
