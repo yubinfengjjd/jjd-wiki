@@ -1392,3 +1392,5 @@
 ## [2026-11-27 23:21 UTC] acceptance check templates/spatial-nn-kde-overlap
 
 ## [2026-11-27 23:21 UTC] acceptance check templates/split-condition-umap
+
+## [2026-11-27 23:21 UTC] acceptance check templates/split-half-violin-pointrange
