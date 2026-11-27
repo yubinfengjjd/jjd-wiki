@@ -1262,3 +1262,5 @@
 ## [2026-11-27 23:18 UTC] acceptance check methods/cell-quality-control
 
 ## [2026-11-27 23:18 UTC] acceptance check methods/cell-type-annotation
+
+## [2026-11-27 23:18 UTC] acceptance check methods/coexpression-ppi-network
