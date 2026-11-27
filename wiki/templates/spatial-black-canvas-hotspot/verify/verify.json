@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T20:43:36.776965+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/spatial-black-canvas-hotspot/spec.json": "4a2aa0c3c7ee46a8919a1242c6c372ba35af1e9ca0e5b8cb46991ee3d3002a22",
+    "templates/spatial-black-canvas-hotspot/code/render.R": "dd054531cd194ed09d72a0eec5290ad60fd28e8bbcc0cfd48153ef81c9c12988",
+    "interfaces/render-cell-feature-values#columns": "ad56f38001dde614ed104bcf814e03bcfb4960cf7f4a3af03f3d95c745433947",
+    "templates/spatial-black-canvas-hotspot/example/render-cell-feature-values.csv": "0c12cd168a15e081cc18d238c8ac0e34179ba7263cd321abe8bd29211291244d"
+  },
+  "outputs": {
+    "png": "6fffde234224e98b6a4c672546ddb4992efeb2d9a4929b6b5f9d4d171a34211d",
+    "pdf": "d6e7a2e0fe6e1f02965b4b10e6f0ee84707ce96f42bb8ff7dae30c65ef4a918e",
+    "svg": "db8343ff4e9588b636f1082a95a13f47f5a0f37651b04f33650744de9dfce383"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

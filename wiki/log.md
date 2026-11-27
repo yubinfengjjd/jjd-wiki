@@ -1080,3 +1080,5 @@
 ## [2026-11-27 20:43 UTC] verify cellchat-zero-collision-circle
 
 ## [2026-11-27 20:43 UTC] verify cellchat-dual-cohort-highlight-bubble
+
+## [2026-11-27 20:44 UTC] verify spatial-black-canvas-hotspot
