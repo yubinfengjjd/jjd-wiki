@@ -1340,3 +1340,5 @@
 ## [2026-11-27 23:20 UTC] acceptance check templates/grouped-spearman-lm-scatter
 
 ## [2026-11-27 23:20 UTC] acceptance check templates/gseavis-multigrid-running-es
+
+## [2026-11-27 23:20 UTC] acceptance check templates/infercnv-chromosome-heatmap
