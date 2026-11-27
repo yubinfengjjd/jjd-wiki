@@ -1034,3 +1034,5 @@
 ## [2026-11-27 20:25 UTC] scaffold native template irgsea-bidirectional-rra-bubble
 
 ## [2026-11-27 20:26 UTC] scaffold native template borderless-violin-pointrange
+
+## [2026-11-27 20:26 UTC] scaffold native template split-half-violin-pointrange
