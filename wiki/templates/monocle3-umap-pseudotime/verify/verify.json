@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:24:37.337477+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/monocle3-umap-pseudotime/spec.json": "723fe72345662a8652fb23f818c63e5b63b2b2460ebb4670c7a7577b75b600eb",
+    "templates/monocle3-umap-pseudotime/code/render.R": "7b0ac8df17604ed939c7cb0a305757597860dec9d3fdd72dfd662a3b5603e943",
+    "interfaces/pseudotime-trajectory-table#columns": "b111045260e3da5ffec10c72673a073fae53a4212743fbc4532f8fc494da1e1a",
+    "templates/monocle3-umap-pseudotime/example/pseudotime-trajectory-table.csv": "53b314be87600483f435c515f90f91405d2295443c41f3cba425360ba88ce3e6"
+  },
+  "outputs": {
+    "png": "46ee5c6b63002fd728c01bf501a53cda24b4f52c63a0bf99ab07e5cbb17606f7",
+    "pdf": "a9f27616b4649932d11a2320c91e3f1f248f7a3abed70e9a2b1fc3d3dc247e8d",
+    "svg": "fb3fab5d16578028b7357a5acc2774db3d00f42f94701326ed57020de6c51509"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

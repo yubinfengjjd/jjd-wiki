@@ -1468,3 +1468,5 @@
 ## [2026-11-30 11:04 UTC] scaffold native template cellchat-dense-fanspread-circle
 
 ## [2026-11-30 11:24 UTC] verify sctour-velocity-stream-scatter
+
+## [2026-11-30 11:24 UTC] verify monocle3-umap-pseudotime
