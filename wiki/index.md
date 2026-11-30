@@ -49,6 +49,7 @@
 - [[templates/cellphonedb-marginal-bar-heatmap|细胞通讯成对互作计数热图与边缘总计柱图]]
 - [[templates/seurat-classic-openaxis-dotplot|经典开放 L 轴 Seurat 标志基因气泡点图]]
 - [[templates/classic-grouped-boxplot-outliers-bh|经典开放轴留离群点与预计算 BH 星号分组箱线图]]
+- [[templates/cellchat-dense-fanspread-circle|高密度全 TME 定向 CellChat 分层扇形箭头零碰撞环形网络图]]
 
 ### ready
 
