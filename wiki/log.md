@@ -1502,3 +1502,5 @@
 ## [2026-11-30 11:29 UTC] verify classic-grouped-boxplot-outliers-bh
 
 ## [2026-11-30 11:29 UTC] verify visium-multislice-uniform-square-grid
+
+## [2026-11-30 11:29 UTC] verify visium-multichannel-coexpr-slimbar-grid
