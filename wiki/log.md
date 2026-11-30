@@ -1432,3 +1432,5 @@
 ## [2026-11-30 11:03 UTC] scaffold native template multichannel-score-blend-embedding
 
 ## [2026-11-30 11:03 UTC] scaffold native template gam-pseudotime-gene-curves
+
+## [2026-11-30 11:03 UTC] scaffold native template dual-strip-lr-arrow-dotplot
