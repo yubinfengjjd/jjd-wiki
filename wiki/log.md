@@ -1488,3 +1488,5 @@
 ## [2026-11-30 11:25 UTC] verify diffusionmap-loess-bifurcation-trajectory
 
 ## [2026-11-30 11:25 UTC] verify cellchat-single-prgn-bottomleft-bubble
+
+## [2026-11-30 11:25 UTC] verify cellchat-dense-fanspread-circle
