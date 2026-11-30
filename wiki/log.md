@@ -1462,3 +1462,5 @@
 ## [2026-11-30 11:04 UTC] scaffold native template visium-multichannel-coexpr-slimbar-grid
 
 ## [2026-11-30 11:04 UTC] scaffold native template visium-he-aspectfit-spatial-panel
+
+## [2026-11-30 11:04 UTC] scaffold native template seurat-classic-openaxis-dotplot

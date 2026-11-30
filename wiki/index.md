@@ -47,6 +47,7 @@
 - [[templates/batch-umap-ratio-patient-prop-panel|批次 UMAP 与组织占比柱及患者级比例箱线组合图]]
 - [[templates/visium-multislice-uniform-square-grid|白底多切片等大正方框空转特征与解卷积网格图]]
 - [[templates/cellphonedb-marginal-bar-heatmap|细胞通讯成对互作计数热图与边缘总计柱图]]
+- [[templates/seurat-classic-openaxis-dotplot|经典开放 L 轴 Seurat 标志基因气泡点图]]
 - [[templates/classic-grouped-boxplot-outliers-bh|经典开放轴留离群点与预计算 BH 星号分组箱线图]]
 
 ### ready
