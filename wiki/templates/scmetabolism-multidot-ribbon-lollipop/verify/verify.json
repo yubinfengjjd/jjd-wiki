@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:25:01.654479+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/scmetabolism-multidot-ribbon-lollipop/spec.json": "b37c562b6a4135a28bb17f55c4aed584a7b435c2082dbec346d679a8926d8eab",
+    "templates/scmetabolism-multidot-ribbon-lollipop/code/render.R": "54561f89689d21984921aab7d9cb507dd3c5c30a798763cf35cac788a138d6d1",
+    "interfaces/pathway-diff-table#columns": "edde6cc7679428146664dc7ce0efff32b59f6b84378f6f43be5b6951332b5a31",
+    "templates/scmetabolism-multidot-ribbon-lollipop/example/pathway-diff-table.csv": "2c9d7d79bcbeb1991a33242f47897f75cb4c38e4d340cd44f6253e98cb7dd221"
+  },
+  "outputs": {
+    "png": "e065d3e0ac462155c864b74904eccdfc7b0c03e1cf1237c2c57b2cae6a0bd078",
+    "pdf": "94dde8c9c8a2ab9aa059144d9a101901c6dd69057d0eb3586fbdddd88252dd64",
+    "svg": "1ca34cad49f78b3f1427f03cfc1bf8255f89ccd03d9c6b7b3d4c5e4ebd992795"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
