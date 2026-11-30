@@ -42,7 +42,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/cellphonedb-marginal-bar-heatmap|细胞通讯成对互作计数热图与边缘总计柱图]]
 <!-- facts:end -->
 
 ## 含义

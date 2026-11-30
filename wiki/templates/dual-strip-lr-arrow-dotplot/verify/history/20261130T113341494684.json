@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:29:04.822468+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/dual-strip-lr-arrow-dotplot/spec.json": "0c53aac7f726ed807e9c86adcd5adeb601a40624ad6f27a1471d29b2568af7b5",
+    "templates/dual-strip-lr-arrow-dotplot/code/render.R": "9e2e40f4b5ae1cd93934b8bfe637d4347fac0bd049bd6eed1d6fbd697358261c",
+    "interfaces/render-dotplot-long#columns": "bbe7a445c70ebcb40832df902f2b836877227c39d7e337dfbc6e360ba1d33c0d",
+    "inline/lr_pairs#columns": "38d3c8759ecb794612fcc520306618048f1883eb6f34d15d59fe5b68d988b1da",
+    "templates/dual-strip-lr-arrow-dotplot/example/lr_pairs.csv": "64747ec2292096c034758a4a8b7d466c52fde25a5e5ea7e5ee2912016b8b9d94",
+    "templates/dual-strip-lr-arrow-dotplot/example/render-dotplot-long.csv": "7e36edce7370cd92f03bd09376b67dc6a8df42f5a17d0f4ca8e06944cbc724b2"
+  },
+  "outputs": {
+    "png": "409496b98c73d46b352bbc7c5c5b199d6c708bc0fa40f026d6e9b7915939e134",
+    "pdf": "199afac134b2f1f014f547b7970f49619509c278c6c80d6d7148c85d5c6b37e4",
+    "svg": "299586bceb17ab7aa73afdd964724320d9fda95ff84b0475e86672cf19a748af"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

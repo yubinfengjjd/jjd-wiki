@@ -33,7 +33,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：[[templates/seurat-faceted-multibox-dotplot|分面独立多框标志基因气泡点图（Seurat风格+谱系色条）]]
+- 使用的模板：[[templates/dual-strip-lr-arrow-dotplot|双条带配受体表达点图与定向配对连线图]] · [[templates/seurat-classic-openaxis-dotplot|经典开放 L 轴 Seurat 标志基因气泡点图]] · [[templates/seurat-faceted-multibox-dotplot|分面独立多框标志基因气泡点图（Seurat风格+谱系色条）]]
 <!-- facts:end -->
 
 ## 含义

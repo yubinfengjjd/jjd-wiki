@@ -47,7 +47,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/scmetabolism-multidot-ribbon-lollipop|多亚群代谢通路活性横向灰带多点棒棒糖图]]
 <!-- facts:end -->
 
 ## 含义

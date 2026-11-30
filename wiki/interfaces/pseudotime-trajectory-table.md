@@ -72,7 +72,7 @@ columns:
 
 - 产出方法：[[methods/dynamic-feature-analysis|拟时序动态特征分析]] · [[methods/rna-velocity|RNA 速度与细胞速率向量场分析]] · [[methods/trajectory-inference|拟时序与轨迹推断]]
 - 读取方法：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]
-- 使用的模板：[[templates/monocle2-ddrtree-pseudotime-ridges|DDRTree 拟时序分支轨迹与亚群密度山脊组合图]]
+- 使用的模板：[[templates/diffusionmap-loess-bifurcation-trajectory|DiffusionMap 单双联拟时序与分岔平滑轨迹图]] · [[templates/gam-pseudotime-gene-curves|GAM 拟时序多基因平滑预测曲线分面图]] · [[templates/monocle2-ddrtree-pseudotime-ridges|DDRTree 拟时序分支轨迹与亚群密度山脊组合图]] · [[templates/monocle3-umap-pseudotime|Monocle3 UMAP 连续 PiYG 拟时序映射图]]
 <!-- facts:end -->
 
 ## 含义

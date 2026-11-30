@@ -8,6 +8,7 @@
       "required": true
     },
     "lr_pairs": {
+      "interface": null,
       "filename": "lr_pairs.csv",
       "description": "独立配体-受体定向配对清单（ligand, receptor）",
       "required": true,

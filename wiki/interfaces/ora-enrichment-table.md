@@ -62,7 +62,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/kegg-ora-faceted-burgundy-bars|多亚群分面酒红水平 KEGG-ORA 富集条图]] · [[templates/kegg-ora-multicluster-dotmatrix|多亚群 KEGG-ORA 通路气泡矩阵图]]
 <!-- facts:end -->
 
 ## 含义

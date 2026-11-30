@@ -45,7 +45,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：[[templates/cancersea-multitrack-oncoplot|多轨对齐 TCGA 突变瀑布图+CancerSEA ssGSEA 热图+临床色带]]
+- 使用的模板：[[templates/cancersea-multitrack-oncoplot|多轨对齐 TCGA 突变瀑布图+CancerSEA ssGSEA 热图+临床色带]] · [[templates/column-split-zscore-pathway-heatmap|多块列拆分功能基因与 PROGENy 通路 Z-score 热图]]
 <!-- facts:end -->
 
 ## 含义

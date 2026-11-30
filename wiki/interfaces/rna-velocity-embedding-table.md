@@ -52,7 +52,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/sctour-velocity-stream-scatter|RNA速率网格流场与潜空间拟时序散点图]]
 <!-- facts:end -->
 
 ## 含义

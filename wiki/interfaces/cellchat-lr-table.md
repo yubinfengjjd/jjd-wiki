@@ -52,7 +52,7 @@ columns:
 
 - 产出方法：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]
 - 读取方法：无
-- 使用的模板：[[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]] · [[templates/cellchat-dual-cohort-highlight-bubble|跨双队列配受体通讯概率对比气泡图（支持双色标高亮）]] · [[templates/cellchat-zero-collision-circle|细胞通讯零碰撞定向圆环网络图（计数与权重双模式）]]
+- 使用的模板：[[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]] · [[templates/cellchat-dense-fanspread-circle|高密度全 TME 定向 CellChat 分层扇形箭头零碰撞环形网络图]] · [[templates/cellchat-dual-cohort-highlight-bubble|跨双队列配受体通讯概率对比气泡图（支持双色标高亮）]] · [[templates/cellchat-single-prgn-bottomleft-bubble|单队列 PRGn 黑描边 CellChat 气泡图（左下双列同源尺寸）]] · [[templates/cellchat-zero-collision-circle|细胞通讯零碰撞定向圆环网络图（计数与权重双模式）]]
 <!-- facts:end -->
 
 ## 含义
