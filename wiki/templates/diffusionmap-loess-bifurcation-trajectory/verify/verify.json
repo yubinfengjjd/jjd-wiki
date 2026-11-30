@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:25:31.344069+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/diffusionmap-loess-bifurcation-trajectory/spec.json": "d0cd8135811e84fdc8a188aa642da9227ce1dd5c574562117f5895ad9b076d1c",
+    "templates/diffusionmap-loess-bifurcation-trajectory/code/render.R": "aa4caf7363852f5e65a686059e8e473faa712a5e3c72e027e43d58094ecf8ce7",
+    "interfaces/pseudotime-trajectory-table#columns": "b111045260e3da5ffec10c72673a073fae53a4212743fbc4532f8fc494da1e1a",
+    "templates/diffusionmap-loess-bifurcation-trajectory/example/pseudotime-trajectory-table.csv": "da098f26ddcac2c16e3f0be4a4c516a3fd8625fed4a343f182b9b09e057519fd"
+  },
+  "outputs": {
+    "png": "89c85099e14c0ba200aeb5de157a4bba5080a1b5529c38417e8aac2e5f67ef7a",
+    "pdf": "d4f1ac5a4ec312bcf2b72d59fe6bce280750c808174c9c322d1fba1cef18c8c0",
+    "svg": "af814dafdec56ae601e49f2197d5cd2a105e2cca5eb89ec062b04b31c93a4db3"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
