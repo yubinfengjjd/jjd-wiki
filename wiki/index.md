@@ -34,6 +34,7 @@
 - [[templates/monocle3-umap-pseudotime|Monocle3 UMAP 连续 PiYG 拟时序映射图]]
 - [[templates/sctour-velocity-stream-scatter|RNA速率网格流场与潜空间拟时序散点图]]
 - [[templates/stacked-cox-phhatch-roe-heatmap|三段纵向对齐 Cox 生存 PH 斜线与双层 Ro/e 热图]]
+- [[templates/corrplot-hclust-box-leader-matrix|全对称 corrplot 层次聚类黑框与右侧引线相关矩阵图]]
 - [[templates/cellchat-single-prgn-bottomleft-bubble|单队列 PRGn 黑描边 CellChat 气泡图（左下双列同源尺寸）]]
 - [[templates/dual-strip-lr-arrow-dotplot|双条带配受体表达点图与定向配对连线图]]
 - [[templates/kegg-ora-multicluster-dotmatrix|多亚群 KEGG-ORA 通路气泡矩阵图]]
