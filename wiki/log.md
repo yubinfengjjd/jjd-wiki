@@ -1430,3 +1430,5 @@
 ## [2026-11-30 11:03 UTC] scaffold native template monocle3-umap-pseudotime
 
 ## [2026-11-30 11:03 UTC] scaffold native template multichannel-score-blend-embedding
+
+## [2026-11-30 11:03 UTC] scaffold native template gam-pseudotime-gene-curves

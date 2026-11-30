@@ -29,6 +29,7 @@
 
 ### draft
 
+- [[templates/gam-pseudotime-gene-curves|GAM 拟时序多基因平滑预测曲线分面图]]
 - [[templates/monocle3-umap-pseudotime|Monocle3 UMAP 连续 PiYG 拟时序映射图]]
 - [[templates/sctour-velocity-stream-scatter|RNA速率网格流场与潜空间拟时序散点图]]
 - [[templates/multichannel-score-blend-embedding|多通道极性得分混溶降维散点与紧凑纵色条图]]
