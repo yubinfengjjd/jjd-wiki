@@ -1450,3 +1450,5 @@
 ## [2026-11-30 11:04 UTC] scaffold native template column-split-zscore-pathway-heatmap
 
 ## [2026-11-30 11:04 UTC] scaffold native template diffusionmap-loess-bifurcation-trajectory
+
+## [2026-11-30 11:04 UTC] scaffold native template cellchat-single-prgn-bottomleft-bubble
