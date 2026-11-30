@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:24:28.052151+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/sctour-velocity-stream-scatter/spec.json": "f817aa8605a2de32541bab1a89ee4ad8d2e31d2d83cc4b2bb71be9516c2e93c4",
+    "templates/sctour-velocity-stream-scatter/code/render.R": "4ecf8bbf8fbaf2ef0234188f39757fec55ec434034adf2edc83e9d63e0a7ce53",
+    "interfaces/rna-velocity-embedding-table#columns": "94d53f85229d0e28472514fa3d857040643184323652bd5f5b04a8dd5f55bbd0",
+    "templates/sctour-velocity-stream-scatter/example/rna-velocity-embedding-table.csv": "acf8410b2f916fee1de1c939361de2a9771dbcb18233e22bff0c727eaee01161"
+  },
+  "outputs": {
+    "png": "e30a2788821cc0943fa4256a6f3733a728e4ae27a7a6a56e9e5d3bb4bf1b39b4",
+    "pdf": "14152371807a064235812eeee016fa0624fac6575397f78362291fbfc5a594c2",
+    "svg": "a48910a6a01d5d13bafb5ddc075b7859d8f00fb3b17bafae89d1078e6a45f2ed"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

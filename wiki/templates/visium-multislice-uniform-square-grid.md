@@ -9,37 +9,50 @@ sources:
 panels: []
 language: r
 primary_method: spatial-transcriptomics-microenvironment
-tags: []
+style_tier: variant
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
+tags:
+- spatial-transcriptomics
+- visium
+- rctd
 chart_types:
 - spatial-map
-keywords: []
+keywords:
+- visium
+- uniform-square-frames
+- iron-law-8a
+- rctd-grid
+- white-canvas
 favorite: false
 ---
 # 白底多切片等大正方框空转特征与解卷积网格图
 
+![[templates/visium-multislice-uniform-square-grid/preview.png]]
+
 <!-- facts:start -->
 - 来源：[[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]
 - 语言：r
-- 标签：
+- 标签：spatial-transcriptomics、visium、rctd
 - 图型：[[chart-types/spatial-map]]
-- 输入接口：未声明
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
-
-- 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+- 输入接口：[[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]]
 <!-- facts:end -->
 
 ## 适用
 
+适用于 10x Visium 多组织切片 × 多细胞类型 RCTD 解卷积或基因签名均值网格展示：严格执行铁律 8A（以对称 `square_pad_coord` + `coord_fixed(1)` + 独立列标题行保证任意纵横比切片外框宽高差 `0.00%` 且零拉伸）及铁律 8B（底右紧凑横向色带 `~0.18×` 网格宽），原生支持 `NA` 缺席灰格与有框/无框切换（源自 Cai et al., *npj Precision Oncology* 2026 Fig. 2J / 3B / 4J / 6D–G / SFig. 3A / 6A）。
+
 ## 不适用
+
+不适用于纯黑底高稀疏单切片 SpaGene 活性热点图（请使用同槽位默认模板 `spatial-black-canvas-hotspot`）。
 
 ## 知识关联检查
 
-2026-11-30：新建模板主归属方法 [[methods/spatial-transcriptomics-microenvironment]]。
+2026-11-30：归属主方法 [[methods/spatial-transcriptomics-microenvironment]]，按老板 `e1028` 决议作为 `(spatial-transcriptomics-microenvironment, spatial-map)` 槽位 `variant (gold)` 与黑底默认 `spatial-black-canvas-hotspot` 共存；绑定新建标准接口 [[interfaces/spatial-spot-feature-table]]。
 
 ## 数据要求
 
-待填写 spec.json。
+- `spatial_spots`（`spatial-spot-feature-table.csv`）：[[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]]（`slice_id, spot_id, x, y, feature, value`）
 
 ## 使用记录
 

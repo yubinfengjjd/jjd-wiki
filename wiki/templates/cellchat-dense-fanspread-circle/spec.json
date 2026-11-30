@@ -1,6 +1,17 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "lr_table": {
+      "interface": "cellchat-lr-table",
+      "description": "高密度定向 CellChat 配受体互作表",
+      "required": true
+    }
+  },
+  "style": {
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

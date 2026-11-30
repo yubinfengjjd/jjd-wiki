@@ -9,20 +9,33 @@ sources:
 panels: []
 language: r
 primary_method: gene-set-enrichment
-tags: []
+style_tier: default
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
+tags:
+- enrichment
+- kegg
+- bubble
 chart_types:
 - bubble
-keywords: []
+keywords:
+- kegg-ora
+- comparecluster
+- dotmatrix
+- clusterprofiler
+- count-padj
 favorite: false
 ---
 # 多亚群 KEGG-ORA 通路气泡矩阵图
 
+![[templates/kegg-ora-multicluster-dotmatrix/preview.png]]
+
 <!-- facts:start -->
 - 来源：[[methods/gene-set-enrichment|基因集富集分析]]
 - 语言：r
-- 标签：
+- 标签：enrichment、kegg、bubble
 - 图型：[[chart-types/bubble]]
-- 输入接口：未声明
+- 输入接口：[[interfaces/ora-enrichment-table|多亚群ORA功能通路富集结果表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
@@ -31,15 +44,19 @@ favorite: false
 
 ## 适用
 
+适用于 `clusterProfiler::compareCluster` 或逐亚群 `enrichKEGG` ORA 富集结果跨亚群横向对照，以点径编码 `Count`、色标编码 `−log10(p.adjust)` 并按优势亚群阶梯排布通路、自动折行 60+ 字符长通路名（填补 `(gene-set-enrichment, bubble)` 空白槽位首任 `default (gold)`，源自 Cai et al., *npj Precision Oncology* 2026 SFig. 2D）。
+
 ## 不适用
+
+不适用于每个亚群独立分面条图（请使用 `kegg-ora-faceted-burgundy-bars`）或双向多算法 RRA 打分气泡图（请使用 `irgsea-bidirectional-rra-bubble`）。
 
 ## 知识关联检查
 
-2026-11-30：新建模板主归属方法 [[methods/gene-set-enrichment]]。
+2026-11-30：归属主方法 [[methods/gene-set-enrichment]]，填补空白槽位 `(gene-set-enrichment, bubble)` 设为首任 `default (gold)`；绑定新建标准接口 [[interfaces/ora-enrichment-table]]。
 
 ## 数据要求
 
-待填写 spec.json。
+- `ora_table`（`ora-enrichment-table.csv`）：[[interfaces/ora-enrichment-table|多亚群ORA功能通路富集结果表]]（`cluster, pathway_id, description, count, p_value, p_adjust`）
 
 ## 使用记录
 

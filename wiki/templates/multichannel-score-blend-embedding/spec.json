@@ -1,6 +1,19 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "feature_scores": {
+      "interface": "render-umap-feature-long",
+      "description": "2至4通道极性得分与降维坐标长表",
+      "required": true
+    }
+  },
+  "style": {
+    "x_lab": "DC_1",
+    "y_lab": "DC_2",
+    "width_in": 5.2,
+    "height_in": 3.8,
+    "dpi": 300
+  },
+  "parameters": {}
 }

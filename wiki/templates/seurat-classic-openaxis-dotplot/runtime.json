@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "seurat-classic-openaxis-dotplot",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ggplot2",
+      "dplyr",
+      "readr",
+      "jsonlite",
+      "grid"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "svglite": "vector SVG device when installed; otherwise grDevices::svg"
+    }
+  },
+  "source": {
+    "package": "2026-cai-brca-stromal-ironlaw8",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": [
+      "2026-cai-brca-stromal sfig01_B/2B/4B/5B"
+    ],
+    "modifications": [
+      "parameterized standalone Iron Law 7/8 gold renderer bound to standard wiki/interfaces/",
+      "zero hardcoded paper paths, gene/cluster names, or grey QA disclaimers"
+    ]
+  }
+}

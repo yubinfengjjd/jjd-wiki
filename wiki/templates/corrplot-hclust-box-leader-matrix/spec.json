@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "corr_matrix": {
+      "interface": "render-correlation-heatmap",
+      "description": "对称相关矩阵长表",
+      "required": true
+    }
+  },
+  "style": {
+    "addrect": null,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

@@ -1,6 +1,20 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "trajectory": {
+      "interface": "pseudotime-trajectory-table",
+      "description": "DiffusionMap 二维坐标、亚群、分支与拟时序表",
+      "required": true
+    }
+  },
+  "style": {
+    "estimator": "loess",
+    "layout": "dual",
+    "loess_span": 0.85,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

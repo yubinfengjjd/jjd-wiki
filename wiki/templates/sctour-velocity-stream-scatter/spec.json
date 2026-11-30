@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "velocity": {
+      "interface": "rna-velocity-embedding-table",
+      "description": "同基底潜空间坐标、速率分量与拟时序表",
+      "required": true
+    }
+  },
+  "style": {
+    "grid_n": 15,
+    "width_in": 4.8,
+    "height_in": 4.0,
+    "dpi": 300
+  },
+  "parameters": {}
 }

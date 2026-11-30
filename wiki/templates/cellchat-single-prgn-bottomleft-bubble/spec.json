@@ -1,6 +1,19 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "lr_table": {
+      "interface": "cellchat-lr-table",
+      "description": "单队列 CellChat 配受体通讯概率表",
+      "required": true
+    }
+  },
+  "style": {
+    "leg_order": "prob_left",
+    "highlight_regex": "",
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

@@ -1,6 +1,21 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "ora_table": {
+      "interface": "ora-enrichment-table",
+      "description": "多亚群 KEGG/GO ORA 富集统计表",
+      "required": true
+    }
+  },
+  "style": {
+    "top_n": 5,
+    "max_term_chars": 34,
+    "bar_color": "#8B2635",
+    "ncol": null,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

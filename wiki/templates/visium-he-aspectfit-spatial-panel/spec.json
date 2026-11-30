@@ -1,6 +1,19 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "spatial_spots": {
+      "interface": "spatial-spot-feature-table",
+      "description": "Spot 坐标/特征/双高标记及切片级 H&E 路径",
+      "required": true
+    }
+  },
+  "style": {
+    "layout_mode": "overlay_grid",
+    "left_title": "Joint-High / H&E",
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

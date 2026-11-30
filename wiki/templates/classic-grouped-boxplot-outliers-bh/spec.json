@@ -1,6 +1,19 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "grouped_values": {
+      "interface": "render-grouped-values",
+      "description": "多特征分组表达值及可选同源预计算 BH q_value",
+      "required": true
+    }
+  },
+  "style": {
+    "y_lab": "Expression",
+    "ncol": 4,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

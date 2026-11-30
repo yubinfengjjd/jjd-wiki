@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "dotplot_long": {
+      "interface": "render-dotplot-long",
+      "description": "标志基因平均表达与阳性表达占比长表",
+      "required": true
+    }
+  },
+  "style": {
+    "scale_z": true,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

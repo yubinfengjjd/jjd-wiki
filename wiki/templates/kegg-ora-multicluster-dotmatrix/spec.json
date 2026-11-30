@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "ora_table": {
+      "interface": "ora-enrichment-table",
+      "description": "多亚群 KEGG/GO ORA 富集矩阵表",
+      "required": true
+    }
+  },
+  "style": {
+    "wrap_width": 40,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

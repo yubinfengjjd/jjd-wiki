@@ -1,6 +1,22 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "umap_batches": {
+      "interface": "render-umap-groups",
+      "description": "单细胞 UMAP 坐标与批次来源表",
+      "required": true
+    },
+    "prop_stats": {
+      "interface": "cell-proportion-stats",
+      "description": "患者级亚群比例与组织占比统计表",
+      "required": true
+    }
+  },
+  "style": {
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

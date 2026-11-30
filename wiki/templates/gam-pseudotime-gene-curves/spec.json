@@ -1,6 +1,18 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "gam_curves": {
+      "interface": "pseudotime-trajectory-table",
+      "description": "上游 mgcv::gam 导出的预拟合预测曲线与标准误网格表（非逐细胞原始表达）",
+      "required": true
+    }
+  },
+  "style": {
+    "ncol": 2,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

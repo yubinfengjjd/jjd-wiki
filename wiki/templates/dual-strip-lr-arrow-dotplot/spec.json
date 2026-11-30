@@ -1,6 +1,21 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "dot_expr": {
+      "interface": "render-dotplot-long",
+      "description": "Ligands 与 Receptors 真实平均表达与阳性表达占比表",
+      "required": true
+    },
+    "lr_pairs": {
+      "description": "独立配体-受体定向配对清单（ligand, receptor）",
+      "required": true
+    }
+  },
+  "style": {
+    "width_in": null,
+    "height_in": 3.6,
+    "dpi": 300
+  },
+  "parameters": {}
 }

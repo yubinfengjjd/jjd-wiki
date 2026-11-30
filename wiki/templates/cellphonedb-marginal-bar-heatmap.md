@@ -9,20 +9,33 @@ sources:
 panels: []
 language: r
 primary_method: cell-cell-communication
-tags: []
+style_tier: default
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
+tags:
+- single-cell
+- cellphonedb
+- communication
 chart_types:
 - heatmap
-keywords: []
+keywords:
+- cellphonedb
+- interaction-count
+- marginal-barplot
+- complexheatmap
+- lineage-split
 favorite: false
 ---
 # 细胞通讯成对互作计数热图与边缘总计柱图
 
+![[templates/cellphonedb-marginal-bar-heatmap/preview.png]]
+
 <!-- facts:start -->
 - 来源：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]
 - 语言：r
-- 标签：
+- 标签：single-cell、cellphonedb、communication
 - 图型：[[chart-types/heatmap]]
-- 输入接口：未声明
+- 输入接口：[[interfaces/celltype-interaction-count-matrix|细胞类型成对互作计数矩阵长表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
@@ -31,15 +44,19 @@ favorite: false
 
 ## 适用
 
+适用于 CellPhoneDB v5 / CellChat 细胞类型成对显著互作计数矩阵总览，借助 `ComplexHeatmap` 原生叠加顶部与右侧边缘总互作计数柱图（`anno_barplot`，超千自动切换 `×10³`）及底部谱系分块标注（填补 `(cell-cell-communication, heatmap)` 空白槽位首任 `default (gold)`，源自 Cai et al., *npj Precision Oncology* 2026 Fig. 4I / 6B）。
+
 ## 不适用
+
+不适用于单对配受体明细气泡图（请使用 `cellchat-single-prgn-bottomleft-bubble`）或圆形定向网络图（请使用 `cellchat-zero-collision-circle` / `cellchat-dense-fanspread-circle`）。
 
 ## 知识关联检查
 
-2026-11-30：新建模板主归属方法 [[methods/cell-cell-communication]]。
+2026-11-30：归属主方法 [[methods/cell-cell-communication]]，填补空白槽位 `(cell-cell-communication, heatmap)` 设为首任 `default (gold)`；绑定新建标准接口 [[interfaces/celltype-interaction-count-matrix]]。
 
 ## 数据要求
 
-待填写 spec.json。
+- `interaction_counts`（`celltype-interaction-count-matrix.csv`）：[[interfaces/celltype-interaction-count-matrix|细胞类型成对互作计数矩阵长表]]（`sender, receiver, interaction_count, [sender_lineage, receiver_lineage, count_definition]`）
 
 ## 使用记录
 

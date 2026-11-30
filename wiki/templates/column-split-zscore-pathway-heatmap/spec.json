@@ -1,6 +1,19 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "group_heatmap": {
+      "interface": "render-group-heatmap",
+      "description": "单块或多块列拆分功能基因/PROGENy Z-score 热图长表",
+      "required": true
+    }
+  },
+  "style": {
+    "z_clip": 2.5,
+    "legend_title": "Z-score",
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

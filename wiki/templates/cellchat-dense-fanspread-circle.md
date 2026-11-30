@@ -9,21 +9,34 @@ sources:
 panels: []
 language: r
 primary_method: cell-cell-communication
-tags: []
+style_tier: variant
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
+tags:
+- single-cell
+- cellchat
+- network
 chart_types:
 - network
-keywords: []
+keywords:
+- cellchat
+- dense-network
+- fan-spread-arrowheads
+- reciprocal-separation
+- radial-labels
 favorite: false
 ---
 # 高密度全 TME 定向 CellChat 分层扇形箭头零碰撞环形网络图
 
+![[templates/cellchat-dense-fanspread-circle/preview.png]]
+
 <!-- facts:start -->
 - 来源：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]
 - 语言：r
-- 标签：
+- 标签：single-cell、cellchat、network
 - 图型：[[chart-types/network]]
-- 输入接口：未声明
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
+- 输入接口：[[interfaces/cellchat-lr-table|细胞通讯配受体互作表]]
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]（ready）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。
@@ -31,15 +44,19 @@ favorite: false
 
 ## 适用
 
+适用于 20–55+ 节点高密度全微环境定向细胞通讯圆环网络（如 49 节点 VEGFA 全 TME 网络），针对高入度接收节点自动启用**分层径向退距扇形箭头防叠算法**（`fan-spread staggered-tier`）、互反双边对称法向分离与径向零碰撞外旋标签（源自 Cai et al., *npj Precision Oncology* 2026 SFig. 5D）。
+
 ## 不适用
+
+不适用于 8–15 节点双队列并排计数/权重对比圆环（请使用同槽位默认模板 `cellchat-zero-collision-circle`）。
 
 ## 知识关联检查
 
-2026-11-30：新建模板主归属方法 [[methods/cell-cell-communication]]。
+2026-11-30：归属主方法 [[methods/cell-cell-communication]]，按老板 `e1028` 决议作为 `(cell-cell-communication, network)` 槽位 `variant (gold)` 与默认 `cellchat-zero-collision-circle` 共存；绑定标准接口 [[interfaces/cellchat-lr-table]]。
 
 ## 数据要求
 
-待填写 spec.json。
+- `lr_table`（`cellchat-lr-table.csv`）：[[interfaces/cellchat-lr-table|细胞通讯配受体互作表]]（`source, target, ligand, receptor, pathway_name, prob, pval`）
 
 ## 使用记录
 

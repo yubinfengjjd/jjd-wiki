@@ -1,6 +1,19 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "pathway_diff": {
+      "interface": "pathway-diff-table",
+      "description": "scMetabolism+limma 多亚群通路差异统计表",
+      "required": true
+    }
+  },
+  "style": {
+    "padj_cutoff": 0.05,
+    "wrap_width": 34,
+    "width_in": 5.6,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }

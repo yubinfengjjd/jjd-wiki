@@ -9,37 +9,50 @@ sources:
 panels: []
 language: r
 primary_method: spatial-transcriptomics-microenvironment
-tags: []
+style_tier: variant
+craft_tier: gold
+journal_style: npj Precision Oncology 2026
+tags:
+- spatial-transcriptomics
+- coexpression
+- visium
 chart_types:
 - spatial-map
-keywords: []
+keywords:
+- multichannel-spatial
+- global-q98
+- slim-colorbar
+- iron-law-8b
+- tls-markers
 favorite: false
 ---
 # 多切片多通道空转共表达等框网格与纤细纵色条图
 
+![[templates/visium-multichannel-coexpr-slimbar-grid/preview.png]]
+
 <!-- facts:start -->
 - 来源：[[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]
 - 语言：r
-- 标签：
+- 标签：spatial-transcriptomics、coexpression、visium
 - 图型：[[chart-types/spatial-map]]
-- 输入接口：未声明
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
-
-- 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+- 输入接口：[[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]]
 <!-- facts:end -->
 
 ## 适用
 
+适用于多切片 2–4 通道空间共表达（如 `CCL19/CCR7` 或 `CD8A/CD79A/CD19/CD3E` TLS 标志群），显式区分 `blend_mode = "rgb_mix"`（双通道真混色，对应 Fig. 6H）与 `blend_mode = "dominant_channel"`（逐 Spot 选占优通道，对应 SFig. 6B/C），强制采用跨切片全局 `q98` 绝对色阶、铁律 8A `0.00%` 齐整等框及铁律 8B 四维超纤细堆叠纵色条（条宽 `~7–8 pt`、高宽比 `>= 4:1`）。
+
 ## 不适用
+
+不适用于纯黑底单通道热点图（请使用 `spatial-black-canvas-hotspot`）或单通道 RCTD 彩虹网格（请使用 `visium-multislice-uniform-square-grid`）。
 
 ## 知识关联检查
 
-2026-11-30：新建模板主归属方法 [[methods/spatial-transcriptomics-microenvironment]]。
+2026-11-30：归属主方法 [[methods/spatial-transcriptomics-microenvironment]]，作为 `(spatial-transcriptomics-microenvironment, spatial-map)` 槽位 `variant (gold)` 入库；绑定新建标准接口 [[interfaces/spatial-spot-feature-table]]。
 
 ## 数据要求
 
-待填写 spec.json。
+- `spatial_spots`（`spatial-spot-feature-table.csv`）：[[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]]（含 2–4 个 `feature` 通道）
 
 ## 使用记录
 

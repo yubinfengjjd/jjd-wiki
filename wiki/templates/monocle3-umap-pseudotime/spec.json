@@ -1,6 +1,17 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "trajectory": {
+      "interface": "pseudotime-trajectory-table",
+      "description": "UMAP 坐标与 Monocle3 拟时序长表",
+      "required": true
+    }
+  },
+  "style": {
+    "width_in": 4.6,
+    "height_in": 3.9,
+    "dpi": 300
+  },
+  "parameters": {}
 }

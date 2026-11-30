@@ -1,6 +1,22 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "cox_effects": {
+      "interface": "subgroup-effect-table",
+      "description": "多因素连续丰度 Cox HR 及 PH 违背标志表",
+      "required": true
+    },
+    "roe_stats": {
+      "interface": "cell-proportion-stats",
+      "description": "多层级组织/亚型 Ro/e 偏好统计表",
+      "required": true
+    }
+  },
+  "style": {
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
 }
