@@ -1486,3 +1486,5 @@
 ## [2026-11-30 11:25 UTC] verify column-split-zscore-pathway-heatmap
 
 ## [2026-11-30 11:25 UTC] verify diffusionmap-loess-bifurcation-trajectory
+
+## [2026-11-30 11:25 UTC] verify cellchat-single-prgn-bottomleft-bubble
