@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:24:43.410439+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/gam-pseudotime-gene-curves/spec.json": "fda061a4d093b182e4077ff5fd49adc49396435685201a81904268de7af7e1e7",
+    "templates/gam-pseudotime-gene-curves/code/render.R": "01f400a35a2a68bf4c1d42ec8ae81257e346f24f00e1e3e1370ed1d68050d6fe",
+    "interfaces/pseudotime-trajectory-table#columns": "b111045260e3da5ffec10c72673a073fae53a4212743fbc4532f8fc494da1e1a",
+    "templates/gam-pseudotime-gene-curves/example/pseudotime-trajectory-table.csv": "7254be40009785b1a413c6767bbabaf28dbcc6735c6d63d59b9ee0dac58ad0c1"
+  },
+  "outputs": {
+    "png": "96871afc06443694c3687da933d122f9aa18a470b7ccd758f0a8b35751322726",
+    "pdf": "390837a8407334fd6d5ff28e5d12933de1bf041776e886bce1193c8cb99aff8b",
+    "svg": "70f8bbab4acf37beb9012470d75abbcf239839c8bd7a87c3536cc3868c058f31"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
