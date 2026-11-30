@@ -14,7 +14,6 @@ craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
-- pathway
 - transcriptomics
 chart_types:
 - heatmap
@@ -33,7 +32,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/gene-set-scoring|基因集与通路签名打分]]
 - 语言：r
-- 标签：single-cell、pathway、transcriptomics
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/heatmap]]
 - 输入接口：[[interfaces/render-group-heatmap|分组热图长表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

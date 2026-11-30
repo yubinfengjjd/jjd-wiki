@@ -1510,3 +1510,5 @@
 ## [2026-11-30 11:29 UTC] verify seurat-classic-openaxis-dotplot
 
 ## [2026-11-30 11:33 UTC] verify dual-strip-lr-arrow-dotplot
+
+## [2026-11-30 11:35 UTC] verify aligned-table-arrow-forest

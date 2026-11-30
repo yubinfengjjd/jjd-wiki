@@ -13,9 +13,8 @@ style_tier: variant
 craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
-- correlation
-- tme
-- clustering
+- single-cell
+- transcriptomics
 chart_types:
 - heatmap
 keywords:
@@ -33,7 +32,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]
 - 语言：r
-- 标签：correlation、tme、clustering
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/heatmap]]
 - 输入接口：[[interfaces/render-correlation-heatmap|相似度矩阵长表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

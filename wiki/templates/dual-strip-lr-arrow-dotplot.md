@@ -13,9 +13,8 @@ style_tier: default
 craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
-- checkpoint
-- ligand-receptor
-- dotplot
+- single-cell
+- transcriptomics
 chart_types:
 - dotplot
 keywords:
@@ -33,7 +32,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]
 - 语言：r
-- 标签：checkpoint、ligand-receptor、dotplot
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/dotplot]]
 - 输入接口：[[interfaces/render-dotplot-long|细胞类型 × 基因点图表]] · 未声明
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

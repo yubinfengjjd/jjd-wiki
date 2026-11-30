@@ -14,8 +14,7 @@ craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
-- pseudotime
-- dynamic-genes
+- transcriptomics
 chart_types:
 - trend
 keywords:
@@ -33,7 +32,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]
 - 语言：r
-- 标签：single-cell、pseudotime、dynamic-genes
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/trend]]
 - 输入接口：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]（ready） · [[methods/rna-velocity|RNA 速度与细胞速率向量场分析]]（ready） · [[methods/trajectory-inference|拟时序与轨迹推断]]（ready）

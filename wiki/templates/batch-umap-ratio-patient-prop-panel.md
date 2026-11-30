@@ -14,8 +14,7 @@ craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
-- batch-qc
-- cell-proportion
+- transcriptomics
 chart_types:
 - boxplot
 keywords:
@@ -33,7 +32,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]
 - 语言：r
-- 标签：single-cell、batch-qc、cell-proportion
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/boxplot]]
 - 输入接口：[[interfaces/render-umap-groups|UMAP 坐标与分组表]] · [[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

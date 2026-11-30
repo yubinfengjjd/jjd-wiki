@@ -14,8 +14,7 @@ craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
-- cellchat
-- communication
+- transcriptomics
 chart_types:
 - bubble
 keywords:
@@ -33,7 +32,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]
 - 语言：r
-- 标签：single-cell、cellchat、communication
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/bubble]]
 - 输入接口：[[interfaces/cellchat-lr-table|细胞通讯配受体互作表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]（ready）

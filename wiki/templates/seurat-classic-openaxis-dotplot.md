@@ -14,8 +14,7 @@ craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
-- marker-genes
-- dotplot
+- transcriptomics
 chart_types:
 - dotplot
 keywords:
@@ -32,7 +31,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/cell-type-annotation|细胞类型注释]]
 - 语言：r
-- 标签：single-cell、marker-genes、dotplot
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/dotplot]]
 - 输入接口：[[interfaces/render-dotplot-long|细胞类型 × 基因点图表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

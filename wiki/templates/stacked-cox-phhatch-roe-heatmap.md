@@ -14,7 +14,6 @@ craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
-- survival
 - transcriptomics
 chart_types:
 - heatmap
@@ -33,7 +32,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]
 - 语言：r
-- 标签：single-cell、survival、transcriptomics
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/heatmap]]
 - 输入接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]] · [[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

@@ -14,8 +14,7 @@ craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
 - single-cell
-- cellphonedb
-- communication
+- transcriptomics
 chart_types:
 - heatmap
 keywords:
@@ -33,7 +32,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]
 - 语言：r
-- 标签：single-cell、cellphonedb、communication
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/heatmap]]
 - 输入接口：[[interfaces/celltype-interaction-count-matrix|细胞类型成对互作计数矩阵长表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

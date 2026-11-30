@@ -13,9 +13,8 @@ style_tier: default
 craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
-- metabolism
-- pathway
-- lollipop
+- single-cell
+- transcriptomics
 chart_types:
 - lollipop
 keywords:
@@ -33,7 +32,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/gene-set-scoring|基因集与通路签名打分]]
 - 语言：r
-- 标签：metabolism、pathway、lollipop
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/lollipop]]
 - 输入接口：[[interfaces/pathway-diff-table|多亚群通路活性差异统计表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

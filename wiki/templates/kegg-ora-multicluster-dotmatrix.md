@@ -13,9 +13,8 @@ style_tier: default
 craft_tier: gold
 journal_style: npj Precision Oncology 2026
 tags:
-- enrichment
-- kegg
-- bubble
+- single-cell
+- transcriptomics
 chart_types:
 - bubble
 keywords:
@@ -33,7 +32,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/gene-set-enrichment|基因集富集分析]]
 - 语言：r
-- 标签：enrichment、kegg、bubble
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/bubble]]
 - 输入接口：[[interfaces/ora-enrichment-table|多亚群ORA功能通路富集结果表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
