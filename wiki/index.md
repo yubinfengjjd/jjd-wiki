@@ -29,6 +29,7 @@
 
 ### draft
 
+- [[templates/sctour-velocity-stream-scatter|RNA速率网格流场与潜空间拟时序散点图]]
 
 ### ready
 
@@ -169,6 +170,9 @@
 - [[interfaces/cnv-chromosome-matrix|单细胞全染色体拷贝数变异（CNV）窗口矩阵长表]]
 - [[interfaces/regression-fold-metrics|回归模型逐折评估指标表]]
 - [[interfaces/regression-predictions|回归模型逐样本验证预测表]]
+- [[interfaces/ora-enrichment-table|多亚群ORA功能通路富集结果表]]
+- [[interfaces/pathway-diff-table|多亚群通路活性差异统计表]]
+- [[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]]
 - [[interfaces/candidate-biomarker-list|多算法筛选候选特征基因表]]
 - [[interfaces/ml-multi-cohort-auc-matrix|多算法组合跨队列 AUC 基准矩阵表]]
 - [[interfaces/deg-result-table|差异表达标准结果表]]
@@ -180,8 +184,10 @@
 - [[interfaces/render-correlation-heatmap|相似度矩阵长表]]
 - [[interfaces/spatial-nn-distance-table|空间转录组/蛋白组最近邻距离明细表]]
 - [[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
+- [[interfaces/rna-velocity-embedding-table|细胞潜空间坐标与RNA速率向量表]]
 - [[interfaces/render-dotplot-long|细胞类型 × 基因点图表]]
 - [[interfaces/celltype-gene-expression|细胞类型×基因平均表达表]]
+- [[interfaces/celltype-interaction-count-matrix|细胞类型成对互作计数矩阵长表]]
 - [[interfaces/render-cell-proportions|细胞类型比例表]]
 - [[interfaces/render-cell-metadata|细胞级分组元数据表]]
 - [[interfaces/render-cell-linkage|细胞级多维流向长表]]
