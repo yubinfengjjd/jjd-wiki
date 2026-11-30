@@ -1458,3 +1458,5 @@
 ## [2026-11-30 11:04 UTC] scaffold native template classic-grouped-boxplot-outliers-bh
 
 ## [2026-11-30 11:04 UTC] scaffold native template visium-multislice-uniform-square-grid
+
+## [2026-11-30 11:04 UTC] scaffold native template visium-multichannel-coexpr-slimbar-grid
