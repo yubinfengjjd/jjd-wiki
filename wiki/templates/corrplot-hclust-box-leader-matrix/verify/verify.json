@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-30T11:25:39.654613+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:29:17.631967+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/corrplot-hclust-box-leader-matrix/spec.json": "ff7fb2ba625afdf22216f9dacc32a6d8fad9b2570335ae54af961f7df0ba02cb",
+    "templates/corrplot-hclust-box-leader-matrix/code/render.R": "f06464ea87647bb17acd08c404d00054f259be98e44e98ef56ac22ea60b80cc1",
+    "interfaces/render-correlation-heatmap#columns": "228316fc60f708597b47329ca36a4e4507aa2340d882bb6fdce755d6dbe0626d",
+    "templates/corrplot-hclust-box-leader-matrix/example/render-correlation-heatmap.csv": "b9b65679fd17ed3ebba171b1bedeb3978007a547419dfad90d86c3cd0eb33d3a"
+  },
+  "outputs": {
+    "png": "6a3fc302c58e54f25c4ac916ad65788fc673f1e5681067b9193e5c1cde143d5a",
+    "pdf": "7bd08fe2d12618ba3fa119b7c9cdcece1ac1366d2304e5978ff60b2bfa384b03",
+    "svg": "10e57ad1bc9d880d641d4a4f4ebd26a49b275fc69d1ec0697b61a9a70eec5129"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

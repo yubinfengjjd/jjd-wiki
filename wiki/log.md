@@ -1496,3 +1496,5 @@
 ## [2026-11-30 11:29 UTC] verify dual-strip-lr-arrow-dotplot
 
 ## [2026-11-30 11:29 UTC] verify stacked-cox-phhatch-roe-heatmap
+
+## [2026-11-30 11:29 UTC] verify corrplot-hclust-box-leader-matrix
