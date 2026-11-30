@@ -1448,3 +1448,5 @@
 ## [2026-11-30 11:03 UTC] scaffold native template stacked-cox-phhatch-roe-heatmap
 
 ## [2026-11-30 11:04 UTC] scaffold native template column-split-zscore-pathway-heatmap
+
+## [2026-11-30 11:04 UTC] scaffold native template diffusionmap-loess-bifurcation-trajectory

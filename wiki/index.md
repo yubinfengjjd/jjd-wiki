@@ -29,6 +29,7 @@
 
 ### draft
 
+- [[templates/diffusionmap-loess-bifurcation-trajectory|DiffusionMap 单双联拟时序与分岔平滑轨迹图]]
 - [[templates/gam-pseudotime-gene-curves|GAM 拟时序多基因平滑预测曲线分面图]]
 - [[templates/monocle3-umap-pseudotime|Monocle3 UMAP 连续 PiYG 拟时序映射图]]
 - [[templates/sctour-velocity-stream-scatter|RNA速率网格流场与潜空间拟时序散点图]]
