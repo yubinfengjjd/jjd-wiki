@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "implementation": "paired-patient-clustered-prop-perm",
+  "method_id": "cell-proportion-composition",
+  "state": "passed",
+  "verified_at": "2026-11-30T17:24:35+00:00",
+  "scope": "Synthetic fixture regression",
+  "command": "<RSCRIPT> --vanilla example/verify_paired-patient-clustered-prop-perm.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "3270370ce3f37a94673f23b83c075ca679dddc095ffa8e1fae1880f7f210f4c9",
+  "checks": [
+    "Synthetic patient-tissue zero-fill, paired patient counts and BH columns"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/paired_patient_clustered_prop_perm.R": "4364d4f9d20fde5162183911e2038f94dd0aaf1fba2c3b547eb901c1a1a93f58"
+  },
+  "output_sha256": {
+    "checks.json": "f8849ff4488788c0e70e128bbecc1780ca3937bd06ba8ea5b0ea9b148e5d55f8"
+  }
+}

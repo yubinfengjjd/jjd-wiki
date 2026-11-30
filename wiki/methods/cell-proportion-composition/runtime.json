@@ -57,6 +57,24 @@
           "compartment_prop_stats.py:run_compartment_prop_stats"
         ]
       }
+    },
+    {
+      "id": "paired-patient-clustered-prop-perm",
+      "entry": "code/paired_patient_clustered_prop_perm.R",
+      "entry_function": "run_paired_patient_clustered_prop_perm",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/paired_patient_clustered_prop_perm.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "data.table",
+          "stats",
+          "utils"
+        ]
+      }
     }
   ]
 }

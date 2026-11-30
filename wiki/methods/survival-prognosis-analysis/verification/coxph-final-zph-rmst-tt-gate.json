@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "implementation": "coxph-final-zph-rmst-tt-gate",
+  "method_id": "survival-prognosis-analysis",
+  "state": "passed",
+  "verified_at": "2026-11-30T17:24:36+00:00",
+  "scope": "Synthetic fixture regression",
+  "command": "<RSCRIPT> --vanilla example/verify_coxph-final-zph-rmst-tt-gate.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "a9fcba2c8c459f3f0a6d0873af11fec43e30eccb3f22cd7b146dbb17c9c98cab",
+  "checks": [
+    "Complete cases, final target PH gate, suppressed constant HR, and distinct RMST and tt columns"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/coxph_final_zph_rmst_tt_gate.R": "9dad56cc247dcf5e7d30bfd42dd614697febd8ddd769355bc176eda82937cad0"
+  },
+  "output_sha256": {
+    "checks.json": "ab4e3af1e48979b20c9c78858c7a8e21f5a148767ae4eb6443028e216e7a55a2"
+  }
+}

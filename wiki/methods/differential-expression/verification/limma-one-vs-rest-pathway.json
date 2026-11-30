@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "implementation": "limma-one-vs-rest-pathway",
+  "method_id": "differential-expression",
+  "state": "passed",
+  "verified_at": "2026-11-30T17:24:02+00:00",
+  "scope": "Synthetic fixture regression",
+  "command": "<RSCRIPT> --vanilla example/verify_limma-one-vs-rest-pathway.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "210b5841edcaca176e9ea7c875a73ba5ac656417f7b4b757a0eeb863717dc63e",
+  "checks": [
+    "Synthetic one-vs-rest pathway score contrast and BH-adjusted P columns"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/limma_one_vs_rest_pathway.R": "a8f42c5e38e8208601427bd195abd741f97adedc179163f17f46a60efb8607dc"
+  },
+  "output_sha256": {
+    "checks.json": "ce59a098327305d9a3d538662b26d5811198f7df9d16a0cdc23ec2cca1467175"
+  }
+}

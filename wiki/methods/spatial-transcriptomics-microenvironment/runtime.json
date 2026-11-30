@@ -278,6 +278,23 @@
           "spagene_spatial_lr.R:run_spagene_spatial_lr"
         ]
       }
+    },
+    {
+      "id": "spatial-patient-coloc-niche",
+      "entry": "code/spatial_patient_coloc_niche.R",
+      "entry_function": "run_spatial_patient_coloc_niche",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/spatial_patient_coloc_niche.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "data.table",
+          "stats"
+        ]
+      }
     }
   ]
 }

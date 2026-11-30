@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "implementation": "monocle3-principal-graph",
+  "method_id": "trajectory-inference",
+  "state": "passed",
+  "verified_at": "2026-11-30T17:24:47+00:00",
+  "scope": "Synthetic fixture regression",
+  "command": "<RSCRIPT> --vanilla example/verify_monocle3-principal-graph.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "b5713c579cf1651b01817dfe1deaeb11c4762aaf01b43ace42966533a1269cc5",
+  "checks": [
+    "Rooted native CDS and finite synthetic pseudotime"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/monocle3_principal_graph.R": "27d4087a1f5d246127bb4fc74d084052b68ddf4580074bf56431abd4219c6b2a"
+  },
+  "output_sha256": {
+    "checks.json": "24729d59afa4ac71ca5864b30633f842fe9154f68bdb4644093196153722f0d6"
+  }
+}

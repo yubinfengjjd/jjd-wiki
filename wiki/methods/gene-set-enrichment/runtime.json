@@ -85,6 +85,29 @@
           "clusterprofiler_gseavis.R:run_clusterprofiler_gseavis"
         ]
       }
+    },
+    {
+      "id": "clusterprofiler-kegg-ora",
+      "entry": "code/clusterprofiler_kegg_ora.R",
+      "entry_function": "run_clusterprofiler_kegg_ora",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/clusterprofiler_kegg_ora.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "clusterProfiler",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "AnnotationDbi": "在线 KEGG 输入映射",
+          "org.Hs.eg.db": "人类基因 ID 映射"
+        }
+      }
     }
   ]
 }

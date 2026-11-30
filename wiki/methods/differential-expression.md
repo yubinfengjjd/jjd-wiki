@@ -10,6 +10,7 @@ inputs:
 - scrna-annotated-cells
 outputs:
 - deg-result-table
+- pathway-diff-table
 source:
   kind: repo
   url: https://github.com/zhanghao-njmu/scp
@@ -75,6 +76,17 @@ implementations:
   - Matrix
   - stats
   verification: verification/libra-singlecell-donor-boundary.json
+- id: limma-one-vs-rest-pathway
+  title: 通路得分单群对其余群 limma 对比
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-cai-brca-stromal
+  entrypoint: code/limma_one_vs_rest_pathway.R:run_limma_one_vs_rest_pathway
+  dependencies:
+  - limma
+  - stats
+  verification: verification/limma-one-vs-rest-pathway.json
 keywords:
 - DE
 - FindMarkers
@@ -153,10 +165,10 @@ render_bridges:
 - 标签：单细胞分析、转录组
 - 分析用途：差异与功能分析
 - 输入接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
-- 输出接口：[[interfaces/deg-result-table|差异表达标准结果表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/gseavis-multigrid-running-es|多通路运行富集曲线网格图（GseaVis条码红蓝带）]]（ready） · [[templates/scdist-perturbation-diverging-bar|双向条件扰动基因贡献水平条形图（scDist风格）]]（ready）
+- 输出接口：[[interfaces/deg-result-table|差异表达标准结果表]] · [[interfaces/pathway-diff-table|多亚群通路活性差异统计表]]
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/gseavis-multigrid-running-es|多通路运行富集曲线网格图（GseaVis条码红蓝带）]]（ready） · [[templates/scdist-perturbation-diverging-bar|双向条件扰动基因贡献水平条形图（scDist风格）]]（ready） · [[templates/scmetabolism-multidot-ribbon-lollipop|多亚群代谢通路活性横向灰带多点棒棒糖图]]（draft）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/gene-set-enrichment|基因集富集分析]]（ready）
-- 代码模板：[methods/differential-expression/code/deseq2_mrseq_de.R](/files/wiki/methods/differential-expression/code/deseq2_mrseq_de.R) · [methods/differential-expression/code/libra_singlecell_donor_boundary.R](/files/wiki/methods/differential-expression/code/libra_singlecell_donor_boundary.R) · [methods/differential-expression/code/limma_bulk_de.R](/files/wiki/methods/differential-expression/code/limma_bulk_de.R) · [methods/differential-expression/code/scdist_perturbation_distance.R](/files/wiki/methods/differential-expression/code/scdist_perturbation_distance.R)
+- 代码模板：[methods/differential-expression/code/deseq2_mrseq_de.R](/files/wiki/methods/differential-expression/code/deseq2_mrseq_de.R) · [methods/differential-expression/code/libra_singlecell_donor_boundary.R](/files/wiki/methods/differential-expression/code/libra_singlecell_donor_boundary.R) · [methods/differential-expression/code/limma_bulk_de.R](/files/wiki/methods/differential-expression/code/limma_bulk_de.R) · [methods/differential-expression/code/limma_one_vs_rest_pathway.R](/files/wiki/methods/differential-expression/code/limma_one_vs_rest_pathway.R) · [methods/differential-expression/code/scdist_perturbation_distance.R](/files/wiki/methods/differential-expression/code/scdist_perturbation_distance.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：功能富集分析（ORA / GSEA 通路定位）**（触发条件：已获得显著上/下调差异基因或完整 log2FC 排序列表，需要解析富集通路时；中间表：pathway-score-table；分析模版：methods/gene-set-enrichment；可视化模版：templates/seurat-faceted-multibox-dotplot、templates/roe-centered-colorbar-heatmap）
   - **方向 2：火山图、气泡图与分组表达热图渲染**（触发条件：需要直接展示差异检验显著性、效应量及目标基因在各亚群的表达分布时；中间表：deg-result-table；分析模版：templates/libra-deltapct-volcano；可视化模版：templates/libra-deltapct-volcano、templates/seurat-faceted-multibox-dotplot）
@@ -239,3 +251,8 @@ limma 与 Seurat FindMarkers/FindAllMarkers 的新增来源；保留样本/细�
 
 <!-- user:start -->
 <!-- user:end -->
+
+
+## 乳腺癌基质复刻方法与复用边界
+
+limma 输入已经计算的通路得分，逐群对其余群估计均值得分差。`logFC/P.Value/adj.P.Val` 映射 `score_diff/p_value/p_adjust`，`contrast` 记录该群对其余群。细胞级比较描述群间得分；供体层推断需要供体级设计。

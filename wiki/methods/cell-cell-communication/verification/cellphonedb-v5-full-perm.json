@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "implementation": "cellphonedb-v5-full-perm",
+  "method_id": "cell-cell-communication",
+  "state": "passed",
+  "verified_at": "2026-11-30T17:24:22+00:00",
+  "scope": "合成夹具与本地官方数据库",
+  "command": "<PYTHON> -X utf8 example/verify_cellphonedb-v5-full-perm.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "3a34b15699a8aefd68c3bc575d1e61def05e26d18ba7d4764bd3a370eb8aacf2",
+  "checks": [
+    "官方数据库与合成表达数据，检查三张原表及成对互作计数"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/cellphonedb_v5_full_perm.py": "8f8fa49164a540601717947d31e32ef267d215523c3b18e0987f9066f71314c3"
+  },
+  "output_sha256": {
+    "checks.json": "fa0544af56112830e8c13a6c2a0e87a5143845ec0a83d38d26550adbbe9eb052"
+  }
+}

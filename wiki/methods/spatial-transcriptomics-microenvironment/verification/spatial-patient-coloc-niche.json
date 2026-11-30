@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "implementation": "spatial-patient-coloc-niche",
+  "method_id": "spatial-transcriptomics-microenvironment",
+  "state": "passed",
+  "verified_at": "2026-11-30T17:24:28+00:00",
+  "scope": "Synthetic fixture regression",
+  "command": "<RSCRIPT> --vanilla example/verify_spatial-patient-coloc-niche.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "50297f4b6062109617696f3776ac9829fe93ab27d705c964bcce2dc97cb2ebfc",
+  "checks": [
+    "Confirmed patients only for inference, all slices for niche summary, and four-gene ranking"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/spatial_patient_coloc_niche.R": "3e38570d9bf1d30e2f9ffd692a6a43763a8780f1ecce91afef54a0a8278f8862"
+  },
+  "output_sha256": {
+    "checks.json": "f4b7daf9e6bb08192a3f880f5431446bdd562c1c4bf6b2a5ddc68d85bfbe11ce"
+  }
+}

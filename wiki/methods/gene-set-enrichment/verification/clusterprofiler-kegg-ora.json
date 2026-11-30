@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "implementation": "clusterprofiler-kegg-ora",
+  "method_id": "gene-set-enrichment",
+  "state": "passed",
+  "verified_at": "2026-11-30T17:25:00+00:00",
+  "scope": "Synthetic fixture regression",
+  "command": "<RSCRIPT> --vanilla example/verify_clusterprofiler-kegg-ora.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "ee021cb054ad0fa2aa719998a9085888ea57eb53cc38e356b64df23ce760a1aa",
+  "checks": [
+    "Offline synthetic TERM2GENE enricher and adjusted P value"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/clusterprofiler_kegg_ora.R": "1881e0bbd25914e81f722ac1761fb3a1a6e260c2edd9c6dbfa8e274ebe183b77"
+  },
+  "output_sha256": {
+    "checks.json": "4f31dbee57366c049f65f188b05a873d087f48c18fd38a46b932aa5412841bca"
+  }
+}

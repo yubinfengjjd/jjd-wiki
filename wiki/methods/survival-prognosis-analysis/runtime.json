@@ -56,6 +56,23 @@
           "meta_prognosis_forest.R:run_meta_prognosis"
         ]
       }
+    },
+    {
+      "id": "coxph-final-zph-rmst-tt-gate",
+      "entry": "code/coxph_final_zph_rmst_tt_gate.R",
+      "entry_function": "run_coxph_final_zph_rmst_tt_gate",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/coxph_final_zph_rmst_tt_gate.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "survival",
+          "stats"
+        ]
+      }
     }
   ]
 }

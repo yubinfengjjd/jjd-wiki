@@ -120,6 +120,25 @@
           "Returns native CellDataSet object for downstream monocle::plot_cell_trajectory() rendering"
         ]
       }
+    },
+    {
+      "id": "monocle3-principal-graph",
+      "entry": "code/monocle3_principal_graph.R",
+      "entry_function": "run_monocle3_principal_graph",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/monocle3_principal_graph.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "monocle3",
+          "Matrix",
+          "SingleCellExperiment",
+          "igraph"
+        ]
+      }
     }
   ]
 }

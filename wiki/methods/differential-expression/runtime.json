@@ -118,6 +118,23 @@
           "Enforces descriptive_singlecell_only downgrade whenever min biological donors per arm < 2"
         ]
       }
+    },
+    {
+      "id": "limma-one-vs-rest-pathway",
+      "entry": "code/limma_one_vs_rest_pathway.R",
+      "entry_function": "run_limma_one_vs_rest_pathway",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/limma_one_vs_rest_pathway.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "limma",
+          "stats"
+        ]
+      }
     }
   ]
 }

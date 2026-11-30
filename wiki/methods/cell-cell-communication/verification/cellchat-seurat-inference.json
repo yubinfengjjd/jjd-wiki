@@ -3,13 +3,12 @@
   "implementation": "cellchat-seurat-inference",
   "method_id": "cell-cell-communication",
   "state": "passed",
-  "verified_at": "2026-11-21T23:04:18+00:00",
-  "scope": "Real GSE197177 PDAC scRNA slice (140 genes x 90 cells across 6 lineages); verified native CellChat v2 end-to-end L-R probability inference.",
+  "verified_at": "2026-11-30T17:24:32+00:00",
+  "scope": "Synthetic fixture regression",
   "command": "<RSCRIPT> --vanilla example/verify_cellchat-seurat-inference.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "910591846a5cb61422ad531b95e2ba7b529b9af866b694250217f6b3e0a1fd18",
+  "driver_sha256": "42d1da1f920079783e74d7368e87b6d8aae0523f7f25616435e34a47cc924448",
   "checks": [
-    "lr_edges=120, pathways=14",
-    "probs_positive_finite=true"
+    "Legacy list, full 3233-pair database, native S4 and netP RDS reload"
   ],
   "environment": {
     "runtime": "R",
@@ -18,11 +17,9 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/cellchat_seurat_inference.R": "858aa3f14e27273f8a6f6f189ae6a54c9d80f9d97bedbd38bb20efa62ee9cf89"
+    "code/cellchat_seurat_inference.R": "34faee63906a6c8c9a298545b1513c2006c8a44224aa0e06c226796c1f865508"
   },
   "output_sha256": {
-    "cellchat_edges.csv": "dc2cc78c49b998d8e6eed987bd2e6aa2f035175194bb5c33d510c1a0e9bd9a1c",
-    "cellchat_weights.csv": "119d77e28840737eccc6817205b9835c667b78cc12b2ffd42b9900f576770627",
-    "checks.json": "08de3c55780cf8a207b177767b70bbeb0694739c59940e101d7d63ea3540107d"
+    "checks.json": "d98d77faca445134ac01f9eaafe32243beb6620011922d50a490f947bd4cb3d7"
   }
 }

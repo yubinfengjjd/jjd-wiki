@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "dynamic-feature-analysis",
+  "implementations": [
+    {
+      "id": "mgcv-gam-pseudotime-smooth",
+      "entry": "code/mgcv_gam_pseudotime_smooth.R",
+      "entry_function": "run_mgcv_gam_pseudotime_smooth",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/mgcv_gam_pseudotime_smooth.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "mgcv",
+          "stats"
+        ]
+      }
+    }
+  ]
+}

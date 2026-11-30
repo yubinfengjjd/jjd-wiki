@@ -85,6 +85,23 @@
           "cellphonedb_perm_lr.py:run_cellphonedb_perm_lr"
         ]
       }
+    },
+    {
+      "id": "cellphonedb-v5-full-perm",
+      "entry": "code/cellphonedb_v5_full_perm.py",
+      "entry_function": "run_cellphonedb_v5_full_perm",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/cellphonedb_v5_full_perm.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "cellphonedb",
+          "pandas"
+        ]
+      }
     }
   ]
 }

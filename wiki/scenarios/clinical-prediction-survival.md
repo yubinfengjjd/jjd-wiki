@@ -70,6 +70,8 @@ steps:
   preconditions:
   - LASSO 变量筛选与最佳截断值（best cutoff）仅允许在训练折内拟合，严禁窥视测试集或外部验证集
   - 多因素 Cox 建模前须检查协变量共线性（VIF/相关性），防止回归系数方向反转
+  - 连续丰度关联使用 coxph-final-zph-rmst-tt-gate；空白分期转 NA，以实际拟合对象记录 n、events、df、EPV，EPV 小于 10 时标明事件支持不足。
+  - 分层后重检终模目标项 PH。目标项 P 小于 0.05 时恒定 HR 留空，分别报告未校正中位分组五年 RMST 差和协变量校正 tt 时间斜率。
   templates:
   - methods/survival-prognosis-analysis
   - templates/aligned-table-arrow-forest

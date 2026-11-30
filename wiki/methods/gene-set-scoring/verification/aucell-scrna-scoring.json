@@ -3,13 +3,12 @@
   "implementation": "aucell-scrna-scoring",
   "method_id": "gene-set-scoring",
   "state": "passed",
-  "verified_at": "2026-11-21T23:05:08+00:00",
-  "scope": "Real GSE197177 PDAC epithelial slice (140 genes x 74 cells); verified native AUCell ranking and AUC pathway scoring.",
+  "verified_at": "2026-11-30T17:28:23+00:00",
+  "scope": "Synthetic fixture regression, Windows verification preloaded clusterProfiler for rlang teardown",
   "command": "<RSCRIPT> --vanilla example/verify_aucell-scrna-scoring.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "58487e45b6e92aa1bcd5a98ade1cde0f81837611fe88fda9b6ce9a4967dd2692",
+  "driver_sha256": "60d8baf61a0f7629a5e04fc9d84695e84ab632e809cb076de4184d50f695992d",
   "checks": [
-    "cells=74, pathways=3",
-    "all_auc_finite=true"
+    "Legacy third positional rank argument, named rank argument, sparse input, and GMT equivalence on identical fixture"
   ],
   "environment": {
     "runtime": "R",
@@ -18,10 +17,9 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/aucell_scrna_scoring.R": "119b848cb780bc2d8bda47da15e79b374f18402885bb99be51d53095f658f5a9"
+    "code/aucell_scrna_scoring.R": "75a2e74ba579e391840d84d31585ed5bdbbf309b3b6c95c84ac3088bb2c60fae"
   },
   "output_sha256": {
-    "aucell_scores.csv": "765ac88a3a733141dd6ff6eb03916649b15b6d1e4f3f3f9ffdb1344d8f46039f",
-    "checks.json": "8630d85d608e609e3159e77c17f657384b6b43c27bb94f66fc5104c77a5e8bf2"
+    "checks.json": "d18f47274ec8b3f0f50da5444efe0a9021c9e3106f662c004ffee53eca79cdb2"
   }
 }

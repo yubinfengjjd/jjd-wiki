@@ -29,6 +29,24 @@
           "harmony_seurat.R:run_harmony_integration"
         ]
       }
+    },
+    {
+      "id": "fastmnn-batchelor",
+      "entry": "code/fastmnn_batchelor.R",
+      "entry_function": "run_fastmnn_batchelor",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/fastmnn_batchelor.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "batchelor",
+          "BiocParallel",
+          "SingleCellExperiment"
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "implementation": "fastmnn-batchelor",
+  "method_id": "batch-integration",
+  "state": "passed",
+  "verified_at": "2026-11-30T17:24:54+00:00",
+  "scope": "Synthetic fixture regression",
+  "command": "<RSCRIPT> --vanilla example/verify_fastmnn-batchelor.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "67d485e5efdaaa37e8acbf05bdf0e8619df63b3f227c2b1bfea3ab86317957c5",
+  "checks": [
+    "Synthetic batch correction embedding shape"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/fastmnn_batchelor.R": "8bbe0ca261c8b653e56d871ba5566625f637c9a1d0fe61aba7cee3538d68cbc3"
+  },
+  "output_sha256": {
+    "checks.json": "11e44bf913298c0fd0bcab97096a989032d0434b4848f75699b959be896495e4"
+  }
+}

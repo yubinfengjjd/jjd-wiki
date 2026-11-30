@@ -10,6 +10,7 @@ inputs:
 - deg-result-table
 outputs:
 - pathway-score-table
+- ora-enrichment-table
 source:
   kind: repo
   url: https://github.com/zhanghao-njmu/scp
@@ -62,6 +63,17 @@ implementations:
   - GseaVis
   - ggplot2
   verification: verification/clusterprofiler-gseavis.json
+- id: clusterprofiler-kegg-ora
+  title: 全检测背景 KEGG 过度富集分析
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-cai-brca-stromal
+  entrypoint: code/clusterprofiler_kegg_ora.R:run_clusterprofiler_kegg_ora
+  dependencies:
+  - clusterProfiler
+  - stats
+  verification: verification/clusterprofiler-kegg-ora.json
 keywords:
 - ORA
 - GSEA
@@ -120,10 +132,10 @@ data_domains:
 - 标签：单细胞分析、转录组
 - 分析用途：差异与功能分析
 - 输入接口：[[interfaces/deg-result-table|差异表达标准结果表]]
-- 输出接口：[[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]（ready） · [[templates/outlier-free-classic-grouped-boxplot|无外框去离群点经典轴多特征分组箱线图（纯画布）]]（ready） · [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]（ready）
+- 输出接口：[[interfaces/pathway-score-table|通路富集与多算法基因集打分表]] · [[interfaces/ora-enrichment-table|多亚群ORA功能通路富集结果表]]
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]（ready） · [[templates/kegg-ora-faceted-burgundy-bars|多亚群分面酒红水平 KEGG-ORA 富集条图]]（draft） · [[templates/kegg-ora-multicluster-dotmatrix|多亚群 KEGG-ORA 通路气泡矩阵图]]（draft） · [[templates/outlier-free-classic-grouped-boxplot|无外框去离群点经典轴多特征分组箱线图（纯画布）]]（ready） · [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/gene-set-enrichment/code/clusterprofiler_gseavis.R](/files/wiki/methods/gene-set-enrichment/code/clusterprofiler_gseavis.R) · [methods/gene-set-enrichment/code/fgsea_msigdb_enrichment.R](/files/wiki/methods/gene-set-enrichment/code/fgsea_msigdb_enrichment.R) · [methods/gene-set-enrichment/code/preranked_gsea_scoring.py](/files/wiki/methods/gene-set-enrichment/code/preranked_gsea_scoring.py)
+- 代码模板：[methods/gene-set-enrichment/code/clusterprofiler_gseavis.R](/files/wiki/methods/gene-set-enrichment/code/clusterprofiler_gseavis.R) · [methods/gene-set-enrichment/code/clusterprofiler_kegg_ora.R](/files/wiki/methods/gene-set-enrichment/code/clusterprofiler_kegg_ora.R) · [methods/gene-set-enrichment/code/fgsea_msigdb_enrichment.R](/files/wiki/methods/gene-set-enrichment/code/fgsea_msigdb_enrichment.R) · [methods/gene-set-enrichment/code/preranked_gsea_scoring.py](/files/wiki/methods/gene-set-enrichment/code/preranked_gsea_scoring.py)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：锁定关键基因集做逐细胞/逐样本活性打分**（触发条件：从富集通路锁定核心功能基因集后，需定量每个细胞或样本的活性得分时；中间表：pathway-score-table；分析模版：methods/gene-set-scoring；可视化模版：templates/borderless-violin-pointrange、templates/coexpr-module-enrich-bars）
   - **方向 2：PPI 互作网络与 Hub 候选基因挖掘**（触发条件：需要围绕富集通路核心基因构建蛋白互作模块并筛选关键枢纽基因时；中间表：candidate-biomarker-list；分析模版：templates/coexpr-sphere-network；可视化模版：templates/cellchat-circos-multi）
@@ -206,3 +218,8 @@ clusterProfiler 与 irGSEA.integrate/RRA 的候选技术来源；打分、组间
 
 <!-- user:start -->
 <!-- user:end -->
+
+
+## 乳腺癌基质复刻方法与复用边界
+
+KEGG ORA 使用全检测背景和 BH 校正。用 `ID/Description/Count/pvalue/p.adjust` 映射通路、描述、基因数、P 和 Q，`cluster` 由本次比较提供。合成验证覆盖离线 `enricher` 分支，官方 KEGG 在线查询未纳入该回放。

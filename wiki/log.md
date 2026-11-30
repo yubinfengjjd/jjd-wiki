@@ -1516,3 +1516,5 @@
 ## [2026-11-30 11:35 UTC] verify scdist-perturbation-ci-forest
 
 ## [2026-11-30 11:35 UTC] verify monocle2-ddrtree-pseudotime-ridges
+
+## [2026-11-30 17:31 UTC] curate: 乳腺癌基质复刻方法与场景树

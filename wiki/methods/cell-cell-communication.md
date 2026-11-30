@@ -14,6 +14,7 @@ inputs:
 outputs:
 - cellchat-lr-table
 - celltype-gene-expression
+- celltype-interaction-count-matrix
 render_bridges: []
 source:
   kind: written
@@ -70,6 +71,17 @@ implementations:
   - numpy
   - pandas
   verification: verification/cellphonedb-perm-lr.json
+- id: cellphonedb-v5-full-perm
+  title: CellPhoneDB v5 原生统计置换
+  impl_tier: variant
+  language: Python
+  modality: scRNA-seq
+  source_paper: 2026-cai-brca-stromal
+  entrypoint: code/cellphonedb_v5_full_perm.py:run_cellphonedb_v5_full_perm
+  dependencies:
+  - cellphonedb
+  - pandas
+  verification: verification/cellphonedb-v5-full-perm.json
 keywords:
 - CellChat
 - CellPhoneDB
@@ -139,10 +151,10 @@ next_steps:
 - 标签：single-cell、transcriptomics
 - 分析用途：细胞通讯与微环境
 - 输入接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
-- 输出接口：[[interfaces/cellchat-lr-table|细胞通讯配受体互作表]] · [[interfaces/celltype-gene-expression|细胞类型×基因平均表达表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]]（ready） · [[templates/cellchat-dense-fanspread-circle|高密度全 TME 定向 CellChat 分层扇形箭头零碰撞环形网络图]]（draft） · [[templates/cellchat-dual-cohort-highlight-bubble|跨双队列配受体通讯概率对比气泡图（支持双色标高亮）]]（ready） · [[templates/cellchat-single-prgn-bottomleft-bubble|单队列 PRGn 黑描边 CellChat 气泡图（左下双列同源尺寸）]]（draft） · [[templates/cellchat-zero-collision-circle|细胞通讯零碰撞定向圆环网络图（计数与权重双模式）]]（ready）
+- 输出接口：[[interfaces/cellchat-lr-table|细胞通讯配受体互作表]] · [[interfaces/celltype-gene-expression|细胞类型×基因平均表达表]] · [[interfaces/celltype-interaction-count-matrix|细胞类型成对互作计数矩阵长表]]
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]]（ready） · [[templates/cellchat-dense-fanspread-circle|高密度全 TME 定向 CellChat 分层扇形箭头零碰撞环形网络图]]（draft） · [[templates/cellchat-dual-cohort-highlight-bubble|跨双队列配受体通讯概率对比气泡图（支持双色标高亮）]]（ready） · [[templates/cellchat-single-prgn-bottomleft-bubble|单队列 PRGn 黑描边 CellChat 气泡图（左下双列同源尺寸）]]（draft） · [[templates/cellchat-zero-collision-circle|细胞通讯零碰撞定向圆环网络图（计数与权重双模式）]]（ready） · [[templates/cellphonedb-marginal-bar-heatmap|细胞通讯成对互作计数热图与边缘总计柱图]]（draft）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/cell-cell-communication/code/cellchat_lr_inference.R](/files/wiki/methods/cell-cell-communication/code/cellchat_lr_inference.R) · [methods/cell-cell-communication/code/cellchat_seurat_inference.R](/files/wiki/methods/cell-cell-communication/code/cellchat_seurat_inference.R) · [methods/cell-cell-communication/code/cellphonedb_perm_lr.py](/files/wiki/methods/cell-cell-communication/code/cellphonedb_perm_lr.py)
+- 代码模板：[methods/cell-cell-communication/code/cellchat_lr_inference.R](/files/wiki/methods/cell-cell-communication/code/cellchat_lr_inference.R) · [methods/cell-cell-communication/code/cellchat_seurat_inference.R](/files/wiki/methods/cell-cell-communication/code/cellchat_seurat_inference.R) · [methods/cell-cell-communication/code/cellphonedb_perm_lr.py](/files/wiki/methods/cell-cell-communication/code/cellphonedb_perm_lr.py) · [methods/cell-cell-communication/code/cellphonedb_v5_full_perm.py](/files/wiki/methods/cell-cell-communication/code/cellphonedb_v5_full_perm.py)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：细胞通讯多轨环形图与配受体弦图可视化**（触发条件：已筛选显著配受体通路并整理各亚群配受体标准化表达，准备展示整体通讯网络与表达热图轨时；中间表：cellchat-lr-table；分析模版：templates/cellchat-circos-multi；可视化模版：templates/cellchat-circos-multi、templates/cellchat-zero-collision-circle）
   - **方向 2：接收方亚群下游差异表达与通路响应验证**（触发条件：识别出关键配受体信号轴后，检验接收方细胞亚群内下游靶基因或通路是否发生同步差异改变时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment；可视化模版：templates/libra-deltapct-volcano、templates/seurat-faceted-multibox-dotplot）
@@ -202,3 +214,8 @@ next_steps:
 
 <!-- user:start -->
 <!-- user:end -->
+
+
+## 乳腺癌基质复刻方法与复用边界
+
+CellPhoneDB v5 使用官方数据库和带细胞标签的表达矩阵，保留 p 值、均值和显著均值三张原表。互作计数按细胞群对输出，映射 `source → sender`、`target → receiver`、`count → interaction_count`。CellChat 默认沿用旧类别和返回结构，显式 `db_categories="all", return_object=TRUE` 启用全库和原生 S4。配体均值与表达比例使用表达层数据。

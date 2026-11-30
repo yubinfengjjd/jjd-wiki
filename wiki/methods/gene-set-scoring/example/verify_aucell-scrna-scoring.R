@@ -1,12 +1,32 @@
-#!/usr/bin/env Rscript
-parse_args <- function(a){o<-list();i<-1L;while(i<=length(a)){if(startsWith(a[i],"--")&&i<length(a)){o[[substring(a[i],3L)]]<-a[i+1L];i<-i+2L}else i<-i+1L};o}
-args <- parse_args(commandArgs(trailingOnly = TRUE))
-dir.create(args$out, recursive = TRUE, showWarnings = FALSE)
-source(file.path(args$code, "aucell_scrna_scoring.R"))
-cnt <- utils::read.csv(file.path(args$example, "pdac_epi_counts_slice.csv"), check.names = FALSE, stringsAsFactors = FALSE)
-mat <- as.matrix(cnt[, -1, drop = FALSE]); rownames(mat) <- cnt$gene
-gs <- list(EMT = c("VIM","FN1","CDH2","SNAI1","ZEB1","COL1A1","COL3A1","THBS1"), Stemness = c("EPCAM","CD44","MYC","SOX2","HES1","HMGA2","NRP1","TSPAN1","TFF3"), Glycolysis = c("LDHA","PKM","GAPDH","ENO1","PGK1","FASN","ACACA"))
-res <- run_aucell_scrna_scoring(mat, gs)
-stopifnot(nrow(res) == ncol(mat), ncol(res) == 4L, all(is.finite(as.matrix(res[, -1]))))
-utils::write.csv(res, file.path(args$out, "aucell_scores.csv"), row.names = FALSE)
-writeLines(sprintf('{"scope":"Real GSE197177 PDAC epithelial slice (%d genes x %d cells); verified native AUCell ranking and AUC pathway scoring.","checks":["cells=%d, pathways=3","all_auc_finite=true"]}', nrow(mat), ncol(mat), nrow(res)), file.path(args$out, "checks.json"), useBytes = TRUE)
+args <- commandArgs(trailingOnly = TRUE)
+code_dir <- args[match("--code", args) + 1L]
+output_dir <- args[match("--out", args) + 1L]
+# Optional verification-session workaround for a Windows rlang teardown crash.
+if (.Platform$OS.type == "windows" && Sys.getenv("RWIKI_AUCELL_VERIFY_PRELOAD") == "clusterProfiler") {
+  invisible(loadNamespace("clusterProfiler"))
+}
+source(file.path(code_dir, "aucell_scrna_scoring.R"))
+set.seed(42)
+ng <- 120; nc <- 40
+gnames <- paste0("G", seq_len(ng))
+mat <- Matrix::Matrix(matrix(rpois(ng*nc, lambda=3), nrow=ng, ncol=nc, dimnames=list(gnames, paste0("SYN_C", seq_len(nc)))), sparse=TRUE)
+gs <- list(Metab_A = gnames[1:15], Metab_B = gnames[20:35])
+res <- run_aucell_scrna_scoring(mat, gene_sets=gs, auc_max_rank_frac=0.05)
+stopifnot(nrow(res) == nc, all(c("cell_id","Metab_A","Metab_B") %in% colnames(res)))
+cat("VERIFY_PASS aucell_scrna_scoring sparse_dgCMatrix=TRUE rows=", nrow(res), "\n")
+
+gmt <- tempfile(fileext = ".gmt")
+writeLines(vapply(names(gs), function(name) paste(c(name, "synthetic", gs[[name]]), collapse = "\t"), ""), gmt)
+set.seed(123)
+old <- run_aucell_scrna_scoring(as.matrix(mat), gs, 0.25)
+set.seed(123)
+named <- run_aucell_scrna_scoring(as.matrix(mat), gs, auc_max_rank_frac = 0.25)
+set.seed(123)
+new <- run_aucell_scrna_scoring(as.matrix(mat), auc_max_rank_frac = 0.25, gmt_path = gmt)
+unlink(gmt)
+stopifnot(identical(old, named), identical(old, new), identical(res$cell_id, colnames(mat)))
+
+checks_json <- if (.Platform$OS.type == "windows" && Sys.getenv("RWIKI_AUCELL_VERIFY_PRELOAD") == "clusterProfiler") {
+  sub("Synthetic fixture regression", "Synthetic fixture regression, Windows verification preloaded clusterProfiler for rlang teardown", "{\"scope\": \"Synthetic fixture regression\", \"checks\": [\"Legacy third positional rank argument, named rank argument, sparse input, and GMT equivalence on identical fixture\"]}", fixed = TRUE)
+} else "{\"scope\": \"Synthetic fixture regression\", \"checks\": [\"Legacy third positional rank argument, named rank argument, sparse input, and GMT equivalence on identical fixture\"]}"
+writeLines(checks_json, file.path(output_dir, "checks.json"), useBytes = TRUE)

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "implementation": "mgcv-gam-pseudotime-smooth",
+  "method_id": "dynamic-feature-analysis",
+  "state": "passed",
+  "verified_at": "2026-11-30T17:25:03+00:00",
+  "scope": "Synthetic fixture regression",
+  "command": "<RSCRIPT> --vanilla example/verify_mgcv-gam-pseudotime-smooth.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "666260e2bb8ea5de73a946b4d44515ddbd5a4f05a5e1aa316cb65cb57f6a677b",
+  "checks": [
+    "Native GAM fits and predictions on synthetic pseudotime"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/mgcv_gam_pseudotime_smooth.R": "721772829ee4061529467c91a2339832525362b601daca4b440748ab04d3a524"
+  },
+  "output_sha256": {
+    "checks.json": "6a8c405c180fb103b91ee98d050841aaa7907b3993713c80930b901db98e40db"
+  }
+}

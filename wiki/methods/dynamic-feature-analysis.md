@@ -25,7 +25,18 @@ summary: 沿 pseudotime 拟合每个特征的平滑趋势，输出变化显著�
 data_contract:
   input: Seurat 对象 + pseudotime/lineage 列 + 候选 features；pseudotime 必须来自轨迹推断。
   output: 每 feature 的 GAM 表：features、exp_ncells、r.sq、dev.expl、peaktime、valleytime、pvalue、padjust。
-implementations: []
+implementations:
+- id: mgcv-gam-pseudotime-smooth
+  title: 原生 mgcv 拟时序动态平滑
+  impl_tier: default
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-cai-brca-stromal
+  entrypoint: code/mgcv_gam_pseudotime_smooth.R:run_mgcv_gam_pseudotime_smooth
+  dependencies:
+  - mgcv
+  - stats
+  verification: verification/mgcv-gam-pseudotime-smooth.json
 keywords:
 - GAM
 - mgcv
@@ -81,7 +92,7 @@ data_domains:
 - 输出接口：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/diffusionmap-loess-bifurcation-trajectory|DiffusionMap 单双联拟时序与分岔平滑轨迹图]]（draft） · [[templates/gam-pseudotime-gene-curves|GAM 拟时序多基因平滑预测曲线分面图]]（draft） · [[templates/monocle2-ddrtree-pseudotime-ridges|DDRTree 拟时序分支轨迹与亚群密度山脊组合图]]（ready） · [[templates/monocle3-umap-pseudotime|Monocle3 UMAP 连续 PiYG 拟时序映射图]]（draft）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]（ready）
-- 代码模板：无
+- 代码模板：[methods/dynamic-feature-analysis/code/mgcv_gam_pseudotime_smooth.R](/files/wiki/methods/dynamic-feature-analysis/code/mgcv_gam_pseudotime_smooth.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：动态表达基因簇的通路富集注释**（触发条件：对拟时序早/中/晚期波峰基因簇分别做 GO/KEGG 功能富集时；中间表：pathway-score-table；分析模版：methods/gene-set-enrichment；可视化模版：templates/seurat-faceted-multibox-dotplot）
   - **方向 2：核心动态驱动基因筛选与临床预后验证**（触发条件：提取沿疾病演化单调变化的关键基因作为候选标志物进入生存分析与机器学习建模时；中间表：candidate-biomarker-list；分析模版：methods/survival-prognosis-analysis、methods/shap-explanation；可视化模版：templates/borderless-violin-pointrange、templates/km-paired-topbox-survminer）
@@ -166,3 +177,8 @@ DynamicPlotMonocle2 在绘图内重拟合 mgcv GAM，并有 fallback；与 SCP �
 
 <!-- user:start -->
 <!-- user:end -->
+
+
+## 乳腺癌基质复刻方法与复用边界
+
+原生 mgcv 独立入口拟合 `expr ~ s(pseudotime, bs="cs")`。输入为同一谱系已定根且有限的细胞拟时序及匹配表达。逐基因预测曲线与区间可供绘图，曲线网格不充当原始细胞记录。

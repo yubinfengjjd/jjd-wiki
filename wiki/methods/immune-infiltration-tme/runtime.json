@@ -15,7 +15,8 @@
       "resources": [],
       "required_packages": {
         "R": [
-          "BayesPrism"
+          "BayesPrism",
+          "stats"
         ]
       },
       "optional_packages": {
@@ -25,7 +26,8 @@
         "package": "BayesPrism",
         "license": "GPL-3",
         "functions": [
-          "bayesprism_bulk_deconv.R:run_bayesprism_deconv"
+          "bayesprism_bulk_deconv.R:run_bayesprism_deconv",
+          "bayesprism_bulk_deconv.R:run_bayesprism_anticircular_groups"
         ]
       }
     }

@@ -71,6 +71,8 @@ steps:
   - templates/scrna-celltype-umap
   next_steps:
   - step-3-annotation
+  preconditions:
+  - 采用 fastmnn-batchelor 时，先核对跨批共享细胞状态及相同基因空间，并评估生物分组是否与批次混淆。
 - id: step-3-annotation
   step: 3
   title: 细胞类型注释与 Marker 表达验证
@@ -106,10 +108,13 @@ steps:
   templates:
   - templates/cell-prop-flow-bar
   - templates/roe-centered-colorbar-heatmap
+  - methods/cell-proportion-composition
   next_steps:
   - branch-2-deg-enrichment
   preconditions:
   - 细胞组成比例差异检验必须以独立供体/患者数作为样本量 n，禁止将单细胞总数当作样本量宣称患者级统计显著性
+  - 有同人配对组织时，补零后走 paired-patient-clustered-prop-perm，做配对 Wilcoxon 或患者聚簇置换并按比较校正 BH。
+  - 私有样本用稳定匿名键，导出前递归扫描必须零命中；原始映射保留在受限原始层。
 - id: branch-2-deg-enrichment
   step: 4
   title: 分支 2：亚群差异表达与通路富集（DEG + ORA/GSEA）
@@ -130,6 +135,7 @@ steps:
   - branch-3-geneset-scoring
   preconditions:
   - 跨条件（疾病 vs 对照）差异表达应优先使用供体级 Pseudobulk（DESeq2/edgeR/limma），避免细胞级 Wilcoxon 伪重复放大假阳性
+  - KEGG ORA 使用 clusterprofiler-kegg-ora 和全检测基因背景。通路得分的单群对其余群比较使用 limma-one-vs-rest-pathway，并记录比较方向。
 - id: branch-3-geneset-scoring
   step: 4
   title: 分支 3：主题基因集多算法打分（AUCell / UCell / ssGSEA）
@@ -150,6 +156,7 @@ steps:
   preconditions:
   - 多算法单细胞打分（如 irGSEA Hallmark 6 法 / CancerSEA 5 法）须在 Seurat v5 下显式 JoinLayers，完整保留
     up/down 双向 RRA 结果并按分层族执行 BH-FDR 校正
+  - 代谢活性评分复用 aucell-scrna-scoring，固定 GMT 版本、基因 ID 和 AUC 排名窗口。
 - id: branch-4-trajectory
   step: 4
   title: 分支 4：关键亚群拟时序轨迹与 RNA 速率
@@ -172,6 +179,7 @@ steps:
   - 拟时序与 RNA 速率仅在存在真实连续分化关系的同一谱系内运行，禁止把无演化关系的远缘细胞大类硬连成轨迹
   - Monocle 2（DDRTree）分支轨迹须采用客观定根规则（如正常参照亚群占比或最高 CytoTRACE2 干性得分）并留存原生 CellDataSet
     .rds 对象，严禁人工臆断起点
+  - monocle3-principal-graph 显式确定起点。mgcv-gam-pseudotime-smooth 仅接收同一谱系、方向已定且有限的拟时序。
 - id: branch-5-cellchat
   step: 4
   title: 分支 5：细胞通讯配受体互作网络（CellChat）
@@ -185,7 +193,11 @@ steps:
   templates:
   - templates/cellchat-zero-collision-circle
   - templates/cellchat-circos-multi
+  - methods/cell-cell-communication
   next_steps: []
+  preconditions:
+  - 本复刻采用 CellChat v2 全库和原生 S4，或 CellPhoneDB v5 官方置换分支。配体受体表达均值和比例由表达数据计算。
+  - 合并来源前核对 accession、orig.ident 和 16-mer 三键，保存同队列内控一致性。
 - id: branch-6-bulk-projection
   step: 5
   title: 分支 6：向 Bulk 临床队列投射验证与建模
@@ -224,6 +236,8 @@ steps:
   next_steps: []
   preconditions:
   - 单供体（n=1）空转切片严禁做患者级统计推断；空间反卷积须使用同组织来源的单细胞参考图谱并核查 H&E 配准质量
+  - 使用稀疏 rctd-spatial-deconv 后再调用 spatial-patient-coloc-niche。正式患者级共定位只接收独立患者映射已确证的队列，未映射切片仅作描述。
+  - MOESM7[ST] 等公开汇总只匹配同细胞群和相同统计定义。
 ---
 # 单细胞转录组步进决策树（Playbook）
 

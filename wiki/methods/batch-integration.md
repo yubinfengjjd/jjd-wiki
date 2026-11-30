@@ -36,6 +36,18 @@ implementations:
   - harmony
   - stats
   verification: verification/harmony-seurat.json
+- id: fastmnn-batchelor
+  title: 原生 fastMNN 单线程批次整合
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-cai-brca-stromal
+  entrypoint: code/fastmnn_batchelor.R:run_fastmnn_batchelor
+  dependencies:
+  - batchelor
+  - BiocParallel
+  - SingleCellExperiment
+  verification: verification/fastmnn-batchelor.json
 keywords:
 - batch
 - integration
@@ -119,7 +131,7 @@ data_domains:
 - 输出接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]（ready） · [[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]（ready） · [[methods/differential-expression|差异表达分析]]（ready） · [[methods/gene-set-scoring|基因集与通路签名打分]]（ready） · [[methods/rna-velocity|RNA 速度与细胞速率向量场分析]]（ready） · [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]（ready） · [[methods/trajectory-inference|拟时序与轨迹推断]]（ready）
-- 代码模板：[methods/batch-integration/code/harmony_seurat.R](/files/wiki/methods/batch-integration/code/harmony_seurat.R)
+- 代码模板：[methods/batch-integration/code/fastmnn_batchelor.R](/files/wiki/methods/batch-integration/code/fastmnn_batchelor.R) · [methods/batch-integration/code/harmony_seurat.R](/files/wiki/methods/batch-integration/code/harmony_seurat.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：在整合空间重新计算 UMAP 嵌入与无监督聚类**（触发条件：批次对齐后需在整合降维空间构建邻居图、生成 UMAP 坐标与聚类簇时；中间表：scrna-annotated-cells；分析模版：methods/dimensionality-reduction、methods/cell-clustering；可视化模版：templates/scrna-celltype-umap）
   - **方向 2：细胞类型注释（Marker / SingleR / 参考映射）**（触发条件：已有整合聚类结果，准备结合先验 Marker 或参考图谱赋予细胞类型身份时；中间表：scrna-annotated-cells；分析模版：methods/cell-type-annotation、methods/reference-mapping；可视化模版：templates/seurat-faceted-multibox-dotplot、templates/scrna-feature-umap-grid）
@@ -207,3 +219,8 @@ Harmony 与 bulk 批次处理的来源候选；bulk/单细胞输入不同，不�
 
 <!-- user:start -->
 <!-- user:end -->
+
+
+## 乳腺癌基质复刻方法与复用边界
+
+fastMNN 接收同基因空间的已归一化表达与批次标签，使用单线程返回校正嵌入。先确认批次与生物组别可辨，避免消除真实组间信号。

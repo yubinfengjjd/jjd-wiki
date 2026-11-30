@@ -58,6 +58,7 @@ steps:
   - scbulk-step-3-converge
   preconditions:
   - 提取用于 Bulk 投射的单细胞亚群特征基因时，须剔除核糖体、线粒体及通用细胞周期基因，避免非特异背景污染亚群丰度代理
+  - 从 GAM 曲线筛 Bulk 签名时预先确定方向、最小效应和常见背景基因过滤规则。
 - id: scbulk-step-3-converge
   step: 3
   title: 单细胞核心基因与 Bulk 差异/模块基因取交集
@@ -77,7 +78,7 @@ steps:
   step: 4
   title: Bulk 队列亚群丰度投射与临床建模
   method_id: regression-resampling-evaluation
-  when: 用 ssGSEA 评估单细胞亚群特征在 Bulk 的浸润丰度，或训练多队列预后/诊断模型时
+  when: 用 ssGSEA 评估单细胞亚群特征在 Bulk 的浸润丰度，或训练多队列预后/诊断模型时；另可用整数 counts 与带标签的参考独立运行 BayesPrism，输出连续细胞丰度。
   inputs:
   - candidate-biomarker-list
   outputs:
@@ -92,10 +93,12 @@ steps:
   - scbulk-step-5-validate
   preconditions:
   - 基于交集基因构建临床预测模型必须执行折内防泄漏嵌套交叉验证（预处理/筛特征/调参全在训练折内），外部队列仅作最终锁定评估
+  - BayesPrism 丰度选支独立于候选标志物到 SHAP 的预测支路。以严格原发样本整数或重建整数计数及已注释单细胞参考为输入，显式传 input_scale=raw_counts，输出连续 theta。
+  - 预指定目标与反卷积基因重叠时剔除重跑，冻结逐样本分组供图和检验共同使用。
 - id: scbulk-step-5-validate
   step: 5
   title: 外部临床队列生存验证与微环境关联
-  when: 在独立验证集展示投射亚群/风险模型的 KM 分层、Time-ROC 及与免疫细胞相关性时
+  when: 在独立验证集展示投射亚群/风险模型的 KM 分层、Time-ROC 及与免疫细胞相关性时；只有单队列时，用连续丰度评估多因素 Cox 关联。
   inputs:
   - model-prediction-shap
   outputs:
@@ -105,7 +108,10 @@ steps:
   - templates/km-paired-topbox-survminer
   - templates/aligned-table-arrow-forest
   - templates/ml-single-roc-bootstrap-ci
+  - methods/survival-prognosis-analysis
   next_steps: []
+  preconditions:
+  - 单队列丰度关联进入 clinical-prediction-survival 的 cox-feature-selection 节点。仅在独立随访队列可用且发现集参数锁定时进入外部预测验证。
 ---
 # 单细胞 × Bulk 多组学联合决策树（Playbook）
 

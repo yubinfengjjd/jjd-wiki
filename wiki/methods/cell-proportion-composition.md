@@ -73,6 +73,18 @@ implementations:
   - pandas
   - scipy
   verification: verification/compartment-prop-stats.json
+- id: paired-patient-clustered-prop-perm
+  title: 患者聚簇置换及配对比例检验
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-cai-brca-stromal
+  entrypoint: code/paired_patient_clustered_prop_perm.R:run_paired_patient_clustered_prop_perm
+  dependencies:
+  - data.table
+  - stats
+  - utils
+  verification: verification/paired-patient-clustered-prop-perm.json
 keywords:
 - cell proportion
 - composition
@@ -141,7 +153,7 @@ next_steps:
 - 输出接口：[[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/cell-proportion-composition/code/compartment_prop_stats.py](/files/wiki/methods/cell-proportion-composition/code/compartment_prop_stats.py) · [methods/cell-proportion-composition/code/roe_tissue_enrichment.R](/files/wiki/methods/cell-proportion-composition/code/roe_tissue_enrichment.R)
+- 代码模板：[methods/cell-proportion-composition/code/compartment_prop_stats.py](/files/wiki/methods/cell-proportion-composition/code/compartment_prop_stats.py) · [methods/cell-proportion-composition/code/paired_patient_clustered_prop_perm.R](/files/wiki/methods/cell-proportion-composition/code/paired_patient_clustered_prop_perm.R) · [methods/cell-proportion-composition/code/roe_tissue_enrichment.R](/files/wiki/methods/cell-proportion-composition/code/roe_tissue_enrichment.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：异常富集亚群的差异表达与功能打分深挖**（触发条件：通过 Ro/e 或样本级比例检验锁定疾病组显著扩张/耗竭的细胞亚群后，解析其转录组程序改变时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-scoring；可视化模版：templates/libra-deltapct-volcano、templates/borderless-violin-pointrange、templates/roe-centered-colorbar-heatmap）
   - **方向 2：组成变化亚群的微环境配受体通讯分析**（触发条件：探索比例升高或降低的关键细胞亚群与其他微环境细胞之间的信号交互重塑时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication；可视化模版：templates/cellchat-circos-multi）
@@ -202,3 +214,8 @@ next_steps:
 
 <!-- user:start -->
 <!-- user:end -->
+
+
+## 乳腺癌基质复刻方法与复用边界
+
+患者×组织为占比分母，同一组合未观察到的亚群补零。同人组织配对使用配对 Wilcoxon，并提供患者聚簇置换结果与 BH 校正。

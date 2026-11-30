@@ -9,6 +9,7 @@ inputs:
 - scrna-annotated-cells
 outputs:
 - pseudotime-trajectory-table
+- rna-velocity-embedding-table
 source:
   kind: repo
   url: https://github.com/zhanghao-njmu/scp
@@ -96,8 +97,8 @@ data_domains:
 - 标签：单细胞分析
 - 分析用途：轨迹与动态分析
 - 输入接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
-- 输出接口：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/diffusionmap-loess-bifurcation-trajectory|DiffusionMap 单双联拟时序与分岔平滑轨迹图]]（draft） · [[templates/gam-pseudotime-gene-curves|GAM 拟时序多基因平滑预测曲线分面图]]（draft） · [[templates/monocle2-ddrtree-pseudotime-ridges|DDRTree 拟时序分支轨迹与亚群密度山脊组合图]]（ready） · [[templates/monocle3-umap-pseudotime|Monocle3 UMAP 连续 PiYG 拟时序映射图]]（draft）
+- 输出接口：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]] · [[interfaces/rna-velocity-embedding-table|细胞潜空间坐标与RNA速率向量表]]
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/diffusionmap-loess-bifurcation-trajectory|DiffusionMap 单双联拟时序与分岔平滑轨迹图]]（draft） · [[templates/gam-pseudotime-gene-curves|GAM 拟时序多基因平滑预测曲线分面图]]（draft） · [[templates/monocle2-ddrtree-pseudotime-ridges|DDRTree 拟时序分支轨迹与亚群密度山脊组合图]]（ready） · [[templates/monocle3-umap-pseudotime|Monocle3 UMAP 连续 PiYG 拟时序映射图]]（draft） · [[templates/sctour-velocity-stream-scatter|RNA速率网格流场与潜空间拟时序散点图]]（draft）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]（ready）
 - 代码模板：[methods/rna-velocity/code/sctour_velocity_field.py](/files/wiki/methods/rna-velocity/code/sctour_velocity_field.py) · [methods/rna-velocity/code/vector_umap_flow.R](/files/wiki/methods/rna-velocity/code/vector_umap_flow.R)
 - 下一步分析导航（Step N → Step N+1）：
@@ -176,3 +177,8 @@ Seurat 对象的 `spliced`/`unspliced` assay/layers，或 AnnData；需显式 `a
 
 <!-- user:start -->
 <!-- user:end -->
+
+
+## 乳腺癌基质复刻方法与复用边界
+
+已有 scTour 实现的速度向量与坐标按相同细胞 ID、同一嵌入空间对齐，导出 `cell_id, dim1, dim2, vx, vy, pseudotime`。只有实际投影到相同坐标空间后才能给绘图模板使用。

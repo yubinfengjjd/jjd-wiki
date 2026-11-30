@@ -60,6 +60,17 @@ implementations:
   dependencies:
   - meta
   verification: verification/meta-prognosis-forest.json
+- id: coxph-final-zph-rmst-tt-gate
+  title: 终模 PH 门禁与 RMST 时变效应
+  impl_tier: variant
+  language: R
+  modality: Bulk RNA-seq
+  source_paper: 2026-cai-brca-stromal
+  entrypoint: code/coxph_final_zph_rmst_tt_gate.R:run_coxph_final_zph_rmst_tt_gate
+  dependencies:
+  - survival
+  - stats
+  verification: verification/coxph-final-zph-rmst-tt-gate.json
 keywords:
 - Kaplan-Meier
 - Cox regression
@@ -127,7 +138,7 @@ next_steps:
 - 输出接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]] · [[interfaces/candidate-biomarker-list|多算法筛选候选特征基因表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]（ready） · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R](/files/wiki/methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R) · [methods/survival-prognosis-analysis/code/meta_prognosis_forest.R](/files/wiki/methods/survival-prognosis-analysis/code/meta_prognosis_forest.R)
+- 代码模板：[methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R](/files/wiki/methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R) · [methods/survival-prognosis-analysis/code/coxph_final_zph_rmst_tt_gate.R](/files/wiki/methods/survival-prognosis-analysis/code/coxph_final_zph_rmst_tt_gate.R) · [methods/survival-prognosis-analysis/code/meta_prognosis_forest.R](/files/wiki/methods/survival-prognosis-analysis/code/meta_prognosis_forest.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：预后模型重采样评估与 SHAP 可解释性归因**（触发条件：已构建连续风险评分或机器学习预后模型，需评估交叉验证稳定性及核心特征 SHAP 贡献时；中间表：model-prediction-shap；分析模版：methods/regression-resampling-evaluation、methods/shap-explanation；可视化模版：templates/shap-beeswarm、templates/shap-importance-bar、templates/resampling-metric-box、templates/roe-centered-colorbar-heatmap）
   - **方向 2：高低风险组间差异表达与生物学通路机制解析**（触发条件：按预后风险评分划分高低风险组后，解析两组间的差异驱动基因与富集信号通路时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment；可视化模版：templates/libra-deltapct-volcano）
@@ -188,3 +199,8 @@ next_steps:
 
 <!-- user:start -->
 <!-- user:end -->
+
+
+## 乳腺癌基质复刻方法与复用边界
+
+连续丰度先转 Z-score，以实际终模计算 n、events、df 与 EPV。再检验目标项比例风险，违背时恒定 HR 留空。`rmst_5yr_diff_days → rmst_diff_5yr` 是未校正中位分组差，`tt_time_slope_loghr → tt_slope` 是协变量校正的时变 log-HR 斜率，分别解释。

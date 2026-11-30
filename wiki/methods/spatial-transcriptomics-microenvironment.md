@@ -12,6 +12,7 @@ inputs:
 - scrna-annotated-cells
 outputs:
 - cell-proportion-stats
+- spatial-spot-feature-table
 render_bridges: []
 source:
   kind: written
@@ -153,6 +154,17 @@ implementations:
   - Matrix
   - stats
   verification: verification/spagene-spatial-lr.json
+- id: spatial-patient-coloc-niche
+  title: 患者级空间共定位与双高生态位
+  impl_tier: variant
+  language: R
+  modality: Visium
+  source_paper: 2026-cai-brca-stromal
+  entrypoint: code/spatial_patient_coloc_niche.R:run_spatial_patient_coloc_niche
+  dependencies:
+  - data.table
+  - stats
+  verification: verification/spatial-patient-coloc-niche.json
 keywords:
 - spatial transcriptomics
 - Visium
@@ -207,10 +219,10 @@ next_steps:
 - 标签：single-cell、transcriptomics
 - 分析用途：细胞通讯与微环境、注释与参考映射
 - 输入接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
-- 输出接口：[[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：暂无
+- 输出接口：[[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]] · [[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]]
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/visium-he-aspectfit-spatial-panel|H&E 病理等比留白与空转共高点/解卷积联展面板]]（draft） · [[templates/visium-multichannel-coexpr-slimbar-grid|多切片多通道空转共表达等框网格与纤细纵色条图]]（draft） · [[templates/visium-multislice-uniform-square-grid|白底多切片等大正方框空转特征与解卷积网格图]]（draft）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py) · [methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R) · [methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R) · [methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R) · [methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py) · [methods/spatial-transcriptomics-microenvironment/code/spagene_spatial_lr.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spagene_spatial_lr.R) · [methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py) · [methods/spatial-transcriptomics-microenvironment/code/spottedpy_gi_hotspot.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spottedpy_gi_hotspot.py) · [methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R)
+- 代码模板：[methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py) · [methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R) · [methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R) · [methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R) · [methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py) · [methods/spatial-transcriptomics-microenvironment/code/spagene_spatial_lr.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spagene_spatial_lr.R) · [methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_patient_coloc_niche.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_patient_coloc_niche.R) · [methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py) · [methods/spatial-transcriptomics-microenvironment/code/spottedpy_gi_hotspot.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spottedpy_gi_hotspot.py) · [methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：空间邻域细胞通讯与信号互作轴解析**（触发条件：在识别空间生态位与主要细胞/微环境共定位区域后，推断邻近细胞群体的配受体互作时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication；可视化模版：templates/cellchat-circos-multi、templates/spatial-black-canvas-hotspot）
   - **方向 2：对比不同空间域或组织区域的细胞亚群组成偏好**（触发条件：量化肿瘤核心区、浸润前沿与正常边界区的细胞比例差异时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition；可视化模版：templates/cell-prop-flow-bar）
@@ -277,3 +289,8 @@ next_steps:
 
 <!-- user:start -->
 <!-- user:end -->
+
+
+## 乳腺癌基质复刻方法与复用边界
+
+第一层 RCTD 保留稀疏计数，用 `barcode` 与原切片坐标对齐后按亚群转 `feature/value` 长表，并显式保留 `slice_id`。第二层用确证患者的聚合丰度估计 Spearman 相关，逐切片输出双高生态位及四基因 z-score；未映射切片仅描述。

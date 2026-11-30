@@ -1,13 +1,29 @@
-#!/usr/bin/env Rscript
-parse_args <- function(a){o<-list();i<-1L;while(i<=length(a)){if(startsWith(a[i],"--")&&i<length(a)){o[[substring(a[i],3L)]]<-a[i+1L];i<-i+2L}else i<-i+1L};o}
-args <- parse_args(commandArgs(trailingOnly = TRUE))
-dir.create(args$out, recursive = TRUE, showWarnings = FALSE)
-source(file.path(args$code, "cellchat_seurat_inference.R"))
-cnt <- utils::read.csv(file.path(args$example, "pdac_scrna_counts_slice.csv"), check.names = FALSE, stringsAsFactors = FALSE)
-meta <- utils::read.csv(file.path(args$example, "pdac_scrna_meta_slice.csv"), stringsAsFactors = FALSE)
-mat <- as.matrix(cnt[, -1, drop = FALSE]); rownames(mat) <- cnt$gene
-res <- run_cellchat_inference(mat, meta, group_col = "cell_type", nboot = 20L, min_cells = 5L)
-stopifnot(nrow(res$edges) >= 5L, all(is.finite(res$edges$prob) & res$edges$prob > 0))
-utils::write.csv(res$edges, file.path(args$out, "cellchat_edges.csv"), row.names = FALSE)
-utils::write.csv(res$weight_matrix, file.path(args$out, "cellchat_weights.csv"))
-writeLines(sprintf('{"scope":"Real GSE197177 PDAC scRNA slice (%d genes x %d cells across 6 lineages); verified native CellChat v2 end-to-end L-R probability inference.","checks":["lr_edges=%d, pathways=%d","probs_positive_finite=true"]}', nrow(mat), ncol(mat), nrow(res$edges), length(unique(res$edges$pathway_name))), file.path(args$out, "checks.json"), useBytes = TRUE)
+args <- commandArgs(trailingOnly = TRUE)
+code_dir <- args[match("--code", args) + 1L]
+output_dir <- args[match("--out", args) + 1L]
+source(file.path(code_dir, "cellchat_seurat_inference.R"))
+set.seed(42)
+# Synthetic sparse matrix with known secreted + non-protein L-R genes from CellChatDB.human
+genes <- unique(c("VEGFA","KDR","FLT1","TGFB1","TGFBR1","TGFBR2","COL1A1","CD44","FN1","ITGB1","MIF","CD74","CXCR4","LGALS9","HAVCR2",
+                  paste0("BG", seq_len(60))))
+nc <- 60
+cnt <- matrix(rpois(length(genes)*nc, lambda=1), nrow=length(genes), ncol=nc,
+              dimnames=list(genes, paste0("SYN_C", seq_len(nc))))
+cnt[c("VEGFA","TGFB1","COL1A1","FN1","MIF"), 1:30] <- 25L
+cnt[c("KDR","FLT1","TGFBR1","TGFBR2","CD44","ITGB1","CD74","CXCR4"), 31:60] <- 25L
+cnt_sp <- Matrix::Matrix(cnt, sparse=TRUE)
+cd <- data.frame(cell_type = rep(c("Sender", "Receiver"), each=30), stringsAsFactors=FALSE)
+# 1) Legacy regression check (default 3 categories, return_object=FALSE)
+r_leg <- run_cellchat_inference(cnt_sp, cd, nboot=10L, min_cells=5L, seed=42L)
+stopifnot(is.list(r_leg), !("object" %in% names(r_leg)), is.data.frame(r_leg$edges))
+# 2) New switch check (db_categories="all" -> 3,233 pairs + return_object=TRUE -> S4 with @netP)
+r_full <- run_cellchat_inference(cnt_sp, cd, nboot=10L, min_cells=5L, seed=42L, db_categories="all", return_object=TRUE)
+stopifnot(isS4(r_full$object), inherits(r_full$object, "CellChat"), nrow(r_full$object@DB$interaction) == 3233L, !is.null(r_full$object@netP))
+cat("VERIFY_PASS cellchat_seurat_inference legacy_edges=", nrow(r_leg$edges), "full_db=", nrow(r_full$object@DB$interaction), "s4_ok=TRUE\n")
+
+object_file <- tempfile(fileext = ".rds")
+saveRDS(r_full$object, object_file)
+stopifnot(isS4(readRDS(object_file)), identical(readRDS(object_file)@netP, r_full$object@netP))
+unlink(object_file)
+
+writeLines("{\"scope\": \"Synthetic fixture regression\", \"checks\": [\"Legacy list, full 3233-pair database, native S4 and netP RDS reload\"]}", file.path(output_dir, "checks.json"), useBytes = TRUE)

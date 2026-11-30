@@ -80,6 +80,19 @@ implementations:
   - igraph
   - Matrix
   verification: verification/monocle2-ddrtree-trajectory.json
+- id: monocle3-principal-graph
+  title: Monocle3 主图学习与显式定根
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-cai-brca-stromal
+  entrypoint: code/monocle3_principal_graph.R:run_monocle3_principal_graph
+  dependencies:
+  - monocle3
+  - Matrix
+  - SingleCellExperiment
+  - igraph
+  verification: verification/monocle3-principal-graph.json
 keywords:
 - Slingshot
 - pseudotime
@@ -184,7 +197,7 @@ data_domains:
 - 输出接口：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/diffusionmap-loess-bifurcation-trajectory|DiffusionMap 单双联拟时序与分岔平滑轨迹图]]（draft） · [[templates/gam-pseudotime-gene-curves|GAM 拟时序多基因平滑预测曲线分面图]]（draft） · [[templates/monocle2-ddrtree-pseudotime-ridges|DDRTree 拟时序分支轨迹与亚群密度山脊组合图]]（ready） · [[templates/monocle3-umap-pseudotime|Monocle3 UMAP 连续 PiYG 拟时序映射图]]（draft）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]（ready）
-- 代码模板：[methods/trajectory-inference/code/cytotrace2_potency.R](/files/wiki/methods/trajectory-inference/code/cytotrace2_potency.R) · [methods/trajectory-inference/code/destiny_diffusionmap.R](/files/wiki/methods/trajectory-inference/code/destiny_diffusionmap.R) · [methods/trajectory-inference/code/monocle2_ddrtree_trajectory.R](/files/wiki/methods/trajectory-inference/code/monocle2_ddrtree_trajectory.R) · [methods/trajectory-inference/code/sctour_vae_ode.py](/files/wiki/methods/trajectory-inference/code/sctour_vae_ode.py)
+- 代码模板：[methods/trajectory-inference/code/cytotrace2_potency.R](/files/wiki/methods/trajectory-inference/code/cytotrace2_potency.R) · [methods/trajectory-inference/code/destiny_diffusionmap.R](/files/wiki/methods/trajectory-inference/code/destiny_diffusionmap.R) · [methods/trajectory-inference/code/monocle2_ddrtree_trajectory.R](/files/wiki/methods/trajectory-inference/code/monocle2_ddrtree_trajectory.R) · [methods/trajectory-inference/code/monocle3_principal_graph.R](/files/wiki/methods/trajectory-inference/code/monocle3_principal_graph.R) · [methods/trajectory-inference/code/sctour_vae_ode.py](/files/wiki/methods/trajectory-inference/code/sctour_vae_ode.py)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：拟时序动态特征基因识别与热图**（触发条件：沿推断 pseudotime 拟合 GAM 平滑曲线，筛选分支分化关键动态表达基因时；中间表：pseudotime-trajectory-table；分析模版：methods/dynamic-feature-analysis；可视化模版：templates/dual-scale-pathway-comp-heatmap、templates/scrna-feature-umap-grid、templates/monocle2-ddrtree-pseudotime-ridges）
   - **方向 2：RNA 速率方向性交叉验证**（触发条件：拥有 spliced/unspliced 计数层，需要独立检验拟时序起止方向合理性时；中间表：pseudotime-trajectory-table；分析模版：methods/rna-velocity；可视化模版：templates/scrna-celltype-umap）
@@ -277,3 +290,8 @@ SCP RunMonocle2 与原生 monocle 的新来源配置；不是已验证 Slingshot
 <!-- user:end -->
 
 \n
+
+
+## 乳腺癌基质复刻方法与复用边界
+
+Monocle3 从带细胞 ID 的表达矩阵、UMAP 和可解释的起始群学习主图，保留原生 CDS。用来源谱系提供 `branch_state`，测得 `umap_1/2` 映射 `dim1/2`。

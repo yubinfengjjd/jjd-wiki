@@ -49,6 +49,7 @@ implementations:
   entrypoint: code/aucell_scrna_scoring.R:run_aucell_scrna_scoring
   dependencies:
   - AUCell
+  - Matrix
   verification: verification/aucell-scrna-scoring.json
 - id: dorothea-viper-tf
   title: 原生 DoRothEA + VIPER 单细胞转录因子活性推断
@@ -297,3 +298,8 @@ UC/哮喘五算法分数求和、PTMD/MBDs/114 签名与 irGSEA.score 的来源�
 
 <!-- user:start -->
 <!-- user:end -->
+
+
+## 乳腺癌基质复刻方法与复用边界
+
+同一 AUCell 估计器支持稀疏表达与 KEGG 代谢 GMT。原第三位置参数仍为 `auc_max_rank_frac`，新增 `gmt_path` 可命名传入。
