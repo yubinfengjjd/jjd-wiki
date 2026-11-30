@@ -31,11 +31,15 @@ favorite: false
 ![[templates/stacked-cox-phhatch-roe-heatmap/preview.png]]
 
 <!-- facts:start -->
-- 来源：[[methods/cell-proportion-composition|细胞亚群比例、组织富集偏好（Ro/e）与临床生存关联]]
+- 来源：[[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]
 - 语言：r
 - 标签：single-cell、survival、transcriptomics
 - 图型：[[chart-types/heatmap]]
 - 输入接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]] · [[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
+
+- 方法配图关系（语义审查）：
+  - 暂无已记录关系；接口或标签相同不代表语义已核实。
 <!-- facts:end -->
 
 ## 适用

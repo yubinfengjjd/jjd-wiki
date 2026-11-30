@@ -32,8 +32,8 @@ columns:
     description: 切片级临床/富集分组标签（如 High_ABCA8 / Low_ABCA8），可选
     required: false
   is_joint_high:
-    type: bool
-    description: Spot 级双高共定位交集布尔标记（如单切片 Top-25% 交集），可选
+    type: str
+    description: Spot 级双高共定位交集标记（"true"/"false"，如单切片 Top-25% 交集），可选
     required: false
   he_image_path:
     type: str
@@ -56,7 +56,7 @@ columns:
 | feature | str | 必需 | 基因名、特征签名名或解卷积细胞类型名（如 RCTD 权重列） |
 | value | float | 必需 | Spot 级连续表达值、签名均值或 RCTD 细胞占比权重 |
 | group | str | 可选 | 切片级临床/富集分组标签（如 High_ABCA8 / Low_ABCA8），可选 |
-| is_joint_high | bool | 可选 | Spot 级双高共定位交集布尔标记（如单切片 Top-25% 交集），可选 |
+| is_joint_high | str | 可选 | Spot 级双高共定位交集标记（"true"/"false"，如单切片 Top-25% 交集），可选 |
 | he_image_path | str | 可选 | 切片级 H&E 组织病理图像相对路径（与 Spot 级数值严格分离），可选 |
 | he_pixel_aspect | float | 可选 | 切片级 H&E 图像真实像素宽高比 ncol/nrow（用于零拉伸等比居中验证），可选 |
 

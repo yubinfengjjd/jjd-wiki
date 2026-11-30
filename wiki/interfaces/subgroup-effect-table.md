@@ -32,8 +32,8 @@ columns:
     description: Cox 模型 Schoenfeld 比例风险假设检验 P 值，可选
     required: false
   ph_violated:
-    type: bool
-    description: 是否违背比例风险假设（true 时允许恒定 estimate/lower/upper 留空，以灰斜线影格标示），可选
+    type: str
+    description: 是否违背比例风险假设（"true"/"false"，true 时允许恒定 estimate/lower/upper 留空，以灰斜线影格标示），可选
     required: false
   rmst_diff_5yr:
     type: float
@@ -65,7 +65,7 @@ columns:
 | percent | float | 可选 | 该行样本占比（0–100），可选；给出时用于方块大小 |
 | p | str | 可选 | P 值文本（如交互作用 P），可选，原样显示 |
 | ph_p | float | 可选 | Cox 模型 Schoenfeld 比例风险假设检验 P 值，可选 |
-| ph_violated | bool | 可选 | 是否违背比例风险假设（true 时允许恒定 estimate/lower/upper 留空，以灰斜线影格标示），可选 |
+| ph_violated | str | 可选 | 是否违背比例风险假设（"true"/"false"，true 时允许恒定 estimate/lower/upper 留空，以灰斜线影格标示），可选 |
 | rmst_diff_5yr | float | 可选 | PH 违背时的 5 年限制平均生存时间差（RMST difference），可选 |
 | tt_slope | float | 可选 | PH 违背时的时变系数 tt() 斜率，可选 |
 | model_n | int | 可选 | 多因素生存模型实际纳入样本数，可选 |

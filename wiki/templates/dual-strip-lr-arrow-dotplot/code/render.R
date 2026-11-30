@@ -37,8 +37,10 @@ stopifnot(file.exists(dot_csv), file.exists(pair_csv))
 
 dots <- as.data.frame(readr::read_csv(dot_csv, show_col_types = FALSE))
 pairs <- as.data.frame(readr::read_csv(pair_csv, show_col_types = FALSE))
-stopifnot(all(c("group", "feature", "avg_expr", "pct_expr") %in% colnames(dots)))
+stopifnot(all(c("group", "feature", "avg_expression", "pct_expressed") %in% colnames(dots)))
 stopifnot(all(c("ligand", "receptor") %in% colnames(pairs)))
+dots$avg_expr <- as.numeric(dots$avg_expression)
+dots$pct_expr <- as.numeric(dots$pct_expressed)
 
 grps <- unique(as.character(dots$group))
 stopifnot(length(grps) >= 2L)

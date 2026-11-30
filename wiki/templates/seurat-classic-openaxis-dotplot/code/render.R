@@ -34,11 +34,11 @@ if (!is.null(style_file) && file.exists(style_file)) {
 csv_path <- file.path(data_dir, "render-dotplot-long.csv")
 stopifnot(file.exists(csv_path))
 df <- as.data.frame(readr::read_csv(csv_path, show_col_types = FALSE))
-stopifnot(all(c("group", "feature", "avg_expr", "pct_expr") %in% colnames(df)))
+stopifnot(all(c("group", "feature", "avg_expression", "pct_expressed") %in% colnames(df)))
 df$group <- factor(as.character(df$group), levels = rev(unique(as.character(df$group))))
 df$feature <- factor(as.character(df$feature), levels = unique(as.character(df$feature)))
-df$avg_expr <- as.numeric(df$avg_expr)
-df$pct_expr <- as.numeric(df$pct_expr)
+df$avg_expr <- as.numeric(df$avg_expression)
+df$pct_expr <- as.numeric(df$pct_expressed)
 
 if (isTRUE(style$scale_z)) {
   df <- df %>% dplyr::group_by(feature) %>% dplyr::mutate(val_plot = as.numeric(scale(avg_expr))) %>% dplyr::ungroup()

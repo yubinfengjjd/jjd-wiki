@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-30T11:24:40.435577+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:28:59.590854+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/multichannel-score-blend-embedding/spec.json": "8e9ee436a4cad55137aad0c0b96874aa16a3592e1de613637eb3495b4126d330",
+    "templates/multichannel-score-blend-embedding/code/render.R": "102bd960033b4cfdbbc0d56d2e0112cee20ee4a26a8476e48fc43a8c59fdc30f",
+    "interfaces/render-umap-feature-long#columns": "76407c805469fb3fa852267a40fc9d289bc599ceaf33d23655f7e10ba65aeb8c",
+    "templates/multichannel-score-blend-embedding/example/render-umap-feature-long.csv": "6b2bb33860cc06fed7d24218ce955d6e616d0d246bdd1e93e5a755a8fbee4517"
+  },
+  "outputs": {
+    "png": "0b26eb80c4befd63bb087a0199810f4d352020101262bef9f344d1dcfef8ef3d",
+    "pdf": "0424f0b8c5323a03acb112d98b41aa8be062bf8668d269c4bff0d810ff91a3c8",
+    "svg": "f493c3a57d91a5e2fad60177f54998ea84822f20291e82c7b0d06ad46f3e907d"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

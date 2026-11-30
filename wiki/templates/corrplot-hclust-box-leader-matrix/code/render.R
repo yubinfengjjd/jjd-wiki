@@ -56,13 +56,22 @@ lbl_cex <- max(0.45, min(0.76, 0.80 - max(0, n - 18) * 0.011 - max(0, max_ch - 1
 
 draw_fn <- function() {
   old_par <- par(no.readonly = TRUE); on.exit(par(old_par), add = TRUE)
-  par(mar = c(1.0, 2.2, 1.0, max(7.5, min(14.5, 4.2 + max_ch * 0.34))), xpd = NA)
+  par(mar = c(1.0, 4.2, 1.0, max(7.5, min(14.5, 4.2 + max_ch * 0.34))), xpd = NA)
   res <- corrplot::corrplot(
     mat, method = "color", type = "full", order = "hclust", hclust.method = "ward.D2",
     addrect = addrect_k, rect.col = "#111111", rect.lwd = 1.6,
-    col = pal_cor, tl.pos = "n", cl.pos = "l", cl.ratio = 0.10, cl.cex = 0.72,
+    col = pal_cor, tl.pos = "n", cl.pos = "n",
     mar = c(0, 0, 0, 0)
   )
+  # Crisp left vertical colorbar [-1, 1] (immune to corrplot 0.95 cl.pos="l" bug)
+  cb_x0 <- -max(1.35, n * 0.085); cb_x1 <- -max(0.55, n * 0.035)
+  yb <- seq(0.5, n + 0.5, length.out = length(pal_cor) + 1)
+  for (ci in seq_along(pal_cor)) rect(cb_x0, yb[ci], cb_x1, yb[ci + 1], col = pal_cor[ci], border = NA)
+  rect(cb_x0, 0.5, cb_x1, n + 0.5, border = "#333333", lwd = 0.7)
+  tks <- seq(-1, 1, by = 0.5)
+  tys <- 0.5 + (tks + 1) / 2 * n
+  segments(cb_x0 - 0.12, tys, cb_x0, tys, col = "#111111", lwd = 0.6)
+  text(cb_x0 - 0.22, tys, labels = gsub("-", "\u2212", sprintf("%.1f", tks), fixed = TRUE), adj = c(1, 0.5), cex = 0.68, col = "#111111")
   ord_nms <- rownames(res$corr)
   ys <- rev(seq_len(n))
   x_right <- n + 0.5

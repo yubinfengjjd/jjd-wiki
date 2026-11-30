@@ -8,8 +8,21 @@
       "required": true
     },
     "lr_pairs": {
+      "filename": "lr_pairs.csv",
       "description": "独立配体-受体定向配对清单（ligand, receptor）",
-      "required": true
+      "required": true,
+      "columns": {
+        "ligand": {
+          "type": "str",
+          "required": true,
+          "description": "配体基因名"
+        },
+        "receptor": {
+          "type": "str",
+          "required": true,
+          "description": "受体基因名"
+        }
+      }
     }
   },
   "style": {

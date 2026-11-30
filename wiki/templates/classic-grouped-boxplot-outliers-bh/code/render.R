@@ -34,8 +34,8 @@ if (!is.null(style_file) && file.exists(style_file)) {
 csv_path <- file.path(data_dir, "render-grouped-values.csv")
 stopifnot(file.exists(csv_path))
 df <- as.data.frame(readr::read_csv(csv_path, show_col_types = FALSE))
-stopifnot(all(c("group", "value") %in% colnames(df)))
-df$feature <- if ("feature" %in% colnames(df)) as.character(df$feature) else if ("panel" %in% colnames(df)) as.character(df$panel) else "Feature"
+stopifnot(all(c("celltype", "group", "value") %in% colnames(df)))
+df$feature <- if ("feature" %in% colnames(df)) as.character(df$feature) else as.character(df$celltype)
 df$group <- as.character(df$group)
 df$value <- as.numeric(df$value)
 df <- df[is.finite(df$value), , drop = FALSE]
@@ -49,8 +49,10 @@ df$group   <- factor(df$group, levels = grp_ord)
 stats_csv <- file.path(data_dir, "bh_stats.csv")
 if (file.exists(stats_csv)) {
   st <- as.data.frame(readr::read_csv(stats_csv, show_col_types = FALSE))
-  stopifnot(all(c("feature", "q_value") %in% colnames(st)))
-  stopifnot(setequal(as.character(st$feature), feat_ord))
+  fcol <- if ("feature" %in% colnames(st)) "feature" else "celltype"
+  stopifnot(fcol %in% colnames(st), "q_value" %in% colnames(st))
+  st$feature <- as.character(st[[fcol]])
+  stopifnot(setequal(st$feature, feat_ord))
   if (all(c("group1", "group2") %in% colnames(st))) {
     stopifnot(all(as.character(st$group1) %in% grp_ord), all(as.character(st$group2) %in% grp_ord))
   }
