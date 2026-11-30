@@ -1,1 +1,23 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-11-30T11:25:20.692391+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:29:12.137996+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/stacked-cox-phhatch-roe-heatmap/spec.json": "45aa5651f3976e8e6fafb2c4451caf4d7d9644ea5545b1c5b0cce1a5e1a6626e",
+    "templates/stacked-cox-phhatch-roe-heatmap/code/render.R": "1c6a5cbbb5cb5edf5a6fdc732bcba3c1d0674c15feeeff8f9584dfe3d9d0f793",
+    "interfaces/subgroup-effect-table#columns": "50f7489b37e40c7d7453d76adc7375850027d59493526f87f5451eae8e1668de",
+    "interfaces/cell-proportion-stats#columns": "6dd806fb3efd3b673523e48fe7e39be5b3d5024eb238532ada80f436d389c235",
+    "templates/stacked-cox-phhatch-roe-heatmap/example/cell-proportion-stats.csv": "2818dc7ab301bbf53cdde0dc587382691c735f1e4935ab7c9d44d5e4f47302e3",
+    "templates/stacked-cox-phhatch-roe-heatmap/example/subgroup-effect-table.csv": "4dc488199ad21c1beb875fb0858942c6be5b8bdf7dbf0737be65ec40e2ad53bf"
+  },
+  "outputs": {
+    "png": "894a1398d3ca3743b22e264f4b160fa3b8bf87c0d943bf9d17b6670689dc088d",
+    "pdf": "2776a2011f7a2b812d0aac816f0496f6b29839bc2779017075cb6a83d831a97d",
+    "svg": "73eea3332e166ea98fde7a616466cf981056ff17989afa1c1b85fd800ce46d07"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
