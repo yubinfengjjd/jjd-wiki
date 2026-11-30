@@ -1456,3 +1456,5 @@
 ## [2026-11-30 11:04 UTC] scaffold native template corrplot-hclust-box-leader-matrix
 
 ## [2026-11-30 11:04 UTC] scaffold native template classic-grouped-boxplot-outliers-bh
+
+## [2026-11-30 11:04 UTC] scaffold native template visium-multislice-uniform-square-grid
