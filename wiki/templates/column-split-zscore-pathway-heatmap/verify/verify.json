@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:25:24.729696+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/column-split-zscore-pathway-heatmap/spec.json": "59ef6091a50cdadff6a44c819ed435c2e5b94e125f5574e01cd49922619b2df1",
+    "templates/column-split-zscore-pathway-heatmap/code/render.R": "46ff494e7e04596c866c23fd0c59d240de3b0e88464b48c811ef2e5a4eec77ff",
+    "interfaces/render-group-heatmap#columns": "fb0dccc6d77454f55d1f29cda83aa005fae4063b2cc88a4055994f4e90259ffe",
+    "templates/column-split-zscore-pathway-heatmap/example/render-group-heatmap.csv": "84d182c779d85a77b93cf77a2dc20da7a057d4c232f87dcce065813bca1f13a7"
+  },
+  "outputs": {
+    "png": "69539a1de5c713618f0b6c9a01f5278e6b680aace0d1b1de3ddb1a1c52aca310",
+    "pdf": "86900c703d922767810a3ee049c774f9f7953dc7434ed32b135f4c861b96fab5",
+    "svg": "3614774ba83a73711a2c6ba05ec0a76785396bb31664de079bf6967085d45885"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

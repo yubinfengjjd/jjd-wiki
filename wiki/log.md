@@ -1482,3 +1482,5 @@
 ## [2026-11-30 11:25 UTC] verify kegg-ora-faceted-burgundy-bars
 
 ## [2026-11-30 11:25 UTC] verify kegg-ora-multicluster-dotmatrix
+
+## [2026-11-30 11:25 UTC] verify column-split-zscore-pathway-heatmap
