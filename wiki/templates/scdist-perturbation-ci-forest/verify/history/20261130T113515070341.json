@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-27T20:49:36.314477+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/scdist-perturbation-ci-forest/spec.json": "df5262bf3d05008ab458cb0901247c2d656dd39ba5e30e3ef8d71d275c2e0a14",
+    "templates/scdist-perturbation-ci-forest/code/render.R": "712953c1007a69cca41051d96b6fafb2b9594ede93a1206764a5db0dcf8b7d68",
+    "interfaces/subgroup-effect-table#columns": "f98f25e0d5ae18c5556fea85bdb0a6f0aace8def767760dc3821aa40871f9d74",
+    "templates/scdist-perturbation-ci-forest/example/subgroup-effect-table.csv": "df27cb1c5af53b8553b267957f41869afff040f7c4a1f145c66e1462e776404f"
+  },
+  "outputs": {
+    "png": "d320624a42d715f25e49a1dcf257936ee5a0252d0ccde9328c35d6db9ec46a0d",
+    "pdf": "2c9f1efd3ecec3b2af345945388f7e28c686ee11b48b7f3241dfd307c7ee6d82",
+    "svg": "70e9fd881cbe4690d04cff0b676825c34f884ce4799f5a38cf6cc3d9757789f2"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
