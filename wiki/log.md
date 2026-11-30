@@ -1514,3 +1514,5 @@
 ## [2026-11-30 11:35 UTC] verify aligned-table-arrow-forest
 
 ## [2026-11-30 11:35 UTC] verify scdist-perturbation-ci-forest
+
+## [2026-11-30 11:35 UTC] verify monocle2-ddrtree-pseudotime-ridges
