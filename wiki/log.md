@@ -1498,3 +1498,5 @@
 ## [2026-11-30 11:29 UTC] verify stacked-cox-phhatch-roe-heatmap
 
 ## [2026-11-30 11:29 UTC] verify corrplot-hclust-box-leader-matrix
+
+## [2026-11-30 11:29 UTC] verify classic-grouped-boxplot-outliers-bh
