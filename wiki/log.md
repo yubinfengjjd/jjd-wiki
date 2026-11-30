@@ -1438,3 +1438,5 @@
 ## [2026-11-30 11:03 UTC] scaffold native template cellphonedb-marginal-bar-heatmap
 
 ## [2026-11-30 11:03 UTC] scaffold native template scmetabolism-multidot-ribbon-lollipop
+
+## [2026-11-30 11:03 UTC] scaffold native template batch-umap-ratio-patient-prop-panel

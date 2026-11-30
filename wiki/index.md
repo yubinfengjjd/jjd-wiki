@@ -35,6 +35,7 @@
 - [[templates/dual-strip-lr-arrow-dotplot|双条带配受体表达点图与定向配对连线图]]
 - [[templates/scmetabolism-multidot-ribbon-lollipop|多亚群代谢通路活性横向灰带多点棒棒糖图]]
 - [[templates/multichannel-score-blend-embedding|多通道极性得分混溶降维散点与紧凑纵色条图]]
+- [[templates/batch-umap-ratio-patient-prop-panel|批次 UMAP 与组织占比柱及患者级比例箱线组合图]]
 - [[templates/cellphonedb-marginal-bar-heatmap|细胞通讯成对互作计数热图与边缘总计柱图]]
 
 ### ready
