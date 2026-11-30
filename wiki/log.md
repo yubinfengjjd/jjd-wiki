@@ -1472,3 +1472,5 @@
 ## [2026-11-30 11:24 UTC] verify monocle3-umap-pseudotime
 
 ## [2026-11-30 11:24 UTC] verify gam-pseudotime-gene-curves
+
+## [2026-11-30 11:24 UTC] verify cellphonedb-marginal-bar-heatmap

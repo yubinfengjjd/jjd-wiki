@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:24:55.062199+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/cellphonedb-marginal-bar-heatmap/spec.json": "24fb70922201f53a533808b7e03043efa2e3475d8a26e0eb60b6a75f37fdcbd6",
+    "templates/cellphonedb-marginal-bar-heatmap/code/render.R": "b98e7945932177b1f75acd70e5a79de3954f26c118e4b640fcf4841a138d160e",
+    "interfaces/celltype-interaction-count-matrix#columns": "c16d457554c0abeace00d5a24a7938f0a9776f6e3442aebae64f215356b2d494",
+    "templates/cellphonedb-marginal-bar-heatmap/example/celltype-interaction-count-matrix.csv": "dc77f5872dcfc83801ff38a98d296e6ecd2158c290ce8d9744bc3195c9ddcac4"
+  },
+  "outputs": {
+    "png": "f86fb951d8ed8104aed767958311ccdc05f65146192b2d9abee6f15a9ec9c308",
+    "pdf": "6b3d5e30a3272dd657aa0920fd1790960bdc64fe08b5cbbf59f4ea9e1e98c76e",
+    "svg": "c0d10144e3d2708740b978f976be45d06d95fdfce35ae7d3f2c7c5aa01122b1c"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
