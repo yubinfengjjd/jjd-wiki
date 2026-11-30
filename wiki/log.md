@@ -1436,3 +1436,5 @@
 ## [2026-11-30 11:03 UTC] scaffold native template dual-strip-lr-arrow-dotplot
 
 ## [2026-11-30 11:03 UTC] scaffold native template cellphonedb-marginal-bar-heatmap
+
+## [2026-11-30 11:03 UTC] scaffold native template scmetabolism-multidot-ribbon-lollipop
