@@ -1476,3 +1476,5 @@
 ## [2026-11-30 11:24 UTC] verify cellphonedb-marginal-bar-heatmap
 
 ## [2026-11-30 11:25 UTC] verify scmetabolism-multidot-ribbon-lollipop
+
+## [2026-11-30 11:25 UTC] verify batch-umap-ratio-patient-prop-panel
