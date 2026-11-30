@@ -31,6 +31,7 @@
 
 - [[templates/diffusionmap-loess-bifurcation-trajectory|DiffusionMap 单双联拟时序与分岔平滑轨迹图]]
 - [[templates/gam-pseudotime-gene-curves|GAM 拟时序多基因平滑预测曲线分面图]]
+- [[templates/visium-he-aspectfit-spatial-panel|H&E 病理等比留白与空转共高点/解卷积联展面板]]
 - [[templates/monocle3-umap-pseudotime|Monocle3 UMAP 连续 PiYG 拟时序映射图]]
 - [[templates/sctour-velocity-stream-scatter|RNA速率网格流场与潜空间拟时序散点图]]
 - [[templates/stacked-cox-phhatch-roe-heatmap|三段纵向对齐 Cox 生存 PH 斜线与双层 Ro/e 热图]]

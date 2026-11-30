@@ -1460,3 +1460,5 @@
 ## [2026-11-30 11:04 UTC] scaffold native template visium-multislice-uniform-square-grid
 
 ## [2026-11-30 11:04 UTC] scaffold native template visium-multichannel-coexpr-slimbar-grid
+
+## [2026-11-30 11:04 UTC] scaffold native template visium-he-aspectfit-spatial-panel
