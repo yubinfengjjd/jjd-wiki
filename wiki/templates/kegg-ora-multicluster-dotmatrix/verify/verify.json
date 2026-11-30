@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:25:17.647470+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/kegg-ora-multicluster-dotmatrix/spec.json": "5656a7509969e031a34a627e3363bad0a4294b3305d44f81facd4add211579ce",
+    "templates/kegg-ora-multicluster-dotmatrix/code/render.R": "398742cd110254d07a05f526f0c6ec077617179055aec42b085a98185a5d33ab",
+    "interfaces/ora-enrichment-table#columns": "e1b1a537b6ea20e02a96158ef617bae7c48cf9b63276e6fa94bcbfef96eb2a11",
+    "templates/kegg-ora-multicluster-dotmatrix/example/ora-enrichment-table.csv": "e6a509dbadf50c6d63c9e2b59c694b5ae96144837e4a4d6492eff7d4a842d1bd"
+  },
+  "outputs": {
+    "png": "c0734afa86002867ad89c8adefb9642b67f6d51259ee01cf869bde86f9a52a70",
+    "pdf": "da25ecd2e9ee01b9a478ddf23eefcbd5c9ddfd823e6f0c605652b940be17b4dc",
+    "svg": "57f062b9de4ba4436db50851452595c221d1835205ff19c35e3d09848029b55e"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
