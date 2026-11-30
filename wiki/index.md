@@ -44,6 +44,7 @@
 - [[templates/multichannel-score-blend-embedding|多通道极性得分混溶降维散点与紧凑纵色条图]]
 - [[templates/batch-umap-ratio-patient-prop-panel|批次 UMAP 与组织占比柱及患者级比例箱线组合图]]
 - [[templates/cellphonedb-marginal-bar-heatmap|细胞通讯成对互作计数热图与边缘总计柱图]]
+- [[templates/classic-grouped-boxplot-outliers-bh|经典开放轴留离群点与预计算 BH 星号分组箱线图]]
 
 ### ready
 

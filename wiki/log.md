@@ -1454,3 +1454,5 @@
 ## [2026-11-30 11:04 UTC] scaffold native template cellchat-single-prgn-bottomleft-bubble
 
 ## [2026-11-30 11:04 UTC] scaffold native template corrplot-hclust-box-leader-matrix
+
+## [2026-11-30 11:04 UTC] scaffold native template classic-grouped-boxplot-outliers-bh
