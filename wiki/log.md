@@ -1506,3 +1506,5 @@
 ## [2026-11-30 11:29 UTC] verify visium-multichannel-coexpr-slimbar-grid
 
 ## [2026-11-30 11:29 UTC] verify visium-he-aspectfit-spatial-panel
+
+## [2026-11-30 11:29 UTC] verify seurat-classic-openaxis-dotplot
