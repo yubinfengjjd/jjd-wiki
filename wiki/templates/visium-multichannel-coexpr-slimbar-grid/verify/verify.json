@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-30T11:29:38.466798+00:00",
+  "timestamp": "2026-12-01T12:43:11.322968+00:00",
   "exit_code": 0,
   "inputs": {
     "templates/visium-multichannel-coexpr-slimbar-grid/spec.json": "e517954ee1e0c474fd637c0dfee5f46c17302d16d688942ad055200c5ce5109e",
-    "templates/visium-multichannel-coexpr-slimbar-grid/code/render.R": "c5c768bd5e3dcf45cede80bfaffb2ddf9e3fd27cde41a1826d6d7e55ca79449b",
-    "interfaces/spatial-spot-feature-table#columns": "46626175c2373886a8e63c5ca179b78fadbbe4e54850fdc16ee460828af1155f",
+    "templates/visium-multichannel-coexpr-slimbar-grid/code/render.R": "ba9728f6ec47376fced67beedd1a76302eb1cc7da91296a630b24b2a2ee63399",
+    "interfaces/spatial-spot-feature-table#columns": "4ef4c18fc025d6bb11078a9a2d5426c22d37865ebeea4534383ab86e70b24c06",
     "templates/visium-multichannel-coexpr-slimbar-grid/example/spatial-spot-feature-table.csv": "0c10f60913fbff09c5bafab09e85a3e18e7bed2ba128a835b42ce1ad762c7e1c"
   },
   "outputs": {
-    "png": "2e83ee0f0307ef8bc15f62b8a1767ce5b599d2c44060b368392081b297077f70",
-    "pdf": "bb36623518d2e5dbbbe4ec1eb2021676f586b466034a6c31f6910f597afcf4b3",
-    "svg": "6ef2246a0ea0d7a814c6bc8273d89e85457c4ade2203962d422e975b61124736"
+    "png": "9beeb49a3be7adf54681e5b314f92c6f1d0d3782e2947a44889a14a9dfe4f41d",
+    "pdf": "1ac820d3f63e4c6a2695e68e797e4f4b7ba0e7de9195a066105a441238f012de",
+    "svg": "490d704793b5647e857aee72310b4afde54da296de509f8c07d044e62f00d9f2"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",

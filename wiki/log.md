@@ -1528,3 +1528,5 @@
 ## [2026-12-01 12:43 UTC] verify dual-strip-lr-arrow-dotplot
 
 ## [2026-12-01 12:43 UTC] verify scmetabolism-multidot-ribbon-lollipop
+
+## [2026-12-01 12:43 UTC] verify visium-multichannel-coexpr-slimbar-grid
