@@ -2,7 +2,7 @@
 type: template
 id: kegg-ora-multicluster-dotmatrix
 title: 多亚群 KEGG-ORA 通路气泡矩阵图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/gene-set-enrichment
@@ -55,7 +55,27 @@ favorite: false
 
 ## 数据要求
 
-- `ora_table`（`ora-enrichment-table.csv`）：[[interfaces/ora-enrichment-table|多亚群ORA功能通路富集结果表]]（`cluster, pathway_id, description, count, p_value, p_adjust`）
+### ora_table（ora-enrichment-table.csv）：多亚群 KEGG/GO ORA 富集矩阵表 [[interfaces/ora-enrichment-table|多亚群ORA功能通路富集结果表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| cluster | str | 必需 | 细胞亚群、模块或基因集合名称 |
+| pathway_id | str | 必需 | 通路数据库唯一编号（如 hsa04512、GO:0001525） |
+| description | str | 必需 | 富集通路完整可读名称 |
+| count | int | 必需 | 命中该通路的显著前景基因个数（正整数） |
+| p_value | float | 必需 | 超几何/Fisher 过表征检验原始 P 值 |
+| p_adjust | float | 必需 | 多重检验校正后 P 值（BH/FDR，范围由 adjust_scope 明示） |
+| gene_ratio | str | 可选 | 前景命中比例（如 12/85 或浮点比值），可选 |
+| bg_ratio | str | 可选 | 背景基因集比例（如 110/8000），可选 |
+| universe_definition | str | 可选 | 背景基因集（Universe）定义声明（如 expressed_genes_n18420 或 org.Hs.eg.db_KEGG_all），可选 |
+| adjust_scope | str | 可选 | 多重检验校正作用域声明（如 per_cluster_BH 或 global_BH），可选 |
+
+### 可覆盖的 style
+
+- `wrap_width`：`40`
+- `width_in`：`null`
+- `height_in`：`null`
+- `dpi`：`300`
 
 ## 使用记录
 

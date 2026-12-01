@@ -2,7 +2,7 @@
 type: template
 id: dual-strip-lr-arrow-dotplot
 title: 双条带配受体表达点图与定向配对连线图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-cell-communication
@@ -55,8 +55,28 @@ favorite: false
 
 ## 数据要求
 
-- `dot_expr`（`render-dotplot-long.csv`）：[[interfaces/render-dotplot-long|细胞类型 × 基因点图表]]（两行分组分别对应 Ligands 与 Receptors 的 `avg_expr` 与 `pct_expr`）
-- `lr_pairs`（`lr_pairs.csv`）：独立配体–受体配对清单（`ligand, receptor`）
+### dot_expr（render-dotplot-long.csv）：Ligands 与 Receptors 真实平均表达与阳性表达占比表 [[interfaces/render-dotplot-long|细胞类型 × 基因点图表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| group | str | 必需 | 细胞类型或分组；点图 x 轴 |
+| feature | str | 必需 | 基因/marker 名称；点图 y 轴 |
+| avg_expression | float | 必需 | 该组该基因的平均表达；缩放方式由课题说明 |
+| pct_expressed | float | 必需 | 该组该基因的阳性细胞百分比，0–100 |
+| target_group | str | 可选 | 该基因对应的目标细胞类型，可为空；仅用于基因排序 |
+
+### lr_pairs（lr_pairs.csv）：独立配体-受体定向配对清单（ligand, receptor） （模板内联表结构）
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| ligand | str | 配体基因名 |
+| receptor | str | 受体基因名 |
+
+### 可覆盖的 style
+
+- `width_in`：`null`
+- `height_in`：`3.6`
+- `dpi`：`300`
 
 ## 使用记录
 

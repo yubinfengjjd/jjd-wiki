@@ -2,7 +2,7 @@
 type: template
 id: gam-pseudotime-gene-curves
 title: GAM 拟时序多基因平滑预测曲线分面图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/dynamic-feature-analysis
@@ -55,7 +55,29 @@ favorite: false
 
 ## 数据要求
 
-- `gam_curves`（`pseudotime-trajectory-table.csv`）：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]（预测曲线表模式：`cell_id, pseudotime, branch_state, gene, fit, se, n_cells`）
+### gam_curves（pseudotime-trajectory-table.csv）：上游 mgcv::gam 导出的预拟合预测曲线与标准误网格表（非逐细胞原始表达） [[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| cell_id | str | 必需 | 细胞标识或代表节点 ID |
+| pseudotime | float | 必需 | 标准化拟时序值（起点为 0） |
+| branch_state | str | 必需 | 细胞所处轨迹状态或分支编号 |
+| gene | str | 可选 | 沿拟时序动态变化的基因名（细胞元数据模式下可留空） |
+| cluster | str | 可选 | 动态表达模式聚类编号 |
+| qval | float | 可选 | 拟时序动态表达或 BEAM 分支检验 q 值 |
+| peak_time | float | 可选 | 基因表达峰值对应的拟时序位置 |
+| fit | float | 可选 | 预测曲线表模式（如 mgcv::gam）沿拟时序的拟合表达值，非逐细胞原始表达 |
+| se | float | 可选 | 预测曲线表模式沿拟时序拟合值的标准误（用于绘制 95% CI 丝带） |
+| n_cells | int | 可选 | 预测曲线表模式中参与拟合该基因/分支的细胞总数 |
+| dim1 | float | 可选 | 2D 嵌入坐标第 1 轴（如 DC_1 / UMAP_1），用于轨迹散点或拟时序映射 |
+| dim2 | float | 可选 | 2D 嵌入坐标第 2 轴（如 DC_2 / UMAP_2），用于轨迹散点或拟时序映射 |
+
+### 可覆盖的 style
+
+- `ncol`：`2`
+- `width_in`：`null`
+- `height_in`：`null`
+- `dpi`：`300`
 
 ## 使用记录
 

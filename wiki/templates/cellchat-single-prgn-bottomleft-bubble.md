@@ -2,7 +2,7 @@
 type: template
 id: cellchat-single-prgn-bottomleft-bubble
 title: 单队列 PRGn 黑描边 CellChat 气泡图（左下双列同源尺寸）
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-cell-communication
@@ -55,7 +55,26 @@ favorite: false
 
 ## 数据要求
 
-- `lr_table`（`cellchat-lr-table.csv`）：[[interfaces/cellchat-lr-table|细胞通讯配受体互作表]]（`source, target, ligand, receptor, pathway_name, prob, pval`）
+### lr_table（cellchat-lr-table.csv）：单队列 CellChat 配受体通讯概率表 [[interfaces/cellchat-lr-table|细胞通讯配受体互作表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| source | str | 必需 | 信号发出细胞类型（Sender） |
+| target | str | 必需 | 信号接收细胞类型（Receiver） |
+| ligand | str | 必需 | 配体基因或复合物名称 |
+| receptor | str | 必需 | 受体基因或复合物名称 |
+| pathway_name | str | 必需 | 所属信号通路名称 |
+| prob | float | 必需 | 通讯互作概率或强度值 |
+| pval | float | 必需 | 置换检验 P 值 |
+| group | str | 可选 | 比较条件或分组（多组 CellChat 比较时必填） |
+
+### 可覆盖的 style
+
+- `leg_order`：`"prob_left"`
+- `highlight_regex`：`""`
+- `width_in`：`null`
+- `height_in`：`null`
+- `dpi`：`300`
 
 ## 使用记录
 

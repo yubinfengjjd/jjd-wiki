@@ -2,7 +2,7 @@
 type: template
 id: monocle3-umap-pseudotime
 title: Monocle3 UMAP 连续 PiYG 拟时序映射图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/trajectory-inference
@@ -55,7 +55,28 @@ favorite: false
 
 ## 数据要求
 
-- `trajectory`（`pseudotime-trajectory-table.csv`）：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]（含 `cell_id, dim1, dim2, pseudotime, branch_state`）
+### trajectory（pseudotime-trajectory-table.csv）：UMAP 坐标与 Monocle3 拟时序长表 [[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| cell_id | str | 必需 | 细胞标识或代表节点 ID |
+| pseudotime | float | 必需 | 标准化拟时序值（起点为 0） |
+| branch_state | str | 必需 | 细胞所处轨迹状态或分支编号 |
+| gene | str | 可选 | 沿拟时序动态变化的基因名（细胞元数据模式下可留空） |
+| cluster | str | 可选 | 动态表达模式聚类编号 |
+| qval | float | 可选 | 拟时序动态表达或 BEAM 分支检验 q 值 |
+| peak_time | float | 可选 | 基因表达峰值对应的拟时序位置 |
+| fit | float | 可选 | 预测曲线表模式（如 mgcv::gam）沿拟时序的拟合表达值，非逐细胞原始表达 |
+| se | float | 可选 | 预测曲线表模式沿拟时序拟合值的标准误（用于绘制 95% CI 丝带） |
+| n_cells | int | 可选 | 预测曲线表模式中参与拟合该基因/分支的细胞总数 |
+| dim1 | float | 可选 | 2D 嵌入坐标第 1 轴（如 DC_1 / UMAP_1），用于轨迹散点或拟时序映射 |
+| dim2 | float | 可选 | 2D 嵌入坐标第 2 轴（如 DC_2 / UMAP_2），用于轨迹散点或拟时序映射 |
+
+### 可覆盖的 style
+
+- `width_in`：`4.6`
+- `height_in`：`3.9`
+- `dpi`：`300`
 
 ## 使用记录
 

@@ -2,7 +2,7 @@
 type: template
 id: classic-grouped-boxplot-outliers-bh
 title: 经典开放轴留离群点与预计算 BH 星号分组箱线图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/immune-infiltration-tme
@@ -55,7 +55,21 @@ favorite: false
 
 ## 数据要求
 
-- `grouped_values`（`render-grouped-values.csv`）：[[interfaces/render-grouped-values|分组细胞级数值表]]（含 `feature, group, value` 及可选预计算 `q_value`）
+### grouped_values（render-grouped-values.csv）：多特征分组表达值及可选同源预计算 BH q_value [[interfaces/render-grouped-values|分组细胞级数值表]]
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| celltype | str | 细胞类型或类别；x 轴 |
+| group | str | 比较组；用于小提琴/箱线/散点分组 |
+| value | float | 细胞级或样本级数值；采样单位由课题说明 |
+
+### 可覆盖的 style
+
+- `y_lab`：`"Expression"`
+- `ncol`：`4`
+- `width_in`：`null`
+- `height_in`：`null`
+- `dpi`：`300`
 
 ## 使用记录
 

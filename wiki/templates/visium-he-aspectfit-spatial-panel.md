@@ -2,7 +2,7 @@
 type: template
 id: visium-he-aspectfit-spatial-panel
 title: H&E 病理等比留白与空转共高点/解卷积联展面板
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/spatial-transcriptomics-microenvironment
@@ -57,7 +57,32 @@ favorite: false
 
 ## 数据要求
 
-- `spatial_spots`（`spatial-spot-feature-table.csv`）：[[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]]（附同目录 H&E PNG 光栅）
+### spatial_spots（spatial-spot-feature-table.csv）：Spot 坐标/特征/双高标记及切片级 H&E 路径 [[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| slice_id | str | 必需 | 空间转录组组织切片唯一标识 |
+| spot_id | str | 必需 | 切片内 Spot 条形码标识 |
+| x | float | 必需 | Spot 级物理/像素横坐标（同一切片内与 y 等比例，禁止拉伸） |
+| y | float | 必需 | Spot 级物理/像素纵坐标（同一切片内与 x 等比例，禁止拉伸） |
+| feature | str | 必需 | 基因名、特征签名名或解卷积细胞类型名（如 RCTD 权重列） |
+| value | float | 必需 | Spot 级连续表达值、签名均值或 RCTD 细胞占比权重 |
+| group | str | 可选 | 切片级临床/富集分组标签（如 High_ABCA8 / Low_ABCA8），可选 |
+| is_joint_high | str | 可选 | Spot 级双高共定位交集标记（"true"/"false"，如单切片 Top-25% 交集），可选 |
+| he_image_path | str | 可选 | 切片级 H&E 组织病理图像相对路径（与 Spot 级数值严格分离），可选 |
+| he_pixel_aspect | float | 可选 | 切片级 H&E 图像真实像素宽高比 ncol/nrow（用于零拉伸等比居中验证），可选 |
+| he_px_x | float | 可选 | 切片级配准列：Spot 中心在原始全分辨率 H&E 图像中的像素列坐标（像素原点为左上角像素，x 向右为正），叠加模式必填 |
+| he_px_y | float | 可选 | 切片级配准列：Spot 中心在原始全分辨率 H&E 图像中的像素行坐标（像素原点为左上角像素，y 向下为正），叠加模式必填 |
+| he_crop_x0 | float | 可选 | 所提供 H&E 栅格（裁剪后）左上角相对原始图像的像素列偏移，缺省为 0 |
+| he_crop_y0 | float | 可选 | 所提供 H&E 栅格（裁剪后）左上角相对原始图像的像素行偏移，缺省为 0 |
+
+### 可覆盖的 style
+
+- `layout_mode`：`"overlay_grid"`
+- `left_title`：`"Joint-High / H&E"`
+- `width_in`：`null`
+- `height_in`：`null`
+- `dpi`：`300`
 
 ## 使用记录
 

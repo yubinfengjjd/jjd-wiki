@@ -2,7 +2,7 @@
 type: template
 id: multichannel-score-blend-embedding
 title: 多通道极性得分混溶降维散点与紧凑纵色条图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/gene-set-scoring
@@ -55,7 +55,24 @@ favorite: false
 
 ## 数据要求
 
-- `feature_scores`（`render-umap-feature-long.csv`）：[[interfaces/render-umap-feature-long|UMAP 坐标与特征长表]]（含 2–4 个 `feature` 通道）
+### feature_scores（render-umap-feature-long.csv）：2至4通道极性得分与降维坐标长表 [[interfaces/render-umap-feature-long|UMAP 坐标与特征长表]]
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| cell_id | str | 细胞标识；同一 feature 内唯一，唯一键为 (cell_id, feature) |
+| umap_1 | float | UMAP 第一维坐标 |
+| umap_2 | float | UMAP 第二维坐标 |
+| group | str | 细胞类型或分组；用于背景点和目标群轮廓 |
+| feature | str | 基因/marker 名称 |
+| value | float | 该细胞在该 feature 上的表达值；0 表示不画前景点 |
+
+### 可覆盖的 style
+
+- `x_lab`：`"DC_1"`
+- `y_lab`：`"DC_2"`
+- `width_in`：`5.2`
+- `height_in`：`3.8`
+- `dpi`：`300`
 
 ## 使用记录
 

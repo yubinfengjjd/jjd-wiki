@@ -2,7 +2,7 @@
 type: template
 id: cellphonedb-marginal-bar-heatmap
 title: 细胞通讯成对互作计数热图与边缘总计柱图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-cell-communication
@@ -55,7 +55,22 @@ favorite: false
 
 ## 数据要求
 
-- `interaction_counts`（`celltype-interaction-count-matrix.csv`）：[[interfaces/celltype-interaction-count-matrix|细胞类型成对互作计数矩阵长表]]（`sender, receiver, interaction_count, [sender_lineage, receiver_lineage, count_definition]`）
+### interaction_counts（celltype-interaction-count-matrix.csv）：成对细胞类型显著互作计数矩阵长表 [[interfaces/celltype-interaction-count-matrix|细胞类型成对互作计数矩阵长表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| sender | str | 必需 | 信号发出或行方向细胞亚群名称 |
+| receiver | str | 必需 | 信号接收或列方向细胞亚群名称 |
+| interaction_count | int | 必需 | 该细胞对之间显著配受体互作对总数（非负整数，口径由 count_definition 明示） |
+| sender_lineage | str | 可选 | 发送细胞所属大类/谱系分组（用于行分组或括号注释），可选 |
+| receiver_lineage | str | 可选 | 接收细胞所属大类/谱系分组（用于列分组或底部括号注释），可选 |
+| count_definition | str | 可选 | 显著互作计数统计口径声明（如 CellPhoneDB_v5_p0.05 或 CellChat_fullDB_p0.05），可选 |
+
+### 可覆盖的 style
+
+- `width_in`：`null`
+- `height_in`：`null`
+- `dpi`：`300`
 
 ## 使用记录
 

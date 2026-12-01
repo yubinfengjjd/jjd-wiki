@@ -2,7 +2,7 @@
 type: template
 id: stacked-cox-phhatch-roe-heatmap
 title: 三段纵向对齐 Cox 生存 PH 斜线与双层 Ro/e 热图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-proportion-composition
@@ -55,8 +55,41 @@ favorite: false
 
 ## 数据要求
 
-- `cox_effects`（`subgroup-effect-table.csv`）：[[interfaces/subgroup-effect-table|亚组效应量汇总表]]（`label, estimate, lower, upper, p, ph_p, ph_violated, rmst_diff_5yr, model_n, events`）
-- `roe_stats`（`cell-proportion-stats.csv`）：[[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]（支持可选 `tier` 列或 `Tier::Group` 命名自动拆分多段 Ro/e）
+### cox_effects（subgroup-effect-table.csv）：多因素连续丰度 Cox HR 及 PH 违背标志表 [[interfaces/subgroup-effect-table|亚组效应量汇总表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| label | str | 必需 | 行标签；亚组标题行与亚组行按显示顺序排列，前导空格保留为缩进 |
+| estimate | float | 必需 | 效应量点估计（HR/OR 等比值）；标题行留空 |
+| lower | float | 必需 | 95% CI 下限；标题行留空 |
+| upper | float | 必需 | 95% CI 上限；标题行留空 |
+| n | int | 可选 | 该行样本数，可选 |
+| percent | float | 可选 | 该行样本占比（0–100），可选；给出时用于方块大小 |
+| p | str | 可选 | P 值文本（如交互作用 P），可选，原样显示 |
+| ph_p | float | 可选 | Cox 模型 Schoenfeld 比例风险假设检验 P 值，可选 |
+| ph_violated | str | 可选 | 是否违背比例风险假设（"true"/"false"，true 时允许恒定 estimate/lower/upper 留空，以灰斜线影格标示），可选 |
+| rmst_diff_5yr | float | 可选 | PH 违背时的 5 年限制平均生存时间差（RMST difference），可选 |
+| tt_slope | float | 可选 | PH 违背时的时变系数 tt() 斜率，可选 |
+| model_n | int | 可选 | 多因素生存模型实际纳入样本数，可选 |
+| events | int | 可选 | 多因素生存模型实际终点事件数，可选 |
+
+### roe_stats（cell-proportion-stats.csv）：多层级组织/亚型 Ro/e 偏好统计表 [[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| sample_id | str | 必需 | 样本编号；用于样本级独立统计与检验 |
+| group | str | 必需 | 实验分组或组织来源（如 Control、Model） |
+| cell_type | str | 必需 | 细胞类型或亚群名称 |
+| count | int | 必需 | 该样本中该细胞类型的细胞计数 |
+| proportion | float | 必需 | 该样本内该细胞类型的比例（0-1 小数，同样本之和为 1） |
+| roe_value | float | 可选 | 组织或分组富集偏好比值 Ro/e（观测数/期望数） |
+| p_adj | float | 可选 | 样本级组间比例差异检验校正后 P 值 |
+
+### 可覆盖的 style
+
+- `width_in`：`null`
+- `height_in`：`null`
+- `dpi`：`300`
 
 ## 使用记录
 

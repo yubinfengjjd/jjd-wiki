@@ -2,7 +2,7 @@
 type: template
 id: corrplot-hclust-box-leader-matrix
 title: 全对称 corrplot 层次聚类黑框与右侧引线相关矩阵图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-proportion-composition
@@ -55,7 +55,24 @@ favorite: false
 
 ## 数据要求
 
-- `corr_matrix`（`render-correlation-heatmap.csv`）：[[interfaces/render-correlation-heatmap|相似度矩阵长表]]（对称方阵 `row, column, similarity`）
+### corr_matrix（render-correlation-heatmap.csv）：对称相关矩阵长表 [[interfaces/render-correlation-heatmap|相似度矩阵长表]]
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| row | str | 行标签（查询细胞/组）；与 column 组成完整矩阵 |
+| column | str | 列标签（参考细胞/组）；与 row 组成完整矩阵 |
+| similarity | float | 已计算的相似度；模板不重算 |
+| row_group | str | 行分组注释；每个 row 一个值 |
+| column_group | str | 列分组注释；每个 column 一个值 |
+| row_order | int | 行顺序；从 1 起 |
+| column_order | int | 列顺序；从 1 起 |
+
+### 可覆盖的 style
+
+- `addrect`：`null`
+- `width_in`：`null`
+- `height_in`：`null`
+- `dpi`：`300`
 
 ## 使用记录
 

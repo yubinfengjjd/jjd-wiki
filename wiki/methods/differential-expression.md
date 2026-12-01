@@ -166,7 +166,7 @@ render_bridges:
 - 分析用途：差异与功能分析
 - 输入接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
 - 输出接口：[[interfaces/deg-result-table|差异表达标准结果表]] · [[interfaces/pathway-diff-table|多亚群通路活性差异统计表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/gseavis-multigrid-running-es|多通路运行富集曲线网格图（GseaVis条码红蓝带）]]（ready） · [[templates/scdist-perturbation-diverging-bar|双向条件扰动基因贡献水平条形图（scDist风格）]]（ready） · [[templates/scmetabolism-multidot-ribbon-lollipop|多亚群代谢通路活性横向灰带多点棒棒糖图]]（draft）
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/gseavis-multigrid-running-es|多通路运行富集曲线网格图（GseaVis条码红蓝带）]]（ready） · [[templates/scdist-perturbation-diverging-bar|双向条件扰动基因贡献水平条形图（scDist风格）]]（ready） · [[templates/scmetabolism-multidot-ribbon-lollipop|多亚群代谢通路活性横向灰带多点棒棒糖图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/gene-set-enrichment|基因集富集分析]]（ready）
 - 代码模板：[methods/differential-expression/code/deseq2_mrseq_de.R](/files/wiki/methods/differential-expression/code/deseq2_mrseq_de.R) · [methods/differential-expression/code/libra_singlecell_donor_boundary.R](/files/wiki/methods/differential-expression/code/libra_singlecell_donor_boundary.R) · [methods/differential-expression/code/limma_bulk_de.R](/files/wiki/methods/differential-expression/code/limma_bulk_de.R) · [methods/differential-expression/code/limma_one_vs_rest_pathway.R](/files/wiki/methods/differential-expression/code/limma_one_vs_rest_pathway.R) · [methods/differential-expression/code/scdist_perturbation_distance.R](/files/wiki/methods/differential-expression/code/scdist_perturbation_distance.R)
 - 下一步分析导航（Step N → Step N+1）：

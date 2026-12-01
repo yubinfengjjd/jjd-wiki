@@ -2,7 +2,7 @@
 type: template
 id: batch-umap-ratio-patient-prop-panel
 title: 批次 UMAP 与组织占比柱及患者级比例箱线组合图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-proportion-composition
@@ -55,8 +55,32 @@ favorite: false
 
 ## 数据要求
 
-- `umap_batches`（`render-umap-groups.csv`）：[[interfaces/render-umap-groups|UMAP 坐标与分组表]]
-- `prop_stats`（`cell-proportion-stats.csv`）：[[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
+### umap_batches（render-umap-groups.csv）：单细胞 UMAP 坐标与批次来源表 [[interfaces/render-umap-groups|UMAP 坐标与分组表]]
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| cell_id | str | 细胞标识；同一图内唯一 |
+| umap_1 | float | UMAP 第一维坐标 |
+| umap_2 | float | UMAP 第二维坐标 |
+| group | str | 分组或细胞类型；用于着色、包络和标签 |
+
+### prop_stats（cell-proportion-stats.csv）：患者级亚群比例与组织占比统计表 [[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| sample_id | str | 必需 | 样本编号；用于样本级独立统计与检验 |
+| group | str | 必需 | 实验分组或组织来源（如 Control、Model） |
+| cell_type | str | 必需 | 细胞类型或亚群名称 |
+| count | int | 必需 | 该样本中该细胞类型的细胞计数 |
+| proportion | float | 必需 | 该样本内该细胞类型的比例（0-1 小数，同样本之和为 1） |
+| roe_value | float | 可选 | 组织或分组富集偏好比值 Ro/e（观测数/期望数） |
+| p_adj | float | 可选 | 样本级组间比例差异检验校正后 P 值 |
+
+### 可覆盖的 style
+
+- `width_in`：`null`
+- `height_in`：`null`
+- `dpi`：`300`
 
 ## 使用记录
 

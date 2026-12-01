@@ -2,7 +2,7 @@
 type: template
 id: column-split-zscore-pathway-heatmap
 title: 多块列拆分功能基因与 PROGENy 通路 Z-score 热图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/gene-set-scoring
@@ -55,7 +55,26 @@ favorite: false
 
 ## 数据要求
 
-- `group_heatmap`（`render-group-heatmap.csv`）：[[interfaces/render-group-heatmap|分组热图长表]]（`matrix, feature, group, value, percent, matrix_order, group_order, feature_order`；单块 PROGENy 时 `matrix` 填统一值即可）
+### group_heatmap（render-group-heatmap.csv）：单块或多块列拆分功能基因/PROGENy Z-score 热图长表 [[interfaces/render-group-heatmap|分组热图长表]]
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| matrix | str | 分组变量/矩阵名，如 CellType；同一 feature 可出现在多个矩阵 |
+| feature | str | 基因或元数据特征标识；行键是 matrix×feature×group，同一 feature 在同一矩阵内按每个 group 出现一次，也可出现在多个矩阵 |
+| group | str | 列分组/细胞类型；同一 group 在同一矩阵内按每个 feature 出现一次 |
+| value | float | 聚合后的表达值，已按 exp_method 变换（如 zscore） |
+| percent | float | 该组中逐细胞表达值（经原调用声明的 lib_normalize 后、聚合/zscore 前）> exp_cutoff 的细胞比例，0–1；不是对聚合 value 列取阈值 |
+| matrix_order | int | 矩阵显示顺序，正整数从 1 起，可不连续 |
+| group_order | int | 同一矩阵内列顺序，正整数从 1 起，可不连续 |
+| feature_order | int | 行顺序，正整数从 1 起，可不连续；同一 feature 在各矩阵保持一致 |
+
+### 可覆盖的 style
+
+- `z_clip`：`2.5`
+- `legend_title`：`"Z-score"`
+- `width_in`：`null`
+- `height_in`：`null`
+- `dpi`：`300`
 
 ## 使用记录
 

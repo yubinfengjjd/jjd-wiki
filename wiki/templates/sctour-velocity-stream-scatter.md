@@ -2,7 +2,7 @@
 type: template
 id: sctour-velocity-stream-scatter
 title: RNA速率网格流场与潜空间拟时序散点图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/rna-velocity
@@ -55,7 +55,25 @@ favorite: false
 
 ## 数据要求
 
-- `velocity`（`rna-velocity-embedding-table.csv`）：[[interfaces/rna-velocity-embedding-table|细胞潜空间坐标与RNA速率向量表]]（`cell_id, dim1, dim2, vx, vy, pseudotime, [cluster]`）
+### velocity（rna-velocity-embedding-table.csv）：同基底潜空间坐标、速率分量与拟时序表 [[interfaces/rna-velocity-embedding-table|细胞潜空间坐标与RNA速率向量表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| cell_id | str | 必需 | 细胞唯一标识 |
+| dim1 | float | 必需 | 2D 嵌入坐标第 1 轴（与速率向量 vx 共享同一潜空间/UMAP 基底） |
+| dim2 | float | 必需 | 2D 嵌入坐标第 2 轴（与速率向量 vy 共享同一潜空间/UMAP 基底） |
+| vx | float | 必需 | 沿 dim1 轴投影的 RNA 速率分量（与 dim1 同一坐标系基底） |
+| vy | float | 必需 | 沿 dim2 轴投影的 RNA 速率分量（与 dim2 同一坐标系基底） |
+| pseudotime | float | 必需 | 标准化拟时序值（如 scTour / scVelo latent time） |
+| cluster | str | 可选 | 细胞亚群或谱系标签，可选 |
+| speed_norm | float | 可选 | 速率向量模长（sqrt(vx^2 + vy^2)），可选 |
+
+### 可覆盖的 style
+
+- `grid_n`：`15`
+- `width_in`：`4.8`
+- `height_in`：`4.0`
+- `dpi`：`300`
 
 ## 使用记录
 

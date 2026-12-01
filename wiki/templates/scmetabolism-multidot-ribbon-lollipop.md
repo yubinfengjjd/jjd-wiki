@@ -2,7 +2,7 @@
 type: template
 id: scmetabolism-multidot-ribbon-lollipop
 title: 多亚群代谢通路活性横向灰带多点棒棒糖图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/gene-set-scoring
@@ -55,7 +55,25 @@ favorite: false
 
 ## 数据要求
 
-- `pathway_diff`（`pathway-diff-table.csv`）：[[interfaces/pathway-diff-table|多亚群通路活性差异统计表]]（`cluster, pathway, contrast, score_diff, p_value, p_adjust, [effect_unit]`）
+### pathway_diff（pathway-diff-table.csv）：scMetabolism+limma 多亚群通路差异统计表 [[interfaces/pathway-diff-table|多亚群通路活性差异统计表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| cluster | str | 必需 | 比较的目标细胞亚群或分组名称 |
+| pathway | str | 必需 | 代谢或信号通路名称（如 KEGG 代谢通路） |
+| contrast | str | 必需 | 显式统计对照关系（如 one_vs_rest 或 Tumor_vs_Normal） |
+| score_diff | float | 必需 | 上游线性模型（如 limma）估计的通路打分差值（非通用基因表达 logFC） |
+| p_value | float | 必需 | 通路活性差异原始双侧检验 P 值（用于计算 -ln(P.Value) 或排序） |
+| p_adjust | float | 必需 | 多重检验校正后 P 值（BH/FDR，用于显著通路与气泡筛选） |
+| effect_unit | str | 可选 | 效应量物理单位声明（如 AUCell_score_diff、VISION_score_diff 或 ssGSEA_score_diff），可选 |
+
+### 可覆盖的 style
+
+- `padj_cutoff`：`0.05`
+- `wrap_width`：`34`
+- `width_in`：`5.6`
+- `height_in`：`null`
+- `dpi`：`300`
 
 ## 使用记录
 

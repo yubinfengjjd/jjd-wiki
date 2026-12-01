@@ -1540,3 +1540,5 @@
 ## [2026-12-01 12:44 UTC] verify cellchat-dense-fanspread-circle
 
 ## [2026-12-01 13:14 UTC] verify visium-he-aspectfit-spatial-panel
+
+## [2026-12-01 13:32 UTC] ready 21: sctour-velocity-stream-scatter, monocle3-umap-pseudotime, multichannel-score-blend-embedding, gam-pseudotime-gene-curves, classic-grouped-boxplot-outliers-bh, dual-strip-lr-arrow-dotplot, cellphonedb-marginal-bar-heatmap, scmetabolism-multidot-ribbon-lollipop, batch-umap-ratio-patient-prop
