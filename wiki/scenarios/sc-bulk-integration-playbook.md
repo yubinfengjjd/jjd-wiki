@@ -116,30 +116,34 @@ steps:
   method_id: immune-infiltration-tme
   when: 已有原始或重建的整数 Bulk counts 与带细胞亚群标签的单细胞参考时，调用 bayesprism-bulk-deconv。
   inputs:
+  - bulk-raw-integer-counts
+  - scrna-raw-integer-counts
   - scrna-annotated-cells
   requires:
   - bulk-raw-integer-counts
+  - scrna-raw-integer-counts
   - scrna-annotated-cells
   outputs:
-  - render-cell-proportions
-  interface: render-cell-proportions
+  - bulk-cell-abundance-table
+  interface: bulk-cell-abundance-table
   templates:
   - methods/immune-infiltration-tme
   next_steps:
   - scbulk-step-5-cox-association
   preconditions:
   - 核对原发样本、基因 ID 与参考标签，显式传 input_scale=raw_counts。预指定目标与反卷积特征重叠时，剔除后重跑并冻结逐样本分组。
-  - 将 theta 转为逐样本长表，group 是 Bulk 样本 ID，celltype 是参考亚群标签，proportion 是连续丰度。保留全部亚群，每个样本的丰度和为 1。
+  - Bulk 计数绑定基因×样本矩阵。单细胞原始计数绑定基因×细胞参考矩阵，按唯一 cell_id 对齐细胞亚群标签。
+  - theta 长表以 (sample_id, cell_type) 唯一。sample_id 沿用 Bulk 计数列键，与随访表 sample_id 一一对应。
 - id: scbulk-step-5-cox-association
   step: 5
   title: 单队列连续丰度与生存结局的 Cox 关联
   method_id: survival-prognosis-analysis
   when: 以同一 Bulk 队列的连续 theta 和个体随访运行 coxph-final-zph-rmst-tt-gate，衔接 clinical-prediction-survival 的 cox-feature-selection 节点。
   inputs:
-  - render-cell-proportions
+  - bulk-cell-abundance-table
   - survival-time-event-group
   requires:
-  - render-cell-proportions
+  - bulk-cell-abundance-table
   - survival-time-event-group
   outputs:
   - subgroup-effect-table
@@ -149,7 +153,7 @@ steps:
   subtree: scenarios/clinical-prediction-survival
   next_steps: []
   preconditions:
-  - 按样本键对齐连续 theta、个体随访和预指定协变量，核对一人一记录。记录终模 PH、实际事件数与 EPV。终模 PH 违背时恒定 HR 留空，分列 RMST 与时变效应。
+  - 先筛选预指定亚群或转为每样本一行，再按唯一 sample_id 连接连续 theta、个体随访和协变量。禁止按行序或 group 连接。记录终模 PH、实际事件数与 EPV。终模 PH 违背时恒定 HR 留空，分列 RMST 与时变效应。
 ---
 # 单细胞 × Bulk 多组学联合决策树（Playbook）
 
@@ -179,7 +183,7 @@ steps:
 | **Step 3** | 跨组学交集收敛 | 单细胞核心基因 ∩ Bulk DEG/WGCNA 关键模块 | `candidate-biomarker-list` |  ·  |
 | **Step 4** | Bulk 投射与建模 | ssGSEA 量化 Bulk 中该亚群特征丰度，或构建 ML 风险模型 | `model-prediction-shap` |   · [[methods/shap-explanation]] |
 | **Step 5** | 外部队列临床验证 | 验证高/低亚群丰度或风险组生存差异（KM/Time-ROC/相关性） | `model-prediction-shap` | [[templates/km-paired-topbox-survminer]] · [[templates/aligned-table-arrow-forest]] ·  |
-| **Step 4 · BayesPrism** | 整数 counts 与带标签单细胞参考反卷积 | 保留逐样本连续 theta | `render-cell-proportions` | [[methods/immune-infiltration-tme]] |
+| **Step 4 · BayesPrism** | 整数 counts 与带标签单细胞参考反卷积 | 保留逐样本连续 theta | `bulk-cell-abundance-table` | [[methods/immune-infiltration-tme]] |
 | **Step 5 · Cox 关联** | 同一队列连续 theta 与随访联合建模 | 按样本键对齐，检查终模 PH | `subgroup-effect-table` | [[methods/survival-prognosis-analysis]] · [[scenarios/clinical-prediction-survival]] |
 
 ## 注意
