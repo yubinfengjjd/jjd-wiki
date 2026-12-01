@@ -40,10 +40,17 @@ df <- as.data.frame(readr::read_csv(csv_path, show_col_types = FALSE))
 stopifnot(all(c("slice_id", "spot_id", "x", "y", "feature", "value") %in% colnames(df)))
 df$slice_id <- as.character(df$slice_id); df$feature <- as.character(df$feature)
 df$x <- as.numeric(df$x); df$y <- as.numeric(df$y); df$value <- suppressWarnings(as.numeric(df$value))
+for (cc in c("he_px_x", "he_px_y")) if (cc %in% colnames(df)) df[[cc]] <- suppressWarnings(as.numeric(df[[cc]]))
 df$is_joint_high <- if ("is_joint_high" %in% colnames(df)) tolower(as.character(df$is_joint_high)) %in% c("true","1","yes","t") else FALSE
 
 layout_mode <- if (!is.null(style$layout_mode)) tolower(as.character(style$layout_mode)) else "overlay_grid"
 stopifnot(layout_mode %in% c("overlay_grid", "side_by_side_triplet"))
+# Overlay needs registration (he_px_x/he_px_y pixel coordinates + an H&E raster); without it ONLY side-by-side display is allowed.
+has_reg <- all(c("he_px_x", "he_px_y", "he_image_path") %in% colnames(df)) && any(is.finite(df$he_px_x)) && any(is.finite(df$he_px_y))
+if (layout_mode == "overlay_grid" && !has_reg) {
+  message("visium-he-aspectfit-spatial-panel: no registration (he_px_x, he_px_y, he_image_path) -> overlay_grid is not allowed; falling back to side_by_side_triplet.")
+  layout_mode <- "side_by_side_triplet"
+}
 
 pal_spec <- c("#3B4CC0", "#3D7399", "#5AB27C", "#E8E276", "#EE8242", "#D7191C")
 square_pad_coord <- function(xv, yv, pad_mult = 1.07) {
@@ -70,11 +77,16 @@ make_he_panel <- function(sub_s, overlay_joint = FALSE) {
       ggplot2::annotation_raster(img, xmin = x0, xmax = x1, ymin = y0, ymax = y1, interpolate = TRUE) +
       ggplot2::coord_fixed(ratio = 1, xlim = c(0, 1), ylim = c(0, 1), expand = FALSE)
     if (overlay_joint) {
-      pts <- sub_s %>% dplyr::distinct(spot_id, x, y, is_joint_high)
-      # Map spot coords into [x0, x1] x [y0, y1] preserving exact aspect ratio
-      xr <- range(pts$x, na.rm = TRUE); yr <- range(pts$y, na.rm = TRUE)
-      pts$nx <- x0 + (pts$x - xr[1]) / max(diff(xr), 1e-6) * (x1 - x0)
-      pts$ny <- y0 + (pts$y - yr[1]) / max(diff(yr), 1e-6) * (y1 - y0)
+      # Registration contract: he_px_x = column, he_px_y = row of the spot centre in the ORIGINAL full-resolution H&E
+      # (origin = top-left pixel, x to the right, y DOWNWARD); he_crop_x0 / he_crop_y0 = pixel offset of the raster actually
+      # supplied (cropped region) inside the original image. ONE transform places points on the drawn raster.
+      pts <- sub_s %>% dplyr::distinct(spot_id, he_px_x, he_px_y, is_joint_high)
+      cx0 <- if ("he_crop_x0" %in% colnames(sub_s)) suppressWarnings(as.numeric(na.omit(sub_s$he_crop_x0)[1])) else 0
+      cy0 <- if ("he_crop_y0" %in% colnames(sub_s)) suppressWarnings(as.numeric(na.omit(sub_s$he_crop_y0)[1])) else 0
+      if (!is.finite(cx0)) cx0 <- 0
+      if (!is.finite(cy0)) cy0 <- 0
+      pts$nx <- x0 + ((pts$he_px_x - cx0) + 0.5) / cw * (x1 - x0)
+      pts$ny <- y1 - ((pts$he_px_y - cy0) + 0.5) / ch * (y1 - y0)
       p <- p + ggplot2::geom_point(data = pts[pts$is_joint_high, , drop = FALSE], ggplot2::aes(nx, ny), colour = "#D7191C", size = 0.85, shape = 16)
     }
     p + ggplot2::theme_void() + ggplot2::theme(plot.margin = ggplot2::margin(6, 4, 4, 4))

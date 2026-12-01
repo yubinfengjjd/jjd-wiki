@@ -49,20 +49,24 @@ addrect_k <- if (!is.null(style$addrect)) as.integer(style$addrect) else max(2L,
 pal_cor <- grDevices::colorRampPalette(c("#053061", "#2166AC", "#92C5DE", "#F7F7F7", "#F4A582", "#B2182B", "#67001F"))(200)
 
 max_ch <- max(nchar(r_ord))
-w_in <- if (!is.null(style$width_in)) as.numeric(style$width_in) else max(6.2, min(11.0, 4.6 + max_ch * 0.085))
-h_in <- if (!is.null(style$height_in)) as.numeric(style$height_in) else max(5.2, min(9.5, 4.4 + n * 0.11))
+w_in <- if (!is.null(style$width_in)) as.numeric(style$width_in) else max(6.2, 4.6 + max_ch * 0.16)
+h_in <- if (!is.null(style$height_in)) as.numeric(style$height_in) else max(5.2, min(11.0, 4.4 + n * 0.13))
 dpi_val <- if (!is.null(style$dpi)) as.integer(style$dpi) else 300L
 lbl_cex <- max(0.45, min(0.76, 0.80 - max(0, n - 18) * 0.011 - max(0, max_ch - 18) * 0.008))
 
 draw_fn <- function() {
   old_par <- par(no.readonly = TRUE); on.exit(par(old_par), add = TRUE)
-  par(mar = c(1.0, 4.2, 1.0, max(7.5, min(14.5, 4.2 + max_ch * 0.34))), xpd = NA)
+  # corrplot() resets par(mar) from its own `mar` argument, so the outer-annotation margins (left colorbar + right leader labels)
+  # MUST be passed through `mar` -- otherwise they are clipped away. Margins scale with label length (lines of text).
+  mar_left  <- 5.0
+  mar_right <- 3.0 + max_ch * 0.46 * lbl_cex / 0.70 * 0.80
   res <- corrplot::corrplot(
     mat, method = "color", type = "full", order = "hclust", hclust.method = "ward.D2",
     addrect = addrect_k, rect.col = "#111111", rect.lwd = 1.6,
     col = pal_cor, tl.pos = "n", cl.pos = "n",
-    mar = c(0, 0, 0, 0)
+    mar = c(1.0, mar_left, 1.0, mar_right)
   )
+  par(xpd = NA)
   # Crisp left vertical colorbar [-1, 1] (immune to corrplot 0.95 cl.pos="l" bug)
   cb_x0 <- -max(1.35, n * 0.085); cb_x1 <- -max(0.55, n * 0.035)
   yb <- seq(0.5, n + 0.5, length.out = length(pal_cor) + 1)

@@ -35,7 +35,7 @@ favorite: false
 - 标签：single-cell、transcriptomics
 - 图型：[[chart-types/spatial-map]]
 - 输入接口：[[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]]
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]（ready）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。

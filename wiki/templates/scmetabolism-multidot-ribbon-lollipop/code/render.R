@@ -46,7 +46,14 @@ df$p_adjust <- as.numeric(df$p_adjust)
 
 alpha <- if (!is.null(style$padj_cutoff)) as.numeric(style$padj_cutoff) else 0.05
 df_sig <- df[is.finite(df$p_adjust) & df$p_adjust < alpha & is.finite(df$score_diff) & df$score_diff > 0, , drop = FALSE]
-if (nrow(df_sig) == 0L) df_sig <- df[is.finite(df$p_value) & is.finite(df$score_diff), , drop = FALSE]
+if (nrow(df_sig) == 0L) {
+  # No silent fall-back to the unfiltered table: report an explicit "no passing items" result.
+  res <- list(status = "no_passing_items", padj_cutoff = alpha, n_input_rows = nrow(df),
+              message = sprintf("No pathway x cluster passed p_adjust < %g with score_diff > 0; no figure was drawn.", alpha))
+  jsonlite::write_json(res, file.path(out_dir, "result.json"), auto_unbox = TRUE, pretty = TRUE)
+  message("scmetabolism-multidot-ribbon-lollipop: ", res$message)
+  quit(save = "no", status = 3L)
+}
 
 # Strictly natural logarithm -ln(P.Value), clipped safely against exact 0
 df_sig$neg_ln_p <- -log(pmax(df_sig$p_value, 1e-300))

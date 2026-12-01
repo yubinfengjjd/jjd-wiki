@@ -1518,3 +1518,5 @@
 ## [2026-11-30 11:35 UTC] verify monocle2-ddrtree-pseudotime-ridges
 
 ## [2026-11-30 17:31 UTC] curate: 乳腺癌基质复刻方法与场景树
+
+## [2026-12-01 12:42 UTC] verify gam-pseudotime-gene-curves

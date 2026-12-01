@@ -35,7 +35,7 @@ favorite: false
 - 标签：single-cell、transcriptomics
 - 图型：[[chart-types/lollipop]]
 - 输入接口：[[interfaces/pathway-diff-table|多亚群通路活性差异统计表]]
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/differential-expression|差异表达分析]]（ready）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。

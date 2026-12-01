@@ -114,10 +114,24 @@ ncol_v <- if (!is.null(style$ncol)) as.integer(style$ncol) else if (ns == 1L) 1L
 nrow_v <- ceiling(ns / ncol_v)
 p_grid <- cowplot::plot_grid(plotlist = tiles, ncol = ncol_v, nrow = nrow_v)
 
+# Adaptive tick formatting: smallest number of decimals (0..6) that makes ALL tick labels distinct; else scientific notation.
+fmt_ticks <- function(v) {
+  for (d in 0:6) {
+    lb <- formatC(v, format = "f", digits = d)
+    if (!anyDuplicated(lb)) return(lb)
+  }
+  lb <- formatC(v, format = "e", digits = 2)
+  if (!anyDuplicated(lb)) return(lb)
+  formatC(v, format = "e", digits = 6)
+}
+
 # Iron Law 8B 4D: ultra-slim stacked vertical colorbars (~7.5 pt wide, H/W >= 4:1, total height <= 0.90x body!)
 make_slim_bar <- function(ft, col_hi, qmax) {
   bdf <- data.frame(x = 1.0, y = seq(0, qmax, length.out = 60))
-  tdf <- data.frame(y = c(0, qmax / 2, qmax), lbl = sprintf("%.1f", c(0, qmax / 2, qmax)))
+  tk_vals <- c(0, qmax / 2, qmax)
+  tk_lbl <- fmt_ticks(tk_vals)
+  stopifnot("colorbar tick labels must be distinguishable" = !anyDuplicated(tk_lbl))
+  tdf <- data.frame(y = tk_vals, lbl = tk_lbl)
   short_ft <- if (nchar(ft) > 14) paste0(substr(ft, 1, 12), "...") else ft
   ggplot2::ggplot(bdf, ggplot2::aes(x = x, y = y, fill = y)) +
     ggplot2::geom_tile(width = 0.60) +

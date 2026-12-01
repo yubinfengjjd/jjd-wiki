@@ -60,7 +60,7 @@ columns:
 | universe_definition | str | 可选 | 背景基因集（Universe）定义声明（如 expressed_genes_n18420 或 org.Hs.eg.db_KEGG_all），可选 |
 | adjust_scope | str | 可选 | 多重检验校正作用域声明（如 per_cluster_BH 或 global_BH），可选 |
 
-- 产出方法：无
+- 产出方法：[[methods/gene-set-enrichment|基因集富集分析]]
 - 读取方法：无
 - 使用的模板：[[templates/kegg-ora-faceted-burgundy-bars|多亚群分面酒红水平 KEGG-ORA 富集条图]] · [[templates/kegg-ora-multicluster-dotmatrix|多亚群 KEGG-ORA 通路气泡矩阵图]]
 <!-- facts:end -->

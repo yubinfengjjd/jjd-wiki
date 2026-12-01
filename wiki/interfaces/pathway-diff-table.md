@@ -45,7 +45,7 @@ columns:
 | p_adjust | float | 必需 | 多重检验校正后 P 值（BH/FDR，用于显著通路与气泡筛选） |
 | effect_unit | str | 可选 | 效应量物理单位声明（如 AUCell_score_diff、VISION_score_diff 或 ssGSEA_score_diff），可选 |
 
-- 产出方法：无
+- 产出方法：[[methods/differential-expression|差异表达分析]]
 - 读取方法：无
 - 使用的模板：[[templates/scmetabolism-multidot-ribbon-lollipop|多亚群代谢通路活性横向灰带多点棒棒糖图]]
 <!-- facts:end -->

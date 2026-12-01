@@ -43,7 +43,7 @@ favorite: false
 
 ## 适用
 
-适用于 20–55+ 节点高密度全微环境定向细胞通讯圆环网络（如 49 节点 VEGFA 全 TME 网络），针对高入度接收节点自动启用**分层径向退距扇形箭头防叠算法**（`fan-spread staggered-tier`）、互反双边对称法向分离与径向零碰撞外旋标签（源自 Cai et al., *npj Precision Oncology* 2026 SFig. 5D）。
+适用于 20–55+ 节点高密度全微环境定向细胞通讯圆环网络（如 49 节点 VEGFA 全 TME 网络），针对高入度接收节点自动启用**分层径向退距扇形箭头防叠算法**（`fan-spread staggered-tier`）、互反双边对称法向分离与径向零碰撞外旋标签（源自 Cai et al., *npj Precision Oncology* 2026 SFig. 5D）。注意：当前实现仅绘制非自环边（`source != target`），自环边不予渲染。
 
 ## 不适用
 

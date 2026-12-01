@@ -50,7 +50,7 @@ columns:
 | cluster | str | 可选 | 细胞亚群或谱系标签，可选 |
 | speed_norm | float | 可选 | 速率向量模长（sqrt(vx^2 + vy^2)），可选 |
 
-- 产出方法：无
+- 产出方法：[[methods/rna-velocity|RNA 速度与细胞速率向量场分析]]
 - 读取方法：无
 - 使用的模板：[[templates/sctour-velocity-stream-scatter|RNA速率网格流场与潜空间拟时序散点图]]
 <!-- facts:end -->

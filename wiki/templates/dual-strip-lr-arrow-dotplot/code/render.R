@@ -44,7 +44,16 @@ dots$pct_expr <- as.numeric(dots$pct_expressed)
 
 grps <- unique(as.character(dots$group))
 stopifnot(length(grps) >= 2L)
-lig_grp <- grps[1]; rec_grp <- grps[2]
+# Strip roles are bound by explicit parameters (style$ligand_group / style$receptor_group) or, if absent,
+# identified from the pairing list itself (the group that holds the listed ligands / receptors) -- NEVER by row order.
+cov_lig <- vapply(grps, function(g) sum(unique(as.character(pairs$ligand)) %in% as.character(dots$feature[dots$group == g])), numeric(1))
+cov_rec <- vapply(grps, function(g) sum(unique(as.character(pairs$receptor)) %in% as.character(dots$feature[dots$group == g])), numeric(1))
+lig_grp <- if (!is.null(style$ligand_group) && nzchar(as.character(style$ligand_group))) as.character(style$ligand_group) else grps[which.max(cov_lig)]
+rec_grp <- if (!is.null(style$receptor_group) && nzchar(as.character(style$receptor_group))) as.character(style$receptor_group) else grps[which.max(cov_rec)]
+if (!(lig_grp %in% grps) || !(rec_grp %in% grps) || identical(lig_grp, rec_grp)) {
+  stop(sprintf("dual-strip-lr-arrow-dotplot: cannot bind ligand/receptor strips (ligand_group='%s', receptor_group='%s'; available groups: %s). Set style.ligand_group and style.receptor_group.",
+               lig_grp, rec_grp, paste(grps, collapse = ", ")))
+}
 
 d_lig <- dots[dots$group == lig_grp, , drop = FALSE]
 d_rec <- dots[dots$group == rec_grp, , drop = FALSE]
@@ -65,9 +74,20 @@ d_all <- dplyr::bind_rows(d_lig, d_rec)
 
 lig_xmap <- setNames(d_lig$x_pos, as.character(d_lig$feature))
 rec_xmap <- setNames(d_rec$x_pos, as.character(d_rec$feature))
-pairs$x0 <- lig_xmap[as.character(pairs$ligand)]
-pairs$x1 <- rec_xmap[as.character(pairs$receptor)]
-pairs <- pairs[is.finite(pairs$x0) & is.finite(pairs$x1), , drop = FALSE]
+pairs$x0 <- unname(lig_xmap[as.character(pairs$ligand)])
+pairs$x1 <- unname(rec_xmap[as.character(pairs$receptor)])
+unmatched <- !(is.finite(pairs$x0) & is.finite(pairs$x1))
+if (any(unmatched)) {
+  message("dual-strip-lr-arrow-dotplot: ", sum(unmatched), " pair(s) skipped, endpoint(s) not found in strips: ",
+          paste(sprintf("%s->%s [%s%s]", pairs$ligand[unmatched], pairs$receptor[unmatched],
+                        ifelse(is.finite(pairs$x0[unmatched]), "", "ligand missing in strip '" ),
+                        ifelse(is.finite(pairs$x0[unmatched]), ifelse(is.finite(pairs$x1[unmatched]), "", "receptor missing in strip '"), "")), collapse = "; "),
+          " (ligand strip='", lig_grp, "', receptor strip='", rec_grp, "')")
+}
+pairs <- pairs[!unmatched, , drop = FALSE]
+if (nrow(pairs) == 0L) {
+  stop(sprintf("dual-strip-lr-arrow-dotplot: 0 of the supplied pairs match strips (ligand strip='%s', receptor strip='%s'). Check ligand/receptor names or style.ligand_group / style.receptor_group.", lig_grp, rec_grp))
+}
 
 lbl_fs <- max(5.8, min(7.6, 7.8 - max(0, nx_max - 10) * 0.12))
 

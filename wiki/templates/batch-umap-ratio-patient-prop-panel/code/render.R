@@ -86,17 +86,18 @@ p_ratio <- ggplot2::ggplot(ratio_df, ggplot2::aes(x = frac, y = cell_type, fill 
                  legend.text = ggplot2::element_text(size = 6.4), legend.key.size = grid::unit(0.28, "cm"),
                  plot.margin = ggplot2::margin(6, 14, 6, 4))
 
-# BH stars per cell_type (consume precomputed p_adj if present; else Kruskal-Wallis BH)
-if ("p_adj" %in% colnames(pdf_d) && all(is.finite(suppressWarnings(as.numeric(pdf_d$p_adj))))) {
-  st_df <- pdf_d %>% dplyr::group_by(cell_type) %>% dplyr::summarise(q = dplyr::first(as.numeric(p_adj)), .groups = "drop")
+# Stars: consume upstream p_adj per cell_type ONLY (no re-estimation in the plotting layer).
+# Missing / non-finite p_adj for a cell_type => NO star for that row.
+if ("p_adj" %in% colnames(pdf_d)) {
+  st_df <- pdf_d %>%
+    dplyr::group_by(cell_type) %>%
+    dplyr::summarise(q = suppressWarnings(as.numeric(dplyr::first(stats::na.omit(p_adj)[1]))), .groups = "drop")
 } else {
-  qs <- vapply(levels(pdf_d$cell_type), function(cl) {
-    sub <- pdf_d[pdf_d$cell_type == cl, , drop = FALSE]
-    if (length(unique(sub$group)) >= 2L) stats::kruskal.test(proportion ~ group, data = sub)$p.value else 1.0
-  }, numeric(1))
-  st_df <- data.frame(cell_type = factor(levels(pdf_d$cell_type), levels = levels(pdf_d$cell_type)), q = stats::p.adjust(qs, method = "BH"))
+  st_df <- data.frame(cell_type = factor(levels(pdf_d$cell_type), levels = levels(pdf_d$cell_type)), q = NA_real_)
 }
-st_df$star <- ifelse(st_df$q < 0.001, "***", ifelse(st_df$q < 0.01, "**", ifelse(st_df$q < 0.05, "*", "ns")))
+st_df$star <- ifelse(!is.finite(st_df$q), "",
+              ifelse(st_df$q < 0.001, "***", ifelse(st_df$q < 0.01, "**", ifelse(st_df$q < 0.05, "*", "ns"))))
+st_df <- st_df[nzchar(st_df$star), , drop = FALSE]
 xmax_p <- max(pdf_d$proportion, 0.1, na.rm = TRUE)
 st_df$x_pos <- xmax_p * 1.12
 

@@ -40,7 +40,7 @@ columns:
 | receiver_lineage | str | 可选 | 接收细胞所属大类/谱系分组（用于列分组或底部括号注释），可选 |
 | count_definition | str | 可选 | 显著互作计数统计口径声明（如 CellPhoneDB_v5_p0.05 或 CellChat_fullDB_p0.05），可选 |
 
-- 产出方法：无
+- 产出方法：[[methods/cell-cell-communication|细胞通讯与配受体网络分析]]
 - 读取方法：无
 - 使用的模板：[[templates/cellphonedb-marginal-bar-heatmap|细胞通讯成对互作计数热图与边缘总计柱图]]
 <!-- facts:end -->
