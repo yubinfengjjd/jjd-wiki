@@ -1,0 +1,1420 @@
+schema_version: 2
+paper_id: 2026-cai-brca-stromal
+workflow_id: paper-2026-cai-brca-stromal-workflow
+doi: 10.1038/s41698-026-01718-1
+gallery_entry: 2026-cai-brca-stromal
+notes_archive: notes/README.md
+panels:
+- panel_key: fig01/B
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_B.R
+  input_tables:
+  - data_small/objects/seurat_all_stromal_display.rds
+  notes_file: notes/fig01_notes.md
+  description: 3,000 stratified stromal cells; joint PCA+UMAP (2,000 HVG, dims=1:15, seed=42) grouped by lineage
+    (Mural cell/EC/Fib)
+  curation_cluster: C01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 沿用既有 gold 底座，经参数适配用于本论文；策展动作 reuse_style_adapt，未新建模板。
+- panel_key: fig01/C
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_C.R
+  input_tables:
+  - data_small/objects/seurat_all_stromal_display.rds
+  - runs/fig01_joint_umap.tsv
+  notes_file: notes/fig01_notes.md
+  description: 3,000 stromal cells on shared fig01_B joint UMAP; 9 canonical markers via scCustomize::FeaturePlot_scCustom(order=TRUE)
+  curation_cluster: C04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 沿用既有 gold 底座，经参数适配用于本论文；策展动作 reuse_style_adapt，未新建模板。
+- panel_key: fig01/D
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_D.R
+  input_tables:
+  - data_small/objects/seurat_caf_display.rds
+  - data_small/objects/seurat_ec_display.rds
+  - data_small/objects/seurat_mural_display.rds
+  notes_file: notes/fig01_notes.md
+  description: 3 lineage display UMAPs (Fib 14 HarmonyUMAP2D, EC 12 fastMNNUMAP2D, Mural 10 HarmonyUMAP2D) with
+    supergroup hulls
+  curation_cluster: C02
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 固定三谱系凸包和拼版，仅用于本论文。
+- panel_key: fig01/A
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1A
+  panel_letter: A
+  evidence_tier: excluded_schematic
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  notes_file: notes/fig01_notes.md
+  description: excluded_schematic (study overview workflow diagram)
+- panel_key: fig02/A
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: split-condition-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig02/fig02_A.R
+  input_tables:
+  - data_small/objects/seurat_caf_display.rds
+  notes_file: notes/fig02_notes.md
+  description: 2,500 CAF display cells on HarmonyUMAP2D split by Tissue (Normal vs Tumor)
+  curation_cluster: C03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 沿用既有 gold 底座，经参数适配用于本论文；策展动作 reuse_style_adapt，未新建模板。
+- panel_key: fig02/B
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: feature-umap-contrast-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig02/fig02_B.R
+  input_tables:
+  - data_small/objects/seurat_caf_display.rds
+  notes_file: notes/fig02_notes.md
+  description: 2,500 CAF cells; 4 AddModuleScore programs (lpCAF, mCAF, tCAF, ifnCAF) clipped to [q02, q98]
+  curation_cluster: C05
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 沿用既有 gold 底座，经参数适配用于本论文；策展动作 reuse_style_adapt，未新建模板。
+- panel_key: fig02/C
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: stacked-cox-phhatch-roe-heatmap
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig02/fig02_C.R
+  input_tables:
+  - data_small/tables/tcga_brca_multivar_cox_36clusters.tsv
+  - data_small/tables/moesm5_inhouse_cox_official.tsv
+  - data_small/tables/caf_roe_subtype.tsv
+  - data_small/tables/caf_roe_tissue.tsv
+  - data_small/tables/cox_rmst_5yr_ph_violated.tsv
+  notes_file: notes/fig02_notes.md
+  description: TCGA 01A complete-case stratified Cox (n=804, events=113, EPV=18.83; C3/C8/C12 PH-violated grey
+    NA) + MOESM5 inhouse + full 114,225-cell Subtype(5)/Tissue(3) Ro/e
+  curation_cluster: C06
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig02/D
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: column-split-zscore-pathway-heatmap
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig02/fig02_D.R
+  input_tables:
+  - data_small/tables/caf_functional_genes_zscore.tsv
+  notes_file: notes/fig02_notes.md
+  description: 47 functional genes (Chemokines/MHC-I/MHC-II) x 14 Fib subclusters Z-score clamped [-1, 1]
+  curation_cluster: C07
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig02/E
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: column-split-zscore-pathway-heatmap
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig02/fig02_E.R
+  input_tables:
+  - data_small/tables/caf_progeny_top500.tsv
+  notes_file: notes/fig02_notes.md
+  description: PROGENy top=500 14 pathways x 14 Fib subclusters row Z-score clamped [-2, 2]
+  curation_cluster: C07
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig02/F
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: diffusionmap-loess-bifurcation-trajectory
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig02/fig02_F.R
+  input_tables:
+  - data_small/tables/caf_diffusionmap.tsv
+  - data_small/tables/caf_monocle3_pseudotime.tsv
+  notes_file: notes/fig02_notes.md
+  description: 2,500 100%-matched CAF cells in DC1_embedded/DC2_embedded + 12-bin monotone monocle3 pseudotime
+    dashed trajectory legs
+  curation_cluster: C08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig02/G
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: sctour-velocity-stream-scatter
+  methods:
+  - rna-velocity
+  script_path: code/panels/fig02/fig02_G.R
+  input_tables:
+  - data_small/tables/caf_sctour_trajectory.tsv
+  notes_file: notes/fig02_notes.md
+  description: 2,500 CAF cells in native scTour latent_1/latent_2 space with binned vf_1/vf_2 velocity arrows
+    & sctour_ptime
+  curation_cluster: C09
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig02/H
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: monocle3-umap-pseudotime
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig02/fig02_H.R
+  input_tables:
+  - data_small/objects/monocle3_cds_caf.rds
+  notes_file: notes/fig02_notes.md
+  description: Native monocle3 CDS UMAP colored by pseudotime (q99 scaled, PiYG)
+  curation_cluster: C10
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig02/I
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: multichannel-score-blend-embedding
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig02/fig02_I.R
+  input_tables:
+  - data_small/objects/seurat_caf_display.rds
+  notes_file: notes/fig02_notes.md
+  description: 2,500 CAF cells in destiny DC1/DC2 colored by dominant standardized module score (mCAF/ifnCAF/tCAF/lpCAF)
+  curation_cluster: C11
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig02/J
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: visium-multislice-uniform-square-grid
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig02/fig02_J.R
+  input_tables:
+  - data_small/tables/fig2j_fib_signature_means.tsv
+  - data_small/objects/visium_rctd/seurat_visium_CAA.rds
+  - data_small/objects/visium_rctd/seurat_visium_LND.rds
+  notes_file: notes/fig02_notes.md
+  description: 2 slices (CAA, LND) x 14 Fib raw marker signature mean expression (NOT RCTD), [q02, q98] visual
+    scaling
+  curation_cluster: C19
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig02/K
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: cellchat-single-prgn-bottomleft-bubble
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig02/fig02_K.R
+  input_tables:
+  - data_small/objects/cellchat_fib_malig.rds
+  notes_file: notes/fig02_notes.md
+  description: Native CellChat v2 full CellChatDB.human (3,233 pairs); Fib -> Malignant 10 COLLAGEN LR pairs (thresh=0.05)
+  curation_cluster: C13
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig03/A
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: corrplot-hclust-box-leader-matrix
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig03/fig03_A.R
+  input_tables:
+  - data_small/tables/tcga_brca_bayesprism_fractions.tsv
+  notes_file: notes/fig03_notes.md
+  description: TCGA-BRCA 01A (n=1,081) BayesPrism fractions; full symmetric Spearman correlation matrix via corrplot(type='full',
+    order='hclust', addrect=5)
+  curation_cluster: C14
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig03/B
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: visium-multislice-uniform-square-grid
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig03/fig03_B.R
+  input_tables:
+  - data_small/objects/visium_rctd/seurat_visium_LNA.rds
+  - data_small/objects/visium_rctd/seurat_visium_LNC.rds
+  - data_small/objects/visium_rctd/seurat_visium_GSM6433593.rds
+  - data_small/objects/visium_rctd/seurat_visium_GSM6433599.rds
+  notes_file: notes/fig03_notes.md
+  description: '4x4 Visium RCTD full-mode weights (2 high ABCA8: LNA/LNC; 2 low ABCA8 distinct patients: GSM6433593[P14]/GSM6433599[P2]);
+    per-tile q99 contrast'
+  curation_cluster: C19
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig03/C
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - immune-infiltration-tme
+  script_path: code/panels/fig03/fig03_C.R
+  input_tables:
+  - data_small/tables/fig3c_primary_sample_groups.tsv
+  - data_small/tables/fig3c_checkpoint_primary.tsv
+  - runs/fig3c_primary_group_receipt.json
+  notes_file: notes/fig03_notes.md
+  description: '100% same-source TCGA 01A (n=1,081: 540 high vs 541 low) 8-checkpoint-excluded BayesPrism split
+    (lpFib_group_no8) + *_log2cpm1; live-asserted Wilcoxon+BH Q diff <1e-12'
+  curation_cluster: C15
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig03/D
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: dual-strip-lr-arrow-dotplot
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig03/fig03_D.R
+  input_tables:
+  - data_small/tables/fig3d_checkpoint_lr_expr_pct.tsv
+  notes_file: notes/fig03_notes.md
+  description: 12 checkpoint ligands on C10_lpFib_ABCA8 vs 9 receptors pooled across CD8+/CD4+ T cells; Average
+    Expression (color) & Percent Expressed (size)
+  curation_cluster: C16
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig03/E
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: visium-he-aspectfit-spatial-panel
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig03/fig03_E.R
+  input_tables:
+  - data_small/objects/visium_rctd/seurat_visium_LNC.rds
+  - data_small/tables/fig3e_joint_top25_spots.tsv
+  notes_file: notes/fig03_notes.md
+  description: Slice LNC H&E + 468/4,729 (9.90%) joint top-25% (w>=q75) C10_lpFib_ABCA8 & Exhausted_T spots +
+    2x2 Spatial log-expr (LGALS3 [LGALS9 probe absent], HAVCR2, CD86, CTLA4; 0.98 non-zero quantile cap)
+  curation_cluster: C21
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig03/F
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3F
+  panel_letter: F
+  evidence_tier: excluded_schematic
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  notes_file: notes/fig03_notes.md
+  description: excluded_schematic (mouse coculture experimental schematic)
+- panel_key: fig03/G
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3G
+  panel_letter: G
+  evidence_tier: excluded_wet_lab
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  notes_file: notes/fig03_notes.md
+  description: excluded_wet_lab (flow cytometry coculture barplots)
+- panel_key: fig03/H
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3H
+  panel_letter: H
+  evidence_tier: excluded_imaging
+  template_id: null
+  methods: []
+  script_path: null
+  input_tables: []
+  notes_file: notes/fig03_notes.md
+  description: excluded_imaging (human multiplex immunofluorescence microscopy)
+- panel_key: fig04/A
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: split-condition-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig04/fig04_A.R
+  input_tables:
+  - data_small/objects/seurat_ec_display.rds
+  notes_file: notes/fig04_notes.md
+  description: 2,400 EC display cells on fastMNNUMAP2D split by Tissue (Normal vs Tumor)
+  curation_cluster: C03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 沿用既有 gold 底座，经参数适配用于本论文；策展动作 reuse_style_adapt，未新建模板。
+- panel_key: fig04/B
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig04/fig04_B.R
+  input_tables:
+  - data_small/objects/seurat_ec_display.rds
+  notes_file: notes/fig04_notes.md
+  description: 2,400 EC cells on fastMNNUMAP2D; 4 canonical markers (SEMA3G, ACKR1, RGCC, LYVE1; 0.98 non-zero
+    quantile cap)
+  curation_cluster: C04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 沿用既有 gold 底座，经参数适配用于本论文；策展动作 reuse_style_adapt，未新建模板。
+- panel_key: fig04/C
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: stacked-cox-phhatch-roe-heatmap
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig04/fig04_C.R
+  input_tables:
+  - data_small/tables/tcga_brca_multivar_cox_36clusters.tsv
+  - data_small/tables/moesm5_inhouse_cox_official.tsv
+  - data_small/tables/endo_roe_subtype.tsv
+  - data_small/tables/endo_roe_tissue.tsv
+  notes_file: notes/fig04_notes.md
+  description: TCGA 01A stratified Cox (n=804, EPV=18.83; stars=nominal P<0.05, BH Q>0.05) + MOESM5 inhouse +
+    full 83,477-cell Subtype(5)/Tissue(3) Ro/e
+  curation_cluster: C06
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig04/D
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: column-split-zscore-pathway-heatmap
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig04/fig04_D.R
+  input_tables:
+  - data_small/objects/seurat_ec_unbiased.rds
+  notes_file: notes/fig04_notes.md
+  description: Unbiased EC Seurat mean expression across 5 functional gene blocks (VEGF/Notch/Chemokines/MHC/Guidance),
+    column Z-score clamped [-1, 1]
+  curation_cluster: C07
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig04/E
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: column-split-zscore-pathway-heatmap
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig04/fig04_E.R
+  input_tables:
+  - data_small/tables/endo_progeny_top500.tsv
+  notes_file: notes/fig04_notes.md
+  description: PROGENy top=500 14 pathways x 12 EC subclusters row Z-score clamped [-2, 2]
+  curation_cluster: C07
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig04/F
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: diffusionmap-loess-bifurcation-trajectory
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig04/fig04_F.R
+  input_tables:
+  - data_small/objects/seurat_ec_unbiased.rds
+  - data_small/tables/endo_monocle3_pseudotime.tsv
+  notes_file: notes/fig04_notes.md
+  description: 1,799 finite-pseudotime unbiased blood-vascular ECs (C1-C9; 1 Inf-pt cell dropped at line 23) destiny::DiffusionMap(fastMNN,
+    k=30) + stats::loess(span=0.85) monocle3 pseudotime curve (5th-95th pct, 30 pts, root=Y_18)
+  curation_cluster: C08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig04/G
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: monocle3-umap-pseudotime
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig04/fig04_G.R
+  input_tables:
+  - data_small/objects/monocle3_cds_ec.rds
+  notes_file: notes/fig04_notes.md
+  description: Native monocle3 CDS EC UMAP colored by pseudotime (q99 scaled, PiYG)
+  curation_cluster: C10
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig04/H
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: multichannel-score-blend-embedding
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig04/fig04_H.R
+  input_tables:
+  - data_small/objects/seurat_ec_unbiased.rds
+  - runs/fig04_ec_bv_diffusion.tsv
+  notes_file: notes/fig04_notes.md
+  description: 1,799 finite-pseudotime unbiased blood-vascular ECs on exact 4F DC1/DC2 colored by Stalk_like_Score
+    (red) vs Tip_like_Score (blue)
+  curation_cluster: C11
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig04/I
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: cellphonedb-marginal-bar-heatmap
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_I.R
+  input_tables:
+  - data_small/tables/fig4i_cpdb_ec_stromal_counts.tsv
+  notes_file: notes/fig04_notes.md
+  description: Official CellPhoneDB v5.0.0 12 EC x 36 Stromal interaction count matrix + top/right total interaction
+    x10^3 barplots
+  curation_cluster: C17
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig04/J
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: visium-multislice-uniform-square-grid
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig04/fig04_J.R
+  input_tables:
+  - data_small/tables/fig4j_ec_spatial_6slices.tsv
+  notes_file: notes/fig04_notes.md
+  description: 3x6 (18 tiles) spatial RCTD weights (C4_TipEC_PGF, C5_VenEC_HIF1A, C9_emtEC_COL1A1 across CAA/CAB/CAC/LNA/LNC/LND;
+    per-tile q99)
+  curation_cluster: C19
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig04/K
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: scmetabolism-multidot-ribbon-lollipop
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig04/fig04_K.R
+  input_tables:
+  - data_small/tables/endo_metabolism_aucell_limma.tsv
+  notes_file: notes/fig04_notes.md
+  description: scMetabolism(AUCell) + one-vs-rest limma BH<0.05 top metabolic pathways (-Log P value vs logFC)
+  curation_cluster: C18
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig05/A
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: split-condition-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig05/fig05_A.R
+  input_tables:
+  - data_small/objects/seurat_mural_display.rds
+  notes_file: notes/fig05_notes.md
+  description: 2,000 Mural display cells on HarmonyUMAP2D split by Tissue (Normal vs Tumor)
+  curation_cluster: C03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 沿用既有 gold 底座，经参数适配用于本论文；策展动作 reuse_style_adapt，未新建模板。
+- panel_key: fig05/B
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: feature-umap-contrast-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig05/fig05_B.R
+  input_tables:
+  - data_small/objects/seurat_mural_display.rds
+  notes_file: notes/fig05_notes.md
+  description: 2,000 Mural cells; Angiogenic_Score, Quiescent_Score, ACTA2, RGS5 via FeaturePlot_scCustom
+  curation_cluster: C05
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 沿用既有 gold 底座，经参数适配用于本论文；策展动作 reuse_style_adapt，未新建模板。
+- panel_key: fig05/C
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: stacked-cox-phhatch-roe-heatmap
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig05/fig05_C.R
+  input_tables:
+  - data_small/tables/tcga_brca_multivar_cox_36clusters.tsv
+  - data_small/tables/moesm5_inhouse_cox_official.tsv
+  - data_small/tables/pvl_roe_subtype.tsv
+  - data_small/tables/pvl_roe_tissue.tsv
+  notes_file: notes/fig05_notes.md
+  description: TCGA 01A stratified Cox (n=804, EPV=18.83; C4_tPC_SEPT7 star=nominal P=0.0395, BH Q=0.395) + MOESM5
+    inhouse + full 35,816-cell Subtype(5)/Tissue(3) Ro/e
+  curation_cluster: C06
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig05/D
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: column-split-zscore-pathway-heatmap
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_D.R
+  input_tables:
+  - data_small/objects/seurat_mural_unbiased.rds
+  notes_file: notes/fig05_notes.md
+  description: Unbiased Mural Seurat mean expression across Chemokines & MHC blocks, column Z-score clamped [-1,
+    1]
+  curation_cluster: C07
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig05/E
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: column-split-zscore-pathway-heatmap
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_E.R
+  input_tables:
+  - data_small/tables/pvl_progeny_top500.tsv
+  notes_file: notes/fig05_notes.md
+  description: PROGENy top=500 14 pathways x 10 Mural subclusters row Z-score clamped [-2, 2]
+  curation_cluster: C07
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig05/F
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: diffusionmap-loess-bifurcation-trajectory
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig05/fig05_F.R
+  input_tables:
+  - data_small/tables/pvl_diffusionmap.tsv
+  - data_small/tables/pvl_monocle3_pseudotime.tsv
+  notes_file: notes/fig05_notes.md
+  description: 2,000 100%-matched Mural cells in DC1_embedded/DC2_embedded + two subcluster-grouped stats::loess(span=0.85)
+    monocle3 (root=Y_3) bifurcation trajectories (4th-96th pct, 25 pts/branch, +/-0.036*dy offset)
+  curation_cluster: C08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig05/G
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: monocle3-umap-pseudotime
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig05/fig05_G.R
+  input_tables:
+  - data_small/objects/monocle3_cds_mural.rds
+  notes_file: notes/fig05_notes.md
+  description: Native monocle3 CDS Mural UMAP colored by pseudotime (q99 scaled, PiYG)
+  curation_cluster: C10
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig05/H
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: multichannel-score-blend-embedding
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_H.R
+  input_tables:
+  - data_small/objects/seurat_mural_display.rds
+  notes_file: notes/fig05_notes.md
+  description: 2,000 Mural cells in destiny DC1/DC2 colored by Angiogenic_Score (red) vs Quiescent_Score (blue)
+  curation_cluster: C11
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig05/I
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: gam-pseudotime-gene-curves
+  methods:
+  - dynamic-feature-analysis
+  script_path: code/panels/fig05/fig05_I.R
+  input_tables:
+  - data_small/tables/pvl_fig5i_gam_curves.tsv
+  notes_file: notes/fig05_notes.md
+  description: 8-gene dynamic pseudotime curves fitted by pre-locked mgcv::gam(expr ~ s(pseudotime, bs='cs'))
+    along monocle3 trunk
+  curation_cluster: C12
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig05/J
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: cellchat-single-prgn-bottomleft-bubble
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig05/fig05_J.R
+  input_tables:
+  - data_small/objects/cellchat_mural_ec.rds
+  notes_file: notes/fig05_notes.md
+  description: Native CellChat v2 full CellChatDB.human; C1_tPC_COL3A1 & C2_SMC_FN1 -> C4_TipEC_PGF 13 LR pairs
+    (thresh=0.05)
+  curation_cluster: C13
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig05/K
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: scmetabolism-multidot-ribbon-lollipop
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_K.R
+  input_tables:
+  - data_small/tables/pvl_metabolism_aucell_limma.tsv
+  notes_file: notes/fig05_notes.md
+  description: scMetabolism(AUCell) + one-vs-rest limma BH<0.05 top Mural metabolic pathways (-Log P value vs
+    logFC)
+  curation_cluster: C18
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig06/A
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig06/fig06_A.R
+  input_tables:
+  - data_small/objects/seurat_tme_stromal_merged.rds
+  notes_file: notes/fig06_notes.md
+  description: 9,300 conflict-free merged Stromal(36) + GSE176078 TME cells; recomputed RunUMAP(pca, dims=1:20,
+    seed=42)
+  curation_cluster: C01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 沿用既有 gold 底座，经参数适配用于本论文；策展动作 reuse_style_adapt，未新建模板。
+- panel_key: fig06/B
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: cellphonedb-marginal-bar-heatmap
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig06/fig06_B.R
+  input_tables:
+  - data_small/tables/fig6b_cpdb_tme_stromal_counts.tsv
+  notes_file: notes/fig06_notes.md
+  description: Official CellPhoneDB v5.0.0 TME x 36 Stromal (Fib|EC|Mural cell) interaction counts + top/right
+    barplots
+  curation_cluster: C17
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig06/C
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: cellchat-single-prgn-bottomleft-bubble
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig06/fig06_C.R
+  input_tables:
+  - data_small/objects/cellchat_tme_all.rds
+  notes_file: notes/fig06_notes.md
+  description: Native CellChat v2 full CellChatDB.human (1,865 metacells); C8_iFib_CCL19 -> TME 8 LR pairs (thresh=0.05)
+  curation_cluster: C13
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig06/D
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: visium-multislice-uniform-square-grid
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig06/fig06_D.R
+  input_tables:
+  - data_small/objects/visium_rctd/seurat_visium_LNA.rds
+  notes_file: notes/fig06_notes.md
+  description: Surrogate TLS Slice 1 (LNA, z4=1.846) 2x4 spatial RCTD + gene expr; GC.B marked NA (reference_label_missing)
+  curation_cluster: C19
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig06/E
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: visium-multislice-uniform-square-grid
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig06/fig06_E.R
+  input_tables:
+  - data_small/objects/visium_rctd/seurat_visium_CAA.rds
+  notes_file: notes/fig06_notes.md
+  description: Surrogate TLS Slice 2 (CAA, z4=1.421) 2x4 spatial RCTD + gene expr; GC.B marked NA (reference_label_missing)
+  curation_cluster: C19
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig06/F
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: cellchat-single-prgn-bottomleft-bubble
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig06/fig06_F.R
+  input_tables:
+  - data_small/objects/cellchat_tme_all.rds
+  notes_file: notes/fig06_notes.md
+  description: Native CellChat v2 full CellChatDB.human; C4_TipEC_PGF -> Macrophage/Monocyte 5 LR pairs (thresh=0.05)
+  curation_cluster: C13
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig06/G
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: visium-multislice-uniform-square-grid
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig06/fig06_G.R
+  input_tables:
+  - data_small/objects/visium_rctd/seurat_visium_LNA.rds
+  notes_file: notes/fig06_notes.md
+  description: Slice LNA 1x3 spatial RCTD weights (C4_TipEC_PGF, Macrophage, M2_LAM1_FABP5; per-tile q99)
+  curation_cluster: C19
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: fig06/H
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: visium-multichannel-coexpr-slimbar-grid
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig06/fig06_H.R
+  input_tables:
+  - data_small/objects/visium_rctd/seurat_visium_LNA.rds
+  notes_file: notes/fig06_notes.md
+  description: Slice LNA dual-color Spatial log-expr co-expression of CCL14 (red) & CCR1 (blue), 0.98 non-zero
+    quantile cap
+  curation_cluster: C20
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig01-41698-2026-1718-moesm1-e/A
+  figure: Supplementary Figure 1
+  figure_slug: sfig01-41698-2026-1718-moesm1-e
+  panel: S1A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig01/sfig01_A.R
+  input_tables:
+  - data_small/objects/seurat_all_stromal_display.rds
+  - runs/fig01_joint_umap.tsv
+  notes_file: notes/sfig01_notes.md
+  description: 3,000 stratified stromal cells on shared joint PCA+UMAP (runs/fig01_joint_umap.tsv; axes UMAP_1/UMAP_2)
+    colored by 9 present GSE_number datasets
+  curation_cluster: C01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 沿用既有 gold 底座，经参数适配用于本论文；策展动作 reuse_style_adapt，未新建模板。
+- panel_key: sfig01-41698-2026-1718-moesm1-e/B
+  figure: Supplementary Figure 1
+  figure_slug: sfig01-41698-2026-1718-moesm1-e
+  panel: S1B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig01/sfig01_B.R
+  input_tables:
+  - data_small/objects/seurat_all_stromal_display.rds
+  notes_file: notes/sfig01_notes.md
+  description: Native Seurat::DotPlot of 3 major lineages (Fib, EC, Mural cell) x 9 canonical markers (COL1A1..MCAM)
+  curation_cluster: C22
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig02-41698-2026-1718-moesm1-e/A
+  figure: Supplementary Figure 2
+  figure_slug: sfig02-41698-2026-1718-moesm1-e
+  panel: S2A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: batch-umap-ratio-patient-prop-panel
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/sfig02/sfig02_A.R
+  input_tables:
+  - data_small/objects/seurat_caf_display.rds
+  - data_small/tables/caf_patient_proportions.tsv
+  - data_small/tables/caf_patient_prop_stats.tsv
+  notes_file: notes/sfig02_notes.md
+  description: Fib HarmonyUMAP2D colored by GSE_number + tissue Ratio stacked bar (ANT/T/LM) + patient-level %
+    Fib boxplot/jitter with same-source patient-clustered perm-KW BH stars
+  curation_cluster: C23
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig02-41698-2026-1718-moesm1-e/B
+  figure: Supplementary Figure 2
+  figure_slug: sfig02-41698-2026-1718-moesm1-e
+  panel: S2B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig02/sfig02_B.R
+  input_tables:
+  - data_small/objects/seurat_caf_display.rds
+  notes_file: notes/sfig02_notes.md
+  description: Native Seurat::DotPlot of 14 Fib subclusters x 46 canonical subcluster markers
+  curation_cluster: C22
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig02-41698-2026-1718-moesm1-e/C
+  figure: Supplementary Figure 2
+  figure_slug: sfig02-41698-2026-1718-moesm1-e
+  panel: S2C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig02/sfig02_C.R
+  input_tables:
+  - data_small/objects/seurat_caf_display.rds
+  notes_file: notes/sfig02_notes.md
+  description: Fib HarmonyUMAP2D colored by Angiogenic score (AddModuleScore, [q02, q98])
+  curation_cluster: C04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 沿用既有 gold 底座，经参数适配用于本论文；策展动作 reuse_style_adapt，未新建模板。
+- panel_key: sfig02-41698-2026-1718-moesm1-e/D
+  figure: Supplementary Figure 2
+  figure_slug: sfig02-41698-2026-1718-moesm1-e
+  panel: S2D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: kegg-ora-multicluster-dotmatrix
+  methods:
+  - gene-set-enrichment
+  script_path: code/panels/sfig02/sfig02_D.R
+  input_tables:
+  - data_small/tables/caf_kegg_ora.tsv
+  notes_file: notes/sfig02_notes.md
+  description: 14 Fib subcluster KEGG ORA bubble matrix (clusterProfiler::enrichKEGG on MOESM3 DEGs; size=Count,
+    color=-log10(p.adjust))
+  curation_cluster: C25
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig02-41698-2026-1718-moesm1-e/E
+  figure: Supplementary Figure 2
+  figure_slug: sfig02-41698-2026-1718-moesm1-e
+  panel: S2E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: scmetabolism-multidot-ribbon-lollipop
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/sfig02/sfig02_E.R
+  input_tables:
+  - data_small/tables/caf_metabolism_aucell_limma.tsv
+  notes_file: notes/sfig02_notes.md
+  description: Fib scMetabolism(AUCell) + one-vs-rest limma BH<0.05 top 12 metabolic pathways lollipop dotchart
+  curation_cluster: C18
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig03-41698-2026-1718-moesm1-e/A
+  figure: Supplementary Figure 3
+  figure_slug: sfig03-41698-2026-1718-moesm1-e
+  panel: S3A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: visium-multislice-uniform-square-grid
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig03/sfig03_A.R
+  input_tables:
+  - data_small/objects/visium_inhouse/CAA.rds
+  - data_small/objects/visium_inhouse/CAB.rds
+  - data_small/objects/visium_inhouse/CAC.rds
+  - data_small/objects/visium_inhouse/CAD.rds
+  - data_small/objects/visium_inhouse/LNA.rds
+  - data_small/objects/visium_inhouse/LNB.rds
+  - data_small/objects/visium_inhouse/LNC.rds
+  - data_small/objects/visium_inhouse/LND.rds
+  notes_file: notes/sfig03_notes.md
+  description: All 8 in-house Visium slices read from intact visium_inhouse/{CAA..CAD,LNA..LND}.rds (LNB 4,454
+    spots; bypassing corrupted visium_rctd/seurat_visium_LNB.rds) x 3 Fib markers (COL1A1, COL1A2, DCN) 24-tile
+    framed spatial expression grid
+  curation_cluster: C19
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig03-41698-2026-1718-moesm1-e/B
+  figure: Supplementary Figure 3
+  figure_slug: sfig03-41698-2026-1718-moesm1-e
+  panel: S3B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: visium-he-aspectfit-spatial-panel
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig03/sfig03_B.R
+  input_tables:
+  - data_small/objects/visium_rctd/seurat_visium_GSM6433621.rds
+  - data_small/objects/visium_rctd/seurat_visium_GSM6433623.rds
+  - data_small/objects/visium_rctd/seurat_visium_GSM6433589.rds
+  - data_small/objects/visium_rctd/seurat_visium_GSM6433616.rds
+  notes_file: notes/sfig03_notes.md
+  description: '4 distinct-patient public GSE210616 example slices (P21/P22/P12/P18: GSM6433621, GSM6433623, GSM6433589,
+    GSM6433616) central 11%-90% H&E tissue core raster + C10_lpFib_ABCA8 & CD8_Cytotoxic_T RCTD full-mode spatial
+    maps'
+  curation_cluster: C21
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig04-41698-2026-1718-moesm1-e/A
+  figure: Supplementary Figure 4
+  figure_slug: sfig04-41698-2026-1718-moesm1-e
+  panel: S4A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: batch-umap-ratio-patient-prop-panel
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/sfig04/sfig04_A.R
+  input_tables:
+  - data_small/objects/seurat_ec_display.rds
+  - data_small/tables/endo_patient_proportions.tsv
+  - data_small/tables/endo_patient_prop_stats.tsv
+  notes_file: notes/sfig04_notes.md
+  description: EC fastMNNUMAP2D colored by GSE_number + tissue Ratio stacked bar (ANT/T/LM) + patient-level %
+    EC boxplot/jitter with same-source patient-clustered perm-KW BH stars
+  curation_cluster: C23
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig04-41698-2026-1718-moesm1-e/B
+  figure: Supplementary Figure 4
+  figure_slug: sfig04-41698-2026-1718-moesm1-e
+  panel: S4B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig04/sfig04_B.R
+  input_tables:
+  - data_small/objects/seurat_ec_display.rds
+  notes_file: notes/sfig04_notes.md
+  description: Native Seurat::DotPlot of 12 EC subclusters x 37 canonical EC markers
+  curation_cluster: C22
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig04-41698-2026-1718-moesm1-e/C
+  figure: Supplementary Figure 4
+  figure_slug: sfig04-41698-2026-1718-moesm1-e
+  panel: S4C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig04/sfig04_C.R
+  input_tables:
+  - data_small/objects/seurat_ec_display.rds
+  notes_file: notes/sfig04_notes.md
+  description: EC fastMNNUMAP2D colored by Angiogenic_Score (AddModuleScore, [q02, q98])
+  curation_cluster: C04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 沿用既有 gold 底座，经参数适配用于本论文；策展动作 reuse_style_adapt，未新建模板。
+- panel_key: sfig04-41698-2026-1718-moesm1-e/D
+  figure: Supplementary Figure 4
+  figure_slug: sfig04-41698-2026-1718-moesm1-e
+  panel: S4D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: kegg-ora-faceted-burgundy-bars
+  methods:
+  - gene-set-enrichment
+  script_path: code/panels/sfig04/sfig04_D.R
+  input_tables:
+  - data_small/tables/endo_kegg_ora.tsv
+  notes_file: notes/sfig04_notes.md
+  description: 12 EC subcluster faceted horizontal KEGG ORA barplots (-log10(p.adjust) with right-hand gene counts)
+  curation_cluster: C24
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig05-41698-2026-1718-moesm1-e/A
+  figure: Supplementary Figure 5
+  figure_slug: sfig05-41698-2026-1718-moesm1-e
+  panel: S5A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: batch-umap-ratio-patient-prop-panel
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/sfig05/sfig05_A.R
+  input_tables:
+  - data_small/objects/seurat_mural_display.rds
+  - data_small/tables/pvl_patient_proportions.tsv
+  - data_small/tables/pvl_patient_prop_stats.tsv
+  notes_file: notes/sfig05_notes.md
+  description: Mural HarmonyUMAP2D colored by GSE_number + tissue Ratio stacked bar (N/T/LM) + patient-level %
+    Mural boxplot/jitter with same-source patient-clustered perm-KW BH stars [errata-corrected Mural]
+  curation_cluster: C23
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig05-41698-2026-1718-moesm1-e/B
+  figure: Supplementary Figure 5
+  figure_slug: sfig05-41698-2026-1718-moesm1-e
+  panel: S5B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig05/sfig05_B.R
+  input_tables:
+  - data_small/objects/seurat_mural_display.rds
+  notes_file: notes/sfig05_notes.md
+  description: Native Seurat::DotPlot of 10 Mural subclusters x 30 canonical Mural markers [errata-corrected Mural]
+  curation_cluster: C22
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig05-41698-2026-1718-moesm1-e/C
+  figure: Supplementary Figure 5
+  figure_slug: sfig05-41698-2026-1718-moesm1-e
+  panel: S5C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: kegg-ora-faceted-burgundy-bars
+  methods:
+  - gene-set-enrichment
+  script_path: code/panels/sfig05/sfig05_C.R
+  input_tables:
+  - data_small/tables/pvl_kegg_ora.tsv
+  notes_file: notes/sfig05_notes.md
+  description: 10 Mural subcluster faceted horizontal KEGG ORA barplots (-log10(p.adjust) with right-hand gene
+    counts) [errata-corrected Mural]
+  curation_cluster: C24
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig05-41698-2026-1718-moesm1-e/D
+  figure: Supplementary Figure 5
+  figure_slug: sfig05-41698-2026-1718-moesm1-e
+  panel: S5D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: cellchat-dense-fanspread-circle
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/sfig05/sfig05_D.R
+  input_tables:
+  - data_small/objects/cellchat_tme_all.rds
+  - data_small/tables/sfig5d_vegfa_network_audit.tsv
+  notes_file: notes/sfig05_notes.md
+  description: 'Native CellChat v2 full-DB (3,233 pairs) VEGF/VEGFA directed circle network across 49 Stromal+TME
+    nodes: top 220/350 non-self VEGFA edges (out of 355 total directed pairs; 5 VEGFA autocrine self-loops unplotted
+    and disclosed) with fan-spread staggered-tier receiver-rim arrowheads, symmetric reciprocal edge separation,
+    and zero-collision radial labels'
+  curation_cluster: C26
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig06-41698-2026-1718-moesm1-e/A
+  figure: Supplementary Figure 6
+  figure_slug: sfig06-41698-2026-1718-moesm1-e
+  panel: S6A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: visium-multislice-uniform-square-grid
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig06/sfig06_A.R
+  input_tables:
+  - data_small/objects/visium_rctd/seurat_visium_LNA.rds
+  - data_small/objects/visium_rctd/seurat_visium_LNC.rds
+  - data_small/objects/visium_rctd/seurat_visium_CAA.rds
+  notes_file: notes/sfig06_notes.md
+  description: 3 Visium slices (LNA, LNC, CAA) x 9 plotted RCTD cell types (C8_iFib_CCL19, C4_TipEC_PGF, Macrophage,
+    M2_LAM1_FABP5, CD4_Effector_T, Exhausted_T, CD8_Cytotoxic_T, Treg, IFIT1_T) 27-tile RCTD grid
+  curation_cluster: C19
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig06-41698-2026-1718-moesm1-e/B
+  figure: Supplementary Figure 6
+  figure_slug: sfig06-41698-2026-1718-moesm1-e
+  panel: S6B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: visium-multichannel-coexpr-slimbar-grid
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig06/sfig06_B.R
+  input_tables:
+  - data_small/objects/visium_inhouse/CAA.rds
+  - data_small/objects/visium_inhouse/CAB.rds
+  - data_small/objects/visium_inhouse/CAC.rds
+  - data_small/objects/visium_inhouse/CAD.rds
+  - data_small/objects/visium_inhouse/LNA.rds
+  - data_small/objects/visium_inhouse/LNB.rds
+  - data_small/objects/visium_inhouse/LNC.rds
+  - data_small/objects/visium_inhouse/LND.rds
+  notes_file: notes/sfig06_notes.md
+  description: All 8 in-house Visium slices read from intact visium_inhouse/{CAA..CAD,LNA..LND}.rds (LNB 4,454
+    spots; bypassing corrupted visium_rctd/seurat_visium_LNB.rds) dual-color spatial co-expression of CCL19 (blue)
+    & CCR7 (red) mapped to unified cross-slice positive q98 absolute scales (dominant normalized gene per spot)
+  curation_cluster: C20
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig06-41698-2026-1718-moesm1-e/C
+  figure: Supplementary Figure 6
+  figure_slug: sfig06-41698-2026-1718-moesm1-e
+  panel: S6C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: visium-multichannel-coexpr-slimbar-grid
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig06/sfig06_C.R
+  input_tables:
+  - data_small/objects/visium_inhouse/CAA.rds
+  - data_small/objects/visium_inhouse/CAB.rds
+  - data_small/objects/visium_inhouse/CAC.rds
+  - data_small/objects/visium_inhouse/CAD.rds
+  - data_small/objects/visium_inhouse/LNA.rds
+  - data_small/objects/visium_inhouse/LNB.rds
+  - data_small/objects/visium_inhouse/LNC.rds
+  - data_small/objects/visium_inhouse/LND.rds
+  notes_file: notes/sfig06_notes.md
+  description: All 8 in-house Visium slices read from intact visium_inhouse/{CAA..CAD,LNA..LND}.rds (LNB 4,454
+    spots; bypassing corrupted visium_rctd/seurat_visium_LNB.rds) 4-color TLS overlay (CD8A, CD79A, CD19, CD3E)
+    mapped to unified cross-slice positive q98 absolute scales (dominant normalized gene per spot)
+  curation_cluster: C20
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。
+- panel_key: sfig06-41698-2026-1718-moesm1-e/D
+  figure: Supplementary Figure 6
+  figure_slug: sfig06-41698-2026-1718-moesm1-e
+  panel: S6D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: cellchat-single-prgn-bottomleft-bubble
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/sfig06/sfig06_D.R
+  input_tables:
+  - data_small/objects/cellchat_tme_all.rds
+  notes_file: notes/sfig06_notes.md
+  description: Native CellChat v2 full-DB (3,233 pairs) C4_TipEC_PGF -> TME bubble plot (PRGn shape=21, plotmath
+    vector superscripts CD8+/CD4+; errata-corrected C4_TipEC_PGF sender)
+  curation_cluster: C13
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 本论文新增并经复验的 gold 模板。

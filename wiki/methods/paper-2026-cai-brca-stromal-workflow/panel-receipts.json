@@ -1,0 +1,1118 @@
+{
+  "schema_version": 1,
+  "paper_id": "2026-cai-brca-stromal",
+  "workflow_id": "paper-2026-cai-brca-stromal-workflow",
+  "generated_at": "2026-12-01T13:41:34.287422+00:00",
+  "total_panels": 70,
+  "panels": [
+    {
+      "panel_key": "fig01/B",
+      "script_path": "code/panels/fig01/fig01_B.R",
+      "script_sha256": "ab97d50c410f5804fe80588d862dcd3a3cc29e9c6a7f600d35863eeb98dd6e72",
+      "input_tables": [
+        "data_small/objects/seurat_all_stromal_display.rds"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:34+00:00"
+    },
+    {
+      "panel_key": "fig01/C",
+      "script_path": "code/panels/fig01/fig01_C.R",
+      "script_sha256": "f8e5e4e8c843c70d4e1bcb0f3b456a3553202fc11bf5cd7569291aa154651f74",
+      "input_tables": [
+        "data_small/objects/seurat_all_stromal_display.rds",
+        "runs/fig01_joint_umap.tsv"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:34+00:00"
+    },
+    {
+      "panel_key": "fig01/D",
+      "script_path": "code/panels/fig01/fig01_D.R",
+      "script_sha256": "7858d1062a4f8c303b2f460298eedb46df7dd86d7652e4c1fd6215b5a4afd251",
+      "input_tables": [
+        "data_small/objects/seurat_caf_display.rds",
+        "data_small/objects/seurat_ec_display.rds",
+        "data_small/objects/seurat_mural_display.rds"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:34+00:00"
+    },
+    {
+      "panel_key": "fig02/A",
+      "script_path": "code/panels/fig02/fig02_A.R",
+      "script_sha256": "d819e440b102468050384ca8543d0751e5237dae530d8e0f371e809e17db1e0e",
+      "input_tables": [
+        "data_small/objects/seurat_caf_display.rds"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:35+00:00"
+    },
+    {
+      "panel_key": "fig02/B",
+      "script_path": "code/panels/fig02/fig02_B.R",
+      "script_sha256": "45dcb75bf9529e51932cbf72611139930789ece4143cd69b1a0faac69d52021e",
+      "input_tables": [
+        "data_small/objects/seurat_caf_display.rds"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:35+00:00"
+    },
+    {
+      "panel_key": "fig02/C",
+      "script_path": "code/panels/fig02/fig02_C.R",
+      "script_sha256": "a3e2120aa7128245221328b46d297ca5ce0681dca7223abbae67b5486ed0db8a",
+      "input_tables": [
+        "data_small/tables/tcga_brca_multivar_cox_36clusters.tsv",
+        "data_small/tables/moesm5_inhouse_cox_official.tsv",
+        "data_small/tables/caf_roe_subtype.tsv",
+        "data_small/tables/caf_roe_tissue.tsv",
+        "data_small/tables/cox_rmst_5yr_ph_violated.tsv"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:35+00:00"
+    },
+    {
+      "panel_key": "fig02/D",
+      "script_path": "code/panels/fig02/fig02_D.R",
+      "script_sha256": "24f50a33ea2ff08dcd09eaf6805c161007cf19c54516922e79a56be05ee6948a",
+      "input_tables": [
+        "data_small/tables/caf_functional_genes_zscore.tsv"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:35+00:00"
+    },
+    {
+      "panel_key": "fig02/E",
+      "script_path": "code/panels/fig02/fig02_E.R",
+      "script_sha256": "ab47a8d193e819ceea951c49bedd5921b29b70fe402f52f5d3fbc749301723c5",
+      "input_tables": [
+        "data_small/tables/caf_progeny_top500.tsv"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:35+00:00"
+    },
+    {
+      "panel_key": "fig02/F",
+      "script_path": "code/panels/fig02/fig02_F.R",
+      "script_sha256": "487b48e34c429de620217bdf31dc206e23d36d35542f96445a07bfa59c730c9e",
+      "input_tables": [
+        "data_small/tables/caf_diffusionmap.tsv",
+        "data_small/tables/caf_monocle3_pseudotime.tsv"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:35+00:00"
+    },
+    {
+      "panel_key": "fig02/G",
+      "script_path": "code/panels/fig02/fig02_G.R",
+      "script_sha256": "5bcb729b2581fd9e86405b507d7c7b18571677d7c21dc2cda26e77d136a3ea1a",
+      "input_tables": [
+        "data_small/tables/caf_sctour_trajectory.tsv"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:35+00:00"
+    },
+    {
+      "panel_key": "fig02/H",
+      "script_path": "code/panels/fig02/fig02_H.R",
+      "script_sha256": "3f29c319af4c1384d9513ecf262e2e84812fd15e80baa8bb56a852ec00190fec",
+      "input_tables": [
+        "data_small/objects/monocle3_cds_caf.rds"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:35+00:00"
+    },
+    {
+      "panel_key": "fig02/I",
+      "script_path": "code/panels/fig02/fig02_I.R",
+      "script_sha256": "83c640be8a98af5ce7e2d82e4ad8a3aa1833059ac5f386c43f3a8e824ce6faac",
+      "input_tables": [
+        "data_small/objects/seurat_caf_display.rds"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:35+00:00"
+    },
+    {
+      "panel_key": "fig02/J",
+      "script_path": "code/panels/fig02/fig02_J.R",
+      "script_sha256": "9c0283cdd3adfd8313d42cb9f11c2cd6ba30aeaf1796b88120724e59d2bb27c7",
+      "input_tables": [
+        "data_small/tables/fig2j_fib_signature_means.tsv",
+        "data_small/objects/visium_rctd/seurat_visium_CAA.rds",
+        "data_small/objects/visium_rctd/seurat_visium_LND.rds"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:35+00:00"
+    },
+    {
+      "panel_key": "fig02/K",
+      "script_path": "code/panels/fig02/fig02_K.R",
+      "script_sha256": "4823b9cdd6279274563f9b7c4eaabe1ee688ba7cddc33967c5275749e2c18cd5",
+      "input_tables": [
+        "data_small/objects/cellchat_fib_malig.rds"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:35+00:00"
+    },
+    {
+      "panel_key": "fig03/A",
+      "script_path": "code/panels/fig03/fig03_A.R",
+      "script_sha256": "95e11239116286da6a62f39117816b1a0bc8878ad0772fb3f7347df6ae3a6fa2",
+      "input_tables": [
+        "data_small/tables/tcga_brca_bayesprism_fractions.tsv"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:36+00:00"
+    },
+    {
+      "panel_key": "fig03/B",
+      "script_path": "code/panels/fig03/fig03_B.R",
+      "script_sha256": "af98d5a1dc2602a5f037f437fbdd61e3244c801dc567b6f3fa254bfbc9decc6e",
+      "input_tables": [
+        "data_small/objects/visium_rctd/seurat_visium_LNA.rds",
+        "data_small/objects/visium_rctd/seurat_visium_LNC.rds",
+        "data_small/objects/visium_rctd/seurat_visium_GSM6433593.rds",
+        "data_small/objects/visium_rctd/seurat_visium_GSM6433599.rds"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:36+00:00"
+    },
+    {
+      "panel_key": "fig03/C",
+      "script_path": "code/panels/fig03/fig03_C.R",
+      "script_sha256": "49a61cf8a63ae2562a528620b950a405f0472c62a8eb24b95f67177e1a481c28",
+      "input_tables": [
+        "data_small/tables/fig3c_primary_sample_groups.tsv",
+        "data_small/tables/fig3c_checkpoint_primary.tsv",
+        "runs/fig3c_primary_group_receipt.json"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:36+00:00"
+    },
+    {
+      "panel_key": "fig03/D",
+      "script_path": "code/panels/fig03/fig03_D.R",
+      "script_sha256": "2b981cfe5a5cdd53ce652e7249d988b6fc5bb75c18262ed36b211a4385a95588",
+      "input_tables": [
+        "data_small/tables/fig3d_checkpoint_lr_expr_pct.tsv"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:36+00:00"
+    },
+    {
+      "panel_key": "fig03/E",
+      "script_path": "code/panels/fig03/fig03_E.R",
+      "script_sha256": "3eb6025635a41f9b5325d45fc74fb69ddeb13f356a2362faaaa01a408051a9e3",
+      "input_tables": [
+        "data_small/objects/visium_rctd/seurat_visium_LNC.rds",
+        "data_small/tables/fig3e_joint_top25_spots.tsv"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:36+00:00"
+    },
+    {
+      "panel_key": "fig04/A",
+      "script_path": "code/panels/fig04/fig04_A.R",
+      "script_sha256": "95fa5eb817301673d4fdcb43ce431941b48a1227c4baaf60ba51b003e5ad2dde",
+      "input_tables": [
+        "data_small/objects/seurat_ec_display.rds"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:37+00:00"
+    },
+    {
+      "panel_key": "fig04/B",
+      "script_path": "code/panels/fig04/fig04_B.R",
+      "script_sha256": "88b5ac5dc520c7ec55bbf3202db829f87b362b9dd61ca2342f65d375fbe1abd4",
+      "input_tables": [
+        "data_small/objects/seurat_ec_display.rds"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:37+00:00"
+    },
+    {
+      "panel_key": "fig04/C",
+      "script_path": "code/panels/fig04/fig04_C.R",
+      "script_sha256": "312a50734c2db6d875ffa72a68882c325a225f0f058d42a9f7c73b44ad4e1b3e",
+      "input_tables": [
+        "data_small/tables/tcga_brca_multivar_cox_36clusters.tsv",
+        "data_small/tables/moesm5_inhouse_cox_official.tsv",
+        "data_small/tables/endo_roe_subtype.tsv",
+        "data_small/tables/endo_roe_tissue.tsv"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:37+00:00"
+    },
+    {
+      "panel_key": "fig04/D",
+      "script_path": "code/panels/fig04/fig04_D.R",
+      "script_sha256": "574e804e7dd6184b232b7c8c19526a6ecf514664bfbf268b654961b82a730aa4",
+      "input_tables": [
+        "data_small/objects/seurat_ec_unbiased.rds"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:37+00:00"
+    },
+    {
+      "panel_key": "fig04/E",
+      "script_path": "code/panels/fig04/fig04_E.R",
+      "script_sha256": "d63e2c682256fc99078253650de5ae5a39f71a02e4c2d547bd7cb876f2b9c71b",
+      "input_tables": [
+        "data_small/tables/endo_progeny_top500.tsv"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:37+00:00"
+    },
+    {
+      "panel_key": "fig04/F",
+      "script_path": "code/panels/fig04/fig04_F.R",
+      "script_sha256": "7456945edf3fb2b111f11b4ea9a1443e2fc1e6f4fd7e8053fd57ce3227eb1e1e",
+      "input_tables": [
+        "data_small/objects/seurat_ec_unbiased.rds",
+        "data_small/tables/endo_monocle3_pseudotime.tsv"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:37+00:00"
+    },
+    {
+      "panel_key": "fig04/G",
+      "script_path": "code/panels/fig04/fig04_G.R",
+      "script_sha256": "b6615175e27ee99d47436fa5ca6b670d0ff63ae3ac98ceef920fb5bc80cb120e",
+      "input_tables": [
+        "data_small/objects/monocle3_cds_ec.rds"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:37+00:00"
+    },
+    {
+      "panel_key": "fig04/H",
+      "script_path": "code/panels/fig04/fig04_H.R",
+      "script_sha256": "7a7e299fc79391afd12b95798c4ef041c07cc0e352037aad9239034b42b03b5f",
+      "input_tables": [
+        "data_small/objects/seurat_ec_unbiased.rds",
+        "runs/fig04_ec_bv_diffusion.tsv"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:37+00:00"
+    },
+    {
+      "panel_key": "fig04/I",
+      "script_path": "code/panels/fig04/fig04_I.R",
+      "script_sha256": "b963835474f8402d12cdfa8bdd7e0d7bf55cebbb81526550a9c488b6b138be45",
+      "input_tables": [
+        "data_small/tables/fig4i_cpdb_ec_stromal_counts.tsv"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:37+00:00"
+    },
+    {
+      "panel_key": "fig04/J",
+      "script_path": "code/panels/fig04/fig04_J.R",
+      "script_sha256": "077f8585c01ceec841a69b950b926bf9980b2b6c12b53afa39b4e4edc928c5e7",
+      "input_tables": [
+        "data_small/tables/fig4j_ec_spatial_6slices.tsv"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:37+00:00"
+    },
+    {
+      "panel_key": "fig04/K",
+      "script_path": "code/panels/fig04/fig04_K.R",
+      "script_sha256": "34596c02f44b242789aaff758a7bce3c876c9e96acab048212ab2e508dc1fb48",
+      "input_tables": [
+        "data_small/tables/endo_metabolism_aucell_limma.tsv"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:37+00:00"
+    },
+    {
+      "panel_key": "fig05/A",
+      "script_path": "code/panels/fig05/fig05_A.R",
+      "script_sha256": "7d7178fa6cc04a8118c1ab04891e2b968732e2607b0659587109c2e8abe1238c",
+      "input_tables": [
+        "data_small/objects/seurat_mural_display.rds"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:38+00:00"
+    },
+    {
+      "panel_key": "fig05/B",
+      "script_path": "code/panels/fig05/fig05_B.R",
+      "script_sha256": "c118c5311a7dcfb55846708888a51b0f82d167e7c771fca699370f337e6f6a51",
+      "input_tables": [
+        "data_small/objects/seurat_mural_display.rds"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:38+00:00"
+    },
+    {
+      "panel_key": "fig05/C",
+      "script_path": "code/panels/fig05/fig05_C.R",
+      "script_sha256": "9e655fe6f55696e4589a3f9da45d320f0e54d6c2ab2dd5929dd50d69be02b890",
+      "input_tables": [
+        "data_small/tables/tcga_brca_multivar_cox_36clusters.tsv",
+        "data_small/tables/moesm5_inhouse_cox_official.tsv",
+        "data_small/tables/pvl_roe_subtype.tsv",
+        "data_small/tables/pvl_roe_tissue.tsv"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:38+00:00"
+    },
+    {
+      "panel_key": "fig05/D",
+      "script_path": "code/panels/fig05/fig05_D.R",
+      "script_sha256": "42bfb45d57a68cc793b8769fcfabe3579083ac972aee2f0b738b59501978c804",
+      "input_tables": [
+        "data_small/objects/seurat_mural_unbiased.rds"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:38+00:00"
+    },
+    {
+      "panel_key": "fig05/E",
+      "script_path": "code/panels/fig05/fig05_E.R",
+      "script_sha256": "148faf4f2bdfa230e28c381bbfd3f8f9ae10354f3115b3cade4e5345ab56dfb4",
+      "input_tables": [
+        "data_small/tables/pvl_progeny_top500.tsv"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:38+00:00"
+    },
+    {
+      "panel_key": "fig05/F",
+      "script_path": "code/panels/fig05/fig05_F.R",
+      "script_sha256": "9a3ecf0635862a5bc8376452cea997b9996211eb7f3b30932c16086df431e43f",
+      "input_tables": [
+        "data_small/tables/pvl_diffusionmap.tsv",
+        "data_small/tables/pvl_monocle3_pseudotime.tsv"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:38+00:00"
+    },
+    {
+      "panel_key": "fig05/G",
+      "script_path": "code/panels/fig05/fig05_G.R",
+      "script_sha256": "50b58d06b03a4d34bfcee05c076ffbbc9b06285b225a16dadddd486b02163ef6",
+      "input_tables": [
+        "data_small/objects/monocle3_cds_mural.rds"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:38+00:00"
+    },
+    {
+      "panel_key": "fig05/H",
+      "script_path": "code/panels/fig05/fig05_H.R",
+      "script_sha256": "92f78198377a7bba4f794cceaffc3bb8f462047bfdd5a934cdb980dbbf5a1a3c",
+      "input_tables": [
+        "data_small/objects/seurat_mural_display.rds"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:38+00:00"
+    },
+    {
+      "panel_key": "fig05/I",
+      "script_path": "code/panels/fig05/fig05_I.R",
+      "script_sha256": "94715699a018060a24d68e14cb4cf9275b48a34becebde0eee9e9841fa4144c8",
+      "input_tables": [
+        "data_small/tables/pvl_fig5i_gam_curves.tsv"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:38+00:00"
+    },
+    {
+      "panel_key": "fig05/J",
+      "script_path": "code/panels/fig05/fig05_J.R",
+      "script_sha256": "5b1441ea732a5a389753f93d6c3af9ec8bffecb58215d56cf13f629de3cd4247",
+      "input_tables": [
+        "data_small/objects/cellchat_mural_ec.rds"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:38+00:00"
+    },
+    {
+      "panel_key": "fig05/K",
+      "script_path": "code/panels/fig05/fig05_K.R",
+      "script_sha256": "577b1ee53386f4329daab1a0341bfc6ef6da85ce38a339dfebd3f09ad64f0f54",
+      "input_tables": [
+        "data_small/tables/pvl_metabolism_aucell_limma.tsv"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:38+00:00"
+    },
+    {
+      "panel_key": "fig06/A",
+      "script_path": "code/panels/fig06/fig06_A.R",
+      "script_sha256": "adf5b09c00570202a6ed473a51ac267a9423bb228dcaf122f7ef410b54f51f2d",
+      "input_tables": [
+        "data_small/objects/seurat_tme_stromal_merged.rds"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:39+00:00"
+    },
+    {
+      "panel_key": "fig06/B",
+      "script_path": "code/panels/fig06/fig06_B.R",
+      "script_sha256": "8b564248139babdac0321c6ad4a383773e8b975b4632ecee6d5087c95b6c9db1",
+      "input_tables": [
+        "data_small/tables/fig6b_cpdb_tme_stromal_counts.tsv"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:39+00:00"
+    },
+    {
+      "panel_key": "fig06/C",
+      "script_path": "code/panels/fig06/fig06_C.R",
+      "script_sha256": "e2923547fa20175a6dc69782eb0df151a547ef8fd5be09b7806c362ef1212766",
+      "input_tables": [
+        "data_small/objects/cellchat_tme_all.rds"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:39+00:00"
+    },
+    {
+      "panel_key": "fig06/D",
+      "script_path": "code/panels/fig06/fig06_D.R",
+      "script_sha256": "de6d69305f1fd3a9a1e0070df688fd5a5502a90890bebcfe22076d36125f2b5f",
+      "input_tables": [
+        "data_small/objects/visium_rctd/seurat_visium_LNA.rds"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:39+00:00"
+    },
+    {
+      "panel_key": "fig06/E",
+      "script_path": "code/panels/fig06/fig06_E.R",
+      "script_sha256": "fecc11d8a5452f502f30a01084c415114a5fea2a739db4563392e5ba0d53f957",
+      "input_tables": [
+        "data_small/objects/visium_rctd/seurat_visium_CAA.rds"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:39+00:00"
+    },
+    {
+      "panel_key": "fig06/F",
+      "script_path": "code/panels/fig06/fig06_F.R",
+      "script_sha256": "245f0098d9d4b257342a2af046b21c8c47e79e1c69245910445beaf1f1155a99",
+      "input_tables": [
+        "data_small/objects/cellchat_tme_all.rds"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:39+00:00"
+    },
+    {
+      "panel_key": "fig06/G",
+      "script_path": "code/panels/fig06/fig06_G.R",
+      "script_sha256": "73d9b4f7646a774edb49dc28551617c2a704ff68154a9f0f3053c6ecca111b75",
+      "input_tables": [
+        "data_small/objects/visium_rctd/seurat_visium_LNA.rds"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:39+00:00"
+    },
+    {
+      "panel_key": "fig06/H",
+      "script_path": "code/panels/fig06/fig06_H.R",
+      "script_sha256": "a9d223374affa1a695e39346900e62ed380c2cd1ec60cb8fba3db61988f6a0c3",
+      "input_tables": [
+        "data_small/objects/visium_rctd/seurat_visium_LNA.rds"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:39+00:00"
+    },
+    {
+      "panel_key": "sfig01-41698-2026-1718-moesm1-e/A",
+      "script_path": "code/panels/sfig01/sfig01_A.R",
+      "script_sha256": "c8ec100b6088ca4031886c1229b39e8c471b1ab41da19f149881dfff8c4ce825",
+      "input_tables": [
+        "data_small/objects/seurat_all_stromal_display.rds",
+        "runs/fig01_joint_umap.tsv"
+      ],
+      "notes_file": "notes/sfig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:40+00:00"
+    },
+    {
+      "panel_key": "sfig01-41698-2026-1718-moesm1-e/B",
+      "script_path": "code/panels/sfig01/sfig01_B.R",
+      "script_sha256": "c7602b04a59e3761aa274ca1b3e5284f67c80d2d33839db017827f07968e95f0",
+      "input_tables": [
+        "data_small/objects/seurat_all_stromal_display.rds"
+      ],
+      "notes_file": "notes/sfig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:40+00:00"
+    },
+    {
+      "panel_key": "sfig02-41698-2026-1718-moesm1-e/A",
+      "script_path": "code/panels/sfig02/sfig02_A.R",
+      "script_sha256": "b2fadbb446b07486d3bf57473f9857ec75c41b91a1fb33cabf1555c65fd34971",
+      "input_tables": [
+        "data_small/objects/seurat_caf_display.rds",
+        "data_small/tables/caf_patient_proportions.tsv",
+        "data_small/tables/caf_patient_prop_stats.tsv"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:41+00:00"
+    },
+    {
+      "panel_key": "sfig02-41698-2026-1718-moesm1-e/B",
+      "script_path": "code/panels/sfig02/sfig02_B.R",
+      "script_sha256": "f648f844ea8239e1a229e986f717886d8f5e29a8e8f3c61137f9cc762bd07ac0",
+      "input_tables": [
+        "data_small/objects/seurat_caf_display.rds"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:41+00:00"
+    },
+    {
+      "panel_key": "sfig02-41698-2026-1718-moesm1-e/C",
+      "script_path": "code/panels/sfig02/sfig02_C.R",
+      "script_sha256": "4a424ed237bb78adf2419b7826db82990e0ceb3dab05edbcd56d67aed0d7c1ff",
+      "input_tables": [
+        "data_small/objects/seurat_caf_display.rds"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:41+00:00"
+    },
+    {
+      "panel_key": "sfig02-41698-2026-1718-moesm1-e/D",
+      "script_path": "code/panels/sfig02/sfig02_D.R",
+      "script_sha256": "1755f580cc794c264732461a212a67d18ab5829cee93467857bd65ff41e5444a",
+      "input_tables": [
+        "data_small/tables/caf_kegg_ora.tsv"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:41+00:00"
+    },
+    {
+      "panel_key": "sfig02-41698-2026-1718-moesm1-e/E",
+      "script_path": "code/panels/sfig02/sfig02_E.R",
+      "script_sha256": "f4496bbc9320e0d79d771cfb8d91671608c1fed2dcf002e1029c07a4c05329ff",
+      "input_tables": [
+        "data_small/tables/caf_metabolism_aucell_limma.tsv"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:41+00:00"
+    },
+    {
+      "panel_key": "sfig03-41698-2026-1718-moesm1-e/A",
+      "script_path": "code/panels/sfig03/sfig03_A.R",
+      "script_sha256": "d764bae70c9e63e3bd06a51a58f65f73f2e1129d409486bc06ea8b428b2f659f",
+      "input_tables": [
+        "data_small/objects/visium_inhouse/CAA.rds",
+        "data_small/objects/visium_inhouse/CAB.rds",
+        "data_small/objects/visium_inhouse/CAC.rds",
+        "data_small/objects/visium_inhouse/CAD.rds",
+        "data_small/objects/visium_inhouse/LNA.rds",
+        "data_small/objects/visium_inhouse/LNB.rds",
+        "data_small/objects/visium_inhouse/LNC.rds",
+        "data_small/objects/visium_inhouse/LND.rds"
+      ],
+      "notes_file": "notes/sfig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:43+00:00"
+    },
+    {
+      "panel_key": "sfig03-41698-2026-1718-moesm1-e/B",
+      "script_path": "code/panels/sfig03/sfig03_B.R",
+      "script_sha256": "bf05795e92552f3ac61683be9e24b4515832eff4d753b3a7b29eba840e531138",
+      "input_tables": [
+        "data_small/objects/visium_rctd/seurat_visium_GSM6433621.rds",
+        "data_small/objects/visium_rctd/seurat_visium_GSM6433623.rds",
+        "data_small/objects/visium_rctd/seurat_visium_GSM6433589.rds",
+        "data_small/objects/visium_rctd/seurat_visium_GSM6433616.rds"
+      ],
+      "notes_file": "notes/sfig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:43+00:00"
+    },
+    {
+      "panel_key": "sfig04-41698-2026-1718-moesm1-e/A",
+      "script_path": "code/panels/sfig04/sfig04_A.R",
+      "script_sha256": "41298622d13dda7e52425d565da8e4ce41e8df8810cc81fbefdb7cb7c62f859c",
+      "input_tables": [
+        "data_small/objects/seurat_ec_display.rds",
+        "data_small/tables/endo_patient_proportions.tsv",
+        "data_small/tables/endo_patient_prop_stats.tsv"
+      ],
+      "notes_file": "notes/sfig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:44+00:00"
+    },
+    {
+      "panel_key": "sfig04-41698-2026-1718-moesm1-e/B",
+      "script_path": "code/panels/sfig04/sfig04_B.R",
+      "script_sha256": "e5c8946f8f1dd840668b859b391be6c14a6f854e2369b2c874d06ad2cf0cb714",
+      "input_tables": [
+        "data_small/objects/seurat_ec_display.rds"
+      ],
+      "notes_file": "notes/sfig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:44+00:00"
+    },
+    {
+      "panel_key": "sfig04-41698-2026-1718-moesm1-e/C",
+      "script_path": "code/panels/sfig04/sfig04_C.R",
+      "script_sha256": "37ed288dd73f59780033eff5916bab66a9ba45f868fef0e6831739e156d6250e",
+      "input_tables": [
+        "data_small/objects/seurat_ec_display.rds"
+      ],
+      "notes_file": "notes/sfig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:44+00:00"
+    },
+    {
+      "panel_key": "sfig04-41698-2026-1718-moesm1-e/D",
+      "script_path": "code/panels/sfig04/sfig04_D.R",
+      "script_sha256": "01ea061b6ee089fa8e6fe8eaf6bf7f6e897b6b060bd740be0ea8cd744a41f5e7",
+      "input_tables": [
+        "data_small/tables/endo_kegg_ora.tsv"
+      ],
+      "notes_file": "notes/sfig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:44+00:00"
+    },
+    {
+      "panel_key": "sfig05-41698-2026-1718-moesm1-e/A",
+      "script_path": "code/panels/sfig05/sfig05_A.R",
+      "script_sha256": "f271b2f56206b0f6c4406b47a5dc11839d8b07a985f209acaab6891872b4b241",
+      "input_tables": [
+        "data_small/objects/seurat_mural_display.rds",
+        "data_small/tables/pvl_patient_proportions.tsv",
+        "data_small/tables/pvl_patient_prop_stats.tsv"
+      ],
+      "notes_file": "notes/sfig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:45+00:00"
+    },
+    {
+      "panel_key": "sfig05-41698-2026-1718-moesm1-e/B",
+      "script_path": "code/panels/sfig05/sfig05_B.R",
+      "script_sha256": "076cbcc33c58fdb3646a265a8c5ee26e2068c72b0268cbc6cf33e78eeba0bc30",
+      "input_tables": [
+        "data_small/objects/seurat_mural_display.rds"
+      ],
+      "notes_file": "notes/sfig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:45+00:00"
+    },
+    {
+      "panel_key": "sfig05-41698-2026-1718-moesm1-e/C",
+      "script_path": "code/panels/sfig05/sfig05_C.R",
+      "script_sha256": "c05bfd315e8d30ecac3388c4531a5eae07394352105bd2cbf21df106f5d4def4",
+      "input_tables": [
+        "data_small/tables/pvl_kegg_ora.tsv"
+      ],
+      "notes_file": "notes/sfig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:45+00:00"
+    },
+    {
+      "panel_key": "sfig05-41698-2026-1718-moesm1-e/D",
+      "script_path": "code/panels/sfig05/sfig05_D.R",
+      "script_sha256": "553a2c29b9b460e2b1f9d6e229bc0e1b0cbb29034486becd2cc19947f6b972dd",
+      "input_tables": [
+        "data_small/objects/cellchat_tme_all.rds",
+        "data_small/tables/sfig5d_vegfa_network_audit.tsv"
+      ],
+      "notes_file": "notes/sfig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:45+00:00"
+    },
+    {
+      "panel_key": "sfig06-41698-2026-1718-moesm1-e/A",
+      "script_path": "code/panels/sfig06/sfig06_A.R",
+      "script_sha256": "d6be5c500810077fd68c2a7f18d0ec519041bb41e5fed74f26872e240bd6d3ff",
+      "input_tables": [
+        "data_small/objects/visium_rctd/seurat_visium_LNA.rds",
+        "data_small/objects/visium_rctd/seurat_visium_LNC.rds",
+        "data_small/objects/visium_rctd/seurat_visium_CAA.rds"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:46+00:00"
+    },
+    {
+      "panel_key": "sfig06-41698-2026-1718-moesm1-e/B",
+      "script_path": "code/panels/sfig06/sfig06_B.R",
+      "script_sha256": "649e341c5df16d5091765e3827f336a0a844894691da14eaf19a60dc7778e72f",
+      "input_tables": [
+        "data_small/objects/visium_inhouse/CAA.rds",
+        "data_small/objects/visium_inhouse/CAB.rds",
+        "data_small/objects/visium_inhouse/CAC.rds",
+        "data_small/objects/visium_inhouse/CAD.rds",
+        "data_small/objects/visium_inhouse/LNA.rds",
+        "data_small/objects/visium_inhouse/LNB.rds",
+        "data_small/objects/visium_inhouse/LNC.rds",
+        "data_small/objects/visium_inhouse/LND.rds"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:46+00:00"
+    },
+    {
+      "panel_key": "sfig06-41698-2026-1718-moesm1-e/C",
+      "script_path": "code/panels/sfig06/sfig06_C.R",
+      "script_sha256": "82f7e2bdbf92f4c5e6bc61e8d62dd4206a98a12a9084d7f502bd352eac02c9ae",
+      "input_tables": [
+        "data_small/objects/visium_inhouse/CAA.rds",
+        "data_small/objects/visium_inhouse/CAB.rds",
+        "data_small/objects/visium_inhouse/CAC.rds",
+        "data_small/objects/visium_inhouse/CAD.rds",
+        "data_small/objects/visium_inhouse/LNA.rds",
+        "data_small/objects/visium_inhouse/LNB.rds",
+        "data_small/objects/visium_inhouse/LNC.rds",
+        "data_small/objects/visium_inhouse/LND.rds"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:46+00:00"
+    },
+    {
+      "panel_key": "sfig06-41698-2026-1718-moesm1-e/D",
+      "script_path": "code/panels/sfig06/sfig06_D.R",
+      "script_sha256": "c86c495e4fae92f69401a4f6ff41a926424d82aa50b4170e2ff4389cdf8b7b24",
+      "input_tables": [
+        "data_small/objects/cellchat_tme_all.rds"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Owner",
+      "gate3_round": 2,
+      "gate3_reviewed_at": "2026-12-01T13:33:46+00:00"
+    }
+  ]
+}

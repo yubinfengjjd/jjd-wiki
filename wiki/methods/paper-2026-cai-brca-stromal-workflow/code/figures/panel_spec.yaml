@@ -1,0 +1,1560 @@
+# Master Panel-by-Panel Visual Specification & 8-Dimension Anatomy Cards (Iron Laws 1-7)
+# Paper: 2026-cai-brca-stromal (Cai et al., npj Precision Oncology 2026, DOI 10.1038/s41698-026-01718-1)
+# Scope: Stage 6 Wave 1 — Main Figures Fig 1-6 (49 computational panels; 4 excluded: 1A, 3F, 3G, 3H)
+
+meta:
+  paper_id: "2026-cai-brca-stromal"
+  wave: "Stage 6 Wave 1 (Main Figures Fig 1-6)"
+  reference_print_width_in: 7.2
+  imposition_scale_invariant: 1.000000
+  export_dpi_full: 600
+  export_dpi_panel: 300
+  canvas_purity_rule: "Iron Law 7A: zero uninvited grey subtitles or QA disclaimers on figure canvas; all methodological boundaries live in runs/fig01..06_notes.md and source.json"
+
+excluded_panels:
+  - panel: "fig01_A"
+    reason: "excluded_schematic (study overview workflow diagram)"
+  - panel: "fig03_F"
+    reason: "excluded_schematic (mouse coculture experimental schematic)"
+  - panel: "fig03_G"
+    reason: "excluded_wet_lab (flow cytometry coculture barplots)"
+  - panel: "fig03_H"
+    reason: "excluded_imaging (human multiplex immunofluorescence microscopy)"
+
+figures:
+  fig01:
+    orig_ref: "review/orig_400dpi/fig01_orig_400dpi.png"
+    canvas_w_in: 11.50
+    canvas_h_in: 10.00
+    optical_scale: 1.597
+    excluded: ["A"]
+    notes_file: "runs/fig01_notes.md"
+    panels:
+      B:
+        script: "src/panels/fig01/fig01_B.R"
+        x_in: 0.08
+        y_in: 0.12
+        width_in: 4.55
+        height_in: 4.05
+        label_pos: [0.08, 0.24]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "Seurat::RunUMAP (joint 3-lineage PCA+UMAP, 2000 HVG, dims=1:15) + ggplot2 + corner L-axes"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_all_stromal_display.rds"
+        wiki_template_ref: "scrna-celltype-umap (candidate_direct_reuse)"
+        geometry_topology: "2D_scatter_joint_umap_numbered_centroids"
+        frame_grid_separator: "corner_L_arrow_axes_blank_canvas"
+        stroke_and_outliers: "geom_stroke: none, pt_size: 1.25, alpha: 0.90"
+        legend_alignment: "inside_bottom_right_borderless_3row"
+        palette_eyedropper: ["#9CC4DF", "#1F6FA8", "#A6D482"]
+        typography_callouts: "clean sans-serif #111111, cluster numbers 1/2/3 at centroids, regular legend"
+        typography_optical_scale: "base 10.5pt, legend title 10.4pt, legend text 9.6pt, centroid 11pt bold"
+        spatial_proportion_anchors: "data occupies 90% of panel, legend tucked bottom-right beside cluster 1"
+      C:
+        script: "src/panels/fig01/fig01_C.R"
+        x_in: 4.72
+        y_in: 0.12
+        width_in: 6.70
+        height_in: 4.05
+        label_pos: [4.68, 0.24]
+        native_pkg: "scCustomize + Seurat"
+        native_fn: "scCustomize::FeaturePlot_scCustom (3x3 grid on shared fig01_B joint_umap)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_all_stromal_display.rds + runs/fig01_joint_umap.tsv"
+        wiki_template_ref: "scrna-feature-umap-grid (candidate_direct_reuse)"
+        geometry_topology: "3x3_feature_umap_grid_with_individual_colorbars"
+        frame_grid_separator: "no_axes_no_frame_clean_white"
+        stroke_and_outliers: "geom_stroke: none, order: TRUE, pt_size: 0.35"
+        legend_alignment: "individual_vertical_right_colorbar_per_gene"
+        palette_eyedropper: ["#D8D8D8", "#E6B4B8", "#D95F6A", "#B2182B"]
+        typography_callouts: "bold uppercase gene titles (COL1A1..MCAM), clean numeric colorbar ticks"
+        typography_optical_scale: "gene title 11.5pt bold, colorbar ticks 8.5pt"
+        spatial_proportion_anchors: "3x3 tight grid, zero wasted gutters, each subplot square"
+      D:
+        script: "src/panels/fig01/fig01_D.R"
+        x_in: 0.08
+        y_in: 4.25
+        width_in: 11.34
+        height_in: 5.65
+        label_pos: [0.08, 4.38]
+        native_pkg: "Seurat + SCP + ggplot2"
+        native_fn: "Seurat::DimPlot (3 lineages) + dashed hull envelopes + unified 4-col legend"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_{caf,ec,mural}_display.rds"
+        wiki_template_ref: "scrna-celltype-umap (candidate_direct_reuse)"
+        geometry_topology: "3_lineage_umaps_with_dashed_red_supergroup_envelopes_and_bottom_4col_legend"
+        frame_grid_separator: "blank_canvas_no_axes"
+        stroke_and_outliers: "geom_stroke: none, dashed crimson envelope lwd=0.8"
+        legend_alignment: "bottom_4column_grouped_by_Fib_EC_Mural"
+        palette_eyedropper: ["#9EC3DF", "#4393C3", "#64B064", "#7BB661", "#93C47D", "#EE9B6B", "#E67E22", "#EC7B7B", "#C0392B", "#C06C84", "#9B59B6", "#8E7CC3", "#F4D03F", "#B56576"]
+        typography_callouts: "bold lineage titles (Fib / EC / Mural cell), crimson bold group labels, cluster integers"
+        typography_optical_scale: "lineage title 13pt bold, supergroup label 9.5pt bold red, legend 8.8pt"
+        spatial_proportion_anchors: "top 64% three equal-width UMAPs, bottom 36% 4-column legend"
+
+  fig02:
+    orig_ref: "review/orig_400dpi/fig02_orig_400dpi.png"
+    canvas_w_in: 12.00
+    canvas_h_in: 16.40
+    optical_scale: 1.667
+    excluded: []
+    notes_file: "runs/fig02_notes.md"
+    panels:
+      A:
+        script: "src/panels/fig02/fig02_A.R"
+        x_in: 0.06
+        y_in: 0.08
+        width_in: 3.45
+        height_in: 3.85
+        label_pos: [0.06, 0.22]
+        native_pkg: "Seurat + tidydr"
+        native_fn: "Seurat::DimPlot split Normal/Tumor background silhouette"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_caf_display.rds"
+        wiki_template_ref: "split-condition-umap (candidate_direct_reuse)"
+        geometry_topology: "side_by_side_condition_highlight_umap_over_grey_silhouette"
+        frame_grid_separator: "corner_L_axes_left_panel_only"
+        stroke_and_outliers: "geom_stroke: none, grey #D6D6D6 bg, colored fg"
+        legend_alignment: "bottom_2column_14_subclusters"
+        palette_eyedropper: ["#9BBBD4", "#4588B5", "#65AD62", "#78B860", "#55A052", "#E39B62", "#E67B2E", "#DF8480", "#C03C34", "#B55D83", "#8856A7", "#9C7EB5", "#D6B76A", "#9E7065"]
+        typography_callouts: "Adjacent normal tissue / Tumor headers, numeric cluster centroids"
+        typography_optical_scale: "header 10.5pt, legend 8.0pt, L-axis 8.5pt"
+        spatial_proportion_anchors: "top 64% dual UMAP, bottom 36% 2-col legend"
+      B:
+        script: "src/panels/fig02/fig02_B.R"
+        x_in: 3.56
+        y_in: 0.08
+        width_in: 3.30
+        height_in: 3.85
+        label_pos: [3.54, 0.22]
+        native_pkg: "scCustomize + Seurat"
+        native_fn: "scCustomize::FeaturePlot_scCustom (2x2 module scores)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_caf_display.rds"
+        wiki_template_ref: "feature-umap-contrast-grid (candidate_direct_reuse)"
+        geometry_topology: "2x2_module_score_umap_grid"
+        frame_grid_separator: "no_axes_clean_white"
+        stroke_and_outliers: "geom_stroke: none, pt_size: 0.35"
+        legend_alignment: "individual_vertical_Min_Max_colorbar_right"
+        palette_eyedropper: ["#3288BD", "#66C2A5", "#E6F598", "#FDAE61", "#D53E4F"]
+        typography_callouts: "lpCAF, mCAF, tCAF, ifnCAF titles, Min/Max labels"
+        typography_optical_scale: "title 10.5pt, Min/Max 8.5pt"
+        spatial_proportion_anchors: "tight 2x2 grid matching 2A height"
+      C:
+        script: "src/panels/fig02/fig02_C.R"
+        x_in: 6.92
+        y_in: 0.08
+        width_in: 5.02
+        height_in: 3.85
+        label_pos: [6.88, 0.22]
+        native_pkg: "ComplexHeatmap"
+        native_fn: "ComplexHeatmap::Heatmap (3 vertically stacked blocks: Cox + Subtype Ro/e + Tissue Ro/e)"
+        native_level: "L1"
+        native_object_rds: "data_small/tables/tcga_brca_multivar_cox_36clusters.tsv + caf_roe_{subtype,tissue}.tsv + moesm5_inhouse_cox_official.tsv"
+        wiki_template_ref: "roe-centered-colorbar-heatmap (swap_data_dogfood_only)"
+        geometry_topology: "3_stacked_bordered_heatmaps_with_in_cell_roe_numbers_and_ph_na_hatch"
+        frame_grid_separator: "black_outer_frame_per_block_thin_white_inner_borders"
+        stroke_and_outliers: "rect_gp white lwd=1.0, border black lwd=1.2; PH-violated C3/C8/C12 grey with NA slash"
+        legend_alignment: "right_stacked_RiskProtective_then_dual_Ro_e_colorbars"
+        palette_eyedropper: ["#B83227", "#4C72B0", "#BDBDBD", "#FFF7EC", "#FDBB84", "#D95F02", "#FCFBFD", "#BCBDDC", "#6A1B9A"]
+        typography_callouts: "1-decimal Ro/e numbers in cells, * for p<0.05 (C11_tFib_ENO1), bottom rotated 90deg labels"
+        typography_optical_scale: "in-cell numbers 7.5pt, row labels 8.8pt, col labels 8.5pt, legend 8.2pt"
+        spatial_proportion_anchors: "14 cols wide, 2+5+3 rows stacked tightly with 2mm block gaps"
+      D:
+        script: "src/panels/fig02/fig02_D.R"
+        x_in: 0.06
+        y_in: 3.98
+        width_in: 8.48
+        height_in: 3.25
+        label_pos: [0.06, 4.10]
+        native_pkg: "ComplexHeatmap"
+        native_fn: "ComplexHeatmap::Heatmap (3-column-split Chemokines / MHC-I / MHC-II)"
+        native_level: "L1"
+        native_object_rds: "data_small/tables/caf_functional_genes_zscore.tsv"
+        wiki_template_ref: "dual-scale-pathway-comp-heatmap (reference)"
+        geometry_topology: "3_block_column_split_zscore_heatmap_top_brackets"
+        frame_grid_separator: "white_tile_gaps_lwd_0.9_top_black_group_lines"
+        stroke_and_outliers: "rect_gp white lwd=0.9, midpoint-anchored RdBu (-1..1)"
+        legend_alignment: "bottom_right_horizontal_Zscale_colorbar"
+        palette_eyedropper: ["#2166AC", "#67A9CF", "#F7F7F7", "#EF8A62", "#B2182B"]
+        typography_callouts: "Chemokines / MHC-I / MHC-II top labels, 14 paper_labels right, genes 90deg bottom"
+        typography_optical_scale: "group header 10pt, row labels 8.5pt, gene labels 7.5pt"
+        spatial_proportion_anchors: "47 genes across 3 blocks, 14 Fib rows"
+      E:
+        script: "src/panels/fig02/fig02_E.R"
+        x_in: 8.60
+        y_in: 3.98
+        width_in: 3.34
+        height_in: 3.25
+        label_pos: [8.56, 4.10]
+        native_pkg: "ComplexHeatmap"
+        native_fn: "ComplexHeatmap::Heatmap (PROGENy pathway activity)"
+        native_level: "L1"
+        native_object_rds: "data_small/tables/caf_progeny_top500.tsv"
+        wiki_template_ref: "dual-scale-pathway-comp-heatmap (reference)"
+        geometry_topology: "pathway_by_subcluster_zscore_heatmap"
+        frame_grid_separator: "white_tile_gaps_lwd_0.8"
+        stroke_and_outliers: "rect_gp white lwd=0.8, diverging blue-white-red (-2..2)"
+        legend_alignment: "bottom_right_vertical_Zscale_colorbar"
+        palette_eyedropper: ["#2B3B8F", "#8DA0CB", "#FFFFFF", "#F4A582", "#C62828"]
+        typography_callouts: "14 PROGENy pathways right, 14 Fib subclusters 90deg bottom, true minus signs"
+        typography_optical_scale: "row/col labels 7.8pt, legend 7.5pt"
+        spatial_proportion_anchors: "compact 14x14 square matrix"
+      F:
+        script: "src/panels/fig02/fig02_F.R"
+        x_in: 0.06
+        y_in: 7.28
+        width_in: 3.08
+        height_in: 3.35
+        label_pos: [0.06, 7.40]
+        native_pkg: "destiny + ggplot2 + tidydr"
+        native_fn: "destiny::DiffusionMap coordinates + tidydr::theme_dr"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/destiny_dm_caf.rds"
+        wiki_template_ref: "scrna-celltype-umap (reference)"
+        geometry_topology: "diffusion_map_scatter_numbered_clusters_dashed_trajectory"
+        frame_grid_separator: "corner_L_axes_DC1_DC2"
+        stroke_and_outliers: "geom_stroke: none, pt_size: 0.45, dashed trajectory arcs"
+        legend_alignment: "none_direct_integer_labels"
+        palette_eyedropper: ["#9BBBD4", "#4588B5", "#65AD62", "#E67B2E", "#C03C34", "#8856A7"]
+        typography_callouts: "Title: Differentiation state (Diffusion Map), DC_1/DC_2 corner labels"
+        typography_optical_scale: "title 10.2pt, centroids 8.5pt, axes 8.5pt"
+        spatial_proportion_anchors: "arch geometry fills 88% canvas"
+      G:
+        script: "src/panels/fig02/fig02_G.R"
+        x_in: 3.18
+        y_in: 7.28
+        width_in: 3.14
+        height_in: 3.35
+        label_pos: [3.16, 7.40]
+        native_pkg: "sctour + ggplot2"
+        native_fn: "sctour latent_vf grid velocity stream arrows over UMAP/latent pseudotime"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/sctour_caf_latent_vf.npz + data_small/tables/caf_sctour_trajectory.tsv"
+        wiki_template_ref: "rna-velocity (sctour)"
+        geometry_topology: "pseudotime_scatter_with_velocity_vector_field_arrows"
+        frame_grid_separator: "blank_canvas_bottom_bordered_horizontal_colorbar"
+        stroke_and_outliers: "viridis fill, crisp black curved velocity arrows lwd=0.45"
+        legend_alignment: "bottom_center_horizontal_framed_colorbar"
+        palette_eyedropper: ["#FDE725", "#5EC962", "#21918C", "#3B528B", "#440154"]
+        typography_callouts: "Title: Differentiation state (scTour)"
+        typography_optical_scale: "title 10.2pt"
+        spatial_proportion_anchors: "top 86% velocity field, bottom 14% framed colorbar"
+      H:
+        script: "src/panels/fig02/fig02_H.R"
+        x_in: 6.36
+        y_in: 7.28
+        width_in: 2.86
+        height_in: 3.35
+        label_pos: [6.34, 7.40]
+        native_pkg: "monocle3 + SCP + ggplot2"
+        native_fn: "monocle3::plot_cells / pseudotime PiYG"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/monocle3_cds_caf.rds"
+        wiki_template_ref: "monocle3-principal-graph"
+        geometry_topology: "monocle3_umap_pseudotime_PiYG"
+        frame_grid_separator: "blank_canvas_bottom_framed_colorbar"
+        stroke_and_outliers: "geom_stroke: none, PiYG ramp"
+        legend_alignment: "bottom_center_horizontal_framed_colorbar"
+        palette_eyedropper: ["#4D9221", "#B8E186", "#F7F7F7", "#F1B6DA", "#C51B7D"]
+        typography_callouts: "Title: Differentiation state (Monocle3)"
+        typography_optical_scale: "title 10.2pt"
+        spatial_proportion_anchors: "top 86% UMAP, bottom 14% PiYG bar"
+      I:
+        script: "src/panels/fig02/fig02_I.R"
+        x_in: 9.26
+        y_in: 7.28
+        width_in: 2.68
+        height_in: 3.35
+        label_pos: [9.24, 7.40]
+        native_pkg: "destiny + ggplot2"
+        native_fn: "Diffusion Map multi-module dominant score blend + 4 mini bars"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/destiny_dm_caf.rds + data_small/objects/seurat_caf_display.rds"
+        wiki_template_ref: "scrna-feature-umap-grid (reference)"
+        geometry_topology: "diffusion_map_4module_overlay_with_4_vertical_mini_colorbars"
+        frame_grid_separator: "corner_L_axes_DC1_DC2"
+        stroke_and_outliers: "geom_stroke: none, soft neutral #E2E2E2 low score, 4 hue highlights"
+        legend_alignment: "bottom_right_4_side_by_side_mini_colorbars"
+        palette_eyedropper: ["#D9534F", "#4CAF50", "#7E57C2", "#3B7DDD"]
+        typography_callouts: "iCAF, lpCAF, mCAF, ifnCAF on-plot labels + 4 mini bar titles"
+        typography_optical_scale: "labels 8.5pt, mini colorbar ticks 7.0pt"
+        spatial_proportion_anchors: "arch left-top, 4 mini bars tucked bottom-right"
+      J:
+        script: "src/panels/fig02/fig02_J.R"
+        x_in: 0.06
+        y_in: 10.68
+        width_in: 6.62
+        height_in: 5.66
+        label_pos: [0.06, 10.80]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "2 slices x 14 Fib signature means (4x7 spatial tile grid)"
+        native_level: "L2"
+        native_object_rds: "data_small/tables/fig2j_fib_signature_means.tsv + visium_rctd/seurat_visium_{CAA,LND}.rds"
+        wiki_template_ref: "spatial-black-canvas-hotspot (swap_data_dogfood_only; white bg per 400-DPI)"
+        geometry_topology: "4x7_spatial_spot_grid_2_slices_14_signatures"
+        frame_grid_separator: "white_background_no_axes_no_boxes"
+        stroke_and_outliers: "geom_stroke: none, fixed aspect ratio spatial coords"
+        legend_alignment: "bottom_right_horizontal_Spectral_bar"
+        palette_eyedropper: ["#5E4FA2", "#3288BD", "#66C2A5", "#E6F598", "#FDAE61", "#D53E4F"]
+        typography_callouts: "14 paper_label mini titles above each tile, Signature score legend"
+        typography_optical_scale: "tile title 6.8pt, legend 8.0pt"
+        spatial_proportion_anchors: "28 compact equal tiles (top 14 CAA, bottom 14 LND)"
+        uniform_tile_frame: "square_pad_coord(ratio=1, pad_mult=1.06) across CAA & LND (borderless equal square cells)"
+        legend_to_body_scale: "bottom horizontal Signature score bar <=0.32x grid width"
+      K:
+        script: "src/panels/fig02/fig02_K.R"
+        x_in: 6.72
+        y_in: 10.68
+        width_in: 5.22
+        height_in: 5.66
+        label_pos: [6.70, 10.80]
+        native_pkg: "CellChat + ggplot2"
+        native_fn: "CellChat::subsetCommunication + author PRGn shape=21 bubble plot"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/cellchat_fib_malig.rds + data_small/tables/fig2k_cellchat_fib_malig.tsv"
+        wiki_template_ref: "cellchat-dual-cohort-highlight-bubble (swap_data_dogfood_only)"
+        geometry_topology: "single_cohort_PRGn_outlined_bubble_matrix_with_red_y_highlights"
+        frame_grid_separator: "full_black_box_subtle_grey_grid"
+        stroke_and_outliers: "shape=21, colour=#111111, stroke=0.65, PRGn reversed fill"
+        legend_alignment: "bottom_left_side_by_side_prob_size_and_colorbar"
+        palette_eyedropper: ["#1B7837", "#A6DBA0", "#F7F7F7", "#C2A5CF", "#762A83"]
+        typography_callouts: "Key Fib->Malignant y-labels in crimson #C62828, LR pairs rotated 90deg bottom"
+        typography_optical_scale: "y labels 8.8pt, x labels 8.5pt, legends 8.0pt"
+        spatial_proportion_anchors: "matrix occupies top-right 72%, legends tucked bottom-left"
+        legend_4d_parity: "bottom-left anchor; vertical prob (left) + slim vertical PRGn Communication Probability bar (right), ticks >3pt"
+
+  fig03:
+    orig_ref: "review/orig_400dpi/fig03_orig_400dpi.png"
+    canvas_w_in: 12.00
+    canvas_h_in: 10.40
+    optical_scale: 1.667
+    excluded: ["F", "G", "H"]
+    notes_file: "runs/fig03_notes.md"
+    panels:
+      A:
+        script: "src/panels/fig03/fig03_A.R"
+        x_in: 0.06
+        y_in: 0.08
+        width_in: 5.62
+        height_in: 3.70
+        label_pos: [0.06, 0.22]
+        native_pkg: "corrplot"
+        native_fn: "corrplot::corrplot(type='full', order='hclust', addrect=5, rect.col='black')"
+        native_level: "L1"
+        native_object_rds: "data_small/tables/tcga_brca_bayesprism_fractions.tsv"
+        wiki_template_ref: "native corrplot (Iron Law 1/5)"
+        geometry_topology: "full_symmetric_correlation_matrix_with_diagonal_cluster_frames_and_right_leader_labels"
+        frame_grid_separator: "thin_grey_upper_grid_thick_black_cluster_boxes"
+        stroke_and_outliers: "rect.lwd=1.8 black, left vertical -1..1 RdBu colorbar"
+        legend_alignment: "left_vertical_colorbar_minus1_to_1"
+        palette_eyedropper: ["#67001F", "#D6604D", "#F7F7F7", "#4393C3", "#053061"]
+        typography_callouts: "clean celltype names right of diagonal, true minus signs on colorbar"
+        typography_optical_scale: "celltype labels 6.8pt, colorbar ticks 7.5pt"
+        spatial_proportion_anchors: "upper triangle + right label column balanced 62/38"
+      B:
+        script: "src/panels/fig03/fig03_B.R"
+        x_in: 5.74
+        y_in: 0.08
+        width_in: 6.20
+        height_in: 6.25
+        label_pos: [5.72, 0.22]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "Seurat Visium RCTD 4x4 spatial feature grid (2 high + 2 low ABCA8 slices)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/visium_rctd/seurat_visium_{LNA,LNC,GSM6433593,GSM6433599}.rds"
+        wiki_template_ref: "spatial-black-canvas-hotspot (swap_data_dogfood_only; white framed tiles per 400-DPI)"
+        geometry_topology: "4x4_framed_spatial_rctd_grid_2high_2low_slices"
+        frame_grid_separator: "crisp_thin_black_box_per_tile_horizontal_group_gap"
+        stroke_and_outliers: "panel border #111111 lwd=0.7, Spectral reversed fill"
+        legend_alignment: "bottom_right_horizontal_Cell_density_Min_Max"
+        palette_eyedropper: ["#3B4CC0", "#66C2A5", "#FFFFBF", "#FDAE61", "#D7191C"]
+        typography_callouts: "Column titles: Tumor cell / C10_lpFib_ABCA8 / CD8_Cytotoxic_T / Exhausted_T; left vertical group titles with true superscript ABCA8⁺"
+        typography_optical_scale: "col title 9.2pt, group label 9.0pt, legend 8.5pt"
+        spatial_proportion_anchors: "4x4 square tiles with clear gap between High (rows 1-2) and Low (rows 3-4)"
+        uniform_tile_frame: "16/16 identical square outer frames (<=1% W/H diff) via square_pad_coord + dedicated top column header row"
+        legend_to_body_scale: "bottom-right horizontal Cell density bar <=0.52x grid width"
+      C:
+        script: "src/panels/fig03/fig03_C.R"
+        x_in: 0.06
+        y_in: 3.82
+        width_in: 5.62
+        height_in: 2.52
+        label_pos: [0.06, 3.94]
+        native_pkg: "ggplot2"
+        native_fn: "ggplot2::geom_boxplot(outliers=TRUE) strictly from fig3c_primary_sample_groups.tsv + live BH assert"
+        native_level: "L1"
+        native_object_rds: "data_small/tables/fig3c_primary_sample_groups.tsv + data_small/tables/fig3c_checkpoint_primary.tsv + runs/fig3c_primary_group_receipt.json"
+        wiki_template_ref: "outlier-free-classic-grouped-boxplot (swap_data_dogfood_only; outliers retained per 400-DPI)"
+        geometry_topology: "2x4_classic_open_axis_grouped_boxplots_with_black_outliers"
+        frame_grid_separator: "open_classic_axes_no_grid"
+        stroke_and_outliers: "geom_stroke: #111111 lwd=0.55, outliers: shown black solid dots size=0.8"
+        legend_alignment: "none_x_axis_low_high_labels"
+        palette_eyedropper: ["#1B9E77", "#D95F02"]
+        typography_callouts: "8 gene titles, Expression y-axis, low/high x-axis, honest BH-FDR stars (PDCD1 ****, TIGIT ***, CD276 ***, TNFRSF4 *, others ns)"
+        typography_optical_scale: "gene title 9.5pt, axis title 8.5pt, ticks 8.0pt, stars 9.5pt"
+        spatial_proportion_anchors: "2 rows x 4 cols tight faceted layout"
+      D:
+        script: "src/panels/fig03/fig03_D.R"
+        x_in: 0.06
+        y_in: 6.42
+        width_in: 5.62
+        height_in: 3.90
+        label_pos: [0.06, 6.55]
+        native_pkg: "ggplot2"
+        native_fn: "Dual-strip Ligand/Receptor dotplot with directional L->R pairing arrows"
+        native_level: "L2"
+        native_object_rds: "data_small/tables/fig3d_checkpoint_lr_expr_pct.tsv"
+        wiki_template_ref: "native dual-strip checkpoint LR dotplot"
+        geometry_topology: "two_framed_horizontal_dot_strips_linked_by_black_directional_arrows"
+        frame_grid_separator: "full_black_box_per_strip_subtle_grid_blank_arrow_corridor"
+        stroke_and_outliers: "geom_stroke: none, Average Expression grey-to-red color, Percent Expressed size"
+        legend_alignment: "right_stacked_AverageExpression_top_PercentExpressed_bottom"
+        palette_eyedropper: ["#A8B2C1", "#D8C0C0", "#EF8A62", "#D7191C"]
+        typography_callouts: "Ligands (12) top strip, Receptors (9) bottom strip, exact directional arrows, vertical gene names in corridor"
+        typography_optical_scale: "strip y 9.5pt, gene names 7.8pt, legend 8.2pt"
+        spatial_proportion_anchors: "top strip 28%, arrow corridor 44%, bottom strip 28%"
+      E:
+        script: "src/panels/fig03/fig03_E.R"
+        x_in: 5.74
+        y_in: 6.42
+        width_in: 6.20
+        height_in: 3.90
+        label_pos: [5.72, 6.55]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "Visium H&E + Top-25% joint-high spots overlay + 2x2 marker expression maps"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/visium_rctd/seurat_visium_LNC.rds + data_small/tables/fig3e_joint_top25_spots.tsv"
+        wiki_template_ref: "spatial-black-canvas-hotspot (swap_data_dogfood_only; white framed per 400-DPI)"
+        geometry_topology: "left_HE_tissue_with_crimson_joint_high_spots_plus_right_2x2_framed_gene_maps"
+        frame_grid_separator: "left_borderless_HE_right_2x2_thin_black_boxes"
+        stroke_and_outliers: "crimson #E31A1C highlighted joint spots, Spectral reversed gene expression"
+        legend_alignment: "bottom_right_horizontal_Expression_Min_Max"
+        palette_eyedropper: ["#E31A1C", "#D9D9D9", "#3B4CC0", "#66C2A5", "#FDAE61", "#D7191C"]
+        typography_callouts: "Left title C10_lpFib_ABCA8/T cell; Right titles LGALS3 (LGALS9 absent in Visium probes), HAVCR2, CD86, CTLA4"
+        typography_optical_scale: "titles 10pt, legend 8.5pt"
+        spatial_proportion_anchors: "left H&E 48% width, right 2x2 maps 52% width"
+        uniform_tile_frame: "4/4 identical right 2x2 square outer frames (<=1% W/H diff) via square_pad_coord"
+        legend_to_body_scale: "bottom horizontal Expression bar <=0.65x right 2x2 matrix width"
+
+  fig04:
+    orig_ref: "review/orig_400dpi/fig04_orig_400dpi.png"
+    canvas_w_in: 12.00
+    canvas_h_in: 16.90
+    optical_scale: 1.667
+    excluded: []
+    notes_file: "runs/fig04_notes.md"
+    panels:
+      A:
+        script: "src/panels/fig04/fig04_A.R"
+        x_in: 0.06
+        y_in: 0.08
+        width_in: 4.25
+        height_in: 3.80
+        label_pos: [0.06, 0.22]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "Seurat::DimPlot split Normal/Tumor EC fastMNNUMAP2D"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_ec_display.rds"
+        wiki_template_ref: "split-condition-umap (candidate_direct_reuse)"
+        geometry_topology: "side_by_side_condition_highlight_umap_over_grey_silhouette"
+        frame_grid_separator: "blank_canvas_no_axes"
+        stroke_and_outliers: "geom_stroke: none, grey bg, 12 EC colors fg"
+        legend_alignment: "bottom_2column_12_subclusters"
+        palette_eyedropper: ["#3B6998", "#5B8EC2", "#B86B9E", "#9C7EB5", "#6B86A8", "#4A5A78", "#8E939C", "#A0625C", "#786C6A", "#9B7BA3", "#C7A687", "#C75B46"]
+        typography_callouts: "Adjacent normal tissue / Tumor headers, cluster integers 1..12"
+        typography_optical_scale: "header 10.5pt, legend 8.5pt"
+        spatial_proportion_anchors: "top 64% dual UMAP, bottom 36% 2-col legend"
+      B:
+        script: "src/panels/fig04/fig04_B.R"
+        x_in: 4.35
+        y_in: 0.08
+        width_in: 3.18
+        height_in: 3.80
+        label_pos: [4.33, 0.22]
+        native_pkg: "scCustomize + Seurat"
+        native_fn: "scCustomize::FeaturePlot_scCustom (SEMA3G, ACKR1, RGCC, LYVE1)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_ec_display.rds"
+        wiki_template_ref: "scrna-feature-umap-grid (candidate_direct_reuse)"
+        geometry_topology: "2x2_marker_umap_shared_Min_Max_bar"
+        frame_grid_separator: "blank_canvas_no_axes"
+        stroke_and_outliers: "geom_stroke: none, grey zero background, Spectral/RdYlBu high"
+        legend_alignment: "middle_right_shared_vertical_Min_Max_bar"
+        palette_eyedropper: ["#DCDCDC", "#3288BD", "#FEE08B", "#F46D43", "#D53E4F"]
+        typography_callouts: "SEMA3G, ACKR1, RGCC, LYVE1 titles"
+        typography_optical_scale: "title 10.5pt, Min/Max 8.5pt"
+        spatial_proportion_anchors: "2x2 square plots + narrow right shared bar"
+      C:
+        script: "src/panels/fig04/fig04_C.R"
+        x_in: 7.58
+        y_in: 0.08
+        width_in: 4.36
+        height_in: 3.80
+        label_pos: [7.54, 0.22]
+        native_pkg: "ComplexHeatmap"
+        native_fn: "ComplexHeatmap::Heatmap (12 EC Cox + 5 Subtype Ro/e + 3 Tissue Ro/e)"
+        native_level: "L1"
+        native_object_rds: "data_small/tables/tcga_brca_multivar_cox_36clusters.tsv + endo_roe_{subtype,tissue}.tsv + moesm5_inhouse_cox_official.tsv"
+        wiki_template_ref: "roe-centered-colorbar-heatmap (swap_data_dogfood_only)"
+        geometry_topology: "3_stacked_bordered_heatmaps_with_in_cell_roe_numbers"
+        frame_grid_separator: "black_outer_frame_per_block_thin_white_inner"
+        stroke_and_outliers: "rect_gp white lwd=1.0, border black lwd=1.2"
+        legend_alignment: "right_stacked_RiskProtective_and_dual_Ro_e"
+        palette_eyedropper: ["#B83227", "#4C72B0", "#FFF7EC", "#FDBB84", "#D95F02", "#FCFBFD", "#BCBDDC", "#6A1B9A"]
+        typography_callouts: "1-decimal Ro/e, honest Cox p<0.05 stars (C2_ArtEC_DLL4 *, C8_emtEC_CD24 * in TCGA; C5/C6 ** in Inhouse)"
+        typography_optical_scale: "in-cell 7.5pt, labels 8.2pt"
+        spatial_proportion_anchors: "12 cols x (2+5+3) rows"
+      D:
+        script: "src/panels/fig04/fig04_D.R"
+        x_in: 0.06
+        y_in: 3.94
+        width_in: 8.95
+        height_in: 3.30
+        label_pos: [0.06, 4.06]
+        native_pkg: "ComplexHeatmap"
+        native_fn: "ComplexHeatmap::Heatmap (multi-block EC functional gene Z-score)"
+        native_level: "L1"
+        native_object_rds: "data_small/tables/endo_functional_genes_zscore.tsv"
+        wiki_template_ref: "dual-scale-pathway-comp-heatmap (reference)"
+        geometry_topology: "multi_block_column_split_zscore_heatmap"
+        frame_grid_separator: "white_tile_gaps_lwd_0.9"
+        stroke_and_outliers: "rect_gp white lwd=0.9, RdBu (-1..1)"
+        legend_alignment: "bottom_right_horizontal_Zscale_colorbar"
+        palette_eyedropper: ["#2166AC", "#67A9CF", "#F7F7F7", "#EF8A62", "#B2182B"]
+        typography_callouts: "12 EC paper_labels right, genes 90deg bottom"
+        typography_optical_scale: "row labels 8.4pt, gene labels 7.2pt"
+        spatial_proportion_anchors: "12 rows x functional gene blocks"
+      E:
+        script: "src/panels/fig04/fig04_E.R"
+        x_in: 9.06
+        y_in: 3.94
+        width_in: 2.88
+        height_in: 3.30
+        label_pos: [9.02, 4.06]
+        native_pkg: "ComplexHeatmap"
+        native_fn: "ComplexHeatmap::Heatmap (EC PROGENy 14x12)"
+        native_level: "L1"
+        native_object_rds: "data_small/tables/endo_progeny_top500.tsv"
+        wiki_template_ref: "dual-scale-pathway-comp-heatmap (reference)"
+        geometry_topology: "pathway_by_subcluster_zscore_heatmap"
+        frame_grid_separator: "white_tile_gaps_lwd_0.8"
+        stroke_and_outliers: "rect_gp white lwd=0.8, diverging blue-white-red (-2..2)"
+        legend_alignment: "bottom_right_vertical_Zscale_colorbar"
+        palette_eyedropper: ["#2B3B8F", "#8DA0CB", "#FFFFFF", "#F4A582", "#C62828"]
+        typography_callouts: "14 pathways right, 12 EC clusters 90deg bottom"
+        typography_optical_scale: "labels 7.6pt"
+        spatial_proportion_anchors: "compact 14x12 matrix"
+      F:
+        script: "src/panels/fig04/fig04_F.R"
+        x_in: 0.06
+        y_in: 7.30
+        width_in: 5.20
+        height_in: 3.05
+        label_pos: [0.06, 7.42]
+        native_pkg: "destiny + ggplot2 + tidydr"
+        native_fn: "Dual Diffusion Map (1,799 finite-pt unbiased C1-C9 ECs + stats::loess span=0.85 monocle3 pseudotime curve, 5th-95th pct 30 pts)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_ec_unbiased.rds + data_small/tables/endo_monocle3_pseudotime.tsv"
+        wiki_template_ref: "scrna-celltype-umap (reference)"
+        geometry_topology: "side_by_side_cluster_and_pseudotime_diffusion_map"
+        frame_grid_separator: "corner_L_axes_DC1_DC2_left_panel"
+        stroke_and_outliers: "geom_stroke: none, red dashed curved arrow on left, Spectral right"
+        legend_alignment: "bottom_center_framed_horizontal_bar_under_right_subpanel"
+        palette_eyedropper: ["#5E4FA2", "#66C2A5", "#FEE08B", "#F46D43", "#D53E4F"]
+        typography_callouts: "Title: Differentiation state (Diffusion Map)"
+        typography_optical_scale: "title 10.0pt, centroid integers 8.2pt"
+        spatial_proportion_anchors: "two equal side-by-side diffusion maps"
+      G:
+        script: "src/panels/fig04/fig04_G.R"
+        x_in: 5.30
+        y_in: 7.30
+        width_in: 3.40
+        height_in: 3.05
+        label_pos: [5.28, 7.42]
+        native_pkg: "monocle3 + ggplot2"
+        native_fn: "monocle3 EC UMAP PiYG pseudotime"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/monocle3_cds_ec.rds"
+        wiki_template_ref: "monocle3-principal-graph"
+        geometry_topology: "monocle3_umap_pseudotime_PiYG"
+        frame_grid_separator: "blank_canvas_bottom_framed_colorbar"
+        stroke_and_outliers: "geom_stroke: none, PiYG ramp"
+        legend_alignment: "bottom_center_horizontal_framed_bar"
+        palette_eyedropper: ["#4D9221", "#B8E186", "#F7F7F7", "#F1B6DA", "#C51B7D"]
+        typography_callouts: "Title: Differentiation state (Monocle3)"
+        typography_optical_scale: "title 10.0pt"
+        spatial_proportion_anchors: "top 86% UMAP, bottom 14% PiYG bar"
+      H:
+        script: "src/panels/fig04/fig04_H.R"
+        x_in: 8.74
+        y_in: 7.30
+        width_in: 3.20
+        height_in: 3.05
+        label_pos: [8.72, 7.42]
+        native_pkg: "destiny + ggplot2"
+        native_fn: "Diffusion Map dual Stalk-like (red) / Tip-like (blue) score overlay (n=1,799 on exact 4F coordinates)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_ec_unbiased.rds + runs/fig04_ec_bv_diffusion.tsv"
+        wiki_template_ref: "scrna-feature-umap-grid (reference)"
+        geometry_topology: "diffusion_map_bivariate_red_blue_score_overlay"
+        frame_grid_separator: "blank_canvas_no_axes"
+        stroke_and_outliers: "geom_stroke: none, neutral grey low, crimson Stalk + steel-blue Tip"
+        legend_alignment: "right_stacked_Stalk_like_top_Tip_like_bottom"
+        palette_eyedropper: ["#D9D9D9", "#D73027", "#4575B4"]
+        typography_callouts: "Stalk-like score / Tip-like score vertical bars"
+        typography_optical_scale: "legend title 8.8pt, ticks 7.8pt"
+        spatial_proportion_anchors: "left 76% plot, right 24% stacked colorbars"
+        legend_to_body_scale: "stacked Stalk-like + Tip-like vertical colorbars restrained to ~0.78x data body height (<=0.90x)"
+      I:
+        script: "src/panels/fig04/fig04_I.R"
+        x_in: 0.06
+        y_in: 10.42
+        width_in: 6.86
+        height_in: 3.16
+        label_pos: [0.06, 10.54]
+        native_pkg: "ComplexHeatmap"
+        native_fn: "ComplexHeatmap::Heatmap + anno_barplot (top & right Total interactions x10^3)"
+        native_level: "L1"
+        native_object_rds: "data_small/tables/fig4i_cpdb_ec_stromal_counts.tsv"
+        wiki_template_ref: "native ComplexHeatmap CellPhoneDB count matrix"
+        geometry_topology: "12_EC_rows_by_36_stromal_cols_heatmap_with_top_and_right_grey_barplots"
+        frame_grid_separator: "white_tile_gaps_lwd_0.7_framed_bar_bars"
+        stroke_and_outliers: "author palette #7570B3 -> white -> #D95F02, dark grey bars #737373"
+        legend_alignment: "bottom_right_interactions_vertical_colorbar"
+        palette_eyedropper: ["#7570B3", "#BDB9D9", "#FFFFFF", "#F4B183", "#D95F02"]
+        typography_callouts: "Total number of interactions ×10³ header, 12 EC rows right, 36 stromal cols 90deg bottom"
+        typography_optical_scale: "row labels 7.2pt, col labels 6.6pt, bar axis 7.0pt"
+        spatial_proportion_anchors: "top bar 16%, main heatmap 58%, bottom labels 26%"
+      J:
+        script: "src/panels/fig04/fig04_J.R"
+        x_in: 0.06
+        y_in: 13.64
+        width_in: 6.86
+        height_in: 3.20
+        label_pos: [0.06, 13.76]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "3x6 (18 tiles) EC spatial RCTD feature grid"
+        native_level: "L2"
+        native_object_rds: "data_small/tables/fig4j_ec_spatial_6slices.tsv"
+        wiki_template_ref: "spatial-black-canvas-hotspot (swap_data_dogfood_only; white bg per 400-DPI)"
+        geometry_topology: "3_EC_subtypes_by_6_slices_18_spatial_tiles"
+        frame_grid_separator: "white_background_no_axes"
+        stroke_and_outliers: "geom_stroke: none, Spectral reversed fill"
+        legend_alignment: "mini_horizontal_colorbar_above_col1_each_row"
+        palette_eyedropper: ["#5E4FA2", "#3288BD", "#66C2A5", "#E6F598", "#FDAE61", "#D53E4F"]
+        typography_callouts: "Left row titles: C4_TipEC_PGF, C5_VenEC_HIF1A, C9_emtEC_COL1A1"
+        typography_optical_scale: "row titles 8.5pt rotated 90deg"
+        spatial_proportion_anchors: "3 rows x 6 equal tiles filling 6.86 x 3.20 in"
+        uniform_tile_frame: "18/18 identical centered square viewports via square_pad_coord + dedicated mini-bar header row"
+        legend_to_body_scale: "per-row mini horizontal bar strictly above tile 1 (~0.17x row width)"
+      K:
+        script: "src/panels/fig04/fig04_K.R"
+        x_in: 6.98
+        y_in: 10.42
+        width_in: 4.96
+        height_in: 6.42
+        label_pos: [6.96, 10.54]
+        native_pkg: "ggplot2"
+        native_fn: "Horizontal multi-dot metabolic lollipop chart (scMetabolism AUCell + limma)"
+        native_level: "L2"
+        native_object_rds: "data_small/tables/endo_metabolism_aucell_limma.tsv"
+        wiki_template_ref: "scMetabolism AUCell limma dotchart"
+        geometry_topology: "horizontal_grey_ribbon_with_colored_sized_dots_per_pathway"
+        frame_grid_separator: "full_thin_grey_box_subtle_vertical_grid"
+        stroke_and_outliers: "grey horizontal range bars #D4D4D4, colored solid circles sized by logFC"
+        legend_alignment: "bottom_2block_logFC_size_left_celltype_2col_right"
+        palette_eyedropper: ["#A6CEE3", "#1F78B4", "#B2DF8A", "#33A02C", "#FB9A99", "#E31A1C", "#FDBF6F", "#FF7F00", "#CAB2D6", "#6A3D9A", "#8C564B", "#7F7F7F"]
+        typography_callouts: "Title: Top3_Metabolic_pathway, x-axis: −Log (P value) with true minus sign"
+        typography_optical_scale: "title 11pt, pathway labels 8.2pt, x-axis 9.5pt, legend 7.6pt"
+        spatial_proportion_anchors: "top 78% chart, bottom 22% legends"
+
+  fig05:
+    orig_ref: "review/orig_400dpi/fig05_orig_400dpi.png"
+    canvas_w_in: 12.00
+    canvas_h_in: 16.80
+    optical_scale: 1.667
+    excluded: []
+    notes_file: "runs/fig05_notes.md"
+    panels:
+      A:
+        script: "src/panels/fig05/fig05_A.R"
+        x_in: 0.06
+        y_in: 0.08
+        width_in: 4.35
+        height_in: 3.78
+        label_pos: [0.06, 0.22]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "Seurat::DimPlot split Normal/Tumor Mural HarmonyUMAP2D"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_mural_display.rds"
+        wiki_template_ref: "split-condition-umap (candidate_direct_reuse)"
+        geometry_topology: "side_by_side_condition_highlight_umap_over_grey_silhouette"
+        frame_grid_separator: "blank_canvas_no_axes"
+        stroke_and_outliers: "geom_stroke: none, grey bg, 10 Mural colors fg"
+        legend_alignment: "bottom_2column_10_subclusters"
+        palette_eyedropper: ["#9E4747", "#C9A96A", "#C4B59B", "#D8BFD8", "#E3A7B8", "#C88A4B", "#9A6340", "#8B4C39", "#699B74", "#C2CE98"]
+        typography_callouts: "Adjacent normal tissue / Tumor headers, integers 1..10"
+        typography_optical_scale: "header 10.5pt, legend 8.4pt"
+        spatial_proportion_anchors: "top 66% dual UMAP, bottom 34% 2-col legend"
+      B:
+        script: "src/panels/fig05/fig05_B.R"
+        x_in: 4.46
+        y_in: 0.08
+        width_in: 3.30
+        height_in: 3.78
+        label_pos: [4.38, 0.22]
+        native_pkg: "scCustomize + Seurat"
+        native_fn: "scCustomize::FeaturePlot_scCustom (Angiogenic, Quiescent, ACTA2, RGS5)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_mural_display.rds"
+        wiki_template_ref: "feature-umap-contrast-grid (candidate_direct_reuse)"
+        geometry_topology: "2x2_signature_and_gene_umap_grid"
+        frame_grid_separator: "blank_canvas_no_axes"
+        stroke_and_outliers: "geom_stroke: none, Spectral reversed ramp"
+        legend_alignment: "individual_right_vertical_colorbar_per_subplot"
+        palette_eyedropper: ["#3288BD", "#66C2A5", "#E6F598", "#FDAE61", "#D53E4F"]
+        typography_callouts: "Angiogenic_signature, Quiescent_signature, ACTA2, RGS5"
+        typography_optical_scale: "title 9.5pt"
+        spatial_proportion_anchors: "tight 2x2 grid"
+      C:
+        script: "src/panels/fig05/fig05_C.R"
+        x_in: 7.82
+        y_in: 0.08
+        width_in: 4.12
+        height_in: 3.78
+        label_pos: [7.78, 0.22]
+        native_pkg: "ComplexHeatmap"
+        native_fn: "ComplexHeatmap::Heatmap (10 Mural Cox + 5 Subtype Ro/e + 3 Tissue Ro/e)"
+        native_level: "L1"
+        native_object_rds: "data_small/tables/tcga_brca_multivar_cox_36clusters.tsv + pvl_roe_{subtype,tissue}.tsv + moesm5_inhouse_cox_official.tsv"
+        wiki_template_ref: "roe-centered-colorbar-heatmap (swap_data_dogfood_only)"
+        geometry_topology: "3_stacked_bordered_heatmaps_with_in_cell_roe_numbers"
+        frame_grid_separator: "black_outer_frame_per_block_white_inner"
+        stroke_and_outliers: "rect_gp white lwd=1.0, border black lwd=1.2"
+        legend_alignment: "right_stacked_RiskProtective_and_dual_Ro_e"
+        palette_eyedropper: ["#B83227", "#4C72B0", "#FFF7EC", "#FDBB84", "#D95F02", "#FCFBFD", "#BCBDDC", "#6A1B9A"]
+        typography_callouts: "1-decimal Ro/e, honest Cox p<0.05 stars (C4_tPC_SEPT7 * TCGA; C1_tPC_COL3A1 *, C2_SMC_FN1 ** Inhouse)"
+        typography_optical_scale: "in-cell 7.5pt, labels 8.2pt"
+        spatial_proportion_anchors: "10 cols x (2+5+3) rows"
+      D:
+        script: "src/panels/fig05/fig05_D.R"
+        x_in: 0.06
+        y_in: 3.92
+        width_in: 8.64
+        height_in: 3.08
+        label_pos: [0.06, 4.04]
+        native_pkg: "ComplexHeatmap"
+        native_fn: "ComplexHeatmap::Heatmap (Mural functional Chemokines/MHC Z-score)"
+        native_level: "L1"
+        native_object_rds: "data_small/objects/seurat_mural_display.rds + data_small/tables/pvl_functional_genes_zscore.tsv"
+        wiki_template_ref: "dual-scale-pathway-comp-heatmap (reference)"
+        geometry_topology: "2_block_Chemokines_and_MHC_zscore_heatmap"
+        frame_grid_separator: "white_tile_gaps_lwd_0.9"
+        stroke_and_outliers: "rect_gp white lwd=0.9, RdBu (-1..1)"
+        legend_alignment: "bottom_right_vertical_Zscale_colorbar"
+        palette_eyedropper: ["#2166AC", "#67A9CF", "#F7F7F7", "#EF8A62", "#B2182B"]
+        typography_callouts: "10 Mural paper_labels right, genes 90deg bottom"
+        typography_optical_scale: "row labels 8.4pt, gene labels 7.4pt"
+        spatial_proportion_anchors: "10 rows x Chemokine + MHC blocks"
+      E:
+        script: "src/panels/fig05/fig05_E.R"
+        x_in: 8.76
+        y_in: 3.92
+        width_in: 3.18
+        height_in: 3.08
+        label_pos: [8.72, 4.04]
+        native_pkg: "ComplexHeatmap"
+        native_fn: "ComplexHeatmap::Heatmap (Mural PROGENy 14x10)"
+        native_level: "L1"
+        native_object_rds: "data_small/tables/pvl_progeny_top500.tsv"
+        wiki_template_ref: "dual-scale-pathway-comp-heatmap (reference)"
+        geometry_topology: "pathway_by_subcluster_zscore_heatmap"
+        frame_grid_separator: "white_tile_gaps_lwd_0.8"
+        stroke_and_outliers: "rect_gp white lwd=0.8, blue-white-red"
+        legend_alignment: "bottom_right_vertical_Zscale_colorbar"
+        palette_eyedropper: ["#2B3B8F", "#8DA0CB", "#FFFFFF", "#F4A582", "#C62828"]
+        typography_callouts: "14 pathways right, 10 Mural clusters 90deg bottom"
+        typography_optical_scale: "labels 7.8pt"
+        spatial_proportion_anchors: "14x10 compact matrix"
+      F:
+        script: "src/panels/fig05/fig05_F.R"
+        x_in: 0.06
+        y_in: 7.06
+        width_in: 5.34
+        height_in: 3.08
+        label_pos: [0.06, 7.18]
+        native_pkg: "destiny + ggplot2 + tidydr"
+        native_fn: "Dual Mural Diffusion Map (2,000 cells + two subcluster-grouped stats::loess span=0.85 monocle3 pseudotime arrows, 4th-96th pct 25 pts)"
+        native_level: "L2"
+        native_object_rds: "data_small/tables/pvl_diffusionmap.tsv + data_small/tables/pvl_monocle3_pseudotime.tsv"
+        wiki_template_ref: "scrna-celltype-umap (reference)"
+        geometry_topology: "side_by_side_cluster_and_pseudotime_diffusion_map"
+        frame_grid_separator: "corner_L_axes_DC1_DC2_left"
+        stroke_and_outliers: "geom_stroke: none, two red curved arrows, Spectral right"
+        legend_alignment: "bottom_center_framed_horizontal_bar_right"
+        palette_eyedropper: ["#5E4FA2", "#66C2A5", "#FEE08B", "#F46D43", "#D53E4F"]
+        typography_callouts: "Title: Differentiation state (Diffusion Map)"
+        typography_optical_scale: "title 10.0pt, centroids 8.2pt"
+        spatial_proportion_anchors: "two equal side-by-side diffusion maps"
+      G:
+        script: "src/panels/fig05/fig05_G.R"
+        x_in: 5.44
+        y_in: 7.06
+        width_in: 3.34
+        height_in: 3.08
+        label_pos: [5.42, 7.18]
+        native_pkg: "monocle3 + ggplot2"
+        native_fn: "monocle3 Mural UMAP PiYG pseudotime"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/monocle3_cds_mural.rds"
+        wiki_template_ref: "monocle3-principal-graph"
+        geometry_topology: "monocle3_umap_pseudotime_PiYG"
+        frame_grid_separator: "blank_canvas_bottom_framed_colorbar"
+        stroke_and_outliers: "geom_stroke: none, PiYG ramp"
+        legend_alignment: "bottom_center_horizontal_framed_bar"
+        palette_eyedropper: ["#4D9221", "#B8E186", "#F7F7F7", "#F1B6DA", "#C51B7D"]
+        typography_callouts: "Title: Differentiation state (Monocle3)"
+        typography_optical_scale: "title 10.0pt"
+        spatial_proportion_anchors: "top 86% UMAP, bottom 14% bar"
+      H:
+        script: "src/panels/fig05/fig05_H.R"
+        x_in: 8.82
+        y_in: 7.06
+        width_in: 3.12
+        height_in: 3.08
+        label_pos: [8.80, 7.18]
+        native_pkg: "destiny + ggplot2"
+        native_fn: "Diffusion Map dual Angiogenic (red) / Quiescent (blue) score overlay"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/destiny_dm_mural.rds + data_small/objects/seurat_mural_display.rds"
+        wiki_template_ref: "scrna-feature-umap-grid (reference)"
+        geometry_topology: "diffusion_map_bivariate_red_blue_score_overlay"
+        frame_grid_separator: "blank_canvas_no_axes"
+        stroke_and_outliers: "geom_stroke: none, grey low, crimson Angiogenic + blue Quiescent"
+        legend_alignment: "bottom_right_side_by_side_Angiogenic_Quiescent_bars"
+        palette_eyedropper: ["#D9D9D9", "#B2182B", "#2166AC"]
+        typography_callouts: "Quiescent_signature / Angiogenic_signature annotations + dual bars"
+        typography_optical_scale: "labels 8.5pt, ticks 7.2pt"
+        spatial_proportion_anchors: "plot fills top-left, 2 mini bars tucked bottom-right"
+      I:
+        script: "src/panels/fig05/fig05_I.R"
+        x_in: 0.06
+        y_in: 10.20
+        width_in: 3.55
+        height_in: 6.52
+        label_pos: [0.06, 10.32]
+        native_pkg: "mgcv + ggplot2"
+        native_fn: "mgcv::gam 8-gene pseudotime smooth curves (4x2 grid)"
+        native_level: "L1"
+        native_object_rds: "data_small/objects/gam_fig5i_mural.rds + data_small/tables/pvl_fig5i_gam_curves.tsv"
+        wiki_template_ref: "monocle3-principal-graph (mgcv::gam)"
+        geometry_topology: "4x2_framed_smooth_curve_grid"
+        frame_grid_separator: "full_black_box_per_gene_no_grid"
+        stroke_and_outliers: "sea-green #4D9E7A smooth line lwd=1.3 + soft SE ribbon"
+        legend_alignment: "none"
+        palette_eyedropper: ["#4D9E7A", "#C7E4D6"]
+        typography_callouts: "COL6A3, MUSTN1, SORBS2, CCL21, NET1, THY1, RERGL, MYH11 titles; Pseudotime x-axis"
+        typography_optical_scale: "title 10.0pt, axis 8.5pt, ticks 8.0pt"
+        spatial_proportion_anchors: "4 rows x 2 cols crisp square boxes"
+      J:
+        script: "src/panels/fig05/fig05_J.R"
+        x_in: 3.66
+        y_in: 10.20
+        width_in: 3.16
+        height_in: 6.52
+        label_pos: [3.64, 10.32]
+        native_pkg: "CellChat + ggplot2"
+        native_fn: "CellChat::subsetCommunication + author PRGn shape=21 bubble plot"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/cellchat_mural_ec.rds + data_small/tables/fig5j_cellchat_mural_ec.tsv"
+        wiki_template_ref: "cellchat-dual-cohort-highlight-bubble (swap_data_dogfood_only)"
+        geometry_topology: "2col_by_13row_PRGn_outlined_bubble_matrix"
+        frame_grid_separator: "full_black_box_subtle_grid"
+        stroke_and_outliers: "shape=21, colour=#111111, stroke=0.65, PRGn reversed fill"
+        legend_alignment: "bottom_left_prob_size_and_colorbar"
+        palette_eyedropper: ["#1B7837", "#A6DBA0", "#F7F7F7", "#C2A5CF", "#762A83"]
+        typography_callouts: "13 LR pairs on y, C1_tPC_COL3A1 & C2_SMC_FN1 rotated 90deg on x"
+        typography_optical_scale: "y labels 8.2pt, x labels 8.8pt, legend 7.8pt"
+        spatial_proportion_anchors: "narrow 2-col tall matrix right, legends tucked bottom-left"
+        legend_4d_parity: "bottom-left anchor; vertical prob (left) + slim vertical PRGn Communication Probability bar (right), 1:1 to 400-DPI Fig 5J"
+      K:
+        script: "src/panels/fig05/fig05_K.R"
+        x_in: 6.86
+        y_in: 10.20
+        width_in: 5.08
+        height_in: 6.52
+        label_pos: [6.84, 10.32]
+        native_pkg: "ggplot2"
+        native_fn: "Horizontal multi-dot metabolic lollipop chart (Mural scMetabolism AUCell + limma)"
+        native_level: "L2"
+        native_object_rds: "data_small/tables/pvl_metabolism_aucell_limma.tsv"
+        wiki_template_ref: "scMetabolism AUCell limma dotchart"
+        geometry_topology: "horizontal_grey_ribbon_with_colored_sized_dots_per_pathway"
+        frame_grid_separator: "full_thin_grey_box_subtle_vertical_grid"
+        stroke_and_outliers: "grey horizontal range bars #D4D4D4, colored dots sized by logFC"
+        legend_alignment: "bottom_2block_logFC_size_left_celltype_2col_right"
+        palette_eyedropper: ["#C88A4B", "#1F78B4", "#A6CEE3", "#33A02C", "#F4A5B5", "#8B4C39", "#9B7BA3", "#DF7E7E", "#8E939C", "#C2CE98"]
+        typography_callouts: "Title: Top_Metabolic_pathway, x-axis: −Log (P value)"
+        typography_optical_scale: "title 11pt, pathway labels 8.4pt, x-axis 9.5pt, legend 7.8pt"
+        spatial_proportion_anchors: "top 78% chart, bottom 22% legends"
+
+  fig06:
+    orig_ref: "review/orig_400dpi/fig06_orig_400dpi.png"
+    canvas_w_in: 12.00
+    canvas_h_in: 15.60
+    optical_scale: 1.667
+    excluded: []
+    notes_file: "runs/fig06_notes.md"
+    panels:
+      A:
+        script: "src/panels/fig06/fig06_A.R"
+        x_in: 0.06
+        y_in: 0.08
+        width_in: 4.10
+        height_in: 5.36
+        label_pos: [0.06, 0.22]
+        native_pkg: "Seurat + tidydr"
+        native_fn: "Seurat::RunUMAP(pca) + DimPlot + tidydr::theme_dr + 3-col legend"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_tme_stromal_merged.rds"
+        wiki_template_ref: "scrna-celltype-umap (candidate_direct_reuse)"
+        geometry_topology: "full_tme_stromal_umap_with_corner_L_axes_and_3col_legend"
+        frame_grid_separator: "corner_L_axes_UMAP_1_UMAP_2"
+        stroke_and_outliers: "geom_stroke: none, pt_size: 0.35"
+        legend_alignment: "bottom_3column_compact_49_groups"
+        palette_eyedropper: ["#9BBBD4", "#65AD62", "#E67B2E", "#C03C34", "#8856A7", "#3B6998", "#B86B9E", "#C88A4B", "#1B9E77", "#D95F02"]
+        typography_callouts: "UMAP_1 / UMAP_2 corner labels, 3-col legible legend"
+        typography_optical_scale: "legend 6.5pt, axis 8.5pt"
+        spatial_proportion_anchors: "top 58% UMAP, bottom 42% 3-col legend"
+      B:
+        script: "src/panels/fig06/fig06_B.R"
+        x_in: 4.22
+        y_in: 0.08
+        width_in: 7.72
+        height_in: 5.36
+        label_pos: [4.20, 0.22]
+        native_pkg: "ComplexHeatmap"
+        native_fn: "ComplexHeatmap::Heatmap (TME rows x 36 Stromal cols + top/right barplots + lineage brackets)"
+        native_level: "L1"
+        native_object_rds: "data_small/tables/fig6b_cpdb_tme_stromal_counts.tsv"
+        wiki_template_ref: "native ComplexHeatmap CellPhoneDB count matrix"
+        geometry_topology: "TME_by_36_stromal_heatmap_with_top_right_barplots_and_Fib_EC_Mural_brackets"
+        frame_grid_separator: "white_tile_gaps_lwd_0.7_bottom_lineage_brackets"
+        stroke_and_outliers: "author palette #7570B3 -> white -> #D95F02, dark grey bars #737373"
+        legend_alignment: "bottom_right_interactions_vertical_colorbar"
+        palette_eyedropper: ["#7570B3", "#BDB9D9", "#FFFFFF", "#F4B183", "#D95F02"]
+        typography_callouts: "Total number of interactions 10³, Fib / EC / Mural cell bottom brackets"
+        typography_optical_scale: "row labels 7.8pt, col labels 7.0pt, bracket labels 8.8pt bold"
+        spatial_proportion_anchors: "top bar 14%, main matrix 54%, bottom cols + brackets 32%"
+      C:
+        script: "src/panels/fig06/fig06_C.R"
+        x_in: 0.06
+        y_in: 5.50
+        width_in: 4.32
+        height_in: 6.60
+        label_pos: [0.06, 5.62]
+        native_pkg: "CellChat + ggplot2"
+        native_fn: "CellChat::subsetCommunication (C8_iFib_CCL19 -> TME) PRGn bubble plot"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/cellchat_tme_all.rds + data_small/tables/fig6_cellchat_tme_edges.tsv"
+        wiki_template_ref: "cellchat-dual-cohort-highlight-bubble (swap_data_dogfood_only)"
+        geometry_topology: "PRGn_outlined_bubble_matrix_C8_iFib_CCL19_to_TME"
+        frame_grid_separator: "full_black_box_subtle_grid"
+        stroke_and_outliers: "shape=21, colour=#111111, stroke=0.65, PRGn reversed fill"
+        legend_alignment: "bottom_left_prob_size_and_colorbar"
+        legend_4d_parity: "bottom_left_corner_two_vertical_columns_prob_left_cbar_right_1to1_original"
+        palette_eyedropper: ["#1B7837", "#A6DBA0", "#F7F7F7", "#C2A5CF", "#762A83"]
+        typography_callouts: "C8_iFib_CCL19->Target y-labels, 8 LR pairs 90deg bottom"
+        typography_optical_scale: "y labels 8.2pt, x labels 8.2pt, legend 7.8pt"
+        spatial_proportion_anchors: "matrix top-right 75%, legends bottom-left"
+      D:
+        script: "src/panels/fig06/fig06_D.R"
+        x_in: 4.44
+        y_in: 5.50
+        width_in: 7.50
+        height_in: 3.32
+        label_pos: [4.42, 5.62]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "Surrogate Slice 1 (LNA) 2x4 TLS spatial grid (4 RCTD + 4 gene expr; GC.B marked NA)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/visium_rctd/seurat_visium_LNA.rds + data_small/tables/fig6de_tls_marker_expr.tsv"
+        wiki_template_ref: "spatial-black-canvas-hotspot (swap_data_dogfood_only; white bg per 400-DPI)"
+        geometry_topology: "2x4_spatial_tiles_each_with_top_horizontal_Min_Max_bar"
+        frame_grid_separator: "white_background_no_axes"
+        stroke_and_outliers: "Spectral reversed fill; GC.B neutral silhouette with clean NA label (zero fabrication)"
+        legend_alignment: "per_tile_top_right_horizontal_Min_Max_bar"
+        palette_eyedropper: ["#5E4FA2", "#3288BD", "#66C2A5", "#E6F598", "#FDAE61", "#D53E4F"]
+        typography_callouts: "Row 1: C8_iFib_CCL19, CD8_Cytotoxic_T, GC.B (NA), Memory.B; Row 2: CD19, CD79A, CCL19, CXCL13"
+        typography_optical_scale: "tile title 8.5pt, Min/Max 7.2pt"
+        spatial_proportion_anchors: "2 rows x 4 equal spatial tiles"
+      E:
+        script: "src/panels/fig06/fig06_E.R"
+        x_in: 4.44
+        y_in: 8.88
+        width_in: 7.50
+        height_in: 3.32
+        label_pos: [4.42, 9.00]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "Surrogate Slice 2 (CAA) 2x4 TLS spatial grid (4 RCTD + 4 gene expr; GC.B marked NA)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/visium_rctd/seurat_visium_CAA.rds + data_small/tables/fig6de_tls_marker_expr.tsv"
+        wiki_template_ref: "spatial-black-canvas-hotspot (swap_data_dogfood_only; white bg per 400-DPI)"
+        geometry_topology: "2x4_spatial_tiles_each_with_top_horizontal_Min_Max_bar"
+        frame_grid_separator: "white_background_no_axes"
+        stroke_and_outliers: "Spectral reversed fill; GC.B neutral silhouette with clean NA label"
+        legend_alignment: "per_tile_top_right_horizontal_Min_Max_bar"
+        palette_eyedropper: ["#5E4FA2", "#3288BD", "#66C2A5", "#E6F598", "#FDAE61", "#D53E4F"]
+        typography_callouts: "Row 1: C8_iFib_CCL19, CD8_Cytotoxic_T, GC.B (NA), Memory.B; Row 2: CD19, CD79A, CCL19, CXCL13"
+        typography_optical_scale: "tile title 8.5pt, Min/Max 7.2pt"
+        spatial_proportion_anchors: "2 rows x 4 equal spatial tiles"
+      F:
+        script: "src/panels/fig06/fig06_F.R"
+        x_in: 0.06
+        y_in: 12.18
+        width_in: 4.32
+        height_in: 3.36
+        label_pos: [0.06, 12.30]
+        native_pkg: "CellChat + ggplot2"
+        native_fn: "CellChat::subsetCommunication (C4_TipEC_PGF -> Macrophage/Monocyte) PRGn bubble"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/cellchat_tme_all.rds + data_small/tables/fig6_cellchat_tme_edges.tsv"
+        wiki_template_ref: "cellchat-dual-cohort-highlight-bubble (swap_data_dogfood_only)"
+        geometry_topology: "PRGn_outlined_bubble_matrix_TipEC_to_Myeloid"
+        frame_grid_separator: "full_black_box_subtle_grid"
+        stroke_and_outliers: "shape=21, colour=#111111, stroke=0.65, PRGn reversed fill"
+        legend_alignment: "bottom_left_CommunicationProbability_and_prob_size"
+        palette_eyedropper: ["#1B7837", "#A6DBA0", "#F7F7F7", "#C2A5CF", "#762A83"]
+        typography_callouts: "C4_TipEC_PGF->Macrophage / Monocyte, 5 LR pairs 90deg bottom"
+        typography_optical_scale: "y labels 8.5pt, x labels 8.2pt, legend 7.8pt"
+        spatial_proportion_anchors: "compact bubble grid top-right, legends bottom-left"
+        legend_4d_parity: "bottom-left anchor; slim vertical PRGn Communication Probability bar (left) + vertical prob (right), matching 400-DPI Fig 6F 1:1"
+      G:
+        script: "src/panels/fig06/fig06_G.R"
+        x_in: 4.44
+        y_in: 12.26
+        width_in: 5.32
+        height_in: 3.28
+        label_pos: [4.42, 12.38]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "3-tile spatial RCTD (LNA: C4_TipEC_PGF, Macrophage, M2_LAM1_FABP5)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/visium_rctd/seurat_visium_LNA.rds + data_small/tables/fig6gh_tipEC_tam_spatial.tsv"
+        wiki_template_ref: "spatial-black-canvas-hotspot (swap_data_dogfood_only; white bg per 400-DPI)"
+        geometry_topology: "1x3_spatial_tiles_each_with_top_horizontal_Min_Max_bar"
+        frame_grid_separator: "white_background_no_axes"
+        stroke_and_outliers: "Spectral reversed fill"
+        legend_alignment: "per_tile_top_right_horizontal_Min_Max_bar"
+        palette_eyedropper: ["#5E4FA2", "#3288BD", "#66C2A5", "#E6F598", "#FDAE61", "#D53E4F"]
+        typography_callouts: "C4_TipEC_PGF, Macrophage, M2_LAM1_FABP5"
+        typography_optical_scale: "tile title 8.8pt, Min/Max 7.5pt"
+        spatial_proportion_anchors: "3 equal side-by-side spatial tiles"
+      H:
+        script: "src/panels/fig06/fig06_H.R"
+        x_in: 9.82
+        y_in: 12.26
+        width_in: 2.12
+        height_in: 3.28
+        label_pos: [9.80, 12.38]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "Dual-color spatial co-expression CCL14 (red) + CCR1 (steel-blue) on LNA"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/visium_rctd/seurat_visium_LNA.rds"
+        wiki_template_ref: "native dual-channel spatial co-expression"
+        geometry_topology: "framed_white_spatial_tile_dual_red_blue_overlay_right_stacked_bars"
+        frame_grid_separator: "thin_grey_frame_white_bg"
+        stroke_and_outliers: "grey #E6E6E6 low spots, crimson CCL14 + blue CCR1 high spots"
+        legend_alignment: "right_stacked_CCL14_red_top_CCR1_blue_bottom"
+        palette_eyedropper: ["#ECECEC", "#D7191C", "#2C7BB6"]
+        typography_callouts: "Title: CCL14−CCR1 (true en/minus), CCL14 & CCR1 colorbars"
+        typography_optical_scale: "title 9.5pt, legend 7.8pt"
+        spatial_proportion_anchors: "left 71% crisp square framed map, right 29% two vertically centered restrained colorbars"
+        uniform_tile_frame: "symmetric square spatial frame via square_pad_coord(ratio=1, pad_mult=1.07)"
+        legend_to_body_scale: "stacked CCL14 + CCR1 slim vertical colorbars (~7pt wide, ~4:1 aspect) total height ~0.80x spatial frame height (<=0.92x)"
+        legend_4d_parity: "right-aligned vertically centered slim dual bars (width ~7pt, aspect ~4:1), 1:1 to 400-DPI Fig 6H"
+
+  sfig01:
+    orig_ref: "extracted/supp_figs/sfig01_orig.png"
+    canvas_w_in: 12.00
+    canvas_h_in: 5.10
+    optical_scale: 1.667
+    excluded: []
+    notes_file: "runs/sfig01_notes.md"
+    panels:
+      A:
+        script: "src/panels/sfig01/sfig01_A.R"
+        x_in: 0.06
+        y_in: 0.08
+        width_in: 6.15
+        height_in: 4.92
+        label_pos: [0.06, 0.24]
+        native_pkg: "Seurat + ggplot2 + tidydr"
+        native_fn: "All-stromal joint PCA+UMAP (runs/fig01_joint_umap.tsv) colored by 9 present GSE_number datasets"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_all_stromal_display.rds + runs/fig01_joint_umap.tsv"
+        wiki_template_ref: "scrna-celltype-umap (reference)"
+        geometry_topology: "all_stromal_umap_colored_by_dataset_batch_with_corner_L_axes"
+        frame_grid_separator: "blank_canvas_corner_L_arrow_axes"
+        stroke_and_outliers: "geom_stroke: none, 9 present GSE_number colors"
+        legend_alignment: "right_vertical_GSE_number_legend"
+        palette_eyedropper: ["#9ECAE1", "#1F78B4", "#A6D854", "#FDBF6F", "#FF7F00", "#FB9A99", "#CAB2D6", "#6A3D9A", "#E6E080"]
+        typography_callouts: "UMAP_1 / UMAP_2 corner arrows (joint PCA+UMAP), GSE_number: legend (9 datasets)"
+        typography_optical_scale: "legend 9.5pt, axes 8.5pt"
+        spatial_proportion_anchors: "left 70% UMAP, right 30% GSE legend"
+      B:
+        script: "src/panels/sfig01/sfig01_B.R"
+        x_in: 6.28
+        y_in: 0.08
+        width_in: 5.66
+        height_in: 4.92
+        label_pos: [6.22, 0.24]
+        native_pkg: "Seurat"
+        native_fn: "Seurat::DotPlot (3 major lineages x 9 canonical stromal markers)"
+        native_level: "L1"
+        native_object_rds: "data_small/objects/seurat_all_stromal_display.rds"
+        wiki_template_ref: "seurat-faceted-multibox-dotplot (dogfood_tested; classic open L-frame per S1B orig)"
+        geometry_topology: "classic_open_axis_3x9_marker_dotplot"
+        frame_grid_separator: "open_classic_L_axes_no_grid"
+        stroke_and_outliers: "geom_stroke: none, Percent size 25/50/75, Ave Exp navy-white-red"
+        legend_alignment: "right_stacked_Percent_top_AveExp_bottom"
+        palette_eyedropper: ["#2C3570", "#7B7FA6", "#E8E8EE", "#F08A6C", "#D91E18"]
+        typography_callouts: "Fib/EC/Mural cell y-axis; 9 markers 90deg bottom; true minus signs on Ave Exp"
+        typography_optical_scale: "axis 9.5pt, legend 9.0pt"
+        spatial_proportion_anchors: "dot matrix 78% width, stacked legends 22%"
+
+  sfig02:
+    orig_ref: "extracted/supp_figs/sfig02_orig.png"
+    canvas_w_in: 12.00
+    canvas_h_in: 11.40
+    optical_scale: 1.667
+    excluded: []
+    notes_file: "runs/sfig02_notes.md"
+    panels:
+      A:
+        script: "src/panels/sfig02/sfig02_A.R"
+        x_in: 0.06
+        y_in: 0.08
+        width_in: 4.72
+        height_in: 3.85
+        label_pos: [0.06, 0.22]
+        native_pkg: "Seurat + ggplot2 + cowplot"
+        native_fn: "Fib HarmonyUMAP2D by GSE_number + Tissue Ratio bar + Patient % Fib boxplot/jitter with perm-KW BH stars"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_caf_display.rds + data_small/tables/caf_patient_proportions.tsv + data_small/tables/caf_patient_prop_stats.tsv"
+        wiki_template_ref: "beeswarm-median-iqr-brackets (dogfood_tested)"
+        geometry_topology: "left_gse_umap_right_ratio_and_patient_prop_boxplot_with_stars"
+        frame_grid_separator: "left_blank_L_axes_right_thin_black_frames"
+        stroke_and_outliers: "jitter points over translucent tissue boxplots, same-source BH stars"
+        legend_alignment: "bottom_2col_GSE_left_top_ANT_T_LM_right"
+        palette_eyedropper: ["#1B9E77", "#D95F02", "#7570B3"]
+        typography_callouts: "Ratio, % Fib cells in sample, anonymized patient points (IH_PT_01..14)"
+        typography_optical_scale: "axes 7.2pt, legend 6.8pt"
+        spatial_proportion_anchors: "54% UMAP+legend left, 46% Ratio+Boxplot right"
+      B:
+        script: "src/panels/sfig02/sfig02_B.R"
+        x_in: 4.84
+        y_in: 0.08
+        width_in: 7.10
+        height_in: 3.85
+        label_pos: [4.80, 0.22]
+        native_pkg: "Seurat"
+        native_fn: "Seurat::DotPlot (14 Fib subclusters x 42 canonical markers)"
+        native_level: "L1"
+        native_object_rds: "data_small/objects/seurat_caf_display.rds"
+        wiki_template_ref: "seurat-faceted-multibox-dotplot (dogfood_tested)"
+        geometry_topology: "classic_open_axis_14x42_marker_dotplot"
+        frame_grid_separator: "open_classic_L_axes_no_grid"
+        stroke_and_outliers: "Percent 25/50/75, Ave Exp navy-white-red"
+        legend_alignment: "right_stacked_Percent_and_AveExp"
+        palette_eyedropper: ["#2C3570", "#E8E8EE", "#D91E18"]
+        typography_callouts: "14 Fib paper_labels y-axis, 42 markers 90deg bottom"
+        typography_optical_scale: "y 7.6pt, x 6.4pt, legend 7.8pt"
+        spatial_proportion_anchors: "matrix 86% width, legend 14%"
+      C:
+        script: "src/panels/sfig02/sfig02_C.R"
+        x_in: 0.06
+        y_in: 3.98
+        width_in: 5.00
+        height_in: 3.10
+        label_pos: [0.06, 4.12]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "Fib HarmonyUMAP2D Angiogenic_signature FeaturePlot"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_caf_display.rds"
+        wiki_template_ref: "scrna-feature-umap-grid (reference)"
+        geometry_topology: "single_continuous_score_umap_with_corner_L_axes"
+        frame_grid_separator: "blank_canvas_corner_L_axes"
+        stroke_and_outliers: "geom_stroke: none, Spectral reversed clipped [q02, q98]"
+        legend_alignment: "right_vertical_colorbar"
+        palette_eyedropper: ["#3288BD", "#66C2A5", "#E6F598", "#FDAE61", "#D53E4F"]
+        typography_callouts: "Title: Angiogenic_signature, HarmonyUMAP2D_1/2"
+        typography_optical_scale: "title 10.2pt, ticks 8.0pt"
+        spatial_proportion_anchors: "UMAP 86%, right colorbar 14%"
+      D:
+        script: "src/panels/sfig02/sfig02_D.R"
+        x_in: 5.12
+        y_in: 3.98
+        width_in: 6.82
+        height_in: 7.34
+        label_pos: [5.08, 4.12]
+        native_pkg: "clusterProfiler + ggplot2"
+        native_fn: "Fib 14-subcluster KEGG ORA bubble matrix (Count x -log10(p.adjust))"
+        native_level: "L2"
+        native_object_rds: "data_small/tables/caf_kegg_ora.tsv"
+        wiki_template_ref: "coexpr-module-enrich-bars (dogfood_tested; dot matrix per S2D orig)"
+        geometry_topology: "tall_KEGG_pathway_by_14_Fib_subcluster_bubble_matrix"
+        frame_grid_separator: "full_thin_black_box_light_grid"
+        stroke_and_outliers: "size=Count, colour=-log10(p.adjust) coral-magenta-indigo"
+        legend_alignment: "right_stacked_Count_and_logp"
+        palette_eyedropper: ["#F08A6C", "#C54B8C", "#6A1B9A", "#3B1E7A"]
+        typography_callouts: "Top KEGG pathways per subcluster y-axis, 14 Fib subclusters 90deg bottom"
+        typography_optical_scale: "y 6.5pt, x 7.5pt, legend 8.0pt"
+        spatial_proportion_anchors: "matrix 84% width, legends 16%"
+      E:
+        script: "src/panels/sfig02/sfig02_E.R"
+        x_in: 0.06
+        y_in: 7.14
+        width_in: 5.00
+        height_in: 4.18
+        label_pos: [0.06, 7.28]
+        native_pkg: "ggplot2"
+        native_fn: "Fib scMetabolism(AUCell) + limma horizontal lollipop dotchart"
+        native_level: "L2"
+        native_object_rds: "data_small/tables/caf_metabolism_aucell_limma.tsv"
+        wiki_template_ref: "scMetabolism AUCell limma dotchart"
+        geometry_topology: "horizontal_grey_ribbon_with_colored_sized_dots_per_pathway"
+        frame_grid_separator: "full_thin_grey_box_vertical_grid"
+        stroke_and_outliers: "grey bars #D6D6D6, 14 Fib colors, sized by logFC"
+        legend_alignment: "bottom_logFC_left_celltype_2col_right"
+        palette_eyedropper: ["#9EC3DF", "#4393C3", "#64B064", "#E67E22", "#C0392B", "#8A56A8"]
+        typography_callouts: "Title: Top_Metabolic_pathway, x-axis: −Log (P value)"
+        typography_optical_scale: "title 10.0pt, y 7.4pt, legend 6.8pt"
+        spatial_proportion_anchors: "top 78% chart, bottom 22% legends"
+
+  sfig03:
+    orig_ref: "extracted/supp_figs/sfig03_orig.png"
+    canvas_w_in: 12.00
+    canvas_h_in: 12.25
+    optical_scale: 1.667
+    excluded: []
+    notes_file: "runs/sfig03_notes.md"
+    panels:
+      A:
+        script: "src/panels/sfig03/sfig03_A.R"
+        x_in: 0.06
+        y_in: 0.08
+        width_in: 11.88
+        height_in: 7.82
+        label_pos: [0.06, 0.22]
+        native_pkg: "Seurat + ggplot2 + cowplot"
+        native_fn: "8 in-house Visium slices x 3 Fib markers (COL1A1, COL1A2, DCN) 24-tile framed grid"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/visium_inhouse/{CAA..CAD,LNA..LND}.rds"
+        wiki_template_ref: "spatial-black-canvas-hotspot (white framed tiles per S3A orig)"
+        geometry_topology: "2block_4x3_framed_spatial_expression_grid_24_tiles"
+        frame_grid_separator: "crisp_thin_black_box_per_tile"
+        stroke_and_outliers: "Spectral reversed [q02, q98], fixed aspect ratio"
+        legend_alignment: "top_center_horizontal_Spectral_bar"
+        palette_eyedropper: ["#3B4CC0", "#66C2A5", "#FFFFBF", "#FDAE61", "#D7191C"]
+        typography_callouts: "COL1A1/COL1A2/DCN col titles, Sample1-4 (CAA-CAD) & Sample5-8 (LNA-LND) row labels"
+        typography_optical_scale: "titles 10.0pt, row labels 9.5pt"
+        spatial_proportion_anchors: "two symmetric 4x3 halves filling 11.88 x 7.82 in"
+        uniform_tile_frame: "24/24 identical square outer frames (<=1% W/H diff) via square_pad_coord + dedicated gene header rows"
+        legend_to_body_scale: "top-center horizontal Spectral bar <=0.12x full width"
+      B:
+        script: "src/panels/sfig03/sfig03_B.R"
+        x_in: 0.06
+        y_in: 7.96
+        width_in: 11.88
+        height_in: 4.22
+        label_pos: [0.06, 8.10]
+        native_pkg: "Seurat + ggplot2 + grid"
+        native_fn: "4 public GSE210616 slices H&E raster + C10_lpFib_ABCA8 & CD8_Cytotoxic_T RCTD spatial maps"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/visium_rctd/seurat_visium_{GSM6433621,GSM6433623,GSM6433589,GSM6433616}.rds"
+        wiki_template_ref: "spatial-black-canvas-hotspot (white bg H&E + RCTD per S3B orig)"
+        geometry_topology: "2x2_slices_each_HE_plus_2_RCTD_spatial_maps"
+        frame_grid_separator: "borderless_tiles_with_top_horizontal_colorbars"
+        stroke_and_outliers: "H&E raster + Spectral reversed per-tile q99 RCTD weights"
+        legend_alignment: "per_tile_top_horizontal_colorbar"
+        palette_eyedropper: ["#3B4CC0", "#66C2A5", "#FFFFBF", "#FDAE61", "#D7191C"]
+        typography_callouts: "C10_lpFib_ABCA8, CD8_Cytotoxic_T headers with numeric scales"
+        typography_optical_scale: "headers 8.2pt, colorbar ticks 6.8pt"
+        spatial_proportion_anchors: "2 rows x 6 tiles (2 slices per row x 3 columns)"
+        uniform_tile_frame: "all 8 public RCTD maps symmetrically square-padded via square_pad_coord matching 1:1 H&E cores"
+        legend_to_body_scale: "per-tile top horizontal colorbar <=0.65x tile width"
+
+  sfig04:
+    orig_ref: "extracted/supp_figs/sfig04_orig.png"
+    canvas_w_in: 12.00
+    canvas_h_in: 9.60
+    optical_scale: 1.667
+    excluded: []
+    notes_file: "runs/sfig04_notes.md"
+    panels:
+      A:
+        script: "src/panels/sfig04/sfig04_A.R"
+        x_in: 0.06
+        y_in: 0.08
+        width_in: 4.55
+        height_in: 3.70
+        label_pos: [0.06, 0.22]
+        native_pkg: "Seurat + ggplot2 + cowplot"
+        native_fn: "EC fastMNNUMAP2D by GSE_number + Tissue Ratio bar + Patient % EC boxplot/jitter with perm-KW BH stars"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_ec_display.rds + data_small/tables/endo_patient_proportions.tsv + data_small/tables/endo_patient_prop_stats.tsv"
+        wiki_template_ref: "beeswarm-median-iqr-brackets (dogfood_tested)"
+        geometry_topology: "left_gse_umap_right_ratio_and_patient_prop_boxplot_with_stars"
+        frame_grid_separator: "left_blank_L_axes_right_thin_black_frames"
+        stroke_and_outliers: "jitter points over translucent tissue boxplots, same-source BH stars"
+        legend_alignment: "bottom_2col_GSE_left_top_ANT_T_LM_right"
+        palette_eyedropper: ["#1B9E77", "#D95F02", "#7570B3"]
+        typography_callouts: "Ratio, % EC in sample"
+        typography_optical_scale: "axes 7.2pt, legend 6.8pt"
+        spatial_proportion_anchors: "54% UMAP left, 46% Ratio+Boxplot right"
+      B:
+        script: "src/panels/sfig04/sfig04_B.R"
+        x_in: 4.68
+        y_in: 0.08
+        width_in: 7.26
+        height_in: 3.70
+        label_pos: [4.54, 0.20]
+        native_pkg: "Seurat"
+        native_fn: "Seurat::DotPlot (12 EC subclusters x 36 canonical EC markers)"
+        native_level: "L1"
+        native_object_rds: "data_small/objects/seurat_ec_display.rds"
+        wiki_template_ref: "seurat-faceted-multibox-dotplot (dogfood_tested)"
+        geometry_topology: "classic_open_axis_12x36_marker_dotplot"
+        frame_grid_separator: "open_classic_L_axes_no_grid"
+        stroke_and_outliers: "Pct 25/50/75, Exp navy-white-red"
+        legend_alignment: "right_stacked_Pct_and_Exp"
+        palette_eyedropper: ["#2C3570", "#E8E8EE", "#D91E18"]
+        typography_callouts: "12 EC paper_labels y-axis, 36 markers 90deg bottom"
+        typography_optical_scale: "y 8.0pt, x 7.0pt, legend 8.0pt"
+        spatial_proportion_anchors: "matrix 86% width, legend 14%"
+      C:
+        script: "src/panels/sfig04/sfig04_C.R"
+        x_in: 0.06
+        y_in: 3.84
+        width_in: 4.05
+        height_in: 3.85
+        label_pos: [0.06, 3.98]
+        native_pkg: "Seurat + ggplot2"
+        native_fn: "EC fastMNNUMAP2D Angiogenic_signature FeaturePlot"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_ec_display.rds"
+        wiki_template_ref: "scrna-feature-umap-grid (reference)"
+        geometry_topology: "single_continuous_score_umap_with_corner_L_axes"
+        frame_grid_separator: "blank_canvas_corner_L_axes"
+        stroke_and_outliers: "Spectral reversed clipped [q02, q98]"
+        legend_alignment: "right_vertical_colorbar"
+        palette_eyedropper: ["#3288BD", "#66C2A5", "#E6F598", "#FDAE61", "#D53E4F"]
+        typography_callouts: "Title: Angiogenic_signature"
+        typography_optical_scale: "title 10.2pt, ticks 8.0pt"
+        spatial_proportion_anchors: "UMAP 84%, colorbar 16%"
+      D:
+        script: "src/panels/sfig04/sfig04_D.R"
+        x_in: 4.16
+        y_in: 3.84
+        width_in: 7.78
+        height_in: 5.68
+        label_pos: [4.26, 4.12]
+        native_pkg: "clusterProfiler + ggplot2"
+        native_fn: "12 EC subcluster faceted horizontal KEGG ORA barplots (-log10(p.adjust) + gene counts)"
+        native_level: "L2"
+        native_object_rds: "data_small/tables/endo_kegg_ora.tsv"
+        wiki_template_ref: "coexpr-module-enrich-bars (dogfood_tested)"
+        geometry_topology: "4x3_faceted_horizontal_burgundy_kegg_barplots"
+        frame_grid_separator: "thin_grey_box_dashed_grid"
+        stroke_and_outliers: "burgundy #8E1B42 bars, right-hand integer gene count annotations"
+        legend_alignment: "none"
+        palette_eyedropper: ["#8E1B42"]
+        typography_callouts: "12 EC paper_label titles, -log10(p.adjust) x-axis with true minus sign"
+        typography_optical_scale: "facet title 8.2pt, pathway 6.6pt"
+        spatial_proportion_anchors: "4 rows x 3 cols crisp aligned facets"
+
+  sfig05:
+    orig_ref: "extracted/supp_figs/sfig05_orig.png"
+    canvas_w_in: 12.00
+    canvas_h_in: 16.50
+    optical_scale: 1.667
+    excluded: []
+    notes_file: "runs/sfig05_notes.md"
+    panels:
+      A:
+        script: "src/panels/sfig05/sfig05_A.R"
+        x_in: 0.06
+        y_in: 0.08
+        width_in: 4.95
+        height_in: 4.15
+        label_pos: [0.06, 0.22]
+        native_pkg: "Seurat + ggplot2 + cowplot"
+        native_fn: "Mural HarmonyUMAP2D by GSE_number + Tissue Ratio bar + Patient % Mural boxplot/jitter with perm-KW BH stars"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/seurat_mural_display.rds + data_small/tables/pvl_patient_proportions.tsv + data_small/tables/pvl_patient_prop_stats.tsv"
+        wiki_template_ref: "beeswarm-median-iqr-brackets (dogfood_tested)"
+        geometry_topology: "left_gse_umap_right_ratio_and_patient_prop_boxplot_with_stars"
+        frame_grid_separator: "left_blank_L_axes_right_thin_black_frames"
+        stroke_and_outliers: "jitter points over translucent tissue boxplots, same-source BH stars"
+        legend_alignment: "bottom_2col_GSE_left_top_N_T_LM_right"
+        palette_eyedropper: ["#1B9E77", "#D95F02", "#7570B3"]
+        typography_callouts: "Ratio, % Mural cells in sample (errata-corrected Mural)"
+        typography_optical_scale: "axes 7.4pt, legend 7.0pt"
+        spatial_proportion_anchors: "54% UMAP left, 46% Ratio+Boxplot right"
+      B:
+        script: "src/panels/sfig05/sfig05_B.R"
+        x_in: 5.08
+        y_in: 0.08
+        width_in: 6.86
+        height_in: 4.15
+        label_pos: [4.94, 0.20]
+        native_pkg: "Seurat"
+        native_fn: "Seurat::DotPlot (10 Mural subclusters x 30 canonical Mural markers)"
+        native_level: "L1"
+        native_object_rds: "data_small/objects/seurat_mural_display.rds"
+        wiki_template_ref: "seurat-faceted-multibox-dotplot (dogfood_tested)"
+        geometry_topology: "classic_open_axis_10x30_marker_dotplot"
+        frame_grid_separator: "open_classic_L_axes_no_grid"
+        stroke_and_outliers: "Percent 25/50/75, Ave Exp navy-white-red"
+        legend_alignment: "right_stacked_Percent_and_AveExp"
+        palette_eyedropper: ["#2C3570", "#E8E8EE", "#D91E18"]
+        typography_callouts: "10 Mural paper_labels y-axis, 30 markers 90deg bottom (errata-corrected Mural)"
+        typography_optical_scale: "y 8.4pt, x 7.4pt, legend 8.2pt"
+        spatial_proportion_anchors: "matrix 85% width, legend 15%"
+      C:
+        script: "src/panels/sfig05/sfig05_C.R"
+        x_in: 0.06
+        y_in: 4.30
+        width_in: 11.88
+        height_in: 5.95
+        label_pos: [0.06, 4.44]
+        native_pkg: "clusterProfiler + ggplot2"
+        native_fn: "10 Mural subcluster faceted horizontal KEGG ORA barplots (-log10(p.adjust) + gene counts)"
+        native_level: "L2"
+        native_object_rds: "data_small/tables/pvl_kegg_ora.tsv"
+        wiki_template_ref: "coexpr-module-enrich-bars (dogfood_tested)"
+        geometry_topology: "4x3_faceted_horizontal_burgundy_kegg_barplots_10_mural"
+        frame_grid_separator: "thin_grey_box_dashed_grid"
+        stroke_and_outliers: "burgundy #8E1B42 bars, right-hand integer gene count annotations"
+        legend_alignment: "none"
+        palette_eyedropper: ["#8E1B42"]
+        typography_callouts: "10 Mural paper_label titles (errata-corrected Mural), -log10(p.adjust) x-axis"
+        typography_optical_scale: "facet title 8.6pt, pathway 7.0pt"
+        spatial_proportion_anchors: "10 facets in 4x3 grid filling top-mid 11.88 x 5.95 in"
+      D:
+        script: "src/panels/sfig05/sfig05_D.R"
+        x_in: 2.85
+        y_in: 10.35
+        width_in: 6.30
+        height_in: 6.08
+        label_pos: [3.05, 10.65]
+        native_pkg: "CellChat + igraph + ggplot2"
+        native_fn: "CellChat full-DB VEGF/VEGFA directed circular network (49 nodes, zero-collision radial labels)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/cellchat_tme_all.rds + data_small/tables/sfig5d_vegfa_network_audit.tsv"
+        wiki_template_ref: "cellchat-zero-collision-circle (gold_direct_reuse_adapted)"
+        geometry_topology: "49_node_circular_directed_signaling_network_with_curved_chords_and_radial_labels"
+        frame_grid_separator: "blank_canvas_no_axes"
+        stroke_and_outliers: "49 colored nodes sized by degree, Bezier curved directed edges colored by sender, crimson highlight on key EC/Fib receivers"
+        legend_alignment: "none_direct_radial_node_labels"
+        palette_eyedropper: ["#E31A1C", "#1F78B4", "#33A02C", "#6A3D9A", "#FF7F00"]
+        typography_callouts: "49 non-overlapping radial labels (key EC/Fib nodes highlighted in crimson #C62828)"
+        typography_optical_scale: "node labels 7.4pt with zero collision"
+        spatial_proportion_anchors: "centered 6.30 x 6.08 in square canvas"
+
+  sfig06:
+    orig_ref: "extracted/supp_figs/sfig06_orig.png"
+    canvas_w_in: 12.00
+    canvas_h_in: 11.40
+    optical_scale: 1.667
+    excluded: []
+    notes_file: "runs/sfig06_notes.md"
+    panels:
+      A:
+        script: "src/panels/sfig06/sfig06_A.R"
+        x_in: 0.06
+        y_in: 0.08
+        width_in: 11.88
+        height_in: 4.72
+        label_pos: [0.06, 0.22]
+        native_pkg: "Seurat + ggplot2 + cowplot"
+        native_fn: "3 Visium slices (LNA, LNC, CAA) x 9 TME/stromal cell types 27-tile RCTD spatial grid"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/visium_rctd/seurat_visium_{LNA,LNC,CAA}.rds"
+        wiki_template_ref: "spatial-black-canvas-hotspot (white framed tiles per S6A orig)"
+        geometry_topology: "3x9_framed_spatial_rctd_grid_27_tiles"
+        frame_grid_separator: "crisp_thin_black_box_per_tile"
+        stroke_and_outliers: "Spectral reversed per-tile q99 weights"
+        legend_alignment: "bottom_right_horizontal_Cell_density_bar"
+        palette_eyedropper: ["#3B4CC0", "#66C2A5", "#FFFFBF", "#FDAE61", "#D7191C"]
+        typography_callouts: "9 col titles: C8_iFib_CCL19..Transitory_T(IFIT1_T), Cell density legend"
+        typography_optical_scale: "col title 7.8pt, legend 8.2pt"
+        spatial_proportion_anchors: "3 rows x 9 equal framed square tiles"
+        uniform_tile_frame: "27/27 identical square outer frames (<=1% W/H diff) via square_pad_coord + dedicated top column header row"
+        legend_to_body_scale: "bottom-right horizontal Cell density bar <=0.15x grid width"
+      B:
+        script: "src/panels/sfig06/sfig06_B.R"
+        x_in: 0.06
+        y_in: 4.88
+        width_in: 6.35
+        height_in: 3.15
+        label_pos: [0.06, 5.02]
+        native_pkg: "Seurat + ggplot2 + cowplot"
+        native_fn: "8 in-house Visium slices dual-color spatial co-expression (CCL19 blue + CCR7 red)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/visium_inhouse/{CAA..CAD,LNA..LND}.rds"
+        wiki_template_ref: "spatial-black-canvas-hotspot (white framed dual-color per S6B orig)"
+        geometry_topology: "2x4_framed_dual_color_spatial_coexpression_grid"
+        frame_grid_separator: "thin_grey_box_per_slice"
+        stroke_and_outliers: "CCL19 steel-blue, CCR7 crimson, soft grey background spots"
+        legend_alignment: "right_stacked_CCL19_and_CCR7_vertical_bars"
+        palette_eyedropper: ["#3B7DDD", "#D73027", "#E6E6E6"]
+        typography_callouts: "CCL19 & CCR7 colorbars"
+        typography_optical_scale: "legend 8.0pt"
+        spatial_proportion_anchors: "2x4 tiles 87% width, 2 stacked vertically centered colorbars 13%"
+        uniform_tile_frame: "8/8 identical square outer frames (<=1% W/H diff)"
+        legend_to_body_scale: "stacked CCL19 + CCR7 slim vertical colorbars (~8.5pt wide, ~7:1 aspect) total height ~0.80x 2x4 matrix height (<=0.92x)"
+        legend_4d_parity: "right-aligned vertically centered slim vertical gradient strips (aspect ~7:1), 1:1 to 400-DPI SFig 6B"
+      C:
+        script: "src/panels/sfig06/sfig06_C.R"
+        x_in: 0.06
+        y_in: 8.12
+        width_in: 6.35
+        height_in: 3.18
+        label_pos: [0.06, 8.26]
+        native_pkg: "Seurat + ggplot2 + cowplot"
+        native_fn: "8 in-house Visium slices 4-color TLS marker overlay (CD8A, CD79A, CD19, CD3E)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/visium_inhouse/{CAA..CAD,LNA..LND}.rds"
+        wiki_template_ref: "spatial-black-canvas-hotspot (white framed 4-color per S6C orig)"
+        geometry_topology: "2x4_framed_4color_spatial_TLS_overlay_grid"
+        frame_grid_separator: "thin_grey_box_per_slice"
+        stroke_and_outliers: "CD8A red, CD79A green, CD19 blue, CD3E purple dominant-marker highlight"
+        legend_alignment: "right_4_stacked_vertical_colorbars"
+        palette_eyedropper: ["#D73027", "#33A02C", "#1F78B4", "#8856A7", "#E6E6E6"]
+        typography_callouts: "CD8A, CD79A, CD19, CD3E colorbars"
+        typography_optical_scale: "legend 7.4pt"
+        spatial_proportion_anchors: "2x4 tiles 87% width, 4 stacked vertically centered colorbars 13%"
+        uniform_tile_frame: "8/8 identical square outer frames (<=1% W/H diff)"
+        legend_to_body_scale: "4 stacked CD8A/CD79A/CD19/CD3E slim vertical colorbars (~8pt wide, ~4:1 aspect) total height ~0.86x 2x4 matrix height (<=0.95x)"
+        legend_4d_parity: "right-aligned vertically centered 4 slim gradient strips (aspect ~4:1), 1:1 to 400-DPI SFig 6C"
+      D:
+        script: "src/panels/sfig06/sfig06_D.R"
+        x_in: 6.48
+        y_in: 4.88
+        width_in: 5.46
+        height_in: 6.42
+        label_pos: [6.44, 5.02]
+        native_pkg: "CellChat + ggplot2"
+        native_fn: "CellChat full-DB C4_TipEC_PGF -> TME bubble plot (PRGn shape=21)"
+        native_level: "L2"
+        native_object_rds: "data_small/objects/cellchat_tme_all.rds"
+        wiki_template_ref: "cellchat-dual-cohort-highlight-bubble (adapted single-cohort PRGn)"
+        geometry_topology: "single_cohort_PRGn_outlined_bubble_matrix_C4_TipEC_PGF_to_TME"
+        frame_grid_separator: "full_black_box_subtle_grid"
+        stroke_and_outliers: "shape=21, colour=#111111, stroke=0.55, PRGn reversed fill"
+        legend_alignment: "bottom_prob_and_Communication_Probability"
+        palette_eyedropper: ["#1B7837", "#A6DBA0", "#F7F7F7", "#C2A5CF", "#762A83"]
+        typography_callouts: "C4_TipEC_PGF->TME pairs y-axis (errata-corrected), 15 LR pairs 90deg bottom"
+        typography_optical_scale: "y 8.2pt, x 7.8pt, legend 7.6pt"
+        spatial_proportion_anchors: "matrix top-right, vertical side-by-side legends tucked bottom-left"
+        legend_4d_parity: "bottom-left anchor; vertical prob (left) + slim vertical PRGn Communication Probability bar (right), 1:1 to 400-DPI SFig 6D"

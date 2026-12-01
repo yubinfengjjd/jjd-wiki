@@ -1,0 +1,235 @@
+schema_version: 2
+paper_id: 2026-cai-brca-stromal
+workflow_id: paper-2026-cai-brca-stromal-workflow
+steps:
+- step_id: 00_common-1
+  title: 环境与 PSOCK 工作进程初始化
+  script_path: code/00_common.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 课题专用数据处理或运行辅助。
+- step_id: 00_ram_probe-1
+  title: 本机内存用量探针
+  script_path: code/00_ram_probe.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 课题专用数据处理或运行辅助。
+- step_id: 01_wave1_endo_pipeline-1
+  title: 内皮单细胞 fastMNN 整合
+  script_path: code/01_wave1_endo_pipeline.R
+  method_disposition: method_impl
+  method_id: batch-integration
+  implementation_id: fastmnn-batchelor
+  disposition_note: 策展终版绑定 batch-integration/fastmnn-batchelor，使用场景：内皮单细胞 fastMNN 整合。
+- step_id: 01_wave1_endo_pipeline-2
+  title: 内皮组织亚群 Ro/e
+  script_path: code/01_wave1_endo_pipeline.R
+  method_disposition: reuse_impl
+  method_id: cell-proportion-composition
+  implementation_id: roe-tissue-enrichment
+  disposition_note: 策展终版绑定 cell-proportion-composition/roe-tissue-enrichment，使用场景：内皮组织亚群 Ro/e。
+- step_id: 01_wave1_endo_pipeline-3
+  title: PROGENy 通路评分
+  script_path: code/01_wave1_endo_pipeline.R
+  method_disposition: reuse_impl
+  method_id: gene-set-scoring
+  implementation_id: progeny-pathway-activity
+  disposition_note: 策展终版绑定 gene-set-scoring/progeny-pathway-activity，使用场景：PROGENy 通路评分。
+- step_id: 01_wave1_endo_pipeline-4
+  title: 内皮 DiffusionMap
+  script_path: code/01_wave1_endo_pipeline.R
+  method_disposition: reuse_impl
+  method_id: trajectory-inference
+  implementation_id: destiny-diffusionmap
+  disposition_note: 策展终版绑定 trajectory-inference/destiny-diffusionmap，使用场景：内皮 DiffusionMap。
+- step_id: 01_wave1_endo_pipeline-5
+  title: KEGG 过度富集
+  script_path: code/01_wave1_endo_pipeline.R
+  method_disposition: method_impl
+  method_id: gene-set-enrichment
+  implementation_id: clusterprofiler-kegg-ora
+  disposition_note: 策展终版绑定 gene-set-enrichment/clusterprofiler-kegg-ora，使用场景：KEGG 过度富集。
+- step_id: 01_wave1_endo_pipeline-6
+  title: 内皮 Monocle3 主图与定根
+  script_path: code/01_wave1_endo_pipeline.R
+  method_disposition: method_impl
+  method_id: trajectory-inference
+  implementation_id: monocle3-principal-graph
+  disposition_note: 策展终版绑定 trajectory-inference/monocle3-principal-graph，使用场景：内皮 Monocle3 主图与定根。
+- step_id: 01_wave1_endo_pipeline-7
+  title: AUCell 代谢活性评分
+  script_path: code/01_wave1_endo_pipeline.R
+  method_disposition: method_impl
+  method_id: gene-set-scoring
+  implementation_id: aucell-scrna-scoring
+  disposition_note: 策展终版绑定 gene-set-scoring/aucell-scrna-scoring，使用场景：AUCell 代谢活性评分。
+- step_id: 01_wave1_endo_pipeline-8
+  title: limma 通路得分单群对其余群
+  script_path: code/01_wave1_endo_pipeline.R
+  method_disposition: method_impl
+  method_id: differential-expression
+  implementation_id: limma-one-vs-rest-pathway
+  disposition_note: 策展终版绑定 differential-expression/limma-one-vs-rest-pathway，使用场景：limma 通路得分单群对其余群。
+- step_id: 02_wave1_pvl_pipeline-1
+  title: 周血管样细胞 Harmony 整合
+  script_path: code/02_wave1_pvl_pipeline.R
+  method_disposition: reuse_impl
+  method_id: batch-integration
+  implementation_id: harmony-seurat
+  disposition_note: 策展终版绑定 batch-integration/harmony-seurat，使用场景：周血管样细胞 Harmony 整合。
+- step_id: 02_wave1_pvl_pipeline-2
+  title: 周血管样细胞 Seurat 聚类
+  script_path: code/02_wave1_pvl_pipeline.R
+  method_disposition: reuse_impl
+  method_id: cell-clustering
+  implementation_id: seurat-findclusters
+  disposition_note: 策展终版绑定 cell-clustering/seurat-findclusters，使用场景：周血管样细胞 Seurat 聚类。
+- step_id: 02_wave1_pvl_pipeline-3
+  title: 周血管样细胞拟时序 GAM
+  script_path: code/02_wave1_pvl_pipeline.R
+  method_disposition: method_impl
+  method_id: dynamic-feature-analysis
+  implementation_id: mgcv-gam-pseudotime-smooth
+  disposition_note: 策展终版绑定 dynamic-feature-analysis/mgcv-gam-pseudotime-smooth，使用场景：周血管样细胞拟时序 GAM。
+- step_id: 03_wave1_sctour-1
+  title: 周血管样细胞 scTour 拟时序
+  script_path: code/03_wave1_sctour.py
+  method_disposition: reuse_impl
+  method_id: trajectory-inference
+  implementation_id: sctour-vae-ode
+  disposition_note: 策展终版绑定 trajectory-inference/sctour-vae-ode，使用场景：周血管样细胞 scTour 拟时序。
+- step_id: 03_wave1_sctour-2
+  title: 周血管样细胞 scTour 速度向量
+  script_path: code/03_wave1_sctour.py
+  method_disposition: reuse_impl
+  method_id: rna-velocity
+  implementation_id: sctour-velocity-field
+  disposition_note: 策展终版绑定 rna-velocity/sctour-velocity-field，使用场景：周血管样细胞 scTour 速度向量。
+- step_id: 04_wave1_visium_51slices-1
+  title: 51 张 Visium 切片读取与 QC
+  script_path: code/04_wave1_visium_51slices.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 课题专用数据处理或运行辅助。
+- step_id: 05_wave1_tcga_gse176_prep-1
+  title: TCGA 01A 整数计数重建与外部单细胞去重
+  script_path: code/05_wave1_tcga_gse176_prep.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 课题专用数据处理或运行辅助。
+- step_id: 06_wave2_caf_pipeline-1
+  title: CAF Harmony 整合
+  script_path: code/06_wave2_caf_pipeline.R
+  method_disposition: reuse_impl
+  method_id: batch-integration
+  implementation_id: harmony-seurat
+  disposition_note: 策展终版绑定 batch-integration/harmony-seurat，使用场景：CAF Harmony 整合。
+- step_id: 06_wave2_caf_pipeline-2
+  title: CAF PROGENy 通路评分
+  script_path: code/06_wave2_caf_pipeline.R
+  method_disposition: reuse_impl
+  method_id: gene-set-scoring
+  implementation_id: progeny-pathway-activity
+  disposition_note: 策展终版绑定 gene-set-scoring/progeny-pathway-activity，使用场景：CAF PROGENy 通路评分。
+- step_id: 06_wave2_caf_pipeline-3
+  title: CAF AUCell 代谢活性评分
+  script_path: code/06_wave2_caf_pipeline.R
+  method_disposition: method_impl
+  method_id: gene-set-scoring
+  implementation_id: aucell-scrna-scoring
+  disposition_note: 策展终版绑定 gene-set-scoring/aucell-scrna-scoring，使用场景：CAF AUCell 代谢活性评分。
+- step_id: 06_wave2_caf_pipeline-4
+  title: CAF Monocle3 主图与定根
+  script_path: code/06_wave2_caf_pipeline.R
+  method_disposition: method_impl
+  method_id: trajectory-inference
+  implementation_id: monocle3-principal-graph
+  disposition_note: 策展终版绑定 trajectory-inference/monocle3-principal-graph，使用场景：CAF Monocle3 主图与定根。
+- step_id: 06b_wave2_caf_sctour-1
+  title: CAF scTour 拟时序
+  script_path: code/06b_wave2_caf_sctour.py
+  method_disposition: reuse_impl
+  method_id: trajectory-inference
+  implementation_id: sctour-vae-ode
+  disposition_note: 策展终版绑定 trajectory-inference/sctour-vae-ode，使用场景：CAF scTour 拟时序。
+- step_id: 06b_wave2_caf_sctour-2
+  title: CAF scTour 速度向量
+  script_path: code/06b_wave2_caf_sctour.py
+  method_disposition: reuse_impl
+  method_id: rna-velocity
+  implementation_id: sctour-velocity-field
+  disposition_note: 策展终版绑定 rna-velocity/sctour-velocity-field，使用场景：CAF scTour 速度向量。
+- step_id: 07_wave2_crosstalk_cellchat-1
+  title: CellChat 全库通讯与 S4 留存
+  script_path: code/07_wave2_crosstalk_cellchat.R
+  method_disposition: method_impl
+  method_id: cell-cell-communication
+  implementation_id: cellchat-seurat-inference
+  disposition_note: 策展终版绑定 cell-cell-communication/cellchat-seurat-inference，使用场景：CellChat 全库通讯与 S4 留存。
+- step_id: 07b_wave2_cellphonedb-1
+  title: CellPhoneDB v5 全库置换检验
+  script_path: code/07b_wave2_cellphonedb.py
+  method_disposition: method_impl
+  method_id: cell-cell-communication
+  implementation_id: cellphonedb-v5-full-perm
+  disposition_note: 策展终版绑定 cell-cell-communication/cellphonedb-v5-full-perm，使用场景：CellPhoneDB v5 全库置换检验。
+- step_id: 08_spatial_rctd_51slices-1
+  title: Visium 空转稀疏全模式反卷积
+  script_path: code/08_spatial_rctd_51slices.R
+  method_disposition: method_impl
+  method_id: spatial-transcriptomics-microenvironment
+  implementation_id: rctd-spatial-deconv
+  disposition_note: 策展终版绑定 spatial-transcriptomics-microenvironment/rctd-spatial-deconv，使用场景：Visium 空转稀疏全模式反卷积。
+- step_id: 08_spatial_rctd_51slices-2
+  title: 患者级空间共定位与双高生态位
+  script_path: code/08_spatial_rctd_51slices.R
+  method_disposition: method_impl
+  method_id: spatial-transcriptomics-microenvironment
+  implementation_id: spatial-patient-coloc-niche
+  disposition_note: 策展终版绑定 spatial-transcriptomics-microenvironment/spatial-patient-coloc-niche，使用场景：患者级空间共定位与双高生态位。
+- step_id: 09_bulk_bayesprism_cox-1
+  title: 整数计数 BayesPrism 与去目标重叠分支
+  script_path: code/09_bulk_bayesprism_cox.R
+  method_disposition: method_impl
+  method_id: immune-infiltration-tme
+  implementation_id: bayesprism-bulk-deconv
+  disposition_note: 策展终版绑定 immune-infiltration-tme/bayesprism-bulk-deconv，使用场景：整数计数 BayesPrism 与去目标重叠分支。
+- step_id: 09_bulk_bayesprism_cox-2
+  title: 连续丰度 Cox 与终模 PH 检验
+  script_path: code/09_bulk_bayesprism_cox.R
+  method_disposition: method_impl
+  method_id: survival-prognosis-analysis
+  implementation_id: coxph-final-zph-rmst-tt-gate
+  disposition_note: 策展终版绑定 survival-prognosis-analysis/coxph-final-zph-rmst-tt-gate，使用场景：连续丰度 Cox 与终模 PH 检验。
+- step_id: 09b_fig3c_primary_sample_groups-1
+  title: 去目标重叠逐样本分组冻结及 BH 对账
+  script_path: code/09b_fig3c_primary_sample_groups.R
+  method_disposition: method_impl
+  method_id: immune-infiltration-tme
+  implementation_id: bayesprism-bulk-deconv
+  disposition_note: 策展终版绑定 immune-infiltration-tme/bayesprism-bulk-deconv，使用场景：去目标重叠逐样本分组冻结及 BH 对账。
+- step_id: 10_t2_pii_paired_destiny-1
+  title: 配对患者比例检验及聚类置换
+  script_path: code/10_t2_pii_paired_destiny.R
+  method_disposition: method_impl
+  method_id: cell-proportion-composition
+  implementation_id: paired-patient-clustered-prop-perm
+  disposition_note: 策展终版绑定 cell-proportion-composition/paired-patient-clustered-prop-perm，使用场景：配对患者比例检验及聚类置换。
+- step_id: 10_t2_pii_paired_destiny-2
+  title: CAF 与 Mural 原生 DiffusionMap 对象
+  script_path: code/10_t2_pii_paired_destiny.R
+  method_disposition: reuse_impl
+  method_id: trajectory-inference
+  implementation_id: destiny-diffusionmap
+  disposition_note: 策展终版绑定 trajectory-inference/destiny-diffusionmap，使用场景：CAF 与 Mural 原生 DiffusionMap 对象。
+- step_id: 10_t2_pii_paired_destiny-3
+  title: 课题特定匿名化及跨表到对象的键同步
+  script_path: code/10_t2_pii_paired_destiny.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 课题专用数据处理或运行辅助。

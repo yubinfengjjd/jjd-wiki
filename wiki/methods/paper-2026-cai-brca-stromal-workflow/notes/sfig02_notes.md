@@ -1,0 +1,10 @@
+# Supplementary Fig. 2 Methodological Disclosure & Provenance Notes (`2026-cai-brca-stromal` · Wave 2)
+
+- **Canvas Purity (Iron Law 7A)**: Zero uninvited grey subtitles or QA disclaimers stamped on the figure canvas.
+- **Panel-by-Panel Disclosures (`5/5` computational panels)**:
+  - **`SFig 2A`**: Fibroblast `HarmonyUMAP2D` (`seurat_caf_display.rds`, `n = 2,500` cells) colored by `GSE_number` (`9` datasets present in Zenodo release), paired with tissue composition stacked bar (`ANT / T / LM`) and patient-level `% Fib cells in sample` horizontal boxplot + jitter (`caf_patient_proportions.tsv`, anonymized patient keys `IH_PT_01..14` + public IDs, zero PII). Right-hand significance stars come 100% same-source from `caf_patient_prop_stats.tsv` (`comparison == "Normal_vs_Tumor_vs_Lymphnode"`, patient-clustered permutation Kruskal–Wallis BH-adjusted `p_adj_BH`; `**** < 1e-4`, `*** < 1e-3`, `** < 0.01`, `* < 0.05`, `ns >= 0.05`; paired Wilcoxon sensitivity archived in the same table).
+  - **`SFig 2B`**: Native `Seurat::DotPlot(scale = TRUE)` of `14` Fibroblast subclusters × canonical subcluster marker panel (`seurat_caf_display.rds`).
+  - **`SFig 2C`**: Fibroblast `HarmonyUMAP2D` colored by `Angiogenic` module score (`[q02, q98]` clipped visual range, reversed Spectral palette).
+  - **`SFig 2D`**: Fibroblast `clusterProfiler::enrichKEGG` ORA bubble matrix (`caf_kegg_ora.tsv`, computed on `MOESM3` subcluster DEGs; top significant `p.adjust < 0.05` pathways per subcluster, sized by `Count`, colored by `−log10(p.adjust)`).
+  - **`SFig 2E`**: Fibroblast `scMetabolism(AUCell)` + one-vs-rest `limma` (`adj.P.Val < 0.05`) horizontal metabolic lollipop dotchart (`caf_metabolism_aucell_limma.tsv`; candidate pool takes top `2` pathways per subcluster, displaying up to **`12`** top pathways overall ranked by peak `−log(P)` for clean `> 2 pt` y-label legibility; `VISION` sensitivity archived in `caf_metabolism_vision_sensitivity.tsv`).
+- **Wiki Template Reference**: `beeswarm-median-iqr-brackets` (`dogfood_tested`), `seurat-faceted-multibox-dotplot` (`dogfood_tested`), `coexpr-module-enrich-bars` (`dogfood_tested`).

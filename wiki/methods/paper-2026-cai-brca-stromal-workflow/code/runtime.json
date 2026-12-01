@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "kind": "paper_workflow",
+  "paper_id": "2026-cai-brca-stromal",
+  "title": "Integration of single-cell and spatial transcriptomics reveals stromal cell features in breast cancer",
+  "doi": "10.1038/s41698-026-01718-1",
+  "required_packages": {
+    "R": [
+      "AnnotationDbi",
+      "AUCell",
+      "BayesPrism",
+      "BiocParallel",
+      "CellChat",
+      "ComplexHeatmap",
+      "RColorBrewer",
+      "Seurat",
+      "VISION",
+      "batchelor",
+      "circlize",
+      "clusterProfiler",
+      "corrplot",
+      "cowplot",
+      "data.table",
+      "decoupleR",
+      "dendextend",
+      "destiny",
+      "dplyr",
+      "future",
+      "gghalves",
+      "ggplot2",
+      "ggpubr",
+      "ggrepel",
+      "harmony",
+      "igraph",
+      "limma",
+      "matrixStats",
+      "mgcv",
+      "monocle3",
+      "openxlsx",
+      "org.Hs.eg.db",
+      "patchwork",
+      "pheatmap",
+      "progeny",
+      "qs",
+      "readxl",
+      "scMetabolism",
+      "scater",
+      "spacexr",
+      "stringr",
+      "survival",
+      "survminer",
+      "svglite",
+      "tibble",
+      "tidydr",
+      "tidyr",
+      "vegan",
+      "viridis"
+    ],
+    "Python": [
+      "anndata",
+      "cellphonedb",
+      "fitz",
+      "matplotlib",
+      "numpy",
+      "openpyxl",
+      "pandas",
+      "scanpy",
+      "scipy",
+      "sctour",
+      "seaborn",
+      "sklearn",
+      "torch"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "SCP": "Gate 2 Option A (separate Owner decision, GitHub zhanghao-njmu/SCP): upstream calls Integration_SCP/CellDimPlot/FeatureDimPlot/FeatureHeatmap/RunDEtest across Fig 1B/1D, Fig 2A/2B/2G/2H, Fig 4A/4B/4D/4G, Fig 5A/5G, SFig 1A/2A/4A/5A. Per Iron Law 1: if Owner approves, attempt isolated install in the paper environment R library (R-lib/figureya) first and fall back to native Seurat+harmony+batchelor+ComplexHeatmap+tidydr only on logged hard error; or skip upfront if Owner directs pure-native. Strictly banned from the Wiki repository per Item #74. Not used by S1B/S2B/S4B/S5B DotPlot, Visium SpatialFeaturePlot, or Fig 4I/6B ComplexHeatmap.",
+      "scCustomize": "Gate 2 Option B (separate Owner decision, CRAN lightweight): upstream calls FeaturePlot_scCustom at Fig1:161, Fig2:112, Endo:47/123/188 (Fig 1C, 2B, 4B). Low-risk CRAN install if Owner approves, or native Seurat::FeaturePlot if Owner directs skipping. Not used by DotPlot, SpatialFeaturePlot, or ComplexHeatmap."
+    }
+  },
+  "dropped_upstream_imports": {
+    "philentropy": "Zero reachable calls across all 8 upstream R scripts (clustering_distance_columns='pearson' is a ComplexHeatmap string).",
+    "qgraph": "Zero reachable calls across all 8 upstream R scripts.",
+    "scProgram": "Only called for exploratory marker plots in CAF_scRNA_integration_annotation_pipeline.R; 0/70 target figure panels depend on it (SFig 2D uses clusterProfiler::enrichKEGG matching MOESM6).",
+    "AnnoProbe": "Only called at Cross-talk.R:28 for SYMBOL->ENSEMBL conversion; replaced cleanly by installed Bioconductor org.Hs.eg.db (3.21.0) + AnnotationDbi (1.70.0).",
+    "RCTD": "Superseded by official modern package spacexr (2.2.1, installed) providing identical SpatialRNA/create.RCTD/run.RCTD(doublet_mode='full') API."
+  },
+  "step_panel_native_map": [
+    {
+      "step": "01_batch_integration",
+      "panels": ["Fig 1B-D", "Fig 2A", "Fig 4A", "Fig 5A", "SFig 1A", "SFig 2A", "SFig 4A", "SFig 5A"],
+      "native_calls": ["harmony::RunHarmony (CAF/Mural)", "batchelor::fastMNN (EC)", "Seurat::FindNeighbors/FindClusters/RunUMAP", "tidydr::theme_dr"],
+      "packages": ["Seurat", "harmony", "batchelor", "tidydr"]
+    },
+    {
+      "step": "02_deg_markers",
+      "panels": ["Fig 1C", "Fig 2D", "Fig 4B/D", "Fig 5B/D", "SFig 1B", "SFig 2B", "SFig 4B", "SFig 5B"],
+      "native_calls": ["Seurat::FindAllMarkers(Wilcoxon+Bonferroni)", "Seurat::DotPlot", "ComplexHeatmap::Heatmap", "limma::eBayes"],
+      "packages": ["Seurat", "ComplexHeatmap", "limma"]
+    },
+    {
+      "step": "03_roe_composition",
+      "panels": ["Fig 2C", "Fig 4C", "Fig 5C", "SFig 2A", "SFig 4A", "SFig 5A"],
+      "native_calls": ["stats::chisq.test (Ro/e)", "ComplexHeatmap::Heatmap", "stats::wilcox.test/kruskal.test (patient-level)"],
+      "packages": ["ComplexHeatmap", "circlize", "ggpubr"]
+    },
+    {
+      "step": "04_progeny_modules",
+      "panels": ["Fig 2B/E", "Fig 4E", "Fig 5B/E", "SFig 2C", "SFig 4C"],
+      "native_calls": ["Seurat::AddModuleScore", "progeny::progeny(organism='Human', top=500, scale=FALSE)", "decoupleR::get_progeny(organism='human', top=1000) + decoupleR::run_aucell(aucMaxRank=ceiling(0.05*nrow(mat))) [sensitivity on sparse/chunked input]", "ComplexHeatmap::Heatmap"],
+      "packages": ["Seurat", "progeny", "decoupleR", "AUCell", "ComplexHeatmap"]
+    },
+    {
+      "step": "05_enrichment_metabolism",
+      "panels": ["Fig 4K", "Fig 5K", "SFig 2D/E", "SFig 4D", "SFig 5C"],
+      "native_calls": ["clusterProfiler::enrichKEGG (ORA)", "scMetabolism::sc.metabolism.Seurat(method='AUCell', metabolism.type='KEGG')", "VISION::Vision (sensitivity)"],
+      "packages": ["clusterProfiler", "org.Hs.eg.db", "scMetabolism", "AUCell", "VISION"]
+    },
+    {
+      "step": "06_trajectory_3way",
+      "panels": ["Fig 2F-I", "Fig 4F-H", "Fig 5F-I"],
+      "native_calls": ["destiny::DiffusionMap", "sctour.train.Trainer (VAE-ODE)", "monocle3::new_cell_data_set/learn_graph/order_cells/pseudotime", "mgcv::gam (Fig 5I)"],
+      "packages": ["destiny", "monocle3", "batchelor", "mgcv", "sctour", "scanpy", "anndata", "torch"]
+    },
+    {
+      "step": "07_crosstalk",
+      "panels": ["Fig 2K", "Fig 3D", "Fig 4I", "Fig 5J", "Fig 6A-C", "Fig 6F", "SFig 5D", "SFig 6D"],
+      "native_calls": ["CellChat::createCellChat/computeCommunProb(raw.use=TRUE)/filterCommunication(min.cells=10)/netVisual_circle", "cellphonedb (statistical_analysis)", "AnnotationDbi::mapIds(org.Hs.eg.db)", "ComplexHeatmap::Heatmap"],
+      "packages": ["CellChat", "cellphonedb", "org.Hs.eg.db", "AnnotationDbi", "ComplexHeatmap"]
+    },
+    {
+      "step": "08_spatial_rctd",
+      "panels": ["Fig 2J", "Fig 3B", "Fig 3E", "Fig 4J", "Fig 6D-E", "Fig 6G-H", "SFig 3A-B", "SFig 6A-C"],
+      "native_calls": ["Seurat::SCTransform", "spacexr::SpatialRNA/Reference/create.RCTD/run.RCTD(doublet_mode='full')", "Seurat::SpatialFeaturePlot/SpatialDimPlot"],
+      "packages": ["Seurat", "spacexr", "qs"]
+    },
+    {
+      "step": "09_bulk_bayesprism_cox",
+      "panels": ["Fig 2C", "Fig 3A", "Fig 3C", "Fig 4C", "Fig 5C"],
+      "native_calls": ["BayesPrism::new.prism/run.prism (raw counts)", "corrplot::corrplot(addrect=...)", "survival::coxph/cox.zph", "stats::wilcox.test + p.adjust(BH)"],
+      "packages": ["BayesPrism", "corrplot", "survival", "survminer", "ggpubr"]
+    }
+  ]
+}
