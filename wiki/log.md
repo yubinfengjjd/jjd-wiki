@@ -1544,3 +1544,5 @@
 ## [2026-12-01 13:32 UTC] ready 21: sctour-velocity-stream-scatter, monocle3-umap-pseudotime, multichannel-score-blend-embedding, gam-pseudotime-gene-curves, classic-grouped-boxplot-outliers-bh, dual-strip-lr-arrow-dotplot, cellphonedb-marginal-bar-heatmap, scmetabolism-multidot-ribbon-lollipop, batch-umap-ratio-patient-prop
 
 ## [2026-12-01 13:34 UTC] publish paper workflow paper-2026-cai-brca-stromal-workflow from 2026-cai-brca-stromal
+
+## [2026-12-01 14:01 UTC] ready paper-2026-cai-brca-stromal-workflow

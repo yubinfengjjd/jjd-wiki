@@ -2,7 +2,7 @@
 type: method
 id: paper-2026-cai-brca-stromal-workflow
 title: 乳腺癌单细胞与空转基质图谱复刻流程
-status: draft
+status: ready
 method_kind: workflow
 tags:
 - single-cell
@@ -42,8 +42,8 @@ keywords:
 - GSE139495
 - GSE148673
 data_contract:
-  input: >-
-    本地复算输入为TCGA-BRCA（01A 计数与随访）、GSE176078（全微环境单细胞参考）、GSE210616（43 张公开 Visium 切片）、Zenodo 19562098（3 份基质谱系单细胞 .qs）和 Zenodo 19562239（8 份自测 Visium .qs）。原文补表仅按计划指定口径使用。
+  input: 本地复算输入为TCGA-BRCA（01A 计数与随访）、GSE176078（全微环境单细胞参考）、GSE210616（43 张公开 Visium
+    切片）、Zenodo 19562098（3 份基质谱系单细胞 .qs）和 Zenodo 19562239（8 份自测 Visium .qs）。原文补表仅按计划指定口径使用。
   output: 复用方法分支（cell-cell-communication, cell-proportion-composition, survival-prognosis-analysis,
     trajectory-inference, batch-integration, gene-set-enrichment, dynamic-feature-analysis,
     immune-infiltration-tme, spatial-transcriptomics-microenvironment, gene-set-scoring,
