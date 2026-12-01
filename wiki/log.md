@@ -1534,3 +1534,5 @@
 ## [2026-12-01 12:43 UTC] verify visium-he-aspectfit-spatial-panel
 
 ## [2026-12-01 12:43 UTC] verify batch-umap-ratio-patient-prop-panel
+
+## [2026-12-01 12:44 UTC] verify visium-multislice-uniform-square-grid
