@@ -1520,3 +1520,5 @@
 ## [2026-11-30 17:31 UTC] curate: 乳腺癌基质复刻方法与场景树
 
 ## [2026-12-01 12:42 UTC] verify gam-pseudotime-gene-curves
+
+## [2026-12-01 12:42 UTC] verify corrplot-hclust-box-leader-matrix
