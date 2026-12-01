@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-11-30T11:25:46.702388+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/cellchat-dense-fanspread-circle/spec.json": "f815659375df442edf9d20f9d9596c90d4ac5959d7c4e5e4b3cf8b1c4bee4e7e",
+    "templates/cellchat-dense-fanspread-circle/code/render.R": "2bd339ca69887d6ef87d2b07f80b60f35e6b4cc8e2e9f712946ae971ea67b342",
+    "interfaces/cellchat-lr-table#columns": "99e23a5e9bfc719a09c953253c155cc0a0d7bf7042b02f0acadbc74af8d62a9f",
+    "templates/cellchat-dense-fanspread-circle/example/cellchat-lr-table.csv": "be663c380fecadfb27a7706c2eb98f02bdfb217ca07fede1475ff8e045043991"
+  },
+  "outputs": {
+    "png": "5edcb0973a54943d0869d25793930cb0f9aecaa112ea9f995208143de22bfb6b",
+    "pdf": "1dfb87324dd0dff006e6697ab593426450f656faf0fff86874670da644f3fbf7",
+    "svg": "f25f54af07521bf4d5524b957af07730d4f73a274487e9ff41e9a00667b6e57c"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
