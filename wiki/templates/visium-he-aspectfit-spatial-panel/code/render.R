@@ -45,11 +45,52 @@ df$is_joint_high <- if ("is_joint_high" %in% colnames(df)) tolower(as.character(
 
 layout_mode <- if (!is.null(style$layout_mode)) tolower(as.character(style$layout_mode)) else "overlay_grid"
 stopifnot(layout_mode %in% c("overlay_grid", "side_by_side_triplet"))
-# Overlay needs registration (he_px_x/he_px_y pixel coordinates + an H&E raster); without it ONLY side-by-side display is allowed.
-has_reg <- all(c("he_px_x", "he_px_y", "he_image_path") %in% colnames(df)) && any(is.finite(df$he_px_x)) && any(is.finite(df$he_px_y))
-if (layout_mode == "overlay_grid" && !has_reg) {
-  message("visium-he-aspectfit-spatial-panel: no registration (he_px_x, he_px_y, he_image_path) -> overlay_grid is not allowed; falling back to side_by_side_triplet.")
-  layout_mode <- "side_by_side_triplet"
+
+slices <- unique(df$slice_id)
+feats  <- unique(df$feature)
+
+# Per-slice registration validator: overlay_grid renders `target_slice` (`slices[1]`), so registration MUST be
+# validated on THAT specific slice (readable H&E PNG + paired finite (he_px_x, he_px_y) on the same spot row,
+# including at least one finite pair among joint-high spots if any exist) -- NEVER across the whole table.
+validate_slice_registration <- function(sub_s, data_dir) {
+  if (!all(c("he_px_x", "he_px_y", "he_image_path") %in% colnames(sub_s))) {
+    return(list(ok = FALSE, reason = "missing required columns (he_px_x, he_px_y, he_image_path)"))
+  }
+  img_rel <- na.omit(unique(as.character(sub_s$he_image_path)))
+  img_rel <- img_rel[nzchar(img_rel)]
+  if (length(img_rel) == 0L) {
+    return(list(ok = FALSE, reason = "empty he_image_path on target slice"))
+  }
+  img_path <- file.path(data_dir, img_rel[1])
+  if (!file.exists(img_path)) {
+    return(list(ok = FALSE, reason = paste0("H&E image file not found: ", img_rel[1])))
+  }
+  img_ok <- tryCatch({
+    im <- png::readPNG(img_path)
+    is.array(im) && length(dim(im)) >= 2L && dim(im)[1] > 0L && dim(im)[2] > 0L
+  }, error = function(e) FALSE)
+  if (!isTRUE(img_ok)) {
+    return(list(ok = FALSE, reason = paste0("unreadable H&E PNG: ", img_rel[1])))
+  }
+  paired_ok <- is.finite(sub_s$he_px_x) & is.finite(sub_s$he_px_y)
+  if (!any(paired_ok)) {
+    return(list(ok = FALSE, reason = "no spot row with paired finite (he_px_x, he_px_y) on target slice"))
+  }
+  if (any(sub_s$is_joint_high) && !any(paired_ok & sub_s$is_joint_high)) {
+    return(list(ok = FALSE, reason = "joint-high spots lack paired finite (he_px_x, he_px_y) on target slice"))
+  }
+  list(ok = TRUE, reason = "")
+}
+
+if (layout_mode == "overlay_grid") {
+  target_slice <- slices[1]
+  sub_target <- df[df$slice_id == target_slice, , drop = FALSE]
+  reg_chk <- validate_slice_registration(sub_target, data_dir)
+  if (!isTRUE(reg_chk$ok)) {
+    message(sprintf("visium-he-aspectfit-spatial-panel: target slice '%s' lacks valid registration (%s) -> overlay_grid is not allowed; falling back to side_by_side_triplet.",
+                    target_slice, reg_chk$reason))
+    layout_mode <- "side_by_side_triplet"
+  }
 }
 
 pal_spec <- c("#3B4CC0", "#3D7399", "#5AB27C", "#E8E276", "#EE8242", "#D7191C")
@@ -98,9 +139,6 @@ make_he_panel <- function(sub_s, overlay_joint = FALSE) {
       square_pad_coord(pts$x, pts$y) + ggplot2::theme_void() + ggplot2::theme(legend.position = "none")
   }
 }
-
-slices <- unique(df$slice_id)
-feats  <- unique(df$feature)
 
 if (layout_mode == "overlay_grid") {
   sub_s <- df[df$slice_id == slices[1], , drop = FALSE]

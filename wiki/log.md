@@ -1538,3 +1538,5 @@
 ## [2026-12-01 12:44 UTC] verify visium-multislice-uniform-square-grid
 
 ## [2026-12-01 12:44 UTC] verify cellchat-dense-fanspread-circle
+
+## [2026-12-01 13:14 UTC] verify visium-he-aspectfit-spatial-panel
