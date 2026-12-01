@@ -1524,3 +1524,5 @@
 ## [2026-12-01 12:42 UTC] verify corrplot-hclust-box-leader-matrix
 
 ## [2026-12-01 12:42 UTC] verify classic-grouped-boxplot-outliers-bh
+
+## [2026-12-01 12:43 UTC] verify dual-strip-lr-arrow-dotplot
