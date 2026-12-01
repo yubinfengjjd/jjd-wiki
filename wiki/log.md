@@ -1530,3 +1530,5 @@
 ## [2026-12-01 12:43 UTC] verify scmetabolism-multidot-ribbon-lollipop
 
 ## [2026-12-01 12:43 UTC] verify visium-multichannel-coexpr-slimbar-grid
+
+## [2026-12-01 12:43 UTC] verify visium-he-aspectfit-spatial-panel
