@@ -1,19 +1,19 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-11-30T11:25:06.751673+00:00",
+  "timestamp": "2026-12-01T12:43:21.527045+00:00",
   "exit_code": 0,
   "inputs": {
     "templates/batch-umap-ratio-patient-prop-panel/spec.json": "ad5780c508ac29093f508eda65a84413afa83073464e519dafeddc8c4cfa31c7",
-    "templates/batch-umap-ratio-patient-prop-panel/code/render.R": "6eb2da66e7f67f69acecbbc092fcd5c72da96c041f57c478885a3e51056e3539",
+    "templates/batch-umap-ratio-patient-prop-panel/code/render.R": "14edae0fa9cb98cf749496b811de11bb0e2c4a146c7a418946dc5c3812242030",
     "interfaces/render-umap-groups#columns": "cf1987a23260380478ab2ab2c122bbe1723a19182d057af1a701a70ca3a34a7f",
     "interfaces/cell-proportion-stats#columns": "6dd806fb3efd3b673523e48fe7e39be5b3d5024eb238532ada80f436d389c235",
     "templates/batch-umap-ratio-patient-prop-panel/example/cell-proportion-stats.csv": "42c576ce4507d5ade79c3ebb132491b0534382a199b32251b6eb90ceedfa0a3b",
     "templates/batch-umap-ratio-patient-prop-panel/example/render-umap-groups.csv": "e7a6abaa58f4ecc090780ecee52c30831fb2af24a08f35759aa2bf106f84317b"
   },
   "outputs": {
-    "png": "3c4a3a0e9d0ad379a7a49bf8b8f4e071efa47bce1ea28a5bb19c4a3aba4ff03e",
-    "pdf": "49458f531e8c6bec399d49b43976bc1a750a56beabfc8932c804e2bcdf41031a",
-    "svg": "ddc96764e77af87dd5e349189351f34a19222efc1d0c6642780b6b9b96b8b93f"
+    "png": "d5e9a9b03078321fff2879ca68f86715d977f3e17942a369f4cf0a9bd7b8706e",
+    "pdf": "7cec47fd1bdc5a42d1aa6fb7fdd80fa799a942f89440ec9ef2c876e513838e04",
+    "svg": "2156ad1eeedac74abb12bc22751011107bd2d95777e10fb3f6379f139f067d6b"
   },
   "environment": {
     "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
