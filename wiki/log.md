@@ -1522,3 +1522,5 @@
 ## [2026-12-01 12:42 UTC] verify gam-pseudotime-gene-curves
 
 ## [2026-12-01 12:42 UTC] verify corrplot-hclust-box-leader-matrix
+
+## [2026-12-01 12:42 UTC] verify classic-grouped-boxplot-outliers-bh
