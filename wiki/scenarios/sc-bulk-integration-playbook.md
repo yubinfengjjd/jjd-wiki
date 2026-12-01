@@ -78,7 +78,7 @@ steps:
   step: 4
   title: Bulk 队列亚群丰度投射与临床建模
   method_id: regression-resampling-evaluation
-  when: 用 ssGSEA 评估单细胞亚群特征在 Bulk 的浸润丰度，或训练多队列预后/诊断模型时；另可用整数 counts 与带标签的参考独立运行 BayesPrism，输出连续细胞丰度。
+  when: 用 ssGSEA 评估单细胞亚群特征在 Bulk 的浸润丰度，或训练多队列预后/诊断模型时
   inputs:
   - candidate-biomarker-list
   outputs:
@@ -93,12 +93,10 @@ steps:
   - scbulk-step-5-validate
   preconditions:
   - 基于交集基因构建临床预测模型必须执行折内防泄漏嵌套交叉验证（预处理/筛特征/调参全在训练折内），外部队列仅作最终锁定评估
-  - BayesPrism 丰度选支独立于候选标志物到 SHAP 的预测支路。以严格原发样本整数或重建整数计数及已注释单细胞参考为输入，显式传 input_scale=raw_counts，输出连续 theta。
-  - 预指定目标与反卷积基因重叠时剔除重跑，冻结逐样本分组供图和检验共同使用。
 - id: scbulk-step-5-validate
   step: 5
   title: 外部临床队列生存验证与微环境关联
-  when: 在独立验证集展示投射亚群/风险模型的 KM 分层、Time-ROC 及与免疫细胞相关性时；只有单队列时，用连续丰度评估多因素 Cox 关联。
+  when: 在独立验证集展示投射亚群/风险模型的 KM 分层、Time-ROC 及与免疫细胞相关性时
   inputs:
   - model-prediction-shap
   outputs:
@@ -111,7 +109,47 @@ steps:
   - methods/survival-prognosis-analysis
   next_steps: []
   preconditions:
-  - 单队列丰度关联进入 clinical-prediction-survival 的 cox-feature-selection 节点。仅在独立随访队列可用且发现集参数锁定时进入外部预测验证。
+  - 仅在独立随访队列可用且发现集参数锁定时进入外部预测验证。
+- id: scbulk-step-4-deconvolve
+  step: 4
+  title: BayesPrism 反卷积估计连续细胞丰度
+  method_id: immune-infiltration-tme
+  when: 已有原始或重建的整数 Bulk counts 与带细胞亚群标签的单细胞参考时，调用 bayesprism-bulk-deconv。
+  inputs:
+  - scrna-annotated-cells
+  requires:
+  - bulk-raw-integer-counts
+  - scrna-annotated-cells
+  outputs:
+  - render-cell-proportions
+  interface: render-cell-proportions
+  templates:
+  - methods/immune-infiltration-tme
+  next_steps:
+  - scbulk-step-5-cox-association
+  preconditions:
+  - 核对原发样本、基因 ID 与参考标签，显式传 input_scale=raw_counts。预指定目标与反卷积特征重叠时，剔除后重跑并冻结逐样本分组。
+  - 将 theta 转为逐样本长表，group 是 Bulk 样本 ID，celltype 是参考亚群标签，proportion 是连续丰度。保留全部亚群，每个样本的丰度和为 1。
+- id: scbulk-step-5-cox-association
+  step: 5
+  title: 单队列连续丰度与生存结局的 Cox 关联
+  method_id: survival-prognosis-analysis
+  when: 以同一 Bulk 队列的连续 theta 和个体随访运行 coxph-final-zph-rmst-tt-gate，衔接 clinical-prediction-survival 的 cox-feature-selection 节点。
+  inputs:
+  - render-cell-proportions
+  - survival-time-event-group
+  requires:
+  - render-cell-proportions
+  - survival-time-event-group
+  outputs:
+  - subgroup-effect-table
+  interface: subgroup-effect-table
+  templates:
+  - methods/survival-prognosis-analysis
+  subtree: scenarios/clinical-prediction-survival
+  next_steps: []
+  preconditions:
+  - 按样本键对齐连续 theta、个体随访和预指定协变量，核对一人一记录。记录终模 PH、实际事件数与 EPV。终模 PH 违背时恒定 HR 留空，分列 RMST 与时变效应。
 ---
 # 单细胞 × Bulk 多组学联合决策树（Playbook）
 
@@ -141,6 +179,8 @@ steps:
 | **Step 3** | 跨组学交集收敛 | 单细胞核心基因 ∩ Bulk DEG/WGCNA 关键模块 | `candidate-biomarker-list` |  ·  |
 | **Step 4** | Bulk 投射与建模 | ssGSEA 量化 Bulk 中该亚群特征丰度，或构建 ML 风险模型 | `model-prediction-shap` |   · [[methods/shap-explanation]] |
 | **Step 5** | 外部队列临床验证 | 验证高/低亚群丰度或风险组生存差异（KM/Time-ROC/相关性） | `model-prediction-shap` | [[templates/km-paired-topbox-survminer]] · [[templates/aligned-table-arrow-forest]] ·  |
+| **Step 4 · BayesPrism** | 整数 counts 与带标签单细胞参考反卷积 | 保留逐样本连续 theta | `render-cell-proportions` | [[methods/immune-infiltration-tme]] |
+| **Step 5 · Cox 关联** | 同一队列连续 theta 与随访联合建模 | 按样本键对齐，检查终模 PH | `subgroup-effect-table` | [[methods/survival-prognosis-analysis]] · [[scenarios/clinical-prediction-survival]] |
 
 ## 注意
 
