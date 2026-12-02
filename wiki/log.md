@@ -1558,3 +1558,5 @@
 ## [2026-12-02 10:15 UTC] acceptance check methods/doublet-detection
 
 ## [2026-12-02 10:15 UTC] acceptance check methods/cell-cell-communication
+
+## [2026-12-02 10:15 UTC] acceptance check methods/gene-set-scoring
