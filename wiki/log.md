@@ -1550,3 +1550,5 @@
 ## [2026-12-02 09:12 UTC] acceptance check cell-cell-communication
 
 ## [2026-12-02 09:12 UTC] acceptance check doublet-detection
+
+## [2026-12-02 09:12 UTC] acceptance check gene-set-scoring
