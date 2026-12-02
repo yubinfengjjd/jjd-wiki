@@ -1548,3 +1548,5 @@
 ## [2026-12-01 14:01 UTC] ready paper-2026-cai-brca-stromal-workflow
 
 ## [2026-12-02 09:12 UTC] acceptance check cell-cell-communication
+
+## [2026-12-02 09:12 UTC] acceptance check doublet-detection
