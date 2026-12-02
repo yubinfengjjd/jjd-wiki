@@ -22,6 +22,7 @@ cd <- data.frame(cell_type = rep(c("Sender", "Receiver"), each=30), stringsAsFac
 legacy_categories <- c("Secreted Signaling", "ECM-Receptor", "Cell-Cell Contact")
 
 expect_error(run_cellchat_inference(cnt_sp, cd, nboot=1L, min_cells=0L, comm_type="invalid_mode"))
+expect_error(run_cellchat_inference(cnt_sp, cd, nboot=1L, min_cells=0L, db_categories=c("Secreted Signaling", "Secreted Signallng")))
 
 r_leg <- run_cellchat_inference(
   cnt_sp, cd, nboot=10L, min_cells=5L, seed=42L,
@@ -35,6 +36,23 @@ stopifnot(
   identical(params_leg$db_categories, legacy_categories),
   identical(params_leg$return_object, FALSE)
 )
+
+# Named metadata alignment regression: shuffled/reversed named rows must match ordered output exactly
+cd_named <- data.frame(cell_type = rep(c("Sender", "Receiver"), each=30), row.names = colnames(cnt_sp), stringsAsFactors=FALSE)
+cd_shuffled <- cd_named[rev(seq_len(nrow(cd_named))), , drop = FALSE]
+r_shuf <- run_cellchat_inference(
+  cnt_sp, cd_shuffled, nboot=10L, min_cells=5L, seed=42L,
+  db_categories=legacy_categories, return_object=FALSE
+)
+stopifnot(
+  identical(r_shuf$edges, r_leg$edges),
+  identical(r_shuf$count_matrix, r_leg$count_matrix),
+  identical(r_shuf$weight_matrix, r_leg$weight_matrix)
+)
+cd_missing <- cd_named[-1, , drop = FALSE]
+expect_error(run_cellchat_inference(cnt_sp, cd_missing, nboot=1L, min_cells=0L))
+cd_dup <- data.frame(cell_id = c(colnames(cnt_sp)[1], colnames(cnt_sp)[1:(nc - 1L)]), cell_type = cd$cell_type, stringsAsFactors=FALSE)
+expect_error(run_cellchat_inference(cnt_sp, cd_dup, nboot=1L, min_cells=0L))
 
 r_full <- run_cellchat_inference(
   cnt_sp, cd, nboot=10L, min_cells=5L, seed=42L,
@@ -69,7 +87,7 @@ unlink(object_file)
 
 cat("VERIFY_PASS cellchat_seurat_inference legacy_edges=", nrow(r_leg$edges), "full_db=", nrow(r_full$object@DB$interaction), "s4_ok=TRUE\n")
 writeLines(
-  "{\"scope\": \"Synthetic fixture regression for legacy 3-category and production all-category CellChat inference\", \"checks\": [\"legacy list without object and params_used exact\", \"full 3233-pair database with native S4 netP RDS reload\", \"custom nboot thresholds min_group_cells filtering and comm_type recorded\", \"invalid comm_type stops\"]}",
+  "{\"scope\": \"Synthetic fixture regression for legacy 3-category and production all-category CellChat inference\", \"checks\": [\"legacy list without object and params_used exact\", \"named metadata cell-ID alignment invariant to row shuffle and rejects missing/duplicate IDs\", \"full 3233-pair database with native S4 netP RDS reload\", \"custom nboot thresholds min_group_cells filtering and comm_type recorded\", \"unknown db_categories and invalid comm_type stop\"]}",
   file.path(output_dir, "checks.json"),
   useBytes = TRUE
 )

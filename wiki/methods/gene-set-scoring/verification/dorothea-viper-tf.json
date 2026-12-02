@@ -3,10 +3,10 @@
   "implementation": "dorothea-viper-tf",
   "method_id": "gene-set-scoring",
   "state": "passed",
-  "verified_at": "2026-12-02T09:10:01+00:00",
+  "verified_at": "2026-12-02T10:14:23+00:00",
   "scope": "Real GSE197177 PDAC epithelial slice (140 genes x 74 cells); verified native DoRothEA human regulons plus VIPER method none and method scale as distinct explicit estimators.",
   "command": "<RSCRIPT> --vanilla example/verify_dorothea-viper-tf.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "c7f2b29d9092f08d3a3fdb6cdf5e002cfd49838bfc191b9a572a8ef0c8372472",
+  "driver_sha256": "b8d2f4b46ee0933e32d6b8fe9993cb7ce39ee9e78caf6e68b9a493011462314e",
   "checks": [
     "cells=74, tfs_inferred=84",
     "all_scores_finite=true",

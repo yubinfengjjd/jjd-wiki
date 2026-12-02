@@ -1554,3 +1554,5 @@
 ## [2026-12-02 09:12 UTC] acceptance check gene-set-scoring
 
 ## [2026-12-02 09:12 UTC] acceptance check spatial-transcriptomics-microenvironment
+
+## [2026-12-02 10:15 UTC] acceptance check methods/doublet-detection

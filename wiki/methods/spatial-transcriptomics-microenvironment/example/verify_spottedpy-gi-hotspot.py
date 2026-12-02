@@ -20,6 +20,27 @@ out_dir = Path(args.out)
 out_dir.mkdir(parents=True, exist_ok=True)
 df = pd.read_csv(Path(args.example) / "arthritis_visium_spots_slice.csv")
 
+# 1) Invalid parameter guards
+for bad_kwargs in [
+    {"n_neighbors": -2},
+    {"n_neighbors": 0},
+    {"p_thresh": -0.1},
+    {"p_thresh": 0.0},
+    {"p_thresh": 1.5},
+]:
+    raised = False
+    try:
+        run_spottedpy_gi_hotspot(
+            df,
+            primary_col="CNBP+ macrophage",
+            comparison_cols=["ssGSEA_Glucose_metabolism"],
+            **bad_kwargs,
+        )
+    except ValueError:
+        raised = True
+    assert raised, f"Expected ValueError for {bad_kwargs}"
+
+# 2) Default strict mode (allow_quantile_fallback=False): empty significant coldspot must NOT be fabricated
 res = run_spottedpy_gi_hotspot(
     df,
     primary_col="CNBP+ macrophage",
@@ -36,15 +57,39 @@ params = res["params_used"]
 
 assert len(gi_df) == len(df)
 assert np.isfinite(gi_df["CNBP+ macrophage_gi_z"]).all()
+assert params["allow_quantile_fallback"] is False
+assert "CNBP+ macrophage:coldspot" in params["empty_domains"]
+assert "CNBP+ macrophage_cold" not in set(dist_df["primary_group"])
 assert len(dist_df) > 0 and (dist_df["min_distance"] >= 0).all()
-pct_sum = tern_df["pct_primary_hot"] + tern_df["pct_primary_cold"] + tern_df["pct_anchor_hot"]
-assert np.allclose(pct_sum, 1.0, atol=1e-6)
+assert set(dist_df["domain_source"]) == {"significant"}
+assert params["ternary_status"] == "incomplete_empty_significant_domain"
 assert params["primary_col"] == "CNBP+ macrophage"
 assert params["comparison_cols"] == ["ssGSEA_Glucose_metabolism", "ssGSEA_Pyruvate_metabolism", "ANXA1_FPR3"]
 assert params["coord_cols"] == ["image_col", "image_row"]
 assert params["n_neighbors"] == 8
 assert params["p_thresh"] == 0.05
 assert params["estimator"] == "simplified Getis-Ord Gi* reference implementation"
+
+# 3) Explicit opt-in quantile fallback mode must clearly label domain_source="quantile_fallback"
+res_fb = run_spottedpy_gi_hotspot(
+    df,
+    primary_col="CNBP+ macrophage",
+    comparison_cols=["ssGSEA_Glucose_metabolism", "ssGSEA_Pyruvate_metabolism", "ANXA1_FPR3"],
+    coord_cols=("image_col", "image_row"),
+    n_neighbors=8,
+    p_thresh=0.05,
+    allow_quantile_fallback=True,
+)
+dist_fb = res_fb["hotspot_distances"]
+tern_fb = res_fb["ternary_coords"]
+params_fb = res_fb["params_used"]
+assert params_fb["allow_quantile_fallback"] is True
+assert params_fb["domain_source"] == "quantile_fallback"
+assert "CNBP+ macrophage_cold" in set(dist_fb["primary_group"])
+assert "quantile_fallback" in set(dist_fb["domain_source"])
+pct_sum = tern_fb["pct_primary_hot"] + tern_fb["pct_primary_cold"] + tern_fb["pct_anchor_hot"]
+assert np.allclose(pct_sum, 1.0, atol=1e-6)
+assert set(tern_fb["domain_source"]) == {"quantile_fallback"}
 
 gi_df.to_csv(out_dir / "spottedpy_gi_stats.csv", index=False)
 dist_df.to_csv(out_dir / "spottedpy_hotspot_distances.csv", index=False)
@@ -55,12 +100,14 @@ n_cold = int((gi_df["CNBP+ macrophage_state"] == "coldspot").sum())
 (out_dir / "checks.json").write_text(
     json.dumps(
         {
-            "scope": f"Real GSM7146857 arthritis PsA Visium slice ({len(df)} spots); verified simplified independent Getis-Ord Gi* reference hotspot/coldspot detection, pairwise hotspot distances, barycentric ternary coordinates, and explicit params_used.",
+            "scope": f"Real GSM7146857 arthritis PsA Visium slice ({len(df)} spots); verified simplified independent Getis-Ord Gi* reference hotspot/coldspot detection, strict empty-domain non-fabrication, opt-in quantile fallback labeling, invalid parameter rejection, and explicit params_used.",
             "checks": [
                 f"spots={len(gi_df)}",
                 f"cnbp_hotspots={n_hot}, cnbp_coldspots={n_cold}",
-                f"distance_rows={len(dist_df)}",
-                "ternary_barycentric_sum_1=true",
+                f"strict_distance_rows={len(dist_df)}",
+                "empty_coldspot_not_fabricated=true",
+                "opt_in_quantile_fallback_labeled=true",
+                "invalid_params_rejected=true",
                 "params_used_recorded=true",
             ],
         },

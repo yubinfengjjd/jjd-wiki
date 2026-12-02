@@ -2,27 +2,52 @@
 # Derived from Wang et al. (Journal of Translational Medicine, 2026, PMC13169754) preprocessing workflow.
 
 run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ident",
-                                     expected_rate = 0.075, dims = 1:30, n_hvg = 3000L,
-                                     resolution = 0.5, pN = 0.25, homotypic_adjust = TRUE,
-                                     seed = 42L, doublet_rate = NULL, n_pcs = NULL) {
+                                     doublet_rate = 0.075, n_pcs = 30L, pN = 0.25, seed = 42L,
+                                     n_hvg = 3000L, dims = NULL, resolution = 0.5,
+                                     expected_rate = NULL, homotypic_adjust = TRUE) {
   suppressPackageStartupMessages({
     library(Seurat)
     library(DoubletFinder)
     library(Matrix)
   })
 
-  if (!is.null(doublet_rate)) {
-    if (length(doublet_rate) != 1L || !is.numeric(doublet_rate) || !is.finite(doublet_rate)) {
-      stop("doublet_rate must be one finite numeric value")
-    }
-    expected_rate <- as.numeric(doublet_rate)
+  doublet_rate_supplied <- !missing(doublet_rate)
+  n_pcs_supplied <- !missing(n_pcs)
+  expected_rate_supplied <- !is.null(expected_rate)
+  dims_supplied <- !is.null(dims)
+
+  if (length(doublet_rate) != 1L || !is.numeric(doublet_rate) || !is.finite(doublet_rate)) {
+    stop("doublet_rate must be one finite numeric value")
   }
-  if (!is.null(n_pcs)) {
-    if (length(n_pcs) != 1L || !is.numeric(n_pcs) || !is.finite(n_pcs) || n_pcs < 1 || n_pcs != floor(n_pcs)) {
-      stop("n_pcs must be one positive integer")
+  if (expected_rate_supplied) {
+    if (length(expected_rate) != 1L || !is.numeric(expected_rate) || !is.finite(expected_rate)) {
+      stop("expected_rate must be one finite numeric value")
     }
-    if (missing(dims)) dims <- seq_len(as.integer(n_pcs))
+    if (doublet_rate_supplied && !isTRUE(all.equal(as.numeric(doublet_rate), as.numeric(expected_rate), tolerance = 1e-12))) {
+      stop("conflicting values supplied for doublet_rate and expected_rate")
+    }
+    rate_use <- as.numeric(expected_rate)
+  } else {
+    rate_use <- as.numeric(doublet_rate)
   }
+
+  if (length(n_pcs) != 1L || !is.numeric(n_pcs) || !is.finite(n_pcs) || n_pcs < 1 || n_pcs != floor(n_pcs)) {
+    stop("n_pcs must be one positive integer")
+  }
+  if (dims_supplied) {
+    if (!is.numeric(dims) || length(dims) < 1L || any(!is.finite(dims)) || any(dims < 1) || any(dims != floor(dims)) || anyDuplicated(dims)) {
+      stop("dims must be a non-empty vector of distinct positive integers")
+    }
+    dims_use <- as.integer(dims)
+    if (n_pcs_supplied && !identical(seq_len(as.integer(n_pcs)), dims_use)) {
+      stop("conflicting values supplied for n_pcs and dims")
+    }
+  } else {
+    dims_use <- seq_len(as.integer(n_pcs))
+  }
+
+  expected_rate <- rate_use
+  dims <- dims_use
 
   if (length(expected_rate) != 1L || !is.numeric(expected_rate) || !is.finite(expected_rate) || expected_rate <= 0 || expected_rate >= 1) {
     stop("expected_rate must be in the open interval (0, 1)")

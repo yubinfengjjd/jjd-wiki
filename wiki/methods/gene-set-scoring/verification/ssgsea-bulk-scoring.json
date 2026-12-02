@@ -3,10 +3,10 @@
   "implementation": "ssgsea-bulk-scoring",
   "method_id": "gene-set-scoring",
   "state": "passed",
-  "verified_at": "2026-12-02T09:10:15+00:00",
+  "verified_at": "2026-12-02T10:14:39+00:00",
   "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples); verified native ssGSEA Barbie 2009 empirical weighted rank-walk estimator, normalized and unnormalized branches, and exact pure-R formula equivalence.",
   "command": "<RSCRIPT> --vanilla example/verify_ssgsea-bulk-scoring.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "c9a2e042e4b6c214491b1a8328f66c6d1466ab959a1f9bf6eb44a32ed7afec1b",
+  "driver_sha256": "e2f587a01cee0c347eaab8d4397e7ab8b559b1dc2d14adc9defd1612a2d0c6f1",
   "checks": [
     "samples=48, signatures=3",
     "all_scores_finite=true",

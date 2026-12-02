@@ -1,7 +1,7 @@
 args <- commandArgs(trailingOnly = TRUE)
 code_dir <- args[match("--code", args) + 1L]
 output_dir <- args[match("--out", args) + 1L]
-if (.Platform$OS.type == "windows" && Sys.getenv("RWIKI_AUCELL_VERIFY_PRELOAD") == "clusterProfiler") {
+if (.Platform$OS.type == "windows" && requireNamespace("clusterProfiler", quietly = TRUE)) {
   invisible(loadNamespace("clusterProfiler"))
 }
 source(file.path(code_dir, "aucell_scrna_scoring.R"))
@@ -15,8 +15,12 @@ expect_error <- function(expr) {
 
 ng <- 120; nc <- 40
 gnames <- paste0("G", seq_len(ng))
-mat <- Matrix::Matrix(matrix(rpois(ng*nc, lambda=3), nrow=ng, ncol=nc, dimnames=list(gnames, paste0("SYN_C", seq_len(nc)))), sparse=TRUE)
-gs <- list(Metab_A = gnames[1:15], Metab_B = gnames[20:35])
+raw_mat <- matrix(rpois(ng*nc, lambda=3), nrow=ng, ncol=nc, dimnames=list(gnames, paste0("SYN_C", seq_len(nc))))
+# Elevate Metab_A in ranks 7..25 so auc_max_rank_frac 0.05 (rank 6) vs 0.25 (rank 30) yield distinct AUC
+raw_mat[1:6, ] <- 50L
+raw_mat[7:21, ] <- 20L
+mat <- Matrix::Matrix(raw_mat, sparse=TRUE)
+gs <- list(Metab_A = gnames[7:21], Metab_B = gnames[22:36])
 
 expect_error(run_aucell_scrna_scoring(mat, gene_sets=gs, auc_max_rank_frac=0))
 expect_error(run_aucell_scrna_scoring(mat, gene_sets=gs, auc_max_rank_frac=1.5))
@@ -26,10 +30,25 @@ stopifnot(nrow(res) == nc, all(c("cell_id","Metab_A","Metab_B") %in% colnames(re
 params <- attr(res, "params_used")
 stopifnot(
   identical(params$auc_max_rank_frac, 0.05),
-  identical(params$auc_max_rank_effective, max(15L, as.integer(ceiling(0.05 * ng)))),
+  identical(params$auc_max_rank, 6L),
+  identical(params$auc_max_rank_effective, 6L),
   identical(params$use_sparse, TRUE),
   identical(params$seed, 42L)
 )
+
+res_25 <- run_aucell_scrna_scoring(mat, gene_sets=gs, auc_max_rank_frac=0.25)
+params_25 <- attr(res_25, "params_used")
+stopifnot(
+  identical(params_25$auc_max_rank, 30L),
+  params$auc_max_rank != params_25$auc_max_rank,
+  !isTRUE(all.equal(as.matrix(res[, -1, drop=FALSE]), as.matrix(res_25[, -1, drop=FALSE]), tolerance = 1e-12))
+)
+
+# Small 10-gene matrix must never pass hardcoded rank floor 15
+small_mat <- mat[1:10, 1:10, drop=FALSE]
+res_small <- run_aucell_scrna_scoring(small_mat, gene_sets=list(SmallSet = rownames(small_mat)[1:3]), auc_max_rank_frac=0.20)
+params_small <- attr(res_small, "params_used")
+stopifnot(identical(params_small$auc_max_rank, 2L), params_small$auc_max_rank <= nrow(small_mat))
 
 stopifnot(requireNamespace("Seurat", quietly = TRUE))
 srt <- Seurat::CreateSeuratObject(counts = mat)
@@ -49,7 +68,5 @@ new <- run_aucell_scrna_scoring(as.matrix(mat), auc_max_rank_frac = 0.25, gmt_pa
 unlink(gmt)
 stopifnot(identical(old, named), identical(old, new), identical(res$cell_id, colnames(mat)))
 
-checks_json <- if (.Platform$OS.type == "windows" && Sys.getenv("RWIKI_AUCELL_VERIFY_PRELOAD") == "clusterProfiler") {
-  sub("Synthetic fixture regression", "Synthetic fixture regression, Windows verification preloaded clusterProfiler for rlang teardown", "{\"scope\": \"Synthetic fixture regression\", \"checks\": [\"Legacy third positional rank argument, named rank argument, sparse input, GMT equivalence, Seurat layer extraction, params_used, and invalid rank fractions\"]}", fixed = TRUE)
-} else "{\"scope\": \"Synthetic fixture regression\", \"checks\": [\"Legacy third positional rank argument, named rank argument, sparse input, GMT equivalence, Seurat layer extraction, params_used, and invalid rank fractions\"]}"
+checks_json <- "{\"scope\": \"Synthetic fixture regression\", \"checks\": [\"Legacy third positional rank argument, named rank argument, sparse input, GMT equivalence, Seurat layer extraction, no hardcoded 15-gene rank floor (0.05 vs 0.25 distinct AUC and 10-gene matrix rank=2), params_used, and invalid rank fractions\"]}"
 writeLines(checks_json, file.path(output_dir, "checks.json"), useBytes = TRUE)

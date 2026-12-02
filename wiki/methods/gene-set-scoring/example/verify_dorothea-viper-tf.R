@@ -1,4 +1,7 @@
 #!/usr/bin/env Rscript
+if (.Platform$OS.type == "windows" && requireNamespace("clusterProfiler", quietly = TRUE)) {
+  invisible(loadNamespace("clusterProfiler"))
+}
 parse_args <- function(a){o<-list();i<-1L;while(i<=length(a)){if(startsWith(a[i],"--")&&i<length(a)){o[[substring(a[i],3L)]]<-a[i+1L];i<-i+2L}else i<-i+1L};o}
 args <- parse_args(commandArgs(trailingOnly = TRUE))
 dir.create(args$out, recursive = TRUE, showWarnings = FALSE)

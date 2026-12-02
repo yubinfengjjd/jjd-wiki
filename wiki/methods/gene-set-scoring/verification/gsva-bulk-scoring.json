@@ -3,10 +3,10 @@
   "implementation": "gsva-bulk-scoring",
   "method_id": "gene-set-scoring",
   "state": "passed",
-  "verified_at": "2026-12-02T09:10:08+00:00",
+  "verified_at": "2026-12-02T10:14:31+00:00",
   "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples); verified native GSVA kernel-density CDF estimator with explicit min_size filtering and kcdf none branch.",
   "command": "<RSCRIPT> --vanilla example/verify_gsva-bulk-scoring.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "5900633098d70d5249191ef3530b7c3e5f110945035db12e370a89f2a856b9a4",
+  "driver_sha256": "2d72ec2468d036964ba958e044258d63843378b21b85456f63ca2fab21bc2048",
   "checks": [
     "samples=48, signatures=3",
     "all_scores_finite=true",

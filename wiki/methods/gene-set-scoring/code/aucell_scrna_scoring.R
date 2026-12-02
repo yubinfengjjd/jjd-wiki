@@ -51,12 +51,13 @@ run_aucell_scrna_scoring <- function(expr_mat, gene_sets = NULL, auc_max_rank_fr
 
   set.seed(seed)
   rankings <- AUCell::AUCell_buildRankings(mat_in, plotStats = FALSE, verbose = FALSE)
-  max_r <- max(15L, as.integer(ceiling(auc_max_rank_frac * nrow(mat_in))))
+  max_r <- max(1L, min(nrow(mat_in), as.integer(ceiling(auc_max_rank_frac * nrow(mat_in)))))
   auc_obj <- AUCell::AUCell_calcAUC(gs_clean, rankings, aucMaxRank = max_r, verbose = FALSE)
   mat <- t(as.matrix(AUCell::getAUC(auc_obj)))
   out <- data.frame(cell_id = rownames(mat), mat, check.names = FALSE, stringsAsFactors = FALSE)
   attr(out, "params_used") <- list(
     auc_max_rank_frac = auc_max_rank_frac,
+    auc_max_rank = max_r,
     auc_max_rank_effective = max_r,
     assay_layer = assay_layer_used,
     use_sparse = use_sparse,

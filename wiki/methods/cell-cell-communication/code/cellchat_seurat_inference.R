@@ -52,7 +52,25 @@ run_cellchat_inference <- function(counts_mat, col_data, group_col = "cell_type"
     lib <- pmax(colSums(counts_mat), 1)
     norm_mat <- Matrix::Matrix(log1p(t(t(counts_mat) / lib * 10000)), sparse = TRUE)
   }
-  if (nrow(col_data) != ncol(norm_mat)) stop("col_data row count must equal the number of cells in counts_mat")
+  cell_ids <- colnames(norm_mat)
+  if (is.null(cell_ids) || anyNA(cell_ids) || any(!nzchar(cell_ids)) || anyDuplicated(cell_ids)) {
+    stop("counts_mat must have unique non-empty cell column names")
+  }
+  has_cell_id_col <- "cell_id" %in% colnames(col_data) && !identical(group_col, "cell_id")
+  has_explicit_rownames <- is.character(attr(col_data, "row.names"))
+  if (has_cell_id_col || has_explicit_rownames) {
+    meta_ids <- if (has_cell_id_col) as.character(col_data[["cell_id"]]) else rownames(col_data)
+    if (anyNA(meta_ids) || any(!nzchar(meta_ids)) || anyDuplicated(meta_ids)) {
+      stop("col_data contains missing or duplicate cell IDs")
+    }
+    missing_ids <- setdiff(cell_ids, meta_ids)
+    if (length(missing_ids) > 0L) {
+      stop(sprintf("col_data is missing %d cell IDs present in counts_mat (first: %s)", length(missing_ids), missing_ids[1]))
+    }
+    col_data <- col_data[match(cell_ids, meta_ids), , drop = FALSE]
+  } else if (nrow(col_data) != ncol(norm_mat)) {
+    stop("col_data row count must equal the number of cells in counts_mat")
+  }
 
   group_values <- as.character(col_data[[group_col]])
   groups_removed <- character(0)
@@ -74,8 +92,17 @@ run_cellchat_inference <- function(counts_mat, col_data, group_col = "cell_type"
     cc@DB <- CellChat::CellChatDB.human
     db_categories_used <- "all"
   } else {
-    if (!is.character(db_categories) || length(db_categories) < 1L || any(!nzchar(db_categories))) {
+    if (!is.character(db_categories) || length(db_categories) < 1L || anyNA(db_categories) || any(!nzchar(db_categories))) {
       stop("db_categories must be 'all' or a non-empty character vector")
+    }
+    valid_categories <- unique(as.character(CellChat::CellChatDB.human$interaction$annotation))
+    unknown_categories <- setdiff(db_categories, valid_categories)
+    if (length(unknown_categories) > 0L) {
+      stop(sprintf(
+        "Unknown db_categories: %s (valid: %s)",
+        paste(unknown_categories, collapse = ", "),
+        paste(valid_categories, collapse = ", ")
+      ))
     }
     cc@DB <- CellChat::subsetDB(CellChat::CellChatDB.human, search = db_categories)
     db_categories_used <- db_categories

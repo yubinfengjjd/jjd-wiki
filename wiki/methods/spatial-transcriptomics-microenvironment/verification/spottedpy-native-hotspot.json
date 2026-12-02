@@ -3,7 +3,7 @@
   "implementation": "spottedpy-native-hotspot",
   "method_id": "spatial-transcriptomics-microenvironment",
   "state": "passed",
-  "verified_at": "2026-12-02T09:10:13+00:00",
+  "verified_at": "2026-12-02T10:15:01+00:00",
   "scope": "Real GSM7146857 arthritis PsA Visium slice (300 spots); verified native spottedpy create_hotspots plus calculateDistances using generated *_hot columns, explicit permutation=99, and no empty-hotspot max-distance fallback.",
   "command": "<PYTHON> -X utf8 example/verify_spottedpy-native-hotspot.py --code code --example example --out <TMP_OUT>",
   "driver_sha256": "fce0b81f8f4ad44926e69f6ab85ea00dcb1eaaff8fddf51b54899e7d01529cf4",

@@ -20,6 +20,18 @@ cnt <- utils::read.csv(file.path(args$example, "arthritis_pb_counts_slice.csv"),
 meta <- utils::read.csv(file.path(args$example, "arthritis_pb_meta_slice.csv"), stringsAsFactors = FALSE)
 mat <- as.matrix(cnt[, -1, drop = FALSE]); rownames(mat) <- cnt$gene
 
+res_pos <- run_doubletfinder_seurat(mat, meta, "orig.ident", 0.075, 10L, 0.25, 42L)
+params_pos <- attr(res_pos, "params_used")
+stopifnot(
+  nrow(res_pos) == ncol(mat),
+  all(is.finite(res_pos$pANN)),
+  all(res_pos$doublet_class %in% c("Singlet", "Doublet")),
+  identical(params_pos$dims, 1:10),
+  identical(params_pos$expected_rate, 0.075),
+  identical(params_pos$pN, 0.25),
+  identical(params_pos$seed, 42L)
+)
+
 res <- run_doubletfinder_seurat(
   mat, meta, sample_col = "orig.ident", expected_rate = 0.075,
   dims = 1:8, n_hvg = 200L, resolution = 0.4, seed = 42L
@@ -62,6 +74,8 @@ stopifnot(
   identical(params_compat$homotypic_adjust, FALSE)
 )
 
+expect_error(run_doubletfinder_seurat(mat, meta, doublet_rate = 0.075, expected_rate = 0.05, dims = 1:8, n_hvg = 200L))
+expect_error(run_doubletfinder_seurat(mat, meta, n_pcs = 8L, dims = 1:10, n_hvg = 200L))
 expect_error(run_doubletfinder_seurat(mat, meta, expected_rate = 1.5, dims = 1:8, n_hvg = 200L))
 expect_error(run_doubletfinder_seurat(mat, meta, expected_rate = 0.075, dims = 1:999, n_hvg = 200L))
 
@@ -71,7 +85,7 @@ n_s <- sum(res$doublet_class == "Singlet")
 n_d <- sum(res$doublet_class == "Doublet")
 writeLines(
   sprintf(
-    '{"scope":"Real PMC13169754 arthritis PB scRNA count slice (%d genes x %d cells) plus synthetic high-dimensional compatibility fixture; verified native DoubletFinder per-sample paramSweep, explicit high-dimensional dims without truncation, homotypic-adjustment switch, backward doublet_rate/n_pcs aliases, and strict invalid-parameter failures.","checks":["cells=%d","singlets=%d, doublets=%d","pANN_finite=true","highdim_dims_1_to_20_preserved=true","legacy_aliases_and_no_homotypic_adjustment=true","invalid_expected_rate_and_dims_stop=true"]}',
+    '{"scope":"Real PMC13169754 arthritis PB scRNA count slice (%d genes x %d cells) plus synthetic high-dimensional compatibility fixture; verified legacy 7-positional call, native DoubletFinder per-sample paramSweep, explicit high-dimensional dims without truncation, homotypic-adjustment switch, alias conflict rejection, and strict invalid-parameter failures.","checks":["cells=%d","singlets=%d, doublets=%d","pANN_finite=true","legacy_7_positional_call=true","highdim_dims_1_to_20_preserved=true","legacy_aliases_and_no_homotypic_adjustment=true","alias_conflict_and_invalid_params_stop=true"]}',
     nrow(mat), ncol(mat), nrow(res), n_s, n_d
   ),
   file.path(args$out, "checks.json"),
