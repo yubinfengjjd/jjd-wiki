@@ -3,12 +3,15 @@
   "implementation": "cellchat-seurat-inference",
   "method_id": "cell-cell-communication",
   "state": "passed",
-  "verified_at": "2026-11-30T17:24:32+00:00",
-  "scope": "Synthetic fixture regression",
+  "verified_at": "2026-12-02T09:09:53+00:00",
+  "scope": "Synthetic fixture regression for legacy 3-category and production all-category CellChat inference",
   "command": "<RSCRIPT> --vanilla example/verify_cellchat-seurat-inference.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "42d1da1f920079783e74d7368e87b6d8aae0523f7f25616435e34a47cc924448",
+  "driver_sha256": "135f1c2ae7be2dc6711490a93adf4173e61ae37d89efc5df85a6227337c65cbc",
   "checks": [
-    "Legacy list, full 3233-pair database, native S4 and netP RDS reload"
+    "legacy list without object and params_used exact",
+    "full 3233-pair database with native S4 netP RDS reload",
+    "custom nboot thresholds min_group_cells filtering and comm_type recorded",
+    "invalid comm_type stops"
   ],
   "environment": {
     "runtime": "R",
@@ -17,9 +20,9 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/cellchat_seurat_inference.R": "34faee63906a6c8c9a298545b1513c2006c8a44224aa0e06c226796c1f865508"
+    "code/cellchat_seurat_inference.R": "b2d60711cbe4909c57c3aa8e89013207b7c9b694933d444062418676c1e6debf"
   },
   "output_sha256": {
-    "checks.json": "d98d77faca445134ac01f9eaafe32243beb6620011922d50a490f947bd4cb3d7"
+    "checks.json": "c1dc84d308b3fe43730e310c73f9c3c07676b6db4e97510bb6807553c4f0a909"
   }
 }

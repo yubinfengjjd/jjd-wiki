@@ -31,7 +31,7 @@ purposes:
 - 注释与参考映射
 summary: 面向 10x Visium 空间转录组与 CyCIF 空间蛋白组，涵盖空间邻域组成（RCN/Spatial LDA）、最近邻置换共现/排斥检验、空间滞后肿瘤群落（TCC）、Visium
   多通道签名共定位，以及原生 spacexr::RCTD 空间细胞反卷积、mistyR 多视图空间依赖建模、RcppML::nmf 空间微生态因子分解与 6-NN
-  六边形异型连接度 CellDegree（8 套已验证 R/Python 实现）。
+  六边形异型连接度 CellDegree（9 套已验证 R/Python 实现）。
 data_contract:
   input: 空间转录组 Spot/Cell 表达矩阵或 CyCIF 单细胞空间蛋白表及二维物理坐标（X_um/Y_um 或 imagecol/imagerow），可选配对单细胞参考对象
     scrna-annotated-cells。
@@ -142,6 +142,21 @@ implementations:
   - pandas
   - scipy
   verification: verification/spottedpy-gi-hotspot.json
+- id: spottedpy-native-hotspot
+  title: 原生 SpottedPy 空间热点识别与热点间距离计算
+  impl_tier: variant
+  language: Python
+  modality: spatial-transcriptomics
+  source_paper: pmc13169754
+  entrypoint: code/spottedpy_native_hotspot.py:run_spottedpy_native_hotspot
+  dependencies:
+  - anndata
+  - numpy
+  - pandas
+  - scipy
+  - spottedpy
+  - squidpy
+  verification: verification/spottedpy-native-hotspot.json
 - id: spagene-spatial-lr
   title: 原生 SpaGene Visium 空间配受体共富集检验与 Spot 互作活性评分
   impl_tier: variant
@@ -222,7 +237,7 @@ next_steps:
 - 输出接口：[[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]] · [[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/visium-he-aspectfit-spatial-panel|H&E 病理等比留白与空转共高点/解卷积联展面板]]（ready） · [[templates/visium-multichannel-coexpr-slimbar-grid|多切片多通道空转共表达等框网格与纤细纵色条图]]（ready） · [[templates/visium-multislice-uniform-square-grid|白底多切片等大正方框空转特征与解卷积网格图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py) · [methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R) · [methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R) · [methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R) · [methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py) · [methods/spatial-transcriptomics-microenvironment/code/spagene_spatial_lr.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spagene_spatial_lr.R) · [methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_patient_coloc_niche.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_patient_coloc_niche.R) · [methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py) · [methods/spatial-transcriptomics-microenvironment/code/spottedpy_gi_hotspot.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spottedpy_gi_hotspot.py) · [methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R)
+- 代码模板：[methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/celldegree_hex_connectivity.py) · [methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/misty_multiview_spatial.R) · [methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/nmf_spatial_niche.R) · [methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/rctd_spatial_deconv.R) · [methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/scimap_rcn_lda.py) · [methods/spatial-transcriptomics-microenvironment/code/spagene_spatial_lr.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spagene_spatial_lr.R) · [methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_lag_tcc.py) · [methods/spatial-transcriptomics-microenvironment/code/spatial_patient_coloc_niche.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_patient_coloc_niche.R) · [methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spatial_proximity_interaction.py) · [methods/spatial-transcriptomics-microenvironment/code/spottedpy_gi_hotspot.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spottedpy_gi_hotspot.py) · [methods/spatial-transcriptomics-microenvironment/code/spottedpy_native_hotspot.py](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/spottedpy_native_hotspot.py) · [methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R](/files/wiki/methods/spatial-transcriptomics-microenvironment/code/visium_signature_spatial.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：空间邻域细胞通讯与信号互作轴解析**（触发条件：在识别空间生态位与主要细胞/微环境共定位区域后，推断邻近细胞群体的配受体互作时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication；可视化模版：templates/cellchat-circos-multi、templates/spatial-black-canvas-hotspot）
   - **方向 2：对比不同空间域或组织区域的细胞亚群组成偏好**（触发条件：量化肿瘤核心区、浸润前沿与正常边界区的细胞比例差异时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition；可视化模版：templates/cell-prop-flow-bar）
@@ -256,6 +271,9 @@ next_steps:
 1. **切片质控与组织前景对齐**：过滤组织外部 Spot 及极低捕获量区域，并与 H&E 组织病理分区对齐。
 2. **去卷积或空间信号映射**：若为低分辨率 Spot 数据，引入高质量 scRNA-seq 参考执行 RCTD/cell2location 细胞组成估计；若检测外源特征（如细菌 UMI），需先统计空白背景 Spot 本底分布。
 3. **空间统计与邻域比较**：基于空间邻接图计算自相关（Moran's I）与不同空间区域（肿瘤区/基质区/微生物富集区）的细胞比例及功能特征差异。
+
+
+SpottedPy 在本页拆成两个不可互换的实现：`spottedpy-gi-hotspot` 是无原生 `spottedpy` 包环境下的简化独立 Getis-Ord Gi* 参考实现，输出 `spot_gi_stats`、`hotspot_distances` 与 `ternary_coords`；`spottedpy-native-hotspot` 直接调用原生 `spottedpy.create_hotspots` 与 `spottedpy.calculateDistances`，使用 `<score>_hot` 热点列和患者/切片 batch 结构。两者统计定义、热点编号和空热点行为不同，禁止把简化 Gi* 结果称为原生 SpottedPy。原生分支严禁 `empty_hotspot_default_to_max_distance=TRUE`：切片缺少比较热点时必须保留空结果或显式失败，不能用全切片最大距离伪造距离证据。
 
 ## 代码
 

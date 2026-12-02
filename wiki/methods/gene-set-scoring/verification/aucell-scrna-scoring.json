@@ -3,12 +3,12 @@
   "implementation": "aucell-scrna-scoring",
   "method_id": "gene-set-scoring",
   "state": "passed",
-  "verified_at": "2026-11-30T17:28:23+00:00",
+  "verified_at": "2026-12-02T09:09:58+00:00",
   "scope": "Synthetic fixture regression, Windows verification preloaded clusterProfiler for rlang teardown",
   "command": "<RSCRIPT> --vanilla example/verify_aucell-scrna-scoring.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "60d8baf61a0f7629a5e04fc9d84695e84ab632e809cb076de4184d50f695992d",
+  "driver_sha256": "6c1d32efa42d0d837048799bbcdc9b20acf1bd0b9ba68a96124798b010e1cb4e",
   "checks": [
-    "Legacy third positional rank argument, named rank argument, sparse input, and GMT equivalence on identical fixture"
+    "Legacy third positional rank argument, named rank argument, sparse input, GMT equivalence, Seurat layer extraction, params_used, and invalid rank fractions"
   ],
   "environment": {
     "runtime": "R",
@@ -17,9 +17,9 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/aucell_scrna_scoring.R": "75a2e74ba579e391840d84d31585ed5bdbbf309b3b6c95c84ac3088bb2c60fae"
+    "code/aucell_scrna_scoring.R": "cc14bc59cf726553a330309e5aadb8ba723bcfe9c9c279c3de5582e195df7405"
   },
   "output_sha256": {
-    "checks.json": "d18f47274ec8b3f0f50da5444efe0a9021c9e3106f662c004ffee53eca79cdb2"
+    "checks.json": "78c6e55a0c62db405cee65257a281a27b112d315c824929c3e99ced5c9730838"
   }
 }

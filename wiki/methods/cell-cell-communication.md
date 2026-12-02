@@ -218,4 +218,4 @@ next_steps:
 
 ## 乳腺癌基质复刻方法与复用边界
 
-CellPhoneDB v5 使用官方数据库和带细胞标签的表达矩阵，保留 p 值、均值和显著均值三张原表。互作计数按细胞群对输出，映射 `source → sender`、`target → receiver`、`count → interaction_count`。CellChat 默认沿用旧类别和返回结构，显式 `db_categories="all", return_object=TRUE` 启用全库和原生 S4。配体均值与表达比例使用表达层数据。
+CellPhoneDB v5 使用官方数据库和带细胞标签的表达矩阵，保留 p 值、均值和显著均值三张原表。互作计数按细胞群对输出，映射 `source → sender`、`target → receiver`、`count → interaction_count`。CellChat 生产默认使用 `db_categories="all", return_object=TRUE`（全库 3,233 对并返回含 `@netP` 的原生 S4）；旧 3 类子库与无对象列表返回须显式传入。`nboot`、过表达阈值、最小细胞数和 `comm_type` 都记录在 `params_used`，非法通讯均值估计量立即报错。配体均值与表达比例使用表达层数据。

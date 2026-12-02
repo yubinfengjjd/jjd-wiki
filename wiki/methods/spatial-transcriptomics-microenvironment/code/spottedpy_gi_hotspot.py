@@ -1,5 +1,7 @@
-"""Standalone SpottedPy-style Getis-Ord Gi* Spatial Hotspot & Ternary Distance Analysis.
+"""Simplified independent Getis-Ord Gi* Spatial Hotspot & Ternary Distance Analysis.
 
+This is an explicit reference implementation used when the native ``spottedpy`` package is
+unavailable; it is not native SpottedPy and must not be represented as the same estimator.
 Derived from Wang et al. (Journal of Translational Medicine, 2026, PMC13169754) Visium spatial workflow.
 Computes local Getis-Ord Gi* statistics over k-NN spatial graphs, identifies hotspot/coldspot
 domains, computes Euclidean hotspot-to-hotspot distances, and projects spot proximity onto
@@ -51,7 +53,7 @@ def run_spottedpy_gi_hotspot(
     n_neighbors: int = 8,
     p_thresh: float = 0.05,
     anchor_cols: tuple[str, str, str] | None = None,
-) -> dict[str, pd.DataFrame]:
+) -> dict[str, object]:
     """Run SpottedPy Getis-Ord Gi* hotspot/coldspot detection, pairwise distances, and ternary coords."""
     df = spots_df.copy().reset_index(drop=True)
     coords = df[[coord_cols[0], coord_cols[1]]].to_numpy(dtype=float)
@@ -131,4 +133,13 @@ def run_spottedpy_gi_hotspot(
         "spot_gi_stats": spot_out,
         "hotspot_distances": distances_df,
         "ternary_coords": ternary_df,
+        "params_used": {
+            "primary_col": primary_col,
+            "comparison_cols": list(comparison_cols),
+            "coord_cols": list(coord_cols),
+            "n_neighbors": int(n_neighbors),
+            "p_thresh": float(p_thresh),
+            "anchor_cols": list(anchor_cols) if anchor_cols is not None else None,
+            "estimator": "simplified Getis-Ord Gi* reference implementation",
+        },
     }

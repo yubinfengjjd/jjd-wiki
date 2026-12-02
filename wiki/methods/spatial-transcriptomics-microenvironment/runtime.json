@@ -252,6 +252,37 @@
       }
     },
     {
+      "id": "spottedpy-native-hotspot",
+      "entry": "code/spottedpy_native_hotspot.py",
+      "entry_function": "run_spottedpy_native_hotspot",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/spottedpy_native_hotspot.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "anndata",
+          "numpy",
+          "pandas",
+          "scipy",
+          "spottedpy",
+          "squidpy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "spottedpy",
+        "license": "MIT",
+        "functions": [
+          "spottedpy_native_hotspot.py:run_spottedpy_native_hotspot"
+        ]
+      }
+    },
+    {
       "id": "spagene-spatial-lr",
       "entry": "code/spagene_spatial_lr.R",
       "entry_function": "run_spagene_spatial_lr",

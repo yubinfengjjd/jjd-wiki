@@ -3,10 +3,38 @@ parse_args <- function(a){o<-list();i<-1L;while(i<=length(a)){if(startsWith(a[i]
 args <- parse_args(commandArgs(trailingOnly = TRUE))
 dir.create(args$out, recursive = TRUE, showWarnings = FALSE)
 source(file.path(args$code, "gsva_bulk_scoring.R"))
+
+expect_error <- function(expr) {
+  err <- tryCatch({ force(expr); NULL }, error = function(e) e)
+  stopifnot(inherits(err, "error"))
+  invisible(err)
+}
+
 df <- utils::read.csv(file.path(args$example, "tcga_paad_expr_slice.csv"), check.names = FALSE, stringsAsFactors = FALSE)
 mat <- as.matrix(df[, -1, drop = FALSE]); rownames(mat) <- df$gene
 gs <- list(LMIC_sig = c("TSPAN1","NRP1","NRP2","VIM","FN1","HMGA2","TFF3","LGALS4","CEACAM6","FASN","ACACA"), EMT = c("VIM","FN1","CDH2","SNAI1","ZEB1","COL1A1","COL3A1","THBS1"), Stemness = c("EPCAM","CD44","MYC","SOX2","HES1","HMGA2","NRP1"))
-res <- run_gsva_bulk_scoring(mat, gs)
-stopifnot(nrow(res) == ncol(mat), ncol(res) == 4L, all(is.finite(as.matrix(res[, -1]))))
+
+expect_error(run_gsva_bulk_scoring(mat, gs, kcdf = "invalid", min_size = 3L))
+
+res <- run_gsva_bulk_scoring(mat, gs, kcdf = "Gaussian", min_size = 3L)
+stopifnot(nrow(res) == ncol(mat), ncol(res) == 4L, all(is.finite(as.matrix(res[, -1, drop = FALSE]))))
+params <- attr(res, "params_used")
+stopifnot(
+  identical(params$kcdf, "Gaussian"),
+  identical(params$min_size, 3L),
+  identical(params$max_size, Inf),
+  identical(params$max_diff, TRUE),
+  identical(params$abs_ranking, FALSE)
+)
+
+res_none <- run_gsva_bulk_scoring(mat, gs, kcdf = "none", min_size = 5L)
+params_none <- attr(res_none, "params_used")
+stopifnot(
+  nrow(res_none) == ncol(mat), all(is.finite(as.matrix(res_none[, -1, drop = FALSE]))),
+  identical(params_none$kcdf, "none"),
+  identical(params_none$min_size, 5L)
+)
+
 utils::write.csv(res, file.path(args$out, "gsva_bulk_scores.csv"), row.names = FALSE)
-writeLines(sprintf('{"scope":"Real TCGA-PAAD bulk expression slice (%d genes x %d samples); verified native GSVA gsvaParam+gsva enrichment scoring.","checks":["samples=%d, signatures=3","all_scores_finite=true"]}', nrow(mat), ncol(mat), nrow(res)), file.path(args$out, "checks.json"), useBytes = TRUE)
+utils::write.csv(res_none, file.path(args$out, "gsva_bulk_scores_kcdf_none.csv"), row.names = FALSE)
+writeLines(sprintf('{"scope":"Real TCGA-PAAD bulk expression slice (%d genes x %d samples); verified native GSVA kernel-density CDF estimator with explicit min_size filtering and kcdf none branch.","checks":["samples=%d, signatures=3","all_scores_finite=true","min_size_and_kcdf_recorded=true","invalid_kcdf_stops=true"]}', nrow(mat), ncol(mat), nrow(res)), file.path(args$out, "checks.json"), useBytes = TRUE)

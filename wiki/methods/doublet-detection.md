@@ -147,7 +147,7 @@ scDblFinder 通过模拟双细胞/表达距离并参考预期双细胞率判断�
 | 策略 / 实现 | 原始来源 | 输入与目标 | 本库状态 |
 |---|---|---|---|
 | SCP `RunDoubletCalling` 的 scDblFinder 分支 | ；`SCP-local/R/SCP-cellqc.R` | 原始 counts、按样本、预期双细胞率；输出 class/score | 已封装；scDblFinder 缺失，`not_run` |
-| 青光眼 `preprocess.R` 的 DoubletFinder | [[methods/scrna-preprocess-doublet-qc-harmony]]；`source/preprocess.R` | 预处理对象、按样本；paramSweep 选 pK、modelHomotypic、7.5% 预期率 | 原脚本未函数化；DoubletFinder 缺失，未验证 |
+| 青光眼 `preprocess.R` 的 DoubletFinder | [[methods/scrna-preprocess-doublet-qc-harmony]]；`source/preprocess.R` | 预处理对象、按样本；paramSweep 选 pK、modelHomotypic、7.5% 预期率 | 已函数化；生产口径与严格维度校验已验证 |
 | SCP 的 Scrublet / DoubletDetection / scds 分支 | `SCP-local/R/SCP-cellqc.R` | 原始 counts；不同算法假设不同 | 已保留可选入口，依赖缺失，未运行；不能与 scDblFinder 互换 |
 
 ## 适用
@@ -180,7 +180,7 @@ scDblFinder 通过模拟双细胞/表达距离并参考预期双细胞率判断�
 本目录是所选分支的最小调用闭包：复制 `code/`（以及 `runtime.json` 列出的资源）即可在课题环境运行，不再需要完整 `SCP-local`。`bundle` 参数仅为兼容旧调用而接受，函数不会读取；必要/可选依赖、复制清单和独立性证据见 `runtime.json` 与 `verification/*-portability.json`。
 
 - scDblFinder：`methods/doublet-detection/code/analysis.R:run_doublet_detection(srt, bundle = NULL, parameters)` 封装 SCP `RunDoubletCalling`。本机缺 scDblFinder，精确错误为 `Missing R dependency: scDblFinder; automatic installation is disabled`，状态 `not_run`。
-- DoubletFinder：青光眼 `preprocess.R` 的 paramSweep/modelHomotypic/7.5% 逻辑保留在 [[methods/scrna-preprocess-doublet-qc-harmony]] 的 `source/`；本轮未函数化、未验证，DoubletFinder 也未安装。
+- DoubletFinder：`code/doubletfinder_seurat.R:run_doubletfinder_seurat` 按样本执行 Normalize/HVG/PCA/邻接聚类、paramSweep、可选 modelHomotypic 校正和 doubletFinder。生产默认 `dims=1:30, n_hvg=3000, resolution=0.5`；兼容旧 `doublet_rate` 与 `n_pcs` 调用，但 `dims` 超出样本维度上限或请求校验参数非法时立即 `stop()`，绝不静默截断。返回表附 `attr(params_used)`。
 - 两条路线都不能因另一条通过/失败而升级；当前没有任何 verified 双细胞分支。
 
 ## 输出

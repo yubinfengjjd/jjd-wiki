@@ -2,15 +2,60 @@
 # Derived from Wang et al. (Journal of Translational Medicine, 2026, PMC13169754) preprocessing workflow.
 
 run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ident",
-                                     doublet_rate = 0.075, n_pcs = 10L, pN = 0.25, seed = 42L) {
+                                     expected_rate = 0.075, dims = 1:30, n_hvg = 3000L,
+                                     resolution = 0.5, pN = 0.25, homotypic_adjust = TRUE,
+                                     seed = 42L, doublet_rate = NULL, n_pcs = NULL) {
   suppressPackageStartupMessages({
     library(Seurat)
     library(DoubletFinder)
     library(Matrix)
   })
+
+  if (!is.null(doublet_rate)) {
+    if (length(doublet_rate) != 1L || !is.numeric(doublet_rate) || !is.finite(doublet_rate)) {
+      stop("doublet_rate must be one finite numeric value")
+    }
+    expected_rate <- as.numeric(doublet_rate)
+  }
+  if (!is.null(n_pcs)) {
+    if (length(n_pcs) != 1L || !is.numeric(n_pcs) || !is.finite(n_pcs) || n_pcs < 1 || n_pcs != floor(n_pcs)) {
+      stop("n_pcs must be one positive integer")
+    }
+    if (missing(dims)) dims <- seq_len(as.integer(n_pcs))
+  }
+
+  if (length(expected_rate) != 1L || !is.numeric(expected_rate) || !is.finite(expected_rate) || expected_rate <= 0 || expected_rate >= 1) {
+    stop("expected_rate must be in the open interval (0, 1)")
+  }
+  if (length(pN) != 1L || !is.numeric(pN) || !is.finite(pN) || pN <= 0 || pN >= 1) {
+    stop("pN must be in the open interval (0, 1)")
+  }
+  if (length(n_hvg) != 1L || !is.numeric(n_hvg) || !is.finite(n_hvg) || n_hvg < 2 || n_hvg != floor(n_hvg)) {
+    stop("n_hvg must be an integer >= 2")
+  }
+  if (length(resolution) != 1L || !is.numeric(resolution) || !is.finite(resolution) || resolution <= 0) {
+    stop("resolution must be a finite numeric value > 0")
+  }
+  if (!is.numeric(dims) || length(dims) < 1L || any(!is.finite(dims)) || any(dims < 1) || any(dims != floor(dims)) || anyDuplicated(dims)) {
+    stop("dims must be a non-empty vector of distinct positive integers")
+  }
+  if (!is.logical(homotypic_adjust) || length(homotypic_adjust) != 1L || is.na(homotypic_adjust)) {
+    stop("homotypic_adjust must be TRUE or FALSE")
+  }
+  if (length(seed) != 1L || !is.numeric(seed) || !is.finite(seed)) stop("seed must be one finite numeric value")
+  if (!is.character(sample_col) || length(sample_col) != 1L || !nzchar(sample_col)) stop("sample_col must be one non-empty column name")
+  if (!(sample_col %in% colnames(meta_df))) stop("sample_col is absent from meta_df")
+  if (!("cell_id" %in% colnames(meta_df))) stop("meta_df must contain a cell_id column")
+
+  dims <- as.integer(dims)
+  n_hvg <- as.integer(n_hvg)
+  seed <- as.integer(seed)
   set.seed(seed)
-  counts_sparse <- Matrix::Matrix(as.matrix(counts_mat), sparse = TRUE)
+
+  counts_sparse <- if (inherits(counts_mat, "sparseMatrix")) counts_mat else Matrix::Matrix(as.matrix(counts_mat), sparse = TRUE)
+  if (is.null(rownames(counts_sparse)) || is.null(colnames(counts_sparse))) stop("counts_mat must have gene row names and cell column names")
   rownames(meta_df) <- meta_df$cell_id
+  if (!all(colnames(counts_sparse) %in% rownames(meta_df))) stop("all count matrix columns must be present in meta_df cell_id")
   meta_df <- meta_df[colnames(counts_sparse), , drop = FALSE]
 
   samples <- unique(as.character(meta_df[[sample_col]]))
@@ -31,29 +76,40 @@ run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ide
     }
     sub_cnt <- counts_sparse[, idx, drop = FALSE]
     srt <- Seurat::CreateSeuratObject(counts = sub_cnt, project = sam, min.cells = 1, min.features = 1)
+    max_pc_allowed <- min(ncol(srt) - 2L, nrow(srt) - 2L)
+    if (max(dims) > max_pc_allowed) {
+      stop(sprintf(
+        "requested dims exceed this sample dimensionality limit (max(dims)=%d, limit=%d); refusing silent truncation",
+        max(dims), max_pc_allowed
+      ))
+    }
     srt <- Seurat::NormalizeData(srt, verbose = FALSE)
-    n_var <- min(200L, nrow(srt))
-    srt <- Seurat::FindVariableFeatures(srt, selection.method = "vst", nfeatures = n_var, verbose = FALSE)
+    n_hvg_effective <- min(n_hvg, nrow(srt))
+    srt <- Seurat::FindVariableFeatures(srt, selection.method = "vst", nfeatures = n_hvg_effective, verbose = FALSE)
+    if (max(dims) > n_hvg_effective) {
+      stop(sprintf(
+        "requested dims exceed the number of variable features (max(dims)=%d, n_hvg_effective=%d); increase n_hvg rather than truncating dims",
+        max(dims), n_hvg_effective
+      ))
+    }
     srt <- Seurat::ScaleData(srt, verbose = FALSE)
-    npcs_use <- min(as.integer(n_pcs), ncol(srt) - 2L, nrow(srt) - 2L)
-    srt <- Seurat::RunPCA(srt, npcs = npcs_use, verbose = FALSE)
-    pcs_seq <- seq_len(min(npcs_use, 8L))
-    srt <- Seurat::FindNeighbors(srt, dims = pcs_seq, verbose = FALSE)
-    srt <- Seurat::FindClusters(srt, resolution = 0.4, verbose = FALSE)
+    srt <- Seurat::RunPCA(srt, npcs = max(dims), verbose = FALSE)
+    srt <- Seurat::FindNeighbors(srt, dims = dims, verbose = FALSE)
+    srt <- Seurat::FindClusters(srt, resolution = resolution, verbose = FALSE)
 
-    sweep_res <- DoubletFinder::paramSweep(srt, PCs = pcs_seq, sct = FALSE)
+    sweep_res <- DoubletFinder::paramSweep(srt, PCs = dims, sct = FALSE)
     sweep_stats <- DoubletFinder::summarizeSweep(sweep_res, GT = FALSE)
     bcmvn <- DoubletFinder::find.pK(sweep_stats)
     best_pk <- as.numeric(as.character(bcmvn$pK[which.max(bcmvn$BCmetric)]))
     if (!is.finite(best_pk) || length(best_pk) == 0L) best_pk <- 0.09
 
-    homotypic_prop <- DoubletFinder::modelHomotypic(srt$seurat_clusters)
-    n_exp <- max(1L, round(doublet_rate * ncol(srt)))
-    n_exp_adj <- max(1L, round(n_exp * (1 - homotypic_prop)))
+    homotypic_prop <- if (isTRUE(homotypic_adjust)) DoubletFinder::modelHomotypic(srt$seurat_clusters) else 0
+    n_exp <- max(1L, round(expected_rate * ncol(srt)))
+    n_exp_use <- max(1L, round(n_exp * (1 - homotypic_prop)))
 
     srt <- DoubletFinder::doubletFinder(
-      srt, PCs = pcs_seq, pN = pN, pK = best_pk,
-      nExp = n_exp_adj, reuse.pANN = NULL, sct = FALSE
+      srt, PCs = dims, pN = pN, pK = best_pk,
+      nExp = n_exp_use, reuse.pANN = NULL, sct = FALSE
     )
     pann_col <- grep("^pANN_", colnames(srt@meta.data), value = TRUE)[1]
     cls_col  <- grep("^DF\\.classifications_", colnames(srt@meta.data), value = TRUE)[1]
@@ -68,5 +124,18 @@ run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ide
     )
   }
 
-  do.call(rbind, out_list)
+  out <- do.call(rbind, out_list)
+  attr(out, "params_used") <- list(
+    n_hvg = n_hvg,
+    dims = dims,
+    resolution = resolution,
+    pN = pN,
+    expected_rate = expected_rate,
+    homotypic_adjust = homotypic_adjust,
+    seed = seed,
+    sample_col = sample_col,
+    doublet_rate = doublet_rate,
+    n_pcs = n_pcs
+  )
+  out
 }

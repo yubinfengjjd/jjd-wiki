@@ -23,7 +23,7 @@ purposes:
 - 差异与功能分析
 summary: 覆盖单细胞与 Bulk 通路签名打分（AddModuleScore / AUCell / GSVA）、14 通路活性推断（PROGENy）、DoRothEA
   + VIPER 转录因子调控子与虚拟蛋白活性推断（Virtual Inference of Protein-activity）、scMetabolism + VISION
-  代谢通路打分，以及 scFEA PyTorch 图神经网络单细胞代谢通量与化学计量平衡动力学模拟（7 套已验证原生 R/Python 实现）。
+  代谢通路打分，以及 scFEA PyTorch 图神经网络单细胞代谢通量与化学计量平衡动力学模拟（8 套已验证原生 R/Python 实现）。
 data_contract:
   input: Seurat 对象 + 命名基因集列表；同一数据集、同一 assay/slot 内比较。
   output: 每细胞×基因集的相对分数（Seurat metadata）或长表；不产出富集 p 值。
@@ -74,6 +74,16 @@ implementations:
   dependencies:
   - GSVA
   verification: verification/gsva-bulk-scoring.json
+- id: ssgsea-bulk-scoring
+  title: 原生 ssGSEA Bulk 转录组经验加权秩游走打分
+  impl_tier: variant
+  language: R
+  modality: Bulk RNA-seq
+  source_paper: 2026-li-pdac-lmic
+  entrypoint: code/ssgsea_bulk_scoring.R:run_ssgsea_bulk_scoring
+  dependencies:
+  - GSVA
+  verification: verification/ssgsea-bulk-scoring.json
 - id: scmetabolism-vision
   title: 原生 scMetabolism + VISION 单细胞代谢通路活性打分
   impl_tier: variant
@@ -214,7 +224,7 @@ render_bridges:
 - 输出接口：[[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]（ready） · [[templates/outlier-free-classic-grouped-boxplot|无外框去离群点经典轴多特征分组箱线图（纯画布）]]（ready） · [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/gene-set-scoring/code/aucell_scrna_scoring.R](/files/wiki/methods/gene-set-scoring/code/aucell_scrna_scoring.R) · [methods/gene-set-scoring/code/dorothea_viper_tf.R](/files/wiki/methods/gene-set-scoring/code/dorothea_viper_tf.R) · [methods/gene-set-scoring/code/gsva_bulk_scoring.R](/files/wiki/methods/gene-set-scoring/code/gsva_bulk_scoring.R) · [methods/gene-set-scoring/code/irgsea_multi_method_rra.R](/files/wiki/methods/gene-set-scoring/code/irgsea_multi_method_rra.R) · [methods/gene-set-scoring/code/progeny_pathway_activity.R](/files/wiki/methods/gene-set-scoring/code/progeny_pathway_activity.R) · [methods/gene-set-scoring/code/scfea_gnn_flux.py](/files/wiki/methods/gene-set-scoring/code/scfea_gnn_flux.py) · [methods/gene-set-scoring/code/scmetabolism_vision.R](/files/wiki/methods/gene-set-scoring/code/scmetabolism_vision.R)
+- 代码模板：[methods/gene-set-scoring/code/aucell_scrna_scoring.R](/files/wiki/methods/gene-set-scoring/code/aucell_scrna_scoring.R) · [methods/gene-set-scoring/code/dorothea_viper_tf.R](/files/wiki/methods/gene-set-scoring/code/dorothea_viper_tf.R) · [methods/gene-set-scoring/code/gsva_bulk_scoring.R](/files/wiki/methods/gene-set-scoring/code/gsva_bulk_scoring.R) · [methods/gene-set-scoring/code/irgsea_multi_method_rra.R](/files/wiki/methods/gene-set-scoring/code/irgsea_multi_method_rra.R) · [methods/gene-set-scoring/code/progeny_pathway_activity.R](/files/wiki/methods/gene-set-scoring/code/progeny_pathway_activity.R) · [methods/gene-set-scoring/code/scfea_gnn_flux.py](/files/wiki/methods/gene-set-scoring/code/scfea_gnn_flux.py) · [methods/gene-set-scoring/code/scmetabolism_vision.R](/files/wiki/methods/gene-set-scoring/code/scmetabolism_vision.R) · [methods/gene-set-scoring/code/ssgsea_bulk_scoring.R](/files/wiki/methods/gene-set-scoring/code/ssgsea_bulk_scoring.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：按高/低活性得分分组深挖差异与轨迹**（触发条件：识别出高活性细胞亚群（如 High-Lactylation 亚群）后，比较高低分组差异或拟时序动态时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/trajectory-inference；可视化模版：templates/borderless-violin-pointrange、templates/dual-scale-pathway-comp-heatmap、templates/scrna-feature-umap-grid、templates/roe-centered-colorbar-heatmap）
   - **方向 2：高/低活性亚群间 CellChat 细胞通讯比较**（触发条件：探究主题打分高活性亚群与微环境其他细胞的配受体信号差异时；中间表：cellchat-lr-table；分析模版：methods/cell-cell-communication、templates/cellchat-circos-multi；可视化模版：templates/cellchat-circos-multi）
@@ -235,6 +245,9 @@ render_bridges:
 Seurat `AddModuleScore` 用同表达量分箱的对照基因校正背景；AUCell/UCell/ssGSEA/singscore 是其他打分策略。不同方法的尺度不可直接比较，同一方法跨数据集也受测序深度和基因集覆盖影响。SCP `CellScoring` 支持 Seurat、AUCell、UCell 分支；本页只验证 Seurat 分支，AUCell/UCell 因缺包未运行。原始课题脚本把五种分数直接相加，是本课题的特定组合，不是通用标准实现，本页不复制该求和逻辑。
 
 
+
+
+GSVA 与 ssGSEA 是同一基因集打分家族下的两个不同估计量，绝不能混用或互相冒充：`gsva-bulk-scoring` 使用 GSVA 的核密度/经验 CDF 变换后秩统计（`kcdf` 可为 Gaussian/Poisson/none/auto），而 `ssgsea-bulk-scoring` 使用 Barbie 2009 的按样本降序秩、命中基因 `|r|^alpha` 加权与未命中基因均匀权重构成的经验加权秩游走累积差。二者输入表可以相同，但输出尺度、零点和统计解释不同；结果、图注与方法学必须明确写出实际估计量，禁止把 GSVA 分数称作 ssGSEA，也禁止用 ssGSEA 公式收据为 GSVA 分支背书。
 
 ## 来源与实现选择
 

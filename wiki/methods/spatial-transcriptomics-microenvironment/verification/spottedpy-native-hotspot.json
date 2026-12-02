@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "implementation": "spottedpy-native-hotspot",
+  "method_id": "spatial-transcriptomics-microenvironment",
+  "state": "passed",
+  "verified_at": "2026-12-02T09:10:13+00:00",
+  "scope": "Real GSM7146857 arthritis PsA Visium slice (300 spots); verified native spottedpy create_hotspots plus calculateDistances using generated *_hot columns, explicit permutation=99, and no empty-hotspot max-distance fallback.",
+  "command": "<PYTHON> -X utf8 example/verify_spottedpy-native-hotspot.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "fce0b81f8f4ad44926e69f6ab85ea00dcb1eaaff8fddf51b54899e7d01529cf4",
+  "checks": [
+    "spots=300",
+    "distance_rows=58",
+    "distances_finite_nonnegative=true",
+    "hotspot_counts={'CNBP+ macrophage_hot': 29, 'Other myeloid_hot': 22, 'CD56+CD16- NK_hot': 34}",
+    "params_used_complete=true",
+    "empty_hotspot_max_distance_rejected=true"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/spottedpy_native_hotspot.py": "8a229b8a8bbf715fe9d5821ab816ae487be91c1a6709aaf7636eb3a3e3f18af1"
+  },
+  "output_sha256": {
+    "checks.json": "f32e34bc286d497527b1b194bb25aa021e55f682a00af67e51e311b7b426299a",
+    "spottedpy_native_distances.csv": "09b6c69fb08490bd5367343af4bd458f96d2657a73d35bc526d170553cbf52bc"
+  }
+}

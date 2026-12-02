@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "implementation": "ssgsea-bulk-scoring",
+  "method_id": "gene-set-scoring",
+  "state": "passed",
+  "verified_at": "2026-12-02T09:10:15+00:00",
+  "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples); verified native ssGSEA Barbie 2009 empirical weighted rank-walk estimator, normalized and unnormalized branches, and exact pure-R formula equivalence.",
+  "command": "<RSCRIPT> --vanilla example/verify_ssgsea-bulk-scoring.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "c9a2e042e4b6c214491b1a8328f66c6d1466ab959a1f9bf6eb44a32ed7afec1b",
+  "checks": [
+    "samples=48, signatures=3",
+    "all_scores_finite=true",
+    "barbie_formula_max_abs_diff=0",
+    "alpha_negative_stops=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/ssgsea_bulk_scoring.R": "b94cf71c1e20dedfe6740ac67f4f5fc9541f048ae5236f5961728e794bd8f8ec"
+  },
+  "output_sha256": {
+    "checks.json": "1cb626bea9b69c98f8a1f20cda15ce610c0061931b339a6ae71bef37278ff473",
+    "ssgsea_bulk_scores_normalized.csv": "1ce0a2e7f8bdf9da9904ffb95f21d4cfe846d7fe93e7ad40b9ef025cc2153faf",
+    "ssgsea_bulk_scores_raw.csv": "db693436917ba0183b7c1e206545ce9441f075234c99ecd5bc91567564ccc497"
+  }
+}

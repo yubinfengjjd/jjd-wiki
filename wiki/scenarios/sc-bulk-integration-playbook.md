@@ -138,7 +138,8 @@ steps:
   step: 5
   title: 单队列连续丰度与生存结局的 Cox 关联
   method_id: survival-prognosis-analysis
-  when: 以同一 Bulk 队列的连续 theta 和个体随访运行 coxph-final-zph-rmst-tt-gate，衔接 clinical-prediction-survival 的 cox-feature-selection 节点。
+  when: 以同一 Bulk 队列的连续 theta 和个体随访运行 coxph-final-zph-rmst-tt-gate，衔接 clinical-prediction-survival
+    的 cox-feature-selection 节点。
   inputs:
   - bulk-cell-abundance-table
   - survival-time-event-group
@@ -153,7 +154,8 @@ steps:
   subtree: scenarios/clinical-prediction-survival
   next_steps: []
   preconditions:
-  - 先筛选预指定亚群或转为每样本一行，再按唯一 sample_id 连接连续 theta、个体随访和协变量。禁止按行序或 group 连接。记录终模 PH、实际事件数与 EPV。终模 PH 违背时恒定 HR 留空，分列 RMST 与时变效应。
+  - 先筛选预指定亚群或转为每样本一行，再按唯一 sample_id 连接连续 theta、个体随访和协变量。禁止按行序或 group 连接。记录终模 PH、实际事件数与
+    EPV。终模 PH 违背时恒定 HR 留空，分列 RMST 与时变效应。
 ---
 # 单细胞 × Bulk 多组学联合决策树（Playbook）
 
@@ -169,7 +171,7 @@ steps:
 |---|---|---|---|
 | [[methods/cell-type-annotation|细胞类型注释]] | L2 | ready · 可用 | Step 1：单细胞注释与关键病变亚群锁定 |
 | [[methods/differential-expression|差异表达分析]] | L2 | ready · 可用 | Step 2：提取关键亚群特异 Marker 与拟时序分支基因 |
-| [[methods/gene-set-scoring|基因集与通路签名打分]] | L2 | ready · 可用 | Step 4A：ssGSEA / 反卷积将单细胞亚群丰度投射至 Bulk 队列 |
+| [[methods/gene-set-scoring|基因集与通路签名打分]] | note | ready | Step 4A：ssGSEA / 反卷积将单细胞亚群丰度投射至 Bulk 队列 |
 | [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | note | draft | Step 4B：联合核心基因构建临床诊断/预后机器学习模型 |
 | [[templates/km-paired-topbox-survminer|双栏顶框分层KM生存曲线]] | L2 | ready · 可用 | Step 5：投射亚群评分/风险得分的 KM 生存分层（L2） |
 <!-- facts:end -->

@@ -127,13 +127,13 @@
 - [[methods/regression-resampling-evaluation|回归模型的重采样评估与折外预测]] — 汇总已有折外回归预测，计算逐折 RMSE/MAE/R2/r；不训练模型、不生成重采样。
 - [[methods/shap-explanation|基于 SHAP 的模型解释]] — 对既定模型输出作 SHAP 归因，输出汇总表和逐样本贡献表；不训练、不划分数据。
 - [[methods/genomic-epigenomic-landscape|基因组突变、CNV 与表观遗传图谱]] — 涵盖体细胞突变景观（oncoplot / TMB / TiTv / 共现互斥 / COSMIC 突变签名）、拷贝数变异（GISTIC CNV / 单细胞 infercnvpy TotalCNV）、DNA 甲基化年龄/差异及 ChIP-seq/bigWig 信号轨迹分析；已内置原生 Python `infercnvpy` 单细胞拷贝数负荷可执行实现。
-- [[methods/gene-set-scoring|基因集与通路签名打分]] — 覆盖单细胞与 Bulk 通路签名打分（AddModuleScore / AUCell / GSVA）、14 通路活性推断（PROGENy）、DoRothEA + VIPER 转录因子调控子与虚拟蛋白活性推断（Virtual Inference of Protein-activity）、scMetabolism + VISION 代谢通路打分，以及 scFEA PyTorch 图神经网络单细胞代谢通量与化学计量平衡动力学模拟（7 套已验证原生 R/Python 实现）。
+- [[methods/gene-set-scoring|基因集与通路签名打分]] — 覆盖单细胞与 Bulk 通路签名打分（AddModuleScore / AUCell / GSVA）、14 通路活性推断（PROGENy）、DoRothEA + VIPER 转录因子调控子与虚拟蛋白活性推断（Virtual Inference of Protein-activity）、scMetabolism + VISION 代谢通路打分，以及 scFEA PyTorch 图神经网络单细胞代谢通量与化学计量平衡动力学模拟（8 套已验证原生 R/Python 实现）。
 - [[methods/gene-set-enrichment|基因集富集分析]] — 同时支持过代表检验（clusterProfiler ORA）与排序基因集富集分析（原生 R fgseaMultilevel + msigdbr 及 Python 预排序 GSEA），覆盖 GO、KEGG 与 Hallmark 基因集（3 套已验证 R/Python 实现）。
 - [[methods/differential-expression|差异表达分析]] — 在明确对比组之间检验单细胞与 Bulk 表达差异：覆盖单细胞 Wilcoxon 秩和检验（Seurat/SCP）、Bulk 原始计数负二项模型（DESeq2）与经验贝叶斯线性模型（原生 R limma::eBayes）（3 套已验证 R 实现）。
 - [[methods/trajectory-inference|拟时序与轨迹推断]] — 在低维嵌入或潜空间推断单细胞分化轨迹、分支拟时序与发育潜能：涵盖 Slingshot、Monocle2/3、destiny DiffusionMap 扩散拟时序（DPT）、CytoTRACE2 干性/发育潜能评分，以及 scTour PyTorch VAE + Neural ODE 无根拟时序与细胞速率向量场（8 套已验证 R/Python 实现）。
 - [[methods/dynamic-feature-analysis|拟时序动态特征分析]] — 沿 pseudotime 拟合每个特征的平滑趋势，输出变化显著性、解释度和峰/谷时间。
 - [[methods/survival-prognosis-analysis|生存分析与临床预后建模]] — 面向单队列与多队列临床随访数据开展 Kaplan-Meier 生存分层（median/quartile/maxstat 最佳切点）、单/多因素 Cox 比例风险回归以及 meta::metagen 多队列随机效应 HR Meta 合并森林图分析（2 套已验证 R 实现）。
-- [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] — 面向 10x Visium 空间转录组与 CyCIF 空间蛋白组，涵盖空间邻域组成（RCN/Spatial LDA）、最近邻置换共现/排斥检验、空间滞后肿瘤群落（TCC）、Visium 多通道签名共定位，以及原生 spacexr::RCTD 空间细胞反卷积、mistyR 多视图空间依赖建模、RcppML::nmf 空间微生态因子分解与 6-NN 六边形异型连接度 CellDegree（8 套已验证 R/Python 实现）。
+- [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] — 面向 10x Visium 空间转录组与 CyCIF 空间蛋白组，涵盖空间邻域组成（RCN/Spatial LDA）、最近邻置换共现/排斥检验、空间滞后肿瘤群落（TCC）、Visium 多通道签名共定位，以及原生 spacexr::RCTD 空间细胞反卷积、mistyR 多视图空间依赖建模、RcppML::nmf 空间微生态因子分解与 6-NN 六边形异型连接度 CellDegree（9 套已验证 R/Python 实现）。
 - [[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]] — 统计各样本或临床分组的细胞亚群计数、相对占比、Ro/e 组织偏好与样本级比例差异检验；严格区分描述性细胞汇总与以样本为独立单位的成分统计推断，并通过显式渲染桥接对接 10 类组成/流向模板。
 - [[methods/cell-type-annotation|细胞类型注释]] — 综合参考标签映射（SingleR）、CyCIF 多重蛋白表型聚类（scimap GMM）与泛癌预训练监督学习恶性/正常上皮判别（scMalignantFinder），为单细胞分配细胞类型与恶性状态（3 套已验证 R/Python 实现）。
 - [[methods/cell-cell-communication|细胞通讯与配受体网络分析]] — 基于已注释单细胞或空间转录组推断细胞亚群间配体-受体互作概率、信号通路层级强度及发送/接收角色；已封装原生 R CellChat 2.2 通讯网络与 Python CellPhoneDB 风格置换检验互作推断（3 套已验证 R/Python 实现）。

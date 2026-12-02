@@ -48,7 +48,10 @@
         ]
       },
       "optional_packages": {
-        "R": {}
+        "R": {
+          "Seurat": "Seurat object input extraction",
+          "SeuratObject": "Seurat v5 LayerData/Layers extraction"
+        }
       },
       "source": {
         "package": "AUCell",
@@ -110,6 +113,32 @@
         "license": "GPL-2",
         "functions": [
           "gsva_bulk_scoring.R:run_gsva_bulk_scoring"
+        ]
+      }
+    },
+    {
+      "id": "ssgsea-bulk-scoring",
+      "entry": "code/ssgsea_bulk_scoring.R",
+      "entry_function": "run_ssgsea_bulk_scoring",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/ssgsea_bulk_scoring.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "GSVA"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "GSVA",
+        "license": "GPL-2",
+        "functions": [
+          "ssgsea_bulk_scoring.R:run_ssgsea_bulk_scoring"
         ]
       }
     },

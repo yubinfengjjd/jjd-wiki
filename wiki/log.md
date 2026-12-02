@@ -1546,3 +1546,5 @@
 ## [2026-12-01 13:34 UTC] publish paper workflow paper-2026-cai-brca-stromal-workflow from 2026-cai-brca-stromal
 
 ## [2026-12-01 14:01 UTC] ready paper-2026-cai-brca-stromal-workflow
+
+## [2026-12-02 09:12 UTC] acceptance check cell-cell-communication

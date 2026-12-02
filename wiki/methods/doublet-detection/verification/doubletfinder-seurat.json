@@ -3,14 +3,17 @@
   "implementation": "doubletfinder-seurat",
   "method_id": "doublet-detection",
   "state": "passed",
-  "verified_at": "2026-11-23T08:45:12+00:00",
-  "scope": "Real PMC13169754 arthritis PB scRNA count slice (280 genes x 120 cells); verified native DoubletFinder 2.0.6 per-sample paramSweep, homotypic adjustment, and 7.5% doublet calling.",
+  "verified_at": "2026-12-02T09:10:01+00:00",
+  "scope": "Real PMC13169754 arthritis PB scRNA count slice (280 genes x 120 cells) plus synthetic high-dimensional compatibility fixture; verified native DoubletFinder per-sample paramSweep, explicit high-dimensional dims without truncation, homotypic-adjustment switch, backward doublet_rate/n_pcs aliases, and strict invalid-parameter failures.",
   "command": "<RSCRIPT> --vanilla example/verify_doubletfinder-seurat.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "baeb66014116b45ed5780310d9f02d8c3694e29a43ebb7d6aa08b2e7fc218792",
+  "driver_sha256": "77400bbb7a1d97675fa23dbb0ee79154a663460ec822fff292bef8304edcc8d4",
   "checks": [
     "cells=120",
     "singlets=116, doublets=4",
-    "pANN_finite=true"
+    "pANN_finite=true",
+    "highdim_dims_1_to_20_preserved=true",
+    "legacy_aliases_and_no_homotypic_adjustment=true",
+    "invalid_expected_rate_and_dims_stop=true"
   ],
   "environment": {
     "runtime": "R",
@@ -19,10 +22,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/doubletfinder_seurat.R": "fc9bfb9a63973602078eb622130968f2994af7b3ee955e41cf63118363aa4208"
+    "code/doubletfinder_seurat.R": "70c9e971fd18652b0dbd6354115bafbe3cb2d84f62b0799e991a62ccadfdf540"
   },
   "output_sha256": {
-    "checks.json": "bcd94b0ff408290b3362b298c877f54105c1ceab4395c197cbe9ee4b45a92eaa",
+    "checks.json": "b45a8fcd9eb4974ea58027d2881b9b4c2a2a306889d676b8f55c8ae7a1cf7f84",
+    "doubletfinder_highdim_results.csv": "0ca9fbd3d17c88ac91e5ba59c1bfb3b92a6f750d6ce4e4463b7596d549300b05",
     "doubletfinder_results.csv": "24707bd2f03aa429a7d58de1b7d15c7a85e0b0114a34dfc1a01feea2b4252aab"
   }
 }
