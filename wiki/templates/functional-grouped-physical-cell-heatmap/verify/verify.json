@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-04T08:54:38.000105+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/functional-grouped-physical-cell-heatmap/spec.json": "332bc7d0d64a153fb2fc7f01ffe740d399dd5b41e6c5f7fcc01095216e38121f",
+    "templates/functional-grouped-physical-cell-heatmap/code/render.R": "9fd23990feb9347f38ea4cdcefb0e350b5530c10d5efa6309e4094d43a5ca683",
+    "interfaces/group-feature-matrix#columns": "1bb35b1269f51417dc0287cb5e5f063715bd0b591bb33becb2c1c6c2056030de",
+    "templates/functional-grouped-physical-cell-heatmap/example/group-feature-matrix.csv": "37b858023c86e5220ad92840db1dbd8e872b86673f556ac2ae37ee44476f9ebb"
+  },
+  "outputs": {
+    "png": "187b12c8cbb9495ef84485a9e801fc5d6aa41a2e10c38cfc65fb500c720992d2",
+    "pdf": "52d53535e66890c1fbe3688978f8f1f1280771ed3f9fbae68b9cfabb14a0c724",
+    "svg": "348198021dcff023571b2377fae2b27bb3fc1d9f99449f6e083958ae507115cf"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

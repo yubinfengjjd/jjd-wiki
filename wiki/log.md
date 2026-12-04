@@ -1590,3 +1590,5 @@
 ## [2026-12-04 08:54 UTC] verify unrooted-transcriptomic-tree-hull
 
 ## [2026-12-04 08:54 UTC] verify multi-cluster-strip-volcano
+
+## [2026-12-04 08:54 UTC] verify functional-grouped-physical-cell-heatmap
