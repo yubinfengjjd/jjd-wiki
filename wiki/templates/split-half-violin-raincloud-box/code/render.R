@@ -75,12 +75,14 @@ if (file.exists(st_path)) {
     }
     st$slice_id <- as.character(st$slice_id)
     st$feature  <- as.character(st$feature)
-    st$group_a  <- as.character(st$group_a)
-    st$group_b  <- as.character(st$group_b)
+    st$group_a  <- ifelse(is.na(st$group_a), "", trimws(as.character(st$group_a)))
+    st$group_b  <- ifelse(is.na(st$group_b), "", trimws(as.character(st$group_b)))
     dup_st <- duplicated(paste(st$slice_id, st$feature, st$group_a, st$group_b, sep = "\t"))
     if (any(dup_st)) {
       stop("Ambiguous duplicate (slice_id, feature, group_a, group_b) keys in slice-group-stats.csv: count=", sum(dup_st))
     }
+
+    global_tokens <- c("All", "All_clusters", "Global", "Omnibus")
 
     req_sl <- if (!is.null(style$stat_slice_id) && nzchar(as.character(style$stat_slice_id))) {
       as.character(style$stat_slice_id)
@@ -108,8 +110,8 @@ if (file.exists(st_path)) {
         (cand$group_a == cat_lvls[2] & cand$group_b == cat_lvls[1]),
         , drop = FALSE
       ]
-    } else {
-      cand <- cand[cand$group_b == "All" | cand$group_a %in% c("All", "All_clusters", "Global"), , drop = FALSE]
+    } else if (nc >= 3L) {
+      cand <- cand[cand$group_a %in% global_tokens | cand$group_b %in% global_tokens, , drop = FALSE]
     }
 
     if (nrow(cand) == 0L) {
@@ -125,12 +127,27 @@ if (file.exists(st_path)) {
       ))
     }
     st_row <- cand[1, , drop = FALSE]
-    is_global_row <- (st_row$group_b[1] == "All" || st_row$group_a[1] %in% c("All", "All_clusters", "Global"))
-    if (!(is_global_row && nc >= 3L)) {
-      if (!(st_row$group_a[1] %in% cat_lvls && st_row$group_b[1] %in% cat_lvls)) {
+    ga <- st_row$group_a[1]
+    gb <- st_row$group_b[1]
+    ga_is_global <- ga %in% global_tokens
+    gb_is_global <- gb %in% global_tokens
+    is_pure_global <- (ga_is_global && gb_is_global) || (ga_is_global && !nzchar(gb))
+    is_one_vs_global <- (ga_is_global && !gb_is_global && nzchar(gb)) || (gb_is_global && !ga_is_global && nzchar(ga))
+    if (nc >= 3L && is_pure_global) {
+      # Valid multi-group omnibus/global comparison key
+    } else if (nc >= 3L && is_one_vs_global) {
+      non_global_grp <- if (ga_is_global) gb else ga
+      if (!(non_global_grp %in% cat_lvls)) {
+        stop(sprintf(
+          "Selected global/one-vs-all stat row (%s vs %s) references non-plotted category '%s'; plotted categories are [%s].",
+          ga, gb, non_global_grp, paste(cat_lvls, collapse = ", ")
+        ))
+      }
+    } else {
+      if (!(ga %in% cat_lvls && gb %in% cat_lvls)) {
         stop(sprintf(
           "Selected stat row comparison (%s vs %s) does not belong to plotted categories [%s].",
-          st_row$group_a[1], st_row$group_b[1], paste(cat_lvls, collapse = ", ")
+          ga, gb, paste(cat_lvls, collapse = ", ")
         ))
       }
     }

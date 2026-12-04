@@ -88,12 +88,14 @@ bx <- bx[is.finite(bx$value), , drop = FALSE]
 
 st$slice_id <- as.character(st$slice_id)
 st$feature  <- as.character(st$feature)
-st$group_a  <- as.character(st$group_a)
-st$group_b  <- as.character(st$group_b)
+st$group_a  <- ifelse(is.na(st$group_a), "", trimws(as.character(st$group_a)))
+st$group_b  <- ifelse(is.na(st$group_b), "", trimws(as.character(st$group_b)))
 dup_st <- duplicated(paste(st$slice_id, st$feature, st$group_a, st$group_b, sep = "\t"))
 if (any(dup_st)) {
   stop("Ambiguous duplicate (slice_id, feature, group_a, group_b) keys in slice-group-stats.csv: count=", sum(dup_st))
 }
+
+global_tokens <- c("All", "All_clusters", "Global", "Omnibus")
 
 resolve_slice_stat <- function(st_df, sl, d_sp_sl, present_g, style_cfg) {
   cand <- st_df[st_df$slice_id == sl, , drop = FALSE]
@@ -117,7 +119,7 @@ resolve_slice_stat <- function(st_df, sl, d_sp_sl, present_g, style_cfg) {
       , drop = FALSE
     ]
   } else if (length(present_g) >= 3L) {
-    cand <- cand[cand$group_b == "All" | cand$group_a %in% c("All", "All_clusters", "Global"), , drop = FALSE]
+    cand <- cand[cand$group_a %in% global_tokens | cand$group_b %in% global_tokens, , drop = FALSE]
   }
   if (nrow(cand) == 0L) {
     stop(sprintf(
@@ -132,12 +134,27 @@ resolve_slice_stat <- function(st_df, sl, d_sp_sl, present_g, style_cfg) {
     ))
   }
   st_sel <- cand[1, , drop = FALSE]
-  is_global_row <- (st_sel$group_b[1] == "All" || st_sel$group_a[1] %in% c("All", "All_clusters", "Global"))
-  if (!(is_global_row && length(present_g) >= 3L)) {
-    if (!(st_sel$group_a[1] %in% present_g && st_sel$group_b[1] %in% present_g)) {
+  ga <- st_sel$group_a[1]
+  gb <- st_sel$group_b[1]
+  ga_is_global <- ga %in% global_tokens
+  gb_is_global <- gb %in% global_tokens
+  is_pure_global <- (ga_is_global && gb_is_global) || (ga_is_global && !nzchar(gb))
+  is_one_vs_global <- (ga_is_global && !gb_is_global && nzchar(gb)) || (gb_is_global && !ga_is_global && nzchar(ga))
+  if (length(present_g) >= 3L && is_pure_global) {
+    # Valid multi-group omnibus/global comparison key
+  } else if (length(present_g) >= 3L && is_one_vs_global) {
+    non_global_grp <- if (ga_is_global) gb else ga
+    if (!(non_global_grp %in% present_g)) {
+      stop(sprintf(
+        "Selected global/one-vs-all stat row (%s vs %s) references non-plotted group '%s'; plotted groups for slice_id='%s' are [%s].",
+        ga, gb, non_global_grp, sl, paste(present_g, collapse = ", ")
+      ))
+    }
+  } else {
+    if (!(ga %in% present_g && gb %in% present_g)) {
       stop(sprintf(
         "Selected stat row comparison (%s vs %s) does not belong to plotted groups [%s] for slice_id='%s'.",
-        st_sel$group_a[1], st_sel$group_b[1], paste(present_g, collapse = ", "), sl
+        ga, gb, paste(present_g, collapse = ", "), sl
       ))
     }
   }
