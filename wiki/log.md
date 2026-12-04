@@ -1658,3 +1658,5 @@
 ## [2026-12-04 10:16 UTC] acceptance check visium-compact-card-paired-box
 
 ## [2026-12-04 10:25 UTC] acceptance check methods/binary-ml-benchmark
+
+## [2026-12-04 10:25 UTC] acceptance check methods/regression-resampling-evaluation
