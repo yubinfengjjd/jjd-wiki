@@ -1592,3 +1592,5 @@
 ## [2026-12-04 08:54 UTC] verify multi-cluster-strip-volcano
 
 ## [2026-12-04 08:54 UTC] verify functional-grouped-physical-cell-heatmap
+
+## [2026-12-04 08:54 UTC] verify split-half-violin-raincloud-box
