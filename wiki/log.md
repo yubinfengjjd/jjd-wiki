@@ -1618,3 +1618,5 @@
 ## [2026-12-04 09:01 UTC] acceptance check multi-cluster-strip-volcano
 
 ## [2026-12-04 09:01 UTC] acceptance check functional-grouped-physical-cell-heatmap
+
+## [2026-12-04 09:01 UTC] acceptance check split-half-violin-raincloud-box
