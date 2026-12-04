@@ -14,7 +14,7 @@ craft_tier: gold
 journal_style: Journal of Translational Medicine 2026
 tags:
 - single-cell
-- cell-proportion
+- transcriptomics
 chart_types:
 - circos
 keywords:
@@ -33,7 +33,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]
 - 语言：r
-- 标签：single-cell、cell-proportion
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/circos]]
 - 输入接口：[[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]]（ready） · [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]（ready）

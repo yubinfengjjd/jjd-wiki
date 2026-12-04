@@ -14,7 +14,7 @@ craft_tier: gold
 journal_style: Journal of Translational Medicine 2026
 tags:
 - single-cell
-- differential-expression
+- transcriptomics
 chart_types:
 - volcano
 keywords:
@@ -32,7 +32,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/differential-expression|差异表达分析]]
 - 语言：r
-- 标签：single-cell、differential-expression
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/volcano]]
 - 输入接口：[[interfaces/deg-result-table|差异表达标准结果表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/differential-expression|差异表达分析]]（ready）

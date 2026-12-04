@@ -13,8 +13,8 @@ style_tier: default
 craft_tier: gold
 journal_style: Journal of Translational Medicine 2026
 tags:
-- spatial-transcriptomics
 - single-cell
+- transcriptomics
 chart_types:
 - ternary
 keywords:
@@ -33,7 +33,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]
 - 语言：r
-- 标签：spatial-transcriptomics、single-cell
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/ternary]]
 - 输入接口：[[interfaces/spatial-ternary-table|空间转录组三元组成表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

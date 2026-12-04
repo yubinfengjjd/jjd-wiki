@@ -14,7 +14,7 @@ craft_tier: gold
 journal_style: Journal of Translational Medicine 2026
 tags:
 - single-cell
-- dimensionality-reduction
+- transcriptomics
 chart_types:
 - umap
 - density
@@ -35,7 +35,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/dimensionality-reduction|单细胞降维分析]]
 - 语言：r
-- 标签：single-cell、dimensionality-reduction
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/umap]] · [[chart-types/density]]
 - 输入接口：[[interfaces/render-umap-groups|UMAP 坐标与分组表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

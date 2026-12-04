@@ -13,8 +13,8 @@ style_tier: default
 craft_tier: gold
 journal_style: Journal of Translational Medicine 2026
 tags:
-- regression
-- clinical-association
+- transcriptomics
+- 实验统计
 chart_types:
 - forest
 keywords:
@@ -33,7 +33,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/regression-resampling-evaluation|回归模型的重采样评估与折外预测]]
 - 语言：r
-- 标签：regression、clinical-association
+- 标签：transcriptomics、实验统计
 - 图型：[[chart-types/forest]]
 - 输入接口：[[interfaces/linear-regression-forest-table|多变量线性回归 Beta 效应量森林表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无

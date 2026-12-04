@@ -14,7 +14,7 @@ craft_tier: gold
 journal_style: Journal of Translational Medicine 2026
 tags:
 - single-cell
-- clustering
+- transcriptomics
 chart_types:
 - tree
 keywords:
@@ -33,7 +33,7 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/cell-clustering|单细胞聚类分析]]
 - 语言：r
-- 标签：single-cell、clustering
+- 标签：single-cell、transcriptomics
 - 图型：[[chart-types/tree]]
 - 输入接口：[[interfaces/group-feature-matrix|聚合分组×特征数值矩阵长表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
