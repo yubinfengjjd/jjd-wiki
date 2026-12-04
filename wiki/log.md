@@ -1680,3 +1680,5 @@
 ## [2026-12-04 12:09 UTC] acceptance check methods/batch-integration
 
 ## [2026-12-04 12:09 UTC] acceptance check methods/cell-quality-control
+
+## [2026-12-04 12:09 UTC] acceptance check methods/cell-proportion-composition
