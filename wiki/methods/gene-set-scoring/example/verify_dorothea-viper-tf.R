@@ -45,6 +45,53 @@ stopifnot(
   sp_dense_cor >= 0.9999,
   !isTRUE(all.equal(score_none, score_scale, tolerance = 1e-12, check.attributes = FALSE))
 )
+
+# Round 2 regression (350 genes x 21 cells):
+# 1) Explicit zeros stored in dgCMatrix@x MUST produce exact parity with dense and drop0 sparse (< 1e-12)
+# 2) eset_filter=TRUE with chunk_size=10L on 21 cells (1-col tail) MUST succeed with all 21 cell IDs & < 1e-12 parity
+n_g21 <- min(350L, nrow(mat))
+mat21 <- mat[seq_len(n_g21), seq_len(21L), drop = FALSE]
+mat21_sp_drop0 <- Matrix::drop0(Matrix::Matrix(mat21, sparse = TRUE))
+# Construct a dgCMatrix that retains explicit 0.0 entries in @x while representing the EXACT same values as mat21
+mat21_sp_expl0 <- mat21_sp_drop0
+zero_pos <- which(mat21 == 0, arr.ind = TRUE)
+if (nrow(zero_pos) > 0L) {
+  n_inj <- min(120L, nrow(zero_pos))
+  z_sub <- zero_pos[seq_len(n_inj), , drop = FALSE]
+  mat21_tmp <- mat21
+  mat21_tmp[z_sub] <- 1e-9
+  mat21_sp_expl0 <- Matrix::Matrix(mat21_tmp, sparse = TRUE)
+  mat21_sp_expl0@x[mat21_sp_expl0@x == 1e-9] <- 0.0
+}
+stopifnot(
+  any(mat21_sp_expl0@x == 0.0),
+  max(abs(as.matrix(mat21_sp_expl0) - mat21)) == 0
+)
+
+res21_dense <- run_dorothea_viper_tf(mat21, confidence = c("A", "B", "C"), minsize = 2L, viper_method = "none", chunk_size = NULL)
+res21_expl0 <- run_dorothea_viper_tf(mat21_sp_expl0, confidence = c("A", "B", "C"), minsize = 2L, viper_method = "none", chunk_size = 10L)
+res21_drop0 <- run_dorothea_viper_tf(mat21_sp_drop0, confidence = c("A", "B", "C"), minsize = 2L, viper_method = "none", chunk_size = 10L)
+s21_d <- as.matrix(res21_dense[, -1, drop = FALSE])
+s21_e <- as.matrix(res21_expl0[, -1, drop = FALSE])
+s21_z <- as.matrix(res21_drop0[, -1, drop = FALSE])
+expl0_max_diff <- max(max(abs(s21_d - s21_e)), max(abs(s21_d - s21_z)), max(abs(s21_e - s21_z)))
+
+res21_ef_full  <- run_dorothea_viper_tf(mat21, confidence = c("A", "B", "C"), minsize = 2L, viper_method = "none", eset_filter = TRUE, chunk_size = NULL)
+res21_ef_chunk <- run_dorothea_viper_tf(mat21_sp_expl0, confidence = c("A", "B", "C"), minsize = 2L, viper_method = "none", eset_filter = TRUE, chunk_size = 10L)
+s21_ef_f <- as.matrix(res21_ef_full[, -1, drop = FALSE])
+s21_ef_c <- as.matrix(res21_ef_chunk[, -1, drop = FALSE])
+ef_tail_max_diff <- max(abs(s21_ef_f - s21_ef_c))
+
+stopifnot(
+  identical(res21_dense$cell_id, colnames(mat21)),
+  identical(res21_expl0$cell_id, colnames(mat21)),
+  identical(res21_drop0$cell_id, colnames(mat21)),
+  expl0_max_diff < 1e-12,
+  identical(res21_ef_chunk$cell_id, colnames(mat21)),
+  nrow(res21_ef_chunk) == 21L,
+  ef_tail_max_diff < 1e-12
+)
+
 params_none <- attr(res_none, "params_used")
 params_chunk <- attr(res_chunk, "params_used")
 params_scale <- attr(res_scale, "params_used")
@@ -74,8 +121,8 @@ if (requireNamespace("jsonlite", quietly = TRUE)) {
 }
 writeLines(
   sprintf(
-    '{"scope":"Real GSE197177 PDAC epithelial slice (%d genes x %d cells); verified native DoRothEA regulons + VIPER none/scale, Windows-safe sparse cell-chunking exact parity (max_diff=%.2e), chunk+scale drift rejection, target_tfs coverage audit, and complete params_used.","checks":["cells=%d, tfs_inferred=%d","all_scores_finite=true","none_and_scale_outputs_distinct=true","sparse_chunk_exact_parity_max_diff=%.2e","chunk_plus_scale_rejected=true","target_tf_coverage_audit_verified=true","params_used_with_versions_complete=true"]}',
-    nrow(mat), ncol(mat), chunk_max_diff, nrow(res_none), ncol(res_none) - 1L, chunk_max_diff
+    '{"scope":"Real GSE197177 PDAC epithelial slice (%d genes x %d cells) plus %dx21 explicit-zero sparse & 1-col-tail eset_filter regression; verified native DoRothEA regulons + VIPER none/scale, explicit-zero drop0 parity (max_diff=%.2e), eset_filter=TRUE 1-col-tail chunking parity (max_diff=%.2e), chunk+scale drift rejection, target_tfs coverage audit, and complete params_used.","checks":["cells=%d, tfs_inferred=%d","all_scores_finite=true","none_and_scale_outputs_distinct=true","sparse_chunk_exact_parity_max_diff=%.2e","explicit_zero_sparse_parity_max_diff=%.2e","eset_filter_tail1_chunk_parity_max_diff=%.2e","chunk_plus_scale_rejected=true","target_tf_coverage_audit_verified=true","params_used_with_versions_complete=true"]}',
+    nrow(mat), ncol(mat), n_g21, expl0_max_diff, ef_tail_max_diff, nrow(res_none), ncol(res_none) - 1L, chunk_max_diff, expl0_max_diff, ef_tail_max_diff
   ),
   file.path(args$out, "checks.json"),
   useBytes = TRUE

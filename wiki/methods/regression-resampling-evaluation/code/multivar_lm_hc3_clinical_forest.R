@@ -9,13 +9,32 @@ run_multivar_lm_hc3_clinical_forest <- function(df, predictor_col, endpoints,
                                                 hc_type = "HC3",
                                                 forest_inference = c("HC3", "OLS", "HC", "HC0", "HC1", "HC2", "HC4"),
                                                 p_adjust_method = "BH",
-                                                conf_level = 0.95) {
+                                                conf_level = 0.95,
+                                                return_forest_table = NULL) {
   for (pkg in c("sandwich", "lmtest")) {
     if (!requireNamespace(pkg, quietly = TRUE)) stop("Missing required R package: ", pkg)
   }
   valid_hc <- c("HC0", "HC1", "HC2", "HC3", "HC4")
   if (!is.character(hc_type) || length(hc_type) != 1L || !(hc_type %in% valid_hc)) {
     stop("Unsupported hc_type: ", hc_type)
+  }
+  if (!is.character(p_adjust_method) || length(p_adjust_method) != 1L || !(p_adjust_method %in% stats::p.adjust.methods)) {
+    stop("Unsupported p_adjust_method: ", paste(p_adjust_method, collapse = ", "))
+  }
+  is_bh <- p_adjust_method %in% c("BH", "fdr")
+  if (!is.null(return_forest_table)) {
+    if (!is.logical(return_forest_table) || length(return_forest_table) != 1L || is.na(return_forest_table)) {
+      stop("return_forest_table must be NULL, TRUE, or FALSE")
+    }
+    if (isTRUE(return_forest_table) && !is_bh) {
+      stop(sprintf(
+        "Cannot build BH-FDR forest_table for templates/multivar-lm-adjusted-forest when p_adjust_method='%s' (template hard-codes 'FDR =' label); use p_adjust_method='BH' or set return_forest_table=FALSE",
+        p_adjust_method
+      ))
+    }
+    build_forest_table <- isTRUE(return_forest_table)
+  } else {
+    build_forest_table <- is_bh
   }
   forest_inference <- match.arg(forest_inference)
   if (!identical(forest_inference, "OLS") && !identical(forest_inference, "HC") && !identical(forest_inference, hc_type)) {
@@ -121,36 +140,52 @@ run_multivar_lm_hc3_clinical_forest <- function(df, predictor_col, endpoints,
 
   out_df <- do.call(rbind, rows)
   rownames(out_df) <- NULL
-  # Separate BH families for OLS and HC robust p-values across the predefined endpoint family
-  out_df$fdr_bh_ols <- stats::p.adjust(out_df$p_value_ols, method = p_adjust_method)
-  out_df$fdr_bh_hc <- stats::p.adjust(out_df$p_value_hc, method = p_adjust_method)
-  out_df[[paste0("fdr_bh_", hc_tag)]] <- out_df$fdr_bh_hc
+  # Always provide method-honest p_adj_* + p_adjust_method; emit fdr_bh_* ONLY for BH/fdr!
+  out_df$p_adjust_method <- p_adjust_method
+  out_df$p_adj_ols <- stats::p.adjust(out_df$p_value_ols, method = p_adjust_method)
+  out_df$p_adj_hc <- stats::p.adjust(out_df$p_value_hc, method = p_adjust_method)
+  out_df[[paste0("p_adj_", hc_tag)]] <- out_df$p_adj_hc
+  if (is_bh) {
+    out_df$fdr_bh_ols <- out_df$p_adj_ols
+    out_df$fdr_bh_hc <- out_df$p_adj_hc
+    out_df[[paste0("fdr_bh_", hc_tag)]] <- out_df$p_adj_hc
+  }
 
-  # Standard linear-regression-forest-table output using one consistent inference family (HC or OLS)
-  if (!identical(forest_inference_effective, "OLS")) {
-    forest_df <- data.frame(
-      label = as.character(out_df$endpoint),
-      beta = as.numeric(out_df$beta),
-      lower = as.numeric(out_df$conf_low_hc),
-      upper = as.numeric(out_df$conf_high_hc),
-      p_value = as.numeric(out_df$p_value_hc),
-      fdr = as.numeric(out_df$fdr_bh_hc),
-      n = as.integer(out_df$n_complete),
-      null_value = rep(0.0, nrow(out_df)),
-      stringsAsFactors = FALSE
-    )
+  # Standard linear-regression-forest-table output ONLY for BH/fdr (template hard-codes 'FDR =' label)
+  forest_df <- NULL
+  forest_omit_reason <- NULL
+  if (build_forest_table) {
+    if (!identical(forest_inference_effective, "OLS")) {
+      forest_df <- data.frame(
+        label = as.character(out_df$endpoint),
+        beta = as.numeric(out_df$beta),
+        lower = as.numeric(out_df$conf_low_hc),
+        upper = as.numeric(out_df$conf_high_hc),
+        p_value = as.numeric(out_df$p_value_hc),
+        fdr = as.numeric(out_df$fdr_bh_hc),
+        n = as.integer(out_df$n_complete),
+        null_value = rep(0.0, nrow(out_df)),
+        stringsAsFactors = FALSE
+      )
+    } else {
+      forest_df <- data.frame(
+        label = as.character(out_df$endpoint),
+        beta = as.numeric(out_df$beta),
+        lower = as.numeric(out_df$conf_low_ols),
+        upper = as.numeric(out_df$conf_high_ols),
+        p_value = as.numeric(out_df$p_value_ols),
+        fdr = as.numeric(out_df$fdr_bh_ols),
+        n = as.integer(out_df$n_complete),
+        null_value = rep(0.0, nrow(out_df)),
+        stringsAsFactors = FALSE
+      )
+    }
   } else {
-    forest_df <- data.frame(
-      label = as.character(out_df$endpoint),
-      beta = as.numeric(out_df$beta),
-      lower = as.numeric(out_df$conf_low_ols),
-      upper = as.numeric(out_df$conf_high_ols),
-      p_value = as.numeric(out_df$p_value_ols),
-      fdr = as.numeric(out_df$fdr_bh_ols),
-      n = as.integer(out_df$n_complete),
-      null_value = rep(0.0, nrow(out_df)),
-      stringsAsFactors = FALSE
-    )
+    forest_omit_reason <- if (!is_bh) {
+      sprintf("omitted: templates/multivar-lm-adjusted-forest hard-codes 'FDR =' label and is incompatible with p_adjust_method='%s'", p_adjust_method)
+    } else {
+      "omitted by caller (return_forest_table=FALSE)"
+    }
   }
 
   params_used <- list(
@@ -163,13 +198,16 @@ run_multivar_lm_hc3_clinical_forest <- function(df, predictor_col, endpoints,
     forest_inference = forest_inference_effective,
     forest_inference_requested = forest_inference,
     p_adjust_method = p_adjust_method,
+    bh_fdr_columns_emitted = is_bh,
+    forest_table_generated = !is.null(forest_df),
+    forest_table_omit_reason = forest_omit_reason,
     conf_level = conf_level,
     n_endpoints = nrow(out_df),
     epv_applied = FALSE,
     sandwich_version = as.character(utils::packageVersion("sandwich")),
     lmtest_version = as.character(utils::packageVersion("lmtest")),
     stats_version = as.character(utils::packageVersion("stats")),
-    estimator = sprintf("stats::lm + sandwich::vcovHC(%s) + separate OLS/%s BH endpoint families (forest_inference=%s)", hc_type, hc_type, forest_inference_effective)
+    estimator = sprintf("stats::lm + sandwich::vcovHC(%s) + separate OLS/%s %s endpoint families (forest_inference=%s)", hc_type, hc_type, p_adjust_method, forest_inference_effective)
   )
 
   list(results = out_df, forest_table = forest_df, models = models, params_used = params_used)

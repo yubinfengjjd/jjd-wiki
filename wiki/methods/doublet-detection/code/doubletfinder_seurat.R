@@ -18,6 +18,10 @@ run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ide
   n_pcs_supplied <- !missing(n_pcs)
   expected_rate_supplied <- !is.null(expected_rate)
   dims_supplied <- !is.null(dims)
+  requested_doublet_rate <- if (doublet_rate_supplied) doublet_rate else NULL
+  requested_expected_rate <- if (expected_rate_supplied) expected_rate else NULL
+  requested_n_pcs <- if (n_pcs_supplied) n_pcs else NULL
+  requested_dims <- if (dims_supplied) dims else NULL
 
   if (length(doublet_rate) != 1L || !is.numeric(doublet_rate) || !is.finite(doublet_rate)) {
     stop("doublet_rate must be one finite numeric value")
@@ -187,19 +191,27 @@ run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ide
 
   out <- do.call(rbind, out_list)
   rownames(out) <- NULL
+  effective_n_pcs <- as.integer(length(dims))
   attr(out, "params_used") <- list(
     n_hvg = n_hvg,
     dims = dims,
+    n_pcs = effective_n_pcs,
+    effective_dims = dims,
+    effective_n_pcs = effective_n_pcs,
+    effective_doublet_rate = expected_rate,
+    expected_rate = expected_rate,
+    doublet_rate = expected_rate,
+    requested_dims = if (!is.null(requested_dims)) as.integer(requested_dims) else NULL,
+    requested_n_pcs = if (!is.null(requested_n_pcs)) as.integer(requested_n_pcs) else NULL,
+    requested_expected_rate = if (!is.null(requested_expected_rate)) as.numeric(requested_expected_rate) else NULL,
+    requested_doublet_rate = if (!is.null(requested_doublet_rate)) as.numeric(requested_doublet_rate) else NULL,
     resolution = resolution,
     pN = pN,
-    expected_rate = expected_rate,
     homotypic_adjust = homotypic_adjust,
     min_cells_per_sample = min_cells_per_sample,
     allow_pk_fallback = allow_pk_fallback,
     seed = seed,
     sample_col = sample_col,
-    doublet_rate = doublet_rate,
-    n_pcs = n_pcs,
     n_genes = nrow(counts_sparse),
     n_cells = ncol(counts_sparse),
     n_samples = length(samples),

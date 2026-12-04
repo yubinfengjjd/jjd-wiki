@@ -3,16 +3,17 @@
   "implementation": "clusterprofiler-gseavis",
   "method_id": "gene-set-enrichment",
   "state": "passed",
-  "verified_at": "2026-12-04T12:00:48+00:00",
-  "scope": "Real PMC13169754 PB CNBP+ monocyte ranked DEG slice (262 genes) with Hallmark TERM2GENE (4 terms); verified native clusterProfiler::GSEA + GseaVis::gseaNb, pre-sort names uniqueness/non-empty guard, maxGSSize overflow receipt, absent plot_term rejection, and params_used receipt.",
+  "verified_at": "2026-12-04T12:40:53+00:00",
+  "scope": "Real PMC13169754 PB CNBP+ monocyte ranked DEG slice (262 genes) with Hallmark TERM2GENE (4 terms); verified native clusterProfiler::GSEA + GseaVis::gseaNb, pre-sort names uniqueness/non-empty guard, maxGSSize overflow receipt, 0-row pure-table pass vs explicit out_png/plot_term hard stop, absent plot_term rejection, and params_used receipt.",
   "command": "<RSCRIPT> --vanilla example/verify_clusterprofiler-gseavis.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "13d314c335a95381166121cab4301e53ed9b8fe2a953864418916006fb8a0a79",
+  "driver_sha256": "37954ac04923275929fc18dcb5d2c340c784b4df1e22c28d3724b2095d581a57",
   "checks": [
     "pathways_tested=4",
     "top_pathway=HALLMARK_MYC_TARGETS_V1",
     "nes_finite=true",
     "gseavis_png_created=true",
     "maxGSSize_overflow_receipt_verified=true",
+    "zero_row_table_pass_and_zero_row_plot_request_rejected=true",
     "unnamed_dup_na_and_bad_plot_term_rejected=true",
     "params_used_with_versions_complete=true"
   ],
@@ -23,10 +24,10 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/clusterprofiler_gseavis.R": "250e9f2603fd7684a03f940459b14f5e0ee6bb25ad4d0a769cf1375168a52310"
+    "code/clusterprofiler_gseavis.R": "017cbc599d5669ed90e65393fc8c4924d01ee1e52fccc4458726f116906d51a8"
   },
   "output_sha256": {
-    "checks.json": "ac2707a429a4a64b7d677f7a89f5f0a6854c6062c89a9fadd706a3bc23127775",
+    "checks.json": "058be6f6734d79fae4e17b094ee1f13e8513e24b08d4c53e51f7ff748b0ee761",
     "clusterprofiler_gsea_results.csv": "292ebd22d46f3810e2b17aa9a78d3e80de7909e82f44fed20f92ac090c8a266e",
     "gseavis_top_pathway.png": "fa14481e454b27c22f53d9a3dcd30ee8046838f92beee23b459e0adfb8afff44",
     "params_used.json": "ad366e7040955430b35c4f3e9015d7be6e7b855bb6b5fb5f91534a0903807b8e"

@@ -88,7 +88,21 @@ run_clusterprofiler_gseavis <- function(ranked_genes, term2gene, min_gs_size = 1
 
   p_out <- NULL
   plotted_term <- NULL
-  if (!is.null(out_png) && nrow(res_df) > 0L) {
+  plot_requested <- !is.null(out_png) || !is.null(plot_term)
+  if (plot_requested) {
+    if (nrow(res_df) == 0L) {
+      req_desc <- paste(
+        c(
+          if (!is.null(out_png)) "out_png",
+          if (!is.null(plot_term)) sprintf("plot_term='%s'", plot_term)
+        ),
+        collapse = ", "
+      )
+      stop(sprintf(
+        "Plot requested (%s) but GSEA returned 0 enriched pathways at pvalue_cutoff=%g; refusing silent empty plot exit",
+        req_desc, pvalue_cutoff
+      ))
+    }
     if (!is.null(plot_term)) {
       if (!(plot_term %in% res_df$ID)) {
         stop(sprintf("Requested plot_term '%s' is absent from GSEA results (refusing silent fallback to top term)", plot_term))
@@ -106,7 +120,9 @@ run_clusterprofiler_gseavis <- function(ranked_genes, term2gene, min_gs_size = 1
       pvalY = 0.78,
       curveCol = c("#5EA688", "#7B7BB5")
     )
-    ggplot2::ggsave(out_png, plot = p_out, width = 5.5, height = 4.2, dpi = 150, bg = "white")
+    if (!is.null(out_png)) {
+      ggplot2::ggsave(out_png, plot = p_out, width = 5.5, height = 4.2, dpi = 150, bg = "white")
+    }
   }
 
   params_used <- list(

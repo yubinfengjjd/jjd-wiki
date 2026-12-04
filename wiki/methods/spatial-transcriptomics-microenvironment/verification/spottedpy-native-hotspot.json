@@ -3,10 +3,10 @@
   "implementation": "spottedpy-native-hotspot",
   "method_id": "spatial-transcriptomics-microenvironment",
   "state": "passed",
-  "verified_at": "2026-12-04T12:02:35+00:00",
+  "verified_at": "2026-12-04T12:40:10+00:00",
   "scope": "Real GSM7146857 arthritis PsA Visium slice (300 spots); verified native spottedpy create_hotspots + calculateDistances (unidirectional & bidirectional hot/coldspot modes), primary_index spot-key preservation, explicit permutation=99, no empty-hotspot max-distance fallback, and complete params_used with spottedpy_version.",
   "command": "<PYTHON> -X utf8 example/verify_spottedpy-native-hotspot.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "cf3e4dbfd68e860d4bad4b68d770a1d7046e59a8ef09a22a5fcf8405077bcdf6",
+  "driver_sha256": "13fc3b021612b8d435687aa9aea9da24a2b93e49754514fd461452e73369d687",
   "checks": [
     "spots=300",
     "distance_rows=58, bidirectional_hot_cold_rows=214",
@@ -16,7 +16,8 @@
     "hotspot_counts={'CNBP+ macrophage_hot': 29, 'Other myeloid_hot': 22, 'CD56+CD16- NK_hot': 34}",
     "spottedpy_version=0.1.7",
     "params_used_complete=true",
-    "empty_hotspot_max_distance_rejected=true"
+    "empty_hotspot_max_distance_rejected=true",
+    "nonfinite_score_and_missing_batch_rejected_with_column_name=true"
   ],
   "environment": {
     "runtime": "Python",
@@ -25,10 +26,10 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/spottedpy_native_hotspot.py": "5a2eecbb9821415bc22b3575bd36c869733802f48fd3c51ba655e7074a7281f8"
+    "code/spottedpy_native_hotspot.py": "da5c52099b249dbfb3ac0c36081883b7c918f034f6fb2cdaaae18eda84aec410"
   },
   "output_sha256": {
-    "checks.json": "69bfd2b3ebf6e10ca1b3221ab86121a2e323b51e17be73476d0ef763523989b1",
+    "checks.json": "637328b63e1763d25b15e35a257e9c548e000048d22d9e3961ba0206636e6167",
     "params_used.json": "0b9fd3ba8f591cc321b5fdeab041c415a8ade0f03d1225dabe6feb174c7a82a4",
     "spottedpy_native_bidirectional_hot_cold_distances.csv": "620e15c81f35be0555ad7894d197215c4b07f6a773e7a206749da454cefff8e4",
     "spottedpy_native_distances.csv": "09b6c69fb08490bd5367343af4bd458f96d2657a73d35bc526d170553cbf52bc"

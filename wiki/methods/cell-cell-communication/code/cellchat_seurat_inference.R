@@ -69,14 +69,32 @@ run_cellchat_inference <- function(counts_mat, col_data, group_col = "cell_type"
   }
 
   options(Matrix.warnDeprecatedCoerce = 0L)
-  if (inherits(counts_mat, "dgCMatrix")) {
-    cnt_sp <- counts_mat
+  if (inherits(counts_mat, "sparseMatrix")) {
+    cnt_sp <- if (inherits(counts_mat, "dgCMatrix")) {
+      counts_mat
+    } else {
+      methods::as(methods::as(methods::as(counts_mat, "dMatrix"), "generalMatrix"), "CsparseMatrix")
+    }
+    if (any(!is.finite(cnt_sp@x))) {
+      stop("counts_mat contains non-finite values (NA/NaN/Inf); CellChat requires finite non-negative counts")
+    }
+    if (any(cnt_sp@x < 0)) {
+      stop("counts_mat contains negative values; CellChat requires non-negative counts/expression")
+    }
     lib <- pmax(Matrix::colSums(cnt_sp), 1)
     norm_mat <- cnt_sp %*% Matrix::Diagonal(x = 10000 / lib)
     norm_mat@x <- log1p(norm_mat@x)
     colnames(norm_mat) <- colnames(cnt_sp)
   } else {
     cnt_dense <- as.matrix(counts_mat)
+    if (!is.numeric(cnt_dense)) stop("counts_mat must be numeric")
+    storage.mode(cnt_dense) <- "double"
+    if (any(!is.finite(cnt_dense))) {
+      stop("counts_mat contains non-finite values (NA/NaN/Inf); CellChat requires finite non-negative counts")
+    }
+    if (any(cnt_dense < 0)) {
+      stop("counts_mat contains negative values; CellChat requires non-negative counts/expression")
+    }
     cnt_sp <- Matrix::Matrix(cnt_dense, sparse = TRUE)
     lib <- pmax(colSums(cnt_dense), 1)
     norm_mat <- Matrix::Matrix(log1p(t(t(cnt_dense) / lib * 10000)), sparse = TRUE)

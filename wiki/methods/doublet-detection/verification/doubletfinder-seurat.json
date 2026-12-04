@@ -3,10 +3,10 @@
   "implementation": "doubletfinder-seurat",
   "method_id": "doublet-detection",
   "state": "passed",
-  "verified_at": "2026-12-04T12:05:19+00:00",
+  "verified_at": "2026-12-04T12:41:25+00:00",
   "scope": "Real PMC13169754 arthritis PB scRNA count slice (280 genes x 120 cells) plus synthetic high-dimensional & small-sample guard fixtures; verified legacy 7-positional call, native DoubletFinder per-sample paramSweep, df_status/df_error_msg small-sample non-Singlet guard, high-dim dims without truncation, complete params_used receipt with versions, and strict invalid-parameter failures.",
   "command": "<RSCRIPT> --vanilla example/verify_doubletfinder-seurat.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "f13ac62568416d6a484d73f1e69e31bb839aa65e64ffd5f4b0ca40dafbcde86e",
+  "driver_sha256": "ec551325c0dd0a261bda5d72144a930cab05b9beac46ac188bf855efc391bf08",
   "checks": [
     "cells=120",
     "singlets=100, doublets=4",
@@ -23,12 +23,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/doubletfinder_seurat.R": "810a2d3e7cfa59bbe408b544c15412eefaeff7d2789936388fd01ed6fda1e6ca"
+    "code/doubletfinder_seurat.R": "4eaca794ded1ad7259ffce358384f304cc62ed1f5915d0260da7ae771eab0047"
   },
   "output_sha256": {
     "checks.json": "d6fa236b9c120b1f1ac29facfc547e5009b4d0fdc09695488d5b33aedec449c1",
     "doubletfinder_highdim_results.csv": "5dde19a21e0a62ae479f7751023cff520d2c68596bac9a2bccb5646a36d4e8bc",
     "doubletfinder_results.csv": "f55e23143444c248d540e0319819a89eaaeb1797e15b549dc97b1b5d9962b0fd",
-    "params_used.json": "dc65a77eaabd96b6942d16a2f68adac861e5ad5e194acff5c2657336a2d3282b"
+    "params_used.json": "927e3286db59d806b36c6d2bcfebe85247283714b1e30c4d5cecd0dec00d3031"
   }
 }

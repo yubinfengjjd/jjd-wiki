@@ -3,13 +3,14 @@
   "implementation": "paired-patient-clustered-prop-perm",
   "method_id": "cell-proportion-composition",
   "state": "passed",
-  "verified_at": "2026-12-04T12:00:21+00:00",
-  "scope": "Synthetic 12-patient x 3-tissue fixture (explicit n_perm=200L; production default 1000L); verified Cartesian true-zero completion, patient-clustered permutation KW & pairwise + paired Wilcoxon, strict missing-pair/duplicate-donor/duplicate-cell/NA guards, and complete params_used receipt.",
+  "verified_at": "2026-12-04T12:39:12+00:00",
+  "scope": "Synthetic 12-patient x 3-tissue fixture plus 4-paired + 4-unpaired contamination counterexample (explicit n_perm=200L; production default 1000L); verified Cartesian true-zero completion, pairing_mode (paired_only / strict_reject_unpaired / mixed_all_donors) isolation preventing -0.300 -> +0.075 unpaired drift, duplicate/NA guards, and complete params_used receipt.",
   "command": "<RSCRIPT> --vanilla example/verify_paired-patient-clustered-prop-perm.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "02c6c6d3ee1143737bd04c466db4ffd06e1e18181a7059f8e21bbb5fb921d6b9",
+  "driver_sha256": "3e6ad057cf4fcc1dc652936d931b3293ee8a87b0c4e90903c52685947857bae3",
   "checks": [
     "cartesian_zero_fill_verified=true",
-    "paired_patient_counts_and_bh_columns=true",
+    "paired_only_excludes_unpaired_and_preserves_effect_and_p=true",
+    "strict_reject_unpaired_and_mixed_all_donors_verified=true",
     "require_paired_and_duplicate_donor_guards_stop=true",
     "params_used_with_versions_complete=true"
   ],
@@ -20,12 +21,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/paired_patient_clustered_prop_perm.R": "1120c497c7e51f9df7f9ee10938a875f8e297f4166e4e79df7e36fca6b066c9c"
+    "code/paired_patient_clustered_prop_perm.R": "7bd9f936d6b120783f838dbc0400de3752502264c03db317ec03945c088a7a3d"
   },
   "output_sha256": {
-    "checks.json": "34d2f4796380d3bb0b4a768f2ec3f1f285af50bdae5efe8188cc6e08e99103a5",
+    "checks.json": "b148ec68fbc99800307e4b7f7f4dbbb7a4ea002953c49bcb7fc1d8858ccb28f6",
     "paired_proportions.csv": "89ea78dee456264031fa4b1adfd59152a2883c1f2271132e74d3e916a92aaafb",
-    "paired_stats.csv": "08a6cfb4896863f9e3eda23693f65ac5828a8649253286a9f928b1bdfbf26498",
-    "params_used.json": "ec2f2ed54fdda010842dffae50555f67e2ec5a732d080615b6be1d5b06a1a00b"
+    "paired_stats.csv": "eb53d615066f921ca83aa709e7e0745b4fbdafa8fb2f6cc5376eed7bc8719338",
+    "params_used.json": "f687bec9eb95b7eb58f317c14dcb2403cdf005cf36a0c1a5e28b334a289ddab1"
   }
 }

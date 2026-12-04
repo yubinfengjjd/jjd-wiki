@@ -28,13 +28,79 @@ df$cell_id <- paste0("CELL_", seq_len(nrow(df)))
 res <- run_paired_patient_clustered_prop_perm(df, all_subclusters = c("S1", "S2", "S3", "S4_Absent"), n_perm = 200L, seed = 42L)
 stopifnot(
   nrow(res$proportions) == 18L * 4L,
-  all(c("p_value", "p_adj_BH", "paired_wilcox_p", "paired_wilcox_status", "n_paired_patients") %in% colnames(res$stats)),
+  all(c("p_value", "p_adj_BH", "paired_wilcox_p", "paired_wilcox_status", "n_paired_patients",
+        "n_paired_donors", "n_unpaired_donors_excluded", "n_donors_used_in_test", "pairing_mode") %in% colnames(res$stats)),
   any(res$stats$n_paired_patients == 6L),
   res$params_used$n_true_zero_rows >= 18L,
   identical(res$params_used$n_perm, 200L),
+  identical(res$params_used$pairing_mode, "mixed_all_donors"),
+  identical(res$params_used$estimator_scope, "mixed_all_donors"),
   identical(res$params_used$inference_unit, "patient_level_clustered"),
   nzchar(res$params_used$data_table_version),
   nzchar(res$params_used$estimator)
+)
+
+# Pairing-mode contamination counterexample:
+# 4 paired donors (Group A = 0.80 S1, Group B = 0.50 S1 -> true paired effect = -0.300)
+# + 4 A-only unpaired donors (Group A = 0.05 S1 -> mixing flips effect to +0.075!)
+make_cells <- function(pt, grp, n_s1, n_s2) {
+  data.frame(
+    patient_id = pt,
+    Tissue = grp,
+    subcluster = c(rep("S1", n_s1), rep("S2", n_s2)),
+    stringsAsFactors = FALSE
+  )
+}
+paired_rows <- do.call(rbind, lapply(paste0("P", 1:4), function(p) {
+  rbind(make_cells(p, "A", 16L, 4L), make_cells(p, "B", 10L, 10L))
+}))
+unpaired_rows <- do.call(rbind, lapply(paste0("U", 1:4), function(u) {
+  make_cells(u, "A", 1L, 19L)
+}))
+df_pure_paired <- paired_rows
+df_pure_paired$cell_id <- paste0("PC_", seq_len(nrow(df_pure_paired)))
+df_mixed_unpaired <- rbind(paired_rows, unpaired_rows)
+df_mixed_unpaired$cell_id <- paste0("MC_", seq_len(nrow(df_mixed_unpaired)))
+
+res_base <- run_paired_patient_clustered_prop_perm(df_pure_paired, require_paired = TRUE, n_perm = 200L, seed = 42L)
+res_paired_only <- run_paired_patient_clustered_prop_perm(df_mixed_unpaired, require_paired = TRUE, n_perm = 200L, seed = 42L)
+s1_base <- res_base$stats[res_base$stats$subcluster == "S1", , drop = FALSE]
+s1_po   <- res_paired_only$stats[res_paired_only$stats$subcluster == "S1", , drop = FALSE]
+stopifnot(
+  identical(res_paired_only$params_used$pairing_mode, "paired_only"),
+  abs(s1_base$statistic - (-0.300)) < 1e-12,
+  abs(s1_po$statistic - (-0.300)) < 1e-12,
+  abs(s1_po$p_value - s1_base$p_value) < 1e-12,
+  identical(s1_po$n_paired_donors, 4L),
+  identical(s1_po$n_unpaired_donors_excluded, 4L),
+  identical(s1_po$n_donors_used_in_test, 4L),
+  identical(res_paired_only$params_used$n_paired_donors, 4L),
+  identical(res_paired_only$params_used$n_unpaired_donors_excluded, 4L),
+  identical(res_paired_only$params_used$n_donors_used_in_test, 4L)
+)
+
+# strict_reject_unpaired MUST error when unpaired donors are present
+expect_error(run_paired_patient_clustered_prop_perm(
+  df_mixed_unpaired, require_paired = TRUE, pairing_mode = "strict_reject_unpaired", n_perm = 50L, seed = 42L
+))
+
+# explicit opt-in mixed_all_donors runs and transparently counts paired vs unpaired donors
+res_mixed <- run_paired_patient_clustered_prop_perm(
+  df_mixed_unpaired, require_paired = FALSE, pairing_mode = "mixed_all_donors", n_perm = 200L, seed = 42L
+)
+s1_mix <- res_mixed$stats[res_mixed$stats$subcluster == "S1", , drop = FALSE]
+stopifnot(
+  identical(res_mixed$params_used$pairing_mode, "mixed_all_donors"),
+  identical(res_mixed$params_used$estimator_scope, "mixed_all_donors"),
+  abs(s1_mix$statistic - 0.075) < 1e-12,
+  identical(s1_mix$n_paired_donors, 4L),
+  identical(s1_mix$n_unpaired_donors, 4L),
+  identical(s1_mix$n_unpaired_donors_excluded, 0L),
+  identical(s1_mix$n_donors_used_in_test, 8L),
+  identical(res_mixed$params_used$n_paired_donors, 4L),
+  identical(res_mixed$params_used$n_unpaired_donors, 4L),
+  identical(res_mixed$params_used$n_unpaired_donors_excluded, 0L),
+  identical(res_mixed$params_used$n_donors_used_in_test, 8L)
 )
 
 # Negative guards:
@@ -59,7 +125,7 @@ if (requireNamespace("jsonlite", quietly = TRUE)) {
 }
 cat("VERIFY_PASS paired_patient_clustered_prop_perm nrows=", nrow(res$stats), "\n")
 writeLines(
-  '{"scope":"Synthetic 12-patient x 3-tissue fixture (explicit n_perm=200L; production default 1000L); verified Cartesian true-zero completion, patient-clustered permutation KW & pairwise + paired Wilcoxon, strict missing-pair/duplicate-donor/duplicate-cell/NA guards, and complete params_used receipt.","checks":["cartesian_zero_fill_verified=true","paired_patient_counts_and_bh_columns=true","require_paired_and_duplicate_donor_guards_stop=true","params_used_with_versions_complete=true"]}',
+  '{"scope":"Synthetic 12-patient x 3-tissue fixture plus 4-paired + 4-unpaired contamination counterexample (explicit n_perm=200L; production default 1000L); verified Cartesian true-zero completion, pairing_mode (paired_only / strict_reject_unpaired / mixed_all_donors) isolation preventing -0.300 -> +0.075 unpaired drift, duplicate/NA guards, and complete params_used receipt.","checks":["cartesian_zero_fill_verified=true","paired_only_excludes_unpaired_and_preserves_effect_and_p=true","strict_reject_unpaired_and_mixed_all_donors_verified=true","require_paired_and_duplicate_donor_guards_stop=true","params_used_with_versions_complete=true"]}',
   file.path(output_dir, "checks.json"),
   useBytes = TRUE
 )

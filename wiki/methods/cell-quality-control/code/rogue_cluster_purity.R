@@ -59,6 +59,7 @@ run_rogue_cluster_purity <- function(counts_mat, col_data, label_col = "cluster"
     if (anyNA(cell_ids) || any(!nzchar(cell_ids)) || anyDuplicated(cell_ids) > 0L) {
       stop("counts_mat colnames contain missing or duplicated cell IDs")
     }
+    has_explicit_rn <- is.character(attr(col_data, "row.names"))
     if (!is.null(cell_id_col)) {
       if (!(cell_id_col %in% colnames(col_data))) stop("Declared cell_id_col absent from col_data: ", cell_id_col)
       meta_ids <- as.character(col_data[[cell_id_col]])
@@ -66,7 +67,7 @@ run_rogue_cluster_purity <- function(counts_mat, col_data, label_col = "cluster"
     } else if ("cell_id" %in% colnames(col_data)) {
       meta_ids <- as.character(col_data[["cell_id"]])
       key_source <- "column:cell_id"
-    } else if (is.character(attr(col_data, "row.names")) && all(cell_ids %in% rownames(col_data))) {
+    } else if (has_explicit_rn) {
       meta_ids <- rownames(col_data)
       key_source <- "rownames"
     } else {
@@ -105,9 +106,15 @@ run_rogue_cluster_purity <- function(counts_mat, col_data, label_col = "cluster"
   run_one_label_col <- function(lcol) {
     lbl_vec <- as.character(col_data[[lcol]])
     if (anyNA(lbl_vec) || any(!nzchar(trimws(lbl_vec)))) stop("label column '", lcol, "' contains NA or empty values")
+    all_samples <- sort(unique(samples_vec))
+    all_clusters <- sort(unique(lbl_vec))
+    full_grid <- expand.grid(
+      sample = all_samples,
+      cluster = all_clusters,
+      stringsAsFactors = FALSE
+    )
     if (use_per_sample_slice) {
-      uniq_s <- unique(samples_vec)
-      parts <- lapply(uniq_s, function(sam) {
+      parts <- lapply(all_samples, function(sam) {
         idx <- which(samples_vec == sam)
         sub_m <- counts_filt[, idx, drop = FALSE]
         if (as.double(nrow(sub_m)) * as.double(ncol(sub_m)) >= r_int32_limit) {
@@ -128,7 +135,7 @@ run_rogue_cluster_purity <- function(counts_mat, col_data, label_col = "cluster"
           stringsAsFactors = FALSE
         )
       })
-      df_all <- do.call(rbind, parts)
+      df_raw <- do.call(rbind, parts)
     } else {
       dense_m <- as.matrix(counts_filt)
       res_mat <- suppressWarnings(ROGUE::rogue(
@@ -138,14 +145,17 @@ run_rogue_cluster_purity <- function(counts_mat, col_data, label_col = "cluster"
         platform = platform,
         span = span
       ))
-      df_all <- data.frame(
+      df_raw <- data.frame(
         sample = rep(rownames(res_mat), times = ncol(res_mat)),
         cluster = rep(colnames(res_mat), each = nrow(res_mat)),
         ROGUE = as.numeric(as.matrix(res_mat)),
         stringsAsFactors = FALSE
       )
     }
-    n_na_dropped <- sum(is.na(df_all$ROGUE))
+    # Align both single-matrix and per-sample sliced paths to the identical (sample x cluster) Cartesian key denominator
+    df_all <- merge(full_grid, df_raw, by = c("sample", "cluster"), all.x = TRUE, sort = FALSE)
+    df_all <- df_all[order(df_all$sample, df_all$cluster), , drop = FALSE]
+    n_na_dropped <- as.integer(sum(is.na(df_all$ROGUE)))
     df_valid <- df_all[!is.na(df_all$ROGUE), , drop = FALSE]
     rownames(df_valid) <- NULL
 

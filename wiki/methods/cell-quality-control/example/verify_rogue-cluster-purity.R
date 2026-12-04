@@ -49,6 +49,33 @@ stopifnot(
   isTRUE(all.equal(res_sw$ROGUE, res$ROGUE, tolerance = 1e-12))
 )
 
+# 2b) Dual-path identical Cartesian denominator test:
+# Each of 2 samples is missing a distinct cluster (Sample_A lacks C_B, Sample_B lacks C_A) ->
+# single-matrix vs per-sample sliced paths MUST match on both ROGUE scores AND n_na_entries_dropped (>= 2L)!
+meta_asym <- meta
+n_half <- nrow(meta_asym) %/% 2L
+meta_asym$asym_sample <- c(rep("Sample_A", n_half), rep("Sample_B", nrow(meta_asym) - n_half))
+meta_asym$asym_cluster <- c(rep("Cluster_A", n_half), rep("Cluster_B", nrow(meta_asym) - n_half))
+res_asym_single <- run_rogue_cluster_purity(
+  mat, meta_asym, label_col = "asym_cluster", sample_col = "asym_sample",
+  max_dense_entries = 1e9
+)
+res_asym_sliced <- run_rogue_cluster_purity(
+  mat, meta_asym, label_col = "asym_cluster", sample_col = "asym_sample",
+  max_dense_entries = 1000
+)
+pa_single <- attr(res_asym_single, "params_used")
+pa_sliced <- attr(res_asym_sliced, "params_used")
+stopifnot(
+  identical(pa_single$overflow_guard_mode, "single_matrix_checked_64bit"),
+  identical(pa_sliced$overflow_guard_mode, "per_sample_sliced_64bit_safe"),
+  identical(res_asym_single$sample, res_asym_sliced$sample),
+  identical(res_asym_single$cluster, res_asym_sliced$cluster),
+  isTRUE(all.equal(res_asym_single$ROGUE, res_asym_sliced$ROGUE, tolerance = 1e-12)),
+  identical(pa_single$n_na_entries_dropped, pa_sliced$n_na_entries_dropped),
+  pa_single$n_na_entries_dropped == 2L
+)
+
 # 3) Negative guards: invalid platform, missing column, invalid span
 expect_error(run_rogue_cluster_purity(mat, meta, label_col = "malignancy_status", platform = "INVALID"))
 expect_error(run_rogue_cluster_purity(mat, meta, label_col = "missing_col"))
@@ -61,7 +88,7 @@ if (requireNamespace("jsonlite", quietly = TRUE)) {
 }
 writeLines(
   sprintf(
-    '{"scope":"Real GSE197177 PDAC epithelial slice (%d genes x %d cells); verified native ROGUE purity, batch resolution sweep, 64-bit per-sample overflow guard, explicit cluster_x_sample_entries vs clusters dual <0.9 units, and params_used receipt.","checks":["sample_cluster_rows=%d, clusters=%d","rogue_in_0_1=true","dual_below_09_units_distinguished=true","batch_resolution_sweep_and_64bit_guard=true","invalid_platform_col_span_rejected=true","params_used_with_version_complete=true"]}',
+    '{"scope":"Real GSE197177 PDAC epithelial slice (%d genes x %d cells); verified native ROGUE purity, batch resolution sweep, 64-bit per-sample overflow guard, unified Cartesian denominator for n_na_entries_dropped across single-matrix & sliced paths, explicit cluster_x_sample_entries vs clusters dual <0.9 units, and params_used receipt.","checks":["sample_cluster_rows=%d, clusters=%d","rogue_in_0_1=true","dual_below_09_units_distinguished=true","batch_resolution_sweep_and_64bit_guard=true","single_vs_sliced_cartesian_na_denominator_parity=true","invalid_platform_col_span_rejected=true","params_used_with_version_complete=true"]}',
     nrow(mat), ncol(mat), nrow(res), params$n_clusters
   ),
   file.path(args$out, "checks.json"),

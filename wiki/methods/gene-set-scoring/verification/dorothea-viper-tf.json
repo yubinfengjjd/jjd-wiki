@@ -3,15 +3,17 @@
   "implementation": "dorothea-viper-tf",
   "method_id": "gene-set-scoring",
   "state": "passed",
-  "verified_at": "2026-12-04T12:08:53+00:00",
-  "scope": "Real GSE197177 PDAC epithelial slice (140 genes x 74 cells); verified native DoRothEA regulons + VIPER none/scale, Windows-safe sparse cell-chunking exact parity (max_diff=0.00e+00), chunk+scale drift rejection, target_tfs coverage audit, and complete params_used.",
+  "verified_at": "2026-12-04T12:39:23+00:00",
+  "scope": "Real GSE197177 PDAC epithelial slice (140 genes x 74 cells) plus 140x21 explicit-zero sparse & 1-col-tail eset_filter regression; verified native DoRothEA regulons + VIPER none/scale, explicit-zero drop0 parity (max_diff=0.00e+00), eset_filter=TRUE 1-col-tail chunking parity (max_diff=0.00e+00), chunk+scale drift rejection, target_tfs coverage audit, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_dorothea-viper-tf.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "8389da976ca867dcb264f1cc9e8caaa604904cfcd80ee1d27af86a275fc6cd0e",
+  "driver_sha256": "839ca979f4a231798f3647024d142426e388a43d4cac379225248a66aefe8d0c",
   "checks": [
     "cells=74, tfs_inferred=84",
     "all_scores_finite=true",
     "none_and_scale_outputs_distinct=true",
     "sparse_chunk_exact_parity_max_diff=0.00e+00",
+    "explicit_zero_sparse_parity_max_diff=0.00e+00",
+    "eset_filter_tail1_chunk_parity_max_diff=0.00e+00",
     "chunk_plus_scale_rejected=true",
     "target_tf_coverage_audit_verified=true",
     "params_used_with_versions_complete=true"
@@ -23,10 +25,10 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/dorothea_viper_tf.R": "6c941144922406afa2f0c31b43e015393d16e45ca03cdf53daebe32dfe391b16"
+    "code/dorothea_viper_tf.R": "9057557de6797a3b9886b4a543987b3cc2a947425e9c00fcdac184cf7a959bca"
   },
   "output_sha256": {
-    "checks.json": "f466d302b104dd18523b8606fbfa9b2ad388b6b27334ef5284a00decee13f23a",
+    "checks.json": "9b35476d27fb6d36096e295143aa62508e7f693bd744ab4dde5749971de09b59",
     "dorothea_target_tf_coverage.csv": "4544e09ab38ced10759bb1ef901c7a30d463dbc5413d20d2ac65b684bb98e671",
     "dorothea_tf_activity_none.csv": "44760019aa5808fedb67b1c9e0fb06360c106a92a0e90ece575bea9d06f54840",
     "dorothea_tf_activity_scale.csv": "88d9049d3ac2eb8fd8e1cc502d9305b1cf95f78e516e71b3b0ea5a854fd1e923",

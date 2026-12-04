@@ -37,8 +37,9 @@ run_harmony_integration <- function(counts_mat, col_data, batch_col = "sample",
     stop("counts_mat must have unique non-empty cell column names")
   }
 
-  # Strict cell_id / rownames alignment when identifiers exist
+  # Strict cell_id / rownames alignment: NEVER fall back to positional matching when explicit keys exist
   col_data <- as.data.frame(col_data, stringsAsFactors = FALSE)
+  has_explicit_rn <- is.character(attr(col_data, "row.names"))
   key_source <- "positional"
   if (!is.null(cell_id_col)) {
     if (!(cell_id_col %in% colnames(col_data))) stop("Declared cell_id_col absent from col_data: ", cell_id_col)
@@ -47,7 +48,20 @@ run_harmony_integration <- function(counts_mat, col_data, batch_col = "sample",
   } else if ("cell_id" %in% colnames(col_data)) {
     meta_ids <- as.character(col_data[["cell_id"]])
     key_source <- "column:cell_id"
-  } else if (is.character(attr(col_data, "row.names")) && all(cell_ids %in% rownames(col_data))) {
+    if (has_explicit_rn) {
+      rn_ids <- rownames(col_data)
+      if (anyNA(rn_ids) || any(!nzchar(trimws(rn_ids))) || anyDuplicated(rn_ids) > 0L) {
+        stop("col_data contains missing or duplicate explicit rownames")
+      }
+      miss_rn <- setdiff(cell_ids, rn_ids)
+      if (length(miss_rn) > 0L) {
+        stop(sprintf("col_data explicit rownames are missing %d cell IDs present in counts_mat (first: %s)", length(miss_rn), miss_rn[1]))
+      }
+      if (!identical(rn_ids, meta_ids)) {
+        stop("col_data explicit rownames disagree with cell_id column; refusing ambiguous alignment")
+      }
+    }
+  } else if (has_explicit_rn) {
     meta_ids <- rownames(col_data)
     key_source <- "rownames"
   } else {
@@ -55,12 +69,12 @@ run_harmony_integration <- function(counts_mat, col_data, batch_col = "sample",
   }
 
   if (!is.null(meta_ids)) {
-    if (anyNA(meta_ids) || any(!nzchar(meta_ids)) || anyDuplicated(meta_ids) > 0L) {
+    if (anyNA(meta_ids) || any(!nzchar(trimws(meta_ids))) || anyDuplicated(meta_ids) > 0L) {
       stop("col_data contains missing or duplicate cell IDs (", key_source, ")")
     }
     miss_cells <- setdiff(cell_ids, meta_ids)
     if (length(miss_cells) > 0L) {
-      stop(sprintf("col_data is missing %d cell IDs present in counts_mat (first: %s)", length(miss_cells), miss_cells[1]))
+      stop(sprintf("col_data is missing %d cell IDs present in counts_mat (%s; first: %s)", length(miss_cells), key_source, miss_cells[1]))
     }
     col_data <- col_data[match(cell_ids, meta_ids), , drop = FALSE]
   } else if (nrow(col_data) != ncol(counts_mat)) {

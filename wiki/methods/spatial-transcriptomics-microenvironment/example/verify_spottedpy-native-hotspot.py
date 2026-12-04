@@ -30,7 +30,7 @@ adata = AnnData(X=df[feature_cols].to_numpy(dtype=float), obs=obs)
 adata.var_names = [f"feature_{i}" for i in range(adata.n_vars)]
 adata.obsm["spatial"] = df[["image_col", "image_row"]].to_numpy(dtype=float)
 
-# Negative guards: empty_hotspot_default_to_max_distance=True and missing score column must raise ValueError
+# Negative guards: empty_hotspot_default_to_max_distance=True, missing column, NaN/Inf score, and missing/empty batch must raise ValueError naming column
 for bad_kwargs in [
     dict(primary_variables=["CNBP+ macrophage"], comparison_variables=["Other myeloid"], permutation=1, empty_hotspot_default_to_max_distance=True),
     dict(primary_variables=["NONEXISTENT_SCORE"], comparison_variables=["Other myeloid"], permutation=1),
@@ -40,6 +40,40 @@ for bad_kwargs in [
         raise AssertionError(f"Expected ValueError for {bad_kwargs}")
     except ValueError:
         pass
+
+adata_nan_score = adata.copy()
+adata_nan_score.obs.iloc[0, adata_nan_score.obs.columns.get_loc("CNBP+ macrophage")] = np.nan
+try:
+    run_spottedpy_native_hotspot(adata_nan_score, primary_variables=["CNBP+ macrophage"], comparison_variables=["Other myeloid"], permutation=1)
+    raise AssertionError("Expected ValueError for NaN in score column")
+except ValueError as exc:
+    assert "CNBP+ macrophage" in str(exc), f"Error message must name offending score column, got: {exc}"
+
+adata_inf_score = adata.copy()
+adata_inf_score.obs.iloc[0, adata_inf_score.obs.columns.get_loc("Other myeloid")] = np.inf
+try:
+    run_spottedpy_native_hotspot(adata_inf_score, primary_variables=["CNBP+ macrophage"], comparison_variables=["Other myeloid"], permutation=1)
+    raise AssertionError("Expected ValueError for Inf in score column")
+except ValueError as exc:
+    assert "Other myeloid" in str(exc), f"Error message must name offending score column, got: {exc}"
+
+adata_na_batch = adata.copy()
+adata_na_batch.obs["slide_id"] = "slide1"
+adata_na_batch.obs.iloc[0, adata_na_batch.obs.columns.get_loc("slide_id")] = None
+try:
+    run_spottedpy_native_hotspot(adata_na_batch, primary_variables=["CNBP+ macrophage"], comparison_variables=["Other myeloid"], batch_col="slide_id", permutation=1)
+    raise AssertionError("Expected ValueError for missing value in batch column")
+except ValueError as exc:
+    assert "slide_id" in str(exc), f"Error message must name offending batch column, got: {exc}"
+
+adata_empty_batch = adata.copy()
+adata_empty_batch.obs["slide_id"] = "slide1"
+adata_empty_batch.obs.iloc[0, adata_empty_batch.obs.columns.get_loc("slide_id")] = "   "
+try:
+    run_spottedpy_native_hotspot(adata_empty_batch, primary_variables=["CNBP+ macrophage"], comparison_variables=["Other myeloid"], batch_col="slide_id", permutation=1)
+    raise AssertionError("Expected ValueError for empty string in batch column")
+except ValueError as exc:
+    assert "slide_id" in str(exc), f"Error message must name offending batch column, got: {exc}"
 
 # 1) Default hot-only unidirectional run (explicit small permutation=99; production default stays 999)
 res = run_spottedpy_native_hotspot(
@@ -122,6 +156,7 @@ hot_counts = params["hotspot_counts"]
                 f"spottedpy_version={params['spottedpy_version']}",
                 "params_used_complete=true",
                 "empty_hotspot_max_distance_rejected=true",
+                "nonfinite_score_and_missing_batch_rejected_with_column_name=true",
             ],
         },
         indent=2,

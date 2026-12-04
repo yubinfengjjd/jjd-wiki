@@ -114,8 +114,33 @@ res_compat <- run_doubletfinder_seurat(
 params_compat <- attr(res_compat, "params_used")
 stopifnot(
   identical(params_compat$dims, 1:8),
+  identical(params_compat$effective_dims, 1:8),
+  identical(params_compat$n_pcs, 8L),
+  identical(params_compat$effective_n_pcs, 8L),
   identical(params_compat$expected_rate, 0.075),
+  identical(params_compat$doublet_rate, 0.075),
+  identical(params_compat$effective_doublet_rate, 0.075),
   identical(params_compat$homotypic_adjust, FALSE)
+)
+
+# Round 2 receipt consistency regression: dims=1:12, expected_rate=0.12 MUST report effective_*=1:12 / 12L / 0.12 (no stale default 30 / 0.075)
+res_alias <- run_doubletfinder_seurat(
+  mat, meta, sample_col = "orig.ident", expected_rate = 0.12,
+  dims = 1:12, n_hvg = 200L, resolution = 0.4, seed = 42L
+)
+params_alias <- attr(res_alias, "params_used")
+stopifnot(
+  identical(params_alias$dims, 1:12),
+  identical(params_alias$effective_dims, 1:12),
+  identical(params_alias$n_pcs, 12L),
+  identical(params_alias$effective_n_pcs, 12L),
+  identical(params_alias$expected_rate, 0.12),
+  identical(params_alias$doublet_rate, 0.12),
+  identical(params_alias$effective_doublet_rate, 0.12),
+  identical(params_alias$requested_dims, 1:12),
+  is.null(params_alias$requested_n_pcs),
+  identical(params_alias$requested_expected_rate, 0.12),
+  is.null(params_alias$requested_doublet_rate)
 )
 
 expect_error(run_doubletfinder_seurat(mat, meta, doublet_rate = 0.075, expected_rate = 0.05, dims = 1:8, n_hvg = 200L))

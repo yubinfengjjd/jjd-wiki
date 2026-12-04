@@ -3,14 +3,15 @@
   "implementation": "cellchat-seurat-inference",
   "method_id": "cell-cell-communication",
   "state": "passed",
-  "verified_at": "2026-12-04T12:01:40+00:00",
+  "verified_at": "2026-12-04T12:39:31+00:00",
   "scope": "Synthetic fixture regression for legacy 3-category and production all-category CellChat inference",
   "command": "<RSCRIPT> --vanilla example/verify_cellchat-seurat-inference.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "80f4e1539917faa25f51fb3e7da8a54cf6471af365c3c8fb4c0eb15a11eea7c0",
+  "driver_sha256": "9f41674a0fa337efa807ee291389c7c7d9c4e6ab179c5f246a9c26f169467e29",
   "checks": [
     "legacy list without object and params_used exact",
     "input_sha256 deterministic and invariant to metadata row shuffle",
     "named metadata cell-ID alignment rejects missing/duplicate IDs",
+    "dense and sparse negative/NA/Inf counts rejected before normalization",
     "full 3233-pair database with native S4 netP out_rds_path readRDS reload & rds_sha256 receipt",
     "pre/post-filter cell & edge counts and custom params recorded",
     "unknown db_categories, invalid species, and invalid comm_type stop"
@@ -22,11 +23,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/cellchat_seurat_inference.R": "765c4d5d26480407164df6714d6900f4457e38ae3613a3a9c3558beeab31d293"
+    "code/cellchat_seurat_inference.R": "ee778ed5236b96f31faf42d52af52c77854df7d334d1fc01cd1793e0093658bb"
   },
   "output_sha256": {
-    "cellchat_full_s4.rds": "5107daf0106aee652f30b7e95a5d62ff375b9c574b97e625d0b5bf80e89af412",
-    "checks.json": "eb380361fafa178fc67c280959212b669760ab0e6bbc280f64c1d6bce7c9da7d",
-    "params_used.json": "69e368a94f5bfad839991b90e0cf12da27a6ccc3aa09974b5f88eeab49c0cb83"
+    "cellchat_full_s4.rds": "7a96c8f80bf1c49c85e906d2c62baccc5f728e7beb811db601ae28789f4405c7",
+    "checks.json": "96fd082d0357a781d5ea8ab77c7ab85a3741959d579bfb50d278a6907155e407",
+    "params_used.json": "f8da5b84805f7f9ed2a1c2ef35599fdc761e076d05a88e2e2fc3b6d79f0f560a"
   }
 }

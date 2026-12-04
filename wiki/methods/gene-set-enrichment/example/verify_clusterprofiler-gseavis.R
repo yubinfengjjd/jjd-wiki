@@ -43,13 +43,29 @@ stopifnot(
   res_ovf$params_used$n_terms_above_max >= 1L
 )
 
-# Negative guards: unnamed geneList, duplicate gene names, non-finite ranks, and absent plot_term must error
+# Pure table call (out_png=NULL, plot_term=NULL) with ultra-strict pvalue_cutoff returning 0 rows must succeed with empty table
+res_empty <- run_clusterprofiler_gseavis(ranks, t2g, min_gs_size = 5L, max_gs_size = 500L, pvalue_cutoff = 1e-30, out_png = NULL, plot_term = NULL, seed = 42L)
+stopifnot(
+  is.data.frame(res_empty$table),
+  nrow(res_empty$table) == 0L,
+  is.null(res_empty$plot),
+  identical(res_empty$params_used$n_terms_reported, 0L)
+)
+
+# Negative guards:
+# 1) Explicit out_png or plot_term when GSEA returns 0 rows MUST error (no silent missing-PNG exit)
+empty_png <- tempfile(fileext = ".png")
+expect_error(run_clusterprofiler_gseavis(ranks, t2g, min_gs_size = 5L, max_gs_size = 500L, pvalue_cutoff = 1e-30, out_png = empty_png, seed = 42L))
+stopifnot(!file.exists(empty_png))
+expect_error(run_clusterprofiler_gseavis(ranks, t2g, min_gs_size = 5L, max_gs_size = 500L, pvalue_cutoff = 1e-30, plot_term = tbl$ID[1], seed = 42L))
+# 2) Unnamed geneList, duplicate gene names, non-finite ranks, and absent plot_term MUST error
 expect_error(run_clusterprofiler_gseavis(unname(ranks), t2g, min_gs_size = 5L))
 dup_ranks <- c(ranks, ranks[1])
 expect_error(run_clusterprofiler_gseavis(dup_ranks, t2g, min_gs_size = 5L))
 na_ranks <- ranks; na_ranks[1] <- NA_real_
 expect_error(run_clusterprofiler_gseavis(na_ranks, t2g, min_gs_size = 5L))
 expect_error(run_clusterprofiler_gseavis(ranks, t2g, min_gs_size = 5L, plot_term = "NON_EXISTENT_PATHWAY", out_png = tempfile(fileext = ".png")))
+expect_error(run_clusterprofiler_gseavis(ranks, t2g, min_gs_size = 5L, plot_term = "NON_EXISTENT_PATHWAY", out_png = NULL))
 
 utils::write.csv(tbl, file.path(args$out, "clusterprofiler_gsea_results.csv"), row.names = FALSE)
 if (requireNamespace("jsonlite", quietly = TRUE)) {
@@ -57,7 +73,7 @@ if (requireNamespace("jsonlite", quietly = TRUE)) {
 }
 writeLines(
   sprintf(
-    '{"scope":"Real PMC13169754 PB CNBP+ monocyte ranked DEG slice (%d genes) with Hallmark TERM2GENE (%d terms); verified native clusterProfiler::GSEA + GseaVis::gseaNb, pre-sort names uniqueness/non-empty guard, maxGSSize overflow receipt, absent plot_term rejection, and params_used receipt.","checks":["pathways_tested=%d","top_pathway=%s","nes_finite=true","gseavis_png_created=true","maxGSSize_overflow_receipt_verified=true","unnamed_dup_na_and_bad_plot_term_rejected=true","params_used_with_versions_complete=true"]}',
+    '{"scope":"Real PMC13169754 PB CNBP+ monocyte ranked DEG slice (%d genes) with Hallmark TERM2GENE (%d terms); verified native clusterProfiler::GSEA + GseaVis::gseaNb, pre-sort names uniqueness/non-empty guard, maxGSSize overflow receipt, 0-row pure-table pass vs explicit out_png/plot_term hard stop, absent plot_term rejection, and params_used receipt.","checks":["pathways_tested=%d","top_pathway=%s","nes_finite=true","gseavis_png_created=true","maxGSSize_overflow_receipt_verified=true","zero_row_table_pass_and_zero_row_plot_request_rejected=true","unnamed_dup_na_and_bad_plot_term_rejected=true","params_used_with_versions_complete=true"]}',
     length(ranks), length(unique(t2g$term)), nrow(tbl), tbl$ID[1]
   ),
   file.path(args$out, "checks.json"),

@@ -3,15 +3,16 @@
   "implementation": "rogue-cluster-purity",
   "method_id": "cell-quality-control",
   "state": "passed",
-  "verified_at": "2026-12-04T12:07:23+00:00",
-  "scope": "Real GSE197177 PDAC epithelial slice (110 genes x 74 cells); verified native ROGUE purity, batch resolution sweep, 64-bit per-sample overflow guard, explicit cluster_x_sample_entries vs clusters dual <0.9 units, and params_used receipt.",
+  "verified_at": "2026-12-04T12:41:28+00:00",
+  "scope": "Real GSE197177 PDAC epithelial slice (110 genes x 74 cells); verified native ROGUE purity, batch resolution sweep, 64-bit per-sample overflow guard, unified Cartesian denominator for n_na_entries_dropped across single-matrix & sliced paths, explicit cluster_x_sample_entries vs clusters dual <0.9 units, and params_used receipt.",
   "command": "<RSCRIPT> --vanilla example/verify_rogue-cluster-purity.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "9c5f796e7fd26810fc885c5fb813654ea1ad2368a5cd3fe48aede5cd62d7bb24",
+  "driver_sha256": "8929b144a3ce3fb3f61edd7fa0e10da82f627072c60ad2738269c0e8b42c3637",
   "checks": [
     "sample_cluster_rows=2, clusters=2",
     "rogue_in_0_1=true",
     "dual_below_09_units_distinguished=true",
     "batch_resolution_sweep_and_64bit_guard=true",
+    "single_vs_sliced_cartesian_na_denominator_parity=true",
     "invalid_platform_col_span_rejected=true",
     "params_used_with_version_complete=true"
   ],
@@ -22,10 +23,10 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/rogue_cluster_purity.R": "27f54cb83f2af5cdea7204c8cfbcdf58caed5e37d57d48f3beefd23f12264559"
+    "code/rogue_cluster_purity.R": "1ace11ce6a2915f4835f3a438ac8dc5e024a652e3f16253a149357bc17307cea"
   },
   "output_sha256": {
-    "checks.json": "e8243422767e25b61e8df339bb4c2146f1946db8c8ac56beb5c3eb5a443d9b5d",
+    "checks.json": "9f73e366e5a12760deb9de835e268301bee9b9ce59eea75c6ff8c0302e716c39",
     "params_used.json": "8a8c890bb79addf46677e7f0536567197a6ea8ed4b38e7ceecbf0b4b9cd92aa8",
     "rogue_purity.csv": "166061343d3e9053e1e2d8a790eb79abbab3796f35d41cfe4bbe2b0bf7c117d0",
     "rogue_resolution_sweep.csv": "612f031729979f677afd4e9474912042e91238ad7f726b58807d877dca1e221b"

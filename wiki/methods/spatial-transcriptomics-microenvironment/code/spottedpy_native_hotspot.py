@@ -17,6 +17,7 @@ import math
 from typing import Iterable
 
 import anndata
+import numpy as np
 import pandas as pd
 import spottedpy
 
@@ -119,17 +120,41 @@ def run_spottedpy_native_hotspot(
     adata_out = adata.copy()
     if batch_col not in adata_out.obs.columns:
         raise ValueError(f"batch_col {batch_col!r} is absent from adata.obs")
-    if batch_col != "batch":
-        adata_out.obs["batch"] = adata_out.obs[batch_col].astype(str)
-    else:
-        adata_out.obs["batch"] = adata_out.obs["batch"].astype(str)
+    raw_batch = adata_out.obs[batch_col]
+    if raw_batch.isna().any():
+        raise ValueError(f"batch_col {batch_col!r} contains missing values (NaN/None); clean batch labels explicitly before hotspot analysis")
+    batch_str = raw_batch.astype(str)
+    if batch_str.str.strip().eq("").any():
+        raise ValueError(f"batch_col {batch_col!r} contains empty string values; clean batch labels explicitly before hotspot analysis")
+    adata_out.obs["batch"] = batch_str
+
     for required in ("array_row", "array_col"):
         if required not in adata_out.obs.columns:
             raise ValueError(f"native spottedpy.calculateDistances requires adata.obs[{required!r}]")
+        coord_s = adata_out.obs[required]
+        if coord_s.isna().any():
+            raise ValueError(f"coordinate column {required!r} contains missing values (NaN/None)")
+        try:
+            coord_vals = pd.to_numeric(coord_s, errors="raise").to_numpy(dtype=float)
+        except (ValueError, TypeError) as exc:
+            raise ValueError(f"coordinate column {required!r} must be numeric") from exc
+        if not np.isfinite(coord_vals).all():
+            raise ValueError(f"coordinate column {required!r} contains non-finite values (NaN/Inf)")
+
     all_vars = list(dict.fromkeys([*primary, *comparison]))
     missing = [col for col in all_vars if col not in adata_out.obs.columns]
     if missing:
         raise ValueError(f"score columns absent from adata.obs: {missing}")
+    for col in all_vars:
+        s = adata_out.obs[col]
+        if s.isna().any():
+            raise ValueError(f"score column {col!r} contains missing values (NaN/None)")
+        try:
+            vals = pd.to_numeric(s, errors="raise").to_numpy(dtype=float)
+        except (ValueError, TypeError) as exc:
+            raise ValueError(f"score column {col!r} must be numeric") from exc
+        if not np.isfinite(vals).all():
+            raise ValueError(f"score column {col!r} contains non-finite values (NaN/Inf)")
 
     for col in all_vars:
         adata_out = spottedpy.create_hotspots(

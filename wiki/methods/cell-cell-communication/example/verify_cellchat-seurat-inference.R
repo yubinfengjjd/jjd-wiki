@@ -27,6 +27,18 @@ expect_error(run_cellchat_inference(cnt_sp, cd, nboot=1L, min_cells=0L, comm_typ
 expect_error(run_cellchat_inference(cnt_sp, cd, nboot=1L, min_cells=0L, db_categories=c("Secreted Signaling", "Secreted Signallng")))
 expect_error(run_cellchat_inference(cnt_sp, cd, nboot=1L, min_cells=0L, species="zebrafish"))
 
+# Negative & non-finite count matrix guards (both dense and sparse dgCMatrix)
+cnt_neg_dense <- cnt; cnt_neg_dense[1, 1] <- -0.5
+expect_error(run_cellchat_inference(cnt_neg_dense, cd, nboot=1L, min_cells=0L))
+cnt_neg_sp <- Matrix::Matrix(cnt_neg_dense, sparse=TRUE)
+expect_error(run_cellchat_inference(cnt_neg_sp, cd, nboot=1L, min_cells=0L))
+cnt_na_dense <- cnt; cnt_na_dense[1, 1] <- NA_real_
+expect_error(run_cellchat_inference(cnt_na_dense, cd, nboot=1L, min_cells=0L))
+cnt_na_sp <- cnt_sp; cnt_na_sp@x[1] <- NA_real_
+expect_error(run_cellchat_inference(cnt_na_sp, cd, nboot=1L, min_cells=0L))
+cnt_inf_dense <- cnt; cnt_inf_dense[1, 1] <- Inf
+expect_error(run_cellchat_inference(cnt_inf_dense, cd, nboot=1L, min_cells=0L))
+
 r_leg <- run_cellchat_inference(
   cnt_sp, cd, nboot=10L, min_cells=5L, seed=42L,
   db_categories=legacy_categories, return_object=FALSE
@@ -103,7 +115,7 @@ if (requireNamespace("jsonlite", quietly = TRUE)) {
 }
 cat("VERIFY_PASS cellchat_seurat_inference legacy_edges=", nrow(r_leg$edges), "full_db=", nrow(r_full$object@DB$interaction), "s4_ok=TRUE\n")
 writeLines(
-  "{\"scope\": \"Synthetic fixture regression for legacy 3-category and production all-category CellChat inference\", \"checks\": [\"legacy list without object and params_used exact\", \"input_sha256 deterministic and invariant to metadata row shuffle\", \"named metadata cell-ID alignment rejects missing/duplicate IDs\", \"full 3233-pair database with native S4 netP out_rds_path readRDS reload & rds_sha256 receipt\", \"pre/post-filter cell & edge counts and custom params recorded\", \"unknown db_categories, invalid species, and invalid comm_type stop\"]}",
+  "{\"scope\": \"Synthetic fixture regression for legacy 3-category and production all-category CellChat inference\", \"checks\": [\"legacy list without object and params_used exact\", \"input_sha256 deterministic and invariant to metadata row shuffle\", \"named metadata cell-ID alignment rejects missing/duplicate IDs\", \"dense and sparse negative/NA/Inf counts rejected before normalization\", \"full 3233-pair database with native S4 netP out_rds_path readRDS reload & rds_sha256 receipt\", \"pre/post-filter cell & edge counts and custom params recorded\", \"unknown db_categories, invalid species, and invalid comm_type stop\"]}",
   file.path(output_dir, "checks.json"),
   useBytes = TRUE
 )

@@ -3,16 +3,17 @@
   "implementation": "multivar-lm-hc3-clinical-forest",
   "method_id": "regression-resampling-evaluation",
   "state": "passed",
-  "verified_at": "2026-12-04T12:02:38+00:00",
-  "scope": "Synthetic 60-patient covariate-adjusted clinical regression fixture (1 homoscedastic + 1 heteroscedastic endpoint); verified dual OLS+HC3/HC0 diagnostics, hc_type vs forest_inference consistency guard, honest HC-specific columns, duplicate-sample & missing-covariate guards, and end-to-end rendering via templates/multivar-lm-adjusted-forest/code/render.R.",
+  "verified_at": "2026-12-04T12:40:58+00:00",
+  "scope": "Synthetic 60-patient covariate-adjusted clinical regression fixture (homoscedastic + heteroscedastic + 3-endpoint Bonferroni guard); verified dual OLS+HC3/HC0 diagnostics, hc_type vs forest_inference consistency guard, non-BH Bonferroni honest p_adj_* without fdr_bh_* or mislabeled forest_table, duplicate-sample & missing-covariate guards, and end-to-end rendering for BOTH ft_hc3 and ft_hc0 via templates/multivar-lm-adjusted-forest/code/render.R.",
   "command": "<RSCRIPT> --vanilla example/verify_multivar-lm-hc3-clinical-forest.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "02b0af542e3d6c34527fe4ce93dd0a331ce8c1c8fff1361a489cce17f00fcf1b",
+  "driver_sha256": "22d52b9111f4f69b1efc26673f3104c2e679155a09782a18afa82c84a52c1a6a",
   "checks": [
     "n_endpoints=2, epv_applied=false",
     "hc_type_forest_inference_mismatch_rejected=true",
     "hc0_honest_columns_and_distinct_se_verified=true",
+    "bonferroni_no_fdr_bh_mislabel_and_bh_template_rejected=true",
     "duplicate_sample_guard_caught=true, missing_declared_covariate_rejected=true",
-    "e2e_template_render_exit=0, pdf_bytes=19906, png_bytes=52032",
+    "e2e_hc3_render_exit=0 (pdf=19906, png=52032), e2e_hc0_render_exit=0 (pdf=19468, png=52642)",
     "sandwich=3.1.3, lmtest=0.9.40"
   ],
   "environment": {
@@ -22,12 +23,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/multivar_lm_hc3_clinical_forest.R": "ba004b64cb6be3ace5827bd07afa27ab543ee32caeebe8674b64a8019f46f335"
+    "code/multivar_lm_hc3_clinical_forest.R": "34dee93685ed212696537fd70935797973cdd4c256d6b25d8a0f6330d53c8ce2"
   },
   "output_sha256": {
-    "checks.json": "3c49de9c661a94805e6dd2b3cb702a1d65f61aba6646fe2786c1cc800620d714",
-    "full_dual_inference_results.csv": "5ab2e25695a64a5ba486da7fcd586aeb39362ad52ef52c678e88065cea3f3842",
+    "checks.json": "709a874bdc6f9aae0772b0bd552b55f90a4cbe979390f489d2fa1a55e44a8b17",
+    "full_dual_inference_results.csv": "787b54baac7204b90a02e38bb97ecb897384bfefc83b7bba6a22bb1366f05a24",
     "linear-regression-forest-table.csv": "6d4b2f14a46b4cf5e85b1567351944f4376ad0677d32862bcdd646948d0d29e1",
-    "params_used.json": "5f102d7a6da795636c2b5c21fb1ea42383e6eb8bae9212979f32ab7573a8b266"
+    "params_used.json": "0fa06c364a2d80bb208e55b0b5346990d5a9ac5bfd2cd9251f30fa4ffeaa4af9"
   }
 }

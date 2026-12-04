@@ -32,6 +32,9 @@ run_dorothea_viper_tf <- function(expr_mat, confidence = c("A", "B", "C"), minsi
 
   n_cells <- ncol(expr_mat)
   n_genes <- nrow(expr_mat)
+  if (is.null(n_cells) || is.null(n_genes) || n_genes < 2L || n_cells < 2L) {
+    stop("expr_mat must have at least 2 genes and 2 cells")
+  }
   if (is.null(rownames(expr_mat)) || is.null(colnames(expr_mat))) {
     stop("expr_mat must have gene row names and cell column names")
   }
@@ -75,17 +78,20 @@ run_dorothea_viper_tf <- function(expr_mat, confidence = c("A", "B", "C"), minsi
 
   # Compute global log-normalized (and globally Z-scored for method='none') expression
   if (inherits(expr_mat, "sparseMatrix")) {
-    lib <- pmax(Matrix::colSums(expr_mat), 1)
-    lognorm_sp <- expr_mat %*% Matrix::Diagonal(x = 10000 / lib)
+    expr_sp <- Matrix::drop0(methods::as(methods::as(methods::as(expr_mat, "dMatrix"), "generalMatrix"), "CsparseMatrix"))
+    lib <- pmax(Matrix::colSums(expr_sp), 1)
+    lognorm_sp <- expr_sp %*% Matrix::Diagonal(x = 10000 / lib)
     lognorm_sp@x <- log1p(lognorm_sp@x)
-    colnames(lognorm_sp) <- colnames(expr_mat)
-    # Compute exact chunk-invariant global gene mean/sd in O(nnz) sparse space (zero cancellation, zero full-dense OOM)
+    lognorm_sp <- Matrix::drop0(lognorm_sp)
+    colnames(lognorm_sp) <- colnames(expr_sp)
+    rownames(lognorm_sp) <- rownames(expr_sp)
+    # Compute exact chunk-invariant global gene mean/sd in O(nnz) sparse space (zero explicit-0 double count, zero full-dense OOM)
     if (identical(viper_method, "none")) {
       g_mean <- Matrix::rowMeans(lognorm_sp)
       row_idx <- lognorm_sp@i + 1L
       sq_sp <- lognorm_sp
       sq_sp@x <- (lognorm_sp@x - g_mean[row_idx])^2
-      n_nz <- Matrix::rowSums(lognorm_sp != 0)
+      n_nz <- tabulate(row_idx, nbins = n_genes)
       ss_tot <- Matrix::rowSums(sq_sp) + (n_cells - n_nz) * (g_mean^2)
       g_sd <- sqrt(ss_tot / max(1, n_cells - 1))
       n_zero_var <- sum(!is.finite(g_sd) | g_sd == 0)
@@ -93,19 +99,28 @@ run_dorothea_viper_tf <- function(expr_mat, confidence = c("A", "B", "C"), minsi
         sub_m <- as.matrix(lognorm_sp[, idx, drop = FALSE])
         z_m <- (sub_m - g_mean) / g_sd
         z_m[!is.finite(z_m)] <- 0
-        viper::viper(
+        res_c <- viper::viper(
           z_m, vreg, method = "none", minsize = as.integer(minsize),
           eset.filter = isTRUE(eset_filter), pleiotropy = isTRUE(pleiotropy), verbose = FALSE
         )
+        if (is.null(dim(res_c))) {
+          res_c <- matrix(res_c, ncol = 1L, dimnames = list(names(res_c), colnames(sub_m)))
+        }
+        res_c
       }
     } else {
       n_zero_var <- NA_integer_
       viper_input <- as.matrix(lognorm_sp)
       run_chunk <- function(idx) {
-        viper::viper(
-          viper_input[, idx, drop = FALSE], vreg, method = "scale", minsize = as.integer(minsize),
+        sub_m <- viper_input[, idx, drop = FALSE]
+        res_c <- viper::viper(
+          sub_m, vreg, method = "scale", minsize = as.integer(minsize),
           eset.filter = isTRUE(eset_filter), pleiotropy = isTRUE(pleiotropy), verbose = FALSE
         )
+        if (is.null(dim(res_c))) {
+          res_c <- matrix(res_c, ncol = 1L, dimnames = list(names(res_c), colnames(sub_m)))
+        }
+        res_c
       }
     }
   } else {
@@ -124,18 +139,29 @@ run_dorothea_viper_tf <- function(expr_mat, confidence = c("A", "B", "C"), minsi
       viper_input <- lognorm
     }
     run_chunk <- function(idx) {
-      viper::viper(
-        viper_input[, idx, drop = FALSE], vreg, method = viper_method, minsize = as.integer(minsize),
+      sub_m <- viper_input[, idx, drop = FALSE]
+      res_c <- viper::viper(
+        sub_m, vreg, method = viper_method, minsize = as.integer(minsize),
         eset.filter = isTRUE(eset_filter), pleiotropy = isTRUE(pleiotropy), verbose = FALSE
       )
+      if (is.null(dim(res_c))) {
+        res_c <- matrix(res_c, ncol = 1L, dimnames = list(names(res_c), colnames(sub_m)))
+      }
+      res_c
     }
   }
 
   if (will_chunk) {
     starts <- seq.int(1L, n_cells, by = chunk_size)
-    chunk_mats <- lapply(starts, function(st) {
-      en <- min(st + chunk_size - 1L, n_cells)
-      run_chunk(seq.int(st, en))
+    ends <- pmin(starts + chunk_size - 1L, n_cells)
+    # Prevent 1-column tail chunk (native viper::viper with eset.filter=TRUE drops matrix dims on 1-col input)
+    if (length(starts) >= 2L && (ends[length(ends)] - starts[length(starts)] + 1L) == 1L) {
+      ends[length(ends) - 1L] <- n_cells
+      starts <- starts[-length(starts)]
+      ends <- ends[-length(ends)]
+    }
+    chunk_mats <- lapply(seq_along(starts), function(k) {
+      run_chunk(seq.int(starts[k], ends[k]))
     })
     act <- do.call(cbind, chunk_mats)
     n_chunks <- length(starts)
