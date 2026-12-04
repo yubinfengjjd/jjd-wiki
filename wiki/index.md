@@ -150,6 +150,10 @@
 
 ## 组合流程
 
+### draft
+
+- [[methods/paper-2026-wang-arthritis-cnbp-workflow|泛关节炎外周血-滑膜CNBP+髓系与空间免疫互作复刻]] — 文献《Single-cell and spatial profiling of per》纯生信方法拆解与复刻组合流程（已剔除湿实验，含正文-附加材料映射与双份代码存档）。
+
 ### ready
 
 - [[methods/paper-2026-cai-brca-stromal-workflow|乳腺癌单细胞与空转基质图谱复刻流程]] — 文献《Integration of single-cell and spatial t》纯生信方法拆解与复刻组合流程（已剔除湿实验，含正文-附加材料映射与双份代码存档）。

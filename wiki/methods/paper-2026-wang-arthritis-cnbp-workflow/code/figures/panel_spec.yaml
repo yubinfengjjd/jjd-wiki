@@ -1,0 +1,3586 @@
+meta:
+  paper_id: 2026-wang-arthritis-cnbp
+  journal_style: J Transl Med 2026 (Times New Roman serif, soft pastel categorical,
+    400-DPI original ground truth)
+  font_family: Times New Roman
+  compositor_scale: 1.0
+  canvas_purity_rule: Iron Law 7A — zero uninvited grey disclaimers on canvas; all
+    caveats in runs/<fig>_notes.md
+  anatomy_dimensions: 11
+  surface_background_rule: '2026-12-03 11th dimension surface_and_background_layers
+    verified on all 35 panels (Fig 4B 784-triangle barycentric 3-corner gradient #E8A885/#BCD9A6/#EAF5DA
+    -> #FFFFFC)'
+figures:
+  fig01:
+    canvas_width_in: 11.0
+    canvas_height_in: 13.0
+    optical_scale_factor: 1.528
+    excluded_panels:
+    - id: 1A
+      status: excluded_schematic
+      reason: Study design cartoon illustration; omitted cleanly from composed grid
+        and disclosed in runs/fig01_notes.md
+    banners:
+    - label: PB
+      fill: '#F2D3E2'
+      x_in: 0.15
+      y_in: 2.72
+      w_in: 10.7
+      h_in: 0.28
+    - label: Synovium
+      fill: '#BAD8ED'
+      x_in: 0.15
+      y_in: 6.32
+      w_in: 10.7
+      h_in: 0.28
+    panels:
+      B:
+        script: src/panels/fig01/fig01_B.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 5.2
+        height_in: 2.55
+        native_pkg: ggplot2
+        native_fn: ggplot2::geom_col
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: vertical_stacked_bar_by_condition (Synovium dark blue atop
+          PB light blue)
+        frame_grid_separator: open_classic (left/bottom black axes, zero gridlines)
+        stroke_and_outliers: 'geom_stroke: thin dark outline #333333 lwd=0.35; outliers:
+          N/A'
+        legend_alignment: inside_top_left_borderless (Synovium top, PB bottom)
+        palette_eyedropper:
+        - '#3D72A8'
+        - '#C6DBEF'
+        typography_callouts: Times New Roman bold axis titles, angled 45deg x-labels,
+          true ×10^5 superscript
+        typography_optical_scale: 'base=11.5pt bold axes, 10pt ticks, solid #111111
+          ink'
+        spatial_proportion_anchors: data area ~78% of box, zero wasted top margin
+          above max bar
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=compact top-left 18%x20%; slenderness=square 3.2mm
+          swatches; anchor=inside_top_left; orientation=vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      C:
+        script: src/panels/fig01/fig01_C.R
+        x_in: 5.55
+        y_in: 0.1
+        width_in: 5.3
+        height_in: 2.55
+        native_pkg: ggplot2
+        native_fn: ggplot2::coord_polar
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: condition_proportion_pie_chart with external leader callout
+          lines and percentage labels
+        frame_grid_separator: blank_canvas (no box, no grid)
+        stroke_and_outliers: 'geom_stroke: thin white/grey slice edges; outliers:
+          N/A'
+        legend_alignment: direct_callout_labels_with_leader_lines (no separate legend
+          box)
+        palette_eyedropper:
+        - '#C8DBEA'
+        - '#F0B9B3'
+        - '#D8E4BC'
+        - '#C7B8DA'
+        - '#F3C79E'
+        - '#7B98C0'
+        - '#5E9E6E'
+        - '#A98AC4'
+        - '#B5D58E'
+        typography_callouts: Times New Roman bold condition + xx.xx% two-line callouts,
+          zero overlap
+        typography_optical_scale: 'label=9.5pt bold #111111, leader lwd=0.45'
+        spatial_proportion_anchors: pie occupies ~62% height centered horizontally
+          with symmetric label wings
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: direct_radial_callouts_matching_original
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      D:
+        script: src/panels/fig01/fig01_D.R
+        x_in: 0.15
+        y_in: 3.05
+        width_in: 3.55
+        height_in: 3.2
+        native_pkg: tidydr+ggrastr
+        native_fn: ggrastr::geom_point_rast + tidydr::theme_dr
+        native_level: L1
+        wiki_skeleton: scrna-celltype-umap (skin 100% overridden to JTM Times New
+          Roman & pastel)
+        geometry_topology: 'pb_major_lineage_umap (4 clusters: B, Myeloid, T/NK, Other;
+          n=334,914)'
+        frame_grid_separator: open_corner_L_arrows (tidydr::theme_dr short bottom-left
+          arrows UMAP1/UMAP2)
+        stroke_and_outliers: 'geom_stroke: none (dense rasterized points dpi=300);
+          outliers: N/A'
+        legend_alignment: 'inside_top_left_borderless (vertical dot list: B, Myeloid,
+          T/NK, Other)'
+        palette_eyedropper:
+        - '#F2A9C0'
+        - '#B8CBE5'
+        - '#A6D4A7'
+        - '#C8C8C8'
+        typography_callouts: Times New Roman bold UMAP1/UMAP2 arrow titles and legend
+          labels
+        typography_optical_scale: legend=10.5pt bold, axes=10pt bold, legend dot size=3.6
+        spatial_proportion_anchors: coord_fixed(1) manifold fills ~86% of canvas
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=compact top-left; slenderness=circular dots; anchor=inside_top_left;
+          orientation=vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      E:
+        script: src/panels/fig01/fig01_E.R
+        x_in: 3.78
+        y_in: 3.05
+        width_in: 3.55
+        height_in: 3.2
+        native_pkg: ggplot2+MASS
+        native_fn: ggplot2::geom_raster (2D KDE magma) + geom_contour
+        native_level: L2
+        wiki_skeleton: 'fresh_1to1 (gap_new_template: black-canvas magma 2D KDE density
+          UMAP)'
+        geometry_topology: 2x2_grid (Arthritis, Healthy, TNF black magma density UMAPs
+          + dashed lineage contours + bottom-right legend slot)
+        frame_grid_separator: black_filled_square_tiles with crisp white inter-tile
+          gaps
+        stroke_and_outliers: 'geom_stroke: colored dashed lineage contours lwd=0.55;
+          outliers: N/A'
+        legend_alignment: bottom_right_quadrant (Cell density High-Low vertical magma
+          colorbar beside Cluster legend)
+        palette_eyedropper:
+        - '#000004'
+        - '#3B0F70'
+        - '#8C2981'
+        - '#DE4968'
+        - '#FE9F6D'
+        - '#FCFDBF'
+        typography_callouts: Times New Roman bold black titles above each black tile
+          (Arthritis, Healthy, TNF)
+        typography_optical_scale: tile title=10.5pt bold, legend title=9.5pt bold,
+          labels=9pt
+        spatial_proportion_anchors: 3 identical square black tiles + 1 legend quadrant
+          filling 95% width
+        multi_tile_frame_parity: uniform_square (coord_fixed=1 symmetric centroid
+          padding across all 3 tiles, <=1% variance)
+        legend_4d_parity: scale=fits bottom-right quadrant; slenderness=slim vertical
+          magma bar 3.5mm x 22mm; anchor=bottom_right_quadrant; orientation=vertical_bar_beside_vertical_cluster
+        surface_and_background_layers: 'pure black #000000 square KDE tiles with crisp
+          white inter-tile gaps and plasma/magma density surface'
+      F:
+        script: src/panels/fig01/fig01_F.R
+        x_in: 7.4
+        y_in: 3.05
+        width_in: 3.45
+        height_in: 3.2
+        native_pkg: ggplot2+patchwork
+        native_fn: geom_col (top counts) + geom_area/geom_col flow stacked proportion
+          (bottom)
+        native_level: L1
+        wiki_skeleton: cell-prop-flow-bar (skin 100% overridden to JTM Times New Roman
+          & pastel)
+        geometry_topology: two_tier_aligned_panel (top integer count bars + bottom
+          alluvial/flow stacked proportion bars with thin white vertical dividers)
+        frame_grid_separator: open_classic top and bottom axes aligned on shared x-categories
+        stroke_and_outliers: 'geom_stroke: white vertical dividers between bars; outliers:
+          N/A'
+        legend_alignment: right_vertical_block_swatches (B, Myeloid, Other, T/NK)
+        palette_eyedropper:
+        - '#AFCBDE'
+        - '#F2A9C0'
+        - '#B8CBE5'
+        - '#C8C8C8'
+        - '#A6D4A7'
+        typography_callouts: Times New Roman bold exact integer cell counts above
+          each top bar, 45deg x-axis labels
+        typography_optical_scale: axis=10pt bold, counts=7.8pt bold, ticks=9pt
+        spatial_proportion_anchors: top counts 38% height, bottom proportions 62%
+          height
+        multi_tile_frame_parity: aligned_vertical_pair
+        legend_4d_parity: scale=right column 20% width; slenderness=tall rectangular
+          color blocks matching original; anchor=right_of_bottom_bar; orientation=vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      G:
+        script: src/panels/fig01/fig01_G.R
+        x_in: 0.15
+        y_in: 6.65
+        width_in: 3.55
+        height_in: 3.2
+        native_pkg: tidydr+ggrastr
+        native_fn: ggrastr::geom_point_rast + tidydr::theme_dr
+        native_level: L1
+        wiki_skeleton: scrna-celltype-umap (skin 100% overridden to JTM)
+        geometry_topology: 'synovium_major_lineage_umap (frozen lineages: Myeloid,
+          Stromal, T/NK; n=281,072)'
+        frame_grid_separator: open_corner_L_arrows (tidydr::theme_dr)
+        stroke_and_outliers: 'geom_stroke: none (rasterized 300 dpi); outliers: N/A'
+        legend_alignment: inside_top_left_borderless
+        palette_eyedropper:
+        - '#B8CBE5'
+        - '#F0B995'
+        - '#A6D4A7'
+        - '#F2A9C0'
+        - '#EFE38B'
+        - '#C8C8C8'
+        typography_callouts: Times New Roman bold UMAP1/UMAP2 + legend
+        typography_optical_scale: legend=10.5pt bold, axes=10pt bold
+        spatial_proportion_anchors: coord_fixed(1) manifold fills ~86% canvas
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=compact top-left; slenderness=dots; anchor=inside_top_left;
+          orientation=vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      H:
+        script: src/panels/fig01/fig01_H.R
+        x_in: 3.78
+        y_in: 6.65
+        width_in: 3.55
+        height_in: 3.2
+        native_pkg: ggplot2+tidydr
+        native_fn: ggplot2::stat_density_2d_filled/geom_polygon + tidydr::theme_dr
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: overlapping_semitransparent_2d_kde_contours_by_disease
+          (AS, OA, PsA, RA)
+        frame_grid_separator: open_corner_L_arrows (tidydr::theme_dr)
+        stroke_and_outliers: 'geom_stroke: crisp colored contour lines lwd=0.45 with
+          alpha=0.22 fills; outliers: N/A'
+        legend_alignment: inside_bottom_right_boxed_swatches (AS, OA, PsA, RA)
+        palette_eyedropper:
+        - '#F2B5B5'
+        - '#6A8EC1'
+        - '#B6CE82'
+        - '#5DA56D'
+        typography_callouts: Times New Roman bold UMAP1/UMAP2 + legend
+        typography_optical_scale: legend=10pt bold, axes=10pt bold
+        spatial_proportion_anchors: coord_fixed(1) matching 1G manifold limits
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=compact bottom-right; slenderness=bordered square
+          swatches; anchor=inside_bottom_right; orientation=vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      I:
+        script: src/panels/fig01/fig01_I.R
+        x_in: 7.4
+        y_in: 6.65
+        width_in: 3.45
+        height_in: 3.2
+        native_pkg: ggplot2
+        native_fn: polar_radar_polygon (exact circular concentric web matching Fig
+          1I)
+        native_level: L2
+        wiki_skeleton: 'fresh_1to1 (gap_new_template: circular radar chart)'
+        geometry_topology: circular_radar_plot with light-blue tinted outer ring,
+          concentric circles (0, mid, max), radial spokes, colored disease polygons
+          & dots
+        frame_grid_separator: 'circular_concentric_grid (#444444 lwd=0.5, radial spokes,
+          pale #EEF4FA fill)'
+        stroke_and_outliers: 'geom_stroke: colored polygon lines lwd=0.85 + filled
+          dots size=2.2; outliers: N/A'
+        legend_alignment: bottom_horizontal_2x2_borderless (AS, OA, PsA, RA)
+        palette_eyedropper:
+        - '#F2B5B5'
+        - '#6A8EC1'
+        - '#B6CE82'
+        - '#5DA56D'
+        - '#EEF4FA'
+        typography_callouts: Times New Roman bold spoke labels and numeric radial
+          ticks
+        typography_optical_scale: spokes=10pt bold, ticks=9pt bold, legend=9.5pt bold
+        spatial_proportion_anchors: circle occupies 78% height, bottom legend 14%
+          height
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=compact bottom strip; slenderness=dots; anchor=bottom_center;
+          orientation=horizontal_2row
+        surface_and_background_layers: 'soft pale-blue circular radar disc fill #EEF4FA
+          inside outer ring with concentric grey web lines'
+      J:
+        script: src/panels/fig01/fig01_J.R
+        x_in: 0.15
+        y_in: 9.95
+        width_in: 6.9
+        height_in: 2.95
+        native_pkg: ggplot2+ggrepel
+        native_fn: geom_jitter + geom_tile_bottom_strip + ggrepel::geom_text_repel
+        native_level: L1
+        wiki_skeleton: 'fresh_1to1 (gap_new_template: multi-cluster Top-5 DEG volcano
+          strip)'
+        geometry_topology: genome_wide_multi_cluster_volcano (88,800 rows from s6_major_cluster_volcano.tsv.gz
+          mapped to T/NK, Myeloid, Stromal) with crimson Top5 labels
+        frame_grid_separator: open_classic (left black y-axis, bottom pastel cluster
+          tile band)
+        stroke_and_outliers: 'geom_stroke: none on jitter dots, crisp dark tile borders
+          #222222; outliers: N/A'
+        legend_alignment: inside_top_right_borderless (hollow blue circle No top,
+          crimson circle Top5)
+        palette_eyedropper:
+        - '#9BB8D9'
+        - '#B45660'
+        - '#A6D4A7'
+        - '#B8CBE5'
+        - '#F0B995'
+        typography_callouts: Times New Roman bold uppercase gene callouts with clean
+          repulsion, zero overlap
+        typography_optical_scale: genes=8.5pt bold, axes=10.5pt bold, strip labels=9.5pt
+          bold
+        spatial_proportion_anchors: y-axis Log2(fold change) occupies 82% height,
+          bottom tile band 12% height
+        multi_tile_frame_parity: uniform_column_widths
+        legend_4d_parity: scale=top-right inline; slenderness=hollow rings; anchor=inside_top_right;
+          orientation=horizontal
+        surface_and_background_layers: 'pure white canvas with solid pastel bottom
+          lineage tiles (T/NK #A6D4A7, Myeloid #B8CBE5, Stromal #F0B995) and dense
+          genome-wide scatter'
+      K:
+        script: src/panels/fig01/fig01_K.R
+        x_in: 7.2
+        y_in: 9.95
+        width_in: 3.65
+        height_in: 2.95
+        native_pkg: ggplot2+patchwork
+        native_fn: paired_donut_rings + slope_line_dot_plot
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: paired_PB_vs_Synovium_slope_dot_plot with two top donut
+          charts (PB left, Synovium right)
+        frame_grid_separator: full_box (crisp black border around slope plot, blank
+          around top donuts)
+        stroke_and_outliers: 'geom_stroke: dark grey connecting lines lwd=0.65, large
+          pastel dots size=4.2; outliers: N/A'
+        legend_alignment: left_vertical_dot_legend (B, Myeloid, Stromal, T/NK, Other)
+        palette_eyedropper:
+        - '#F2A9C0'
+        - '#B8CBE5'
+        - '#F0B995'
+        - '#A6D4A7'
+        - '#C8C8C8'
+        typography_callouts: Times New Roman bold 45deg PB/Synovium x-labels, bold
+          Proportion y-axis
+        typography_optical_scale: axes=10pt bold, ticks=9pt, legend=9.5pt bold
+        spatial_proportion_anchors: top donuts 22% height directly aligned over PB
+          & Synovium columns, slope box 72% height
+        multi_tile_frame_parity: aligned_pair
+        legend_4d_parity: scale=left column 28% width; slenderness=dots; anchor=left_top_aligned;
+          orientation=vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+  fig02:
+    canvas_width_in: 14.0
+    canvas_height_in: 12.1
+    optical_scale_factor: 1.944
+    excluded_panels: []
+    panels:
+      A:
+        script: src/panels/fig02/fig02_A.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 5.3
+        height_in: 4.25
+        native_pkg: tidydr+ggrastr
+        native_fn: ggrastr::geom_point_rast + tidydr::theme_dr
+        native_level: L1
+        wiki_skeleton: scrna-celltype-umap (skin 100% overridden to JTM)
+        geometry_topology: pb_myeloid_12_subcluster_umap with numeric centroid labels
+          (0..11) + right dot legend
+        frame_grid_separator: open_corner_L_arrows (tidydr::theme_dr)
+        stroke_and_outliers: 'geom_stroke: none (rasterized 300 dpi); outliers: N/A'
+        legend_alignment: right_vertical_dot_list_with_cluster_numbers
+        palette_eyedropper:
+        - '#C8E2A5'
+        - '#F4BBC6'
+        - '#E5B999'
+        - '#C5B4D8'
+        - '#F1DC9A'
+        - '#95CE98'
+        - '#E68398'
+        - '#B3DBE8'
+        - '#D4706A'
+        - '#4F7CA9'
+        - '#A8B899'
+        - '#D9A875'
+        typography_callouts: Times New Roman bold centroid indices + true superscript
+          + in legend
+        typography_optical_scale: legend=9.5pt bold, centroid=10.5pt bold, axes=10.5pt
+          bold
+        spatial_proportion_anchors: UMAP manifold 62% width, right legend 36% width
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=right 36% width; slenderness=dots size=3.5; anchor=right_center;
+          orientation=vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      B:
+        script: src/panels/fig02/fig02_B.R
+        x_in: 5.55
+        y_in: 0.1
+        width_in: 5.2
+        height_in: 4.25
+        native_pkg: ComplexHeatmap+circlize
+        native_fn: ComplexHeatmap::Heatmap + anno_barplot (top & left) + decorate_heatmap_body
+        native_level: L2
+        wiki_skeleton: roe-centered-colorbar-heatmap + cellphonedb-marginal-bar-heatmap
+          (skin 100% overridden to JTM green-white-red Log2(Ro/e) + NA grey)
+        geometry_topology: log2_roe_heatmap_with_top_sample_composition_and_left_myeloid_composition_stacked_bars
+        frame_grid_separator: crisp white cell gaps lwd=0.8 inside heatmap, thin black
+          borders on bar axes
+        stroke_and_outliers: 'geom_stroke: white tile borders, grey #BDBDBD for NA/zero
+          Ro/e; outliers: N/A'
+        legend_alignment: top_left_condition_legend + bottom_left_horizontal_log2_roe_colorbar_and_NA_swatch
+        palette_eyedropper:
+        - '#7FB07B'
+        - '#FFFFFF'
+        - '#E36F63'
+        - '#C2C2C2'
+        typography_callouts: Times New Roman bold 45deg rotated bottom column names
+          with true superscript +, right disease row names, true minus −
+        typography_optical_scale: row/col labels=8.5pt bold, bar axis=8.5pt bold,
+          legend=8.5pt bold
+        spatial_proportion_anchors: left bar 26%, heatmap body 58%, top bar 22% height
+        multi_tile_frame_parity: uniform_square_cells
+        legend_4d_parity: scale=compact bottom horizontal bar 26% width; slenderness=slim
+          3.2mm height; anchor=bottom_left_under_bar; orientation=horizontal_with_NA_beside
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      C:
+        script: src/panels/fig02/fig02_C.R
+        x_in: 10.85
+        y_in: 0.1
+        width_in: 3.0
+        height_in: 1.75
+        native_pkg: ggplot2
+        native_fn: geom_boxplot + geom_jitter + right Wilcoxon brackets
+        native_level: L1
+        wiki_skeleton: classic-grouped-boxplot-outliers-bh (skin 100% overridden to
+          JTM horizontal)
+        geometry_topology: horizontal_boxplot_plus_jitter_dots (Arthritis, TNF, Healthy)
+          with right-side vertical Wilcoxon P brackets
+        frame_grid_separator: open_classic (left & bottom black axes)
+        stroke_and_outliers: 'geom_stroke: colored box outlines lwd=0.6 with white
+          fill, jitter dots size=1.0; outliers: hidden_NA (all points shown via jitter)'
+        legend_alignment: no_legend (color redundant with y-axis)
+        palette_eyedropper:
+        - '#C86B6B'
+        - '#7BC27F'
+        - '#6C9BD2'
+        typography_callouts: Times New Roman bold title CNBP+ monocyte, italic P =
+          x.xxx
+        typography_optical_scale: title=10pt bold, axes=9.5pt bold, P=8.5pt bold
+        spatial_proportion_anchors: plot area 68% width, right bracket zone 32% width
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      D:
+        script: src/panels/fig02/fig02_D.R
+        x_in: 10.85
+        y_in: 1.92
+        width_in: 3.0
+        height_in: 2.43
+        native_pkg: ggplot2
+        native_fn: geom_segment + geom_point (lollipop)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: vertical_lollipop_plot of Log2(R o/e) across conditions
+          around dashed y=0 line with exact Fisher/chi-sq P vs Healthy
+        frame_grid_separator: open_classic + dashed black y=0 reference line
+        stroke_and_outliers: 'geom_stroke: colored stems lwd=0.7 + solid pastel circles
+          size=3.4; outliers: N/A'
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#EFA8A8'
+        - '#B8D68D'
+        - '#5FA46F'
+        - '#A9C8E2'
+        - '#C9A5E0'
+        - '#F0BAEA'
+        - '#E6903B'
+        - '#DCE899'
+        typography_callouts: Times New Roman bold italic P values above stems, true
+          minus − on y-axis
+        typography_optical_scale: axes=9.5pt bold, ticks=8.5pt bold, P=7.8pt bold
+        spatial_proportion_anchors: vertical headroom 16% above max dot for clean
+          P labels
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      E:
+        script: src/panels/fig02/fig02_E.R
+        x_in: 0.15
+        y_in: 4.45
+        width_in: 2.9
+        height_in: 1.98
+        native_pkg: gghalves
+        native_fn: gghalves::geom_half_violin + geom_boxplot
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (skin 100% overridden to JTM horizontal
+          mirror violin+box)
+        geometry_topology: horizontal_split_mirror_half_violin (GA high top pink vs
+          GA low bottom steel-blue) with nested thin white horizontal boxplots + Wilcoxon
+          P
+        frame_grid_separator: open_classic
+        stroke_and_outliers: 'geom_stroke: borderless pastel half-violins + crisp
+          black inner boxplots lwd=0.55; outliers: hidden_NA'
+        legend_alignment: inside_bottom_right_borderless (GA high, GA low)
+        palette_eyedropper:
+        - '#E5A5B2'
+        - '#9ABBD9'
+        typography_callouts: Times New Roman bold title Sphingolipid metabolism, italic
+          P
+        typography_optical_scale: title=10pt bold, axes=9.5pt bold, P=9pt bold
+        spatial_proportion_anchors: mirror violins centered vertically, bottom-right
+          compact legend
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=compact inside bottom-right; slenderness=mini boxplot
+          glyphs; anchor=inside_bottom_right; orientation=vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      F:
+        script: src/panels/fig02/fig02_F.R
+        x_in: 0.15
+        y_in: 6.5
+        width_in: 2.9
+        height_in: 2.02
+        native_pkg: ggplot2
+        native_fn: geom_point (circle vs triangle twin-dot)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: minimalist_external_unavailable_placeholder (age metadata
+          verified absent in GEO/Table S1 by runs/gse211783_age_audit_receipt.json)
+        frame_grid_separator: open_classic + dashed horizontal y=0 line
+        stroke_and_outliers: 'geom_stroke: borderless large dots size=3.4 and right-pointing
+          triangles size=3.2; outliers: N/A'
+        legend_alignment: bottom_horizontal_borderless
+        palette_eyedropper:
+        - '#A8D5A8'
+        - '#F4C28E'
+        typography_callouts: Times New Roman bold 45deg x-labels, true minus − on
+          y-axis
+        typography_optical_scale: axes=9.5pt bold, ticks=8.5pt bold, legend=8.5pt
+          bold
+        spatial_proportion_anchors: balanced vertical y-range with bottom 1-row legend
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=compact bottom 1-row; slenderness=dot+triangle; anchor=bottom_center;
+          orientation=horizontal
+        surface_and_background_layers: 'ultra-clean off-white #FCFCFC dashed hairline
+          placeholder card for machine-verified external unavailable age metadata
+          (zero heavy grey box)'
+      G:
+        script: src/panels/fig02/fig02_G.R
+        x_in: 3.15
+        y_in: 4.45
+        width_in: 3.85
+        height_in: 4.07
+        native_pkg: ggridges
+        native_fn: ggridges::geom_density_ridges
+        native_level: L1
+        wiki_skeleton: monocle2-ddrtree-pseudotime-ridges (skin 100% overridden to
+          JTM pastel fills & Times New Roman)
+        geometry_topology: stacked_density_ridges of full-model CytoTRACE2 score across
+          12 PB myeloid subclusters + top Kruskal-Wallis P
+        frame_grid_separator: open_classic (left & bottom black axes, crisp horizontal
+          ridge baselines)
+        stroke_and_outliers: 'geom_stroke: crisp dark charcoal ridge outline #222222
+          lwd=0.45 with alpha=0.65 pastel fills; outliers: N/A'
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#C8E2A5'
+        - '#F4BBC6'
+        - '#E5B999'
+        - '#C5B4D8'
+        - '#F1DC9A'
+        - '#95CE98'
+        - '#E68398'
+        - '#B3DBE8'
+        - '#D4706A'
+        - '#4F7CA9'
+        - '#A8B899'
+        - '#D9A875'
+        typography_callouts: Times New Roman bold y-labels with true superscript +,
+          top italic P
+        typography_optical_scale: y-labels=8.5pt bold, x-axis=9.5pt bold, P=9.5pt
+          bold
+        spatial_proportion_anchors: 12 ridges stacked cleanly from 0 to 1 CytoTRACE2
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      H:
+        script: src/panels/fig02/fig02_H.R
+        x_in: 7.1
+        y_in: 4.45
+        width_in: 3.65
+        height_in: 2.0
+        native_pkg: gghalves
+        native_fn: gghalves::geom_half_violin + geom_boxplot
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (skin 100% overridden to JTM)
+        geometry_topology: vertical_raincloud_half_violin_plus_narrow_white_boxplot
+          of Senescence AUCell score across 12 PB myeloid subclusters + Kruskal-Wallis
+          P
+        frame_grid_separator: open_classic (shared x-axis aligned with 2I directly
+          below)
+        stroke_and_outliers: 'geom_stroke: crisp dark outline lwd=0.4 on half-violin
+          and narrow inner boxplot; outliers: hidden_NA'
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#C8E2A5'
+        - '#F4BBC6'
+        - '#E5B999'
+        - '#C5B4D8'
+        - '#F1DC9A'
+        - '#95CE98'
+        - '#E68398'
+        - '#B3DBE8'
+        - '#D4706A'
+        - '#4F7CA9'
+        - '#A8B899'
+        - '#D9A875'
+        typography_callouts: Times New Roman bold Senescence y-axis, top italic P
+        typography_optical_scale: axes=9.5pt bold, ticks=8.5pt bold, P=9pt bold
+        spatial_proportion_anchors: x-ticks suppressed (shared with 2I below) to maximize
+          vertical data space
+        multi_tile_frame_parity: aligned_with_2I
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      I:
+        script: src/panels/fig02/fig02_I.R
+        x_in: 7.1
+        y_in: 6.5
+        width_in: 3.65
+        height_in: 2.02
+        native_pkg: ggplot2
+        native_fn: ggplot2::geom_violin
+        native_level: L1
+        wiki_skeleton: borderless-violin-pointrange (skin 100% overridden to JTM)
+        geometry_topology: vertical_borderless_violin of ICAM1 expression across 12
+          PB myeloid subclusters
+        frame_grid_separator: open_classic
+        stroke_and_outliers: 'geom_stroke: borderless pastel violins; outliers: N/A'
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#C8E2A5'
+        - '#F4BBC6'
+        - '#E5B999'
+        - '#C5B4D8'
+        - '#F1DC9A'
+        - '#95CE98'
+        - '#E68398'
+        - '#B3DBE8'
+        - '#D4706A'
+        - '#4F7CA9'
+        - '#A8B899'
+        - '#D9A875'
+        typography_callouts: Times New Roman bold title ICAM1, 45deg rotated x-labels
+          with true superscript +
+        typography_optical_scale: title=10pt bold, x-labels=8pt bold, y-axis=9.5pt
+          bold
+        spatial_proportion_anchors: exact x-alignment with 2H above
+        multi_tile_frame_parity: aligned_with_2H
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      J:
+        script: src/panels/fig02/fig02_J.R
+        x_in: 10.85
+        y_in: 4.45
+        width_in: 3.0
+        height_in: 2.0
+        native_pkg: tidydr+ggrastr
+        native_fn: ggrastr::geom_point_rast + tidydr::theme_dr
+        native_level: L1
+        wiki_skeleton: scrna-feature-umap-grid (skin 100% overridden to JTM grey-to-brick-red)
+        geometry_topology: feature_umap of CSRNP1 expression in PB myeloid with slim
+          top-right colorbar
+        frame_grid_separator: open_corner_L_arrows (tidydr::theme_dr)
+        stroke_and_outliers: 'geom_stroke: none (rasterized 300 dpi, sorted high-on-top);
+          outliers: N/A'
+        legend_alignment: top_right_vertical_slim_colorbar
+        palette_eyedropper:
+        - '#EAEAEA'
+        - '#E6B8A8'
+        - '#C85A46'
+        - '#9E2A1E'
+        typography_callouts: Times New Roman bold title CSRNP1, UMAP1/UMAP2
+        typography_optical_scale: title=10pt bold, legend=8.5pt bold, axes=9pt bold
+        spatial_proportion_anchors: coord_fixed(1) manifold 76% width, slim colorbar
+          right
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=compact 35% panel height; slenderness=slim 3.0mm x
+          18mm; anchor=top_right; orientation=vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      K:
+        script: src/panels/fig02/fig02_K.R
+        x_in: 10.85
+        y_in: 6.5
+        width_in: 3.0
+        height_in: 2.02
+        native_pkg: ggplot2
+        native_fn: ggplot2::geom_boxplot
+        native_level: L1
+        wiki_skeleton: outlier-free-classic-grouped-boxplot (skin 100% overridden
+          to JTM)
+        geometry_topology: vertical_outlier_free_boxplot of real CSRNP1 DoRothEA A-E
+          VIPER regulon activity (61,621 cells, 155 targets) across 12 PB myeloid
+          subclusters
+        frame_grid_separator: open_classic
+        stroke_and_outliers: 'geom_stroke: crisp thin black box outlines lwd=0.45
+          with pastel fills; outliers: hidden_NA'
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#C8E2A5'
+        - '#F4BBC6'
+        - '#E5B999'
+        - '#C5B4D8'
+        - '#F1DC9A'
+        - '#95CE98'
+        - '#E68398'
+        - '#B3DBE8'
+        - '#D4706A'
+        - '#4F7CA9'
+        - '#A8B899'
+        - '#D9A875'
+        typography_callouts: Times New Roman bold 45deg x-labels, top italic P
+        typography_optical_scale: axes=9.5pt bold, x-labels=7.8pt bold, P=8.8pt bold
+        spatial_proportion_anchors: 12 compact boxes filling width cleanly
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      L:
+        script: src/panels/fig02/fig02_L.R
+        x_in: 0.15
+        y_in: 8.65
+        width_in: 4.45
+        height_in: 3.3
+        native_pkg: GseaVis
+        native_fn: GseaVis::gseaNb (subPlot = 2)
+        native_level: L2
+        wiki_skeleton: gseavis-multigrid-running-es (skin 100% overridden to JTM teal+purple
+          dual-curve + inset table)
+        geometry_topology: dual_pathway_GSEA_running_ES_curve combining exact original
+          HALLMARK_INFLAMMATORY_RESPONSE + GOBP_INFLAMMATORY_RESPONSE via native GseaVis::gseaNb
+        frame_grid_separator: full_box around running ES and barcode/rank strips
+        stroke_and_outliers: 'geom_stroke: bold curves linewidth=1.2, dashed zero
+          line; outliers: N/A'
+        legend_alignment: inside_bottom_left_or_top_left_clear_quadrant + inset stats
+          table
+        palette_eyedropper:
+        - '#69B3A2'
+        - '#7B7BB3'
+        - '#B84A4A'
+        - '#5674A8'
+        typography_callouts: Times New Roman bold title CNBP+ monocyte, true minus
+          − in NES/y-axis
+        typography_optical_scale: title=10.5pt bold, axes=9.5pt bold, table=8.2pt
+          bold
+        spatial_proportion_anchors: running ES 66% height, barcode+rank strip 34%
+          height
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=compact inside clear quadrant; slenderness=line swatches;
+          anchor=inside_clear_quadrant; orientation=vertical
+        surface_and_background_layers: pure white box canvas with soft grey header/zebra
+          striping (#E2E2E2/#F7F7F7) inside top-right stats table and red-blue rank
+          strip
+      M:
+        script: src/panels/fig02/fig02_M.R
+        x_in: 4.7
+        y_in: 8.65
+        width_in: 4.95
+        height_in: 3.3
+        native_pkg: circlize
+        native_fn: circlize::circos.initialize + circos.track + circos.rect + circos.text
+        native_level: L1
+        wiki_skeleton: 'fresh_1to1 (gap_new_template: horseshoe semicircular TF-target-pathway
+          ring)'
+        geometry_topology: horseshoe_semicircular_multi_track_heatmap with exact 6
+          original TFs (IKZF3, BCL11B, TCF7L2, TBX21, MYBL1, PITX2) x 5 T-cell activation
+          GO-BP pathways
+        frame_grid_separator: crisp thin black radial sector boxes lwd=0.6 inside
+          semicircular arch
+        stroke_and_outliers: 'geom_stroke: crisp #222222 cell outlines; outliers:
+          N/A'
+        legend_alignment: center_arch_stacked_boxed_legends (TF box above Pathway
+          box)
+        palette_eyedropper:
+        - '#F5E38B'
+        - '#C5D99F'
+        - '#D93B3B'
+        - '#7294C9'
+        - '#E6B2D2'
+        - '#EB7A34'
+        - '#5F8BB5'
+        - '#76B78A'
+        - '#9CC2D9'
+        - '#C5DC9E'
+        - '#6CA07A'
+        typography_callouts: Times New Roman bold radial gene symbols around perimeter
+        typography_optical_scale: genes=8.5pt bold, legend=7.8pt bold
+        spatial_proportion_anchors: 180deg horseshoe arch fills 88% width, dual boxed
+          legends nested cleanly inside arch
+        multi_tile_frame_parity: uniform_angular_sectors
+        legend_4d_parity: scale=nested inside arch; slenderness=compact horizontal
+          swatches; anchor=center_bottom_inside_arch; orientation=2box_stacked
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      N:
+        script: src/panels/fig02/fig02_N.R
+        x_in: 9.75
+        y_in: 8.65
+        width_in: 4.1
+        height_in: 3.3
+        native_pkg: ggplot2
+        native_fn: ggplot2::geom_line + geom_point
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: multi_series_profile_line_plot of Mean regulon activity
+          across exact 6 original TFs (BCL11B, IKZF3, MYBL1, PITX2, TBX21, TCF7L2)
+        frame_grid_separator: full_box (crisp black rectangular border lwd=0.7)
+        stroke_and_outliers: 'geom_stroke: colored lines lwd=0.85 + filled dots size=2.3;
+          outliers: N/A'
+        legend_alignment: bottom_horizontal_angled_dot_strip (matching Fig 2N)
+        palette_eyedropper:
+        - '#C8E2A5'
+        - '#F4BBC6'
+        - '#E5B999'
+        - '#C5B4D8'
+        - '#F1DC9A'
+        - '#95CE98'
+        - '#E68398'
+        - '#B3DBE8'
+        - '#D4706A'
+        - '#4F7CA9'
+        - '#A8B899'
+        - '#D9A875'
+        typography_callouts: Times New Roman bold TF names on x-axis, true minus −
+          on y-axis
+        typography_optical_scale: axes=9.5pt bold, x-labels=8.5pt bold, legend=7.8pt
+          bold
+        spatial_proportion_anchors: line box 62% height, bottom angled cluster legend
+          34% height
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=bottom strip 34% height; slenderness=dots with 45deg
+          labels below; anchor=bottom_center; orientation=horizontal_angled
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+  fig03:
+    canvas_width_in: 14.0
+    canvas_height_in: 11.2
+    optical_scale_factor: 1.944
+    excluded_panels:
+    - id: 3I
+      status: excluded_imaging
+      reason: Clinical patient X-ray, H&E, and mIF microscopy excluded (zero fabrication
+        / PII hygiene)
+    - id: 3J
+      status: excluded_imaging
+      reason: Clinical patient X-ray, H&E, and mIF microscopy excluded (zero fabrication
+        / PII hygiene)
+    panels:
+      A:
+        script: src/panels/fig03/fig03_A.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 4.7
+        height_in: 3.55
+        native_pkg: tidydr+ggrastr
+        native_fn: ggrastr::geom_point_rast + tidydr::theme_dr
+        native_level: L1
+        wiki_skeleton: scrna-celltype-umap (skin 100% overridden to JTM)
+        geometry_topology: synovium_myeloid_8_subcluster_umap with numeric centroid
+          labels + right dot legend
+        frame_grid_separator: open_corner_L_arrows (tidydr::theme_dr)
+        stroke_and_outliers: 'geom_stroke: none (rasterized 300 dpi); outliers: N/A'
+        legend_alignment: right_vertical_dot_list
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#A4D99E'
+        - '#59AD6B'
+        - '#C5C2DC'
+        - '#8F8AC2'
+        - '#F1C47E'
+        - '#F0A58C'
+        - '#B4D8E7'
+        typography_callouts: Times New Roman bold title Synovium myeloid, centroid
+          numbers, true superscript +
+        typography_optical_scale: title=10.5pt bold, legend=9pt bold, axes=9.5pt bold
+        spatial_proportion_anchors: manifold 60% width, right legend 38% width
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=right 38% width; slenderness=dots; anchor=right_top;
+          orientation=vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      B:
+        script: src/panels/fig03/fig03_B.R
+        x_in: 4.95
+        y_in: 0.1
+        width_in: 4.65
+        height_in: 3.55
+        native_pkg: ape+ggtree+ggforce
+        native_fn: ape::as.phylo(hclust) + ggtree(layout='daylight'/'equal_angle')
+          + clade hulls
+        native_level: L2
+        wiki_skeleton: 'fresh_1to1 (gap_new_template: unrooted similarity tree with
+          clade hulls)'
+        geometry_topology: unrooted_transcriptomic_similarity_tree from similarity_trees.rds$Synovium_Myeloid$hclust
+          with pastel translucent clade blobs & colored branch tips
+        frame_grid_separator: blank_canvas
+        stroke_and_outliers: 'geom_stroke: colored branches lwd=0.95, tip circles
+          size=2.8, soft clade hulls alpha=0.28; outliers: N/A'
+        legend_alignment: bottom_right_borderless_dots
+        palette_eyedropper:
+        - '#E69A9A'
+        - '#6A8E5F'
+        - '#B5B0D8'
+        - '#F1C47E'
+        - '#9DC5E8'
+        typography_callouts: Times New Roman bold cluster names with true superscript
+          +, zero overlap
+        typography_optical_scale: tip labels=9pt bold, legend=9pt bold
+        spatial_proportion_anchors: centered radial tree fills 84% area with generous
+          margin for outer labels
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=compact bottom-right; slenderness=dots; anchor=bottom_right;
+          orientation=vertical
+        surface_and_background_layers: pure white canvas with soft translucent pastel
+          clade halo polygons (alpha=0.28) underneath crisp radial branches
+      C:
+        script: src/panels/fig03/fig03_C.R
+        x_in: 9.7
+        y_in: 0.1
+        width_in: 4.15
+        height_in: 3.55
+        native_pkg: tidydr+ggrastr
+        native_fn: ggrastr::geom_point_rast + tidydr::theme_dr
+        native_level: L1
+        wiki_skeleton: scrna-feature-umap-grid (skin 100% overridden to JTM cream-to-forest-green)
+        geometry_topology: feature_umap of CNBP+ monocyte signature AUCell score in
+          Synovium myeloid + top-left slim vertical colorbar
+        frame_grid_separator: open_corner_L_arrows (tidydr::theme_dr)
+        stroke_and_outliers: 'geom_stroke: none (rasterized 300 dpi, high-on-top);
+          outliers: N/A'
+        legend_alignment: inside_top_left_slim_vertical_colorbar
+        palette_eyedropper:
+        - '#EEF2E6'
+        - '#B6D2A8'
+        - '#74A869'
+        - '#3B6E35'
+        typography_callouts: Times New Roman bold title CNBP+ monocyte signature,
+          UMAP1/UMAP2
+        typography_optical_scale: title=10.5pt bold, legend=9pt bold, axes=9.5pt bold
+        spatial_proportion_anchors: coord_fixed(1) manifold matching 3A
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: scale=35% panel height; slenderness=slim 3.0mm x 22mm; anchor=inside_top_left;
+          orientation=vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      D:
+        script: src/panels/fig03/fig03_D.R
+        x_in: 0.15
+        y_in: 3.75
+        width_in: 4.65
+        height_in: 3.55
+        native_pkg: ggplot2+MASS
+        native_fn: 2D KDE magma density tiles + colored cluster contours
+        native_level: L2
+        wiki_skeleton: 'fresh_1to1 (gap_new_template: multi-disease black magma density
+          UMAP)'
+        geometry_topology: 2x2_uniform_square_grid (AS, OA, PsA, RA black magma density
+          UMAPs with cluster contour lines) + bottom horizontal Cell density colorbar
+        frame_grid_separator: black_filled_square_tiles with crisp white inter-tile
+          gaps
+        stroke_and_outliers: 'geom_stroke: colored contour outlines lwd=0.5; outliers:
+          N/A'
+        legend_alignment: bottom_center_horizontal_magma_colorbar (Low - High)
+        palette_eyedropper:
+        - '#000004'
+        - '#3B0F70'
+        - '#8C2981'
+        - '#DE4968'
+        - '#FE9F6D'
+        - '#FCFDBF'
+        typography_callouts: Times New Roman bold disease headers above each square
+          tile
+        typography_optical_scale: headers=10pt bold, legend=9pt bold
+        spatial_proportion_anchors: 4 identical square tiles (2x2) + slim horizontal
+          colorbar below
+        multi_tile_frame_parity: uniform_square (coord_fixed=1 symmetric centroid
+          padding across AS/OA/PsA/RA, <=1% variance)
+        legend_4d_parity: scale=compact 48% width; slenderness=slim 3.5mm height;
+          anchor=bottom_center; orientation=horizontal
+        surface_and_background_layers: 'pure black #000000 square KDE tiles with crisp
+          white inter-tile gaps and magma density surface'
+      E:
+        script: src/panels/fig03/fig03_E.R
+        x_in: 4.9
+        y_in: 3.75
+        width_in: 4.65
+        height_in: 3.55
+        native_pkg: ggplot2
+        native_fn: ggplot2::geom_point (bubble dotplot matrix)
+        native_level: L1
+        wiki_skeleton: seurat-classic-openaxis-dotplot (skin 100% overridden to JTM
+          full-box red-white dotplot)
+        geometry_topology: 'single_cell_10_HLA_x_8_SynMye_bubble_dotplot (s6_syn_mye_hla_dotplot.tsv:
+          exact pct_exp area & zscore_expr color across 42,634 cells)'
+        frame_grid_separator: full_box (crisp black border lwd=0.7, blank interior)
+        stroke_and_outliers: 'geom_stroke: crisp thin black circle outline shape=21
+          colour=#222222 stroke=0.4; outliers: N/A'
+        legend_alignment: bottom_horizontal (Percent dot sizes left, Z-score slim
+          horizontal colorbar right)
+        palette_eyedropper:
+        - '#FFFFFF'
+        - '#F8D8CE'
+        - '#EA8A72'
+        - '#C94034'
+        typography_callouts: Times New Roman bold 45deg x-labels, true superscript
+          +, true minus −
+        typography_optical_scale: y-labels=8.5pt bold, x-labels=8.5pt bold, legend=8.5pt
+          bold
+        spatial_proportion_anchors: matrix box 72% height, bottom legend 16% height
+        multi_tile_frame_parity: uniform_cell_grid
+        legend_4d_parity: scale=bottom 16% height; slenderness=slim horizontal bar
+          3.0mm x 26mm; anchor=bottom_under_matrix; orientation=size_left_bar_right
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      F:
+        script: src/panels/fig03/fig03_F.R
+        x_in: 9.65
+        y_in: 3.75
+        width_in: 4.2
+        height_in: 3.55
+        native_pkg: ggplot2+ggrastr
+        native_fn: ggrastr::geom_jitter_rast + geom_boxplot + mean dashed line
+        native_level: L1
+        wiki_skeleton: classic-grouped-boxplot-outliers-bh (skin 100% overridden to
+          JTM)
+        geometry_topology: vertical_jitter_cloud_plus_boxplot of real GOBP_T_CELL_DIFFERENTIATION_INVOLVED_IN_IMMUNE_RESPONSE
+          AUCell across 8 SynMye subclusters (42,634 cells)
+        frame_grid_separator: full_box (crisp black border lwd=0.7)
+        stroke_and_outliers: 'geom_stroke: semi-transparent pastel jitter cloud +
+          crisp black boxplot lwd=0.55 + dashed mean connector; outliers: hidden_NA'
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#A4D99E'
+        - '#59AD6B'
+        - '#C5C2DC'
+        - '#8F8AC2'
+        - '#F1C47E'
+        - '#F0A58C'
+        - '#B4D8E7'
+        typography_callouts: Times New Roman bold 45deg x-labels, top italic P
+        typography_optical_scale: axes=9.5pt bold, x-labels=8.2pt bold, P=9.5pt bold
+        spatial_proportion_anchors: full box occupies 76% height cleanly
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      G:
+        script: src/panels/fig03/fig03_G.R
+        x_in: 0.15
+        y_in: 7.4
+        width_in: 9.2
+        height_in: 3.65
+        native_pkg: ggplot2+patchwork
+        native_fn: top multi-line TF profile + bottom aligned Spearman correlation
+          tile strip
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: two_tier_aligned_panel (top 8-cluster TF activity incl.
+          MYC/KLF16/ZNF513 + bottom signed Spearman rho vs GOBP_ACUTE_INFLAMM & GOBP_T_CELL_DIFF)
+        frame_grid_separator: full_box on top line plot, thin white vertical grid
+          on bottom correlation tiles
+        stroke_and_outliers: 'geom_stroke: colored lines lwd=0.75 + small dots size=1.4;
+          outliers: N/A'
+        legend_alignment: right_stacked (cluster dot-line legend top + horizontal
+          Correlation coefficient blue colorbar middle)
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#A4D99E'
+        - '#59AD6B'
+        - '#C5C2DC'
+        - '#8F8AC2'
+        - '#F1C47E'
+        - '#F0A58C'
+        - '#B4D8E7'
+        - '#EEF4FA'
+        - '#8EB8DC'
+        - '#3A74B0'
+        typography_callouts: Times New Roman bold 90deg rotated TF gene names on bottom
+          x-axis, true minus −
+        typography_optical_scale: x-TF=8.2pt bold, y-axis=9.5pt bold, legend=8.5pt
+          bold
+        spatial_proportion_anchors: top line 64% height, bottom 2-row heatmap 24%
+          height, right legend column 22% width
+        multi_tile_frame_parity: exact_x_alignment_between_top_and_bottom
+        legend_4d_parity: scale=right column 22% width; slenderness=slim horizontal
+          blue bar 3.0mm x 26mm; anchor=right_middle; orientation=vertical_clusters_above_horizontal_bar
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+      H:
+        script: src/panels/fig03/fig03_H.R
+        x_in: 9.45
+        y_in: 7.4
+        width_in: 4.4
+        height_in: 3.65
+        native_pkg: igraph+ggraph
+        native_fn: igraph::graph_from_data_frame + ggraph::ggraph + geom_edge_arc
+          + geom_node_point
+        native_level: L1
+        wiki_skeleton: 'fresh_1to1 (gap_new_template: hierarchical TF-pathway-target
+          regulatory network)'
+        geometry_topology: programmatic_direct_6_edge_MYC_KLF16_network (MYC->ENTPD7/BCL3/RARA,
+          KLF16->BCL3/RARA/RELB; zero shared hub)
+        frame_grid_separator: blank_canvas
+        stroke_and_outliers: 'geom_stroke: borderless soft large nodes size=11 + curved
+          tan arrows #C8AE82 lwd=1.1; outliers: N/A'
+        legend_alignment: direct_node_labels
+        palette_eyedropper:
+        - '#B9DFBA'
+        - '#E3A8B2'
+        - '#9CC2EA'
+        - '#C8AE82'
+        typography_callouts: Times New Roman bold labels beside/below nodes
+        typography_optical_scale: 'labels=10pt bold #111111'
+        spatial_proportion_anchors: centered triangular hierarchy fills 82% canvas
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original (no uninvited gradients or shadows)'
+  fig04:
+    canvas_width_in: 9.6
+    canvas_height_in: 12.2
+    optical_scale_factor: 1.333
+    excluded_panels: []
+    panels:
+      A:
+        script: src/panels/fig04/fig04_A.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 9.3
+        height_in: 6.75
+        native_pkg: ggplot2+png+patchwork+cowplot
+        native_fn: 'vertical 2-slide uniform PsA cards: Cell2location + aspectfit
+          H&E + CNBP_CD68 + honest ssGSEA gap bar'
+        native_level: L2
+        wiki_skeleton: visium-he-aspectfit-spatial-panel + visium-multichannel-coexpr-slimbar-grid
+          (skin 100% overridden to JTM green PsA vertical cards)
+        geometry_topology: 'two_vertically_stacked_PsA_cards (GSM7146857 atop GSM7146858):
+          Cell2location + aspectfit H&E + CNBP_CD68 + real bottom ssgsea_T_CELL_DIFF
+          & ssgsea_MHC_CLASS_II_REACTOME split half-violin rainclouds'
+        frame_grid_separator: 'crisp green card border #2E7D41 lwd=1.15, thin black
+          frames on H&E & CNBP_CD68'
+        stroke_and_outliers: 'geom_stroke: borderless tissue spots; outliers: N/A'
+        legend_alignment: top_left_celltype_swatches + left_slim_vertical_min_max_colorbar_on_CNBP_CD68
+          (label.position=left)
+        palette_eyedropper:
+        - '#358646'
+        - '#F2CA65'
+        - '#83B4DC'
+        - '#B5D6B2'
+        - '#F9F4D6'
+        - '#70B97C'
+        - '#3B4D6B'
+        typography_callouts: Times New Roman bold white header text, bold H&E image
+          / CNBP_CD68 titles
+        typography_optical_scale: header=11pt bold white, subtitle=9.2pt bold, legend=8.2pt
+          bold
+        spatial_proportion_anchors: 2 equal-height stacked cards (50%/50%) eliminating
+          optical white voids
+        multi_tile_frame_parity: uniform_rect_cards + coord_fixed(1) zero-distortion
+          H&E & spatial maps (<=1% variance)
+        legend_4d_parity: scale=compact; slenderness=slim 2.4mm x 15mm vertical min-max
+          bar; anchor=left_of_CNBP_CD68_map; orientation=vertical
+        surface_and_background_layers: 'pure white canvas inside crisp green #2E7D41
+          bordered vertical cards with solid green #358646 headers, full-resolution
+          H&E histology raster, and bottom dual spatial ssGSEA rainclouds'
+      B:
+        script: src/panels/fig04/fig04_B.R
+        x_in: 0.15
+        y_in: 6.95
+        width_in: 9.3
+        height_in: 3.0
+        native_pkg: ggtern
+        native_fn: ggtern::ggtern + geom_point + theme_showarrows (L1 native!)
+        native_level: L1
+        wiki_skeleton: 'fresh_1to1 (gap_new_template: L1 native ggtern spot-aligned
+          SpottedPy ternary plot)'
+        geometry_topology: side_by_side_native_ggtern_triangles (GSM7146857 & GSM7146858)
+          on real spot-aligned pathway_to_celltype SpottedPy distances across exact
+          original axes (CNBP+ Mac hot, Myeloid hot, CNBP+ Mac cold) colored by exact
+          3 spatial ssGSEA hotspot classes + L2 3-corner continuous gradient background
+        frame_grid_separator: native ggtern equilateral grid with 20-interval ticks
+          and separated directional side arrows
+        stroke_and_outliers: 'geom_stroke: shape=21 crisp dark outline #333333 stroke=0.35
+          on pastel circles; outliers: N/A'
+        legend_alignment: bottom_center_horizontal_borderless
+        palette_eyedropper:
+        - '#F2CA65'
+        - '#80C7B5'
+        typography_callouts: Times New Roman bold slide titles, non-overlapping diagonal
+          arrow labels & ticks
+        typography_optical_scale: slide=10pt bold, axis=8.8pt bold, ticks=8pt bold,
+          legend=9pt bold
+        spatial_proportion_anchors: 2 identical equilateral triangles side-by-side
+          + 1-row bottom legend
+        multi_tile_frame_parity: uniform_equilateral_triangles (<=1% variance)
+        legend_4d_parity: scale=bottom 1-row; slenderness=dots; anchor=bottom_center;
+          orientation=horizontal
+        surface_and_background_layers: 'L2 continuous 784-triangle subdivided barycentric
+          3-corner gradient surface (N=28) inside native ggtern simplex blending 400-DPI
+          eyedropper corner stops (top #E8A885 warm peach, bottom-left & bottom-right
+          #BCD9A6 soft sage green, bottom wash #EAF5DA) smoothly into crisp #FFFFFC
+          center, with ggtern::theme_gridsontop() gridlines & border rendered above
+          the surface'
+      C:
+        script: src/panels/fig04/fig04_C.R
+        x_in: 0.15
+        y_in: 10.05
+        width_in: 9.3
+        height_in: 2.05
+        native_pkg: gghalves
+        native_fn: gghalves::geom_half_violin + median/IQR pointrange
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (skin 100% overridden to JTM horizontal
+          gold/mint split violins)
+        geometry_topology: side_by_side_horizontal_split_half_violins on exact 3 original
+          spatial ssGSEA endpoints (MHC class II, Acute inflammation, T cell differentiation)
+          for GSM7146857 & GSM7146858
+        frame_grid_separator: full_box around each slide panel with crisp black border
+          lwd=0.65
+        stroke_and_outliers: 'geom_stroke: borderless pastel half-violins + solid
+          black median dot size=2.3 & thin IQR bar lwd=0.55; outliers: N/A'
+        legend_alignment: bottom_left_under_yaxis_borderless (CNBP+ macrophage hotspots
+          gold, coldspots mint)
+        palette_eyedropper:
+        - '#F2CA65'
+        - '#80C7B5'
+        typography_callouts: Times New Roman bold slide titles, wrapped y-axis hotspot
+          names, italic Wilcoxon P
+        typography_optical_scale: titles=9.8pt bold, y-labels=8.6pt bold, x-axis=9pt
+          bold, P=8.4pt bold
+        spatial_proportion_anchors: left legend + y-labels 28% width, 2 equal-width
+          slide boxes 36% each
+        multi_tile_frame_parity: uniform_rect_boxes (<=1% variance)
+        legend_4d_parity: scale=compact bottom-left under y-labels; slenderness=square
+          swatches; anchor=bottom_left_under_yaxis; orientation=vertical
+        surface_and_background_layers: pure white full-box panels with translucent
+          gold (#F2CA65) & mint (#80C7B5) horizontal split half-violins
+  fig05:
+    canvas_width_in: 12.8
+    canvas_height_in: 15.2
+    optical_scale_factor: 1.778
+    excluded_panels: []
+    panels:
+      A:
+        script: src/panels/fig05/fig05_A.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 3.8
+        height_in: 3.55
+        native_pkg: tidydr+ggrastr
+        native_fn: ggrastr::geom_point_rast + tidydr::theme_dr
+        native_level: L1
+        wiki_skeleton: scrna-feature-umap-grid (JTM skin)
+        geometry_topology: Synovium myeloid UMAP colored by REACTOME_PYRUVATE_METABOLISM
+          AUCell (42,634 cells)
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized points dpi=300
+        legend_alignment: top_right_vertical_slim_colorbar
+        palette_eyedropper:
+        - '#78B987'
+        - '#F1E9AA'
+        - '#B32026'
+        typography_callouts: Times New Roman bold title Pyruvate metabolism, UMAP1/UMAP2
+        typography_optical_scale: title=10pt, legend=8.5pt, axes=9pt
+        spatial_proportion_anchors: coord_fixed(1) manifold 78% width
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: slim 2.8mmx18mm vertical bar top-right
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      B:
+        script: src/panels/fig05/fig05_B.R
+        x_in: 4.05
+        y_in: 0.1
+        width_in: 4.45
+        height_in: 3.55
+        native_pkg: gghalves
+        native_fn: gghalves::geom_half_violin + geom_boxplot
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (JTM skin)
+        geometry_topology: Raincloud half-violin + narrow boxplot of GOBP_LACTATE
+          across 8 SynMye subclusters + dashed CNBP+ median + KW P
+        frame_grid_separator: open_classic
+        stroke_and_outliers: thin dark outlines lwd=0.45, outliers=NA
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#A4D99E'
+        - '#59AD6B'
+        - '#C5C2DC'
+        - '#8F8AC2'
+        - '#F1C47E'
+        - '#F0A58C'
+        - '#B4D8E7'
+        typography_callouts: Times New Roman bold 45deg x-labels true superscript
+          +, italic P
+        typography_optical_scale: axes=9.5pt, ticks=8pt, P=9pt
+        spatial_proportion_anchors: 8 subclusters balanced width
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      C:
+        script: src/panels/fig05/fig05_C.R
+        x_in: 8.6
+        y_in: 0.1
+        width_in: 4.05
+        height_in: 3.55
+        native_pkg: igraph+ggraph
+        native_fn: ggraph::ggraph + geom_edge_arc (direct edges, zero shared hub)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: Programmatic MYC + ZNF513 direct-edge regulatory network
+          on glycolytic/pyruvate/lactate enzymes (dorothea_hs A-E mor>0)
+        frame_grid_separator: blank_canvas
+        stroke_and_outliers: black-stroked pastel nodes + curved colored arrows
+        legend_alignment: bottom_horizontal_edge_legend
+        palette_eyedropper:
+        - '#B9DFBA'
+        - '#C7B8DA'
+        - '#58975E'
+        - '#7B6EA8'
+        typography_callouts: Times New Roman bold gene/TF labels
+        typography_optical_scale: labels=9.5pt bold
+        spatial_proportion_anchors: centered hierarchy filling 85%
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: compact bottom 1-row legend
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      D:
+        script: src/panels/fig05/fig05_D.R
+        x_in: 0.15
+        y_in: 3.75
+        width_in: 8.25
+        height_in: 4.65
+        native_pkg: ggplot2+patchwork
+        native_fn: 2x3 scatter + lm trend + top/right marginal densities
+        native_level: L2
+        wiki_skeleton: fresh_1to1
+        geometry_topology: 2x3 grid of ZNF513 & MYC VIPER NES vs Glycolysis/Pyruvate/Lactate
+          AUCell with exact signed Spearman R & P and top/right subcluster marginal
+          densities
+        frame_grid_separator: full_box_2x3_grid
+        stroke_and_outliers: semitransparent rasterized cells + charcoal lm line lwd=0.7
+        legend_alignment: top_right_vertical_cluster_dots
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#A4D99E'
+        - '#59AD6B'
+        - '#C5C2DC'
+        - '#8F8AC2'
+        - '#F1C47E'
+        - '#F0A58C'
+        - '#B4D8E7'
+        typography_callouts: Times New Roman bold italic R & P top-left, true minus
+        typography_optical_scale: axes=9pt, R/P=7.8pt, legend=7.6pt
+        spatial_proportion_anchors: 2x3 equal boxes + 18% top/right marginal strips
+        multi_tile_frame_parity: uniform_2x3_grid (<=1% variance)
+        legend_4d_parity: compact top-right vertical dot list
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      E:
+        script: src/panels/fig05/fig05_E.R
+        x_in: 8.5
+        y_in: 3.75
+        width_in: 4.15
+        height_in: 4.65
+        native_pkg: monocle3+ggridges
+        native_fn: native Monocle3 pseudotime + GAM/loess ENO1 trend + ggridges::geom_density_ridges
+        native_level: L2
+        wiki_skeleton: monocle2-ddrtree-pseudotime-ridges (JTM skin)
+        geometry_topology: Top smoothed ENO1 trajectory along native Monocle3 pseudotime
+          + bottom aligned 8-subcluster pseudotime density ridges (42,634 cells)
+        frame_grid_separator: open_classic aligned x-axis
+        stroke_and_outliers: colored cluster curves + charcoal ridge outlines lwd=0.45
+        legend_alignment: no_legend (shared with 5D)
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#A4D99E'
+        - '#59AD6B'
+        - '#C5C2DC'
+        - '#8F8AC2'
+        - '#F1C47E'
+        - '#F0A58C'
+        - '#B4D8E7'
+        typography_callouts: Times New Roman bold title ENO1, Pseudotime x-axis, true
+          superscript +
+        typography_optical_scale: title=9.8pt, y-labels=8.2pt, x-axis=9pt
+        spatial_proportion_anchors: top curve 30% height, bottom ridges 70% height
+        multi_tile_frame_parity: aligned_vertical_pair
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      F:
+        script: src/panels/fig05/fig05_F.R
+        x_in: 0.15
+        y_in: 8.5
+        width_in: 12.5
+        height_in: 6.55
+        native_pkg: ggplot2+gghalves+patchwork+cowplot
+        native_fn: '2 side-by-side green PsA Visium cards: Cell2loc + MYC/ENO1 box
+          + Glycolysis/Pyruvate spatial + dual rainclouds'
+        native_level: L2
+        wiki_skeleton: visium-multichannel-coexpr-slimbar-grid (JTM skin)
+        geometry_topology: Two side-by-side green-bordered PsA Visium cards (GSM7146857
+          | GSM7146858) with Cell2location, MYC/ENO1 boxplots, Glucose(red)/Pyruvate(blue)
+          spatial maps, and bottom split rainclouds (SDY2213 excluded per Gate 1)
+        frame_grid_separator: 'crisp green card border #2E7D41 + black sub-frames'
+        stroke_and_outliers: borderless spatial dots + black boxplots + translucent
+          half-violins
+        legend_alignment: top_left_celltype + right_slim_colorbars
+        palette_eyedropper:
+        - '#358646'
+        - '#F2CA65'
+        - '#83B4DC'
+        - '#B5D6B2'
+        - '#F7E9E6'
+        - '#9C201F'
+        - '#EAF1F8'
+        - '#1F4E79'
+        typography_callouts: Times New Roman bold white card headers, italic Wilcoxon
+          P
+        typography_optical_scale: headers=10.5pt, subtitles=8.6pt, P=7.8pt
+        spatial_proportion_anchors: 2 equal-width cards (50%/50%)
+        multi_tile_frame_parity: uniform_rect_cards + coord_fixed(1)
+        legend_4d_parity: slim vertical red/blue colorbars right of maps
+        surface_and_background_layers: 'pure white cards inside crisp green #2E7D41
+          borders with solid green #358646 headers matching JTM Fig 5F'
+  fig06:
+    canvas_width_in: 13.6
+    canvas_height_in: 10.85
+    optical_scale_factor: 1.889
+    excluded_panels:
+    - id: 6D
+      status: external_unavailable_verified
+      reason: GSE277596 public metadata omits treatment-response labels (omitted cleanly
+        from compact canvas per 2026-12-03 Gap Two-Tier Rule)
+    - id: 6G
+      status: excluded_fastq_only
+      reason: E-MTAB-11611 RAW FASTQ-only cohort excluded per Gate 1 Option B
+    - id: 6H
+      status: excluded_fastq_only
+      reason: E-MTAB-6141 RAW FASTQ-only cohort excluded per Gate 1 Option B
+    - id: 6I
+      status: excluded_partial_replication_approved
+      reason: E-MTAB-8322 frozen excluded per Owner e1286
+    - id: 6J
+      status: excluded_partial_replication_approved
+      reason: E-MTAB-8322 frozen excluded per Owner e1286
+    - id: 6K
+      status: excluded_partial_replication_approved
+      reason: E-MTAB-8322 frozen excluded per Owner e1286
+    banners:
+    - label: GSE243917
+      fill: '#F2D3E2'
+      x_in: 0.15
+      y_in: 2.76
+      w_in: 13.3
+      h_in: 0.26
+    - label: GSE134420
+      fill: '#C5E0B4'
+      x_in: 0.15
+      y_in: 6.84
+      w_in: 13.3
+      h_in: 0.26
+    panels:
+      A:
+        script: src/panels/fig06/fig06_A.R
+        x_in: 0.05
+        y_in: 0.08
+        width_in: 1.76
+        height_in: 2.55
+        native_pkg: ggplot2
+        native_fn: geom_boxplot + geom_jitter + Wilcoxon brackets
+        native_level: L1
+        wiki_skeleton: classic-grouped-boxplot-outliers-bh (JTM skin)
+        geometry_topology: GSE89408 (n=202) CNBP+ mac bulk ssGSEA across Healthy/OA/RA
+          with exact brackets
+        frame_grid_separator: open_classic
+        stroke_and_outliers: colored jitter + crisp box lwd=0.5, outliers=NA
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#7F8C9B'
+        - '#7B9BC4'
+        - '#4B8E5B'
+        typography_callouts: Times New Roman bold title GSE89408, italic P
+        typography_optical_scale: title=9.2pt, axes=8.6pt, P=7.6pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: jitter dot=1.05pt, box lwd=0.52, aspect=0.69 vs
+          orig 0.74 (-6.7%)
+      B:
+        script: src/panels/fig06/fig06_B.R
+        x_in: 1.86
+        y_in: 0.08
+        width_in: 1.76
+        height_in: 2.55
+        native_pkg: ggplot2
+        native_fn: geom_boxplot + geom_jitter + Wilcoxon brackets
+        native_level: L1
+        wiki_skeleton: classic-grouped-boxplot-outliers-bh (JTM skin)
+        geometry_topology: GSE55235 (n=30) CNBP+ mac bulk ssGSEA across Healthy/OA/RA
+          with exact brackets
+        frame_grid_separator: open_classic
+        stroke_and_outliers: colored jitter + crisp box lwd=0.5, outliers=NA
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#7F8C9B'
+        - '#7B9BC4'
+        - '#4B8E5B'
+        typography_callouts: Times New Roman bold title GSE55235, italic P
+        typography_optical_scale: title=9.2pt, axes=8.6pt, P=7.6pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: jitter dot=1.45pt, box lwd=0.52, aspect=0.69 vs
+          orig 0.78 (-11.5%)
+      C:
+        script: src/panels/fig06/fig06_C.R
+        x_in: 3.68
+        y_in: 0.08
+        width_in: 6.2
+        height_in: 2.55
+        native_pkg: ggplot2+patchwork
+        native_fn: jtm_primitives.R::plot_jtm_corr_scatter (4-facet Spearman + lm
+          CI)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: GSE225731 (n=74) CNBP+ mac bulk ssGSEA vs TJC28, SJC28,
+          VASM, DAS28CRP with exact Spearman R/P/FDR
+        frame_grid_separator: open_classic 4-col row
+        stroke_and_outliers: sky-blue dark-stroked circles + grey CI ribbon
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#FBE3CE'
+        - '#7BBCE0'
+        - '#2D688E'
+        typography_callouts: Times New Roman bold banner GSE225731, italic R/P/FDR
+        typography_optical_scale: title=9.5pt, R/P=7.4pt, axes=8.5pt
+        spatial_proportion_anchors: 4 equal panels
+        multi_tile_frame_parity: uniform_4col_row
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white scatter panels under soft peach
+          #FBE3CE top cohort banner matching JTM Fig 6C'
+        primitive_geometry_scale: jtm_primitives.R::plot_jtm_corr_scatter JTM_CORR_PT_SIZE=3.20
+          stroke=0.50 (~7.0pt PDF dot diameter matching 400-DPI Fig6C within <=15%),
+          lm lwd=0.80, aspect=2.43 vs orig 2.83 (-14.1%)
+      E:
+        script: src/panels/fig06/fig06_E.R
+        x_in: 9.95
+        y_in: 0.08
+        width_in: 1.78
+        height_in: 2.55
+        native_pkg: gghalves
+        native_fn: gghalves::geom_half_violin + geom_boxplot
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (JTM skin)
+        geometry_topology: GSE46750 (n=24) Normal/reactive vs Inflammatory CNBP+ mac
+          split half-violin + boxplot
+        frame_grid_separator: open_classic
+        stroke_and_outliers: translucent lilac/plum halves + crisp inner box
+        legend_alignment: bottom_horizontal
+        palette_eyedropper:
+        - '#D8C2DC'
+        - '#A56CA8'
+        typography_callouts: Times New Roman bold title GSE46750, italic P
+        typography_optical_scale: title=9.2pt, P=8.2pt, leg=7.6pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: bottom 1-row
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: gghalves half-violin width=0.72 + inner box width=0.14
+          lwd=0.42, aspect=0.70 vs orig 0.85 (-17.9%)
+      F:
+        script: src/panels/fig06/fig06_F.R
+        x_in: 11.78
+        y_in: 0.08
+        width_in: 1.78
+        height_in: 2.55
+        native_pkg: gghalves
+        native_fn: gghalves::geom_half_violin + geom_boxplot
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (JTM skin)
+        geometry_topology: GSE82107 (n=17) Healthy vs OA CNBP+ mac split half-violin
+          + boxplot
+        frame_grid_separator: open_classic
+        stroke_and_outliers: translucent pale-blue/navy halves + crisp inner box
+        legend_alignment: bottom_horizontal
+        palette_eyedropper:
+        - '#C9D5E6'
+        - '#4D6F9B'
+        typography_callouts: Times New Roman bold title GSE82107, italic P
+        typography_optical_scale: title=9.2pt, P=8.2pt, leg=7.6pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: bottom 1-row
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: gghalves half-violin width=0.72 + inner box width=0.14
+          lwd=0.42, aspect=0.70 vs orig 0.82 (-14.9%)
+      L:
+        script: src/panels/fig06/fig06_L.R
+        x_in: 0.15
+        y_in: 3.08
+        width_in: 3.75
+        height_in: 3.65
+        native_pkg: tidydr+ggrastr
+        native_fn: ggrastr::geom_point_rast + tidydr::theme_dr
+        native_level: L1
+        wiki_skeleton: scrna-celltype-umap (JTM skin)
+        geometry_topology: GSE243917 myeloid UMAP (7,324 cells, 15 AMP-RA subtypes
+          M-0..M-14)
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: right_compact_dots
+        palette_eyedropper:
+        - '#D9A7AF'
+        - '#B9D6EE'
+        - '#F6C8DF'
+        - '#8DE08D'
+        - '#5A9A5E'
+        - '#F8BF87'
+        - '#E07B20'
+        - '#9DC5E8'
+        - '#C7B8DA'
+        - '#E6B8A8'
+        - '#A8D5A8'
+        - '#E68398'
+        - '#B3DBE8'
+        - '#C8C8C8'
+        - '#8F8AC2'
+        typography_callouts: Times New Roman bold cluster indices + compact right
+          legend
+        typography_optical_scale: axes=9pt, legend=7.4pt
+        spatial_proportion_anchors: manifold 64% width
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: right compact vertical dots
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: ggrastr UMAP coord_fixed(ratio=1) dot=0.22, aspect=1.03
+      M:
+        script: src/panels/fig06/fig06_M.R
+        x_in: 3.98
+        y_in: 3.08
+        width_in: 2.7
+        height_in: 3.65
+        native_pkg: ggplot2
+        native_fn: top donut + subtype proportion distribution across 11 RA donors
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: GSE243917 myeloid subtype proportions across 11 RA donors
+          (BRI-1281..1611) + top composition donut
+        frame_grid_separator: full_box
+        stroke_and_outliers: solid pastel dots + crisp bars
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#D9A7AF'
+        - '#B9D6EE'
+        - '#F6C8DF'
+        - '#8DE08D'
+        - '#5A9A5E'
+        - '#F8BF87'
+        - '#E07B20'
+        typography_callouts: Times New Roman bold subtype labels & Proportion axis
+        typography_optical_scale: axes=8.8pt, ticks=7.6pt
+        spatial_proportion_anchors: top donut 20%, body 80%
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: top composition donut (~82% fill) + donor boxplot
+          lwd=0.45, aspect=0.74
+      N:
+        script: src/panels/fig06/fig06_N.R
+        x_in: 6.76
+        y_in: 3.08
+        width_in: 3.35
+        height_in: 3.65
+        native_pkg: ggridges
+        native_fn: ggridges::geom_density_ridges
+        native_level: L1
+        wiki_skeleton: monocle2-ddrtree-pseudotime-ridges (JTM skin)
+        geometry_topology: GSE243917 MYC+ANXA1+CD86+LYZ myeloid activation module
+          density ridges across top 7 myeloid subtypes + KW P
+        frame_grid_separator: open_classic
+        stroke_and_outliers: crisp white quantile lines on pastel ridges
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#D9A7AF'
+        - '#B9D6EE'
+        - '#F6C8DF'
+        - '#8DE08D'
+        - '#5A9A5E'
+        - '#F8BF87'
+        - '#E07B20'
+        typography_callouts: Times New Roman bold title & italic P
+        typography_optical_scale: title=9.2pt, y=7.6pt, P=8.4pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: ggridges scale=1.35 lwd=0.40, aspect=0.92
+      O:
+        script: src/panels/fig06/fig06_O.R
+        x_in: 10.19
+        y_in: 3.08
+        width_in: 3.26
+        height_in: 3.65
+        native_pkg: ggridges
+        native_fn: ggridges::geom_density_ridges_gradient (spectral density fill)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: GSE243917 CD163+S100A8/9 inflammatory density-gradient
+          ridges across top 7 subtypes + KW P
+        frame_grid_separator: open_classic
+        stroke_and_outliers: thin dark outlines with spectral gradient fill
+        legend_alignment: top_right_horizontal_colorbar
+        palette_eyedropper:
+        - '#2B5B84'
+        - '#67B7A6'
+        - '#F2EA77'
+        - '#D93B2B'
+        typography_callouts: Times New Roman bold title, italic P
+        typography_optical_scale: title=9pt, P=8.2pt, leg=7.5pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: slim top-right bar
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: ggridges gradient scale=1.35 lwd=0.40, aspect=0.89
+      P:
+        script: src/panels/fig06/fig06_P.R
+        x_in: 0.15
+        y_in: 7.16
+        width_in: 4.4
+        height_in: 3.55
+        native_pkg: tidydr+ggrastr
+        native_fn: ggrastr::geom_point_rast + tidydr::theme_dr
+        native_level: L1
+        wiki_skeleton: scrna-celltype-umap (JTM skin)
+        geometry_topology: GSE134420 mouse SIA myeloid UMAP (15,483 cells, 10 subclusters
+          0..9)
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: right_vertical_dots
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#C5E0A5'
+        - '#6BB892'
+        - '#46995C'
+        - '#2C7A42'
+        - '#B8B8D8'
+        - '#8A78B8'
+        - '#F4D484'
+        - '#EB9A3E'
+        - '#D65A28'
+        typography_callouts: Times New Roman bold centroid indices + right legend
+        typography_optical_scale: axes=9pt, legend=8.2pt
+        spatial_proportion_anchors: manifold 76% width
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: right vertical dots
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: ggrastr mouse SIA UMAP coord_fixed(ratio=1) dot=0.25,
+          aspect=1.24
+      Q:
+        script: src/panels/fig06/fig06_Q.R
+        x_in: 4.65
+        y_in: 7.16
+        width_in: 4.25
+        height_in: 3.55
+        native_pkg: ggplot2
+        native_fn: alluvial proportion flow across SIA_0, SIA_1, SIA_2, SIA_5
+        native_level: L1
+        wiki_skeleton: cell-prop-flow-bar (JTM skin)
+        geometry_topology: GSE134420 subcluster proportions & alluvial flow across
+          SIA_0, SIA_1, SIA_2, SIA_5 timepoints
+        frame_grid_separator: open_classic
+        stroke_and_outliers: white bar borders + translucent flow polygons
+        legend_alignment: right_vertical_swatches
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#C5E0A5'
+        - '#6BB892'
+        - '#46995C'
+        - '#2C7A42'
+        - '#B8B8D8'
+        - '#8A78B8'
+        - '#F4D484'
+        - '#EB9A3E'
+        - '#D65A28'
+        typography_callouts: Times New Roman bold top timepoint labels & y-axis
+        typography_optical_scale: axes=9pt, ticks=8.2pt, leg=8pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: right compact swatches
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: alluvial flow bars width=0.56 alpha=0.85, aspect=1.20
+      R:
+        script: src/panels/fig06/fig06_R.R
+        x_in: 9.0
+        y_in: 7.16
+        width_in: 4.45
+        height_in: 3.55
+        native_pkg: gghalves+patchwork
+        native_fn: top Cnbp+ module half-violin + bottom Myc/Eno1/Pkm/Ldha/Ldhb metabolic
+          module jitter+box
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (JTM skin)
+        geometry_topology: GSE134420 (15,483 cells) top Cnbp+ module & bottom glycolytic
+          module (Myc/Eno1/Pkm/Ldha/Ldhb) across clusters 0..9 + KW P
+        frame_grid_separator: open_classic + full_box
+        stroke_and_outliers: translucent half-violins + crisp inner boxplots, outliers=NA
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#C5E0A5'
+        - '#6BB892'
+        - '#46995C'
+        - '#2C7A42'
+        - '#B8B8D8'
+        - '#8A78B8'
+        - '#F4D484'
+        - '#EB9A3E'
+        - '#D65A28'
+        typography_callouts: Times New Roman bold y-labels & italic KW P
+        typography_optical_scale: axes=8.5pt, P=8.2pt, x=8pt
+        spatial_proportion_anchors: 50%/50% stacked
+        multi_tile_frame_parity: aligned_vertical_pair
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: stacked gghalves half-violin + jitter boxplot lwd=0.42,
+          aspect=1.25
+  fig07:
+    canvas_width_in: 14.0
+    canvas_height_in: 14.4
+    optical_scale_factor: 1.944
+    excluded_panels: []
+    panels:
+      A:
+        script: src/panels/fig07/fig07_A.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 3.8
+        height_in: 2.9
+        native_pkg: tidydr+ggrastr
+        native_fn: ggrastr::geom_point_rast + tidydr::theme_dr
+        native_level: L1
+        wiki_skeleton: scrna-celltype-umap (JTM skin)
+        geometry_topology: Synovium T/NK UMAP (49,259 cells, 7 subclusters SynTNK_0..6
+          incl. RGS10+ T & CD56+CD16- NK)
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: right_vertical_dots
+        palette_eyedropper:
+        - '#D7BFD9'
+        - '#D2D7A4'
+        - '#E28794'
+        - '#82AD6D'
+        - '#94BFE1'
+        - '#9C8F4B'
+        - '#E8B685'
+        typography_callouts: Times New Roman bold centroid numbers + true superscript
+          +
+        typography_optical_scale: axes=9pt, legend=8pt
+        spatial_proportion_anchors: manifold 62% width
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: right vertical dots
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: ggrastr UMAP coord_fixed(ratio=1) dot=0.22
+      B:
+        script: src/panels/fig07/fig07_B.R
+        x_in: 4.05
+        y_in: 0.1
+        width_in: 3.45
+        height_in: 2.9
+        native_pkg: ggplot2
+        native_fn: alluvial proportion flow across AS, OA, PsA, RA
+        native_level: L1
+        wiki_skeleton: cell-prop-flow-bar (JTM skin)
+        geometry_topology: Synovium T/NK subcluster proportion alluvial flow across
+          frozen diseases (AS, OA, PsA, RA; IA absent per e1286)
+        frame_grid_separator: open_classic
+        stroke_and_outliers: white bar dividers + translucent ribbons
+        legend_alignment: right_vertical_swatches
+        palette_eyedropper:
+        - '#D7BFD9'
+        - '#D2D7A4'
+        - '#E28794'
+        - '#82AD6D'
+        - '#94BFE1'
+        - '#9C8F4B'
+        - '#E8B685'
+        typography_callouts: Times New Roman bold 45deg x-labels & right Proportion
+          axis
+        typography_optical_scale: axes=9pt, ticks=8pt, leg=7.6pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: right swatches
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: alluvial flow bars width=0.56 alpha=0.85
+      C:
+        script: src/panels/fig07/fig07_C.R
+        x_in: 7.6
+        y_in: 0.1
+        width_in: 6.25
+        height_in: 2.9
+        native_pkg: ggplot2+MASS+patchwork
+        native_fn: top 4 disease UMAPs + bottom 4 uniform-square black magma KDE density
+          UMAPs
+        native_level: L2
+        wiki_skeleton: fresh_1to1
+        geometry_topology: '2x4 grid across AS, OA, PsA, RA: top colored T/NK UMAPs,
+          bottom black-canvas magma 2D KDE density UMAPs with dashed contours'
+        frame_grid_separator: black_filled_square_tiles
+        stroke_and_outliers: colored dashed contours lwd=0.45
+        legend_alignment: left_vertical_magma_bar
+        palette_eyedropper:
+        - '#000004'
+        - '#3B0F70'
+        - '#8C2981'
+        - '#DE4968'
+        - '#FE9F6D'
+        - '#FCFDBF'
+        typography_callouts: Times New Roman bold disease headers
+        typography_optical_scale: headers=9pt, leg=8pt
+        spatial_proportion_anchors: 4 equal columns
+        multi_tile_frame_parity: uniform_square (<=1% variance)
+        legend_4d_parity: slim vertical magma bar left of bottom row
+        surface_and_background_layers: 'top row pure white UMAPs + bottom row pure
+          black #000000 square KDE tiles with crisp white gaps'
+        primitive_geometry_scale: 2x4 uniform-square UMAP+magma KDE tiles (<=1% frame
+          variance)
+      D:
+        script: src/panels/fig07/fig07_D.R
+        x_in: 0.15
+        y_in: 3.1
+        width_in: 3.25
+        height_in: 3.25
+        native_pkg: ggplot2+ggrepel
+        native_fn: CellChat v2 incoming vs outgoing interaction strength scatter (ALL
+          25 sig pathways; CD86=0)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: Honest CellChat v2 incoming vs outgoing signaling strength
+          across all 15 synovial clusters (2,438 edges; explicitly notes CD86=0 sig
+          edges)
+        frame_grid_separator: open_classic
+        stroke_and_outliers: large pastel circles size=3.4 + ggrepel labels
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#E28794'
+        - '#D7BFD9'
+        - '#82AD6D'
+        - '#94BFE1'
+        - '#F0A58C'
+        - '#8F8AC2'
+        typography_callouts: Times New Roman bold title & cluster callouts
+        typography_optical_scale: title=8.6pt, axes=8.6pt, labels=7.4pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: CellChat 25-pathway scatter dots size=3.0..6.5
+      E:
+        script: src/panels/fig07/fig07_E.R
+        x_in: 3.48
+        y_in: 3.1
+        width_in: 2.85
+        height_in: 3.25
+        native_pkg: ggplot2+patchwork
+        native_fn: top ANXA1 in SynMye + bottom CD28 in SynTNK violins (CD86 absent
+          from 8-cohort intersection)
+        native_level: L1
+        wiki_skeleton: borderless-violin-pointrange (JTM skin)
+        geometry_topology: Top ANXA1 expression in Synovium myeloid + bottom CD28
+          expression in Synovium T/NK (honestly noting CD86 absent from 11,530-gene
+          intersection)
+        frame_grid_separator: open_classic
+        stroke_and_outliers: crisp thin violin outlines
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#A4D99E'
+        - '#59AD6B'
+        - '#C5C2DC'
+        - '#8F8AC2'
+        - '#F1C47E'
+        - '#F0A58C'
+        - '#B4D8E7'
+        typography_callouts: Times New Roman bold gene titles & 45deg labels
+        typography_optical_scale: title=9pt, x=6.8pt, y=8.4pt
+        spatial_proportion_anchors: 50%/50% stacked
+        multi_tile_frame_parity: aligned_vertical_pair
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: stacked gene expression violins lwd=0.40
+      F:
+        script: src/panels/fig07/fig07_F.R
+        x_in: 6.41
+        y_in: 3.1
+        width_in: 2.15
+        height_in: 3.25
+        native_pkg: ggplot2+patchwork
+        native_fn: top RGS10 + bottom IL7R T-cell violins across SynTNK_0..6 + KW
+          P
+        native_level: L1
+        wiki_skeleton: borderless-violin-pointrange (JTM skin)
+        geometry_topology: Stacked box/violin of RGS10 & IL7R expression across Synovium
+          T/NK subclusters + KW P (IFN AUCell absent for TNK, disclosed in notes)
+        frame_grid_separator: open_classic
+        stroke_and_outliers: crisp boxplots inside violins
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#D7BFD9'
+        - '#D2D7A4'
+        - '#E28794'
+        - '#82AD6D'
+        - '#94BFE1'
+        - '#9C8F4B'
+        - '#E8B685'
+        typography_callouts: Times New Roman bold y-labels & italic KW P
+        typography_optical_scale: axes=8.4pt, P=8pt, x=7pt
+        spatial_proportion_anchors: 50%/50% stacked
+        multi_tile_frame_parity: aligned_vertical_pair
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: stacked RGS10/IL7R violin+boxplot lwd=0.40
+      G:
+        script: src/panels/fig07/fig07_G.R
+        x_in: 8.64
+        y_in: 3.1
+        width_in: 2.25
+        height_in: 3.25
+        native_pkg: ggplot2
+        native_fn: NK (SynTNK_4) Log2(Ro/e) lollipop + approved chisq.test P
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: CD56+CD16- NK (SynTNK_4) Log2(Ro/e) lollipop across RA,
+          PsA, OA, AS from roe_tables.rds$Synovium_TNK with chisq.test P
+        frame_grid_separator: open_classic + dashed y=0
+        stroke_and_outliers: colored stems + solid pastel dots
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#5D9E6C'
+        - '#B6CE82'
+        - '#6F8EC0'
+        - '#F0B9B3'
+        typography_callouts: Times New Roman bold title & italic P
+        typography_optical_scale: title=9pt, P=7.4pt, axes=8.6pt
+        spatial_proportion_anchors: headroom for P
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: lollipop log2(R o/e) dot=4.0 stem lwd=0.85
+      H:
+        script: src/panels/fig07/fig07_H.R
+        x_in: 10.97
+        y_in: 3.1
+        width_in: 2.88
+        height_in: 3.25
+        native_pkg: tidydr+ggrastr
+        native_fn: SynTNK_4 (CD56+CD16- NK, n=1,373) UMAP colored by NCAM1/KLRD1/XCL1
+          states
+        native_level: L1
+        wiki_skeleton: scrna-celltype-umap (JTM skin)
+        geometry_topology: SynTNK_4 (n=1,373) NK sub-manifold colored by NCAM1+ vs
+          KLRD1+XCL1+ states (FCGR3A absent from 8-cohort intersection)
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: solid pastel dots size=1.0
+        legend_alignment: bottom_right_dots
+        palette_eyedropper:
+        - '#E4B4B4'
+        - '#A6D19E'
+        - '#82ABD9'
+        typography_callouts: Times New Roman bold UMAP1/UMAP2 + legend
+        typography_optical_scale: axes=8.8pt, leg=7.8pt
+        spatial_proportion_anchors: coord_fixed(1) manifold
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: compact bottom-right dots
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: NK sub-UMAP coord_fixed(ratio=1) dot=0.55
+      I:
+        script: src/panels/fig07/fig07_I.R
+        x_in: 0.15
+        y_in: 6.45
+        width_in: 4.65
+        height_in: 2.55
+        native_pkg: ggplot2
+        native_fn: Ro/e multi-line profile across AS, OA, PsA, RA
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: Disease Ro/e profile across AS, OA, PsA, RA for CD56+CD16-
+          NK, RGS10+ T, and IL7R+ T from roe_tables.rds$Synovium_TNK
+        frame_grid_separator: open_classic
+        stroke_and_outliers: colored lines lwd=0.85 + distinct shapes
+        legend_alignment: top_right_legend
+        palette_eyedropper:
+        - '#94BFE1'
+        - '#E28794'
+        - '#D7BFD9'
+        typography_callouts: Times New Roman bold title R(o/e)
+        typography_optical_scale: title=9.2pt, axes=8.8pt, leg=8pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: compact top-right
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: multi-line R(o/e) lwd=0.85 dot=2.6
+      J:
+        script: src/panels/fig07/fig07_J.R
+        x_in: 4.9
+        y_in: 6.45
+        width_in: 8.95
+        height_in: 2.55
+        native_pkg: ComplexHeatmap
+        native_fn: jtm_primitives.R::plot_jtm_gene_heatmap (16 detected NK receptor
+          genes x 6 categories)
+        native_level: L2
+        wiki_skeleton: roe-centered-colorbar-heatmap (JTM skin)
+        geometry_topology: Row-scaled expression heatmap of 9 frozen Synovium T/NK
+          lineage verification markers across 7 SynTNK subclusters with top category
+          banner
+        frame_grid_separator: crisp white cell gaps
+        stroke_and_outliers: white borders lwd=0.8
+        legend_alignment: bottom_left_horizontal_colorbar
+        palette_eyedropper:
+        - '#5B84B1'
+        - '#FFFFFF'
+        - '#D98A82'
+        typography_callouts: Times New Roman bold gene/subcluster names, true minus
+        typography_optical_scale: row/col=8.2pt, banner=8.2pt
+        spatial_proportion_anchors: full width clean matrix
+        multi_tile_frame_parity: uniform_cells
+        legend_4d_parity: slim bottom-left colorbar
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: jtm_primitives.R::plot_jtm_gene_heatmap 16/21 detected
+          NK receptor genes x 3 NK_3subset rows across 6 functional categories, explicit
+          physical cell_w_mm=8.6 x cell_h_mm=8.8 (w/h=0.98 vs orig 0.88, +11%), bottom_left
+          Scale expression colorbar
+      K:
+        script: src/panels/fig07/fig07_K.R
+        x_in: 0.15
+        y_in: 9.1
+        width_in: 3.35
+        height_in: 2.55
+        native_pkg: circlize
+        native_fn: circlize 90-degree quarter-arc multi-track Ro/e comparison
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: Quarter-arc circlize track comparing CNBP+ mac, CD56+CD16-
+          NK, and RGS10+ T disease Ro/e across AS, OA, PsA, RA
+        frame_grid_separator: circular_arc_tracks
+        stroke_and_outliers: thin black arc borders + colored lines/dots
+        legend_alignment: track_edge_labels
+        palette_eyedropper:
+        - '#C8B986'
+        - '#8CC594'
+        - '#86B4D8'
+        typography_callouts: Times New Roman bold disease & track labels
+        typography_optical_scale: labels=8.2pt bold
+        spatial_proportion_anchors: 90-deg arc filling 88%
+        multi_tile_frame_parity: uniform_angular_sectors
+        legend_4d_parity: direct_track_labels
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: circlize 90-degree quarter-arc 3-track ring enlarged
+          to 78%-88% active occupancy (canvas.xlim=-1.05..0.36, canvas.ylim=-0.22..1.07)
+          + bottom-left Disease R(o/e) radial scale ruler
+      L:
+        script: src/panels/fig07/fig07_L.R
+        x_in: 3.6
+        y_in: 9.1
+        width_in: 5.15
+        height_in: 2.55
+        native_pkg: ggplot2+patchwork
+        native_fn: jtm_primitives.R::plot_jtm_corr_scatter (donor-level Spearman +
+          lm CI)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: Donor-level correlation between CNBP+ mac (SynMye_4) proportion
+          and CD56+CD16- NK (left) / RGS10+ T (right) proportions across frozen Synovium
+          donors (exact Spearman R & P)
+        frame_grid_separator: open_classic 2-col
+        stroke_and_outliers: slate-blue dots + grey CI ribbon
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#7F9BB2'
+        - '#555555'
+        typography_callouts: Times New Roman bold italic R & P top-left
+        typography_optical_scale: axes=8.6pt, R/P=8pt
+        spatial_proportion_anchors: 2 equal squares
+        multi_tile_frame_parity: uniform_2col
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: jtm_primitives.R::plot_jtm_corr_scatter JTM_CORR_PT_SIZE=3.20
+          stroke=0.50 (~7.54pt PDF dot diameter matching Fig 6C & Fig 7N within <=5%
+          cross-figure spread)
+      M:
+        script: src/panels/fig07/fig07_M.R
+        x_in: 8.85
+        y_in: 9.1
+        width_in: 5.0
+        height_in: 2.55
+        native_pkg: ggplot2
+        native_fn: GSE89408 (n=202) CD56+CD16- NK horizontal boxplot + jitter + Wilcoxon
+          brackets
+        native_level: L1
+        wiki_skeleton: classic-grouped-boxplot-outliers-bh (JTM skin)
+        geometry_topology: GSE89408 bulk ssGSEA of 25-gene CD56+CD16- NK signature
+          across Healthy/OA/RA with exact right-side Wilcoxon brackets
+        frame_grid_separator: open_classic
+        stroke_and_outliers: colored jitter + white-filled crisp boxes, outliers=NA
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#7F8C9B'
+        - '#7B9BC4'
+        - '#4B8E5B'
+        typography_callouts: Times New Roman bold title GSE89408 & italic P
+        typography_optical_scale: title=9.2pt, axes=8.8pt, P=8.2pt
+        spatial_proportion_anchors: plot 72%, brackets 28%
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: GSE89408 horizontal boxplot+jitter dot=1.25 lwd=0.48
+      N:
+        script: src/panels/fig07/fig07_N.R
+        x_in: 0.15
+        y_in: 11.75
+        width_in: 4.95
+        height_in: 2.55
+        native_pkg: ggplot2+patchwork
+        native_fn: jtm_primitives.R::plot_jtm_corr_scatter (GSE225731 frozen Spearman
+          + lm CI)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: GSE225731 bulk 25-gene CD56+CD16- NK ssGSEA vs DAS28CRP
+          (left) & SJC28 (right) with exact s12_spearman.tsv R & P
+        frame_grid_separator: open_classic 2-col
+        stroke_and_outliers: pastel blue circles + blue lm line & light-blue CI
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#7CAAD5'
+        - '#3D6FA1'
+        typography_callouts: Times New Roman bold title GSE225731 & italic R/P
+        typography_optical_scale: title=9.2pt, R/P=8pt, axes=8.6pt
+        spatial_proportion_anchors: 2 equal panels
+        multi_tile_frame_parity: uniform_2col
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: jtm_primitives.R::plot_jtm_corr_scatter JTM_CORR_PT_SIZE=3.20
+          stroke=0.50 (~7.54pt PDF dot diameter matching Fig 6C & Fig 7L within <=5%
+          cross-figure spread; 0 inline stat tests)
+      O:
+        script: src/panels/fig07/fig07_O.R
+        x_in: 5.2
+        y_in: 11.75
+        width_in: 8.65
+        height_in: 2.55
+        native_pkg: ggplot2
+        native_fn: Honest CellChat v2 L-R communication probability bubble plot (ZERO
+          fabricated ANXA1/CD86)
+        native_level: L1
+        wiki_skeleton: cellchat-single-prgn-bottomleft-bubble (JTM skin)
+        geometry_topology: Exact top significant CellChat v2 L-R pairs targeting CNBP+
+          macrophage from synovial T/NK subsets (s11_cellchat_lr_summary.tsv; ANXA1-FPR3=0
+          & CD86-CD28=0 disclosed in notes)
+        frame_grid_separator: full_box with faint horizontal/vertical guides
+        stroke_and_outliers: solid spectral-colored circles (pval < 0.01)
+        legend_alignment: right_horizontal_colorbar_and_pval_dot
+        palette_eyedropper:
+        - '#2C5AA0'
+        - '#69B8A3'
+        - '#F4D46E'
+        - '#D73027'
+        typography_callouts: Times New Roman bold 45deg L-R pairs, red highlight on
+          NK/RGS10+ T rows
+        typography_optical_scale: x=7.0pt, y=7.6pt, leg=7.6pt
+        spatial_proportion_anchors: matrix 80% width, legend 20%
+        multi_tile_frame_parity: uniform_grid
+        legend_4d_parity: compact right spectral bar
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+        primitive_geometry_scale: CellChat raw prob bubble dotplot 72 real edges across
+          26 L-R pairs
+  fig08:
+    canvas_width_in: 13.0
+    canvas_height_in: 5.55
+    optical_scale_factor: 1.417
+    excluded_panels:
+    - id: 8B
+      status: excluded_imaging
+      reason: Clinical patient mIF microscopy with patient case IDs strictly excluded
+        per Gate 1 & PII hygiene; cropped strictly out of review/.
+    panels:
+      A:
+        script: src/panels/fig08/fig08_A.R
+        x_in: 0.36
+        y_in: 0.12
+        width_in: 12.5
+        height_in: 5.3
+        native_pkg: ggplot2+patchwork+cowplot
+        native_fn: jtm_primitives.R::plot_jtm_visium_card (1x2 horizontal GSM7146857|GSM7146858
+          cards + narrow vertical ANXA1_FPR3 boxplot)
+        native_level: L2
+        wiki_skeleton: visium-multichannel-coexpr-slimbar-grid (JTM skin)
+        geometry_topology: Two vertically stacked green-bordered PsA Visium cards
+          (GSM7146857 atop GSM7146858; SDY2213 4 RA slides excluded per Gate 1) showing
+          author parent-set 3-group CNBP+ Mac & CD56+CD16- NK co-localization, continuous
+          Cell2location maps, ANXA1_FPR3 spatial co-expression, and honest non-significant
+          1000x permutation boxplots (p_std=0.073/0.937, p_torus=0.200/0.791)
+        frame_grid_separator: 'crisp green card border #2E7D41 + black sub-frames'
+        stroke_and_outliers: borderless spatial dots + black boxplots (outliers=NA)
+        legend_alignment: inside_left_coloc_legend + slim_right_colorbars
+        palette_eyedropper:
+        - '#358646'
+        - '#F4C7A8'
+        - '#93B9DF'
+        - '#B5D6B2'
+        - '#F7F1D8'
+        - '#C83737'
+        - '#52267A'
+        - '#D95F59'
+        - '#F8D86A'
+        typography_callouts: Times New Roman bold white card headers, honest non-sig
+          permutation P labels
+        typography_optical_scale: headers=10.5pt, subtitles=9pt, P=7.8pt
+        spatial_proportion_anchors: 2 equal stacked cards (50%/50%)
+        multi_tile_frame_parity: uniform_rect_cards + coord_fixed(1)
+        legend_4d_parity: slim vertical colorbars right of each spatial map
+        surface_and_background_layers: 'pure white cards inside crisp green #2E7D41
+          borders with solid green #358646 headers matching JTM Fig 8A'
+        primitive_geometry_scale: 1x2 side-by-side horizontal Visium cards (x=-spatial_y,
+          y=-spatial_x, coord_fixed=1; single card ~1.18:1, vertical ANXA1_FPR3 boxplot
+          ~0.85:1, GSM7146858 horizontal bbox_w > bbox_h)
+  sfig01:
+    canvas_width_in: 12.8
+    canvas_height_in: 6.2
+    optical_scale_factor: 1.778
+    paper_json_id: sfig01-12967-2026-8075-moesm1-e
+    excluded_panels: []
+    panels:
+      A:
+        script: src/panels/sfig01/sfig01_A.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 9.35
+        height_in: 6.0
+        native_pkg: ggplot2
+        native_fn: 2x6 faceted PCA vs Harmony iLISI boxplots + Wilcoxon brackets
+        native_level: L1
+        wiki_skeleton: classic-grouped-boxplot-outliers-bh (JTM skin)
+        geometry_topology: '12 frozen cohort/compartment iLISI boxplots (merge PCA
+          blue #1F78B4 vs Harmony gold #E6B800) with exact two-sided Wilcoxon P brackets'
+        frame_grid_separator: open_classic 2x6
+        stroke_and_outliers: colored box outlines lwd=0.45 + jittered outliers
+        legend_alignment: bottom_right_box_legend
+        palette_eyedropper:
+        - '#1F78B4'
+        - '#E6B800'
+        typography_callouts: Times New Roman bold cohort titles & italic P
+        typography_optical_scale: titles=8.5pt, axes=8.5pt, P=7.8pt
+        spatial_proportion_anchors: 2x6 balanced grid
+        multi_tile_frame_parity: uniform_2x6
+        legend_4d_parity: compact bottom-right
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      B:
+        script: src/panels/sfig01/sfig01_B.R
+        x_in: 9.6
+        y_in: 0.1
+        width_in: 3.05
+        height_in: 6.0
+        native_pkg: tidydr+ggrastr+patchwork
+        native_fn: Stacked GSE152805 PCA (umap_pre) vs Harmony (umap) UMAPs
+        native_level: L1
+        wiki_skeleton: scrna-celltype-umap (JTM skin)
+        geometry_topology: Top GSE152805 pre-Harmony UMAP + bottom post-Harmony UMAP
+          across 3 OA samples (n=13,739 cells, coord_fixed ratio=1)
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: bottom_right_dots
+        palette_eyedropper:
+        - '#E09BA8'
+        - '#CFE2F8'
+        - '#9DD29B'
+        typography_callouts: Times New Roman bold titles & GSM sample labels
+        typography_optical_scale: titles=8.8pt, axes=8.2pt, leg=7.8pt
+        spatial_proportion_anchors: 50%/50% stacked squares
+        multi_tile_frame_parity: uniform_square (<=1%)
+        legend_4d_parity: compact bottom-right
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+  sfig02:
+    canvas_width_in: 13.6
+    canvas_height_in: 11.4
+    optical_scale_factor: 1.889
+    paper_json_id: sfig02-12967-2026-8075-moesm1-e
+    excluded_panels: []
+    panels:
+      A:
+        script: src/panels/sfig02/sfig02_A.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 4.35
+        height_in: 3.7
+        native_pkg: tidydr+ggrastr
+        native_fn: PB Harmony UMAP colored by frozen PB diseases
+        native_level: L1
+        wiki_skeleton: scrna-celltype-umap (JTM skin)
+        geometry_topology: PB Harmony UMAP (334,914 cells) colored by 8 frozen PB
+          arthritis/control groups (IA absent per e1286)
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: right_vertical_squares
+        palette_eyedropper:
+        - '#B8CBE5'
+        - '#F0B9B3'
+        - '#DFEAB2'
+        - '#F4D1DC'
+        - '#D4722A'
+        - '#4B7BB0'
+        - '#B5DC96'
+        - '#4D9A5A'
+        - '#9B7AB5'
+        typography_callouts: Times New Roman bold PB title & disease legend
+        typography_optical_scale: title=9.2pt, axes=8.5pt, leg=7.8pt
+        spatial_proportion_anchors: manifold 72%, legend 28%
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: right square swatches
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      B:
+        script: src/panels/sfig02/sfig02_B.R
+        x_in: 4.6
+        y_in: 0.1
+        width_in: 4.2
+        height_in: 3.7
+        native_pkg: tidydr+ggrastr+patchwork
+        native_fn: 2x2 PB marker UMAPs (CD3D, CD27, CD79A, CD14)
+        native_level: L1
+        wiki_skeleton: scrna-feature-umap-grid (JTM skin)
+        geometry_topology: 2x2 uniform-square PB lineage marker UMAPs (CD3D, CD27,
+          CD79A, CD14) in pale-to-olive-green palette
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: right_slim_colorbar
+        palette_eyedropper:
+        - '#EEF2E6'
+        - '#B7D89B'
+        - '#6BA84F'
+        - '#38761D'
+        typography_callouts: Times New Roman bold gene headers
+        typography_optical_scale: titles=8.6pt, leg=7.6pt
+        spatial_proportion_anchors: 2x2 equal squares
+        multi_tile_frame_parity: uniform_square (<=1%)
+        legend_4d_parity: slim top-right bar
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      C:
+        script: src/panels/sfig02/sfig02_C.R
+        x_in: 8.9
+        y_in: 0.1
+        width_in: 4.55
+        height_in: 3.7
+        native_pkg: ggplot2+ggrepel
+        native_fn: PB 4-major-lineage volcano (Max subcluster Log2 FC)
+        native_level: L1
+        wiki_skeleton: fresh_1to1 (matching 1J)
+        geometry_topology: PB 4 major lineages (T/NK, Myeloid, B, Other) max positive
+          subcluster Log2 FC volcano with 32,800 sampled background points + Top-5
+          markers
+        frame_grid_separator: open_classic
+        stroke_and_outliers: transparent blue bg + crimson Top5 rings
+        legend_alignment: top_right_dots
+        palette_eyedropper:
+        - '#B5D6B2'
+        - '#B8CBE5'
+        - '#F2C6D4'
+        - '#D9D9D9'
+        - '#C84B4B'
+        typography_callouts: Times New Roman bold Top-5 gene labels & honest y-label
+          Max subcluster Log2 FC
+        typography_optical_scale: title=9pt, axes=8.4pt, genes=6.8pt
+        spatial_proportion_anchors: 4 equal columns
+        multi_tile_frame_parity: uniform_4col
+        legend_4d_parity: top compact
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      D:
+        script: src/panels/sfig02/sfig02_D.R
+        x_in: 0.15
+        y_in: 3.9
+        width_in: 5.1
+        height_in: 4.1
+        native_pkg: tidydr+ggrastr+patchwork
+        native_fn: 2x3 Synovium marker UMAPs (IL7R, CD14, MCAM, CD79A, FLT1, PDGFRA)
+        native_level: L1
+        wiki_skeleton: scrna-feature-umap-grid (JTM skin)
+        geometry_topology: 2x3 uniform-square Synovium lineage marker UMAPs in pale-to-brick-red
+          palette with left slim colorbar
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: left_slim_colorbar
+        palette_eyedropper:
+        - '#EAEAEA'
+        - '#E6B8A8'
+        - '#C85A46'
+        - '#9E2A1E'
+        typography_callouts: Times New Roman bold gene headers
+        typography_optical_scale: titles=8.4pt, leg=7.4pt
+        spatial_proportion_anchors: 2x3 equal squares
+        multi_tile_frame_parity: uniform_square (<=1%)
+        legend_4d_parity: slim top-left bar
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      E:
+        script: src/panels/sfig02/sfig02_E.R
+        x_in: 5.35
+        y_in: 3.9
+        width_in: 4.95
+        height_in: 4.1
+        native_pkg: tidydr+ggrastr
+        native_fn: PB myeloid Harmony UMAP colored by PB diseases
+        native_level: L1
+        wiki_skeleton: scrna-celltype-umap (JTM skin)
+        geometry_topology: PB myeloid UMAP (61,621 cells) colored by 8 frozen PB diseases
+          with right square legend
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: right_vertical_squares
+        palette_eyedropper:
+        - '#B8CBE5'
+        - '#F0B9B3'
+        - '#DFEAB2'
+        - '#F4D1DC'
+        - '#D4722A'
+        - '#B5DC96'
+        - '#4D9A5A'
+        - '#9B7AB5'
+        typography_callouts: Times New Roman bold PB myeloid title & legend
+        typography_optical_scale: title=9.2pt, axes=8.5pt, leg=7.8pt
+        spatial_proportion_anchors: manifold 74%, legend 26%
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: right square swatches
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      F:
+        script: src/panels/sfig02/sfig02_F.R
+        x_in: 10.4
+        y_in: 3.9
+        width_in: 3.05
+        height_in: 4.1
+        native_pkg: tidydr+ggrastr+patchwork
+        native_fn: Stacked PB myeloid S100A8 & FCGR3A feature UMAPs
+        native_level: L1
+        wiki_skeleton: scrna-feature-umap-grid (JTM skin)
+        geometry_topology: Top S100A8 + bottom FCGR3A (BATF3 absent from frozen pb_mye_thin.rds
+          expr_key, disclosed in notes) blue feature UMAPs
+        frame_grid_separator: blank_canvas
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: right_slim_colorbars
+        palette_eyedropper:
+        - '#EDF2F8'
+        - '#A7C4E2'
+        - '#5A89BF'
+        - '#2B568E'
+        typography_callouts: Times New Roman bold gene titles
+        typography_optical_scale: titles=8.6pt, leg=7.4pt
+        spatial_proportion_anchors: 50%/50% stacked squares
+        multi_tile_frame_parity: uniform_square (<=1%)
+        legend_4d_parity: slim right bars
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      G:
+        script: src/panels/sfig02/sfig02_G.R
+        x_in: 0.15
+        y_in: 8.1
+        width_in: 3.95
+        height_in: 3.2
+        native_pkg: ape+ggraph+igraph
+        native_fn: PB myeloid 12-subcluster unrooted similarity tree
+        native_level: L2
+        wiki_skeleton: fresh_1to1 (matching 3B)
+        geometry_topology: Unrooted transcriptomic similarity tree from similarity_trees.rds$PB_Myeloid$hclust
+          (Top 20 markers Pearson distance)
+        frame_grid_separator: blank_canvas
+        stroke_and_outliers: black edges lwd=0.85 + pastel lineage tip circles
+        legend_alignment: bottom_left_dots
+        palette_eyedropper:
+        - '#F0A6A6'
+        - '#82B7E0'
+        - '#82A84B'
+        typography_callouts: Times New Roman bold subcluster tip labels with true
+          superscript +
+        typography_optical_scale: tips=7.4pt, leg=7.6pt
+        spatial_proportion_anchors: centered radial tree
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: bottom-left dots
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      H:
+        script: src/panels/sfig02/sfig02_H.R
+        x_in: 4.2
+        y_in: 8.1
+        width_in: 9.25
+        height_in: 3.2
+        native_pkg: ggplot2
+        native_fn: PB myeloid 15-marker x 12-subcluster DotPlot
+        native_level: L1
+        wiki_skeleton: seurat-classic-openaxis-dotplot (JTM skin)
+        geometry_topology: PB myeloid 15 frozen contract markers x 12 subclusters
+          DotPlot from s_wave2to4_subcluster_markers_summary.tsv (pale-green-to-steel-blue)
+        frame_grid_separator: full_box
+        stroke_and_outliers: solid dots size=pct_exp, fill=mean_expr
+        legend_alignment: bottom_dual_legends
+        palette_eyedropper:
+        - '#E6F3DE'
+        - '#AED5B8'
+        - '#6CA7C9'
+        - '#3B70A8'
+        typography_callouts: Times New Roman bold 45deg gene symbols & y-labels
+        typography_optical_scale: x=7.4pt, y=7.4pt, leg=7.4pt
+        spatial_proportion_anchors: matrix 82% height, legends 18%
+        multi_tile_frame_parity: uniform_grid
+        legend_4d_parity: bottom horizontal dual
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+  sfig03:
+    canvas_width_in: 13.6
+    canvas_height_in: 5.85
+    optical_scale_factor: 1.889
+    paper_json_id: sfig03-12967-2026-8075-moesm1-e
+    excluded_panels:
+    - id: 3D
+      status: excluded_partial_replication_approved
+      reason: E-MTAB-8322 frozen excluded per Owner e1286
+    panels:
+      A:
+        script: src/panels/sfig03/sfig03_A.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 4.35
+        height_in: 2.65
+        native_pkg: ggplot2
+        native_fn: ROGUE resolution sweep line plot (PB_Myeloid)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: Integrated PB myeloid cells ROGUE < 0.9 cluster x sample
+          entry count across resolution 0.1..1.0 (rogue_summary.tsv)
+        frame_grid_separator: full_box
+        stroke_and_outliers: steel-blue line lwd=0.65 + white-filled blue circles
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#4669A8'
+        typography_callouts: Times New Roman bold title & axes
+        typography_optical_scale: title=8.8pt, axes=8.2pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: uniform_6grid
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      B:
+        script: src/panels/sfig03/sfig03_B.R
+        x_in: 4.62
+        y_in: 0.1
+        width_in: 4.35
+        height_in: 2.65
+        native_pkg: ggplot2
+        native_fn: ROGUE resolution sweep line plot (Synovium_Myeloid)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: Integrated synovial myeloid cells ROGUE < 0.9 sweep across
+          resolution 0.1..1.0
+        frame_grid_separator: full_box
+        stroke_and_outliers: steel-blue line + open circles
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#4669A8'
+        typography_callouts: Times New Roman bold title & axes
+        typography_optical_scale: title=8.8pt, axes=8.2pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: uniform_6grid
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      C:
+        script: src/panels/sfig03/sfig03_C.R
+        x_in: 9.1
+        y_in: 0.1
+        width_in: 4.35
+        height_in: 2.65
+        native_pkg: ggplot2
+        native_fn: ROGUE resolution sweep line plot (PB_TNK)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: Integrated PB T/NK cells ROGUE < 0.9 sweep across resolution
+          0.1..1.0
+        frame_grid_separator: full_box
+        stroke_and_outliers: steel-blue line + open circles
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#4669A8'
+        typography_callouts: Times New Roman bold title & axes
+        typography_optical_scale: title=8.8pt, axes=8.2pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: uniform_6grid
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      E:
+        script: src/panels/sfig03/sfig03_E.R
+        x_in: 0.15
+        y_in: 2.95
+        width_in: 4.35
+        height_in: 2.65
+        native_pkg: ggplot2
+        native_fn: ROGUE resolution sweep line plot (Val_GSE243917)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: GSE243917 ROGUE < 0.9 sweep across resolution 0.1..1.0
+        frame_grid_separator: full_box
+        stroke_and_outliers: steel-blue line + open circles
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#4669A8'
+        typography_callouts: Times New Roman bold title & axes
+        typography_optical_scale: title=8.8pt, axes=8.2pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: uniform_6grid
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      F:
+        script: src/panels/sfig03/sfig03_F.R
+        x_in: 4.62
+        y_in: 2.95
+        width_in: 4.35
+        height_in: 2.65
+        native_pkg: ggplot2
+        native_fn: ROGUE resolution sweep line plot (Val_GSE134420)
+        native_level: L1
+        wiki_skeleton: fresh_1to1
+        geometry_topology: GSE134420 ROGUE < 0.9 sweep across resolution 0.1..1.0
+        frame_grid_separator: full_box
+        stroke_and_outliers: steel-blue line + open circles
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#4669A8'
+        typography_callouts: Times New Roman bold title & axes
+        typography_optical_scale: title=8.8pt, axes=8.2pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: uniform_6grid
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      G:
+        script: src/panels/sfig03/sfig03_G.R
+        x_in: 9.1
+        y_in: 2.9
+        width_in: 4.35
+        height_in: 2.75
+        native_pkg: ggplot2
+        native_fn: Synovium_TNK per-cluster ROGUE boxplot + jitter
+        native_level: L1
+        wiki_skeleton: classic-grouped-boxplot-outliers-bh (JTM skin)
+        geometry_topology: Integrated synovial T/NK cells per-cluster ROGUE boxplot
+          at resolution 0.5 from rogue_res_list.rds$Synovium_TNK
+        frame_grid_separator: full_box
+        stroke_and_outliers: steel-blue box outlines + translucent blue dots
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#4669A8'
+        - '#8AB2D8'
+        typography_callouts: Times New Roman bold title & cluster indices
+        typography_optical_scale: title=8.8pt, axes=8.2pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+  sfig04:
+    canvas_width_in: 13.8
+    canvas_height_in: 5.6
+    optical_scale_factor: 1.917
+    paper_json_id: sfig04-12967-2026-8075-moesm1-e
+    excluded_panels: []
+    panels:
+      A:
+        script: src/panels/sfig04/sfig04_A.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 2.85
+        height_in: 5.4
+        native_pkg: ComplexHeatmap
+        native_fn: ComplexHeatmap::Heatmap 7-fold PB LODO AUROC (0.1/0.2/0.3)
+        native_level: L1
+        wiki_skeleton: roe-centered-colorbar-heatmap (JTM skin)
+        geometry_topology: 7-fold zero-leakage PB Myeloid LODO AUROC heatmap across
+          Log2 fold change 0.1, 0.2, 0.3 (s6_lodo_metrics.tsv) with white gridlines
+          & centered bottom colorbar
+        frame_grid_separator: white_cell_borders
+        stroke_and_outliers: crisp white borders + numeric AUROC in cells
+        legend_alignment: bottom_centered_colorbar
+        palette_eyedropper:
+        - '#FFFFFF'
+        - '#E6A6A2'
+        - '#C95E59'
+        - '#B02E2A'
+        typography_callouts: Times New Roman bold cohort rows & numeric cells
+        typography_optical_scale: rows=8.2pt, cells=8pt
+        spatial_proportion_anchors: heatmap 84%, legend 16%
+        multi_tile_frame_parity: uniform_cells
+        legend_4d_parity: centered bottom bar
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      B:
+        script: src/panels/sfig04/sfig04_B.R
+        x_in: 3.1
+        y_in: 0.1
+        width_in: 10.55
+        height_in: 5.4
+        native_pkg: ggplot2+patchwork
+        native_fn: 2x4 grid of 7 held-out PB cohort PR curves + prevalence baselines
+        native_level: L1
+        wiki_skeleton: ml-multimodel-pr-curve (JTM skin)
+        geometry_topology: 7 held-out PB Myeloid PR curves at Log2FC >= 0.2 from lodo_roc_pr.rds
+          with exact AUPRC header and horizontal dashed Prevalence baseline
+        frame_grid_separator: open_classic 2x4
+        stroke_and_outliers: crisp black PR step curve lwd=0.65 + dashed grey baseline
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#222222'
+        - '#777777'
+        typography_callouts: Times New Roman bold cohort & AUPRC titles
+        typography_optical_scale: titles=8.2pt, axes=7.6pt
+        spatial_proportion_anchors: 2x4 uniform grid
+        multi_tile_frame_parity: uniform_2x4
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+  sfig05:
+    canvas_width_in: 13.6
+    canvas_height_in: 8.8
+    optical_scale_factor: 1.889
+    paper_json_id: sfig05-12967-2026-8075-moesm1-e
+    excluded_panels: []
+    panels:
+      A:
+        script: src/panels/sfig05/sfig05_A.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 5.75
+        height_in: 8.6
+        native_pkg: ggplot2
+        native_fn: Faceted right-strip PB myeloid Top5 unique GO-BP lollipop
+        native_level: L1
+        wiki_skeleton: scmetabolism-multidot-ribbon-lollipop (JTM skin)
+        geometry_topology: PB myeloid subclusters unique Top-5 GO-BP enrichment (-Log10(P.adjust))
+          lollipop from s7_gobp_unique_top5.tsv with right grey facet strips
+        frame_grid_separator: full_box_facets
+        stroke_and_outliers: thin grey stems + colored pastel dots
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#C8E2A5'
+        - '#F4BBC6'
+        - '#E5B999'
+        - '#C5B4D8'
+        - '#F1DC9A'
+        - '#95CE98'
+        - '#E68398'
+        - '#B3DBE8'
+        - '#D4706A'
+        typography_callouts: Times New Roman bold GO descriptions & true minus -Log10(P.adjust)
+        typography_optical_scale: y=6.4pt, strip=6.8pt, x=8pt
+        spatial_proportion_anchors: full column
+        multi_tile_frame_parity: uniform_facets
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      B:
+        script: src/panels/sfig05/sfig05_B.R
+        x_in: 6.0
+        y_in: 0.1
+        width_in: 3.95
+        height_in: 2.75
+        native_pkg: tidydr+ggrastr
+        native_fn: PB myeloid TNFSF14 feature UMAP (viridis)
+        native_level: L1
+        wiki_skeleton: scrna-feature-umap-grid (JTM skin)
+        geometry_topology: PB myeloid UMAP colored by TNFSF14 expression (s_wave2to4_pb_mye_contract.tsv.gz)
+          in yellow-green-purple palette
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: bottom_right_slim_colorbar
+        palette_eyedropper:
+        - '#FDE725'
+        - '#5EC962'
+        - '#21918C'
+        - '#3B528B'
+        - '#440154'
+        typography_callouts: Times New Roman bold TNFSF14 title
+        typography_optical_scale: title=9pt, axes=8pt, leg=7.4pt
+        spatial_proportion_anchors: coord_fixed(1) manifold
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: slim bottom-right bar
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      C:
+        script: src/panels/sfig05/sfig05_C.R
+        x_in: 6.0
+        y_in: 2.95
+        width_in: 3.95
+        height_in: 2.8
+        native_pkg: gghalves
+        native_fn: PB myeloid Sphingolipid metabolism half-violin+box
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (JTM skin)
+        geometry_topology: REACTOME_SPHINGOLIPID_METABOLISM AUCell across 12 PB myeloid
+          subclusters sorted by median + Kruskal-Wallis P
+        frame_grid_separator: full_box
+        stroke_and_outliers: half-violin + crisp narrow white box, outliers=NA
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#B3DBE8'
+        - '#95CE98'
+        - '#F1DC9A'
+        - '#E5B999'
+        - '#F4BBC6'
+        - '#C8E2A5'
+        - '#D4706A'
+        - '#4F7CA9'
+        - '#C5B4D8'
+        - '#E68398'
+        - '#A8B899'
+        - '#D9A875'
+        typography_callouts: Times New Roman bold 45deg subcluster labels & italic
+          P
+        typography_optical_scale: axes=8pt, x=6.6pt, P=8pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      D:
+        script: src/panels/sfig05/sfig05_D.R
+        x_in: 6.0
+        y_in: 5.85
+        width_in: 3.95
+        height_in: 2.85
+        native_pkg: gghalves
+        native_fn: PB myeloid Aging atlas (Cellular Senescence) half-violin+box
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (JTM skin)
+        geometry_topology: REACTOME_CELLULAR_SENESCENCE AUCell across 12 PB myeloid
+          subclusters sorted by median + Kruskal-Wallis P
+        frame_grid_separator: full_box
+        stroke_and_outliers: half-violin + crisp narrow white box, outliers=NA
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#95CE98'
+        - '#F4BBC6'
+        - '#C8E2A5'
+        - '#4F7CA9'
+        - '#E68398'
+        - '#C5B4D8'
+        - '#E5B999'
+        - '#B3DBE8'
+        - '#D4706A'
+        - '#F1DC9A'
+        - '#A8B899'
+        - '#D9A875'
+        typography_callouts: Times New Roman bold 45deg subcluster labels & italic
+          P
+        typography_optical_scale: axes=8pt, x=6.6pt, P=8pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      E:
+        script: src/panels/sfig05/sfig05_E.R
+        x_in: 10.05
+        y_in: 0.1
+        width_in: 3.4
+        height_in: 4.1
+        native_pkg: ggplot2
+        native_fn: GSE93272 (n=275) CNBP+ monocyte Healthy vs RA boxplot
+        native_level: L1
+        wiki_skeleton: classic-grouped-boxplot-outliers-bh (JTM skin)
+        geometry_topology: GSE93272 whole-blood bulk CNBP+ monocyte ssGSEA Healthy
+          (n=43) vs RA (n=232) boxplot + jitter + exact Wilcoxon P
+        frame_grid_separator: full_box
+        stroke_and_outliers: translucent steel-blue & green jitter + crisp boxes
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#8AB4D8'
+        - '#5FA868'
+        typography_callouts: Times New Roman bold GSE93272 title & italic P
+        typography_optical_scale: title=8.8pt, axes=8.2pt, P=8pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      F:
+        script: src/panels/sfig05/sfig05_F.R
+        x_in: 10.05
+        y_in: 4.3
+        width_in: 3.4
+        height_in: 4.4
+        native_pkg: ComplexHeatmap
+        native_fn: ComplexHeatmap::UpSet 5-cohort binomial GLM risk genes
+        native_level: L2
+        wiki_skeleton: irgsea-activated-upset (JTM skin)
+        geometry_topology: 5-cohort binomial GLM risk genes (is_risk_p05) UpSet intersection
+          plot from s12_glm_risk_genes.tsv with left pastel set-size bars & top exact
+          integer intersection counts
+        frame_grid_separator: open_classic_upset
+        stroke_and_outliers: pastel set bars + dot-matrix connectors
+        legend_alignment: left_set_labels
+        palette_eyedropper:
+        - '#F5DC93'
+        - '#B5BBD9'
+        - '#C5C99E'
+        - '#E39B9A'
+        - '#9DC99E'
+        typography_callouts: Times New Roman bold cohort labels & integer counts
+        typography_optical_scale: labels=7.4pt, counts=7.2pt
+        spatial_proportion_anchors: top bars 58%, dot matrix 42%
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: direct set bars
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+  sfig06:
+    canvas_width_in: 13.4
+    canvas_height_in: 15.6
+    optical_scale_factor: 1.861
+    paper_json_id: sfig06-12967-2026-8075-moesm1-e
+    excluded_panels: []
+    panels:
+      A:
+        script: src/panels/sfig06/sfig06_A.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 4.75
+        height_in: 3.7
+        native_pkg: tidydr+ggrastr
+        native_fn: Synovium myeloid UMAP colored by 4 frozen diseases
+        native_level: L1
+        wiki_skeleton: scrna-celltype-umap (JTM skin)
+        geometry_topology: Synovium myeloid UMAP (42,634 cells) colored by AS, OA,
+          PsA, RA (IA absent per e1286)
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: right_vertical_dots
+        palette_eyedropper:
+        - '#F0B9B3'
+        - '#6F8EC0'
+        - '#B6CE82'
+        - '#5D9E6C'
+        typography_callouts: Times New Roman bold disease legend
+        typography_optical_scale: axes=8.5pt, leg=8pt
+        spatial_proportion_anchors: manifold 76%
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: right dots
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      B:
+        script: src/panels/sfig06/sfig06_B.R
+        x_in: 5.0
+        y_in: 0.1
+        width_in: 8.25
+        height_in: 3.7
+        native_pkg: tidydr+ggrastr+patchwork
+        native_fn: 2x3 Synovium myeloid marker UMAPs (CD14, C1QB, CD163, CNBP, SPP1)
+        native_level: L1
+        wiki_skeleton: scrna-feature-umap-grid (JTM skin)
+        geometry_topology: 5 available synovial myeloid marker feature UMAPs in pale-to-lime-green
+          palette + bottom-right slim colorbar (FCGR3A/S100B/BATF3 absent from 8-cohort
+          intersection, disclosed in notes)
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: bottom_right_slim_colorbar
+        palette_eyedropper:
+        - '#EEF2E6'
+        - '#C3E09B'
+        - '#7BC143'
+        - '#4B8F29'
+        typography_callouts: Times New Roman bold gene titles
+        typography_optical_scale: titles=8.6pt, leg=7.6pt
+        spatial_proportion_anchors: 2x3 uniform tiles
+        multi_tile_frame_parity: uniform_square (<=1%)
+        legend_4d_parity: slim bottom-right bar
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      C:
+        script: src/panels/sfig06/sfig06_C.R
+        x_in: 0.15
+        y_in: 3.9
+        width_in: 13.1
+        height_in: 2.85
+        native_pkg: ggplot2
+        native_fn: Synovium myeloid 17-marker x 8-subcluster DotPlot
+        native_level: L1
+        wiki_skeleton: seurat-classic-openaxis-dotplot (JTM skin)
+        geometry_topology: 'Synovium myeloid 17 frozen contract markers x 8 subclusters
+          DotPlot (pale-pink-to-crimson #F8E8E8->#C6464D) with bottom dual legends'
+        frame_grid_separator: full_box
+        stroke_and_outliers: solid dots size=pct_exp, fill=mean_expr
+        legend_alignment: bottom_dual_legends
+        palette_eyedropper:
+        - '#F8EBEB'
+        - '#EBA8A8'
+        - '#D96B6E'
+        - '#B8292F'
+        typography_callouts: Times New Roman bold 45deg genes & y-labels
+        typography_optical_scale: x=7.6pt, y=7.8pt, leg=7.6pt
+        spatial_proportion_anchors: matrix 80%, legends 20%
+        multi_tile_frame_parity: uniform_grid
+        legend_4d_parity: bottom horizontal dual
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      D:
+        script: src/panels/sfig06/sfig06_D.R
+        x_in: 0.15
+        y_in: 6.85
+        width_in: 4.45
+        height_in: 3.45
+        native_pkg: ggridges
+        native_fn: Synovium myeloid CNBP_SIGNATURE spectral density ridges
+        native_level: L1
+        wiki_skeleton: monocle2-ddrtree-pseudotime-ridges (JTM skin)
+        geometry_topology: ggridges::geom_density_ridges_gradient of CNBP_SIGNATURE
+          AUCell across 8 synovial myeloid subclusters + red dashed median + KW P
+        frame_grid_separator: open_classic
+        stroke_and_outliers: spectral density gradient + crisp dark outlines
+        legend_alignment: bottom_left_horizontal_colorbar
+        palette_eyedropper:
+        - '#2B5B84'
+        - '#54A4A6'
+        - '#E5DF76'
+        - '#E07B39'
+        - '#C52A2A'
+        typography_callouts: Times New Roman bold subcluster y-labels & italic P
+        typography_optical_scale: axes=8.2pt, P=8pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: bottom-left horizontal
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      E:
+        script: src/panels/sfig06/sfig06_E.R
+        x_in: 4.7
+        y_in: 6.85
+        width_in: 3.95
+        height_in: 3.45
+        native_pkg: ggplot2
+        native_fn: Macrophage-subset 9-marker blue DotPlot
+        native_level: L1
+        wiki_skeleton: seurat-classic-openaxis-dotplot (JTM skin)
+        geometry_topology: DotPlot of 9 frozen macrophage markers (CD68, C1QB, CD163,
+          SPP1, CNBP, ICAM1, ANXA1, IL1B, TNF) across macrophage subclusters (SynMye_0,2,4,5)
+        frame_grid_separator: open_classic
+        stroke_and_outliers: blue gradient dots size=pct_exp
+        legend_alignment: right_stacked_legends
+        palette_eyedropper:
+        - '#E8EEF5'
+        - '#A7C4E2'
+        - '#5A89BF'
+        - '#2B568E'
+        typography_callouts: Times New Roman bold gene y-labels & 45deg x-labels
+        typography_optical_scale: axes=7.8pt, leg=7.4pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: right stacked
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      F:
+        script: src/panels/sfig06/sfig06_F.R
+        x_in: 8.75
+        y_in: 6.85
+        width_in: 4.5
+        height_in: 3.45
+        native_pkg: ggplot2
+        native_fn: Synovium myeloid Acute Inflammation violin+jitter+box
+        native_level: L1
+        wiki_skeleton: classic-grouped-boxplot-outliers-bh (JTM skin)
+        geometry_topology: GOBP_ACUTE_INFLAMM AUCell across 8 synovial myeloid subclusters
+          (s8_syn_mye_gobp_backfill.tsv.gz) + dashed mean trend + dotted overall mean
+          + KW P
+        frame_grid_separator: full_box
+        stroke_and_outliers: translucent violins + jitter + white inner boxes
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#A4D99E'
+        - '#59AD6B'
+        - '#C5C2DC'
+        - '#8F8AC2'
+        - '#F1C47E'
+        - '#F0A58C'
+        - '#B4D8E7'
+        typography_callouts: Times New Roman bold 45deg x-labels & italic P
+        typography_optical_scale: axes=8pt, x=7pt, P=8pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      G:
+        script: src/panels/sfig06/sfig06_G.R
+        x_in: 0.15
+        y_in: 10.4
+        width_in: 4.45
+        height_in: 2.8
+        native_pkg: ComplexHeatmap
+        native_fn: ComplexHeatmap::Heatmap 8-fold Synovium LODO AUROC
+        native_level: L1
+        wiki_skeleton: roe-centered-colorbar-heatmap (JTM skin)
+        geometry_topology: Horizontal 8-fold Synovium Myeloid LODO AUROC heatmap (0.1/0.2/0.3,
+          s6_lodo_metrics.tsv) in white-to-steel-blue with centered bottom colorbar
+        frame_grid_separator: white_cell_borders
+        stroke_and_outliers: crisp white borders + numeric AUROC
+        legend_alignment: bottom_centered_colorbar
+        palette_eyedropper:
+        - '#FFFFFF'
+        - '#B7CDE3'
+        - '#6B96C2'
+        - '#345E91'
+        typography_callouts: Times New Roman bold 45deg cohort names & cells
+        typography_optical_scale: cols=7.2pt, cells=6.8pt
+        spatial_proportion_anchors: heatmap 76%, legend 24%
+        multi_tile_frame_parity: uniform_cells
+        legend_4d_parity: centered bottom bar
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      H:
+        script: src/panels/sfig06/sfig06_H.R
+        x_in: 4.7
+        y_in: 10.4
+        width_in: 8.55
+        height_in: 2.8
+        native_pkg: ggplot2+patchwork
+        native_fn: Visium 2 PsA slides T/NK negative-control boxplots
+        native_level: L1
+        wiki_skeleton: classic-grouped-boxplot-outliers-bh (JTM skin)
+        geometry_topology: GSM7146857 & GSM7146858 T/NK score comparison between CNBP+
+          macrophage (gold) vs T/NK enriched spots (olive) + exact Wilcoxon P (SDY2213
+          4 RA slides disclosed in notes)
+        frame_grid_separator: open_classic 1x2
+        stroke_and_outliers: gold/olive boxes, outliers=NA
+        legend_alignment: bottom_horizontal_legend
+        palette_eyedropper:
+        - '#F4CA64'
+        - '#9AC27B'
+        typography_callouts: Times New Roman bold slide titles & italic P
+        typography_optical_scale: titles=8.6pt, P=8pt
+        spatial_proportion_anchors: 2 equal panels
+        multi_tile_frame_parity: uniform_1x2
+        legend_4d_parity: bottom horizontal
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      I:
+        script: src/panels/sfig06/sfig06_I.R
+        x_in: 0.15
+        y_in: 13.3
+        width_in: 13.1
+        height_in: 2.2
+        native_pkg: ggplot2+patchwork
+        native_fn: Visium 2 PsA slides CNBP_CD68 boxplots
+        native_level: L1
+        wiki_skeleton: classic-grouped-boxplot-outliers-bh (JTM skin)
+        geometry_topology: GSM7146857 & GSM7146858 CNBP_CD68 co-expression boxplot
+          comparing CNBP+ macrophage (gold) vs Other myeloid (blue) + exact Wilcoxon
+          P
+        frame_grid_separator: open_classic 1x2
+        stroke_and_outliers: gold/blue boxes, outliers=NA
+        legend_alignment: right_vertical_legend
+        palette_eyedropper:
+        - '#F4CA64'
+        - '#9AB8D8'
+        typography_callouts: Times New Roman bold slide titles & italic P
+        typography_optical_scale: titles=8.6pt, P=8pt
+        spatial_proportion_anchors: 2 equal panels + right legend
+        multi_tile_frame_parity: uniform_1x2
+        legend_4d_parity: right vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+  sfig07:
+    canvas_width_in: 13.6
+    canvas_height_in: 13.8
+    optical_scale_factor: 1.889
+    paper_json_id: sfig07-12967-2026-8075-moesm1-e
+    excluded_panels: []
+    panels:
+      A:
+        script: src/panels/sfig07/sfig07_A.R
+        x_in: 0.15
+        y_in: 0.1
+        width_in: 13.3
+        height_in: 2.65
+        native_pkg: gghalves+patchwork
+        native_fn: Visium 2 PsA slides Acute Inflammation raincloud boxplots
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (JTM skin)
+        geometry_topology: GSM7146857 & GSM7146858 ssgsea_ACUTE_INFLAMMATION half-violin+box+jitter
+          comparing CNBP+ macrophage (gold) vs Other myeloid (blue) + exact Wilcoxon
+          P
+        frame_grid_separator: full_box 1x2
+        stroke_and_outliers: half-violin + crisp boxes + jitter
+        legend_alignment: right_vertical_legend
+        palette_eyedropper:
+        - '#F4CA64'
+        - '#9AB8D8'
+        typography_callouts: Times New Roman bold slide titles & italic P
+        typography_optical_scale: titles=8.6pt, P=8pt
+        spatial_proportion_anchors: 2 equal panels + right legend
+        multi_tile_frame_parity: uniform_1x2
+        legend_4d_parity: right vertical
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      B:
+        script: src/panels/sfig07/sfig07_B.R
+        x_in: 0.15
+        y_in: 2.85
+        width_in: 4.55
+        height_in: 3.25
+        native_pkg: gghalves
+        native_fn: Synovium myeloid Glucose metabolism half-violin+box
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (JTM skin)
+        geometry_topology: HALLMARK_GLYCOLYSIS AUCell across 8 synovial myeloid subclusters
+          sorted descending by median + Kruskal-Wallis P
+        frame_grid_separator: full_box
+        stroke_and_outliers: half-violin + jitter + narrow white boxes
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#A4D99E'
+        - '#59AD6B'
+        - '#C5C2DC'
+        - '#8F8AC2'
+        - '#F1C47E'
+        - '#F0A58C'
+        - '#B4D8E7'
+        typography_callouts: Times New Roman bold 45deg subcluster labels & italic
+          P
+        typography_optical_scale: axes=8pt, x=7pt, P=8pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      C:
+        script: src/panels/sfig07/sfig07_C.R
+        x_in: 4.8
+        y_in: 2.85
+        width_in: 4.25
+        height_in: 3.25
+        native_pkg: tidydr+ggrastr
+        native_fn: Synovium myeloid LDHB feature UMAP
+        native_level: L1
+        wiki_skeleton: scrna-feature-umap-grid (JTM skin)
+        geometry_topology: 'Synovium myeloid UMAP colored by LDHB expression (green-yellow-crimson
+          #78B987->#B32026) with top-left slim colorbar'
+        frame_grid_separator: open_corner_L_arrows
+        stroke_and_outliers: borderless rasterized dots
+        legend_alignment: top_left_slim_colorbar
+        palette_eyedropper:
+        - '#78B987'
+        - '#A8D5A0'
+        - '#F1E9AA'
+        - '#E8986A'
+        - '#B32026'
+        typography_callouts: Times New Roman bold LDHB title
+        typography_optical_scale: title=9pt, axes=8.2pt, leg=7.4pt
+        spatial_proportion_anchors: coord_fixed(1) manifold
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: slim top-left bar
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      D:
+        script: src/panels/sfig07/sfig07_D.R
+        x_in: 9.15
+        y_in: 2.85
+        width_in: 4.3
+        height_in: 3.25
+        native_pkg: ggplot2
+        native_fn: Synovium myeloid LDHA boxplot + KW P
+        native_level: L1
+        wiki_skeleton: outlier-free-classic-grouped-boxplot (JTM skin)
+        geometry_topology: LDHA expression across 8 synovial myeloid subclusters (outlier.shape=NA)
+          + Kruskal-Wallis P
+        frame_grid_separator: full_box
+        stroke_and_outliers: pastel boxes with crisp black outlines
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#A4D99E'
+        - '#59AD6B'
+        - '#C5C2DC'
+        - '#8F8AC2'
+        - '#F1C47E'
+        - '#F0A58C'
+        - '#B4D8E7'
+        typography_callouts: Times New Roman bold 45deg x-labels & italic P
+        typography_optical_scale: axes=8pt, x=7pt, P=8pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      E:
+        script: src/panels/sfig07/sfig07_E.R
+        x_in: 0.15
+        y_in: 6.2
+        width_in: 2.75
+        height_in: 3.25
+        native_pkg: gghalves
+        native_fn: Synovium myeloid CytoTRACE2 monocyte violin+box
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (JTM skin)
+        geometry_topology: Full-model CytoTRACE2_Score (s10_cytotrace2_syn_mye.tsv)
+          across synovial monocyte subclusters (EML4+ mono, CCL4+ mono, APOBEC3A+
+          mono) + Kruskal-Wallis P
+        frame_grid_separator: full_box
+        stroke_and_outliers: half-violin + jitter + narrow white boxes
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#F0A58C'
+        - '#C5C2DC'
+        - '#A4D99E'
+        typography_callouts: Times New Roman bold 45deg labels & italic P
+        typography_optical_scale: axes=8pt, x=7.2pt, P=7.8pt
+        spatial_proportion_anchors: balanced
+        multi_tile_frame_parity: single_panel
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      F:
+        script: src/panels/sfig07/sfig07_F.R
+        x_in: 3.0
+        y_in: 6.2
+        width_in: 6.45
+        height_in: 3.25
+        native_pkg: monocle3+slingshot+patchwork
+        native_fn: Native Monocle3 pseudotime UMAP + Slingshot 3-lineage UMAP
+        native_level: L2
+        wiki_skeleton: monocle3-umap-pseudotime (JTM skin)
+        geometry_topology: 'Left: native Monocle3 pseudotime UMAP + principal graph
+          (syn_mye_monocle3_cds.rds); Right: native Slingshot 3-lineage curves (slingshot::slingCurves(slingshot_sds.rds))
+          over SynMye_0..7 UMAP'
+        frame_grid_separator: open_corner_L_arrows 1x2
+        stroke_and_outliers: rasterized dots + crisp principal graph & 3 colored Slingshot
+          curves
+        legend_alignment: top_left_horizontal_colorbar
+        palette_eyedropper:
+        - '#3B528B'
+        - '#21918C'
+        - '#5EC962'
+        - '#FDE725'
+        typography_callouts: Times New Roman bold Pseudotime legend & UMAP1/2
+        typography_optical_scale: axes=8pt, leg=7.4pt
+        spatial_proportion_anchors: 2 equal square UMAPs
+        multi_tile_frame_parity: uniform_square (<=1%)
+        legend_4d_parity: compact top-left bar
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      G:
+        script: src/panels/sfig07/sfig07_G.R
+        x_in: 9.55
+        y_in: 6.2
+        width_in: 3.9
+        height_in: 7.5
+        native_pkg: ggridges+patchwork
+        native_fn: Stacked PKM & LDHA pseudotime curves + subcluster ridges
+        native_level: L1
+        wiki_skeleton: gam-pseudotime-gene-curves + monocle2-ddrtree-pseudotime-ridges
+          (JTM skin)
+        geometry_topology: Top PKM + middle LDHA smoothed Monocle3 pseudotime curves
+          aligned over bottom ggridges 8-subcluster pseudotime ridges
+        frame_grid_separator: full_box + open_ridges
+        stroke_and_outliers: colored GAM curves + translucent ridges
+        legend_alignment: no_legend
+        palette_eyedropper:
+        - '#E4E99C'
+        - '#A4D99E'
+        - '#59AD6B'
+        - '#C5C2DC'
+        - '#8F8AC2'
+        - '#F1C47E'
+        - '#F0A58C'
+        - '#B4D8E7'
+        typography_callouts: Times New Roman bold PKM/LDHA titles & subcluster y-labels
+        typography_optical_scale: titles=8.8pt, y=7.2pt, x=8pt
+        spatial_proportion_anchors: 22%/22%/56% vertical stack
+        multi_tile_frame_parity: aligned_vertical_stack
+        legend_4d_parity: none
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'
+      H:
+        script: src/panels/sfig07/sfig07_H.R
+        x_in: 0.15
+        y_in: 9.55
+        width_in: 9.3
+        height_in: 4.15
+        native_pkg: gghalves+patchwork
+        native_fn: Native SpottedPy distance half-violins (2 PsA slides)
+        native_level: L1
+        wiki_skeleton: split-half-violin-pointrange (JTM skin)
+        geometry_topology: GSM7146857 & GSM7146858 native SpottedPy minimum distances
+          from CNBP+ macrophage hotspots (gold) vs coldspots (mint) to Glycolysis-MYC
+          hotspots (s14_spottedpy_native_distances_raw.tsv) & Acute Inflammation hotspots
+          (s14_spottedpy_ssgsea_distances_raw.tsv) + exact Wilcoxon P (SDY2213 4 RA
+          slides disclosed in notes)
+        frame_grid_separator: open_classic 1x2
+        stroke_and_outliers: half-violins + black median/IQR pointrange
+        legend_alignment: bottom_right_legend
+        palette_eyedropper:
+        - '#F2CA65'
+        - '#80C7B5'
+        typography_callouts: Times New Roman bold slide titles & italic P
+        typography_optical_scale: titles=8.6pt, axes=8pt, P=7.8pt
+        spatial_proportion_anchors: 2 equal panels
+        multi_tile_frame_parity: uniform_1x2
+        legend_4d_parity: bottom-right swatches
+        surface_and_background_layers: 'pure white #FFFFFF flat publication canvas
+          matching 400-DPI JTM 2026 original'

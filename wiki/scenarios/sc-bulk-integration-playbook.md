@@ -240,11 +240,14 @@ steps:
 |---|---|---|---|---|
 | **Step 1** | 单细胞锁定靶亚群 | 疾病组比例显著升高（Ro/e > 1）或主题打分最高 | `scrna-annotated-cells` | [[methods/cell-type-annotation]] · [[templates/cell-prop-flow-bar]] |
 | **Step 2** | 提取亚群分子特征 | 筛选亚群高特异 Marker（`pct.1` 高、`pct.2` 低）或轨迹基因 | `deg-result-table` | [[methods/differential-expression]] · [[methods/dynamic-feature-analysis]] |
+| **Step 2B（可选）** | 单细胞 LODO 折内特征验证 | 多数据集供体零重叠折内 `FindMarkers` + `AUCell` + 并列安全 `PRROC` AUPRC | `ml-multi-cohort-auc-matrix` | [[methods/binary-ml-benchmark]]（`lodo-infold-signature-benchmark`） |
 | **Step 3** | 跨组学交集收敛 | 单细胞核心基因 ∩ Bulk DEG/WGCNA 关键模块 | `candidate-biomarker-list` |  ·  |
 | **Step 4** | Bulk 投射与建模 | ssGSEA 量化 Bulk 中该亚群特征丰度，或构建 ML 风险模型 | `model-prediction-shap` |   · [[methods/shap-explanation]] |
 | **Step 5** | 外部队列临床验证 | 验证高/低亚群丰度或风险组生存差异（KM/Time-ROC/相关性） | `model-prediction-shap` | [[templates/km-paired-topbox-survminer]] · [[templates/aligned-table-arrow-forest]] ·  |
 | **Step 4 · BayesPrism** | 整数 counts 与带标签单细胞参考反卷积 | 保留逐样本连续 theta | `bulk-cell-abundance-table` | [[methods/immune-infiltration-tme]] |
 | **Step 5 · Cox 关联** | 同一队列连续 theta 与随访联合建模 | 按样本键对齐，检查终模 PH | `subgroup-effect-table` | [[methods/survival-prognosis-analysis]] · [[scenarios/clinical-prediction-survival]] |
+| **Step 4C（独立分支）** | 连续临床活动度协变量校正线性回归 | 患者去重 OLS + HC3 稳健 SE 与独立终点族 BH（禁套 EPV，不连 `model-prediction-shap`） | `linear-regression-forest-table` | [[methods/regression-resampling-evaluation]]（`multivar-lm-hc3-clinical-forest`） · [[templates/multivar-lm-adjusted-forest]] |
+| **Step 4D（独立分支）** | 病例-对照批量二项式 GLM 风险基因筛查 | 精确 `model.frame` EPV 与 1D 分离门禁（独立于 `model-prediction-shap`） | `binary-ml-predictions` | [[methods/binary-ml-benchmark]]（`binomial-glm-epv-separation-screen`） |
 
 ## 注意
 

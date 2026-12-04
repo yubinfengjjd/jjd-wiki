@@ -309,4 +309,4 @@ steps:
 <!-- user:start -->
 <!-- user:end -->
 
-- **泛关节炎外周血-滑膜跨组织单细胞与空间髓系免疫互作子树**：（覆盖 DoubletFinder/Harmony/ROGUE → SpottedPy 空间热点三元坐标 → MYC 代谢轨迹 → NK-巨噬细胞-T 通讯轴）
+- **泛关节炎外周血-滑膜跨组织单细胞与空间髓系免疫互作子树**：（覆盖 DoubletFinder/ROGUE/Harmony/LISI → noOverlap & DoRothEA A–E 活性/TF → Slingshot 同步主曲线 → 并行 Cell2location NB 解卷积 + Visium ssGSEA 按 `(slice_id, spot_id)` 汇合 → 原生 SpottedPy 空间热点三元距离 + 掩膜二维环面平移三组置换 → NK-巨噬细胞-T 通讯轴）
