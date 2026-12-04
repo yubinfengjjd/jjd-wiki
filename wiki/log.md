@@ -1574,3 +1574,5 @@
 ## [2026-12-04 07:52 UTC] scaffold native template unrooted-transcriptomic-tree-hull
 
 ## [2026-12-04 07:52 UTC] scaffold native template multi-cluster-strip-volcano
+
+## [2026-12-04 07:52 UTC] scaffold native template split-half-violin-raincloud-box
