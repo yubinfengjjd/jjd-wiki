@@ -29,6 +29,7 @@
 
 ### draft
 
+- [[templates/ggtern-gradient-spatial-ternary|三色渐变背景空间比例三元图]]
 
 ### ready
 
@@ -190,6 +191,7 @@
 - [[interfaces/render-category-points|分组数值与显式抖动表]]
 - [[interfaces/render-group-heatmap|分组热图长表]]
 - [[interfaces/render-grouped-values|分组细胞级数值表]]
+- [[interfaces/slice-group-stats|切片与分面预计算统计注记表]]
 - [[interfaces/cnv-chromosome-matrix|单细胞全染色体拷贝数变异（CNV）窗口矩阵长表]]
 - [[interfaces/scrna-raw-integer-counts|单细胞参考整数基因计数]]
 - [[interfaces/regression-fold-metrics|回归模型逐折评估指标表]]
@@ -197,6 +199,7 @@
 - [[interfaces/ora-enrichment-table|多亚群ORA功能通路富集结果表]]
 - [[interfaces/pathway-diff-table|多亚群通路活性差异统计表]]
 - [[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]]
+- [[interfaces/linear-regression-forest-table|多变量线性回归 Beta 效应量森林表]]
 - [[interfaces/candidate-biomarker-list|多算法筛选候选特征基因表]]
 - [[interfaces/ml-multi-cohort-auc-matrix|多算法组合跨队列 AUC 基准矩阵表]]
 - [[interfaces/deg-result-table|差异表达标准结果表]]
@@ -207,6 +210,7 @@
 - [[interfaces/render-feature-heatmap|特征×细胞表达矩阵长表]]
 - [[interfaces/render-correlation-heatmap|相似度矩阵长表]]
 - [[interfaces/spatial-nn-distance-table|空间转录组/蛋白组最近邻距离明细表]]
+- [[interfaces/spatial-ternary-table|空间转录组三元组成表]]
 - [[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
 - [[interfaces/rna-velocity-embedding-table|细胞潜空间坐标与RNA速率向量表]]
 - [[interfaces/render-dotplot-long|细胞类型 × 基因点图表]]
@@ -218,6 +222,7 @@
 - [[interfaces/render-cell-feature-values|细胞级特征值长表]]
 - [[interfaces/render-cell-membership|细胞级集合成员表]]
 - [[interfaces/cellchat-lr-table|细胞通讯配受体互作表]]
+- [[interfaces/group-feature-matrix|聚合分组×特征数值矩阵长表]]
 - [[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
 - [[interfaces/render-scatter-rgb|配对数值散点的预设颜色表]]
 - [[interfaces/render-group-summaries|预计算分组分布摘要表]]
@@ -272,6 +277,7 @@
 - [[chart-types/stacked-bar-flow|stacked-bar-flow]]
 - [[chart-types/table|table]]
 - [[chart-types/ternary|ternary]]
+- [[chart-types/tree|tree]]
 - [[chart-types/trend|trend]]
 - [[chart-types/umap|umap]]
 - [[chart-types/upset|upset]]

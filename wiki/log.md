@@ -1562,3 +1562,5 @@
 ## [2026-12-02 10:15 UTC] acceptance check methods/gene-set-scoring
 
 ## [2026-12-02 10:15 UTC] acceptance check methods/spatial-transcriptomics-microenvironment
+
+## [2026-12-04 07:51 UTC] scaffold native template ggtern-gradient-spatial-ternary
