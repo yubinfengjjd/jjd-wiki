@@ -183,8 +183,10 @@ steps:
   when: 将 Bulk 投射的亚群/通路评分与患者级连续临床活动度指标（如 DAS28、ESR、CRP）做年龄/性别协变量校正关联分析时
   inputs:
   - pathway-score-table
+  - clinical-continuous-outcome-table
   requires:
   - pathway-score-table
+  - clinical-continuous-outcome-table
   outputs:
   - linear-regression-forest-table
   interface: linear-regression-forest-table
@@ -193,8 +195,8 @@ steps:
   - templates/multivar-lm-adjusted-forest
   next_steps: []
   preconditions:
-  - 调用 multivar-lm-hc3-clinical-forest 前必须完成患者/样本级去重（拦截重复随访样本）；连续结局线性模型严禁套用二分类 EPV
-    规则（epv_applied=false），同步输出 OLS 与 HC3 异方差稳健标准误及各自独立的预设终点族 BH FDR；本分支独立于 model-prediction-shap。
+  - 必须以独立受试者/样本唯一键将 pathway-score-table（entity_id）与 clinical-continuous-outcome-table（sample_id，含连续临床结局及已声明协变量列）精确联接并完成患者级去重（严禁按行序拼接，缺失任一已声明协变量列立即报错拦截）。
+  - 调用 multivar-lm-hc3-clinical-forest 执行连续结局线性模型时严禁套用二分类 EPV 规则（epv_applied=false），同步输出 OLS 与 HC3 异方差稳健标准误及各自独立的预设终点族 BH FDR，输出直接对接 linear-regression-forest-table；本分支独立于 model-prediction-shap。
 - id: scbulk-step-4d-risk-gene-glm-epv
   step: 4
   title: 批量单因素二项式 Logistic GLM 风险基因筛查（精确 EPV 与分离门禁）
@@ -202,18 +204,19 @@ steps:
   when: 面向病例-对照二元临床队列对候选单细胞特征基因批量筛查正向风险基因时
   inputs:
   - candidate-biomarker-list
+  - bulk-expression-case-control-table
   requires:
   - candidate-biomarker-list
+  - bulk-expression-case-control-table
   outputs:
-  - binary-ml-predictions
-  interface: binary-ml-predictions
+  - gene-risk-glm-screen-table
+  interface: gene-risk-glm-screen-table
   templates:
   - methods/binary-ml-benchmark
   next_steps: []
   preconditions:
-  - 调用 binomial-glm-epv-separation-screen 按实际拟合 model.frame 精确计算 epv_fitted = min(n_ctrl,
-    n_case) / df_predictors，强制分流 zero_variance、complete_separation 与 quasi_complete_separation
-    特征并禁止其进入显著风险基因集合；本分支独立于 model-prediction-shap。
+  - 必须以唯一 sample_id 键精确对齐 Bulk 表达矩阵与病例/对照表（bulk-expression-case-control-table）并按 candidate-biomarker-list 筛取候选基因；原始二元结局 outcome01 严格限定为精确 {0, 1}（非二元或小数如 0.2/1.8 直接报错拒绝）。
+  - 调用 binomial-glm-epv-separation-screen 按实际拟合 model.frame 精确计算 epv_fitted = min(n_ctrl, n_case) / df_predictors，强制分流 zero_variance、complete_separation 与 quasi_complete_separation 特征并禁止其进入显著风险基因集合，输出逐基因效应表 gene-risk-glm-screen-table（不误用逐样本 binary-ml-predictions，亦独立于 model-prediction-shap）。
 ---
 # 单细胞 × Bulk 多组学联合决策树（Playbook）
 
@@ -246,8 +249,8 @@ steps:
 | **Step 5** | 外部队列临床验证 | 验证高/低亚群丰度或风险组生存差异（KM/Time-ROC/相关性） | `model-prediction-shap` | [[templates/km-paired-topbox-survminer]] · [[templates/aligned-table-arrow-forest]] ·  |
 | **Step 4 · BayesPrism** | 整数 counts 与带标签单细胞参考反卷积 | 保留逐样本连续 theta | `bulk-cell-abundance-table` | [[methods/immune-infiltration-tme]] |
 | **Step 5 · Cox 关联** | 同一队列连续 theta 与随访联合建模 | 按样本键对齐，检查终模 PH | `subgroup-effect-table` | [[methods/survival-prognosis-analysis]] · [[scenarios/clinical-prediction-survival]] |
-| **Step 4C（独立分支）** | 连续临床活动度协变量校正线性回归 | 患者去重 OLS + HC3 稳健 SE 与独立终点族 BH（禁套 EPV，不连 `model-prediction-shap`） | `linear-regression-forest-table` | [[methods/regression-resampling-evaluation]]（`multivar-lm-hc3-clinical-forest`） · [[templates/multivar-lm-adjusted-forest]] |
-| **Step 4D（独立分支）** | 病例-对照批量二项式 GLM 风险基因筛查 | 精确 `model.frame` EPV 与 1D 分离门禁（独立于 `model-prediction-shap`） | `binary-ml-predictions` | [[methods/binary-ml-benchmark]]（`binomial-glm-epv-separation-screen`） |
+| **Step 4C（独立分支）** | 连续临床活动度协变量校正线性回归 | `pathway-score-table` + `clinical-continuous-outcome-table` 按受试者键联接去重；OLS + HC3 稳健 SE 与独立终点族 BH（禁套 EPV，不连 `model-prediction-shap`） | `linear-regression-forest-table` | [[methods/regression-resampling-evaluation]]（`multivar-lm-hc3-clinical-forest`） · [[templates/multivar-lm-adjusted-forest]] |
+| **Step 4D（独立分支）** | 病例-对照批量二项式 GLM 风险基因筛查 | `candidate-biomarker-list` + `bulk-expression-case-control-table` 按样本键联接；精确 `model.frame` EPV 与 1D 分离门禁（输出逐基因效应表，独立于 `model-prediction-shap`） | `gene-risk-glm-screen-table` | [[methods/binary-ml-benchmark]]（`binomial-glm-epv-separation-screen`） |
 
 ## 注意
 

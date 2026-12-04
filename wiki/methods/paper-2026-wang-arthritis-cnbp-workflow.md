@@ -96,7 +96,7 @@ derived_templates:
 
 ## 不适用
 
-- 冻结12发现队列615,986细胞全量复刻（外周血与滑膜单细胞图谱、6切片GSE228972 Visium Cell2location与SpottedPy及掩膜2D环面平移置换、Bulk队列OLS+HC3与二项式GLM EPV筛查），方法学边界与外部队列缺口均于各图notes及source.json诚实披露。
+- 冻结12发现队列615,986细胞全量复刻（外周血与滑膜单细胞图谱、2 张公开 GSE228972 PsA 切片实算 Visium Cell2location 与 SpottedPy 及掩膜 2D 环面平移置换——原刊另 4 张 SDY2213 RA 切片按 Gate 1 Option B 排除、Bulk 队列 OLS+HC3 与二项式 GLM EPV 筛查），方法学边界与外部队列缺口均于各图 notes 及 source.json 诚实披露。
 
 ## 输入
 
