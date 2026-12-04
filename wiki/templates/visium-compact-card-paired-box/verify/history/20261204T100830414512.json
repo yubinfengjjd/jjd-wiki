@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-04T08:53:53.676859+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/visium-compact-card-paired-box/spec.json": "57251aeab53f18f75d7717f6b7e8d0fd5c029949ee18b04ffd3a5c99227f08bf",
+    "templates/visium-compact-card-paired-box/code/render.R": "ed359b8420cb875b3305631d3647a8bca872a988bb9cc04620b02a1a6d4162d9",
+    "interfaces/spatial-spot-feature-table#columns": "4ef4c18fc025d6bb11078a9a2d5426c22d37865ebeea4534383ab86e70b24c06",
+    "interfaces/render-grouped-values#columns": "a6c4f9415f7187efd79577cc42833d9ec5302dce9a62cc09aa4a67a54d073fe3",
+    "interfaces/slice-group-stats#columns": "fc16ba6a2da54b92ec738a16f6ab20545fffa6ec0746dd1caeb9fb68f379e824",
+    "templates/visium-compact-card-paired-box/example/render-grouped-values.csv": "03be5035826f7186f39de152b9e2dfae600879cc4eaacf6cd8b22e39fe676ffa",
+    "templates/visium-compact-card-paired-box/example/slice-group-stats.csv": "c7fd911dd33219be8f3d9dcd070172dbf54f88a46619c917ad461278852624bb",
+    "templates/visium-compact-card-paired-box/example/spatial-spot-feature-table.csv": "0b667818dd0105971891cf31bc09526cfde69ba0e88af0c3309d141fa3e43b5b"
+  },
+  "outputs": {
+    "png": "dd56e4088ebace502ba7552ff3fc897a738d68bf51636ede4bc8cad708fe6e11",
+    "pdf": "b363bb8b0dc29ea6ebc44422f37beb3b9e9f6f307f9c2a298566d695c3794bd2",
+    "svg": "54d01708d24a810d443602219a3209342e5fa7afb38aba795e5d35380df80739"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

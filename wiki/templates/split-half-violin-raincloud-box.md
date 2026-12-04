@@ -44,7 +44,7 @@ favorite: false
 
 ## 适用
 
-适用于多亚群（`K >= 2`）按中位数排序的通路/打分雨云分布对比，以及双组窄竖箱线+半小提琴对比。基于原生 `gghalves::geom_half_violin` + 偏置窄白箱线 + 可选参考中位红虚线，严格采用 `coord_cartesian` 保证 100% 未过滤观测参与分位计算，统计注记通过可选 `slice-group-stats.csv` 独立传入（零内联统计检验）。对应 Wang et al. (*Journal of Translational Medicine*, 2026;24:673) Fig. 2H / 5B / 6E / SFig. 8B / 12K 等 17 个面板标杆工艺。
+适用于多亚群（`K >= 2`）按中位数排序的通路/打分雨云分布对比，以及双组窄竖箱线+半小提琴对比。基于原生 `gghalves::geom_half_violin` + 偏置窄白箱线 + 可选参考中位红虚线，严格采用 `coord_cartesian` 保证 100% 未过滤观测参与分位计算，统计注记通过可选 `slice-group-stats.csv` 独立传入（零内联统计检验）。**统计注记唯一键约束**：传入非空注记表时强制按 `(slice_id/facet, feature, group_a/group_b)` 唯一收敛至 1 行（可由 `style.stat_slice_id`、`style.stat_feature`、`style.stat_group_a`、`style.stat_group_b` 显式消歧）；存在重复键、多条歧义匹配或无匹配行一律 `stop()` 报错拦截，杜绝静默取首行与输入行序敏感。对应 Wang et al. (*Journal of Translational Medicine*, 2026;24:673) Fig. 2H / 5B / 6E / SFig. 8B / 12K 等 17 个面板标杆工艺。
 
 ## 不适用
 

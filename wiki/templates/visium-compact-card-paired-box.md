@@ -45,7 +45,7 @@ favorite: false
 
 ## 适用
 
-适用于多张 Visium 空转切片以“带彩条标题卡片 + 等比无拉伸空间点云（`coord_fixed(1)`）+ 配对窄竖 `coord_cartesian` 箱线图与上游预计算统计注记”紧凑联排展示（零内联统计检验）。所有坐标朝向变换必须由 `style.coord_transform` 显式声明（`none|swap_xy|flip_x|flip_y|rot90_cw|rot90_ccw|neg_yx`），严禁未经配准自动旋转。对应 Wang et al. (*Journal of Translational Medicine*, 2026;24:673) Fig. 8A / 4A / 5F / SFig. 8A 标杆工艺。
+适用于多张 Visium 空转切片以“带彩条标题卡片 + 等比无拉伸空间点云（`coord_fixed(1)`）+ 配对窄竖 `coord_cartesian` 箱线图与上游预计算统计注记”紧凑联排展示（零内联统计检验）。所有坐标朝向变换必须由 `style.coord_transform` 显式声明（`none|swap_xy|flip_x|flip_y|rot90_cw|rot90_ccw|neg_yx`），严禁未经配准自动旋转。**统计注记唯一键约束**：`slice-group-stats.csv` 强制按 `(slice_id, feature, group_a/group_b)` 唯一收敛至 1 行（可由 `style.stat_feature`、`style.stat_group_a`、`style.stat_group_b` 显式指定）；存在重复键、多条歧义匹配或无匹配行一律 `stop()` 报错拦截，杜绝静默取首行与输入行序敏感。对应 Wang et al. (*Journal of Translational Medicine*, 2026;24:673) Fig. 8A / 4A / 5F / SFig. 8A 标杆工艺。
 
 ## 不适用
 

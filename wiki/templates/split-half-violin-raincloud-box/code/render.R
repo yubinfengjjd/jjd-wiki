@@ -46,21 +46,6 @@ df$value    <- as.numeric(df$value)
 df <- df[is.finite(df$value) & !is.na(df$celltype) & nzchar(df$celltype), , drop = FALSE]
 if (nrow(df) == 0L) stop("Input render-grouped-values.csv has 0 finite rows.")
 
-# Optional precomputed stat note table (ZERO inline statistical tests!)
-st_path <- file.path(data_dir, "slice-group-stats.csv")
-stat_note_txt <- ""
-if (file.exists(st_path)) {
-  st <- as.data.frame(readr::read_csv(st_path, show_col_types = FALSE))
-  if (nrow(st) > 0L) {
-    if ("stat_label" %in% colnames(st) && nzchar(as.character(st$stat_label[1]))) {
-      stat_note_txt <- as.character(st$stat_label[1])
-    } else if ("p_value" %in% colnames(st) && is.finite(as.numeric(st$p_value[1]))) {
-      pv <- as.numeric(st$p_value[1])
-      stat_note_txt <- if (pv < 2.2e-16) "P < 2.2e\u221216" else sprintf("P = %.3g", pv)
-    }
-  }
-}
-
 mode_val <- if (!is.null(style$mode)) as.character(style$mode) else "multi_raincloud"
 sort_med <- if (!is.null(style$sort_by_median)) isTRUE(style$sort_by_median) else TRUE
 show_ref <- if (!is.null(style$show_ref_median)) isTRUE(style$show_ref_median) else TRUE
@@ -77,6 +62,77 @@ meds <- tapply(df$value, df$x_cat, stats::median, na.rm = TRUE)
 cat_lvls <- if (sort_med) names(sort(meds, decreasing = TRUE)) else unique(df$x_cat)
 df$x_cat <- factor(df$x_cat, levels = cat_lvls)
 nc <- length(cat_lvls)
+
+# Optional precomputed stat note table with strict unique-key matching (ZERO inline stats, ZERO silent first-row fallback!)
+st_path <- file.path(data_dir, "slice-group-stats.csv")
+stat_note_txt <- ""
+if (file.exists(st_path)) {
+  st <- as.data.frame(readr::read_csv(st_path, show_col_types = FALSE))
+  if (nrow(st) > 0L) {
+    req_st_cols <- c("slice_id", "feature", "group_a", "group_b", "p_value")
+    if (!all(req_st_cols %in% colnames(st))) {
+      stop("Missing required columns in slice-group-stats.csv: ", paste(setdiff(req_st_cols, colnames(st)), collapse = ", "))
+    }
+    st$slice_id <- as.character(st$slice_id)
+    st$feature  <- as.character(st$feature)
+    st$group_a  <- as.character(st$group_a)
+    st$group_b  <- as.character(st$group_b)
+    dup_st <- duplicated(paste(st$slice_id, st$feature, st$group_a, st$group_b, sep = "\t"))
+    if (any(dup_st)) {
+      stop("Ambiguous duplicate (slice_id, feature, group_a, group_b) keys in slice-group-stats.csv: count=", sum(dup_st))
+    }
+
+    req_sl <- if (!is.null(style$stat_slice_id) && nzchar(as.character(style$stat_slice_id))) {
+      as.character(style$stat_slice_id)
+    } else if (identical(use_col, "group") && length(unique(df$celltype)) == 1L) {
+      c(unique(df$celltype)[1], "Global")
+    } else if (length(unique(df$group)) == 1L) {
+      c(unique(df$group)[1], "Global")
+    } else {
+      "Global"
+    }
+    cand <- st[st$slice_id %in% req_sl, , drop = FALSE]
+
+    req_feat <- if (!is.null(style$stat_feature) && nzchar(as.character(style$stat_feature))) as.character(style$stat_feature) else ""
+    if (nzchar(req_feat)) {
+      cand <- cand[cand$feature == req_feat, , drop = FALSE]
+    }
+
+    req_ga <- if (!is.null(style$stat_group_a) && nzchar(as.character(style$stat_group_a))) as.character(style$stat_group_a) else ""
+    req_gb <- if (!is.null(style$stat_group_b) && nzchar(as.character(style$stat_group_b))) as.character(style$stat_group_b) else ""
+    if (nzchar(req_ga) && nzchar(req_gb)) {
+      cand <- cand[(cand$group_a == req_ga & cand$group_b == req_gb) | (cand$group_a == req_gb & cand$group_b == req_ga), , drop = FALSE]
+    } else if (nc == 2L) {
+      cand <- cand[
+        (cand$group_a == cat_lvls[1] & cand$group_b == cat_lvls[2]) |
+        (cand$group_a == cat_lvls[2] & cand$group_b == cat_lvls[1]),
+        , drop = FALSE
+      ]
+    } else {
+      cand <- cand[cand$group_b == "All" | cand$group_a %in% c("All", "All_clusters", "Global"), , drop = FALSE]
+    }
+
+    if (nrow(cand) == 0L) {
+      stop(sprintf(
+        "No matching stat row in slice-group-stats.csv for slice_id in [%s], feature='%s', categories=[%s].",
+        paste(req_sl, collapse = ", "), req_feat, paste(cat_lvls, collapse = ", ")
+      ))
+    }
+    if (nrow(cand) > 1L) {
+      stop(sprintf(
+        "Ambiguous multiple (%d) matching stat rows in slice-group-stats.csv for slice_id in [%s], feature='%s', categories=[%s]; disambiguate via style.stat_slice_id / style.stat_feature / style.stat_group_a / style.stat_group_b.",
+        nrow(cand), paste(req_sl, collapse = ", "), req_feat, paste(cat_lvls, collapse = ", ")
+      ))
+    }
+    st_row <- cand[1, , drop = FALSE]
+    if ("stat_label" %in% colnames(st_row) && !is.na(st_row$stat_label[1]) && nzchar(as.character(st_row$stat_label[1]))) {
+      stat_note_txt <- as.character(st_row$stat_label[1])
+    } else if (is.finite(as.numeric(st_row$p_value[1]))) {
+      pv <- as.numeric(st_row$p_value[1])
+      stat_note_txt <- if (pv < 2.2e-16) "P < 2.2e\u221216" else sprintf("P = %.3g", pv)
+    }
+  }
+}
 
 # Safe zero-variance jitter ONLY for half-violin KDE (boxplot uses exact raw values!)
 v_span <- diff(range(df$value, na.rm = TRUE))

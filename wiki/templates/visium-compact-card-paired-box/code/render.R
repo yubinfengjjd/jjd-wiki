@@ -87,6 +87,53 @@ bx$value    <- as.numeric(bx$value)
 bx <- bx[is.finite(bx$value), , drop = FALSE]
 
 st$slice_id <- as.character(st$slice_id)
+st$feature  <- as.character(st$feature)
+st$group_a  <- as.character(st$group_a)
+st$group_b  <- as.character(st$group_b)
+dup_st <- duplicated(paste(st$slice_id, st$feature, st$group_a, st$group_b, sep = "\t"))
+if (any(dup_st)) {
+  stop("Ambiguous duplicate (slice_id, feature, group_a, group_b) keys in slice-group-stats.csv: count=", sum(dup_st))
+}
+
+resolve_slice_stat <- function(st_df, sl, d_sp_sl, present_g, style_cfg) {
+  cand <- st_df[st_df$slice_id == sl, , drop = FALSE]
+  req_feat <- if (!is.null(style_cfg$stat_feature) && nzchar(as.character(style_cfg$stat_feature))) {
+    as.character(style_cfg$stat_feature)
+  } else {
+    uf <- unique(as.character(d_sp_sl$feature))
+    if (length(uf) == 1L) uf[1] else ""
+  }
+  if (nzchar(req_feat)) {
+    cand <- cand[cand$feature == req_feat, , drop = FALSE]
+  }
+  req_ga <- if (!is.null(style_cfg$stat_group_a) && nzchar(as.character(style_cfg$stat_group_a))) as.character(style_cfg$stat_group_a) else ""
+  req_gb <- if (!is.null(style_cfg$stat_group_b) && nzchar(as.character(style_cfg$stat_group_b))) as.character(style_cfg$stat_group_b) else ""
+  if (nzchar(req_ga) && nzchar(req_gb)) {
+    cand <- cand[(cand$group_a == req_ga & cand$group_b == req_gb) | (cand$group_a == req_gb & cand$group_b == req_ga), , drop = FALSE]
+  } else if (length(present_g) == 2L) {
+    cand <- cand[
+      (cand$group_a == present_g[1] & cand$group_b == present_g[2]) |
+      (cand$group_a == present_g[2] & cand$group_b == present_g[1]),
+      , drop = FALSE
+    ]
+  } else if (length(present_g) >= 3L) {
+    cand <- cand[cand$group_b == "All" | cand$group_a %in% c("All", "All_clusters", "Global"), , drop = FALSE]
+  }
+  if (nrow(cand) == 0L) {
+    stop(sprintf(
+      "No matching stat row in slice-group-stats.csv for slice_id='%s', feature='%s', groups=[%s].",
+      sl, req_feat, paste(present_g, collapse = ", ")
+    ))
+  }
+  if (nrow(cand) > 1L) {
+    stop(sprintf(
+      "Ambiguous multiple (%d) matching stat rows in slice-group-stats.csv for slice_id='%s', feature='%s', groups=[%s]; disambiguate via style.stat_feature / style.stat_group_a / style.stat_group_b.",
+      nrow(cand), sl, req_feat, paste(present_g, collapse = ", ")
+    ))
+  }
+  cand[1, , drop = FALSE]
+}
+
 slices <- unique(sp$slice_id)
 sp_grps <- unique(sp$group)
 bx_grps <- unique(bx$group)
@@ -149,12 +196,12 @@ build_card <- function(sl) {
   } else {
     present_g <- intersect(bx_grps, unique(d_bx$group))
     d_bx$group <- factor(d_bx$group, levels = present_g)
-    st_row <- st[st$slice_id == sl, , drop = FALSE]
-    p_txt <- if (nrow(st_row) > 0L && "stat_label" %in% colnames(st_row) && nzchar(as.character(st_row$stat_label[1]))) {
+    st_row <- resolve_slice_stat(st, sl, d_sp, present_g, style)
+    p_txt <- if ("stat_label" %in% colnames(st_row) && !is.na(st_row$stat_label[1]) && nzchar(as.character(st_row$stat_label[1]))) {
       as.character(st_row$stat_label[1])
-    } else if (nrow(st_row) > 0L) {
+    } else {
       fmt_p(as.numeric(st_row$p_value[1]))
-    } else ""
+    }
 
     q98 <- max(tapply(d_bx$value, d_bx$group, function(v) stats::quantile(v, 0.98, na.rm = TRUE)), na.rm = TRUE)
     if (!is.finite(q98) || q98 <= 0) q98 <- max(d_bx$value, na.rm = TRUE) + 0.1

@@ -9,13 +9,17 @@
     },
     "stat_notes": {
       "interface": "slice-group-stats",
-      "description": "可选上游预计算统计注记表（按分面/全局键绑定展示文本，零内联统计检验）",
+      "description": "可选上游预计算统计注记表（按 (slice_id/facet, feature, group_a/group_b) 唯一匹配，歧义/重复键/不匹配直接报错，零内联统计检验）",
       "required": false
     }
   },
   "style": {
     "title": "",
     "mode": "multi_raincloud",
+    "stat_slice_id": null,
+    "stat_feature": null,
+    "stat_group_a": null,
+    "stat_group_b": null,
     "sort_by_median": true,
     "show_ref_median": true,
     "ref_line_col": "#B83227",
