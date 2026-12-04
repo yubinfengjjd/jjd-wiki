@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-04T08:54:04.149969+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/black-canvas-kde-umap-density/spec.json": "04b09f569dfec554c50d5a2d86c39fd2851321d813627cbc283f0a5ea379d4a8",
+    "templates/black-canvas-kde-umap-density/code/render.R": "45b42d49e460c3c61e38d49029db7c702360c55f689bfc247788f3769311d381",
+    "interfaces/render-umap-groups#columns": "cf1987a23260380478ab2ab2c122bbe1723a19182d057af1a701a70ca3a34a7f",
+    "templates/black-canvas-kde-umap-density/example/render-umap-groups.csv": "a974c1f8116ac312915627750e72974d2ea3154942c0f735e5583c780ad33320"
+  },
+  "outputs": {
+    "png": "f8ed622057cf25cdcae7558c699b5e846f3e6c6c98c3f49b51a9c0872b98cac5",
+    "pdf": "dff2685c4f965f78292fbfc72fffae16ef7c0b10e25209644a87a9630e2398b2",
+    "svg": "1968da2ea05e7bd3b630619a44d23a411a13b2c52ed662f1488c6226db3aef5d"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
