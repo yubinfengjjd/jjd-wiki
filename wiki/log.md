@@ -1672,3 +1672,5 @@
 ## [2026-12-04 10:33 UTC] acceptance check split-half-violin-raincloud-box
 
 ## [2026-12-04 10:38 UTC] acceptance check methods/regression-resampling-evaluation
+
+## [2026-12-04 11:21 UTC] ready paper-2026-wang-arthritis-cnbp-workflow

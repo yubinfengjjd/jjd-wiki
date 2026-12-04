@@ -150,16 +150,13 @@
 
 ## 组合流程
 
-### draft
-
-- [[methods/paper-2026-wang-arthritis-cnbp-workflow|泛关节炎外周血-滑膜CNBP+髓系与空间免疫互作复刻]] — 文献《Single-cell and spatial profiling of per》纯生信方法拆解与复刻组合流程（已剔除湿实验，含正文-附加材料映射与双份代码存档）。
-
 ### ready
 
 - [[methods/paper-2026-cai-brca-stromal-workflow|乳腺癌单细胞与空转基质图谱复刻流程]] — 文献《Integration of single-cell and spatial t》纯生信方法拆解与复刻组合流程（已剔除湿实验，含正文-附加材料映射与双份代码存档）。
 - [[methods/asthma-lactylation-workflow|乳酸化与代谢研究分析流程]] — 保留来源步骤、参数与分组差异的研究流程；共同分析引用现有家族，所有来源分支未重跑。
 - [[methods/uc-ptm-workflow|修饰分型与模型分析流程]] — 保留来源步骤、参数与分组差异的研究流程；共同分析引用现有家族，所有来源分支未重跑。
 - [[methods/scrna-preprocess-doublet-qc-harmony|单细胞预处理、批次校正与聚类]] — 青光眼课题的预处理、QC、双细胞与 Harmony 组合流程记录；单步方法见对应家族。
+- [[methods/paper-2026-wang-arthritis-cnbp-workflow|泛关节炎外周血-滑膜CNBP+髓系与空间免疫互作复刻]] — 文献《Single-cell and spatial profiling of per》纯生信方法拆解与复刻组合流程（已剔除湿实验，含正文-附加材料映射与双份代码存档）。
 - [[methods/ptc-spp1-tam-multiomics-ml-workflow|甲状腺乳头状癌 SPP1+ TAM 多组学与111组合ML预测流程]] — 文献《AI-driven multi-omics identifies SPP1⁺ tumor-associated macrophages as a therapeutic target and predicts lymph node metastasis in papillary thyroid cancer》（Sun et al., npj Precision Oncology 2026;10:452, PMID 43064763, PMC13788201）全原生 R/Python 多组学与防泄漏 111 组合机器学习复刻流程，覆盖 12 张计算主附图（92 原子 Panel + 17 诚实排除面板，Fig. 6A–D 另于 workflow.exclusions 排除）、18 份分析脚本（27 唯一 1:1 步骤）、37 套铁律 7 gold 模板及 12 份分层披露说明。
 - [[methods/uc-spatial-workflows|空间转录组分支与推断边界]] — 区分原空间探索、整理版主线、历史 CellTrek/伪超分辨与 RCTD+CellChat 最终来源及其后处理，保留算法替代的真实含义。
 

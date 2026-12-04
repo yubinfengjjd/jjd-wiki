@@ -2,7 +2,7 @@
 type: method
 id: paper-2026-wang-arthritis-cnbp-workflow
 title: 泛关节炎外周血-滑膜CNBP+髓系与空间免疫互作复刻
-status: draft
+status: ready
 method_kind: workflow
 tags:
 - single-cell
