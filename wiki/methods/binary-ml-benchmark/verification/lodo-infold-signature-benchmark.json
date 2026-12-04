@@ -3,14 +3,15 @@
   "implementation": "lodo-infold-signature-benchmark",
   "method_id": "binary-ml-benchmark",
   "state": "passed",
-  "verified_at": "2026-12-04T09:30:14+00:00",
-  "scope": "Synthetic 3-dataset x 6-donor 180-cell + 90 non-lineage fixture (explicit lfc_thresholds=0.2, min_pct=0.05, auc_max_rank_frac=0.25); verified zero-leakage in-fold FindMarkers + AUCell + tie-safe PRROC AUPRC + donor-overlap rejection.",
+  "verified_at": "2026-12-04T10:25:07+00:00",
+  "scope": "Synthetic 3-dataset x 6-donor 180-cell + 90 non-lineage fixture (explicit lfc_thresholds=0.2, min_pct=0.05, auc_max_rank_frac=0.25); verified zero-leakage in-fold FindMarkers + AUCell + tie-safe PRROC AUPRC + donor-overlap rejection + unique cell_id alignment under shuffled order & bad-key rejection.",
   "command": "<RSCRIPT> --vanilla example/verify_lodo-infold-signature-benchmark.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "c54c172b3fb6653ff922582b1894214816b599e221daaee9e5250e5ed160a408",
+  "driver_sha256": "8490fe8693dc9e100ec5a6a3dc081362bf18ee3a9557a778e9bde1da755f8f5d",
   "checks": [
     "n_folds=3, max_donor_overlap=0",
     "mean_auroc=1.000, mean_auprc=1.000 (pos_rate=0.600)",
     "non_lineage_excluded_per_fold=5/5/5",
+    "shuffled_order_ds2_exact_match=true, missing_dup_mismatch_cell_id_rejected=true",
     "donor_leakage_guard_caught=true, tie_safe_auprc_unittest=true",
     "label_modes_verified=in_atlas_signature_replay,independent_external_label"
   ],
@@ -21,11 +22,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/lodo_infold_signature_benchmark.R": "19596e63c8933cc998de79511e8b72c64d1e31c7def06960a5f0228deb4f118d"
+    "code/lodo_infold_signature_benchmark.R": "1da29855028aaa1ebdb5bf721e6ee34ebf25f6409dd35199409a07a29c1a7635"
   },
   "output_sha256": {
-    "checks.json": "754fd0c89ab0eb47f66f1d5a6185449a22d0f213fea15b268825a0a3dcaf231f",
+    "checks.json": "150fb0be61bbf102332bfd292fd7e38fdff1364b592774ea0bb79259cbbab476",
     "lodo_metrics.csv": "8c09d6058ca32bf89c11f7c9ca903a539691a3cb3d73fa7520ca5301e37ee4f3",
-    "params_used.json": "eddde9fb6c65aeb1dbcfcd05a2a96ab974fb1ed877eea0d61488ada48cff1aa5"
+    "params_used.json": "dbc6635b1272ddd98355e6b3ac9b06f40ecc76496bf2852da4c898cb20740515"
   }
 }

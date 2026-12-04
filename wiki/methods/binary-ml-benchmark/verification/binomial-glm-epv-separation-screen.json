@@ -3,14 +3,15 @@
   "implementation": "binomial-glm-epv-separation-screen",
   "method_id": "binary-ml-benchmark",
   "state": "passed",
-  "verified_at": "2026-12-04T09:30:22+00:00",
-  "scope": "Synthetic 30-sample (15 ctrl / 15 case) 4-feature edge-case fixture (valid + zero_variance + complete_separation + quasi_complete_separation); verified exact model.frame EPV and 1D separation guards.",
+  "verified_at": "2026-12-04T10:25:08+00:00",
+  "scope": "Synthetic 30-sample (15 ctrl / 15 case) 4-feature edge-case fixture (valid + zero_variance + complete_separation + quasi_complete_separation); verified exact model.frame EPV, 1D separation guards, and strict rejection of fractional 0.2/1.8 outcomes.",
   "command": "<RSCRIPT> --vanilla example/verify_binomial-glm-epv-separation-screen.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "3f46f63984e348884baf5d526cad484857a5e7dcdd3ad39e5ff7180b832bd313",
+  "driver_sha256": "2202ea06dd3e48c38df3f39969c21ac3676b27deb9198836cf66f6481941e88c",
   "checks": [
     "n_features=4, n_retained_valid=1",
     "epv_fitted=15, df_predictors=1",
     "edge_cases_detected=zero_variance/complete_separation/quasi_complete_separation",
+    "fractional_0.2_1.8_and_nonbinary_rejected=true",
     "separated_and_constant_excluded_from_risk_call=true"
   ],
   "environment": {
@@ -20,10 +21,10 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/binomial_glm_epv_separation_screen.R": "aa92052e39b324e01ccf1ee7397e3d697283560d8b11371847d79bb55a0f8264"
+    "code/binomial_glm_epv_separation_screen.R": "4404be96312b854200fea1e2b2fc12a1dc7b0217669b46dd93c1d27977858728"
   },
   "output_sha256": {
-    "checks.json": "df65578bc270d97240ad0c006abb63c2ef975e43665b7990d5058cf4b2bc6ca8",
+    "checks.json": "5339814420d04c3dad7e2b2b9b963064a2ce2c7511c37a389cf96252e91e5ec2",
     "glm_epv_screen_results.csv": "58f915988bf14873b3bd94ce27aafc7d1716a8a777e72fc2aac520c02c2fd457",
     "params_used.json": "0ae1aef45043341afa6ff07e013d18f5dddf94bae5a39a78ae47a48e2bb06214"
   }

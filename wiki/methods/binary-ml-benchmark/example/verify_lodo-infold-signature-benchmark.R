@@ -85,6 +85,70 @@ res_ext <- run_lodo_infold_signature_benchmark(
   seed = 42L
 )
 
+# Regression 1: shuffled row/column order must align strictly by unique cell ID (DS2 exact cell match)
+set.seed(999L)
+perm_main <- sample.int(nrow(meta_df))
+perm_cols <- sample.int(ncol(mat))
+perm_nl_r <- sample.int(nrow(nl_meta))
+perm_nl_c <- sample.int(ncol(nl_mat))
+meta_shuf <- meta_df[perm_main, , drop = FALSE]
+meta_shuf$cell_id <- rownames(meta_shuf)
+rownames(meta_shuf) <- NULL
+mat_shuf <- mat[, perm_cols, drop = FALSE]
+nl_meta_shuf <- nl_meta[perm_nl_r, , drop = FALSE]
+nl_meta_shuf$cell_id <- rownames(nl_meta_shuf)
+rownames(nl_meta_shuf) <- NULL
+nl_mat_shuf <- nl_mat[, perm_nl_c, drop = FALSE]
+
+res_shuf <- run_lodo_infold_signature_benchmark(
+  counts_mat = mat_shuf,
+  meta_df = meta_shuf,
+  cell_id_col = "cell_id",
+  label_mode = "in_atlas_signature_replay",
+  lfc_thresholds = c(0.2),
+  min_pct = 0.05,
+  auc_max_rank_frac = 0.25,
+  non_lineage_counts = nl_mat_shuf,
+  non_lineage_meta = nl_meta_shuf,
+  non_lineage_lfc = 0.5,
+  seed = 42L
+)
+
+ds2_orig <- res$metrics[res$metrics$heldout_dataset == "DS2", ]
+ds2_shuf <- res_shuf$metrics[res_shuf$metrics$heldout_dataset == "DS2", ]
+stopifnot(
+  isTRUE(all.equal(res_shuf$metrics, res$metrics, tolerance = 1e-12)),
+  identical(ds2_orig$n_test_cells, ds2_shuf$n_test_cells),
+  identical(ds2_orig$auroc, ds2_shuf$auroc),
+  identical(ds2_orig$auprc, ds2_shuf$auprc),
+  isTRUE(res_shuf$params_used$cell_id_strictly_aligned)
+)
+
+# Regression 2: missing / duplicated / mismatched cell IDs must error immediately
+mat_nokey <- mat
+colnames(mat_nokey) <- NULL
+nokey_caught <- FALSE
+tryCatch(
+  run_lodo_infold_signature_benchmark(mat_nokey, meta_df, lfc_thresholds = c(0.2), min_pct = 0.05),
+  error = function(e) { nokey_caught <<- grepl("colnames", conditionMessage(e)) }
+)
+
+meta_dupkey <- meta_shuf
+meta_dupkey$cell_id[2] <- meta_dupkey$cell_id[1]
+dupkey_caught <- FALSE
+tryCatch(
+  run_lodo_infold_signature_benchmark(mat_shuf, meta_dupkey, cell_id_col = "cell_id", lfc_thresholds = c(0.2), min_pct = 0.05),
+  error = function(e) { dupkey_caught <<- grepl("duplicated cell IDs", conditionMessage(e)) }
+)
+
+meta_badkey <- meta_shuf
+meta_badkey$cell_id[1] <- "WRONG_CELL_ID"
+badkey_caught <- FALSE
+tryCatch(
+  run_lodo_infold_signature_benchmark(mat_shuf, meta_badkey, cell_id_col = "cell_id", lfc_thresholds = c(0.2), min_pct = 0.05),
+  error = function(e) { badkey_caught <<- grepl("cell ID set mismatch", conditionMessage(e)) }
+)
+
 stopifnot(
   nrow(res$metrics) == 3L,
   res$params_used$max_donor_overlap == 0L,
@@ -94,7 +158,10 @@ stopifnot(
   all(res$metrics$auroc > 0.75),
   all(res$metrics$auprc > res$metrics$pos_rate),
   all(res$metrics$n_sig_excluded >= 1L),
-  isTRUE(leak_caught)
+  isTRUE(leak_caught),
+  isTRUE(nokey_caught),
+  isTRUE(dupkey_caught),
+  isTRUE(badkey_caught)
 )
 
 utils::write.csv(res$metrics, file.path(args$out, "lodo_metrics.csv"), row.names = FALSE)
@@ -103,7 +170,7 @@ if (requireNamespace("jsonlite", quietly = TRUE)) {
 }
 
 writeLines(sprintf(
-  '{"scope":"Synthetic 3-dataset x 6-donor 180-cell + 90 non-lineage fixture (explicit lfc_thresholds=0.2, min_pct=0.05, auc_max_rank_frac=0.25); verified zero-leakage in-fold FindMarkers + AUCell + tie-safe PRROC AUPRC + donor-overlap rejection.","checks":["n_folds=%d, max_donor_overlap=%d","mean_auroc=%.3f, mean_auprc=%.3f (pos_rate=%.3f)","non_lineage_excluded_per_fold=%s","donor_leakage_guard_caught=true, tie_safe_auprc_unittest=true","label_modes_verified=in_atlas_signature_replay,independent_external_label"]}',
+  '{"scope":"Synthetic 3-dataset x 6-donor 180-cell + 90 non-lineage fixture (explicit lfc_thresholds=0.2, min_pct=0.05, auc_max_rank_frac=0.25); verified zero-leakage in-fold FindMarkers + AUCell + tie-safe PRROC AUPRC + donor-overlap rejection + unique cell_id alignment under shuffled order & bad-key rejection.","checks":["n_folds=%d, max_donor_overlap=%d","mean_auroc=%.3f, mean_auprc=%.3f (pos_rate=%.3f)","non_lineage_excluded_per_fold=%s","shuffled_order_ds2_exact_match=true, missing_dup_mismatch_cell_id_rejected=true","donor_leakage_guard_caught=true, tie_safe_auprc_unittest=true","label_modes_verified=in_atlas_signature_replay,independent_external_label"]}',
   nrow(res$metrics), res$params_used$max_donor_overlap,
   mean(res$metrics$auroc), mean(res$metrics$auprc), mean(res$metrics$pos_rate),
   paste(res$metrics$n_sig_excluded, collapse = "/")

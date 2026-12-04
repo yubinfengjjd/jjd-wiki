@@ -50,6 +50,19 @@ tryCatch(
   error = function(e) { dup_caught <<- grepl("Duplicate sample IDs", conditionMessage(e)) }
 )
 
+# Regression: missing declared covariate column must error immediately (never silently degrade model)
+df_nosex <- df[, setdiff(colnames(df), "sex"), drop = FALSE]
+missing_cov_caught <- FALSE
+tryCatch(
+  run_multivar_lm_hc3_clinical_forest(
+    df_nosex, "cnbp_score", c("DAS28_CRP"), cov_cols = c("age", "sex"), sample_col = "patient_id"
+  ),
+  error = function(e) {
+    msg <- conditionMessage(e)
+    missing_cov_caught <<- grepl("Missing declared covariate", msg) && grepl("sex", msg)
+  }
+)
+
 ft <- res$forest_table
 stopifnot(
   nrow(ft) == 2L,
@@ -59,7 +72,8 @@ stopifnot(
   all(abs(ft$se_hc3 - ft$se_ols) > 1e-6),
   all(c("fdr_bh_ols", "fdr_bh_hc3", "shapiro_resid_p", "heteroscedasticity_p", "max_cooks_d") %in% colnames(ft)),
   isFALSE(res$params_used$epv_applied),
-  isTRUE(dup_caught)
+  isTRUE(dup_caught),
+  isTRUE(missing_cov_caught)
 )
 
 utils::write.csv(ft, file.path(args$out, "forest_table.csv"), row.names = FALSE)
@@ -68,6 +82,6 @@ if (requireNamespace("jsonlite", quietly = TRUE)) {
 }
 
 writeLines(sprintf(
-  '{"scope":"Synthetic 60-patient covariate-adjusted clinical regression fixture (1 homoscedastic + 1 heteroscedastic endpoint); verified OLS + HC3 robust SE, separate BH families, duplicate-sample guard, and epv_applied=false.","checks":["n_endpoints=%d, epv_applied=false","duplicate_sample_guard_caught=true","se_hc3_differs_from_se_ols=true","sandwich=%s, lmtest=%s"]}',
+  '{"scope":"Synthetic 60-patient covariate-adjusted clinical regression fixture (1 homoscedastic + 1 heteroscedastic endpoint); verified OLS + HC3 robust SE, separate BH families, duplicate-sample guard, missing-covariate rejection, and epv_applied=false.","checks":["n_endpoints=%d, epv_applied=false","duplicate_sample_guard_caught=true, missing_declared_covariate_rejected=true","se_hc3_differs_from_se_ols=true","sandwich=%s, lmtest=%s"]}',
   nrow(ft), res$params_used$sandwich_version, res$params_used$lmtest_version
 ), file.path(args$out, "checks.json"), useBytes = TRUE)

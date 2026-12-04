@@ -16,7 +16,16 @@ run_multivar_lm_hc3_clinical_forest <- function(df, predictor_col, endpoints,
   if (!is.character(endpoints) || length(endpoints) < 1L || any(!endpoints %in% colnames(df))) {
     stop("endpoints must be non-empty column names present in df")
   }
-  cov_use <- intersect(cov_cols, colnames(df))
+  if (is.null(cov_cols)) {
+    cov_use <- character(0)
+  } else {
+    if (!is.character(cov_cols)) stop("cov_cols must be a character vector or NULL")
+    missing_cov <- setdiff(cov_cols, colnames(df))
+    if (length(missing_cov) > 0L) {
+      stop("Missing declared covariate column(s) in df: ", paste(missing_cov, collapse = ", "))
+    }
+    cov_use <- cov_cols
+  }
   if (!is.null(sample_col)) {
     if (!sample_col %in% colnames(df)) stop("sample_col not found in df")
     if (anyDuplicated(df[[sample_col]])) {

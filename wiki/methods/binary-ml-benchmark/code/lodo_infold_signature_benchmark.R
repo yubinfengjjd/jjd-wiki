@@ -12,10 +12,53 @@ compute_tie_safe_auprc <- function(scores, labels01) {
   as.numeric(pr$auc.integral)
 }
 
+.align_counts_and_meta <- function(mat, meta, cell_id_col = NULL, tag = "primary") {
+  mat_ids <- colnames(mat)
+  if (is.null(mat_ids) || length(mat_ids) != ncol(mat) || anyNA(mat_ids) || any(!nzchar(mat_ids))) {
+    stop(sprintf("[%s] counts matrix must have non-empty, non-NA unique colnames (cell IDs)", tag))
+  }
+  if (anyDuplicated(mat_ids) > 0L) {
+    stop(sprintf("[%s] duplicated cell IDs found in counts matrix colnames", tag))
+  }
+  meta <- as.data.frame(meta, stringsAsFactors = FALSE)
+  if (!is.null(cell_id_col)) {
+    if (!cell_id_col %in% colnames(meta)) {
+      stop(sprintf("[%s] declared cell_id_col '%s' not found in metadata", tag, cell_id_col))
+    }
+    meta_ids <- as.character(meta[[cell_id_col]])
+    key_src <- paste0("column:", cell_id_col)
+  } else if ("cell_id" %in% colnames(meta)) {
+    meta_ids <- as.character(meta[["cell_id"]])
+    key_src <- "column:cell_id"
+  } else {
+    meta_ids <- rownames(meta)
+    key_src <- "rownames"
+  }
+  if (is.null(meta_ids) || length(meta_ids) != nrow(meta) || anyNA(meta_ids) || any(!nzchar(meta_ids))) {
+    stop(sprintf("[%s] metadata must provide non-empty, non-NA unique cell IDs (%s)", tag, key_src))
+  }
+  if (anyDuplicated(meta_ids) > 0L) {
+    stop(sprintf("[%s] duplicated cell IDs found in metadata (%s)", tag, key_src))
+  }
+  if (length(mat_ids) != length(meta_ids) || !setequal(mat_ids, meta_ids)) {
+    miss_in_meta <- setdiff(mat_ids, meta_ids)
+    extra_in_meta <- setdiff(meta_ids, mat_ids)
+    stop(sprintf(
+      "[%s] cell ID set mismatch between counts colnames and metadata (%s): missing_in_meta=%d, extra_in_meta=%d",
+      tag, key_src, length(miss_in_meta), length(extra_in_meta)
+    ))
+  }
+  idx <- match(mat_ids, meta_ids)
+  meta_aligned <- meta[idx, , drop = FALSE]
+  rownames(meta_aligned) <- mat_ids
+  list(meta = meta_aligned, key_source = key_src)
+}
+
 run_lodo_infold_signature_benchmark <- function(counts_mat, meta_df,
                                                 dataset_col = "dataset",
                                                 donor_col = "donor_id",
                                                 label_col = "is_target",
+                                                cell_id_col = NULL,
                                                 label_mode = c("in_atlas_signature_replay", "independent_external_label"),
                                                 lfc_thresholds = c(0.1, 0.2, 0.3),
                                                 min_pct = 0.10,
@@ -29,6 +72,15 @@ run_lodo_infold_signature_benchmark <- function(counts_mat, meta_df,
   }
   label_mode <- match.arg(label_mode)
   if (ncol(counts_mat) != nrow(meta_df)) stop("ncol(counts_mat) must equal nrow(meta_df)")
+  aligned_main <- .align_counts_and_meta(counts_mat, meta_df, cell_id_col = cell_id_col, tag = "primary")
+  meta_df <- aligned_main$meta
+  if (!is.null(non_lineage_counts) || !is.null(non_lineage_meta)) {
+    if (is.null(non_lineage_counts) || is.null(non_lineage_meta)) {
+      stop("non_lineage_counts and non_lineage_meta must both be provided together")
+    }
+    aligned_nl <- .align_counts_and_meta(non_lineage_counts, non_lineage_meta, cell_id_col = cell_id_col, tag = "non_lineage")
+    non_lineage_meta <- aligned_nl$meta
+  }
   for (req_c in c(dataset_col, donor_col, label_col)) {
     if (!req_c %in% colnames(meta_df)) stop("Missing required column in meta_df: ", req_c)
   }
@@ -159,6 +211,8 @@ run_lodo_infold_signature_benchmark <- function(counts_mat, meta_df,
     dataset_col = dataset_col,
     donor_col = donor_col,
     label_col = label_col,
+    cell_id_alignment_key = aligned_main$key_source,
+    cell_id_strictly_aligned = TRUE,
     label_mode = label_mode,
     lfc_thresholds = as.numeric(lfc_thresholds),
     min_pct = as.numeric(min_pct),

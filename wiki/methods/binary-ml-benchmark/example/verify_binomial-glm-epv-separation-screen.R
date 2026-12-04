@@ -45,6 +45,24 @@ res <- run_binomial_glm_epv_separation_screen(
 df <- res$results
 rownames(df) <- df$gene
 
+# Regression: fractional 0.2 / 1.8 and non-binary outcomes must be rejected BEFORE any integer truncation
+y_frac <- as.numeric(y)
+y_frac[1] <- 0.2
+y_frac[16] <- 1.8
+frac_caught <- FALSE
+tryCatch(
+  run_binomial_glm_epv_separation_screen(expr_mat, y_frac),
+  error = function(e) { frac_caught <<- grepl("strictly exact binary 0/1", conditionMessage(e)) }
+)
+
+y_nonbin <- y
+y_nonbin[1] <- 2L
+nonbin_caught <- FALSE
+tryCatch(
+  run_binomial_glm_epv_separation_screen(expr_mat, y_nonbin),
+  error = function(e) { nonbin_caught <<- grepl("strictly exact binary 0/1", conditionMessage(e)) }
+)
+
 stopifnot(
   nrow(df) == 4L,
   all(df$df_predictors == 1L),
@@ -60,7 +78,9 @@ stopifnot(
   isFALSE(df["GENE_COMP_SEP", "is_risk_p05"]),
   identical(df["GENE_QUASI_SEP", "separation_type"], "quasi_complete_separation"),
   identical(df["GENE_QUASI_SEP", "disposition"], "flagged_quasi_complete_separation"),
-  isFALSE(df["GENE_QUASI_SEP", "is_risk_p05"])
+  isFALSE(df["GENE_QUASI_SEP", "is_risk_p05"]),
+  isTRUE(frac_caught),
+  isTRUE(nonbin_caught)
 )
 
 utils::write.csv(df, file.path(args$out, "glm_epv_screen_results.csv"), row.names = FALSE)
@@ -69,6 +89,6 @@ if (requireNamespace("jsonlite", quietly = TRUE)) {
 }
 
 writeLines(sprintf(
-  '{"scope":"Synthetic 30-sample (15 ctrl / 15 case) 4-feature edge-case fixture (valid + zero_variance + complete_separation + quasi_complete_separation); verified exact model.frame EPV and 1D separation guards.","checks":["n_features=%d, n_retained_valid=%d","epv_fitted=15, df_predictors=1","edge_cases_detected=zero_variance/complete_separation/quasi_complete_separation","separated_and_constant_excluded_from_risk_call=true"]}',
+  '{"scope":"Synthetic 30-sample (15 ctrl / 15 case) 4-feature edge-case fixture (valid + zero_variance + complete_separation + quasi_complete_separation); verified exact model.frame EPV, 1D separation guards, and strict rejection of fractional 0.2/1.8 outcomes.","checks":["n_features=%d, n_retained_valid=%d","epv_fitted=15, df_predictors=1","edge_cases_detected=zero_variance/complete_separation/quasi_complete_separation","fractional_0.2_1.8_and_nonbinary_rejected=true","separated_and_constant_excluded_from_risk_call=true"]}',
   nrow(df), res$params_used$n_retained_valid
 ), file.path(args$out, "checks.json"), useBytes = TRUE)

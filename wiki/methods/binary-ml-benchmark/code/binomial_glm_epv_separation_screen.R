@@ -11,9 +11,20 @@ run_binomial_glm_epv_separation_screen <- function(expr_mat, outcome01,
   expr_mat <- as.matrix(expr_mat)
   storage.mode(expr_mat) <- "numeric"
   if (is.null(rownames(expr_mat))) rownames(expr_mat) <- paste0("feature_", seq_len(nrow(expr_mat)))
+  if (is.factor(outcome01) || is.character(outcome01) || is.logical(outcome01) || !is.numeric(outcome01)) {
+    stop("outcome01 must be a numeric/integer vector containing strictly exact 0, 1, or NA")
+  }
+  if (ncol(expr_mat) != length(outcome01)) stop("ncol(expr_mat) must equal length(outcome01)")
+  non_na_y <- outcome01[!is.na(outcome01)]
+  if (any(!is.finite(non_na_y))) stop("outcome01 contains non-finite values")
+  bad_y <- non_na_y[!(non_na_y == 0 | non_na_y == 1)]
+  if (length(bad_y) > 0L) {
+    stop(sprintf(
+      "outcome01 must contain strictly exact binary 0/1 values (rejected non-binary/fractional values: %s)",
+      paste(utils::head(unique(bad_y), 5), collapse = ", ")
+    ))
+  }
   y_all <- as.integer(outcome01)
-  if (ncol(expr_mat) != length(y_all)) stop("ncol(expr_mat) must equal length(outcome01)")
-  if (any(!is.na(y_all) & !(y_all %in% c(0L, 1L)))) stop("outcome01 must be binary 0/1 (or NA)")
   if (!is.numeric(min_samples) || min_samples < 4) stop("min_samples must be >= 4")
   if (!is.numeric(epv_threshold) || epv_threshold <= 0) stop("epv_threshold must be > 0")
 
