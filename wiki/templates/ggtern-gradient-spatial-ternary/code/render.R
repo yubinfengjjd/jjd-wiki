@@ -133,30 +133,38 @@ bg_mesh <- build_bg_mesh(grid_n)
 
 make_one <- function(sl) {
   d <- df[df$slice_id == sl, , drop = FALSE]
-  ggtern::ggtern(data = d, ggplot2::aes(x = L_pct, y = T_pct, z = R_pct)) +
-    ggplot2::geom_polygon(
+  ggtern::ggtern() +
+    geom_polygon(
       data = bg_mesh,
-      ggplot2::aes(x = L, y = T, z = R, group = tid, fill = I(col_hex)),
-      colour = NA, show.legend = FALSE, inherit.aes = FALSE
+      aes(x = L, y = T, z = R, group = tid, fill = I(col_hex)),
+      colour = NA, show.legend = FALSE
     ) +
-    ggplot2::geom_point(ggplot2::aes(colour = group), size = pt_sz, alpha = pt_alp) +
-    ggplot2::scale_colour_manual(values = pal_grp, name = NULL, drop = FALSE) +
-    ggplot2::ggtitle(sl) +
-    ggtern::Tlab("") + ggtern::Llab("") + ggtern::Rlab("") +
+    geom_point(
+      data = d,
+      aes(x = L_pct, y = T_pct, z = R_pct, fill = group),
+      shape = 21, colour = "#333333", stroke = 0.28, size = pt_sz * 1.45, alpha = pt_alp
+    ) +
+    scale_fill_manual(values = pal_grp, name = NULL, drop = FALSE) +
+    ggtitle(sl) +
+    ggtern::Tlab("x") + ggtern::Llab("y") + ggtern::Rlab("z") +
     ggtern::Tarrowlab(ax_lbls[1]) + ggtern::Larrowlab(ax_lbls[2]) + ggtern::Rarrowlab(ax_lbls[3]) +
     ggtern::theme_bw(base_size = 8.4, base_family = font_fam) +
     ggtern::theme_showarrows() +
+    ggtern::theme_clockwise() +
     ggtern::theme_gridsontop() +
-    ggplot2::theme(
-      plot.title = ggplot2::element_text(size = 9.4, face = "bold", hjust = 0.5, colour = "#111111"),
-      tern.axis.title = ggplot2::element_blank(),
-      tern.axis.arrow.text = ggplot2::element_text(size = 7.2, face = "bold", colour = "#111111"),
-      tern.axis.text = ggplot2::element_text(size = 6.8, colour = "#222222"),
-      tern.panel.grid.major = ggplot2::element_line(colour = "#FFFFFF", linewidth = 0.45),
-      tern.panel.grid.minor = ggplot2::element_blank(),
+    ggtern::theme_nomask() +
+    theme(
+      plot.title = element_text(size = 9.4, face = "bold", hjust = 0.5, colour = "#111111"),
+      tern.axis.title = element_text(size = 8.4, face = "bold", colour = "#111111"),
+      tern.axis.arrow.text = element_text(size = 7.4, face = "bold", colour = "#111111"),
+      tern.axis.text = element_text(size = 7.0, face = "bold", colour = "#222222"),
+      tern.axis.arrow.sep = 0.12,
+      tern.panel.background = element_rect(fill = "transparent", colour = NA),
+      tern.panel.grid.major = element_line(colour = "#A8B4A0", linewidth = 0.35),
+      tern.panel.grid.minor = element_blank(),
       legend.position = "none",
-      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
-      plot.margin = ggplot2::margin(4, 6, 4, 6)
+      plot.background = element_rect(fill = "white", colour = NA),
+      plot.margin = margin(4, 6, 8, 6)
     )
 }
 
