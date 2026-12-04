@@ -3,12 +3,12 @@
   "implementation": "libra-singlecell-donor-boundary",
   "method_id": "differential-expression",
   "state": "passed",
-  "verified_at": "2026-12-04T14:17:17+00:00",
+  "verified_at": "2026-12-04T14:35:23+00:00",
   "scope": "Real pmc13788201 tumor myeloid scRNA sparse slice (200 genes x 120 cells; LN+ n=1 donor vs LN- n=2 donors; explicit min_cells=3L/min_reps=1L, production defaults 10L/2L); verified sparse dgCMatrix preservation, explicit case/ref labels, post-filter empty-arm & min_reps & negative-count & key-conflict rejection, sign alignment, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_libra-singlecell-donor-boundary.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "ad19278b30d47cf2b40ef730ed2def15cf8c5496d5d09a1f9c332f471b645774",
+  "driver_sha256": "da6bbe75245ace7d1a74c6fff31bff897876e2faaa14c6247611f524b79f6ae0",
   "checks": [
-    "genes_tested=200, aligned_sign_cor=0.9279, sign_flipped=true",
+    "genes_tested=200, aligned_sign_cor=1.0000, sign_flipped=true",
     "donor_collinear_warning=true, inference_scope=descriptive_singlecell_only",
     "sparse_preserved=true, delta_pct_and_padj_BH_finite=true",
     "missing_labels_empty_arm_neg_and_keyconflict_rejected=true",
@@ -21,11 +21,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/libra_singlecell_donor_boundary.R": "b0e6b44d8838cd70177a84493b04eae372c424043e5e34d5fae477b3c05fb318"
+    "code/libra_singlecell_donor_boundary.R": "872eb9ae7c443e5a4f9a43c17ee54b9bfb583c21982b132fc6eb6b41cbb36206"
   },
   "output_sha256": {
-    "checks.json": "add9100afe322596ec267b250a39fd775458c612beb29a97ac59dfbebdd7f2e8",
-    "libra_de_table.csv": "578455a6cd260832fd2a71f23d6346c3724d8de8d1c23bd86e61766cddb548cb",
-    "params_used.json": "2b1d1d110326fafced3372bfdb8858e848c8fcff95fd4482c2881d1aa1ce8ac7"
+    "checks.json": "e496df94c6dd071e060748fcdb542862a5db086b38f0932e45a760052d81715d",
+    "libra_de_table.csv": "71c4218c6dd9d338df2ed74cc0b17810c5f7616d900fc434d443e50465a76a7c",
+    "params_used.json": "95a71b7040839269e06a98b1ffa2299d8c1ef960671d192b4387d58ed40477db"
   }
 }

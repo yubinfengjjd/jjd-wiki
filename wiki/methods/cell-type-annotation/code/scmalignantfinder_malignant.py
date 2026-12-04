@@ -188,8 +188,9 @@ def run_scmalignantfinder(
     np.random.seed(int(seed))
 
     test_meta, test_align = _align_meta_to_counts(counts_df, meta_df, cell_id_col, tag="test")
-    test_genes = sorted(str(g) for g in counts_df.index)
-    counts_sorted = counts_df.loc[test_genes]
+    test_gene_map = {str(g): g for g in counts_df.index}
+    test_genes = sorted(test_gene_map)
+    counts_sorted = counts_df.loc[[test_gene_map[g] for g in test_genes]]
     test_cells = test_meta.index.tolist()
     test_cell_set = set(test_cells)
 
@@ -211,6 +212,8 @@ def run_scmalignantfinder(
             train_cell_ids = set(h5_ref.obs_names.astype(str).tolist())
             if "cell_id" in h5_ref.obs.columns:
                 train_cell_ids |= set(h5_ref.obs["cell_id"].dropna().astype(str).tolist())
+            if cell_id_col is not None and cell_id_col in h5_ref.obs.columns:
+                train_cell_ids |= set(h5_ref.obs[cell_id_col].dropna().astype(str).tolist())
             n_train_cells = int(h5_ref.n_obs)
             overlap_cells = sorted(train_cell_ids & test_cell_set)
             n_overlapping_cells = len(overlap_cells)
@@ -268,12 +271,12 @@ def run_scmalignantfinder(
             else:
                 train_source = "independent_reference_matrix"
 
-            ref_genes = {str(g) for g in ref_counts_df.index}
-            shared_genes = sorted(set(test_genes) & ref_genes)
+            ref_gene_map = {str(g): g for g in ref_counts_df.index}
+            shared_genes = sorted(set(test_genes) & set(ref_gene_map))
             if len(shared_genes) < 5:
                 raise ValueError(f"Too few shared genes between reference and test matrices ({len(shared_genes)} < 5)")
-            ref_sub = ref_counts_df.loc[shared_genes]
-            test_sub = counts_df.loc[shared_genes]
+            ref_sub = ref_counts_df.loc[[ref_gene_map[g] for g in shared_genes]]
+            test_sub = counts_df.loc[[test_gene_map[g] for g in shared_genes]]
             ref_ad = ad.AnnData(
                 X=ref_sub.to_numpy(dtype=np.float32).T,
                 obs=ref_meta.copy(),

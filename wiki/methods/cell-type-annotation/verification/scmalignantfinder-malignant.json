@@ -3,10 +3,10 @@
   "implementation": "scmalignantfinder-malignant",
   "method_id": "cell-type-annotation",
   "state": "passed",
-  "verified_at": "2026-12-04T14:16:34+00:00",
+  "verified_at": "2026-12-04T14:34:50+00:00",
   "scope": "Real GSE197177 PDAC epithelial slice (110 genes x 50 ref + 24 disjoint test cells); verified cross-entry (matrix & train_h5ad_path) cell-overlap leakage refusal & explicit smoke warning receipts, hash-seed-invariant sorted feature training, negative/key-conflict guards, and complete params_used.",
   "command": "<PYTHON> -X utf8 example/verify_scmalignantfinder-malignant.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "c1a00ee5bc2e63f96beb52cfce8f2ffb68d10d5811e5034703ad401cd3f4360d",
+  "driver_sha256": "3ae91bcc7946f5af992a7cc306ea60651859e1794d18cbf5f346715a2da96937",
   "checks": [
     "ref_cells=50, test_cells=24",
     "predictions={'Malignant': 21, 'Normal': 3}",
@@ -24,7 +24,7 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/scmalignantfinder_malignant.py": "16291cdf5ba2f9100c43322f1828d018418250d3108e5a22aee66bc34913eb8f"
+    "code/scmalignantfinder_malignant.py": "f26d37273715edba07a97145f62fb1865e3e1f5014f4dc68584bb421c2f855e2"
   },
   "output_sha256": {
     "checks.json": "a4ac3b6129e9cbaa1b265c9d7435ad9b0840c0e5bbe020316fab0aec54a96f2e",

@@ -76,6 +76,56 @@ stopifnot(
   identical(res_opp$params_used$sign_alignment_scope, "per_cell_type")
 )
 
+# Skewed-expression regression: single cell type, 30 cells & 3 donors per arm, constant library size,
+# skewed genes where few high-expressing cells in B vs ubiquitous low expression in A make mean(log1p(B)) < mean(log1p(A))
+# while linear mean(CPM_B) > mean(CPM_A) -> avg_logFC MUST match native Seurat::FoldChange(ident.1="B", ident.2="A")!
+nc_sk <- 30L
+sk_genes <- paste0("SK", 1:10)
+sk_cts <- matrix(0, nrow = 10L, ncol = 2L * nc_sk,
+                 dimnames = list(sk_genes, c(paste0("A_", seq_len(nc_sk)), paste0("B_", seq_len(nc_sk)))))
+# SK1..SK5: ubiquitous low (2 counts in all 30 A cells) vs sparse high (60 counts in 4 B cells, 0 in 26 B cells)
+# -> linear mean(B)=8 > linear mean(A)=2, while mean(log1p(CPM)) in B is LOWER than in A!
+for (g in 1:5) {
+  sk_cts[g, 1:nc_sk] <- 2
+  sk_cts[g, (nc_sk + 1L):(nc_sk + 4L)] <- 60
+}
+# SK6..SK9: modest filler counts; SK10: library-size balancer so every cell has identical total UMI = 1000
+for (g in 6:9) sk_cts[g, ] <- 10
+sk_cts[10, ] <- 1000 - colSums(sk_cts[1:9, , drop = FALSE])
+stopifnot(all(colSums(sk_cts) == 1000), all(sk_cts >= 0))
+
+sk_meta <- data.frame(
+  cell_id = colnames(sk_cts),
+  cell_type = rep("Epi", 2L * nc_sk),
+  label = c(rep("A", nc_sk), rep("B", nc_sk)),
+  replicate = c(rep(paste0("DA", 1:3), each = 10L), rep(paste0("DB", 1:3), each = 10L)),
+  stringsAsFactors = FALSE
+)
+res_sk <- run_libra_singlecell_donor_boundary(
+  Matrix::Matrix(sk_cts, sparse = TRUE), sk_meta,
+  case_label = "B", ref_label = "A", min_cells = 5L, min_reps = 2L
+)
+# Compare directly against native Seurat::FoldChange(ident.1 = "B", ident.2 = "A")
+# Note: Libra::run_de reports natural-log avg_logFC (= avg_log2FC * log(2))
+srt_sk <- Seurat::CreateSeuratObject(counts = sk_cts, meta.data = data.frame(label = sk_meta$label, row.names = sk_meta$cell_id))
+srt_sk <- Seurat::NormalizeData(srt_sk, verbose = FALSE)
+SeuratObject::Idents(srt_sk) <- "label"
+fc_native <- Seurat::FoldChange(srt_sk, ident.1 = "B", ident.2 = "A")
+tb_sk <- res_sk$de_table
+sk_sub <- tb_sk[tb_sk$gene %in% paste0("SK", 1:5), , drop = FALSE]
+stopifnot(
+  nrow(sk_sub) == 5L,
+  # Verify our fixture genuinely flips log-mean diff vs linear-mean FoldChange
+  all(sk_sub$empirical_diff_case_minus_ref < 0),
+  all(fc_native[sk_sub$gene, "avg_log2FC"] > 0),
+  # Every gene's aligned avg_logFC MUST agree in sign and natural-log value with native Seurat::FoldChange("B", "A")
+  all(sign(tb_sk$avg_logFC) == sign(fc_native[tb_sk$gene, "avg_log2FC"])),
+  all(abs(tb_sk$avg_logFC - fc_native[tb_sk$gene, "avg_log2FC"] * log(2)) < 1e-6),
+  all(abs(tb_sk$linear_log2fc_case_vs_ref - fc_native[tb_sk$gene, "avg_log2FC"]) < 1e-6),
+  all(sk_sub$avg_logFC > 0),
+  identical(res_sk$params_used$sign_alignment_reference, "linear_mean_log2fc_pseudocount1")
+)
+
 # Negative guards: omitted labels, empty post-filter arm, production min_reps=2L rejecting 1-donor arm, negative sparse counts, rownames conflict
 expect_error(run_libra_singlecell_donor_boundary(cts_sp, meta_df, min_cells = 3L, min_reps = 1L))
 expect_error(run_libra_singlecell_donor_boundary(cts_sp, meta_df, case_label = "ABSENT_ARM", ref_label = "LN-", min_cells = 3L, min_reps = 1L))

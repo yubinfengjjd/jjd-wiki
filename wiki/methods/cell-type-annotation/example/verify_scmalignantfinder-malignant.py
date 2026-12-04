@@ -112,6 +112,63 @@ with tempfile.TemporaryDirectory(prefix="smf_ver_") as td:
     assert res_h5_ov["params_used"]["self_train_smoke_leakage_warning"] is True
     assert res_h5_ov["params_used"]["train_source"] == "self_train_smoke_overlapping_h5ad"
 
+    # 3f) H5AD with synthetic obs_names ('ref-row-*') but overlapping custom cell_id_col ('barcode')
+    bc_obs = meta.copy().reset_index(drop=True)
+    bc_obs["barcode"] = cnt.columns.astype(str).tolist()
+    bc_obs.index = pd.Index([f"ref-row-{i}" for i in range(len(bc_obs))])
+    bc_ad = ad.AnnData(
+        X=cnt.to_numpy(dtype=np.float32).T,
+        obs=bc_obs,
+        var=pd.DataFrame(index=cnt.index.astype(str)),
+    )
+    bc_ad.obs["Raw_annotation"] = bc_obs["malignancy_status"].astype(str).values
+    bc_h5 = tdp / "overlap_barcode_ref.h5ad"
+    bc_ad.write_h5ad(bc_h5)
+
+    meta_test_bc = meta.loc[test_ids].copy().reset_index(drop=True)
+    meta_test_bc["barcode"] = list(test_ids)
+    try:
+        run_scmalignantfinder(
+            cnt[test_ids], meta_test_bc, train_h5ad_path=bc_h5, cell_id_col="barcode", seed=42
+        )
+        raise AssertionError("Expected ValueError for overlapping H5AD custom cell_id_col='barcode'")
+    except ValueError as exc:
+        assert "leakage" in str(exc).lower() or "overlapping" in str(exc).lower()
+
+    res_bc_ov = run_scmalignantfinder(
+        cnt[test_ids], meta_test_bc, train_h5ad_path=bc_h5, cell_id_col="barcode",
+        allow_self_train_smoke=True, seed=42,
+    )
+    assert res_bc_ov["params_used"]["n_overlapping_cells"] == len(test_ids)
+    assert res_bc_ov["params_used"]["self_train_smoke_leakage_warning"] is True
+    assert res_bc_ov["params_used"]["train_source"] == "self_train_smoke_overlapping_h5ad"
+
+# 3g) Integer Entrez gene index (101..100+ng) must match string gene index identically without KeyError
+entrez_ints = list(range(101, 101 + cnt.shape[0]))
+cnt_int = cnt.copy()
+cnt_int.index = pd.Index(entrez_ints)
+cnt_str = cnt.copy()
+cnt_str.index = pd.Index([str(g) for g in entrez_ints])
+res_entrez_int = run_scmalignantfinder(
+    cnt_int[test_ids], meta.loc[test_ids],
+    ref_counts_df=cnt_int[ref_ids], ref_meta_df=meta.loc[ref_ids],
+    label_col="malignancy_status", seed=42,
+)
+res_entrez_str = run_scmalignantfinder(
+    cnt_str[test_ids], meta.loc[test_ids],
+    ref_counts_df=cnt_str[ref_ids], ref_meta_df=meta.loc[ref_ids],
+    label_col="malignancy_status", seed=42,
+)
+assert np.allclose(
+    res_entrez_int["predictions"]["malignancy_probability"].to_numpy(),
+    res_entrez_str["predictions"]["malignancy_probability"].to_numpy(),
+    atol=1e-12,
+)
+assert (
+    res_entrez_int["predictions"]["scMalignantFinder_prediction"].tolist()
+    == res_entrez_str["predictions"]["scMalignantFinder_prediction"].tolist()
+)
+
 # 3d) Overlapping matrix + allow_self_train_smoke=True -> MUST record n_overlapping_cells & leakage_warning=True!
 res_mat_ov = run_scmalignantfinder(
     cnt[test_ids], meta.loc[test_ids],

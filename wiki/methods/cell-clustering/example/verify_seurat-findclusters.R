@@ -85,6 +85,13 @@ stopifnot(
   identical(attr(res_alt_polluted, "params_used")$graph_name, "ALT_altpca_snn")
 )
 
+# Legacy 7-positional call regression: graph_name appended AFTER seed so 7th positional arg stays seed!
+res_pos7 <- run_seurat_clustering(srt_alt, "pca", 1:2, 0.3, 1L, 8L, 11L)
+stopifnot(
+  identical(attr(res_pos7, "params_used")$seed, 11L),
+  identical(attr(res_pos7, "params_used")$graph_name, "RNA_pca_snn")
+)
+
 # Negative guards: invalid algorithm, dims overflow, k_param >= ncol, resolution <= 0, missing reduction, non-Seurat object
 expect_error(run_seurat_clustering(srt, reduction = "pca", dims = 1:15, algorithm = 9L))
 expect_error(run_seurat_clustering(srt, reduction = "pca", dims = 1:99))

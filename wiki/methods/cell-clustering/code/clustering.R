@@ -9,7 +9,7 @@
 
 run_seurat_clustering <- function(object, reduction = "pca", dims = 1:30,
                                   resolution = 0.8, algorithm = 1L,
-                                  k_param = 20L, graph_name = NULL, seed = 11L) {
+                                  k_param = 20L, seed = 11L, graph_name = NULL) {
   if (!requireNamespace("Seurat", quietly = TRUE)) stop("Missing required R package: Seurat")
   if (!requireNamespace("SeuratObject", quietly = TRUE)) stop("Missing required R package: SeuratObject")
   if (!inherits(object, "Seurat")) stop("object must be a Seurat object")

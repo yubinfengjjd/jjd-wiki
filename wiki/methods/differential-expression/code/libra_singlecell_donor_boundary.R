@@ -161,19 +161,22 @@ run_libra_singlecell_donor_boundary <- function(
   ), stringsAsFactors = FALSE)
   if (nrow(de_df) == 0L) stop("Libra::run_de returned 0 tested genes after filtering")
 
-  # Purely sparse log1p normalization (never densifies counts matrix)
+  # Purely sparse CPM & log1p normalization (never densifies counts matrix)
   lib_sz <- pmax(Matrix::colSums(cts), 1)
-  dmat <- cts %*% Matrix::Diagonal(x = 10000 / lib_sz)
+  cpm_mat <- cts %*% Matrix::Diagonal(x = 10000 / lib_sz)
+  cpm_mat <- Matrix::drop0(cpm_mat)
+  rownames(cpm_mat) <- rownames(cts)
+  colnames(cpm_mat) <- colnames(cts)
+  dmat <- cpm_mat
   dmat@x <- log1p(dmat@x)
   dmat <- Matrix::drop0(dmat)
-  rownames(dmat) <- rownames(cts)
-  colnames(dmat) <- colnames(cts)
 
-  # Strictly compute pct_case, pct_ref, delta_pct, empirical diff, donor counts, and sign alignment
-  # PER cell_type x gene x arm (NEVER pooled across distinct cell types!)
+  # Strictly compute pct_case, pct_ref, delta_pct, linear-mean log2FC (Seurat::FoldChange parity),
+  # auxiliary log-mean diff, donor counts, and sign alignment PER cell_type x gene x arm
   de_df$pct_case <- NA_real_
   de_df$pct_ref <- NA_real_
   de_df$delta_pct <- NA_real_
+  de_df$linear_log2fc_case_vs_ref <- NA_real_
   de_df$empirical_diff_case_minus_ref <- NA_real_
   de_df$avg_logFC_raw_libra <- de_df$avg_logFC
   de_df$n_donors_case_ct <- NA_integer_
@@ -202,9 +205,16 @@ run_libra_singlecell_donor_boundary <- function(
     mean_neg <- Matrix::rowMeans(dmat[genes_ct, neg_idx, drop = FALSE])
     emp_diff <- unname(as.numeric(mean_pos - mean_neg))
 
+    # Exact Seurat::FoldChange linear-mean ratio log2((sum(expm1(data_case)) + 1)/n_case) - log2((sum(expm1(data_ref)) + 1)/n_ref)
+    # Never conflated with mean(log1p) difference, which can invert sign on skewed sparse-high vs ubiquitous-low genes!
+    cpm_pos <- (Matrix::rowSums(cpm_mat[genes_ct, pos_idx, drop = FALSE]) + 1) / length(pos_idx)
+    cpm_neg <- (Matrix::rowSums(cpm_mat[genes_ct, neg_idx, drop = FALSE]) + 1) / length(neg_idx)
+    lin_lfc <- unname(as.numeric(log2(cpm_pos) - log2(cpm_neg)))
+
     de_df$pct_case[row_idx] <- unname(as.numeric(pct_pos))
     de_df$pct_ref[row_idx] <- unname(as.numeric(pct_neg))
     de_df$delta_pct[row_idx] <- unname(as.numeric(pct_pos - pct_neg))
+    de_df$linear_log2fc_case_vs_ref[row_idx] <- lin_lfc
     de_df$empirical_diff_case_minus_ref[row_idx] <- emp_diff
 
     n_dc_ct <- length(unique(rep_vec[pos_idx]))
@@ -213,17 +223,20 @@ run_libra_singlecell_donor_boundary <- function(
     de_df$n_donors_ref_ct[row_idx] <- as.integer(n_dr_ct)
     per_ct_donor_counts[[ct]] <- list(n_donors_case = as.integer(n_dc_ct), n_donors_ref = as.integer(n_dr_ct))
 
-    # Align Libra avg_logFC orientation strictly within THIS cell_type against empirical (case - ref)
+    # Align Libra avg_logFC orientation strictly within THIS cell_type against exact linear-mean FoldChange (case vs ref)
     raw_lfc <- de_df$avg_logFC_raw_libra[row_idx]
-    agree_score <- sum(sign(raw_lfc) * sign(emp_diff), na.rm = TRUE)
-    cor_ct <- suppressWarnings(stats::cor(raw_lfc, emp_diff, use = "complete.obs"))
-    flip_ct <- (is.finite(cor_ct) && cor_ct < 0) || (!is.finite(cor_ct) && agree_score < 0)
+    dot_ct <- sum(raw_lfc * lin_lfc, na.rm = TRUE)
+    agree_score <- sum(sign(raw_lfc) * sign(lin_lfc), na.rm = TRUE)
+    cor_ct <- suppressWarnings(stats::cor(raw_lfc, lin_lfc, use = "complete.obs"))
+    flip_ct <- (is.finite(dot_ct) && dot_ct < 0) ||
+      ((!is.finite(dot_ct) || dot_ct == 0) && is.finite(cor_ct) && cor_ct < 0) ||
+      ((!is.finite(dot_ct) || dot_ct == 0) && !is.finite(cor_ct) && agree_score < 0)
     if (flip_ct) {
       de_df$avg_logFC[row_idx] <- -raw_lfc
       any_sign_flipped <- TRUE
     }
     per_ct_sign_flipped[[ct]] <- isTRUE(flip_ct)
-    per_ct_sign_cor[[ct]] <- suppressWarnings(stats::cor(de_df$avg_logFC[row_idx], emp_diff, use = "complete.obs"))
+    per_ct_sign_cor[[ct]] <- suppressWarnings(stats::cor(de_df$avg_logFC[row_idx], lin_lfc, use = "complete.obs"))
   }
 
   de_df$contrast <- paste0(case_label, "_vs_", ref_label)
@@ -237,7 +250,7 @@ run_libra_singlecell_donor_boundary <- function(
   )
   de_df <- de_df[order(de_df$p_val_adj, -abs(de_df$avg_logFC)), , drop = FALSE]
   rownames(de_df) <- NULL
-  aligned_cor <- suppressWarnings(stats::cor(de_df$avg_logFC, de_df$empirical_diff_case_minus_ref, use = "complete.obs"))
+  aligned_cor <- suppressWarnings(stats::cor(de_df$avg_logFC, de_df$linear_log2fc_case_vs_ref, use = "complete.obs"))
   sign_flipped <- any_sign_flipped
 
   params_used <- list(
@@ -265,6 +278,7 @@ run_libra_singlecell_donor_boundary <- function(
     inference_unit = "cell_level_descriptive_wilcoxon",
     p_value_disclosure = "Libra singlecell Wilcoxon P/FDR are cell-level descriptive metrics; donor-level inference requires pseudobulk DE",
     sign_alignment_scope = "per_cell_type",
+    sign_alignment_reference = "linear_mean_log2fc_pseudocount1",
     sign_flipped = sign_flipped,
     per_celltype_sign_flipped = per_ct_sign_flipped,
     per_celltype_sign_cor = per_ct_sign_cor,

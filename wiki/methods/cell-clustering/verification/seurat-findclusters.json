@@ -3,10 +3,10 @@
   "implementation": "seurat-findclusters",
   "method_id": "cell-clustering",
   "state": "passed",
-  "verified_at": "2026-12-04T14:17:22+00:00",
+  "verified_at": "2026-12-04T14:35:45+00:00",
   "scope": "Synthetic 120-cell 3-cluster Seurat PCA fixture (explicit dims=1:15, k_param=15L; production defaults 1:30 / 20L); verified Seurat FindNeighbors + FindClusters determinism, invalid algorithm/dims/k_param/resolution/reduction rejection, and complete params_used receipt.",
   "command": "<RSCRIPT> --vanilla example/verify_seurat-findclusters.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "eed543826c51b8971a638f78e3060b8e11b5836397c8320951f08f847001e112",
+  "driver_sha256": "f52cf9b55d11ec7cf85831e5c84221ed0d84bb0048405d9c1bcafa60acb4e06f",
   "checks": [
     "cells=120, clusters=3",
     "deterministic_seed_parity=true",
@@ -20,7 +20,7 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/clustering.R": "b3598eec502e24f0d8dab101522b909431ec4c36975cf3bd0db9d586b5b882ae"
+    "code/clustering.R": "5f0c1c370c33a95691fb6f1bea20c7c178f46d458e217d0193ed2569c1bf1dc9"
   },
   "output_sha256": {
     "checks.json": "e45643194ccb1a816326ecac03f8bf8ad1ceeccedabfd7692e39fb0f81d21343",
