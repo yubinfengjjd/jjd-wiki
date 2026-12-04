@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-04T08:54:15.570939+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/unrooted-transcriptomic-tree-hull/spec.json": "9bc77b4aae3833fa0aadb1bd31f8b1b973dfe966a0e7b1853d0f233a161044c8",
+    "templates/unrooted-transcriptomic-tree-hull/code/render.R": "40555820b19f92a519c36f982dbd17ea4f3d540a07194182f2a94c6db7442210",
+    "interfaces/group-feature-matrix#columns": "1bb35b1269f51417dc0287cb5e5f063715bd0b591bb33becb2c1c6c2056030de",
+    "templates/unrooted-transcriptomic-tree-hull/example/group-feature-matrix.csv": "67bcd6d83e1d52e5c5ba60650a88ab624f4b103406e60aab1ba52d85859f8438"
+  },
+  "outputs": {
+    "png": "61b7c8784b8bdfdfeace9e7e237a03cfa9252ed1b364b3bc305f5d18b984f775",
+    "pdf": "0cc8768ef97dd12664bc7cdea1ffa760e0d18b11bc46354ed60b0332a9d11bef",
+    "svg": "6384a11b4c89f8d9d59e1ba76b1b2e99e70b188b49ebecce5d2ab388bd9c5fb0"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
