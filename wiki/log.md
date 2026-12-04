@@ -1614,3 +1614,5 @@
 ## [2026-12-04 09:01 UTC] acceptance check black-canvas-kde-umap-density
 
 ## [2026-12-04 09:01 UTC] acceptance check unrooted-transcriptomic-tree-hull
+
+## [2026-12-04 09:01 UTC] acceptance check multi-cluster-strip-volcano
