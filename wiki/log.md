@@ -1676,3 +1676,5 @@
 ## [2026-12-04 11:21 UTC] ready paper-2026-wang-arthritis-cnbp-workflow
 
 ## [2026-12-04 12:09 UTC] acceptance check methods/doublet-detection
+
+## [2026-12-04 12:09 UTC] acceptance check methods/batch-integration
