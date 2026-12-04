@@ -1670,3 +1670,5 @@
 ## [2026-12-04 10:33 UTC] verify split-half-violin-raincloud-box
 
 ## [2026-12-04 10:33 UTC] acceptance check split-half-violin-raincloud-box
+
+## [2026-12-04 10:38 UTC] acceptance check methods/regression-resampling-evaluation

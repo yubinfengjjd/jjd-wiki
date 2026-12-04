@@ -196,7 +196,7 @@ steps:
   next_steps: []
   preconditions:
   - 必须以独立受试者/样本唯一键将 pathway-score-table（entity_id）与 clinical-continuous-outcome-table（sample_id，含连续临床结局及已声明协变量列）精确联接并完成患者级去重（严禁按行序拼接，缺失任一已声明协变量列立即报错拦截）。
-  - 调用 multivar-lm-hc3-clinical-forest 执行连续结局线性模型时严禁套用二分类 EPV 规则（epv_applied=false），同步输出 OLS 与 HC3 异方差稳健标准误及各自独立的预设终点族 BH FDR，输出直接对接 linear-regression-forest-table；本分支独立于 model-prediction-shap。
+  - 调用 multivar-lm-hc3-clinical-forest 执行连续结局线性模型时严禁套用二分类 EPV 规则（epv_applied=false），保留完整 OLS/HC3 双口径结果 results，并通过显式同口径参数 forest_inference = "HC3" | "OLS"（默认 "HC3"）成套映射输出满足 linear-regression-forest-table 契约的 forest_table（label/beta/lower/upper/p_value/fdr/n/null_value），直连 templates/multivar-lm-adjusted-forest（已完成端到端实跑验通）；本分支独立于 model-prediction-shap。
 - id: scbulk-step-4d-risk-gene-glm-epv
   step: 4
   title: 批量单因素二项式 Logistic GLM 风险基因筛查（精确 EPV 与分离门禁）

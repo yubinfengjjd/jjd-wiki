@@ -6,11 +6,13 @@ run_multivar_lm_hc3_clinical_forest <- function(df, predictor_col, endpoints,
                                                 cov_cols = c("age", "sex"),
                                                 sample_col = NULL,
                                                 hc_type = "HC3",
+                                                forest_inference = c("HC3", "OLS"),
                                                 p_adjust_method = "BH",
                                                 conf_level = 0.95) {
   for (pkg in c("sandwich", "lmtest")) {
     if (!requireNamespace(pkg, quietly = TRUE)) stop("Missing required R package: ", pkg)
   }
+  forest_inference <- match.arg(forest_inference)
   df <- as.data.frame(df)
   if (!predictor_col %in% colnames(df)) stop("predictor_col not found in df")
   if (!is.character(endpoints) || length(endpoints) < 1L || any(!endpoints %in% colnames(df))) {
@@ -99,6 +101,33 @@ run_multivar_lm_hc3_clinical_forest <- function(df, predictor_col, endpoints,
   out_df$fdr_bh_ols <- stats::p.adjust(out_df$p_value_ols, method = p_adjust_method)
   out_df$fdr_bh_hc3 <- stats::p.adjust(out_df$p_value_hc3, method = p_adjust_method)
 
+  # Standard linear-regression-forest-table output using one consistent inference family (HC3 or OLS)
+  if (identical(forest_inference, "HC3")) {
+    forest_df <- data.frame(
+      label = as.character(out_df$endpoint),
+      beta = as.numeric(out_df$beta),
+      lower = as.numeric(out_df$conf_low_hc3),
+      upper = as.numeric(out_df$conf_high_hc3),
+      p_value = as.numeric(out_df$p_value_hc3),
+      fdr = as.numeric(out_df$fdr_bh_hc3),
+      n = as.integer(out_df$n_complete),
+      null_value = rep(0.0, nrow(out_df)),
+      stringsAsFactors = FALSE
+    )
+  } else {
+    forest_df <- data.frame(
+      label = as.character(out_df$endpoint),
+      beta = as.numeric(out_df$beta),
+      lower = as.numeric(out_df$conf_low_ols),
+      upper = as.numeric(out_df$conf_high_ols),
+      p_value = as.numeric(out_df$p_value_ols),
+      fdr = as.numeric(out_df$fdr_bh_ols),
+      n = as.integer(out_df$n_complete),
+      null_value = rep(0.0, nrow(out_df)),
+      stringsAsFactors = FALSE
+    )
+  }
+
   params_used <- list(
     predictor_col = predictor_col,
     endpoints = endpoints,
@@ -106,14 +135,15 @@ run_multivar_lm_hc3_clinical_forest <- function(df, predictor_col, endpoints,
     cov_cols_used = cov_use,
     sample_col = sample_col,
     hc_type = hc_type,
+    forest_inference = forest_inference,
     p_adjust_method = p_adjust_method,
     conf_level = conf_level,
     n_endpoints = nrow(out_df),
     epv_applied = FALSE,
     sandwich_version = as.character(utils::packageVersion("sandwich")),
     lmtest_version = as.character(utils::packageVersion("lmtest")),
-    estimator = sprintf("stats::lm + sandwich::vcovHC(%s) + separate OLS/HC3 BH endpoint families", hc_type)
+    estimator = sprintf("stats::lm + sandwich::vcovHC(%s) + separate OLS/HC3 BH endpoint families (forest_inference=%s)", hc_type, forest_inference)
   )
 
-  list(forest_table = out_df, models = models, params_used = params_used)
+  list(results = out_df, forest_table = forest_df, models = models, params_used = params_used)
 }

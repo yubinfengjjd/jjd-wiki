@@ -39,8 +39,8 @@ favorite: false
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
-  - [[methods/regression-resampling-evaluation|回归模型的重采样评估与折外预测]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-04 核对 multivar-lm-hc3-clinical-forest 输出列与 multivar-lm-adjusted-forest 模板接口；分析与绘图独立验证。
-    - 依据：multivar-lm-hc3-clinical-forest 输出的协变量校正连续结局 beta、OLS/HC3 95% CI 与双口径 BH FDR 可直接映射至森林图模板；计算与绘图严格解耦。；前提：患者/样本级已去重，且结局为连续变量（严禁对连续 lm 套用二分类 EPV 规则）。；OLS 与 HC3 异方差稳健标准误及各自独立的终点族 BH FDR 必须同时保留并显式区分口径。；适配：从 forest_table 导出 linear-regression-forest-table.csv 对接 templates/multivar-lm-adjusted-forest。
+  - [[methods/regression-resampling-evaluation|回归模型的重采样评估与折外预测]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-04 已在 verify_multivar-lm-hc3-clinical-forest.R 中以合成 60 例临床夹具端到端验通 forest_table -> templates/multivar-lm-adjusted-forest/code/render.R；尚未在独立真实课题跑完整跨库流程。
+    - 依据：multivar-lm-hc3-clinical-forest 通过显式同口径参数 forest_inference（"HC3" 或 "OLS"，默认 "HC3"）输出严格对齐 linear-regression-forest-table 契约的标准 forest_table（同时保留完整双口径 results 表），可无缝驱动森林图模板；计算与绘图严格解耦。；前提：患者/样本级已去重，且结局为连续变量（严禁对连续 lm 套用二分类 EPV 规则），声明的协变量列缺失即报错拦截。；forest_table 必须成套映射同一推断口径（HC3 或 OLS 的 CI/P/BH-FDR），严禁混用不同推断口径；双口径全表保留于 results。；适配：导出 res$forest_table 为 linear-regression-forest-table.csv 直接喂给 templates/multivar-lm-adjusted-forest/code/render.R。
     - 关系证据：methods/regression-resampling-evaluation.md#输出；templates/multivar-lm-adjusted-forest/spec.json；templates/multivar-lm-adjusted-forest/verify/verify.json；运行证据：无
 <!-- facts:end -->
 

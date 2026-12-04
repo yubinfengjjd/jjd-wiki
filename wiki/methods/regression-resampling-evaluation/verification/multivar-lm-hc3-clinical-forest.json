@@ -3,14 +3,15 @@
   "implementation": "multivar-lm-hc3-clinical-forest",
   "method_id": "regression-resampling-evaluation",
   "state": "passed",
-  "verified_at": "2026-12-04T10:25:10+00:00",
-  "scope": "Synthetic 60-patient covariate-adjusted clinical regression fixture (1 homoscedastic + 1 heteroscedastic endpoint); verified OLS + HC3 robust SE, separate BH families, duplicate-sample guard, missing-covariate rejection, and epv_applied=false.",
+  "verified_at": "2026-12-04T10:38:20+00:00",
+  "scope": "Synthetic 60-patient covariate-adjusted clinical regression fixture (1 homoscedastic + 1 heteroscedastic endpoint); verified dual OLS+HC3 diagnostics, consistent HC3/OLS forest_table matching linear-regression-forest-table, duplicate-sample & missing-covariate guards, and end-to-end rendering via templates/multivar-lm-adjusted-forest/code/render.R.",
   "command": "<RSCRIPT> --vanilla example/verify_multivar-lm-hc3-clinical-forest.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "55dbf8b2f8b33641dc88389307e5da27ada682cdb5356e8cc97598ff55b04eb4",
+  "driver_sha256": "f7e2e4ecfb9fc65b47715ae6e9a11ab53b4e4689299ddbe985c0045980585676",
   "checks": [
     "n_endpoints=2, epv_applied=false",
+    "forest_inference_HC3_and_OLS_strictly_consistent=true",
     "duplicate_sample_guard_caught=true, missing_declared_covariate_rejected=true",
-    "se_hc3_differs_from_se_ols=true",
+    "e2e_template_render_exit=0, pdf_bytes=19906, png_bytes=52032",
     "sandwich=3.1.3, lmtest=0.9.40"
   ],
   "environment": {
@@ -20,11 +21,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/multivar_lm_hc3_clinical_forest.R": "03394ac8c213f53ba1b8e482dc631bed9037d452a74ab34e882ef0b2342f9b2e"
+    "code/multivar_lm_hc3_clinical_forest.R": "f7f39e0ad9278cf81e011e4935c6c08b829c4be19d9929a47243440867d213cb"
   },
   "output_sha256": {
-    "checks.json": "1d9354de44a15f82eb8818452ae1e7e6acf7fac198eccb9625b269c147d3e7c8",
-    "forest_table.csv": "fc87b5bc2cc71905cb102d756753950fa1686332d85b4ad003ce5c27263e709f",
-    "params_used.json": "cb89518cebd86c7bf003dafccc707fa7ff3964b31cf6331e5d3d386e82b11ae0"
+    "checks.json": "0abf01fc436977a319aa2a4d46edbebf4b5383e1daa11d7772a4fef06836a40b",
+    "full_dual_inference_results.csv": "fc87b5bc2cc71905cb102d756753950fa1686332d85b4ad003ce5c27263e709f",
+    "linear-regression-forest-table.csv": "6d4b2f14a46b4cf5e85b1567351944f4376ad0677d32862bcdd646948d0d29e1",
+    "params_used.json": "729b5a4a7d48c0c235563e15a954816718b4b59b6e9f110ef4aa638fe32541d2"
   }
 }

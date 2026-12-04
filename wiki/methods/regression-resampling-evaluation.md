@@ -55,20 +55,21 @@ figure_relations:
     evidence: []
 - figure: templates/multivar-lm-adjusted-forest
   compatibility: adaptable
-  reason: multivar-lm-hc3-clinical-forest 输出的协变量校正连续结局 beta、OLS/HC3 95% CI 与双口径 BH
-    FDR 可直接映射至森林图模板；计算与绘图严格解耦。
+  reason: multivar-lm-hc3-clinical-forest 通过显式同口径参数 forest_inference（"HC3" 或 "OLS"，默认
+    "HC3"）输出严格对齐 linear-regression-forest-table 契约的标准 forest_table（同时保留完整双口径 results
+    表），可无缝驱动森林图模板；计算与绘图严格解耦。
   prerequisites:
-  - 患者/样本级已去重，且结局为连续变量（严禁对连续 lm 套用二分类 EPV 规则）。
-  - OLS 与 HC3 异方差稳健标准误及各自独立的终点族 BH FDR 必须同时保留并显式区分口径。
-  adaptation: 从 forest_table 导出 linear-regression-forest-table.csv 对接 templates/multivar-lm-adjusted-forest。
+  - 患者/样本级已去重，且结局为连续变量（严禁对连续 lm 套用二分类 EPV 规则），声明的协变量列缺失即报错拦截。
+  - forest_table 必须成套映射同一推断口径（HC3 或 OLS 的 CI/P/BH-FDR），严禁混用不同推断口径；双口径全表保留于 results。
+  adaptation: 导出 res$forest_table 为 linear-regression-forest-table.csv 直接喂给 templates/multivar-lm-adjusted-forest/code/render.R。
   evidence:
   - methods/regression-resampling-evaluation.md#输出
   - templates/multivar-lm-adjusted-forest/spec.json
   - templates/multivar-lm-adjusted-forest/verify/verify.json
   verification:
     state: not_run
-    scope: 2026-12-04 核对 multivar-lm-hc3-clinical-forest 输出列与 multivar-lm-adjusted-forest
-      模板接口；分析与绘图独立验证。
+    scope: 2026-12-04 已在 verify_multivar-lm-hc3-clinical-forest.R 中以合成 60 例临床夹具端到端验通
+      forest_table -> templates/multivar-lm-adjusted-forest/code/render.R；尚未在独立真实课题跑完整跨库流程。
     evidence: []
 keywords:
 - regression
@@ -164,8 +165,8 @@ next_steps:
   - [[templates/resampling-metric-box|箱线、散点与均值]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：本轮只验证模板绘图与合成规模；未验证真实方法→准备表→出图流水线。
     - 依据：逐折指标可用于该单指标分组分布，需上游按已确认规则准备同源点与箱线摘要。；前提：同一验证方案、指标定义与单位；明确折间相关性。；按已确认的箱体/须/均值规则产生一致结果，横向抖动仅作展示。；适配：课题内选定指标、明确采样单位/须规则、整理同源points/summaries；不自动新写统计算法。
     - 关系证据：methods/regression-resampling-evaluation.md#输出；layouts/2026-10-19-regression-stability__fig04-boxplot-panel.md#适用；templates/resampling-metric-box/spec.json；templates/resampling-metric-box/verify/function-verification.json；运行证据：无
-  - [[templates/multivar-lm-adjusted-forest|多变量线性回归Beta与FDR森林图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-04 核对 multivar-lm-hc3-clinical-forest 输出列与 multivar-lm-adjusted-forest 模板接口；分析与绘图独立验证。
-    - 依据：multivar-lm-hc3-clinical-forest 输出的协变量校正连续结局 beta、OLS/HC3 95% CI 与双口径 BH FDR 可直接映射至森林图模板；计算与绘图严格解耦。；前提：患者/样本级已去重，且结局为连续变量（严禁对连续 lm 套用二分类 EPV 规则）。；OLS 与 HC3 异方差稳健标准误及各自独立的终点族 BH FDR 必须同时保留并显式区分口径。；适配：从 forest_table 导出 linear-regression-forest-table.csv 对接 templates/multivar-lm-adjusted-forest。
+  - [[templates/multivar-lm-adjusted-forest|多变量线性回归Beta与FDR森林图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-04 已在 verify_multivar-lm-hc3-clinical-forest.R 中以合成 60 例临床夹具端到端验通 forest_table -> templates/multivar-lm-adjusted-forest/code/render.R；尚未在独立真实课题跑完整跨库流程。
+    - 依据：multivar-lm-hc3-clinical-forest 通过显式同口径参数 forest_inference（"HC3" 或 "OLS"，默认 "HC3"）输出严格对齐 linear-regression-forest-table 契约的标准 forest_table（同时保留完整双口径 results 表），可无缝驱动森林图模板；计算与绘图严格解耦。；前提：患者/样本级已去重，且结局为连续变量（严禁对连续 lm 套用二分类 EPV 规则），声明的协变量列缺失即报错拦截。；forest_table 必须成套映射同一推断口径（HC3 或 OLS 的 CI/P/BH-FDR），严禁混用不同推断口径；双口径全表保留于 results。；适配：导出 res$forest_table 为 linear-regression-forest-table.csv 直接喂给 templates/multivar-lm-adjusted-forest/code/render.R。
     - 关系证据：methods/regression-resampling-evaluation.md#输出；templates/multivar-lm-adjusted-forest/spec.json；templates/multivar-lm-adjusted-forest/verify/verify.json；运行证据：无
 <!-- facts:end -->
 
@@ -263,7 +264,7 @@ GMM-LR、ML/CV、stacking/DNN 与 ROC 的上游来源；训练、选模、模型
 
 ## 泛关节炎 CNBP 复刻方法与复用边界（`multivar-lm-hc3-clinical-forest`）
 
-`code/multivar_lm_hc3_clinical_forest.R:run_multivar_lm_hc3_clinical_forest` 针对连续临床活动度终点执行协变量校正多因素线性回归（`stats::lm`）与 `sandwich::vcovHC(type="HC3")` 异方差稳健标准误检验，强制患者/样本级去重拦截，并分别对 OLS 与 HC3 的预设终点族做独立 BH 校正，显式标记 `epv_applied = FALSE`（严禁将二分类 EPV 规则误用于连续线性模型）；输出森林表直接对接 `templates/multivar-lm-adjusted-forest`。
+`code/multivar_lm_hc3_clinical_forest.R:run_multivar_lm_hc3_clinical_forest` 针对连续临床活动度终点执行协变量校正多因素线性回归（`stats::lm`）与 `sandwich::vcovHC(type="HC3")` 异方差稳健标准误检验，强制患者/样本级去重与已声明协变量列完整性拦截，并分别对 OLS 与 HC3 的预设终点族做独立 BH 校正，显式标记 `epv_applied = FALSE`（严禁将二分类 EPV 规则误用于连续线性模型）；在保留完整双口径表 `results` 的同时，通过显式参数 `forest_inference = "HC3" | "OLS"`（默认 `"HC3"`）成套映射输出满足 `linear-regression-forest-table` 契约的 `forest_table`，已端到端实跑验通 `templates/multivar-lm-adjusted-forest/code/render.R`。
 
 <!-- user:start -->
 <!-- user:end -->
