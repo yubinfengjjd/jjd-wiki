@@ -36,6 +36,7 @@
 - [[templates/multi-cluster-strip-volcano|多亚群并列条带全基因组火山图]]
 - [[templates/multivar-lm-adjusted-forest|多变量线性回归Beta与FDR森林图]]
 - [[templates/unrooted-transcriptomic-tree-hull|无根转录组相似树与谱系包络图]]
+- [[templates/functional-grouped-physical-cell-heatmap|物理锁格功能分组基因表达热图]]
 - [[templates/black-canvas-kde-umap-density|纯黑底2D-KDE等高线UMAP密度网格]]
 
 ### ready
