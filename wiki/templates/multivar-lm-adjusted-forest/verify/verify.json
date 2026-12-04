@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-04T08:54:53.469968+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/multivar-lm-adjusted-forest/spec.json": "374c0a81ae2f8e6ad355e358f06e8c79528a656ef4d912492fc58f8dc2f9afbb",
+    "templates/multivar-lm-adjusted-forest/code/render.R": "a507af9d46613ed6b7c3299d5689d92aa6f6f8ee749fd89f5fdf270843fb6fa1",
+    "interfaces/linear-regression-forest-table#columns": "ff2e5a09c185d2aebba4c4501ec5b41fdb19b880817dc09d1962561c7121eecb",
+    "templates/multivar-lm-adjusted-forest/example/linear-regression-forest-table.csv": "8df5d748cb35c67642aca5aa1527171c6f34df8ed4f901dc611c139f5222784c"
+  },
+  "outputs": {
+    "png": "6faf8da868a75cce023382f42cd85ffc855577a1c44863e3530ae7a01c591e82",
+    "pdf": "810393fc7e46c16e6465bdb6371fc5aa0268e07898a228872dc62e23d09ea061",
+    "svg": "71ff8ed73452e7ecac5f1d3bac83629dbe97ce41b2548b0537e9dd37d3809ebb"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
