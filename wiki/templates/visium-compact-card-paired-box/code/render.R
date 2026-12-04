@@ -131,7 +131,17 @@ resolve_slice_stat <- function(st_df, sl, d_sp_sl, present_g, style_cfg) {
       nrow(cand), sl, req_feat, paste(present_g, collapse = ", ")
     ))
   }
-  cand[1, , drop = FALSE]
+  st_sel <- cand[1, , drop = FALSE]
+  is_global_row <- (st_sel$group_b[1] == "All" || st_sel$group_a[1] %in% c("All", "All_clusters", "Global"))
+  if (!(is_global_row && length(present_g) >= 3L)) {
+    if (!(st_sel$group_a[1] %in% present_g && st_sel$group_b[1] %in% present_g)) {
+      stop(sprintf(
+        "Selected stat row comparison (%s vs %s) does not belong to plotted groups [%s] for slice_id='%s'.",
+        st_sel$group_a[1], st_sel$group_b[1], paste(present_g, collapse = ", "), sl
+      ))
+    }
+  }
+  st_sel
 }
 
 slices <- unique(sp$slice_id)

@@ -1662,3 +1662,5 @@
 ## [2026-12-04 10:25 UTC] acceptance check methods/regression-resampling-evaluation
 
 ## [2026-12-04 10:27 UTC] Stage 8 R2 Step 2: harden 3 method input guards, close Bulk playbook contracts, correct 2-slice GSE228972 workflow summary
+
+## [2026-12-04 10:33 UTC] verify visium-compact-card-paired-box

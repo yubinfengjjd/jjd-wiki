@@ -125,6 +125,15 @@ if (file.exists(st_path)) {
       ))
     }
     st_row <- cand[1, , drop = FALSE]
+    is_global_row <- (st_row$group_b[1] == "All" || st_row$group_a[1] %in% c("All", "All_clusters", "Global"))
+    if (!(is_global_row && nc >= 3L)) {
+      if (!(st_row$group_a[1] %in% cat_lvls && st_row$group_b[1] %in% cat_lvls)) {
+        stop(sprintf(
+          "Selected stat row comparison (%s vs %s) does not belong to plotted categories [%s].",
+          st_row$group_a[1], st_row$group_b[1], paste(cat_lvls, collapse = ", ")
+        ))
+      }
+    }
     if ("stat_label" %in% colnames(st_row) && !is.na(st_row$stat_label[1]) && nzchar(as.character(st_row$stat_label[1]))) {
       stat_note_txt <- as.character(st_row$stat_label[1])
     } else if (is.finite(as.numeric(st_row$p_value[1]))) {
