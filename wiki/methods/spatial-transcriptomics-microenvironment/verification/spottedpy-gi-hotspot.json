@@ -3,17 +3,17 @@
   "implementation": "spottedpy-gi-hotspot",
   "method_id": "spatial-transcriptomics-microenvironment",
   "state": "passed",
-  "verified_at": "2026-12-02T10:14:41+00:00",
-  "scope": "Real GSM7146857 arthritis PsA Visium slice (300 spots); verified simplified independent Getis-Ord Gi* reference hotspot/coldspot detection, strict empty-domain non-fabrication, opt-in quantile fallback labeling, invalid parameter rejection, and explicit params_used.",
+  "verified_at": "2026-12-04T17:04:24+00:00",
+  "scope": "Real GSM7146857 arthritis PsA Visium slice (300 spots); verified simplified independent Getis-Ord Gi* reference hotspot/coldspot detection, strict empty-domain non-fabrication, opt-in quantile fallback labeling, invalid parameter/schema rejection, and params_used.",
   "command": "<PYTHON> -X utf8 example/verify_spottedpy-gi-hotspot.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "544d996de7f6df239719cf7ee13a087dd24bd17f5525e28d93ea3ad0e9a8aa42",
+  "driver_sha256": "14090e08bc524888c7f675f07faacec71a7fd9e0ad2738f313315f31a3a297b1",
   "checks": [
     "spots=300",
     "cnbp_hotspots=28, cnbp_coldspots=0",
     "strict_distance_rows=84",
     "empty_coldspot_not_fabricated=true",
     "opt_in_quantile_fallback_labeled=true",
-    "invalid_params_rejected=true",
+    "negative_guards_passed=9",
     "params_used_recorded=true"
   ],
   "environment": {
@@ -23,11 +23,12 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/spottedpy_gi_hotspot.py": "388a56063e5283f58e7127891187018f26b6fe1784090df3d93eaf7af5d3717a"
+    "code/spottedpy_gi_hotspot.py": "f1443ca78722d8cb5459c1c3357a7fb305ce7f6d446e4e10b35073dd19ce6f2e"
   },
   "output_sha256": {
-    "checks.json": "8695929d839982f4354b4f4633fb4c636b8368a8872d49572b8dbbb6a16158a6",
-    "spottedpy_gi_stats.csv": "174463ea1e793e5f54cb3f998768b5bdf33f2cd47f21f344046b8a13e7d170e3",
+    "checks.json": "2180af99ae6ef2d41af8b8f0e33040a1e15b465f22a30c239accc286520dba33",
+    "params_used.json": "a0436487a1ced719b59192f4ed75d91e3bc52a1b3a0e1a907e9db2c11b3b415f",
+    "spottedpy_gi_stats.csv": "92de3c33e69f4f467ac7d55732ba9070d95ea664a695a5ccdcf783f82d4d283f",
     "spottedpy_hotspot_distances.csv": "b4b80c8f326468be4b57a7bafa53621805507cea12f1533eaeaa3c264a485c52",
     "spottedpy_ternary_coords.csv": "cd1c29aa83b4d411e9a39b0cbdf37ac8af41f034f654b1d22ed9c63f4aa6bcea"
   }

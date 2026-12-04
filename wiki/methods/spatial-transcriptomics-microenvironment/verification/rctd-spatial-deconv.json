@@ -3,12 +3,15 @@
   "implementation": "rctd-spatial-deconv",
   "method_id": "spatial-transcriptomics-microenvironment",
   "state": "passed",
-  "verified_at": "2026-11-30T17:24:26+00:00",
-  "scope": "Synthetic fixture regression",
+  "verified_at": "2026-12-04T17:09:17+00:00",
+  "scope": "Synthetic sparse 3-celltype RCTD fixture (200 genes x 30 spots, 90 ref cells); verified production-default decoupling, sparse dgCMatrix passthrough, shuffled key alignment parity, exact integer guards, and params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_rctd-spatial-deconv.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "dfdeb985c2684887a44e5506d44c769bc8a07ce888edf4359fcb2d006e3ab074",
+  "driver_sha256": "88e8276dfc479f8dfcd37ab441ade46111f982197f7f586a88a10544828394c7",
   "checks": [
-    "Sparse synthetic RCTD full mode, paired cutoff settings, and cell-type weight columns"
+    "spots=30",
+    "shuffled_coords_parity=true",
+    "negative_guards_passed=4",
+    "params_used_recorded=true"
   ],
   "environment": {
     "runtime": "R",
@@ -17,9 +20,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/rctd_spatial_deconv.R": "89bd49d60919748701a3446f6beaa8b6a13aeca4728dcf468dc4bb270d45442c"
+    "code/rctd_spatial_deconv.R": "8842ef99839666a62cbd89462e04663dd614880411b2ad97e9e07e9c3190e9f0"
   },
   "output_sha256": {
-    "checks.json": "161a3c7e255a6087c9b8d9a884a5e6325c06525eb3f31ef1d86a35d15e06c6ea"
+    "checks.json": "7c6a346878cf0604bef5504f071a975a87d58842031b057b37679a5a54796873",
+    "params_used.json": "03ee780fe857bfe955ceb020d442b6b1b1f27edcbd932af5c22fbf7284eed8a9",
+    "rctd_weights.csv": "4aaf28eadd1bf88b28f7525f47ff3fe6372c1d95175fd966ebd2268f8341c2ce"
   }
 }

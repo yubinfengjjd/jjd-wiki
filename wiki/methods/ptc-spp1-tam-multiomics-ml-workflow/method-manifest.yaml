@@ -184,9 +184,10 @@ steps:
   script_path: code/08_bulk_ssgsea_survival_oncoplot.R
   method_disposition: reuse_impl
   method_id: survival-prognosis-analysis
-  implementation_id: cox-km-optimal-cutpoint
-  disposition_note: 直接复用现网已验证实现 survival-prognosis-analysis/cox-km-optimal-cutpoint
-    开展 OS/PFS 预后分层与比例风险核查。
+  implementation_id: cox-km-maxstat-exploratory
+  disposition_note: 复用现网已验证实现 survival-prognosis-analysis/cox-km-maxstat-exploratory（原
+    cox-km-optimal-cutpoint 已按三层边界法则拆分为 cox-km-fixed-cutpoint 与 cox-km-maxstat-exploratory）开展
+    OS/PFS 预后探索分层，并配合 cox-km-fixed-cutpoint 完成中位数盲法敏感性核查。
 - step_id: step_08c_fixed60m_or
   title: 固定 60 月时点右删失剔除单因素 Logistic / Firth 惩罚回归 OR 估算
   script_path: code/08_bulk_ssgsea_survival_oncoplot.R

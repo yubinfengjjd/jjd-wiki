@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "shap-explanation",
+  "implementations": [
+    {
+      "id": "shap-explain-model",
+      "entry": "code/explain_model.py",
+      "entry_function": "explain_model",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/explain_model.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "shap",
+          "numpy",
+          "pandas"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "shap",
+        "license": "MIT",
+        "functions": [
+          "explain_model.py:explain_model"
+        ]
+      }
+    }
+  ]
+}

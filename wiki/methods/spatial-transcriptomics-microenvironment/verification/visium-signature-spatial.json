@@ -3,25 +3,29 @@
   "implementation": "visium-signature-spatial",
   "method_id": "spatial-transcriptomics-microenvironment",
   "state": "passed",
-  "verified_at": "2026-11-21T07:12:42+00:00",
-  "scope": "Real Visium CAA_ST spot slice (Cai 2026, 449 spots); verified 5th-percentile-shifted L1 signature weighting, top-quartile co-enrichment zoning, and LR multichannel geometric colocalization.",
+  "verified_at": "2026-12-04T16:57:46+00:00",
+  "scope": "Real Visium CAA_ST spot slice (Cai 2026, 449 spots); verified collision-safe weight_prefix, L1 signature weighting, top-quartile zoning, LR colocalization, missing-col/collision/NaN guards, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_visium-signature-spatial.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "59c49e3831c80457a599efb83a772ae1083cacb8ffe219b9e01a23e2ac8af786",
   "checks": [
     "input_spots=449, score_channels=4",
     "weights_non_negative_and_l1_normalized=true",
-    "spatial_zones_identified=4",
-    "lr_colocalization_columns_present=true"
+    "spatial_zones_identified=4, lr_computed=2",
+    "missing_zone_lr_and_prefix_collision_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "R",
     "runner": "<RSCRIPT>",
-    "platform": "Windows"
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/visium_signature_spatial.R": "8e1b19c87ada6f88ef2c776339d399877d00f9984f8bb384e4d6d76b8073be6d"
+    "code/visium_signature_spatial.R": "54d5b4c123387226407654c05b553b0c95bfa68539f7eddc6616b8b9405e1f6b"
   },
   "output_sha256": {
-    "checks.json": "df13d6f6c6e96d13750506f525786c0028781e9033f5c743d192fbd696fbc325",
+    "checks.json": "c13b680969bf33071632df591f4bf43f09f091906f7795a816d275516416dbaa",
+    "params_used.json": "f85a85171c3de2a42cd4f194e042807cc8a8328bfceaed10414abc1754537060",
     "visium_weights_zones.csv": "286f421c8a32b5e69272678e52097f77098a6d93cb913f7f30f6b19750f21dbb",
     "zone_summary.csv": "3d5167d99446f08add6f6d9df4cc51b4d164f79bd6c940682723ec82578d14b9"
   }

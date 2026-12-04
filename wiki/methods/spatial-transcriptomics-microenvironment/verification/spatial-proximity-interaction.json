@@ -3,17 +3,16 @@
   "implementation": "spatial-proximity-interaction",
   "method_id": "spatial-transcriptomics-microenvironment",
   "state": "passed",
-  "verified_at": "2026-11-21T08:42:09+00:00",
-  "scope": "Real CyCIF FOV slice (Nirmal 2022, 420 cells across 2 FOVs); verified 20 um 200-permutation node-label permutation spatial co-occurrence/avoidance test with +1 smoothed empirical two-sided p_emp, per-FOV BH FDR correction (padj_bh), and nearest-neighbor physical distances.",
+  "verified_at": "2026-12-04T16:57:32+00:00",
+  "scope": "Real CyCIF FOV slice (Nirmal 2022, 420 cells across 2 FOVs; explicit n_perm=200 override, prod default=1000); verified node-label permutation spatial interaction, BH-FDR, NA/param guards, and complete params_used.",
   "command": "<PYTHON> -X utf8 example/verify_spatial-proximity-interaction.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "8cd6db28ca857e5b84193c0b0fd1210d267f1252c5df0b5fb450e055cde83a5b",
+  "driver_sha256": "5ec1f64ea9fa359af1af50e1f32c4601aa84394b27ced39178325dff49b4b942",
   "checks": [
     "interaction_pairs=164 (co_occurrence=15, avoidance=9)",
-    "distance_pairs=161",
+    "distance_pairs=161, fovs_scored=2/2",
     "node_label_counts_and_edge_totals_conserved=true",
-    "p_emp_in_0_1_open_closed_and_padj_bh_ge_p_emp=true",
-    "seed_reproducibility_exact=true",
-    "nearest_neighbor_distances_non_negative_finite=true"
+    "seed_reproducibility_and_negative_guards_verified=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "Python",
@@ -22,11 +21,12 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/spatial_proximity_interaction.py": "bdd2de6d8bea788152e0bfe3efe95e9d6e8240491eaa899a6f81b4117d985e5d"
+    "code/spatial_proximity_interaction.py": "ca20f955fdf29a34d17711ad3a349f72c95ca83286e68e5b82b2660e38430f1f"
   },
   "output_sha256": {
-    "checks.json": "0a163db5aa97325d55cf4378b004dc1157f78107688ffe28b69fdf5b60ddab43",
+    "checks.json": "22c1243758ae5046d034ef235855ea6803230f06f9d1eff3a9a6596f18e79c07",
     "nearest_neighbor_distances.csv": "bda53facb57945eae98ea6d0c123261284d8fb6b4924b8105e7aa4bb8001248c",
+    "params_used.json": "0f39c24b867284086953b15ca6082fd1cfaf898dbd0c73e8005fab2824fd2d20",
     "spatial_interaction_pairs.csv": "73ea837460a642526c439fa2b22ab4915da9fc662c6a4b214a579bd39edf4ca6"
   }
 }

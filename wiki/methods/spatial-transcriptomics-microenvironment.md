@@ -74,6 +74,7 @@ implementations:
   - numpy
   - pandas
   - scikit-learn
+  - scipy
   verification: verification/spatial-lag-tcc-clustering.json
 - id: visium-signature-spatial
   title: Visium Spot 空间签名 L1 加权、共富集分区与多通道配受体共定位

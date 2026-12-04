@@ -3,12 +3,15 @@
   "implementation": "bayesprism-bulk-deconv",
   "method_id": "immune-infiltration-tme",
   "state": "passed",
-  "verified_at": "2026-11-30T17:24:09+00:00",
-  "scope": "Synthetic fixture regression",
+  "verified_at": "2026-12-04T16:42:26+00:00",
+  "scope": "Synthetic 180-gene x 60-cell / 10-bulk BayesPrism fixture (explicit chain_length=40L/burn_in=20L override, prod defaults=1000L/500L/update_gibbs=TRUE); verified pure Gibbs deconvolution, update_gibbs+exclude_genes, shuffled named cell_types parity, float/neg/key-mismatch rejection, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_bayesprism-bulk-deconv.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "ad00ee833e5ad40a4ed75c34aa0c89619f68cb2f2fab768d920ca9078a917d08",
+  "driver_sha256": "8e451c97a055dce89ad427488199b5d6de5af3f1cf83ef0d97948e461f7d9fc8",
   "checks": [
-    "Legacy named and positional calls, explicit raw-count equivalence on exactly invertible inputs, and target-overlap exclusion with strict median groups"
+    "bulk_samples=10, cell_types=3, common_genes=180",
+    "row_sums_to_1=true, shuffled_cell_types_parity=true",
+    "float_raw_counts_and_key_mismatch_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -17,9 +20,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/bayesprism_bulk_deconv.R": "1d4643a4c25af8cd2c9d8c101b6772c99f3cfeda6bc205426012436d040ea4fb"
+    "code/bayesprism_bulk_deconv.R": "b3cfe8469270b7489e25fab5d1fa01914f2b775bfb816f954d8873875e276c6f"
   },
   "output_sha256": {
-    "checks.json": "212d12f69d52bcef9709a73dbfcfeea1c7ae0ee3222152e1c6d8b8447166c8ef"
+    "bayesprism_theta.csv": "f2e00863b4fea02ba029b09ca7d6921dd1bbc8f517aa5df762dae0201ee22d83",
+    "checks.json": "93f784d9241a32565689ea16ff4f8767b8094922a4a4beee97b20ec40e2768e6",
+    "params_used.json": "343288e18dd9133cb4e0dc6026f666b238758a105520e05fe4f3db5d523dde8f"
   }
 }

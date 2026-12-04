@@ -2,11 +2,15 @@
 
 Adapted from MIT-licensed scimap (spatial_distance, spatial_interaction) as used in
 Nirmal et al., Cancer Discovery 2022 (PMC9167783).
+Three-layer governance compliant: production default n_perm=1000 (tests override explicitly),
+rejects NA/non-finite coords or phenotypes, canonical FOV & row ordering, honest skipped_fovs
+audit, and complete params_used receipt.
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.neighbors import BallTree
 
 
@@ -20,7 +24,7 @@ def _bh_adjust(pvals: np.ndarray) -> np.ndarray:
         return out
     pv = pvals[valid]
     m = len(pv)
-    order = np.argsort(pv)
+    order = np.argsort(pv, kind="mergesort")
     ranked = pv[order]
     adj = ranked * m / np.arange(1, m + 1, dtype=float)
     adj = np.minimum.accumulate(adj[::-1])[::-1]
@@ -39,37 +43,60 @@ def run_spatial_proximity_interaction(
     phenotype_col: str = "phenotype_abbrev",
     fov_col: str = "fov_id",
     radius: float = 20.0,
-    n_perm: int = 200,
+    n_perm: int = 1000,
     alpha: float = 0.05,
     seed: int = 42,
-) -> dict[str, pd.DataFrame]:
+) -> dict:
     """Compute pairwise spatial node-label permutation co-occurrence/avoidance and nearest-neighbor distances."""
+    if not isinstance(cells_df, pd.DataFrame) or len(cells_df) < 2:
+        raise ValueError("cells_df must be a DataFrame with >= 2 cells")
     required = {x_col, y_col, phenotype_col, fov_col}
     missing = required - set(cells_df.columns)
     if missing:
         raise ValueError(f"Missing required columns: {sorted(missing)}")
-    if int(n_perm) < 1:
-        raise ValueError("n_perm must be >= 1")
+    if isinstance(radius, bool) or not isinstance(radius, (int, float, np.number)) or not np.isfinite(radius) or float(radius) <= 0:
+        raise ValueError("radius must be a positive finite number")
+    if isinstance(n_perm, bool) or not isinstance(n_perm, (int, np.integer)) or int(n_perm) < 1:
+        raise ValueError("n_perm must be a positive integer")
+    if isinstance(alpha, bool) or not isinstance(alpha, (int, float, np.number)) or not np.isfinite(alpha) or float(alpha) <= 0 or float(alpha) > 1:
+        raise ValueError("alpha must be a finite number in (0, 1]")
+    if isinstance(seed, bool) or not isinstance(seed, (int, np.integer)):
+        raise ValueError("seed must be an integer")
+
+    try:
+        xy_all = cells_df[[x_col, y_col]].to_numpy(dtype=float)
+    except (ValueError, TypeError) as exc:
+        raise ValueError("Spatial coordinate columns must be numeric") from exc
+    if not np.isfinite(xy_all).all():
+        raise ValueError("Spatial coordinates contain NaN or Inf values")
+
+    for cc in (phenotype_col, fov_col):
+        if cells_df[cc].isna().any() or cells_df[cc].astype(str).str.strip().eq("").any():
+            raise ValueError(f"Column {cc!r} contains missing or blank values")
 
     rng = np.random.default_rng(int(seed))
     interaction_rows: list[dict] = []
     distance_rows: list[dict] = []
+    skipped_fovs: list[str] = []
+    scored_fovs: list[str] = []
 
-    for fov, grp in cells_df.groupby(fov_col, sort=False):
+    df_work = cells_df.copy()
+    df_work[fov_col] = df_work[fov_col].astype(str)
+    n_fovs_input = int(df_work[fov_col].nunique())
+
+    for fov, grp in df_work.groupby(fov_col, sort=True):
         coords = grp[[x_col, y_col]].to_numpy(dtype=float)
         phenos = grp[phenotype_col].astype(str).to_numpy()
         uniq_p = sorted(np.unique(phenos).tolist())
         n_p = len(uniq_p)
         if n_p < 2:
+            skipped_fovs.append(f"{fov}:lt2_phenotypes")
             continue
         p_to_i = {p: i for i, p in enumerate(uniq_p)}
         pheno_idx = np.asarray([p_to_i[p] for p in phenos], dtype=np.int32)
 
         # 1. Nearest-neighbor distance summary between every ordered pair of phenotypes
-        trees = {
-            p: BallTree(coords[phenos == p], metric="euclidean")
-            for p in uniq_p
-        }
+        trees = {p: BallTree(coords[phenos == p], metric="euclidean") for p in uniq_p}
         for src_p in uniq_p:
             src_coords = coords[phenos == src_p]
             for tgt_p in uniq_p:
@@ -104,8 +131,10 @@ def run_spatial_proximity_interaction(
             edge_u_list.extend([i] * len(nbrs))
             edge_v_list.extend(nbrs.tolist())
         if not edge_u_list:
+            skipped_fovs.append(f"{fov}:zero_radius_edges")
             continue
 
+        scored_fovs.append(str(fov))
         edge_u = np.asarray(edge_u_list, dtype=np.int32)
         edge_v = np.asarray(edge_v_list, dtype=np.int32)
 
@@ -155,7 +184,30 @@ def run_spatial_proximity_interaction(
                     "sig_state": state,
                 })
 
+    inter_df = pd.DataFrame(interaction_rows)
+    dist_df = pd.DataFrame(distance_rows)
+    params_used = {
+        "x_col": x_col,
+        "y_col": y_col,
+        "phenotype_col": phenotype_col,
+        "fov_col": fov_col,
+        "radius": float(radius),
+        "n_perm": int(n_perm),
+        "alpha": float(alpha),
+        "seed": int(seed),
+        "n_cells": int(len(df_work)),
+        "n_fovs_input": int(n_fovs_input),
+        "n_fovs_scored": int(len(scored_fovs)),
+        "skipped_fovs": skipped_fovs,
+        "n_interaction_pairs": int(len(inter_df)),
+        "n_distance_pairs": int(len(dist_df)),
+        "sklearn_version": sklearn.__version__,
+        "numpy_version": np.__version__,
+        "pandas_version": pd.__version__,
+        "estimator": "BallTree_fixed_graph_node_label_permutation_interaction",
+    }
     return {
-        "interactions": pd.DataFrame(interaction_rows),
-        "distances": pd.DataFrame(distance_rows),
+        "interactions": inter_df,
+        "distances": dist_df,
+        "params_used": params_used,
     }

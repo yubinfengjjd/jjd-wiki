@@ -6,11 +6,16 @@ Derived from Wang et al. (Journal of Translational Medicine, 2026, PMC13169754) 
 Computes local Getis-Ord Gi* statistics over k-NN spatial graphs, identifies hotspot/coldspot
 domains, computes Euclidean hotspot-to-hotspot distances, and projects spot proximity onto
 barycentric ternary coordinates.
+Tier-2 upgrade: exposed spot_id_col, strict missing-column (including anchor_cols) and
+finite-value validation, and complete package version provenance in params_used.
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 import numpy as np
 import pandas as pd
+import scipy
 from scipy.spatial import cKDTree
 from scipy.stats import norm
 
@@ -23,16 +28,24 @@ def compute_getis_ord_gi_star(
     """Compute local Getis-Ord Gi* z-scores and two-sided p-values using k-NN binary weights."""
     if isinstance(n_neighbors, bool) or not isinstance(n_neighbors, (int, np.integer)) or int(n_neighbors) < 1:
         raise ValueError(f"n_neighbors must be an integer >= 1; got {n_neighbors!r}")
-    n = len(values)
+    coords_arr = np.asarray(coords, dtype=float)
     x = np.asarray(values, dtype=float)
+    if coords_arr.ndim != 2 or coords_arr.shape[1] != 2 or len(coords_arr) != len(x):
+        raise ValueError("coords must be shape (n, 2) matching values length")
+    if not np.isfinite(coords_arr).all():
+        raise ValueError("coords must contain only finite numeric values")
+    if not np.isfinite(x).all():
+        raise ValueError("values must contain only finite numeric values")
+
+    n = len(x)
     x_bar = float(np.mean(x))
     s = float(np.std(x, ddof=0))
     if s <= 1e-12 or n < 3:
         return np.zeros(n, dtype=float), np.ones(n, dtype=float)
 
     k_eff = min(int(n_neighbors) + 1, n)
-    tree = cKDTree(coords)
-    _, idx = tree.query(coords, k=k_eff)
+    tree = cKDTree(coords_arr)
+    _, idx = tree.query(coords_arr, k=k_eff)
 
     z_scores = np.zeros(n, dtype=float)
     for i in range(n):
@@ -50,14 +63,28 @@ def compute_getis_ord_gi_star(
 def run_spottedpy_gi_hotspot(
     spots_df: pd.DataFrame,
     primary_col: str,
-    comparison_cols: tuple[str, ...] | list[str],
+    comparison_cols: Sequence[str],
     coord_cols: tuple[str, str] = ("image_col", "image_row"),
     n_neighbors: int = 8,
     p_thresh: float = 0.05,
     anchor_cols: tuple[str, str, str] | None = None,
     allow_quantile_fallback: bool = False,
+    spot_id_col: str = "spot_id",
 ) -> dict[str, object]:
     """Run simplified Getis-Ord Gi* hotspot/coldspot detection, pairwise distances, and ternary coords."""
+    if not isinstance(spots_df, pd.DataFrame) or len(spots_df) < 3:
+        raise ValueError("spots_df must be a DataFrame with at least 3 spots")
+    if not isinstance(spot_id_col, str) or not spot_id_col.strip():
+        raise ValueError("spot_id_col must be a non-empty column name")
+    if not isinstance(primary_col, str) or not primary_col.strip():
+        raise ValueError("primary_col must be a non-empty column name")
+    if comparison_cols is None or isinstance(comparison_cols, (str, bytes)):
+        raise ValueError("comparison_cols must be a non-empty sequence of column names")
+    comp_list = list(dict.fromkeys(str(c) for c in comparison_cols))
+    if not comp_list or any(not c.strip() for c in comp_list):
+        raise ValueError("comparison_cols must be a non-empty sequence of non-empty column names")
+    if len(coord_cols) != 2 or any(not isinstance(c, str) or not c.strip() for c in coord_cols):
+        raise ValueError("coord_cols must be a 2-tuple of non-empty column names")
     if isinstance(n_neighbors, bool) or not isinstance(n_neighbors, (int, np.integer)) or int(n_neighbors) < 1:
         raise ValueError(f"n_neighbors must be an integer >= 1; got {n_neighbors!r}")
     if (
@@ -70,24 +97,53 @@ def run_spottedpy_gi_hotspot(
     if not isinstance(allow_quantile_fallback, bool):
         raise ValueError("allow_quantile_fallback must be a boolean")
 
-    df = spots_df.copy().reset_index(drop=True)
-    coords = df[[coord_cols[0], coord_cols[1]]].to_numpy(dtype=float)
-
-    all_cols = list(dict.fromkeys([primary_col, *comparison_cols]))
+    anchor_list: list[str] | None = None
     if anchor_cols is not None:
-        for c in anchor_cols:
-            if c not in all_cols and c in df.columns:
-                all_cols.append(c)
+        if isinstance(anchor_cols, (str, bytes)) or len(anchor_cols) != 3:
+            raise ValueError("anchor_cols must be None or a 3-element sequence of column names")
+        anchor_list = [str(c) for c in anchor_cols]
+        if any(not c.strip() for c in anchor_list):
+            raise ValueError("anchor_cols must not contain empty column names")
 
-    spot_out = df[["spot_id", coord_cols[0], coord_cols[1]]].copy()
+    required_cols = [spot_id_col, coord_cols[0], coord_cols[1], primary_col, *comp_list]
+    if anchor_list is not None:
+        required_cols.extend(anchor_list)
+    missing_cols = [c for c in dict.fromkeys(required_cols) if c not in spots_df.columns]
+    if missing_cols:
+        raise ValueError(f"spots_df missing required column(s): {missing_cols}")
+
+    df = spots_df.copy().reset_index(drop=True)
+    spot_ids = df[spot_id_col]
+    if spot_ids.isna().any() or spot_ids.astype(str).str.strip().eq("").any() or spot_ids.astype(str).duplicated().any():
+        raise ValueError(f"spot_id_col '{spot_id_col}' must contain unique non-empty identifiers")
+
+    coords = df[[coord_cols[0], coord_cols[1]]].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
+    if not np.isfinite(coords).all():
+        raise ValueError(f"Coordinate columns {list(coord_cols)} contain non-finite values")
+
+    all_cols = list(dict.fromkeys([primary_col, *comp_list, *(anchor_list or [])]))
     for col in all_cols:
-        z, p = compute_getis_ord_gi_star(coords, df[col].to_numpy(dtype=float), n_neighbors=n_neighbors)
+        vals = pd.to_numeric(df[col], errors="coerce").to_numpy(dtype=float)
+        if not np.isfinite(vals).all():
+            raise ValueError(f"Feature column '{col}' contains non-finite values")
+
+    spot_out = pd.DataFrame({
+        "spot_id": spot_ids.astype(str).to_numpy(),
+        coord_cols[0]: coords[:, 0],
+        coord_cols[1]: coords[:, 1],
+    })
+    for col in all_cols:
+        z, p = compute_getis_ord_gi_star(
+            coords,
+            pd.to_numeric(df[col], errors="coerce").to_numpy(dtype=float),
+            n_neighbors=int(n_neighbors),
+        )
         spot_out[f"{col}_gi_z"] = z
         spot_out[f"{col}_gi_p"] = p
         spot_out[f"{col}_state"] = np.where(
-            (z > 0) & (p < p_thresh),
+            (z > 0) & (p < float(p_thresh)),
             "hotspot",
-            np.where((z < 0) & (p < p_thresh), "coldspot", "neutral"),
+            np.where((z < 0) & (p < float(p_thresh)), "coldspot", "neutral"),
         )
 
     domain_sources: dict[str, str] = {}
@@ -120,7 +176,7 @@ def run_spottedpy_gi_hotspot(
     prim_cold, prim_cold_src = _mask_state(primary_col, "coldspot")
 
     dist_rows = []
-    for comp in comparison_cols:
+    for comp in comp_list:
         comp_hot, comp_src = _mask_state(comp, "hotspot")
         if comp_hot.sum() == 0:
             continue
@@ -148,7 +204,7 @@ def run_spottedpy_gi_hotspot(
         columns=["spot_id", "primary_group", "comparison_hotspot", "min_distance", "domain_source"],
     )
 
-    third_col = anchor_cols[2] if (anchor_cols is not None and len(anchor_cols) >= 3) else comparison_cols[0]
+    third_col = anchor_list[2] if anchor_list is not None else comp_list[0]
     third_hot, third_src = _mask_state(third_col, "hotspot")
 
     if prim_hot.sum() > 0 and prim_cold.sum() > 0 and third_hot.sum() > 0:
@@ -204,16 +260,21 @@ def run_spottedpy_gi_hotspot(
         "ternary_coords": ternary_df,
         "params_used": {
             "primary_col": primary_col,
-            "comparison_cols": list(comparison_cols),
+            "comparison_cols": comp_list,
             "coord_cols": list(coord_cols),
+            "spot_id_col": spot_id_col,
+            "n_spots": int(len(spot_out)),
             "n_neighbors": int(n_neighbors),
             "p_thresh": float(p_thresh),
-            "anchor_cols": list(anchor_cols) if anchor_cols is not None else None,
+            "anchor_cols": anchor_list,
             "allow_quantile_fallback": allow_quantile_fallback,
             "domain_source": overall_domain_source,
             "domain_sources": domain_sources,
             "empty_domains": empty_domains,
             "ternary_status": ternary_status,
+            "scipy_version": scipy.__version__,
+            "numpy_version": np.__version__,
+            "pandas_version": pd.__version__,
             "estimator": "simplified Getis-Ord Gi* reference implementation",
         },
     }

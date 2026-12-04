@@ -3,13 +3,16 @@
   "implementation": "misty-multiview-spatial",
   "method_id": "spatial-transcriptomics-microenvironment",
   "state": "passed",
-  "verified_at": "2026-11-21T23:06:17+00:00",
-  "scope": "Real GSM8452857 PDAC Visium RCTD slice (180 spots x 6 cell types); verified native mistyR Intraview+Paraview dependency modeling.",
+  "verified_at": "2026-12-04T17:10:09+00:00",
+  "scope": "Real GSM8452857 PDAC Visium RCTD slice (180 spots x 6 cell types); verified native mistyR Intraview+Paraview modeling, shuffled-coords parity, temp-path scrubbing, negative guards, and params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_misty-multiview-spatial.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "974e368dc3bd361743f3c8bdb2071fe5cfb777e0ece35dd91ac1652482e24adc",
+  "driver_sha256": "9efe7952c97589d50a5fa9e2ee4c1c4104b2225100575565b3c226159c4c8a90",
   "checks": [
     "importance_edges=72",
-    "improvement_rows=48"
+    "improvement_rows=48",
+    "shuffled_coords_parity=true",
+    "negative_guards_passed=4",
+    "params_used_recorded=true"
   ],
   "environment": {
     "runtime": "R",
@@ -18,11 +21,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/misty_multiview_spatial.R": "043572072198061ca5659b69fd9ffb0977547e4427be8550af173af3adc9e96f"
+    "code/misty_multiview_spatial.R": "ad163866d832291cf6fb2851ce85b7b3c85e8c9f2915f3ed1f2ca99fe5e36c7d"
   },
   "output_sha256": {
-    "checks.json": "520a6c6abc789df5d3c1c63f51039ac37423efdee94bd1a6737e58bec58a15d5",
-    "misty_importances.csv": "93891f873f0a4a677c835546404a4bf9b5fbd2c3a45c54a7a119bf5a51588022",
-    "misty_improvements.csv": "a2ce78e6d853dfbecead0f2519989e9e12a67d53a0181e42dd314775249727d3"
+    "checks.json": "38954ece1937da6cf22de1bc79caa9bf56290ccb71aa1d2988e130ebee72d62a",
+    "misty_importances.csv": "e087475b1b8f1fa14df3b3afe23d93b817143e587b8e7aac48448b0f9eda1f51",
+    "misty_improvements.csv": "0542c6e628227b88b946f9005244386c65aea8a3a74a80f1ba2940e42b76bd5a",
+    "params_used.json": "21f96305f00556dd6bd738d21dda429c92301e7a5921a19df0dc39294c72cfe8"
   }
 }

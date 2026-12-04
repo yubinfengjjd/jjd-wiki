@@ -3,14 +3,16 @@
   "implementation": "spagene-spatial-lr",
   "method_id": "spatial-transcriptomics-microenvironment",
   "state": "passed",
-  "verified_at": "2026-11-26T18:39:05+00:00",
-  "scope": "Real GSM7980867 PTC_4 Visium contiguous patch (20 genes x 250 spots); verified native SpaGene::SpaGene_LR and SpaGene::LRactivity colocalization scoring.",
+  "verified_at": "2026-12-04T17:10:17+00:00",
+  "scope": "Real GSM7980867 PTC_4 Visium contiguous patch (20 genes x 250 spots); verified native SpaGene::SpaGene_LR and SpaGene::LRactivity with sparse dgCMatrix passthrough, strict spot_col guard, deterministic seeding, and params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_spagene-spatial-lr.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "71e97f398c185f576cc3efac5b64b58de294a94ac50c78ba33ac5a1b7a52e8a6",
+  "driver_sha256": "ee0cd8a9aa183a5d66250ebd179163eb504cab713508f7909fa549025289f440",
   "checks": [
     "pairs_evaluated=5, spots=250",
     "spp1_cd44_activity_finite_positive_var=true",
-    "spp1_cd44_mean=0.6449"
+    "spp1_cd44_mean=0.6449",
+    "negative_guards_passed=4",
+    "params_used_recorded=true"
   ],
   "environment": {
     "runtime": "R",
@@ -19,11 +21,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/spagene_spatial_lr.R": "99e27b618ad3e32bf55a63db2a72068aa779ea167dd9a52719df5d5aad840e34"
+    "code/spagene_spatial_lr.R": "7bd31bd7c6b66e9a82a00f641273bc3fafea476df9e30618b64fb5e1db4d37fa"
   },
   "output_sha256": {
-    "checks.json": "e741f28606c5e10853c2688ee6ecb580f5d15dffe9198a6eaf205613af635c85",
-    "spagene_lr_stats.csv": "ca1dd4b90475a4718def10c111f7b6e8ebe175fb5deb8a80ab0c5f052d6b0f89",
-    "spagene_spot_activity.csv": "f2c0c52614ced9118c2bdc6eda9972786477d0268d17ff164476bfcbc10ab8cd"
+    "checks.json": "5805dc6e10a4da5c8e021dd36e276377c5c8e71c93feab2b3c6d6093694689e9",
+    "params_used.json": "b41b642de3292217b1d3fff3800e5890a032d0ff921a9d69febd2d5c93614e45",
+    "spagene_lr_stats.csv": "f7abe30c8c763ed486a432e54cd7d191bbbe16121ce6d24a2781ba14c2068075",
+    "spagene_spot_activity.csv": "ce57aecf649f40b44c5ef3bc51574ad90a12d70555162dfd05514bf84a788022"
   }
 }

@@ -38,18 +38,29 @@ data_contract:
   output: 亚组效应量汇总表 subgroup-effect-table（label, estimate, lower, upper, n, percent,
     p）与候选预后标志物表 candidate-biomarker-list。
 implementations:
-- id: cox-km-optimal-cutpoint
-  title: Cox 比例风险回归与 Kaplan-Meier 多模式切点（median/quartile/maxstat）分层检验
+- id: cox-km-fixed-cutpoint
+  title: 预设固定切点（median/quartile/external_fixed）Cox 与 KM 生存分层检验
   impl_tier: default
   language: R
   modality: Bulk / TCGA Clinical
   source_paper: 2022-nirmal-melanoma-spatial
-  entrypoint: code/cox_km_optimal_cutpoint.R:run_cox_km_optimal_cutpoint
+  entrypoint: code/cox_km_fixed_cutpoint.R:run_cox_km_fixed_cutpoint
   dependencies:
   - survival
   - stats
-  - utils
-  verification: verification/cox-km-optimal-cutpoint.json
+  verification: verification/cox-km-fixed-cutpoint.json
+- id: cox-km-maxstat-exploratory
+  title: 探索发现队列 maxstat 最优切点（含冻结切点与 Lau92/Bonferroni 校正）生存分层
+  impl_tier: variant
+  language: R
+  modality: Bulk / TCGA Clinical
+  source_paper: 2022-nirmal-melanoma-spatial
+  entrypoint: code/cox_km_maxstat_exploratory.R:run_cox_km_maxstat_exploratory
+  dependencies:
+  - survival
+  - maxstat
+  - stats
+  verification: verification/cox-km-maxstat-exploratory.json
 - id: meta-prognosis-forest
   title: 原生 meta::metagen 多队列预后随机效应 Meta 分析
   impl_tier: variant
@@ -138,7 +149,7 @@ next_steps:
 - 输出接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]] · [[interfaces/candidate-biomarker-list|多算法筛选候选特征基因表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]（ready） · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R](/files/wiki/methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R) · [methods/survival-prognosis-analysis/code/coxph_final_zph_rmst_tt_gate.R](/files/wiki/methods/survival-prognosis-analysis/code/coxph_final_zph_rmst_tt_gate.R) · [methods/survival-prognosis-analysis/code/meta_prognosis_forest.R](/files/wiki/methods/survival-prognosis-analysis/code/meta_prognosis_forest.R)
+- 代码模板：[methods/survival-prognosis-analysis/code/cox_km_fixed_cutpoint.R](/files/wiki/methods/survival-prognosis-analysis/code/cox_km_fixed_cutpoint.R) · [methods/survival-prognosis-analysis/code/cox_km_maxstat_exploratory.R](/files/wiki/methods/survival-prognosis-analysis/code/cox_km_maxstat_exploratory.R) · [methods/survival-prognosis-analysis/code/coxph_final_zph_rmst_tt_gate.R](/files/wiki/methods/survival-prognosis-analysis/code/coxph_final_zph_rmst_tt_gate.R) · [methods/survival-prognosis-analysis/code/meta_prognosis_forest.R](/files/wiki/methods/survival-prognosis-analysis/code/meta_prognosis_forest.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：预后模型重采样评估与 SHAP 可解释性归因**（触发条件：已构建连续风险评分或机器学习预后模型，需评估交叉验证稳定性及核心特征 SHAP 贡献时；中间表：model-prediction-shap；分析模版：methods/regression-resampling-evaluation、methods/shap-explanation；可视化模版：templates/shap-beeswarm、templates/shap-importance-bar、templates/resampling-metric-box、templates/roe-centered-colorbar-heatmap）
   - **方向 2：高低风险组间差异表达与生物学通路机制解析**（触发条件：按预后风险评分划分高低风险组后，解析两组间的差异驱动基因与富集信号通路时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment；可视化模版：templates/libra-deltapct-volcano）
@@ -180,7 +191,8 @@ next_steps:
 
 本目录已封装独立可运行的 R 实现（已通过 `verify-method` 实跑 Nirmal 2022 真实 TCGA-SKCM 120 例临床队列并附 SHA256 收据，依赖声明见 `runtime.json`）：
 
-- `cox-km-optimal-cutpoint`（`default`, R, Bulk / TCGA Clinical）：`code/cox_km_optimal_cutpoint.R:run_cox_km_optimal_cutpoint`，基于 `survival` 包计算单基因/标志物的 Cox 比例风险回归（HR、95% CI、Wald P）与 Kaplan-Meier Log-rank 分层检验，原生支持 `median`、`quartile` 与 `maxstat`（最大选择秩统计量最佳切点）三种分层模式。
+- `cox-km-fixed-cutpoint`（`default`, R, Bulk / TCGA Clinical）：`code/cox_km_fixed_cutpoint.R:run_cox_km_fixed_cutpoint`，面向确认性推断的预设固定切点生存分层（支持 `median`、`quartile` 与外部锁定 `external_fixed`，严禁队列内搜索最优切点）。
+- `cox-km-maxstat-exploratory`（`variant`, R, Bulk / TCGA Clinical）：`code/cox_km_maxstat_exploratory.R:run_cox_km_maxstat_exploratory`，仅限发现队列的探索性 `maxstat` 最优切点搜索，输出 `frozen_cutpoint` 与 Lau92 / Bonferroni 校正 P 值（零有效候选切点直接报错，禁静默退回中位数）。
 
 多类扩展生存与临床模型流程亦可参考已收录源码配方：
 

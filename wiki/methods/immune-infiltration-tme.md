@@ -89,6 +89,17 @@ implementations:
   - BayesPrism
   - stats
   verification: verification/bayesprism-bulk-deconv.json
+- id: bayesprism-anticircular-group-test
+  title: BayesPrism 反循环剔除目标基因中位分组 Wilcoxon/BH 敏感性检验
+  impl_tier: variant
+  language: R
+  modality: Bulk RNA-seq + scRNA ref
+  source_paper: 2026-cai-brca-stromal
+  entrypoint: code/bayesprism_anticircular_group_test.R:run_bayesprism_anticircular_group_test
+  dependencies:
+  - BayesPrism
+  - stats
+  verification: verification/bayesprism-anticircular-group-test.json
 ---
 # 肿瘤微环境与免疫浸润评估
 
@@ -102,7 +113,7 @@ implementations:
 - 输出接口：[[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]（ready） · [[templates/outlier-free-classic-grouped-boxplot|无外框去离群点经典轴多特征分组箱线图（纯画布）]]（ready） · [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/immune-infiltration-tme/code/bayesprism_bulk_deconv.R](/files/wiki/methods/immune-infiltration-tme/code/bayesprism_bulk_deconv.R)
+- 代码模板：[methods/immune-infiltration-tme/code/bayesprism_anticircular_group_test.R](/files/wiki/methods/immune-infiltration-tme/code/bayesprism_anticircular_group_test.R) · [methods/immune-infiltration-tme/code/bayesprism_bulk_deconv.R](/files/wiki/methods/immune-infiltration-tme/code/bayesprism_bulk_deconv.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：免疫浸润亚型与临床生存预后关联**（触发条件：按免疫浸润模式或 ESTIMATE 评分划分微环境亚型后，检验其总生存或无进展生存差异时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest、templates/outlier-free-classic-grouped-boxplot）
   - **方向 2：高/低免疫浸润组间差异表达与功能富集**（触发条件：对比高浸润（热肿瘤）与低浸润（冷肿瘤）亚群的差异基因、免疫检查点与富集通路时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment；可视化模版：templates/libra-deltapct-volcano）
@@ -141,7 +152,7 @@ implementations:
 
 ## 代码
 
-本锚点页当前尚未封装独立可运行的本库分析模块（状态为 `not_run`）。可参考库内已收录的免疫浸润源码配方：
+本锚点页现已封装两支独立可运行分析实现（参见 frontmatter `implementations`）：`bayesprism-bulk-deconv`（`default`，纯贝叶斯 Gibbs 去卷积主分支）与 `bayesprism-anticircular-group-test`（`variant`，独立反循环偏倚分组敏感性检验分支）。更多背景源码配方亦可参考：
 
 ## 输出
 

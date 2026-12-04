@@ -86,7 +86,9 @@ data_contract:
 implementations:
 - id: shap-explain-model
   title: SHAP 纯函数封装
+  impl_tier: default
   language: Python
+  modality: Tabular / Multi-omics
   entrypoint: code/explain_model.py:explain_model
   dependencies:
   - shap
@@ -130,7 +132,7 @@ data_domains:
 - 输出接口：[[interfaces/shap-summary|SHAP 特征贡献汇总表]] · [[interfaces/shap-samples|SHAP 逐样本值表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/shap-beeswarm|SHAP 蜂群图]]（ready） · [[templates/shap-importance-bar|SHAP 条形图（含环形 inset）]]（ready） · [[templates/shap-radial-bar|SHAP 环形贡献图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/shap-explanation/code/explain_model.py](/files/wiki/methods/shap-explanation/code/explain_model.py) · [methods/shap-explanation/code/shap_explain.py](/files/wiki/methods/shap-explanation/code/shap_explain.py)
+- 代码模板：[methods/shap-explanation/code/explain_model.py](/files/wiki/methods/shap-explanation/code/explain_model.py)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：SHAP 蜂群图、重要度条形图与环形图渲染**（触发条件：已计算出训练集/验证集 SHAP 矩阵，准备输出论文级可解释性图表时；中间表：shap-samples；分析模版：methods/regression-resampling-evaluation；可视化模版：templates/shap-beeswarm、templates/shap-importance-bar、templates/shap-radial-bar）
   - **方向 2：临床预后 KM、Time-ROC、列线图与 DCA 净获益验证**（触发条件：需要将经 SHAP 筛选解释的核心模型在外部队列评估生存分层与临床效用时；中间表：model-prediction-shap；分析模版：methods/survival-prognosis-analysis、templates/km-paired-topbox-survminer、templates/ml-single-roc-bootstrap-ci、templates/rmda-dual-axis-dca；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
@@ -191,9 +193,7 @@ data_domains:
 
 ## 代码
 
-入口 `methods/shap-explanation/code/explain_model.py:explain_model`，依赖 numpy、pandas、shap。2026-10-23 用解析线性模型验证：SHAP 值与闭式解一致、summary 百分比合计 100、samples 行数为样本×特征、输入和模型系数未变、特征顺序不一致会报错。scope 仅软件/数值夹具，不代表真实模型或临床有效性。
-
-`code/shap_explain.py` 是历史脚本，未改字节；本轮没有把它当作已验证实现。
+入口 `methods/shap-explanation/code/explain_model.py:explain_model`，依赖 numpy、pandas、shap。已通过 `example/verify_shap-explain-model.py` 在解析线性模型与决策树模型上验证闭式解数值一致性、百分比守恒、负向输入拦截，并输出向后兼容的 `diagnostics` 与标准 `params_used` 收据；历史未注册单文件脚本已清理。
 
 ## 输出
 

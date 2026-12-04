@@ -1712,3 +1712,19 @@
 ## [2026-12-04 15:48 UTC] acceptance check methods/trajectory-inference
 
 ## [2026-12-04 16:26 UTC] acceptance check methods/reference-mapping
+
+## [2026-12-04 17:07 UTC] acceptance check methods/immune-infiltration-tme
+
+## [2026-12-04 17:07 UTC] acceptance check methods/survival-prognosis-analysis
+
+## [2026-12-04 17:07 UTC] acceptance check methods/regression-resampling-evaluation
+
+## [2026-12-04 17:07 UTC] acceptance check methods/shap-explanation
+
+## [2026-12-04 17:10 UTC] acceptance check methods/spatial-transcriptomics-microenvironment
+
+## [2026-12-04 17:10 UTC] acceptance check methods/binary-ml-benchmark
+
+## [2026-12-04 17:11 UTC] acceptance check methods/ptc-spp1-tam-multiomics-ml-workflow
+
+## [2026-12-04 17:12 UTC] acceptance check methods/spatial-transcriptomics-microenvironment
