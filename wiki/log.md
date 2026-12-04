@@ -1696,3 +1696,5 @@
 ## [2026-12-04 12:09 UTC] acceptance check methods/regression-resampling-evaluation
 
 ## [2026-12-04 12:16 UTC] verify visium-compact-card-paired-box
+
+## [2026-12-04 12:17 UTC] verify split-half-violin-raincloud-box

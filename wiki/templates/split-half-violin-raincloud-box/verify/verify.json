@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "timestamp": "2026-12-04T10:33:18.796184+00:00",
+  "timestamp": "2026-12-04T12:16:59.323742+00:00",
   "exit_code": 0,
   "inputs": {
     "templates/split-half-violin-raincloud-box/spec.json": "905ac55b0981a132230c0460b1cbb499f4fd0c894409557990f5049b427a7572",
-    "templates/split-half-violin-raincloud-box/code/render.R": "2aa9c8a5efab6045d89b2bc80f1653810f2a59d0a43ffd4adb245a23cb5c1798",
+    "templates/split-half-violin-raincloud-box/code/render.R": "418d2445b9be71c2492caea24799682d57a896e7f5737b6a3977fb8494d9bb03",
     "interfaces/render-grouped-values#columns": "a6c4f9415f7187efd79577cc42833d9ec5302dce9a62cc09aa4a67a54d073fe3",
     "interfaces/slice-group-stats#columns": "fc16ba6a2da54b92ec738a16f6ab20545fffa6ec0746dd1caeb9fb68f379e824",
     "templates/split-half-violin-raincloud-box/example/render-grouped-values.csv": "b686533c515a85c8ea998e19672160d4c85741a6cc1ce8ec5e3c6bdb101bdd83",
@@ -12,7 +12,7 @@
   },
   "outputs": {
     "png": "2e972b5084c977147b4a3e8831ec0f62ec735bab2dc17bcc416fa1ec037ed081",
-    "pdf": "ab02072a21ec287973da0fcde54a5947be11f6170578e70e6619d1455764da3e",
+    "pdf": "43ab059ceaa000904873a37329243f7285fcb436641c2b587b5ed0f42b25139a",
     "svg": "f8bb6e278aefadef6582eaea4f2967b10c7cd4034baf17d958b5828d7d0ee630"
   },
   "environment": {
