@@ -3,14 +3,18 @@
   "implementation": "scmalignantfinder-malignant",
   "method_id": "cell-type-annotation",
   "state": "passed",
-  "verified_at": "2026-11-21T23:04:26+00:00",
-  "scope": "Real GSE197177 PDAC epithelial slice (110 genes x 74 cells); verified native scMalignantFinder LogisticRegression malignancy classifier.",
+  "verified_at": "2026-12-04T13:38:19+00:00",
+  "scope": "Real GSE197177 PDAC epithelial slice (110 genes x 50 ref + 24 disjoint test cells); verified default self-train leakage refusal, disjoint independent-reference scMalignantFinder prediction, explicit allow_self_train_smoke warning receipt, overlap/negative/key-conflict rejection, and complete params_used.",
   "command": "<PYTHON> -X utf8 example/verify_scmalignantfinder-malignant.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "238f26f8db116087c990643a751fd4ad627067cb51cfbfa7f50fe4f52f51685d",
+  "driver_sha256": "5a1dcf53a3d8325ba825e8a877f698f6deafcf88dde3b5d748f3877c3c2127ee",
   "checks": [
-    "cells=74",
-    "predictions={'Malignant': 54, 'Normal': 20}",
-    "probs_in_0_1=true"
+    "ref_cells=50, test_cells=24",
+    "predictions={'Malignant': 21, 'Normal': 3}",
+    "probs_in_0_1=true",
+    "default_self_train_leakage_refused=true",
+    "independent_reference_and_smoke_warning_verified=true",
+    "overlap_negative_and_key_conflict_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "Python",
@@ -19,10 +23,11 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/scmalignantfinder_malignant.py": "601cb6352eb1e41916be062f0f732450fbf1d99e2a97966cfd5cf48872210b7f"
+    "code/scmalignantfinder_malignant.py": "7d7a38841798db9606d59b58306ddc5e93406e7b83832bbe8793d2a0acfa1316"
   },
   "output_sha256": {
-    "checks.json": "e58d3282e079fe385025e1d46c6834ed83984e0e3d37647cc50c68ab5496b9a0",
-    "scmalignantfinder_predictions.csv": "91e93ab34320a361d6bc29417841894aa5e1609f435c7cd12adf9a4609c946f1"
+    "checks.json": "f9d7b5b75307e4a2d4d9c79fb0912aa9edc0b307e556ce953c5aa95c34eac1c9",
+    "params_used.json": "e5c62aabeec9ecd87ba37a19aad4d80bebd9c7d6faa92fc2bcf266ef82b3ac1a",
+    "scmalignantfinder_predictions.csv": "5f88e267da6ae83f6d62b61ad1601b1ccf575c0b65c9eb2ab1b0d447658a69bb"
   }
 }

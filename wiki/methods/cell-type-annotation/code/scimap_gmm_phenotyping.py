@@ -2,11 +2,17 @@
 
 Adapted from MIT-licensed scimap (preprocessing/rescale.py, tools/phenotype_cells.py) as used in
 Nirmal et al., Cancer Discovery 2022 (PMC9167783).
+Three-layer governance compliant: exposed clip_percentiles & strict_markers guard, pre-astype(str)
+image/cell_id validation, finite marker-value checks, explicit missing_rule_markers & zero_variance_gates
+auditing, and complete params_used receipt.
 """
 from __future__ import annotations
 
+import math
+
 import numpy as np
 import pandas as pd
+import sklearn
 from sklearn.mixture import GaussianMixture
 from sklearn.preprocessing import MinMaxScaler
 
@@ -19,39 +25,95 @@ def run_scimap_gmm_phenotyping(
     image_col: str = "imageid",
     gate: float = 0.5,
     gmm_components: int = 2,
+    clip_percentiles: tuple[float, float] = (0.01, 99.99),
+    strict_markers: bool = True,
     random_state: int = 42,
-) -> dict[str, pd.DataFrame]:
+) -> dict:
     """Fit per-image GMM gates, piecewise scale markers to [0, 1], and assign hierarchical phenotypes."""
+    if not isinstance(expr_df, pd.DataFrame) or len(expr_df) == 0:
+        raise ValueError("expr_df must be a non-empty DataFrame")
+    if not isinstance(rules_df, pd.DataFrame) or len(rules_df) == 0 or rules_df.shape[1] < 3:
+        raise ValueError("rules_df must be a non-empty DataFrame with >= 3 columns (parent, phenotype, markers...)")
     if image_col not in expr_df.columns:
         raise ValueError(f"Missing image_col: {image_col}")
+    if isinstance(gate, bool) or not isinstance(gate, (int, float)) or not math.isfinite(float(gate)) or not (0.0 < float(gate) < 1.0):
+        raise ValueError("gate must be a finite float in (0, 1)")
+    gate = float(gate)
+    if isinstance(gmm_components, bool) or not isinstance(gmm_components, (int, np.integer)) or int(gmm_components) < 2:
+        raise ValueError("gmm_components must be an integer >= 2")
+    gmm_components = int(gmm_components)
+    if (
+        not isinstance(clip_percentiles, (tuple, list))
+        or len(clip_percentiles) != 2
+        or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)) for v in clip_percentiles)
+    ):
+        raise ValueError("clip_percentiles must be a 2-tuple of finite floats (lo, hi)")
+    clip_lo, clip_hi = float(clip_percentiles[0]), float(clip_percentiles[1])
+    if not (0.0 <= clip_lo < clip_hi <= 100.0):
+        raise ValueError(f"clip_percentiles must satisfy 0 <= lo < hi <= 100, got ({clip_lo}, {clip_hi})")
+    if not isinstance(strict_markers, bool):
+        raise ValueError("strict_markers must be boolean")
+
+    # Pre-astype(str) image_col & cell_id_col validation
+    img_raw = expr_df[image_col]
+    if img_raw.isna().any() or img_raw.astype(str).str.strip().eq("").any():
+        raise ValueError(f"image_col {image_col!r} contains missing or blank values")
 
     df = expr_df.reset_index(drop=True).copy()
-    if cell_id_col not in df.columns:
+    if cell_id_col in df.columns:
+        cid_raw = df[cell_id_col]
+        if cid_raw.isna().any() or cid_raw.astype(str).str.strip().eq("").any():
+            raise ValueError(f"cell_id_col {cell_id_col!r} contains missing or blank values")
+        if cid_raw.astype(str).duplicated().any():
+            raise ValueError(f"cell_id_col {cell_id_col!r} contains duplicate cell IDs")
+        df[cell_id_col] = cid_raw.astype(str)
+    else:
         df[cell_id_col] = [f"cell_{i}" for i in range(len(df))]
 
-    rule_markers = [c for c in rules_df.columns[2:] if c in df.columns]
+    declared_rule_markers = [str(c) for c in rules_df.columns[2:]]
+    missing_rule_markers = [c for c in declared_rule_markers if c not in df.columns]
+    if strict_markers and missing_rule_markers:
+        raise ValueError(
+            f"rules_df references marker(s) absent from expr_df (strict_markers=True): {missing_rule_markers}"
+        )
+    rule_markers = [c for c in declared_rule_markers if c in df.columns]
     if not rule_markers:
         raise ValueError("No overlapping marker columns between expr_df and rules_df")
 
-    images = df[image_col].astype(str).unique().tolist()
+    # Validate marker columns are numeric and finite before log1p/GMM
+    for mk in rule_markers:
+        s_mk = df[mk]
+        if s_mk.isna().any():
+            raise ValueError(f"Marker column {mk!r} contains missing values (NaN/None)")
+        try:
+            vals = pd.to_numeric(s_mk, errors="raise").to_numpy(dtype=float)
+        except (ValueError, TypeError) as exc:
+            raise ValueError(f"Marker column {mk!r} must be numeric") from exc
+        if not np.isfinite(vals).all():
+            raise ValueError(f"Marker column {mk!r} contains non-finite values (NaN/Inf)")
+
+    df[image_col] = df[image_col].astype(str)
+    images = df[image_col].unique().tolist()
     gates_table = pd.DataFrame(index=rule_markers, columns=images, dtype=float)
+    zero_variance_gates: list[str] = []
     scaled_parts = []
 
     for img in images:
-        idx = df.index[df[image_col].astype(str) == img]
+        idx = df.index[df[image_col] == img]
         sub_raw = np.log1p(np.clip(df.loc[idx, rule_markers].to_numpy(dtype=float), 0.0, None))
         sub = pd.DataFrame(sub_raw, index=idx, columns=rule_markers)
         scaled_sub = pd.DataFrame(index=idx, columns=rule_markers, dtype=float)
 
         for mk in rule_markers:
             s = sub[mk]
-            lo, hi = np.percentile(s, 0.01), np.percentile(s, 99.99)
+            lo, hi = np.percentile(s, clip_lo), np.percentile(s, clip_hi)
             clipped = s.clip(lower=lo, upper=hi).to_numpy().reshape(-1, 1)
-            if np.std(clipped) < 1e-9:
+            if np.std(clipped) < 1e-9 or len(clipped) < gmm_components:
                 g_val = float(s.max())
+                zero_variance_gates.append(f"{img}:{mk}")
             else:
                 gmm = GaussianMixture(
-                    n_components=max(2, int(gmm_components)),
+                    n_components=gmm_components,
                     random_state=int(random_state),
                 ).fit(clipped)
                 means = np.sort(gmm.means_.flatten())
@@ -59,7 +121,7 @@ def run_scimap_gmm_phenotyping(
             gates_table.loc[mk, img] = round(g_val, 5)
 
             s_sorted = s.sort_values()
-            if (s_sorted == 0).all():
+            if (s_sorted == 0).all() or np.ptp(s_sorted.to_numpy()) == 0.0:
                 scaled_sub[mk] = 0.0
                 continue
             closest_pos = int(np.abs(s.to_numpy() - g_val).argmin())
@@ -170,7 +232,7 @@ def run_scimap_gmm_phenotyping(
 
     phenotyped = pd.DataFrame({
         cell_id_col: df[cell_id_col].values,
-        image_col: df[image_col].astype(str).values,
+        image_col: df[image_col].values,
         "phenotype": consolidated.astype(str).values,
     })
     counts_df = (
@@ -183,9 +245,31 @@ def run_scimap_gmm_phenotyping(
     scaled_out = scaled_df.round(5).copy()
     scaled_out.insert(0, cell_id_col, df[cell_id_col].values)
 
+    params_used = {
+        "cell_id_col": cell_id_col,
+        "image_col": image_col,
+        "gate": gate,
+        "gmm_components": gmm_components,
+        "clip_percentiles": [clip_lo, clip_hi],
+        "strict_markers": strict_markers,
+        "random_state": int(random_state),
+        "n_cells": int(len(df)),
+        "n_images": int(len(images)),
+        "n_rule_markers_declared": int(len(declared_rule_markers)),
+        "n_rule_markers_used": int(len(rule_markers)),
+        "missing_rule_markers": missing_rule_markers,
+        "zero_variance_gates": zero_variance_gates,
+        "n_phenotypes_assigned": int(len(counts_df)),
+        "sklearn_version": sklearn.__version__,
+        "pandas_version": pd.__version__,
+        "numpy_version": np.__version__,
+        "estimator": f"per-image {gmm_components}-component GMM gating + [0,1] piecewise scaling + hierarchical rule phenotyping",
+    }
+
     return {
         "phenotyped": phenotyped,
         "phenotype_counts": counts_df,
         "gates": gates_out,
         "scaled_markers": scaled_out,
+        "params_used": params_used,
     }

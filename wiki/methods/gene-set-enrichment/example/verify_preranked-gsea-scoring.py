@@ -23,11 +23,12 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     sys.path.insert(0, str(code_dir))
-    from preranked_gsea_scoring import run_preranked_gsea
+    from preranked_gsea_scoring import _normalize_es_from_null, run_preranked_gsea
 
     ranked_df = pd.read_csv(example_dir / "mrseq_ranked_genes.csv")
     gene_sets = json.loads((example_dir / "melanoma_gene_sets.json").read_text(encoding="utf-8"))
 
+    # Explicitly pass small-fixture n_perm=300, min_size=5 (production defaults stay 1000 / 15)
     res = run_preranked_gsea(
         ranked_df,
         gene_sets,
@@ -37,30 +38,58 @@ def main() -> None:
         n_perm=300,
         min_size=5,
         max_size=500,
+        max_leading_edge=None,
         seed=42,
     )
 
     sum_df = res["summary"]
     curves_df = res["running_curves"]
+    pu = res["params_used"]
 
-    assert len(sum_df) == len(gene_sets), f"Expected all {len(gene_sets)} sets evaluated, got {len(sum_df)}"
+    assert len(sum_df) == len(gene_sets)
     assert np.isfinite(sum_df["ES"]).all() and (sum_df["ES"].abs() <= 1.0 + 1e-6).all()
     assert np.isfinite(sum_df["NES"]).all()
     assert sum_df["pvalue"].between(0.0, 1.0).all() and sum_df["p_adjust"].between(0.0, 1.0).all()
     assert len(curves_df) == len(sum_df) * len(ranked_df)
+    assert pu["n_perm"] == 300 and pu["min_size"] == 5 and pu["max_leading_edge"] is None
+    assert pu["n_duplicates_dropped"] == 0 and pu["skipped_gene_sets"] == []
+    assert pu["numpy_version"] and pu["pandas_version"] and pu["estimator"]
+
+    # Leading-edge zero-truncation check (>30 genes preserved when max_leading_edge=None),
+    # duplicate & skipped_gene_sets audit, and empty same-sign null -> NaN NES check!
+    ranked_dup = pd.concat([ranked_df, ranked_df.iloc[:2]], ignore_index=True)
+    top_45 = ranked_df.sort_values("stat", ascending=False)["gene_symbol"].astype(str).iloc[:45].tolist()
+    gs_extra = {"SYN_LARGE_LE_45": top_45, "SYN_TOO_SMALL": top_45[:2]}
+    res_aud = run_preranked_gsea(
+        ranked_dup, gs_extra, n_perm=50, min_size=5, max_size=500, max_leading_edge=None, seed=42
+    )
+    assert res_aud["params_used"]["n_duplicates_dropped"] == 2
+    assert any(x["pathway"] == "SYN_TOO_SMALL" for x in res_aud["params_used"]["skipped_gene_sets"])
+    le_genes = res_aud["summary"].loc[0, "leading_edge"].split("/")
+    assert len(le_genes) == int(res_aud["summary"].loc[0, "n_leading_edge"]) and len(le_genes) > 30
+
+    # Empty same-sign null MUST return NaN NES & NaN p-value (never ES/1.0!)
+    nes_empty_pos, p_empty_pos = _normalize_es_from_null(0.65, np.array([-0.3, -0.4, -0.2]))
+    nes_empty_neg, p_empty_neg = _normalize_es_from_null(-0.65, np.array([0.3, 0.4, 0.2]))
+    assert np.isnan(nes_empty_pos) and np.isnan(p_empty_pos)
+    assert np.isnan(nes_empty_neg) and np.isnan(p_empty_neg)
 
     sum_df.to_csv(out_dir / "gsea_summary.csv", index=False)
-    # Write compact running curves summary (every 10th rank + all hit positions)
     compact_curves = curves_df[(curves_df["position"] == 1) | (curves_df["x"] % 10 == 1)].copy()
     compact_curves.to_csv(out_dir / "gsea_running_curves.csv", index=False)
+    (out_dir / "params_used.json").write_text(json.dumps(pu, indent=2) + "\n", encoding="utf-8")
 
     payload = {
-        "scope": f"Real PickSeq IM-vs-EM DESeq2 ranked gene list (Nirmal 2022, {len(ranked_df)} genes) x {len(gene_sets)} MSigDB Hallmark gene sets; verified weighted Running ES, NES, BH-adjusted empirical permutation p-values, and leading-edge genes.",
+        "scope": f"Real PickSeq IM-vs-EM DESeq2 ranked gene list (Nirmal 2022, {len(ranked_df)} genes) x {len(gene_sets)} MSigDB Hallmark gene sets (explicit n_perm=300, min_size=5; production defaults 1000/15); verified untruncated leading_edge, NaN NES on empty same-sign null, duplicate & skipped_gene_sets audit, and complete params_used.",
         "checks": [
             f"ranked_genes={len(ranked_df)}, pathways_tested={len(sum_df)}",
             "running_es_bounded_in_minus1_1=true",
             "nes_finite_and_pvalues_in_0_1=true",
+            "untruncated_leading_edge_gt_30_preserved=true",
+            "empty_same_sign_null_returns_nan_nes=true",
+            "duplicates_and_skipped_gene_sets_audited=true",
             f"top_pathway={sum_df.loc[0, 'pathway']} (NES={sum_df.loc[0, 'NES']:.3f}, p={sum_df.loc[0, 'pvalue']:.4f})",
+            "params_used_with_versions_complete=true",
         ],
     }
     (out_dir / "checks.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

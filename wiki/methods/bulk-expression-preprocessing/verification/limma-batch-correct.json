@@ -3,13 +3,16 @@
   "implementation": "limma-batch-correct",
   "method_id": "bulk-expression-preprocessing",
   "state": "passed",
-  "verified_at": "2026-11-21T23:04:09+00:00",
-  "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples); verified native limma::removeBatchEffect with biological group design preservation.",
+  "verified_at": "2026-12-04T13:38:05+00:00",
+  "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples); verified native limma::removeBatchEffect biological design preservation, missing-group_col hard stop, dual-entry sample_id/rownames parity & conflict rejection, batch-group collinearity rejection, and complete params_used receipt.",
   "command": "<RSCRIPT> --vanilla example/verify_limma-batch-correct.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "cd2af4c62223e6ef31cef20ce18edc26f7ede9f4fdf2151e88c67c45a8684ab2",
+  "driver_sha256": "a9d947243e66cc94d666daf45bac36c11bfeea044f5ceee5237efe16208e6e3d",
   "checks": [
     "genes=110, samples=48",
-    "all_values_finite=true"
+    "all_values_finite=true",
+    "shuffled_key_parity=true",
+    "missing_group_col_collinearity_and_key_conflicts_rejected=true",
+    "params_used_with_version_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -18,10 +21,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/limma_batch_correct.R": "b05aa20e05b2e730213143444c2226f1996d4f57635b89a5e0ddd34724f5a9bd"
+    "code/limma_batch_correct.R": "432421cb86d6cd07ad4324edd14e95ed9f13fc2c99d60eaa6ee822d84d8b204b"
   },
   "output_sha256": {
-    "checks.json": "e9664c8fff97fc096f1b27b588291b2bce9bc8adc7e96b06aa6ad809482a445f",
-    "limma_corrected_expr.csv": "6a1ca38a22f85afd939dfd8d1f934c84d2431b95cfc282dab513315368e8ba12"
+    "checks.json": "ae1502a73dae6504521b713a0111064ed8fe5c099ab5dea7171b14b4272efc9f",
+    "limma_corrected_expr.csv": "6a1ca38a22f85afd939dfd8d1f934c84d2431b95cfc282dab513315368e8ba12",
+    "params_used.json": "45139a86f5bc53c17d552b815eb5f23cbd0dd115e1cdedf872698d6c068a6570"
   }
 }

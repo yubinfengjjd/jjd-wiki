@@ -25,7 +25,9 @@ data_contract:
 implementations:
 - id: seurat-findclusters
   title: SCP Standard_SCP 聚类分支
+  impl_tier: default
   language: R
+  modality: scRNA-seq
   entrypoint: code/clustering.R:run_seurat_clustering
   dependencies:
   - Seurat

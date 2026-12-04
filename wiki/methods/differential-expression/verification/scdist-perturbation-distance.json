@@ -3,14 +3,17 @@
   "implementation": "scdist-perturbation-distance",
   "method_id": "differential-expression",
   "state": "passed",
-  "verified_at": "2026-11-26T18:39:32+00:00",
-  "scope": "Real pmc13788201 tumor scRNA slice (120 genes x 120 cells across 2 celltypes, 3 donors); verified native scDist perturbation distance, BH-FDR adjustment, donor-collinearity detection, and beta.hat driving gene extraction.",
+  "verified_at": "2026-12-04T13:48:16+00:00",
+  "scope": "Real pmc13788201 tumor scRNA slice (120 genes x 120 cells across 2 celltypes, 3 donors; explicit d=10L, production default 20L); verified native scDist perturbation distance, missing random_col hard stop, refusal of silent fixed-only fallback vs explicit opt-in receipt, key-conflict & NA rejection, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_scdist-perturbation-distance.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "473fc35b6afeef122cbb53b0f6b680feb72b0016c15c3ea8bb3a346397218bf3",
+  "driver_sha256": "5e81888e83f6e8754931a6abb7b881fc1d2c451d6a0210125e7749994bf930ae",
   "checks": [
     "celltypes=2, model_mode=random=donor_id",
     "donor_collinear_warning=true",
-    "dist_finite_non_negative=true, top_genes_rows=30"
+    "dist_finite_non_negative=true, top_genes_rows=30",
+    "missing_random_col_and_silent_fallback_rejected=true",
+    "explicit_fallback_warning_receipt_verified=true",
+    "params_used_with_version_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -19,10 +22,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/scdist_perturbation_distance.R": "86a9cf51a3f9818c715ee8d37516263f094b4ef5fd759962053a29efbb3d3049"
+    "code/scdist_perturbation_distance.R": "aab0ee48a1cb497e82db76bf10cabbe4853fe384029a4a4d30dc075c0a38d0e3"
   },
   "output_sha256": {
-    "checks.json": "e09f9a9a18b754249186cfd5477960a945afc6b10058320b2a1eff1a8bd40740",
+    "checks.json": "350a8026cd28024fa9a40f2cc742cd92661d2dadda9dde25b7b012f5e13cf951",
+    "params_used.json": "ee34d03b87072a4012840e3b5cb239d69a1b6ccfb888686c484f7cbafd3df7b7",
     "scdist_summary.csv": "9b34234dade6e53d788713a423cc8cfd0453f8db04038c199e3fa8177bbee9fb",
     "scdist_top_genes.csv": "916a9bab78e7aaee258132a777b8c14dae32afa9e419e3df42da24450611dffa"
   }

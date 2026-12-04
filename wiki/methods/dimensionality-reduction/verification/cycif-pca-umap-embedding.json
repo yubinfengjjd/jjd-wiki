@@ -3,28 +3,33 @@
   "implementation": "cycif-pca-umap-embedding",
   "method_id": "dimensionality-reduction",
   "state": "passed",
-  "verified_at": "2026-11-21T07:13:25+00:00",
-  "scope": "Real CyCIF scaled single-cell slice (Nirmal 2022, 287 cells x 16 scaled markers); verified PCA variance scree, PC1/PC2 feature loadings ranking, and 2D UMAP embedding.",
+  "verified_at": "2026-12-04T13:39:48+00:00",
+  "scope": "Real CyCIF scaled single-cell slice (Nirmal 2022, 287 cells x 16 scaled markers); verified configurable meta_cols, umap_input (features/pca) & metric, default refusal of silent n_pcs/n_neighbors clamping vs explicit allow_clamp requested/effective receipt, NaN feature rejection, and complete params_used.",
   "command": "<PYTHON> -X utf8 example/verify_cycif-pca-umap-embedding.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "b3916bd100459b5444df533b6a5c8e18a8f351cef27ecbf16c7b36650058ba57",
   "checks": [
     "input_cells=287, features=16",
     "pc1_var_ratio=0.4806, pc2_var_ratio=0.1264",
     "top_pc1_feature=scaled_pS6",
-    "pca_umap_coordinates_finite=true"
+    "pca_umap_coordinates_finite=true",
+    "configurable_meta_cols_and_umap_input_pca_verified=true",
+    "overflow_clamping_nan_and_missing_meta_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "Python",
     "runner": "<PYTHON>",
     "platform": "Windows",
-    "python_version": "3.12.10"
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/cycif_pca_umap.py": "d8fbf859ab78c5c2f195bf7adb33457cef7fd9834ac3b2f2ac4d72019ee7cbc1"
+    "code/cycif_pca_umap.py": "0ea6159bd87590644534204c917daed2235dbc25c4697abd425eeb7f024d6b44"
   },
   "output_sha256": {
-    "checks.json": "61473a5f8d6302547c7a4d8d6ef70e2f47a254828624742b98ab983f54b6517d",
+    "checks.json": "19c39505a26fbdf0a1f6d8dd88e6e4a743b657f6ab6b8bfb91313d498ea5e31c",
+    "params_used.json": "fc5fe451a5fe1721e53e94398606c3853a041058ddeb6d330745269e892e05d7",
     "pca_loadings.csv": "5ef3d6552562522bf1d0f6afea25278ad2a355de3be93c5912d6f5c97ad0af9c",
     "pca_scree.csv": "f7e4a45ed774aa569fb8dcf3e54bfeb8aa7d90d68e375df4da35c874e50d1329",
-    "umap_embedding.csv": "68eeec77a3ed39bfb67eb36a2be7ccfd23b10a2c68a66e2fef5464df6b45061c"
+    "umap_embedding.csv": "d573a0c796132ea6d5e5732aecb4efb26250e3411c5e553452880fc676be4b75"
   }
 }

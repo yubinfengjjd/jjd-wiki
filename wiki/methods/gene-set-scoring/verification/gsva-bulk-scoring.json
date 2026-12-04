@@ -3,15 +3,16 @@
   "implementation": "gsva-bulk-scoring",
   "method_id": "gene-set-scoring",
   "state": "passed",
-  "verified_at": "2026-12-02T10:14:31+00:00",
-  "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples); verified native GSVA kernel-density CDF estimator with explicit min_size filtering and kcdf none branch.",
+  "verified_at": "2026-12-04T13:40:49+00:00",
+  "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples); verified native GSVA kernel-density CDF estimator, dropped_gene_sets audit, kcdf=none branch, NA/unnamed/empty-set rejection, and complete params_used with GSVA version.",
   "command": "<RSCRIPT> --vanilla example/verify_gsva-bulk-scoring.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "2d72ec2468d036964ba958e044258d63843378b21b85456f63ca2fab21bc2048",
+  "driver_sha256": "b63a0b78fc567d715227f3355205e7af197ce90a6dd875104c98c3a0c5a37dc9",
   "checks": [
     "samples=48, signatures=3",
     "all_scores_finite=true",
-    "min_size_and_kcdf_recorded=true",
-    "invalid_kcdf_stops=true"
+    "dropped_gene_sets_and_kcdf_none_verified=true",
+    "invalid_kcdf_na_unnamed_and_empty_sets_rejected=true",
+    "params_used_with_version_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -20,11 +21,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/gsva_bulk_scoring.R": "1e874f9bb4b440f4370ad8ee0e6dca9a3019dda2693513571cb2254ed7601fe6"
+    "code/gsva_bulk_scoring.R": "3903465e6b8cffe064cb4e85fd55b777d7e2cce70c2a8691e16fc0e5a2233925"
   },
   "output_sha256": {
-    "checks.json": "2eed97c07ee5b6f3f52309066971b13dbb9692b2adc58919f8cfd489075d1082",
+    "checks.json": "ab0d5412a7792f669cde18ef99947f00de12d850112a2bb22e26e9dae9d63bba",
     "gsva_bulk_scores.csv": "92b06fe53bda138c8883e77b505b4232097c27cf4be20c43804f6587764cd365",
-    "gsva_bulk_scores_kcdf_none.csv": "87c884759a1aba9a3ade44f5ea3602f891a8a4abec9c11e3133598805551b378"
+    "gsva_bulk_scores_kcdf_none.csv": "87c884759a1aba9a3ade44f5ea3602f891a8a4abec9c11e3133598805551b378",
+    "params_used.json": "05b84b0e56e9de4fb285bdb0092cc6c0499f0717664258717412f94099982b1e"
   }
 }

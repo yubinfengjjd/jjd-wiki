@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "cell-clustering",
+  "implementations": [
+    {
+      "id": "seurat-findclusters",
+      "entry": "code/clustering.R",
+      "entry_function": "run_seurat_clustering",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/clustering.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "Seurat",
+          "SeuratObject"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt"
+        }
+      },
+      "source": {
+        "package": "Seurat",
+        "license": "GPL-3",
+        "functions": [
+          "clustering.R:run_seurat_clustering"
+        ]
+      }
+    }
+  ]
+}

@@ -3,14 +3,16 @@
   "implementation": "libra-singlecell-donor-boundary",
   "method_id": "differential-expression",
   "state": "passed",
-  "verified_at": "2026-11-27T19:56:58+00:00",
-  "scope": "Real pmc13788201 tumor myeloid scRNA slice (200 genes x 120 cells; LN+ n=1 donor vs LN- n=2 donors); verified native Libra::run_de single-cell Wilcoxon, delta_pct calculation, empirical sign-alignment self-check, and mandatory donor-collinearity boundary downgrade to descriptive_singlecell_only.",
+  "verified_at": "2026-12-04T13:39:10+00:00",
+  "scope": "Real pmc13788201 tumor myeloid scRNA sparse slice (200 genes x 120 cells; LN+ n=1 donor vs LN- n=2 donors; explicit min_cells=3L/min_reps=1L, production defaults 10L/2L); verified sparse dgCMatrix preservation, explicit case/ref labels, post-filter empty-arm & min_reps & negative-count & key-conflict rejection, sign alignment, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_libra-singlecell-donor-boundary.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "b4665ada335dd4990af27929420c8e9f8d2dc38712e1e5c9a89c1638c6892ddb",
+  "driver_sha256": "34d4e029f4a58aa14dc57e5b774ec415c493694f0c12c40071f2da1e4a78773d",
   "checks": [
     "genes_tested=200, aligned_sign_cor=0.9279, sign_flipped=true",
     "donor_collinear_warning=true, inference_scope=descriptive_singlecell_only",
-    "delta_pct_and_padj_BH_finite=true"
+    "sparse_preserved=true, delta_pct_and_padj_BH_finite=true",
+    "missing_labels_empty_arm_neg_and_keyconflict_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -19,10 +21,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/libra_singlecell_donor_boundary.R": "8918ac59917ec1aecf3cf6d466e747caa039911c72008cd5e79f7f2694115025"
+    "code/libra_singlecell_donor_boundary.R": "37364b554ab57f4837fd9844e5308b093f27ce3121016c10c1027d84cfacbf02"
   },
   "output_sha256": {
-    "checks.json": "19247be59fc44ee555990be59b26d4527094bd7142fc9071e9e7e17ac39f2dcf",
-    "libra_de_table.csv": "35a04e5a06c53c68bd70a935ee0328cbb453563b9bb1af3a938cd0d336acf737"
+    "checks.json": "add9100afe322596ec267b250a39fd775458c612beb29a97ac59dfbebdd7f2e8",
+    "libra_de_table.csv": "04c5a001315c97054fbbd0b5da35b6abc9622ff9ae563ddaebbbf58cc05180e9",
+    "params_used.json": "7b68752a7ffded9e6f800bf2ac510194dce4d291b5aeea6a2a65c3e70170b183"
   }
 }

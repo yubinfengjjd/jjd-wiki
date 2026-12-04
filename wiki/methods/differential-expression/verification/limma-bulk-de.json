@@ -3,14 +3,17 @@
   "implementation": "limma-bulk-de",
   "method_id": "differential-expression",
   "state": "passed",
-  "verified_at": "2026-11-21T23:04:27+00:00",
-  "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples, LMIC_High vs LMIC_Low); verified native limma lmFit+eBayes empirical Bayes DE.",
+  "verified_at": "2026-12-04T13:38:41+00:00",
+  "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples, LMIC_High vs LMIC_Low); verified explicit ref/alt levels, covariate & trend/robust options, dual-entry sample_id/rownames parity & conflict rejection, finite & >=2/arm guards, and complete params_used receipt.",
   "command": "<RSCRIPT> --vanilla example/verify_limma-bulk-de.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "f535d0fde5d3f6a3f1d10e2048392b49ee246357069f8d9c526aa0fca629928c",
+  "driver_sha256": "2a95ea018f10c4a963418fd1740c4deac35ef19794a486e283fba09a92475d9e",
   "checks": [
     "genes_tested=110",
     "fdr_lt_0.05=0",
-    "pvals_valid=true"
+    "pvals_valid=true",
+    "covariate_trend_robust_and_shuffled_parity=true",
+    "missing_levels_na_keyconflict_and_small_arm_rejected=true",
+    "params_used_with_version_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -19,10 +22,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/limma_bulk_de.R": "d1aa0036de4e42e667e6d91035b944b3bb2d965dd05ee37a8ad17adb879df3eb"
+    "code/limma_bulk_de.R": "71f5cd3ad8ed0bf006bf14ef11444ced78b07df1fc335b2fff0209769377b445"
   },
   "output_sha256": {
-    "checks.json": "f25dd100dda72cab67688f3def56ea7aa8d5ba7285fe4cb3d763d31bba131be6",
-    "limma_de_results.csv": "4884ca3037a5d2c90b5866b5531b7cd7497228c75d878172862e0cedfa791c75"
+    "checks.json": "5fac01599e989b005a6318a01de9387e638696758cb2bf73adb01d499b766852",
+    "limma_de_results.csv": "4884ca3037a5d2c90b5866b5531b7cd7497228c75d878172862e0cedfa791c75",
+    "params_used.json": "c9be1367ea67ca0beadf76ea3dfb22a18ccfc3daa0fdb242ad8b03def4c9c4d4"
   }
 }

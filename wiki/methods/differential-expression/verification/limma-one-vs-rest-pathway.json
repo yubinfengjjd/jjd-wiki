@@ -3,12 +3,16 @@
   "implementation": "limma-one-vs-rest-pathway",
   "method_id": "differential-expression",
   "state": "passed",
-  "verified_at": "2026-11-30T17:24:02+00:00",
-  "scope": "Synthetic fixture regression",
+  "verified_at": "2026-12-04T13:39:12+00:00",
+  "scope": "Synthetic 12-pathway x 45-sample 3-group fixture; verified one-vs-rest limma eBayes (trend/robust/p_adjust_method), global_adj_P_Val, honest non-BH bonferroni labeling without fdr_bh mislabel, shuffled named-key parity, small-group/NA/Inf/broken-key rejection, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_limma-one-vs-rest-pathway.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "210b5841edcaca176e9ea7c875a73ba5ac656417f7b4b757a0eeb863717dc63e",
+  "driver_sha256": "2ba8955bee5f577c7bfa08c879e246e6d39827fcacc0f9dbfedab2b8ba5d27ec",
   "checks": [
-    "Synthetic one-vs-rest pathway score contrast and BH-adjusted P columns"
+    "rows=36, groups=3",
+    "global_adj_P_Val_and_non_bh_honest_labeling=true",
+    "shuffled_named_cluster_parity=true",
+    "negative_guards_all_rejected=true",
+    "params_used_with_version_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -17,9 +21,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/limma_one_vs_rest_pathway.R": "a8f42c5e38e8208601427bd195abd741f97adedc179163f17f46a60efb8607dc"
+    "code/limma_one_vs_rest_pathway.R": "f942d3eaf79b47785880200af0ba3f4ffa81ded59e870987a7de73192ce16fdd"
   },
   "output_sha256": {
-    "checks.json": "ce59a098327305d9a3d538662b26d5811198f7df9d16a0cdc23ec2cca1467175"
+    "checks.json": "71649085180f83abfc08556ec11b044a5dd20cb9115de472f1951a9418248473",
+    "limma_one_vs_rest_pathway.csv": "5cb93aaec141ab56158a74e8104f23bd5f8841a984f553741b5f9dab33d94ce0",
+    "params_used.json": "ac136c1d07ff955a177972628dc4c193e03a892adc797a0bf88651ad1e14ba75"
   }
 }

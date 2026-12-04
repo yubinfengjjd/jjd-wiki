@@ -3,27 +3,33 @@
   "implementation": "preranked-gsea-scoring",
   "method_id": "gene-set-enrichment",
   "state": "passed",
-  "verified_at": "2026-11-21T07:13:43+00:00",
-  "scope": "Real PickSeq IM-vs-EM DESeq2 ranked gene list (Nirmal 2022, 3284 genes) x 5 MSigDB Hallmark gene sets; verified weighted Running ES, NES, BH-adjusted empirical permutation p-values, and leading-edge genes.",
+  "verified_at": "2026-12-04T13:40:07+00:00",
+  "scope": "Real PickSeq IM-vs-EM DESeq2 ranked gene list (Nirmal 2022, 3284 genes) x 5 MSigDB Hallmark gene sets (explicit n_perm=300, min_size=5; production defaults 1000/15); verified untruncated leading_edge, NaN NES on empty same-sign null, duplicate & skipped_gene_sets audit, and complete params_used.",
   "command": "<PYTHON> -X utf8 example/verify_preranked-gsea-scoring.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "0225ce2adc43a7ff4c6aa55f0b446196af15674ebf72a29ca13862b114471c28",
   "checks": [
     "ranked_genes=3284, pathways_tested=5",
     "running_es_bounded_in_minus1_1=true",
     "nes_finite_and_pvalues_in_0_1=true",
-    "top_pathway=HALLMARK_INTERFERON_GAMMA_RESPONSE (NES=1.889, p=0.0156)"
+    "untruncated_leading_edge_gt_30_preserved=true",
+    "empty_same_sign_null_returns_nan_nes=true",
+    "duplicates_and_skipped_gene_sets_audited=true",
+    "top_pathway=HALLMARK_INTERFERON_GAMMA_RESPONSE (NES=1.889, p=0.0156)",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "Python",
     "runner": "<PYTHON>",
     "platform": "Windows",
-    "python_version": "3.12.10"
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/preranked_gsea_scoring.py": "0defb36f2a7b4a431fef600a8d084ccae7b62c1fa3772cd5aaf10622a5944d16"
+    "code/preranked_gsea_scoring.py": "d09f4d07add15bbbbce0eea932f65e14680b674617cda3af1727268aadaf8196"
   },
   "output_sha256": {
-    "checks.json": "9e39e5acc33fcdb4145854b6a5f6d6a7e52ea259c5a6b9f41e77dc60ddd33394",
+    "checks.json": "47df979a6ee6bb02966874b188de7b9efde9ec1d927266ac8e1f137dafa56a51",
     "gsea_running_curves.csv": "6005fa635a4e8099aff8e6a826029083ccb70e240bd23f433c8567f131444fb3",
-    "gsea_summary.csv": "044bcc2678286fa14cd63aaf48f57c884b196db99de83fe6f65a3f8187081f2c"
+    "gsea_summary.csv": "fa4b23acacde565406f534f598f8e154b7ed89fbbba7b6c4afbead51c6698a8c",
+    "params_used.json": "a5209f9e8e7a957ed1eadbb180b28ed1d9c83126b6755c925eee3663e66fa9df"
   }
 }

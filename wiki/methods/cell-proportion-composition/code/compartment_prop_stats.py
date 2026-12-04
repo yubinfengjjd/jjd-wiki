@@ -1,6 +1,9 @@
 """Sample/compartment-level cell composition normalization and pairwise group testing.
 
 Adapted from Nirmal et al., Cancer Discovery 2022 (PMC9167783).
+Three-layer governance compliant: generic defaults ('sample_id', 'group', 'cell_type'),
+exposed min_replicates=3 gate, pre-astype(str) missing/blank label guard (error or explicit drop with counts),
+and complete params_used receipt with package versions.
 """
 from __future__ import annotations
 
@@ -8,6 +11,7 @@ from itertools import combinations
 
 import numpy as np
 import pandas as pd
+import scipy
 from scipy import stats
 
 
@@ -35,25 +39,57 @@ def _bh_adjust(pvals: np.ndarray) -> np.ndarray:
 def run_compartment_prop_stats(
     cells_df: pd.DataFrame,
     *,
-    sample_col: str = "roi_id",
-    group_col: str = "Stage",
-    celltype_col: str = "phenotype_abbrev",
-    compartment_col: str | None = "compartment",
-) -> dict[str, pd.DataFrame]:
+    sample_col: str = "sample_id",
+    group_col: str = "group",
+    celltype_col: str = "cell_type",
+    compartment_col: str | None = None,
+    min_replicates: int = 3,
+    missing_policy: str = "error",
+) -> dict:
     """Compute per-sample/compartment normalized cell proportions and replicate-gated Mann-Whitney U tests."""
-    required = {sample_col, group_col, celltype_col}
+    if not isinstance(cells_df, pd.DataFrame) or len(cells_df) == 0:
+        raise ValueError("cells_df must be a non-empty DataFrame")
+    if isinstance(min_replicates, bool) or not isinstance(min_replicates, (int, np.integer)) or int(min_replicates) < 2:
+        raise ValueError("min_replicates must be an integer >= 2")
+    min_replicates = int(min_replicates)
+    if missing_policy not in ("error", "drop"):
+        raise ValueError("missing_policy must be 'error' or 'drop'")
+
+    required = [sample_col, group_col, celltype_col]
     if compartment_col is not None:
-        required.add(compartment_col)
-    missing = required - set(cells_df.columns)
+        required.append(compartment_col)
+    missing = [c for c in required if c not in cells_df.columns]
     if missing:
-        raise ValueError(f"Missing required columns: {sorted(missing)}")
+        raise ValueError(f"Missing required columns: {sorted(set(missing))}")
 
     df = cells_df.copy()
-    # Standardize all grouping columns to str before groupby/unstack so integer labels never zero-out on reindex.
-    norm_cols = [sample_col, group_col, celltype_col]
-    if compartment_col is not None:
-        norm_cols.append(compartment_col)
-    for col in norm_cols:
+    n_rows_input = int(len(df))
+
+    # Pre-astype(str) guard against NA/None/blank labels
+    bad_mask = pd.Series(False, index=df.index)
+    missing_counts_by_col: dict[str, int] = {}
+    for col in required:
+        s = df[col]
+        is_na = s.isna()
+        is_blank = (~is_na) & s.astype(str).str.strip().eq("")
+        col_bad = is_na | is_blank
+        n_bad = int(col_bad.sum())
+        missing_counts_by_col[col] = n_bad
+        if n_bad > 0:
+            if missing_policy == "error":
+                raise ValueError(
+                    f"Column {col!r} contains {n_bad} missing or blank value(s); clean labels explicitly or set missing_policy='drop'"
+                )
+            bad_mask |= col_bad
+
+    n_rows_dropped_missing = int(bad_mask.sum())
+    if n_rows_dropped_missing > 0:
+        df = df.loc[~bad_mask].copy()
+    if len(df) == 0:
+        raise ValueError("No valid rows remain after dropping missing/blank grouping values")
+
+    # Standardize all grouping columns to str after validating no NA/blank values exist
+    for col in required:
         df[col] = df[col].astype(str)
 
     group_keys = [sample_col, group_col] + ([compartment_col] if compartment_col is not None else [])
@@ -83,7 +119,7 @@ def run_compartment_prop_stats(
         .reset_index()
     )
 
-    # Pairwise group tests across independent ROIs (only testable when both sides have >= 2 ROIs)
+    # Pairwise group tests across independent samples/ROIs (gated by min_replicates per side)
     test_rows = []
     split_cols = ([compartment_col] if compartment_col is not None else []) + ["cell_type"]
     for keys, sub in prop_df.groupby(split_cols, observed=True):
@@ -99,7 +135,7 @@ def run_compartment_prop_stats(
             vals_b = roi_by_group[grp_b]
             n_roi_a = int(len(vals_a))
             n_roi_b = int(len(vals_b))
-            if n_roi_a < 2 or n_roi_b < 2:
+            if n_roi_a < min_replicates or n_roi_b < min_replicates:
                 u_stat = np.nan
                 p_val = np.nan
                 status = "untestable_insufficient_replicates"
@@ -132,8 +168,31 @@ def run_compartment_prop_stats(
         tests_df["padj"] = _bh_adjust(tests_df["p_value"].to_numpy(dtype=float))
         tests_df = tests_df.sort_values(["padj", "p_value"], na_position="last").reset_index(drop=True)
 
+    params_used = {
+        "sample_col": sample_col,
+        "group_col": group_col,
+        "celltype_col": celltype_col,
+        "compartment_col": compartment_col,
+        "min_replicates": min_replicates,
+        "missing_policy": missing_policy,
+        "n_rows_input": n_rows_input,
+        "n_rows_retained": int(len(df)),
+        "n_rows_dropped_missing": n_rows_dropped_missing,
+        "missing_counts_by_col": missing_counts_by_col,
+        "n_samples": int(df[sample_col].nunique()),
+        "n_groups": int(df[group_col].nunique()),
+        "n_celltypes": int(len(all_celltypes)),
+        "n_test_pairs_total": int(len(tests_df)),
+        "n_test_pairs_tested": int((tests_df["test_status"] == "tested_mann_whitney_u").sum()) if len(tests_df) > 0 else 0,
+        "scipy_version": scipy.__version__,
+        "pandas_version": pd.__version__,
+        "numpy_version": np.__version__,
+        "estimator": f"per-sample/compartment proportion normalization + Mann-Whitney U (min_replicates={min_replicates}) + BH-FDR",
+    }
+
     return {
         "proportions": prop_df,
         "summary": summary_df,
         "group_tests": tests_df,
+        "params_used": params_used,
     }

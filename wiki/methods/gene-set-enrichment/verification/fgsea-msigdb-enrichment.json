@@ -3,14 +3,17 @@
   "implementation": "fgsea-msigdb-enrichment",
   "method_id": "gene-set-enrichment",
   "state": "passed",
-  "verified_at": "2026-11-21T23:04:59+00:00",
-  "scope": "Real GSE197177 PDAC LMIC vs Other ranked gene slice (418 genes); verified native fgseaMultilevel + msigdbr Hallmark GSEA.",
+  "verified_at": "2026-12-04T13:40:29+00:00",
+  "scope": "Real GSE197177 PDAC LMIC vs Other ranked gene slice (418 genes; explicit min_size=3L, production default 15L); verified deterministic fgseaMultilevel + msigdbr with seed/subcollection/eps, unnamed/duplicate/NA rank rejection, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_fgsea-msigdb-enrichment.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "517d9fcb93dfa24febd44b7839a991600ae2230ee43ff1a8dcc6500f219110bb",
+  "driver_sha256": "cbc19012567e8808e531cab62f5cd37013bd3ec5cfc9ac2711b624bae7fc30d9",
   "checks": [
     "pathways_tested=45",
     "nes_finite=true",
-    "pvals_valid=true"
+    "pvals_valid=true",
+    "deterministic_seed_parity=true",
+    "unnamed_dup_and_na_ranks_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -19,10 +22,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/fgsea_msigdb_enrichment.R": "e298a5b5a48b9db6d2e109e4d3ccddf87b2dcdd653293fb33f6f09b03836d31d"
+    "code/fgsea_msigdb_enrichment.R": "93d43605c6c0383a47bd8c5f21ad56dabf0f53860a631993d739ec293818daaf"
   },
   "output_sha256": {
-    "checks.json": "5ea2ad71e32b7af1798fc7ee69b656c676e5220e58435fdab9ae7f777c62c4bb",
-    "fgsea_hallmark_results.csv": "a8840c9e1104f91a62e1bc3f5878578fc33e72dbec8994cc2bd45e53f3cf8d96"
+    "checks.json": "35e12098f61b5529983f47b5f048f85fb9bc24b7068a63913ed2ffa83f952697",
+    "fgsea_hallmark_results.csv": "0954e0a6f2a85bfcbbc10989a7f033c45737906d446ff4e9622ab32dcd4ae3aa",
+    "params_used.json": "7e9497f30dae6f9c7874c59faed8b909d9b1fbe0871ff1e1ccf24bab3f4283e8"
   }
 }

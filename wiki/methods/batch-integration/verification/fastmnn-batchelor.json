@@ -3,12 +3,16 @@
   "implementation": "fastmnn-batchelor",
   "method_id": "batch-integration",
   "state": "passed",
-  "verified_at": "2026-11-30T17:24:54+00:00",
-  "scope": "Synthetic fixture regression",
+  "verified_at": "2026-12-04T13:37:56+00:00",
+  "scope": "Synthetic 2-batch fixture (100 genes x 80 cells, explicit n_dims=10L/k=10L; production defaults 30L/20L); verified batchelor::fastMNN cos_norm & subset_row, shuffled named batch_vec parity, broken-key/single-batch/NA/Inf/n_dims-overflow/missing-subset_row rejection, and complete params_used receipt.",
   "command": "<RSCRIPT> --vanilla example/verify_fastmnn-batchelor.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "67d485e5efdaaa37e8acbf05bdf0e8619df63b3f227c2b1bfea3ab86317957c5",
+  "driver_sha256": "fb9c8f77dbd6dbfdfbd7de96e767e59d0fca3710607c24bb09a58e9e98e8c054",
   "checks": [
-    "Synthetic batch correction embedding shape"
+    "cells=80, mnn_dims=10",
+    "shuffled_named_batch_exact_parity=true",
+    "cos_norm_and_subset_row_verified=true",
+    "negative_guards_all_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -17,9 +21,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/fastmnn_batchelor.R": "8bbe0ca261c8b653e56d871ba5566625f637c9a1d0fe61aba7cee3538d68cbc3"
+    "code/fastmnn_batchelor.R": "0d9b323d32c13e1e9df5a1ae1016e4de569ca2aa9caf1ee6ca751a5d614fb848"
   },
   "output_sha256": {
-    "checks.json": "11e44bf913298c0fd0bcab97096a989032d0434b4848f75699b959be896495e4"
+    "checks.json": "86d864cce8316fed64b7d30da5c578281b1a456fd192c5c63dd2086889031589",
+    "fastmnn_embeddings.csv": "4dee902835c89fc382b0f60ddbc071d106b38e379a76b732eb1cbe260e8c2eb8",
+    "params_used.json": "92b7564054e85d16981360eeb7f67b5f457ef5ff762acc8b411eb3ee52161871"
   }
 }
