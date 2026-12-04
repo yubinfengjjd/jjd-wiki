@@ -1688,3 +1688,5 @@
 ## [2026-12-04 12:09 UTC] acceptance check methods/gene-set-scoring
 
 ## [2026-12-04 12:09 UTC] acceptance check methods/trajectory-inference
+
+## [2026-12-04 12:09 UTC] acceptance check methods/cell-cell-communication
