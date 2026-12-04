@@ -1,1 +1,21 @@
-{"schema_version": 2, "exit_code": 1, "timestamp": "2026-12-04T08:53:29.115645+00:00", "state": "not_completed"}
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-04T08:55:25.331380+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/ggtern-gradient-spatial-ternary/spec.json": "af7efe43f00c1dba876d1d076ccd07154e2f561d2de2ca1ff53caa446e4c111e",
+    "templates/ggtern-gradient-spatial-ternary/code/render.R": "9fccc6359880f595989155f77af17ac548f7ccd69e233b35b5a0533fa1491b10",
+    "interfaces/spatial-ternary-table#columns": "9fe90ab6016f472123300e5687c41029a8260de8c8bfe625b000531bcf011021",
+    "templates/ggtern-gradient-spatial-ternary/example/spatial-ternary-table.csv": "8b82d03a0c5069acd56f87ee9f64dcef5134f63f33d6fcc5f369d1ed85054f0a"
+  },
+  "outputs": {
+    "png": "2c8f5bd42256b5bd8ccb947237a9f84d2f10538fa9bfd08473a4b910e59c73bd",
+    "pdf": "974b5a680cbad54015322929c303dfd5c5dddb21835349709929d6b4a3da750d",
+    "svg": "45ba76f6caf6d175c555e7fa4f88ddbf2efaec962a3c217d0a5916bd71139e3f"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

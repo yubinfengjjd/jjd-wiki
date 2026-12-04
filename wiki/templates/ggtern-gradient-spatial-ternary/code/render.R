@@ -146,7 +146,6 @@ make_one <- function(sl) {
     ggtern::theme_bw(base_size = 8.4, base_family = font_fam) +
     ggtern::theme_showarrows() +
     ggtern::theme_gridsontop() +
-    ggtern::theme_bordersontop() +
     ggplot2::theme(
       plot.title = ggplot2::element_text(size = 9.4, face = "bold", hjust = 0.5, colour = "#111111"),
       tern.axis.title = ggplot2::element_text(size = 7.4, face = "bold", colour = "#111111"),

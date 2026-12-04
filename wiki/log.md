@@ -1596,3 +1596,5 @@
 ## [2026-12-04 08:54 UTC] verify split-half-violin-raincloud-box
 
 ## [2026-12-04 08:54 UTC] verify multivar-lm-adjusted-forest
+
+## [2026-12-04 08:55 UTC] verify ggtern-gradient-spatial-ternary
