@@ -3,12 +3,13 @@
   "implementation": "bayesprism-anticircular-group-test",
   "method_id": "immune-infiltration-tme",
   "state": "passed",
-  "verified_at": "2026-12-04T16:43:11+00:00",
-  "scope": "Synthetic 180-gene x 60-cell / 10-bulk anti-circular BayesPrism Wilcoxon sensitivity test (explicit chain_length=40L/burn_in=20L, prod defaults=1000L/500L); verified target-gene overlap exclusion, log2_cpm1 & log2_count1 scales, empty-group median-tie guard, and complete params_used.",
+  "verified_at": "2026-12-04T18:35:16+00:00",
+  "scope": "Synthetic 180-gene x 60-cell / 10-bulk anti-circular BayesPrism Wilcoxon sensitivity test; verified fresh-session standalone single-file source(), target-gene overlap exclusion, log2_cpm1 & log2_count1 scales, empty-group median-tie guard, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_bayesprism-anticircular-group-test.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "655c7af32b26f23ef232ee230265ffdfc280152795bcca5c26610b6e60e217c6",
+  "driver_sha256": "617858069a78f6b1493bf7bf546f562c8cc267f178aabbc16b13f5544db06397",
   "checks": [
     "n_samples=10 (n_high=5, n_low=5), excluded_overlap=3",
+    "fresh_r_session_single_file_source_verified=true",
     "both_expr_scales_verified=true",
     "tied_empty_group_and_absent_target_rejected=true",
     "params_used_with_versions_complete=true"
@@ -20,13 +21,13 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/bayesprism_anticircular_group_test.R": "980e588e4f46ceef5843df0bcba4c4301018fec82afc34205d1bdf4c83d59fe8",
+    "code/bayesprism_anticircular_group_test.R": "6d1efb5eea818de22e34d61efde58ff85ddd81a75a9bc28b4ea071b0088154ad",
     "code/bayesprism_bulk_deconv.R": "b3cfe8469270b7489e25fab5d1fa01914f2b775bfb816f954d8873875e276c6f"
   },
   "output_sha256": {
     "anticircular_sample_groups.csv": "72dd8c0900e9c83d655bb5c573dd653ee55b238269d808c7dad61a51af195113",
     "anticircular_wilcox_stats.csv": "9aeeaa6e2622e84352c5c76173128c56e57022322144797b3902e3a2adb28c77",
-    "checks.json": "b9e89dbe5ef35353778b3776d385f886caad7c5db73c333013634fa50a879af9",
+    "checks.json": "3f7366582d7c7e61f0ab76b25d5bbbc3e9a95e260d93b13c45c3894c85795e0f",
     "params_used.json": "e75fec1a41fbf6c93b83c0f98ca2cd2fecfb895a1208c676c1083e02419d441e"
   }
 }

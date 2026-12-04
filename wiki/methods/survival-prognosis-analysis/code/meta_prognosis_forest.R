@@ -1,8 +1,11 @@
 # Native meta::metagen random-effects prognostic meta-analysis wrapper across multiple cohorts.
 # Adapted from Li et al., JTM 2026 (PMC13508459, Fig 5E & Fig S3L).
-# Three-layer governance compliant: validates required columns, >=2 cohorts, finite HR > 0 and
-# 0 < CI_lower <= HR <= CI_upper (CI_upper > CI_lower), exposes conf_level/method_tau/hakn,
-# and emits complete params_used receipt.
+# Three-layer governance compliant:
+# - Separates input_ci_level (default 0.95, used to back-calculate study SE from reported CI)
+#   from output conf_level (default 0.95, controls pooled CI width via meta::metagen level.ma)
+#   so changing summary conf_level never alters study SEs, weights, tau^2, or pooled HR!
+# - Validates required columns, >=2 cohorts, finite HR > 0 and 0 < CI_lower <= HR <= CI_upper
+#   (CI_upper > CI_lower), exposes conf_level/method_tau/hakn/input_ci_level, and emits params_used.
 
 run_meta_prognosis <- function(
     cohorts_df,
@@ -12,7 +15,8 @@ run_meta_prognosis <- function(
     label_col = "cohort",
     conf_level = 0.95,
     method_tau = "REML",
-    hakn = FALSE) {
+    hakn = FALSE,
+    input_ci_level = 0.95) {
   if (!requireNamespace("meta", quietly = TRUE)) stop("Missing required R package: meta")
   if (!is.data.frame(cohorts_df) || nrow(cohorts_df) < 2L) {
     stop("cohorts_df must be a data.frame with at least 2 cohorts")
@@ -22,6 +26,9 @@ run_meta_prognosis <- function(
   if (length(miss) > 0L) stop("Missing required column(s): ", paste(miss, collapse = ", "))
   if (!is.numeric(conf_level) || length(conf_level) != 1L || !is.finite(conf_level) || conf_level <= 0 || conf_level >= 1) {
     stop("conf_level must be a finite numeric value in (0, 1)")
+  }
+  if (!is.numeric(input_ci_level) || length(input_ci_level) != 1L || !is.finite(input_ci_level) || input_ci_level <= 0 || input_ci_level >= 1) {
+    stop("input_ci_level must be a finite numeric value in (0, 1)")
   }
   if (!is.character(method_tau) || length(method_tau) != 1L || is.na(method_tau) || !nzchar(trimws(method_tau))) {
     stop("method_tau must be a non-empty string (e.g. 'REML', 'DL', 'PM')")
@@ -48,15 +55,16 @@ run_meta_prognosis <- function(
     stop("Invalid confidence interval ordering: require 0 < CI_lower <= HR <= CI_upper and CI_lower < CI_upper for every cohort")
   }
 
-  z_crit <- stats::qnorm(0.5 + conf_level / 2)
+  # Back-calculate study SE strictly from input_ci_level (independent of output summary conf_level)
+  z_input <- stats::qnorm(0.5 + input_ci_level / 2)
   log_hr <- log(hr_v)
-  se_te <- (log(hi_v) - log(lo_v)) / (2 * z_crit)
+  se_te <- (log(hi_v) - log(lo_v)) / (2 * z_input)
   m_res <- meta::metagen(
     TE = log_hr,
     seTE = se_te,
     studlab = labels,
     sm = "HR",
-    level = conf_level,
+    level = input_ci_level,
     level.ma = conf_level,
     method.tau = method_tau,
     hakn = isTRUE(hakn),
@@ -90,6 +98,7 @@ run_meta_prognosis <- function(
     hi_col = hi_col,
     label_col = label_col,
     n_cohorts = nrow(cohorts_df),
+    input_ci_level = as.numeric(input_ci_level),
     conf_level = as.numeric(conf_level),
     method_tau = method_tau,
     hakn = isTRUE(hakn),

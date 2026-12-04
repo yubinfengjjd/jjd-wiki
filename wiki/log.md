@@ -1728,3 +1728,19 @@
 ## [2026-12-04 17:11 UTC] acceptance check methods/ptc-spp1-tam-multiomics-ml-workflow
 
 ## [2026-12-04 17:12 UTC] acceptance check methods/spatial-transcriptomics-microenvironment
+
+## [2026-12-04 18:35 UTC] acceptance check methods/immune-infiltration-tme
+
+## [2026-12-04 18:36 UTC] acceptance check methods/survival-prognosis-analysis
+
+## [2026-12-04 18:36 UTC] acceptance check methods/shap-explanation
+
+## [2026-12-04 18:36 UTC] acceptance check methods/regression-resampling-evaluation
+
+## [2026-12-04 18:36 UTC] acceptance check methods/binary-ml-benchmark
+
+## [2026-12-04 18:36 UTC] acceptance check methods/spatial-transcriptomics-microenvironment
+
+## [2026-12-04 18:36 UTC] acceptance check methods/paper-2026-cai-brca-stromal-workflow
+
+## [2026-12-04 18:36 UTC] acceptance check methods/ptc-spp1-tam-multiomics-ml-workflow

@@ -3,14 +3,15 @@
   "implementation": "spatial-patient-coloc-niche",
   "method_id": "spatial-transcriptomics-microenvironment",
   "state": "passed",
-  "verified_at": "2026-12-04T17:04:33+00:00",
-  "scope": "Synthetic 8-slice (6 confirmed patients + 2 unmapped) spatial colocalization fixture; verified confirmed-patient clustered Spearman inference, Top-25% tie-rule niche summary, 4-gene z-score ranking, negative guards, and params_used.",
+  "verified_at": "2026-12-04T18:33:40+00:00",
+  "scope": "Synthetic 8-slice (6 confirmed patients + 2 unmapped) spatial colocalization fixture + NA/blank patient_id & partial-NA channel valid-patient regression; verified confirmed-patient clustered Spearman inference, Top-25% tie-rule niche summary, 4-gene z-score ranking, negative guards, and params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_spatial-patient-coloc-niche.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "85d81b4b027775fcaa561d2617966370678207a15f70b55f72f82cfae7e78cf1",
+  "driver_sha256": "bdbc32c1a4f50556f1fe59d88a70cb1e87dd5e488822e3a557a009274140fef3",
   "checks": [
     "confirmed_patients=6, unconfirmed_slices=2",
-    "slices_summarized=8",
-    "negative_guards_passed=4",
+    "na_and_blank_confirmed_patient_id_rejected=true",
+    "partial_na_channel_marks_insufficient_valid_patients=true",
+    "negative_guards_passed=6",
     "params_used_recorded=true"
   ],
   "environment": {
@@ -20,13 +21,13 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/spatial_patient_coloc_niche.R": "29ab45217e20d1c58cf64fe09a1c13a90d39f2228da1e04b95775bf5329c3743"
+    "code/spatial_patient_coloc_niche.R": "bfb2a5c6972e84d802fb3e3469a88506b9d2659d477d9bd2f0ca3328d701a1e1"
   },
   "output_sha256": {
-    "checks.json": "d0ec26640bafde8ca1e4076ccce3f2201f7ffa8a4e164f8d6c348a5f6b0c43c3",
+    "checks.json": "64723378e42667a3915319e9dae0b11cdc3ce16c8b3e4d8998f6b36ea5808e20",
     "joint_top25_summary.csv": "a944cee2c04c70fceef7a074ada66e01c7c54f47d6ab32980ca9d780561f68d5",
-    "params_used.json": "ab02cd854fee0e89204d996aa98e7f21de9e69c0ea364b3efb5f904b7bdd0a32",
-    "patient_clustered_stats.csv": "cfadc1cd4186f8d8f5622348bd9fd25cbe9afc641ca83decec36fcf763324f26",
+    "params_used.json": "b82c1976b351e3950b6d461f617a638888cdf2688af6f736f33ec7b89b320b3d",
+    "patient_clustered_stats.csv": "bb38743ccd708bed42cfb931d75c3215e4ae4d44b8df26a75e527ccdd65a6f49",
     "zscore_ranking.csv": "f701599de61c4fa3235a5fd1ccdeedfccd671d4f92ae7836d61d2d2171f10a42"
   }
 }

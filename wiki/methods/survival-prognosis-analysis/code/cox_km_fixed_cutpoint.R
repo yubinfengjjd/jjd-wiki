@@ -14,9 +14,17 @@ run_cox_km_fixed_cutpoint <- function(
     event_col = "OS",
     time_scale = 365.25,
     cutpoint_mode = c("median", "quartile", "external_fixed"),
-    fixed_cutpoint = NULL) {
+    fixed_cutpoint = NULL,
+    high_rule = NULL) {
   if (!requireNamespace("survival", quietly = TRUE)) stop("Missing required R package: survival")
   cutpoint_mode <- match.arg(cutpoint_mode)
+  if (is.null(high_rule)) {
+    # Default external_fixed to strict '>' so frozen_cutpoint from maxstat::maxstat.test
+    # transfers seamlessly with exact sample-level parity; median/quartile keep '>='.
+    high_rule <- if (identical(cutpoint_mode, "external_fixed")) ">" else ">="
+  } else {
+    high_rule <- match.arg(high_rule, choices = c(">", ">="))
+  }
   if (!is.data.frame(surv_df) || nrow(surv_df) == 0L) stop("surv_df must be a non-empty data.frame")
   if (!is.character(marker_cols) || length(marker_cols) < 1L || anyNA(marker_cols) || any(!nzchar(trimws(marker_cols)))) {
     stop("marker_cols must be a non-empty character vector")
@@ -100,18 +108,21 @@ run_cox_km_fixed_cutpoint <- function(
 
     if (identical(cutpoint_mode, "median")) {
       cut_val <- as.numeric(stats::median(x))
-      grp <- factor(ifelse(x >= cut_val, "High", "Low"), levels = c("Low", "High"))
+      is_hi <- if (identical(high_rule, ">")) (x > cut_val) else (x >= cut_val)
+      grp <- factor(ifelse(is_hi, "High", "Low"), levels = c("Low", "High"))
       sub_use <- data.frame(time = time_v, event = event_v, group = grp, marker = x)
     } else if (identical(cutpoint_mode, "quartile")) {
       q25 <- as.numeric(stats::quantile(x, probs = 0.25))
       q75 <- as.numeric(stats::quantile(x, probs = 0.75))
       cut_val <- q75
       keep_q <- (x <= q25) | (x >= q75)
-      grp <- factor(ifelse(x[keep_q] >= q75, "High", "Low"), levels = c("Low", "High"))
+      is_hi <- if (identical(high_rule, ">")) (x[keep_q] > q75) else (x[keep_q] >= q75)
+      grp <- factor(ifelse(is_hi, "High", "Low"), levels = c("Low", "High"))
       sub_use <- data.frame(time = time_v[keep_q], event = event_v[keep_q], group = grp, marker = x[keep_q])
     } else {
       cut_val <- ext_cuts[[mk]]
-      grp <- factor(ifelse(x >= cut_val, "High", "Low"), levels = c("Low", "High"))
+      is_hi <- if (identical(high_rule, ">")) (x > cut_val) else (x >= cut_val)
+      grp <- factor(ifelse(is_hi, "High", "Low"), levels = c("Low", "High"))
       sub_use <- data.frame(time = time_v, event = event_v, group = grp, marker = x)
     }
 
@@ -140,7 +151,8 @@ run_cox_km_fixed_cutpoint <- function(
     stat_rows[[mk]] <- data.frame(
       marker = mk,
       cutpoint_mode = cutpoint_mode,
-      cutpoint_value = round(cut_val, 6),
+      high_rule = high_rule,
+      cutpoint_value = as.numeric(cut_val),
       n_rows_input = as.integer(n_rows_input),
       n_rows_dropped = n_dropped,
       n_samples = nrow(sub_use),
@@ -190,6 +202,7 @@ run_cox_km_fixed_cutpoint <- function(
     event_col = event_col,
     time_scale = as.numeric(time_scale),
     cutpoint_mode = cutpoint_mode,
+    high_rule = high_rule,
     external_fixed_supplied = !is.null(fixed_cutpoint),
     n_markers = length(marker_cols),
     n_rows_input = as.integer(n_rows_input),

@@ -3,7 +3,7 @@
   "implementation": "cox-km-fixed-cutpoint",
   "method_id": "survival-prognosis-analysis",
   "state": "passed",
-  "verified_at": "2026-12-04T16:43:26+00:00",
+  "verified_at": "2026-12-04T18:33:24+00:00",
   "scope": "Real TCGA-SKCM 120-patient cohort (5 markers); verified Bucket B default confirmatory fixed-cutpoint survival inference (median, quartile, external_fixed), exact survdiff/coxph parity, strict {0,1} event & dropped-row accounting, maxstat rejection, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_cox-km-fixed-cutpoint.R --code code --example example --out <TMP_OUT>",
   "driver_sha256": "21a0c5b7229d68a961b36e360b22b0807980bfa3b3f3af01b1dc677f9fd17c4b",
@@ -20,12 +20,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/cox_km_fixed_cutpoint.R": "79bf9a350468e43043d29351063ce38d8395a5a0e54b32125d88137ab3730875"
+    "code/cox_km_fixed_cutpoint.R": "e3866292ae90233d7488a4d141a5b3b2d3ba9b70676edc4814c74f93701c910b"
   },
   "output_sha256": {
     "checks.json": "c8de97fe6472cbeb52aaf90d43184330a8e40b49af657203ccca649e004142b0",
-    "fixed_cutpoint_stats.csv": "a77ace073491d30a188bcb7f4377c40ada319ed68a59d962b05b908ce87c8b5d",
+    "fixed_cutpoint_stats.csv": "b06cf6ceca159f505c7853415e490c77d06c7b12c579a21e7f8d6490a2e783d4",
     "km_curves_median.csv": "3ca571467f497b3c4642ecb14272446c21a254483c2fa0e46bbf8c54b527f7c1",
-    "params_used.json": "85b1e3ed7298ebce6a8fb62aacd5d9d025013004458b3a90697e0b3da57248c0"
+    "params_used.json": "e51cbc771fde8dca5e84b5a504c0beba03a813e5fbbd80c207df974a56d8bec6"
   }
 }

@@ -9,8 +9,10 @@ expect_error <- function(expr) {
 
 args <- parse_args(commandArgs(trailingOnly = TRUE))
 dir.create(args$out, recursive = TRUE, showWarnings = FALSE)
-source(file.path(args$code, "bayesprism_bulk_deconv.R"))
-source(file.path(args$code, "bayesprism_anticircular_group_test.R"))
+
+# Standalone single-file source() ONLY (must auto-locate sibling bayesprism_bulk_deconv.R)
+script_path <- file.path(args$code, "bayesprism_anticircular_group_test.R")
+source(script_path)
 
 RNGkind("Mersenne-Twister", "Inversion", "Rejection")
 set.seed(42L)
@@ -50,7 +52,28 @@ stopifnot(
   nzchar(pu$stats_version)
 )
 
-# 2) Configurable log2_count1 scale works cleanly
+# 2) Fresh child R session standalone single-file source() regression test
+tmp_dir_child <- file.path(args$out, "_fresh_session_check")
+dir.create(tmp_dir_child, recursive = TRUE, showWarnings = FALSE)
+on.exit(unlink(tmp_dir_child, recursive = TRUE, force = TRUE), add = TRUE)
+tmp_rds <- file.path(tmp_dir_child, "inputs.rds")
+tmp_r <- file.path(tmp_dir_child, "child.R")
+saveRDS(list(bk_raw = bk_raw, sc = sc, cts = cts), tmp_rds)
+writeLines(c(
+  sprintf("source(%s)", deparse(normalizePath(script_path, winslash = "/"))),
+  sprintf("d <- readRDS(%s)", deparse(normalizePath(tmp_rds, winslash = "/"))),
+  "out <- run_bayesprism_anticircular_group_test(d$bk_raw, d$sc, d$cts, anchor_type='Fib_A', target_genes=c('PDCD1','TIGIT'), chain_length=20L, burn_in=10L, n_cores=1L, update_gibbs=FALSE, seed=42L)",
+  "stopifnot(nrow(out$stats) == 2L, length(out$excluded_overlap_genes) == 2L)"
+), tmp_r)
+rscript_bin <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
+child_rc <- system2(rscript_bin, c("--vanilla", tmp_r), stdout = TRUE, stderr = TRUE)
+child_status <- attr(child_rc, "status")
+unlink(tmp_dir_child, recursive = TRUE, force = TRUE)
+if (!is.null(child_status) && child_status != 0L) {
+  stop(sprintf("Fresh R session single-file source() failed (rc=%d): %s", child_status, paste(child_rc, collapse = "\n")))
+}
+
+# 3) Configurable log2_count1 scale works cleanly
 res_cnt <- run_bayesprism_anticircular_group_test(
   bk_raw, sc, cts,
   anchor_type = "Fib_A",
@@ -60,11 +83,10 @@ res_cnt <- run_bayesprism_anticircular_group_test(
 )
 stopifnot(identical(res_cnt$params_used$expr_scale, "log2_count1"), "PDCD1_log2count1" %in% colnames(res_cnt$sample_groups))
 
-# 3) Negative guards: absent target_gene, absent anchor_type, invalid expr_scale, identical bulk columns causing empty median-split group!
+# 4) Negative guards: absent target_gene, absent anchor_type, invalid expr_scale, identical bulk columns causing empty median-split group!
 expect_error(run_bayesprism_anticircular_group_test(bk_raw, sc, cts, anchor_type = "Fib_A", target_genes = c("ABSENT_G"), chain_length = 20L, burn_in = 10L, update_gibbs = FALSE))
 expect_error(run_bayesprism_anticircular_group_test(bk_raw, sc, cts, anchor_type = "ABSENT_CT", target_genes = c("PDCD1"), chain_length = 20L, burn_in = 10L, update_gibbs = FALSE))
 expect_error(run_bayesprism_anticircular_group_test(bk_raw, sc, cts, anchor_type = "Fib_A", target_genes = c("PDCD1"), expr_scale = "bad_scale", chain_length = 20L, burn_in = 10L, update_gibbs = FALSE))
-# Identical bulk samples -> tied anchor scores -> empty high group -> MUST refuse!
 bk_tied <- matrix(rep(bk_raw[, 1], times = nb), nrow = ng, ncol = nb, dimnames = dimnames(bk_raw))
 expect_error(run_bayesprism_anticircular_group_test(bk_tied, sc, cts, anchor_type = "Fib_A", target_genes = c("PDCD1"), chain_length = 20L, burn_in = 10L, update_gibbs = FALSE, seed = 42L))
 
@@ -74,6 +96,6 @@ if (requireNamespace("jsonlite", quietly = TRUE)) {
   jsonlite::write_json(pu, file.path(args$out, "params_used.json"), auto_unbox = TRUE, pretty = TRUE)
 }
 writeLines(sprintf(
-  '{"scope":"Synthetic 180-gene x 60-cell / 10-bulk anti-circular BayesPrism Wilcoxon sensitivity test (explicit chain_length=40L/burn_in=20L, prod defaults=1000L/500L); verified target-gene overlap exclusion, log2_cpm1 & log2_count1 scales, empty-group median-tie guard, and complete params_used.","checks":["n_samples=%d (n_high=%d, n_low=%d), excluded_overlap=%d","both_expr_scales_verified=true","tied_empty_group_and_absent_target_rejected=true","params_used_with_versions_complete=true"]}',
+  '{"scope":"Synthetic 180-gene x 60-cell / 10-bulk anti-circular BayesPrism Wilcoxon sensitivity test; verified fresh-session standalone single-file source(), target-gene overlap exclusion, log2_cpm1 & log2_count1 scales, empty-group median-tie guard, and complete params_used.","checks":["n_samples=%d (n_high=%d, n_low=%d), excluded_overlap=%d","fresh_r_session_single_file_source_verified=true","both_expr_scales_verified=true","tied_empty_group_and_absent_target_rejected=true","params_used_with_versions_complete=true"]}',
   pu$n_samples, pu$n_high, pu$n_low, pu$n_excluded_overlap
 ), file.path(args$out, "checks.json"), useBytes = TRUE)

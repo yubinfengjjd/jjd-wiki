@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.tree import DecisionTreeRegressor
 
 
@@ -48,18 +48,47 @@ def main() -> None:
     assert res_lin["summary"]["feature"].iloc[0] == "feat_A"
     pu = res_lin["params_used"]
     assert pu["explainer_kind"] == "linear" and pu["n_features_retained"] == 4
+    assert pu["effective_output_index"] == 0 and pu["shap_output_mode"] == "single_output_regression"
     assert pu["shap_version"] and pu["numpy_version"] and pu["pandas_version"]
     assert pu["estimator"] == "shap_linear_explainer (regression)"
     assert res_lin["diagnostics"]["shap_version"] == pu["shap_version"]
 
-    # 2) Deterministic TreeExplainer smoke check
+    # 2) Binary LogisticRegression + LinearExplainer class-index semantics & out-of-bounds rejection
+    y_bin = (y_bg > np.median(y_bg)).astype(int)
+    clf = LogisticRegression(random_state=42).fit(X_bg, y_bin)
+    res_c1 = explain_model(
+        clf, X_bg, X_exp,
+        explainer_kind="linear", task="classification", output_index=1,
+        explainer_parameters={"feature_perturbation": "interventional"},
+    )
+    res_c0 = explain_model(
+        clf, X_bg, X_exp,
+        explainer_kind="linear", task="classification", output_index=0,
+        explainer_parameters={"feature_perturbation": "interventional"},
+    )
+    assert np.allclose(res_c0["values"], -res_c1["values"], atol=1e-12), "Binary class 0 log-odds SHAP must negate class 1"
+    assert res_c1["params_used"]["effective_output_index"] == 1
+    assert res_c1["params_used"]["shap_output_mode"] == "binary_single_output_positive_class"
+    assert res_c1["params_used"]["output_scale"] == "log_odds_or_margin"
+    assert res_c0["params_used"]["effective_output_index"] == 0
+    assert res_c0["params_used"]["shap_output_mode"] == "binary_single_output_negated_for_class_0"
+    assert res_c0["diagnostics"]["effective_output_index"] == 0
+
+    oob_raised = False
+    try:
+        explain_model(clf, X_bg, X_exp, explainer_kind="linear", task="classification", output_index=99)
+    except ValueError:
+        oob_raised = True
+    assert oob_raised, "output_index=99 on binary classifier MUST raise ValueError"
+
+    # 3) Deterministic TreeExplainer smoke check
     tree_model = DecisionTreeRegressor(max_depth=3, random_state=42).fit(X_bg, y_bg)
     res_tree = explain_model(tree_model, X_bg, X_exp, explainer_kind="tree", task="regression", top_n=3)
     assert res_tree["values"].shape == X_exp.shape
     assert len(res_tree["summary"]) == 3
     assert res_tree["params_used"]["estimator"] == "shap_tree_explainer (regression)"
 
-    # 3) Negative guards: mismatched feature order, NaN feature, unknown explainer_kind, top_n < 1
+    # 4) Negative guards: mismatched feature order, NaN feature, unknown explainer_kind, top_n < 1
     X_bad_order = X_exp[list(reversed(cols))]
     X_nan = X_exp.copy()
     X_nan.iloc[0, 0] = np.nan
@@ -79,10 +108,11 @@ def main() -> None:
     res_lin["samples"].to_csv(out_dir / "shap_samples.csv", index=False)
     (out_dir / "params_used.json").write_text(json.dumps(pu, indent=2) + "\n", encoding="utf-8")
     (out_dir / "checks.json").write_text(json.dumps({
-        "scope": "Analytical linear regression (exact closed-form SHAP parity < 1e-6) + deterministic DecisionTree TreeExplainer fixture; verified percent conservation, backward-compatible diagnostics, negative guards, and complete params_used.",
+        "scope": "Analytical linear regression (exact closed-form SHAP parity < 1e-6) + binary LogisticRegression LinearExplainer class-index antisymmetry & OOB rejection + deterministic DecisionTree TreeExplainer; verified diagnostics and complete params_used.",
         "checks": [
             f"n_bg={len(X_bg)}, n_samples={len(X_exp)}, n_features={len(cols)}",
             "closed_form_linear_shap_exact_parity=true",
+            "binary_logreg_class0_negates_class1_and_oob99_rejected=true",
             "tree_explainer_verified=true",
             "feature_order_nan_explainer_topn_rejected=true",
             "params_used_with_versions_complete=true",

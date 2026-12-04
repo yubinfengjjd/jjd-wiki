@@ -1,9 +1,40 @@
 # nested_cv_ml_benchmark.R — Leak-free patient-level split, nested CV stability selection,
 # multi-algorithm binary classification benchmark, fixed-direction ROC & frozen Youden threshold.
 # Source paper: pmc13788201 (npj Precision Oncology 2026;10:452, Fig. 7A-P)
-# Three-layer governance compliant: production defaults boot_B=1000L, rf_ntree=500L (tests override explicitly),
-# exposed xgb_nrounds/xgb_max_depth/xgb_eta, strict {0,1} binary label_col guard before coercion,
-# collision-proof internal columns (.__rwiki_y__), honest fallback counters, C-radix ordering, and full params_used.
+# Three-layer governance compliant:
+# - Patient-level grouping enforced end-to-end across outer split, inner nested CV folds,
+#   inner stability subsampling, inner cv.glmnet(foldid=...) tuning, and outer test
+#   patient-cluster bootstrap CI (zero patient overlap across all splits).
+# - Production defaults boot_B=1000L, rf_ntree=500L (tests override explicitly),
+#   exposed xgb_nrounds/xgb_max_depth/xgb_eta, strict {0,1} binary label_col guard,
+#   collision-proof internal columns (.__rwiki_y__), honest fallback counters, C-radix
+#   ordering, and complete params_used receipt.
+
+.make_patient_stratified_foldid <- function(pats, y, k_folds, seed) {
+  pat_tbl <- unique(data.frame(pat = as.character(pats), lbl = as.integer(y), stringsAsFactors = FALSE))
+  if (length(unique(pat_tbl$pat)) != nrow(pat_tbl)) {
+    stop("Inconsistent binary labels detected for the same patient_id")
+  }
+  pat_tbl <- pat_tbl[order(pat_tbl$pat, method = "radix"), , drop = FALSE]
+  n_c0 <- sum(pat_tbl$lbl == 0L)
+  n_c1 <- sum(pat_tbl$lbl == 1L)
+  k_use <- as.integer(k_folds)
+  if (n_c0 < k_use || n_c1 < k_use) {
+    stop(sprintf(
+      "Insufficient patients per class for patient-grouped %d-fold CV (class0=%d, class1=%d)",
+      k_use, n_c0, n_c1
+    ))
+  }
+  set.seed(as.integer(seed))
+  pat_fold <- integer(nrow(pat_tbl))
+  names(pat_fold) <- pat_tbl$pat
+  for (cl in c(0L, 1L)) {
+    ids <- pat_tbl$pat[pat_tbl$lbl == cl]
+    ids <- sample(ids, length(ids))
+    pat_fold[ids] <- ((seq_along(ids) - 1L) %% k_use) + 1L
+  }
+  unname(as.integer(pat_fold[as.character(pats)]))
+}
 
 run_nested_cv_ml_benchmark <- function(data_df,
                                        patient_col = "patient_id",
@@ -83,7 +114,7 @@ run_nested_cv_ml_benchmark <- function(data_df,
     if (any(is.infinite(data_df[[fc]]))) stop("Feature column contains +/-Inf: ", fc)
   }
 
-  ## 1. Patient-level stratified split (strict zero patient overlap)
+  ## 1. Patient-level stratified outer split (strict zero patient overlap)
   pat_df <- unique(data.frame(pat = pat_vec, lbl = y_all, stringsAsFactors = FALSE))
   if (length(unique(pat_df$pat)) != nrow(pat_df)) {
     stop("Inconsistent binary labels detected for the same patient_id")
@@ -100,11 +131,13 @@ run_nested_cv_ml_benchmark <- function(data_df,
     ids[seq_len(n_tr)]
   }))
   test_pats <- setdiff(pat_df$pat, train_pats)
-  patient_overlap <- length(intersect(train_pats, test_pats))
-  stopifnot(patient_overlap == 0L)
+  outer_patient_overlap <- length(intersect(train_pats, test_pats))
+  stopifnot(outer_patient_overlap == 0L)
 
   tr_idx <- pat_vec %in% train_pats
   te_idx <- pat_vec %in% test_pats
+  pat_tr <- pat_vec[tr_idx]
+  pat_te <- pat_vec[te_idx]
   X_tr_raw <- as.matrix(data_df[tr_idx, feat_cols, drop = FALSE])
   y_tr <- y_all[tr_idx]
   X_te_raw <- as.matrix(data_df[te_idx, feat_cols, drop = FALSE])
@@ -128,15 +161,22 @@ run_nested_cv_ml_benchmark <- function(data_df,
 
   stability_fallback_folds <- 0L
   combo_fallback_events <- 0L
+  glmnet_inner_max_overlap <- 0L
 
-  ## Vectorized Rao score-test stability selection (strictly inside each training fold)
-  stab_select <- function(Xz, y, n_iter = stab_iters, frac = stab_frac, s = seed, count_fallback = TRUE) {
+  ## Patient-clustered vectorized Rao score-test stability selection (strictly inside each training fold)
+  stab_select <- function(Xz, y, pats, n_iter = stab_iters, frac = stab_frac, s = seed, count_fallback = TRUE) {
     set.seed(as.integer(s))
-    n <- nrow(Xz); p <- ncol(Xz); m <- floor(frac * n)
+    u_pats <- sort(unique(as.character(pats)), method = "radix")
+    pat_rows <- split(seq_along(y), as.character(pats))[u_pats]
+    m_pats <- max(2L, as.integer(floor(frac * length(u_pats))))
+    p <- ncol(Xz)
     cnt <- integer(p); names(cnt) <- colnames(Xz)
     for (b in seq_len(as.integer(n_iter))) {
-      ix <- sample.int(n, m)
-      xs <- Xz[ix, , drop = FALSE]; ys <- y[ix]
+      sel_p <- sample(u_pats, m_pats, replace = FALSE)
+      ix <- unlist(pat_rows[sel_p], use.names = FALSE)
+      ys <- y[ix]
+      if (length(unique(ys)) < 2L) next
+      xs <- Xz[ix, , drop = FALSE]
       p0 <- mean(ys)
       xc <- scale(xs, center = TRUE, scale = FALSE)
       U <- colSums(xc * (ys - p0))
@@ -174,16 +214,33 @@ run_nested_cv_ml_benchmark <- function(data_df,
     if (is.null(y)) d else data.frame(.__rwiki_y__ = y, d, check.names = FALSE)
   }
 
-  fit_base <- function(algo, dtr) {
+  make_glmnet_foldid <- function(pats, yv, fold_seed) {
+    pt <- unique(data.frame(pat = as.character(pats), lbl = as.integer(yv), stringsAsFactors = FALSE))
+    k_glm <- min(5L, sum(pt$lbl == 0L), sum(pt$lbl == 1L))
+    if (k_glm < 3L) {
+      stop(sprintf("Insufficient patients per class for patient-grouped cv.glmnet (min class patients=%d < 3)", k_glm))
+    }
+    fid <- .make_patient_stratified_foldid(pats, yv, k_glm, fold_seed)
+    for (fk in seq_len(k_glm)) {
+      ov <- length(intersect(pats[fid == fk], pats[fid != fk]))
+      if (ov > glmnet_inner_max_overlap) glmnet_inner_max_overlap <<- ov
+    }
+    fid
+  }
+
+  fit_base <- function(algo, dtr, pats, tune_seed) {
     yv <- dtr[[".__rwiki_y__"]]
     X <- dtr[, setdiff(colnames(dtr), ".__rwiki_y__"), drop = FALSE]
     if (algo == "Ridge") {
-      glmnet::cv.glmnet(as.matrix(X), yv, family = "binomial", alpha = 0, nfolds = 5)
+      fid <- make_glmnet_foldid(pats, yv, tune_seed)
+      glmnet::cv.glmnet(as.matrix(X), yv, family = "binomial", alpha = 0, foldid = fid)
     } else if (algo == "Lasso") {
-      glmnet::cv.glmnet(as.matrix(X), yv, family = "binomial", alpha = 1, nfolds = 5)
+      fid <- make_glmnet_foldid(pats, yv, tune_seed)
+      glmnet::cv.glmnet(as.matrix(X), yv, family = "binomial", alpha = 1, foldid = fid)
     } else if (grepl("^Enet\\[alpha=", algo)) {
       a <- as.numeric(sub(".*alpha=([0-9.]+)\\]$", "\\1", algo))
-      glmnet::cv.glmnet(as.matrix(X), yv, family = "binomial", alpha = a, nfolds = 5)
+      fid <- make_glmnet_foldid(pats, yv, tune_seed)
+      glmnet::cv.glmnet(as.matrix(X), yv, family = "binomial", alpha = a, foldid = fid)
     } else if (algo == "glmBoost") {
       mboost::glmboost(.__rwiki_y__ ~ ., data = data.frame(.__rwiki_y__ = factor(yv, levels = c(0, 1)), X, check.names = FALSE),
                        family = mboost::Binomial())
@@ -219,66 +276,71 @@ run_nested_cv_ml_benchmark <- function(data_df,
     } else stop("Unsupported algo: ", algo)
   }
 
-  fit_combo <- function(combo, dtr) {
+  fit_combo <- function(combo, dtr, pats, tune_seed) {
     fnames <- setdiff(colnames(dtr), ".__rwiki_y__")
     if (grepl("\\+", combo)) {
       parts <- strsplit(combo, "\\+")[[1]]
-      sel_m <- fit_base(parts[1], dtr)
+      sel_m <- fit_base(parts[1], dtr, pats, tune_seed)
       cf <- stats::coef(sel_m, which = "")
       sg <- intersect(names(cf)[cf != 0], fnames)
       if (length(sg) < 2L) {
         combo_fallback_events <<- combo_fallback_events + 1L
         sg <- fnames
       }
-      list(algo = parts[2], genes = sg, model = fit_base(parts[2], dtr[, c(".__rwiki_y__", sg), drop = FALSE]))
+      list(algo = parts[2], genes = sg, model = fit_base(parts[2], dtr[, c(".__rwiki_y__", sg), drop = FALSE], pats, tune_seed + 17L))
     } else {
-      list(algo = combo, genes = fnames, model = fit_base(combo, dtr))
+      list(algo = combo, genes = fnames, model = fit_base(combo, dtr, pats, tune_seed))
     }
   }
   pred_combo <- function(fit, xnew) pred_base(fit$algo, fit$model, xnew[, fit$genes, drop = FALSE])
 
-  ## 2. Nested k-fold CV inside train only
-  set.seed(as.integer(seed))
+  ## 2. Patient-grouped nested k-fold CV strictly inside train
   k_folds <- as.integer(k_folds)
-  folds <- vector("list", k_folds)
-  for (cl in c(0L, 1L)) {
-    ix <- sample(which(y_tr == cl))
-    for (i in seq_along(ix)) folds[[(i - 1L) %% k_folds + 1L]] <- c(folds[[(i - 1L) %% k_folds + 1L]], ix[i])
-  }
+  inner_foldid <- .make_patient_stratified_foldid(pat_tr, y_tr, k_folds, as.integer(seed))
+  inner_fold_overlaps <- integer(k_folds)
+
   oof <- matrix(NA_real_, nrow = length(y_tr), ncol = length(algos), dimnames = list(NULL, algos))
   fold_nfeat <- integer(k_folds)
   for (k in seq_len(k_folds)) {
-    vi <- folds[[k]]; ti <- setdiff(seq_len(length(y_tr)), vi)
+    vi <- which(inner_foldid == k)
+    ti <- which(inner_foldid != k)
+    inner_fold_overlaps[k] <- length(intersect(pat_tr[ti], pat_tr[vi]))
+    stopifnot(inner_fold_overlaps[k] == 0L)
+
     sc_k <- fit_scaler(X_tr_raw[ti, , drop = FALSE])
     Xti <- apply_scaler(X_tr_raw[ti, , drop = FALSE], sc_k)
     Xvi <- apply_scaler(X_tr_raw[vi, , drop = FALSE], sc_k)
-    sg_res <- stab_select(Xti, y_tr[ti], s = as.integer(seed) + k, count_fallback = TRUE)
+    sg_res <- stab_select(Xti, y_tr[ti], pat_tr[ti], s = as.integer(seed) + k, count_fallback = TRUE)
     sg_k <- sg_res$features
     fold_nfeat[k] <- length(sg_k)
     dti <- safe_df(Xti[, sg_k, drop = FALSE], y_tr[ti])
     dvi <- safe_df(Xvi[, sg_k, drop = FALSE])
     for (a in algos) {
-      set.seed(as.integer(seed) + k * 100L + match(a, algos))
-      oof[vi, a] <- pred_combo(fit_combo(a, dti), dvi)
+      t_seed <- as.integer(seed) + k * 100L + match(a, algos)
+      set.seed(t_seed)
+      oof[vi, a] <- pred_combo(fit_combo(a, dti, pat_tr[ti], t_seed), dvi)
     }
   }
+  inner_max_patient_overlap <- as.integer(max(inner_fold_overlaps))
+  stopifnot(inner_max_patient_overlap == 0L)
 
   oof_auc <- vapply(algos, function(a) auc_fixed(y_tr, oof[, a]), numeric(1))
   best_algo <- algos[which.max(replace(oof_auc, is.na(oof_auc), -Inf))]
   frozen_thr <- youden_fixed(y_tr, oof[, best_algo])
 
-  ## 3. Refit on full train and evaluate on frozen test set with bootstrap CI
+  ## 3. Refit on full train and evaluate on frozen test set with PATIENT-CLUSTER bootstrap CI
   sc_full <- fit_scaler(X_tr_raw)
   Xtr_z <- apply_scaler(X_tr_raw, sc_full)
   Xte_z <- apply_scaler(X_te_raw, sc_full)
-  sg_full_res <- stab_select(Xtr_z, y_tr, s = as.integer(seed), count_fallback = FALSE)
+  sg_full_res <- stab_select(Xtr_z, y_tr, pat_tr, s = as.integer(seed), count_fallback = FALSE)
   sg_full <- sg_full_res$features
   dtr_f <- safe_df(Xtr_z[, sg_full, drop = FALSE], y_tr)
   dte_f <- safe_df(Xte_z[, sg_full, drop = FALSE])
 
   bench_rows <- lapply(algos, function(a) {
-    set.seed(as.integer(seed) + 1000L + match(a, algos))
-    f <- fit_combo(a, dtr_f)
+    t_seed <- as.integer(seed) + 1000L + match(a, algos)
+    set.seed(t_seed)
+    f <- fit_combo(a, dtr_f, pat_tr, t_seed)
     p_tr <- pred_combo(f, dtr_f[, setdiff(colnames(dtr_f), ".__rwiki_y__"), drop = FALSE])
     p_te <- pred_combo(f, dte_f)
     data.frame(
@@ -293,12 +355,18 @@ run_nested_cv_ml_benchmark <- function(data_df,
   bench_df <- bench_df[order(-bench_df$auc_nested_oof, bench_df$model, method = "radix"), , drop = FALSE]
   rownames(bench_df) <- NULL
 
-  set.seed(as.integer(seed) + 1000L + match(best_algo, algos))
-  best_fit <- fit_combo(best_algo, dtr_f)
+  best_seed <- as.integer(seed) + 1000L + match(best_algo, algos)
+  set.seed(best_seed)
+  best_fit <- fit_combo(best_algo, dtr_f, pat_tr, best_seed)
   p_te_best <- pred_combo(best_fit, dte_f)
+
+  # Patient-cluster bootstrap: resample whole patients with replacement (never independent rows)
+  te_pats_sorted <- sort(unique(pat_te), method = "radix")
+  te_pat_rows <- split(seq_along(y_te), pat_te)[te_pats_sorted]
   set.seed(as.integer(seed))
   b_auc <- vapply(seq_len(as.integer(boot_B)), function(b) {
-    ix <- sample.int(length(y_te), length(y_te), replace = TRUE)
+    sampled_pats <- sample(te_pats_sorted, length(te_pats_sorted), replace = TRUE)
+    ix <- unlist(te_pat_rows[sampled_pats], use.names = FALSE)
     if (length(unique(y_te[ix])) < 2L) return(NA_real_)
     auc_fixed(y_te[ix], p_te_best[ix])
   }, numeric(1))
@@ -311,7 +379,12 @@ run_nested_cv_ml_benchmark <- function(data_df,
     best_model = best_algo,
     n_train = length(y_tr),
     n_test = length(y_te),
-    patient_overlap = as.integer(patient_overlap),
+    n_patients_train = length(train_pats),
+    n_patients_test = length(test_pats),
+    patient_overlap = as.integer(outer_patient_overlap),
+    outer_patient_overlap = as.integer(outer_patient_overlap),
+    inner_max_patient_overlap = as.integer(inner_max_patient_overlap),
+    bootstrap_unit = "patient",
     n_full_features = length(sg_full),
     frozen_youden_threshold = frozen_thr,
     roc_direction = "levels=c(0,1), direction='<' (fixed)",
@@ -334,16 +407,22 @@ run_nested_cv_ml_benchmark <- function(data_df,
     stab_min_rate = as.numeric(stab_min_rate),
     algos = as.character(algos),
     boot_B = as.integer(boot_B),
+    bootstrap_unit = "patient",
     rf_ntree = as.integer(rf_ntree),
     xgb_nrounds = as.integer(xgb_nrounds),
     xgb_max_depth = as.integer(xgb_max_depth),
     xgb_eta = as.numeric(xgb_eta),
     seed = as.integer(seed),
     n_patients_total = nrow(pat_df),
+    n_patients_train = length(train_pats),
+    n_patients_test = length(test_pats),
     n_train = length(y_tr),
     n_test = length(y_te),
     n_features_input = length(feat_cols),
-    patient_overlap = as.integer(patient_overlap),
+    patient_overlap = as.integer(outer_patient_overlap),
+    outer_patient_overlap = as.integer(outer_patient_overlap),
+    inner_max_patient_overlap = as.integer(inner_max_patient_overlap),
+    glmnet_inner_max_patient_overlap = as.integer(glmnet_inner_max_overlap),
     stability_fallback_folds = as.integer(stability_fallback_folds),
     full_stability_fallback = isTRUE(sg_full_res$fallback),
     combo_fallback_events = as.integer(combo_fallback_events),
@@ -352,15 +431,16 @@ run_nested_cv_ml_benchmark <- function(data_df,
     randomforest_version = as.character(utils::packageVersion("randomForest")),
     xgboost_version = as.character(utils::packageVersion("xgboost")),
     proc_version = as.character(utils::packageVersion("pROC")),
-    estimator = "nested_cv_stability_selection_binary_ml_benchmark"
+    estimator = "patient_grouped_nested_cv_stability_selection_binary_ml_benchmark"
   )
 
   list(
     benchmark = bench_df,
     frozen_eval = frozen_eval,
     fold_n_features = fold_nfeat,
+    inner_fold_ids = inner_foldid,
     test_preds = data.frame(
-      patient_id = pat_vec[te_idx],
+      patient_id = pat_te,
       truth = y_te,
       prob = p_te_best,
       pred_class = pred_cls,

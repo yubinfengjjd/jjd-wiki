@@ -170,4 +170,4 @@ implementations:
 
 ## 乳腺癌基质复刻方法与复用边界
 
-BayesPrism 的旧参数 `bulk_log2_mat, sc_counts_mat, cell_types, chain_length, burn_in, n_cores` 保持兼容。已重建整数计数显式传 `input_scale="raw_counts"`。下游目标落入反卷积特征时，调用同文件的 `run_bayesprism_anticircular_groups`，保留返回的逐样本分组与汇总。该通用实现以 `log2(CPM+1)` 为目标表达尺度，实际课题按冻结口径使用 `log2(count+1)`。
+BayesPrism 的旧参数 `bulk_log2_mat, sc_counts_mat, cell_types, chain_length, burn_in, n_cores` 保持兼容。已重建整数计数显式传 `input_scale="raw_counts"`。下游目标落入反卷积特征时，调用拆分后的独立变体 `bayesprism_anticircular_group_test.R` 中 `run_bayesprism_anticircular_group_test`（单文件 `source()` 即可自动定位同目录 `bayesprism_bulk_deconv.R`），保留返回的逐样本分组、Wilcoxon/BH 汇总与 `params_used`；通过 `expr_scale` 显式选择 `"log2_cpm1"`（默认）或 `"log2_count1"`（乳腺癌复刻冻结口径）。

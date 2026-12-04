@@ -108,7 +108,7 @@ summary: Sun et al. (npj Precision Oncology, 2026;10:452, DOI 10.1038/s41698-026
 
 ### Stage 5（Fig. 5A–J & Supp. Fig. S6）：多队列 Bulk ssGSEA 反演、生存预后与 TCGA-THCA 多轨突变全景
 - **科学问题与算法**：先以 `00_cohort_reconciliation.py` 完成全量样本 ID 对账与 `pNX` 严格剔除；通过 `GSVA::ssgseaParam` 在 `TCGA-THCA` + `GTEx` 与 5 套 GEO `Meta-PTC`（描述性 `ComBat`，与 Step 9 严格隔离）验证 `SPP1+ TAM` 与 `TM4SF1+ Malig` 协同升高；在 `TCGA-THCA` 完成 OS/PFS `maxstat` 与中位数双截断 `survminer` KM 曲线、PH 检验及固定 60 月删失剔除 Logistic/Firth OR 森林图；通过 `08b_sfig06_complete_tracks.R` 在 `n = 505` 患者上补齐 5 轨锁定多轨 Oncoplot。
-- **核心模板与方法**：[[methods/gene-set-scoring]] (`gsva-bulk-scoring`) + [[methods/survival-prognosis-analysis]] (`cox-km-optimal-cutpoint`)；产出 [[templates/beeswarm-median-iqr-brackets]]、[[templates/grouped-spearman-lm-scatter]]、[[templates/km-paired-topbox-survminer]]、[[templates/aligned-table-arrow-forest]]、[[templates/cancersea-multitrack-oncoplot]]。
+- **核心模板与方法**：[[methods/gene-set-scoring]] (`gsva-bulk-scoring`) + [[methods/survival-prognosis-analysis]] (`cox-km-maxstat-exploratory`, `cox-km-fixed-cutpoint`)；产出 [[templates/beeswarm-median-iqr-brackets]]、[[templates/grouped-spearman-lm-scatter]]、[[templates/km-paired-topbox-survminer]]、[[templates/aligned-table-arrow-forest]]、[[templates/cancersea-multitrack-oncoplot]]。
 
 ### Stage 6（Fig. 7A–P）：零泄漏 12 算法 111 组合嵌套 CV 机器学习淋巴结转移预测基准
 - **科学问题与防泄漏铁律**：融合无偏单细胞 Top 300 + 空转 152 `SPP1+ TAM` 候选特征，先锁定患者级 70/30 分层划分（`318` 训练 / `137` 锁定测试 / `33` 外部 `Meta-PTC`，零患者交集，收据 `runs/step09_split_receipt.json` 全程零漂移）；在 5-fold 嵌套 CV 内层独立执行 1,000 次 80% 重采样稳定性筛选与全部 111 组合建模；锁定 `pROC::roc(direction = "<")` 并冻结训练集 OOF Youden 阈值，双轨输出探索性跨队列比较与独立冻结泛化评估（含 `rmda` 双轴 DCA 与分箱校准曲线）。

@@ -3,14 +3,15 @@
   "implementation": "summarize-predictions",
   "method_id": "regression-resampling-evaluation",
   "state": "passed",
-  "verified_at": "2026-12-04T16:43:36+00:00",
-  "scope": "Synthetic 2-model x 3-fold kfold regression fixture (12 samples); verified exact hand-calculated RMSE/MAE/R2/r, parameterized main(), constant y_true -> NaN R2/r, mismatched-fold/duplicate/inconsistent-y/coverage guards, and sanitized params_used.",
+  "verified_at": "2026-12-04T18:33:48+00:00",
+  "scope": "Synthetic 2-model x 3-fold kfold fixture + constant decimal [0.1, 0.1, 0.1] NaN R2 guard + time_series expected_ids enforcement; verified exact hand-calculated RMSE/MAE/R2/r, parameterized main(), negative guards, and sanitized params_used.",
   "command": "<PYTHON> -X utf8 example/verify_summarize-predictions.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "d4e1749e6491d9cee1d662b6beb927941c1c447cc49251a15901991fce2cad04",
+  "driver_sha256": "8f0e3e0c01d4ca06929a5aba4a91e25573792c53d72cfc5d78947ac7dbca83f0",
   "checks": [
     "rows=6, models=2, folds_per_model=3",
     "exact_rmse_mae_r_match=true",
-    "constant_y_true_returns_nan_r2_and_r=true",
+    "constant_decimal_0_1_returns_nan_r2_and_r=true",
+    "time_series_expected_ids_enforced_and_wrong_ids_rejected=true",
     "mismatched_fold_dup_inconsistent_y_coverage_rejected=true",
     "params_used_with_versions_and_zero_abs_paths=true"
   ],
@@ -21,10 +22,10 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/summarize_predictions.py": "2ba7ff8bd0c2246ea0611facfea40e1870beea07f8b340734df44ec5ea104d00"
+    "code/summarize_predictions.py": "ca34c0f27158d3f595af53ce4b2b17d8b9524c03168d25e243e6ceba174b2d2a"
   },
   "output_sha256": {
-    "checks.json": "2d87de6bb588ebf30b23e195d586661b8409492b99fa42847532acde3063bda5",
+    "checks.json": "00def7c9dc804691907cee0d75a18eef6f92868651599ff10bf6e7060ee1259c",
     "params_used.json": "e5caec65d7ab08fead259e00b7065e8c334c11e81cb8161dfe6fbad5054688d6",
     "regression-fold-metrics.csv": "d2962645de2cb3a27b56284d59cdf096dc9a62db522c24d59cb564b1fb52a497",
     "regression-metric-summary.csv": "ac2438c329fd8c44e4c35870f2d99af51cdf7f8ec0f677706ef324faf190e0ba"

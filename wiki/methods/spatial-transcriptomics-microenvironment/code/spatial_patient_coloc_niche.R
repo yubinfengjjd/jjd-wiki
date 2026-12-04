@@ -1,11 +1,10 @@
 # Layer-2 multi-slice spatial colocalization & niche analysis (composable on top of RCTD weights):
-#   1) Confirmed-patient clustered Spearman inference (forbids unmapped slice_id as patient_id)
+#   1) Confirmed-patient clustered Spearman inference (forbids unmapped slice_id or NA/blank
+#      patient_id from counting as confirmed patients; tracks per-channel valid patient pairs
+#      and refuses inference when valid patients < min_confirmed_patients)
 #   2) Per-slice Top-(1 - top_quantile) tie-rule joint-high niche identification (q>0 -> w>=q; q==0 -> w>0)
 #   3) A priori multi-gene z-score example slice/patient selection
 # Adapted from Cai et al., npj Precision Oncology 2026 (2026-cai-brca-stromal, Fig 3B/3E/6D-E).
-# Tier-2 upgrade: exposed weight_cols / top_quantile / min_confirmed_patients, strict
-# zscore_gene_cols presence guard, confirmed-patient minimum guard, collision-proof
-# internal columns, C-radix ordering, and structured params_used audit receipt.
 
 run_spatial_patient_coloc_niche <- function(weights_df, anchor_col, partner_col,
                                             slice_col = "slice_id", patient_col = "patient_id",
@@ -29,6 +28,7 @@ run_spatial_patient_coloc_niche <- function(weights_df, anchor_col, partner_col,
       min_confirmed_patients < 3 || abs(min_confirmed_patients - round(min_confirmed_patients)) > 1e-8) {
     stop("min_confirmed_patients must be an integer >= 3")
   }
+  min_pts_int <- as.integer(round(min_confirmed_patients))
 
   dt <- data.table::copy(data.table::as.data.table(weights_df))
   conf_vec <- dt[[confirmed_col]]
@@ -76,28 +76,55 @@ run_spatial_patient_coloc_niche <- function(weights_df, anchor_col, partner_col,
     stop("weight_cols must contain at least one cell-type column besides anchor_col")
   }
 
-  # 1) Confirmed-patient clustered inference ONLY (unmapped slices stay descriptive)
+  # 1) Confirmed-patient clustered inference ONLY (reject NA/blank patient_id on confirmed rows!)
   dt_conf <- dt[get(confirmed_col) == TRUE]
-  n_confirmed_patients <- length(unique(dt_conf[[patient_col]]))
-  if (n_confirmed_patients < as.integer(round(min_confirmed_patients))) {
+  if (nrow(dt_conf) < 1L) {
+    stop(sprintf("Zero confirmed patient rows found (%s == TRUE)", confirmed_col))
+  }
+  conf_pat_chr <- trimws(as.character(dt_conf[[patient_col]]))
+  if (any(is.na(dt_conf[[patient_col]])) || any(!nzchar(conf_pat_chr))) {
+    stop(sprintf("Confirmed rows (%s == TRUE) contain NA or blank '%s'; refusing to count missing IDs as confirmed patients", confirmed_col, patient_col))
+  }
+  n_confirmed_patients <- length(unique(conf_pat_chr))
+  if (n_confirmed_patients < min_pts_int) {
     stop(sprintf(
       "Insufficient confirmed patients (%d < min_confirmed_patients=%d) for clustered Spearman inference",
-      n_confirmed_patients, as.integer(round(min_confirmed_patients))
+      n_confirmed_patients, min_pts_int
     ))
   }
-  pt_med <- dt_conf[, lapply(.SD, stats::median, na.rm = TRUE), by = patient_col, .SDcols = wcols]
+  safe_median <- function(v) {
+    vf <- v[is.finite(v)]
+    if (length(vf) == 0L) NA_real_ else stats::median(vf)
+  }
+  pt_med <- dt_conf[, lapply(.SD, safe_median), by = patient_col, .SDcols = wcols]
   target_cols <- sort(setdiff(wcols, anchor_col), method = "radix")
   pat_rows <- lapply(target_cols, function(ct) {
-    ctst <- suppressWarnings(stats::cor.test(pt_med[[ct]], pt_med[[anchor_col]], method = "spearman", exact = FALSE))
-    data.frame(
-      celltype = ct,
-      anchor = anchor_col,
-      n_confirmed_patients = as.integer(nrow(pt_med)),
-      patient_median_spearman_rho = unname(as.numeric(ctst$estimate)),
-      p_value = as.numeric(ctst$p.value),
-      inference_role = "formal_confirmed_patient_clustered",
-      stringsAsFactors = FALSE
-    )
+    valid_pair <- is.finite(pt_med[[ct]]) & is.finite(pt_med[[anchor_col]])
+    n_valid <- as.integer(sum(valid_pair))
+    if (n_valid < min_pts_int) {
+      data.frame(
+        celltype = ct,
+        anchor = anchor_col,
+        n_confirmed_patients = as.integer(nrow(pt_med)),
+        n_valid_patients = n_valid,
+        patient_median_spearman_rho = NA_real_,
+        p_value = NA_real_,
+        inference_role = "insufficient_valid_patients",
+        stringsAsFactors = FALSE
+      )
+    } else {
+      ctst <- suppressWarnings(stats::cor.test(pt_med[[ct]][valid_pair], pt_med[[anchor_col]][valid_pair], method = "spearman", exact = FALSE))
+      data.frame(
+        celltype = ct,
+        anchor = anchor_col,
+        n_confirmed_patients = as.integer(nrow(pt_med)),
+        n_valid_patients = n_valid,
+        patient_median_spearman_rho = unname(as.numeric(ctst$estimate)),
+        p_value = as.numeric(ctst$p.value),
+        inference_role = "formal_confirmed_patient_clustered",
+        stringsAsFactors = FALSE
+      )
+    }
   })
   pat_stats <- do.call(rbind, pat_rows)
   pat_stats$p_adj_BH <- stats::p.adjust(pat_stats$p_value, method = "BH")
@@ -108,7 +135,7 @@ run_spatial_patient_coloc_niche <- function(weights_df, anchor_col, partner_col,
   top_q_mask <- function(w) {
     qv <- as.numeric(stats::quantile(w, top_quantile, type = 7, na.rm = TRUE, names = FALSE))
     if (is.na(qv)) return(rep(FALSE, length(w)))
-    if (qv > 0) w >= qv else w > 0
+    if (qv > 0) (!is.na(w) & w >= qv) else (!is.na(w) & w > 0)
   }
   joint_dt <- dt[, {
     m1 <- top_q_mask(get(anchor_col))
@@ -162,10 +189,11 @@ run_spatial_patient_coloc_niche <- function(weights_df, anchor_col, partner_col,
     weight_cols = as.character(wcols),
     zscore_gene_cols = if (is.null(zscore_gene_cols)) NULL else as.character(zscore_gene_cols),
     top_quantile = as.numeric(top_quantile),
-    min_confirmed_patients = as.integer(round(min_confirmed_patients)),
+    min_confirmed_patients = min_pts_int,
     n_spots_total = as.integer(nrow(dt)),
     n_slices = as.integer(nrow(slice_conf)),
     n_confirmed_patients = as.integer(n_confirmed_patients),
+    n_channels_insufficient_valid = as.integer(sum(pat_stats$inference_role == "insufficient_valid_patients")),
     n_unconfirmed_slices = as.integer(sum(!slice_conf$confirmed)),
     datatable_version = as.character(utils::packageVersion("data.table")),
     stats_version = as.character(utils::packageVersion("stats")),

@@ -3,13 +3,14 @@
   "implementation": "shap-explain-model",
   "method_id": "shap-explanation",
   "state": "passed",
-  "verified_at": "2026-12-04T16:43:47+00:00",
-  "scope": "Analytical linear regression (exact closed-form SHAP parity < 1e-6) + deterministic DecisionTree TreeExplainer fixture; verified percent conservation, backward-compatible diagnostics, negative guards, and complete params_used.",
+  "verified_at": "2026-12-04T18:33:58+00:00",
+  "scope": "Analytical linear regression (exact closed-form SHAP parity < 1e-6) + binary LogisticRegression LinearExplainer class-index antisymmetry & OOB rejection + deterministic DecisionTree TreeExplainer; verified diagnostics and complete params_used.",
   "command": "<PYTHON> -X utf8 example/verify_shap-explain-model.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "d3f5c617235b458e11563e019cedf30400b12c3efcb10c87597394bae1e9c028",
+  "driver_sha256": "b6c02b307d42a2166d9990765b6687d00cda889d4dbbb18ef46f3879f380a4a0",
   "checks": [
     "n_bg=80, n_samples=25, n_features=4",
     "closed_form_linear_shap_exact_parity=true",
+    "binary_logreg_class0_negates_class1_and_oob99_rejected=true",
     "tree_explainer_verified=true",
     "feature_order_nan_explainer_topn_rejected=true",
     "params_used_with_versions_complete=true"
@@ -21,11 +22,11 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/explain_model.py": "4451f0f6aea7ac6dfe9ba568c4e9cceb6d9b891bd1d172fdd0f551392c16eb6a"
+    "code/explain_model.py": "4ef28ed11c03a6ae5aacbc99cd9b42516c53ff101514a6f3861a9578ba7ba2e8"
   },
   "output_sha256": {
-    "checks.json": "13885eb92a9892320f33ea2f9717bd7047fa093faebdceed7dc857622acca4be",
-    "params_used.json": "8ed101c20684daed9ac3a65b6d78f9b4e0668f6057ff50abc690a8016299221f",
+    "checks.json": "d5f8ef0eb228b861302457232e6bd617e25539b030479fc14655fb400bd10d8e",
+    "params_used.json": "902d6cd7361b86e603742e7b0a896646457fbcc21a51b13b1cf04e33b6cb46bd",
     "shap_samples.csv": "23cdaaad8b5a7a8240d0b96afed4e74b9c9331fb14a7800959c6a2ab2f0d9472",
     "shap_summary.csv": "e8c42617ee46becba2bb7306fccca1fa94473b9980ca1fe64e5ad93e044b25a9"
   }

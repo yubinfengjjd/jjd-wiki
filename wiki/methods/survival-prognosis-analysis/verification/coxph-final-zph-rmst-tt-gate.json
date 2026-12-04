@@ -3,15 +3,15 @@
   "implementation": "coxph-final-zph-rmst-tt-gate",
   "method_id": "survival-prognosis-analysis",
   "state": "passed",
-  "verified_at": "2026-12-04T16:57:12+00:00",
-  "scope": "Synthetic 240-patient survival fixture; verified adjusted & default covariates=NULL Cox PH gate, suppressed constant HR on PH violation with separate RMST/tt columns, zero-var target audit, {0,1} event & missing-col guards, and complete params_used.",
+  "verified_at": "2026-12-04T18:33:44+00:00",
+  "scope": "Synthetic 240-patient survival fixture + 160-row covariate-name collision regression; verified dynamic collision-proof internal columns, cross-locale 12-digit serialization, suppressed constant HR on PH violation with separate RMST/tt columns, default covariates=NULL, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_coxph-final-zph-rmst-tt-gate.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "187dbd6bf7802b2484deb7422b1ce57c4bc410b088cd2dca6efd263ec625f2d4",
+  "driver_sha256": "fa6474509d9dcea19ff02c9875d3e96214a830151d773deba63471a956534f26",
   "checks": [
     "n_complete=219, targets_fitted=2, skipped_zero_var=1",
+    "collision_covariate_df2_and_hr_exact_match=true",
     "ph_violated_hr_suppressed_and_rmst_tt_emitted=true",
     "unadjusted_covariates_null_verified=true",
-    "missing_cov_and_nonbinary_event_rejected=true",
     "params_used_with_versions_complete=true"
   ],
   "environment": {
@@ -21,13 +21,13 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/coxph_final_zph_rmst_tt_gate.R": "c16d305e387ea22ae7b1f4477813e1683309a01fe99ce1a265f0bfbcb0746f97"
+    "code/coxph_final_zph_rmst_tt_gate.R": "18433c71f6aecdb37562f81e4dd4677a336793e6c9a25605a2438517aaed921f"
   },
   "output_sha256": {
-    "checks.json": "6eaa9700338b5a9e4bff1914a04026f7feef67192e7dc35a3f2f208a9f201093",
-    "cox_ph_gate_table.csv": "064a0becc740f728009096246fed9304897518f3afd0f5e96fbddc1b1327b5d4",
+    "checks.json": "11929e1046021da51ff1009e732bea3ee12bc6cd6fc4e71e83741e0e034a1891",
+    "cox_ph_gate_table.csv": "314e48992f5e289ffc5b2c403f386cf746d004becf63e9d3ad3cf7aff42fad5d",
     "params_used.json": "7e7d240d523b38ec0657a2d797ab076a936ca1afe423ad7d8d5dc6cf7830a71d",
-    "rmst_tt_table.csv": "975a601449b5f780cc934cef2264e35070347d52d9ec58b85b742bd177bfa9ae",
-    "zph_table.csv": "c6cc3b1cf503f1f24f3d82324148d8d0821447367ed72a264e8b0d9291aa2276"
+    "rmst_tt_table.csv": "7930befe4308ab0b7b50556db9689d399d694f4059a20c45f4c9a7bb0733e1dc",
+    "zph_table.csv": "45b98642c723a84ebd2f52fe03bbb2c4e77a96eaab74595737d19fa55ce1c99b"
   }
 }

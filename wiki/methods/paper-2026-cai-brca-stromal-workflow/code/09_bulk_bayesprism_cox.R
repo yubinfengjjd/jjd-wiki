@@ -662,17 +662,17 @@ if (!reuse_ctrl && file.exists(CTRL_RDS)) {
 fwrite(ctrl_tab, file.path(TAB_DIR, "tcga_bayesprism_internal_ctrl_concordance.tsv"), sep = "\t")
 
 # ============================================================
-# 7) lightweight check: wiki cox_km_optimal_cutpoint.R (OPTIONAL median-split
+# 7) lightweight check: wiki cox_km_fixed_cutpoint.R (OPTIONAL median-split
 #    binary KM only -- never replaces the multivariable continuous Cox above)
 # ============================================================
-source(file.path(RWIKI_ROOT, "wiki/methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R"))
+source(file.path(RWIKI_ROOT, "wiki/methods/survival-prognosis-analysis/code/cox_km_fixed_cutpoint.R"))
 t_km <- proc.time()[3]
 km <- tryCatch({
   dkm <- design_base; dkm$lpFib <- theta[clin$sample[cc], ANCHOR]
-  run_cox_km_optimal_cutpoint(dkm, marker_cols = "lpFib", method = "median",
-                              time_scale = 365.25)
+  run_cox_km_fixed_cutpoint(dkm, marker_cols = "lpFib", cutpoint_mode = "median",
+                            time_scale = 365.25)
 }, error = function(e) e)
-log_wiki_call("09_cox_km", "wiki/methods/survival-prognosis-analysis/code/cox_km_optimal_cutpoint.R",
+log_wiki_call("09_cox_km", "wiki/methods/survival-prognosis-analysis/code/cox_km_fixed_cutpoint.R",
               "interface_check", if (inherits(km, "error")) paste0("error: ", conditionMessage(km)) else "ok",
               proc.time()[3] - t_km,
               sprintf("optional fixed median-split binary KM only (anchor %s); NOT a replacement for multivariable continuous Cox", ANCHOR))

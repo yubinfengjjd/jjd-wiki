@@ -3,15 +3,15 @@
   "implementation": "nested-cv-ml-benchmark",
   "method_id": "binary-ml-benchmark",
   "state": "passed",
-  "verified_at": "2026-12-04T16:56:59+00:00",
-  "scope": "Real de-identified TCGA-THCA pN0/pN1 slice (120 patients x 35 SPP1+ TAM genes; explicit boot_B=200L/rf_ntree=100L override, prod defaults=1000L/500L); verified zero-overlap patient split, nested CV stability selection, 9-algorithm benchmark, strict {0,1} label & negative guards, and complete params_used.",
+  "verified_at": "2026-12-04T18:33:13+00:00",
+  "scope": "Real de-identified TCGA-THCA pN0/pN1 slice (120 patients x 35 SPP1+ TAM genes) + 60-patient x 3-row repeated-measures leakage regression; verified end-to-end patient-grouped outer/inner/glmnet CV, patient-cluster bootstrap CI, strict {0,1} label guards, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_nested-cv-ml-benchmark.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "096759d95c84efc5fe55f203fb02a1ff0a6c7c2521d1c6bd5e933e81e9974acf",
+  "driver_sha256": "5d9e2e85b7badb522ec4740b58d566a41b93009678ef76a3ce7b14d5b37e1491",
   "checks": [
-    "patient_overlap=0, n_train=84, n_test=36",
-    "algos_evaluated=9, all_auc_finite=true",
+    "outer_overlap=0, inner_max_overlap=0, glmnet_inner_max_overlap=0",
+    "repeated_60pat_x3_null_oof_max=0.5369 (no leakage)",
+    "patient_cluster_bootstrap_exact_match=true",
     "best_model=glmBoost, test_auroc=0.7747, fixed_dir_diff=0.00e+00",
-    "nonbinary_and_inconsistent_patient_labels_rejected=true",
     "params_used_with_versions_complete=true"
   ],
   "environment": {
@@ -21,13 +21,13 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/nested_cv_ml_benchmark.R": "dcefea128688b2053e105ca5ec49c46dc593ba6b58eb1b7302eef04e1c7110ee"
+    "code/nested_cv_ml_benchmark.R": "f139abfb4af73a2c3d38cc73f2e81d9a21c516d8db23f1074b623282e6bd936c"
   },
   "output_sha256": {
-    "checks.json": "4fb30f3f5f1bd6195b6fdc6cdf6ce56348d28656a25bf1543c9bfe456efd4a2f",
-    "frozen_generalization_eval.csv": "55e4b794db64d61bdbd97d05cf7790f43a87c4f87264788696b04c093c8e7f2a",
+    "checks.json": "deb95ab3f62ccad098f5ce93c10507b4092df2847e25a9bf998ce601e8c27815",
+    "frozen_generalization_eval.csv": "9e18f999bae6906c770bfaddf0b846431d2bd834135e2604a858336cae22451b",
     "frozen_test_preds.csv": "ef7b436cb81aa50c8e332425335658285cac488d3d9be987f88e26aa8e846dc6",
-    "ml_benchmark_summary.csv": "7f2bc838fd978ab426a3c0bc6e88ffc1da56ed8709bdda481da7603d9026e985",
-    "params_used.json": "7947c1eca717677893dc1883d56dfabb5740e48416481f9dec2b0b9274ef3315"
+    "ml_benchmark_summary.csv": "bf0addc21e68d16169ad4fa951bdb814b4f9800931cbd56bc7c45c79dfae1060",
+    "params_used.json": "d5ee05259b7b497056f902f05b15c9954c9faa4b645d5475e0fe5a69adbf371d"
   }
 }

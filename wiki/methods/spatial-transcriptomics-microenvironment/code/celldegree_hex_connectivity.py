@@ -1,9 +1,13 @@
 """Visium 6-nearest-neighbor hexagonal heterotypic cellular connectivity (CellDegree).
 
 Adapted from Li et al., JTM 2026 (PMC13508459, Fig 3C/G).
-Tier-2 upgrade: removed paper-specific column defaults (source_col / partner_cols
-must be explicitly supplied), exposed min_threshold / barcode_col, strict missing-column
-and finite-value validation, and structured params_used audit receipt.
+Tier-2 upgrade:
+- Removed paper-specific column defaults (source_col / partner_cols must be explicitly supplied).
+- Exposed min_threshold / barcode_col and strict missing-column / finite-value validation.
+- Exact index-based self-exclusion handles tied/coincident coordinates deterministically
+  (never counts a spot as its own neighbor).
+- Backward-compatible pandas.DataFrame return with params_used attached at df.attrs["params_used"]
+  (optional return_params=True returns {"degrees": df, "params_used": params_used}).
 """
 from __future__ import annotations
 
@@ -27,7 +31,8 @@ def run_celldegree_hex(
     max_threshold: float = 0.30,
     min_threshold: float = 0.08,
     barcode_col: str = "barcode",
-) -> dict[str, object]:
+    return_params: bool = False,
+) -> pd.DataFrame | dict[str, object]:
     if not isinstance(spot_df, pd.DataFrame) or len(spot_df) < 2:
         raise ValueError("spot_df must be a DataFrame with at least 2 spots")
     if not isinstance(source_col, str) or not source_col.strip():
@@ -37,6 +42,8 @@ def run_celldegree_hex(
     partners = list(dict.fromkeys(str(p) for p in partner_cols))
     if not partners or any(not p.strip() for p in partners):
         raise ValueError("partner_cols must be a non-empty sequence of non-empty column names")
+    if not isinstance(return_params, bool):
+        raise ValueError("return_params must be a boolean")
 
     if isinstance(k_neighbors, bool) or not isinstance(k_neighbors, (int, np.integer)) or int(k_neighbors) < 1:
         raise ValueError(f"k_neighbors must be an integer >= 1; got {k_neighbors!r}")
@@ -70,8 +77,27 @@ def run_celldegree_hex(
     n = len(spot_df)
     k_eff = min(int(k_neighbors), n - 1)
     tree = cKDTree(coords)
-    _, idx = tree.query(coords, k=k_eff + 1)
-    nbrs = idx[:, 1:]  # exclude self
+    _, raw_idx = tree.query(coords, k=k_eff + 1)
+    if raw_idx.ndim == 1:
+        raw_idx = raw_idx[:, None]
+
+    # Exact index-based self-exclusion: NEVER blindly slice [:, 1:] (tied coords can put self at col >= 1)
+    nbrs = np.empty((n, k_eff), dtype=int)
+    n_self_excluded_via_tie_fallback = 0
+    for i in range(n):
+        row = raw_idx[i]
+        if row[0] == i:
+            nbrs[i] = row[1 : k_eff + 1]
+        else:
+            filtered = [int(j) for j in row if int(j) != i]
+            if len(filtered) >= k_eff:
+                nbrs[i] = filtered[:k_eff]
+            else:
+                # Exact deterministic fallback for heavily coincident coordinates
+                d_all = np.hypot(coords[:, 0] - coords[i, 0], coords[:, 1] - coords[i, 1])
+                d_all[i] = np.inf
+                nbrs[i] = np.argsort(d_all, kind="mergesort")[:k_eff]
+            n_self_excluded_via_tie_fallback += 1
 
     thresholds_used: dict[str, float] = {}
 
@@ -110,9 +136,13 @@ def run_celldegree_hex(
         "thresholds_used": thresholds_used,
         "n_spots": int(n),
         "n_source_active": int(src_active.sum()),
+        "n_tied_self_exclusion_rows": int(n_self_excluded_via_tie_fallback),
         "scipy_version": scipy.__version__,
         "numpy_version": np.__version__,
         "pandas_version": pd.__version__,
         "estimator": "cKDTree_hex_heterotypic_celldegree",
     }
-    return {"degrees": out, "params_used": params_used}
+    out.attrs["params_used"] = params_used
+    if return_params:
+        return {"degrees": out, "params_used": params_used}
+    return out

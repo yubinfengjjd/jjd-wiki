@@ -3,8 +3,19 @@
 # (unadjusted median-split contrast in days) + adjusted tt() log-HR time slope.
 # Adapted from Cai et al., npj Precision Oncology 2026 (2026-cai-brca-stromal, Fig 2C/4C/5C).
 # Three-layer governance compliant: default covariates=NULL (handles unadjusted & adjusted cleanly),
-# validates all declared columns, strict binary {0,1} event & positive time guards, collision-proof
-# internal columns, exposed ph_alpha=0.05, skipped_zero_var_targets accounting, and complete params_used.
+# validates all declared columns, strict binary {0,1} event & positive time guards, dynamically
+# generated collision-proof internal columns (cannot collide with ANY user covariate name),
+# exposed ph_alpha=0.05, skipped_zero_var_targets accounting, and complete params_used.
+
+.make_unique_col <- function(existing, prefix) {
+  cand <- prefix
+  k <- 1L
+  while (cand %in% existing) {
+    cand <- paste0(prefix, "_", k)
+    k <- k + 1L
+  }
+  cand
+}
 
 run_coxph_final_zph_rmst_tt_gate <- function(
     df,
@@ -97,14 +108,16 @@ run_coxph_final_zph_rmst_tt_gate <- function(
     }
     tz <- as.numeric(scale(d_ct[[ct]]))
     d2 <- d_ct
-    d2[[".__rwiki_theta_z__"]] <- tz
+    # Dynamically generate guaranteed collision-free internal column names
+    z_col <- .make_unique_col(colnames(d2), ".__rwiki_theta_z__")
+    d2[[z_col]] <- tz
 
-    rhs0 <- c(".__rwiki_theta_z__", covariates)
+    rhs0 <- c(z_col, covariates)
     frm0 <- stats::as.formula(paste0("survival::Surv(", time_col, ", ", event_col, ") ~ ", paste(rhs0, collapse = " + ")))
     fit <- survival::coxph(frm0, data = d2)
     z0 <- survival::cox.zph(fit)
     for (v in rownames(z0$table)) {
-      term_lbl <- if (identical(v, ".__rwiki_theta_z__")) "theta_z" else v
+      term_lbl <- if (identical(v, z_col)) "theta_z" else v
       zph_rows[[length(zph_rows) + 1L]] <- data.frame(
         target = ct, model_stage = "initial_unstratified", term = term_lbl,
         chisq = z0$table[v, "chisq"], df = z0$table[v, "df"], p_value = z0$table[v, "p"],
@@ -112,17 +125,17 @@ run_coxph_final_zph_rmst_tt_gate <- function(
       )
     }
 
-    target_ph_ok <- !(".__rwiki_theta_z__" %in% rownames(z0$table) &&
-                        is.finite(z0$table[".__rwiki_theta_z__", "p"]) &&
-                        z0$table[".__rwiki_theta_z__", "p"] < ph_alpha)
+    target_ph_ok <- !(z_col %in% rownames(z0$table) &&
+                        is.finite(z0$table[z_col, "p"]) &&
+                        z0$table[z_col, "p"] < ph_alpha)
     cov_viol <- setdiff(
       rownames(z0$table)[!is.na(z0$table[, "p"]) & z0$table[, "p"] < ph_alpha],
-      c(".__rwiki_theta_z__", "GLOBAL")
+      c(z_col, "GLOBAL")
     )
     action <- ""
     if (target_ph_ok && length(cov_viol) > 0L) {
       keep_c <- setdiff(covariates, cov_viol)
-      rhs <- c(".__rwiki_theta_z__", keep_c, paste0("survival::strata(", paste(cov_viol, collapse = ","), ")"))
+      rhs <- c(z_col, keep_c, paste0("survival::strata(", paste(cov_viol, collapse = ","), ")"))
       fit <- survival::coxph(
         stats::as.formula(paste0("survival::Surv(", time_col, ", ", event_col, ") ~ ", paste(rhs, collapse = " + "))),
         data = d2
@@ -130,21 +143,21 @@ run_coxph_final_zph_rmst_tt_gate <- function(
       action <- paste0("stratified on PH-violating covariate(s): ", paste(cov_viol, collapse = ","))
       zf <- survival::cox.zph(fit)
       for (v in rownames(zf$table)) {
-        term_lbl <- if (identical(v, ".__rwiki_theta_z__")) "theta_z" else v
+        term_lbl <- if (identical(v, z_col)) "theta_z" else v
         zph_rows[[length(zph_rows) + 1L]] <- data.frame(
           target = ct, model_stage = "final_fitted", term = term_lbl,
           chisq = zf$table[v, "chisq"], df = zf$table[v, "df"], p_value = zf$table[v, "p"],
           stringsAsFactors = FALSE
         )
       }
-      if (".__rwiki_theta_z__" %in% rownames(zf$table) &&
-          is.finite(zf$table[".__rwiki_theta_z__", "p"]) &&
-          zf$table[".__rwiki_theta_z__", "p"] < ph_alpha) {
+      if (z_col %in% rownames(zf$table) &&
+          is.finite(zf$table[z_col, "p"]) &&
+          zf$table[z_col, "p"] < ph_alpha) {
         target_ph_ok <- FALSE
       }
     } else {
       for (v in rownames(z0$table)) {
-        term_lbl <- if (identical(v, ".__rwiki_theta_z__")) "theta_z" else v
+        term_lbl <- if (identical(v, z_col)) "theta_z" else v
         zph_rows[[length(zph_rows) + 1L]] <- data.frame(
           target = ct, model_stage = "final_fitted", term = term_lbl,
           chisq = z0$table[v, "chisq"], df = z0$table[v, "df"], p_value = z0$table[v, "p"],
@@ -176,33 +189,35 @@ run_coxph_final_zph_rmst_tt_gate <- function(
     )
 
     if (row_out$constant_hr_eligible) {
-      s <- summary(fit)$coefficients[".__rwiki_theta_z__", ]
-      ci <- stats::confint(fit)[".__rwiki_theta_z__", ]
+      s <- summary(fit)$coefficients[z_col, ]
+      ci <- stats::confint(fit)[z_col, ]
       row_out$HR <- exp(unname(s["coef"]))
       row_out$lower95 <- exp(unname(ci[1]))
       row_out$upper95 <- exp(unname(ci[2]))
       row_out$p_value <- unname(s["Pr(>|z|)"])
     } else if (!target_ph_ok) {
       row_out$method <- "rmst_5yr_and_tt"
-      d2[[".__rwiki_grp__"]] <- factor(
-        ifelse(d2[[".__rwiki_theta_z__"]] >= stats::median(d2[[".__rwiki_theta_z__"]]), "high", "low"),
+      grp_col <- .make_unique_col(colnames(d2), ".__rwiki_grp__")
+      d2[[grp_col]] <- factor(
+        ifelse(d2[[z_col]] >= stats::median(d2[[z_col]]), "high", "low"),
         levels = c("high", "low")
       )
       sf <- survival::survfit(
-        stats::as.formula(paste0("survival::Surv(", time_col, ", ", event_col, ") ~ .__rwiki_grp__")),
+        stats::as.formula(paste0("survival::Surv(", time_col, ", ", event_col, ") ~ ", grp_col)),
         data = d2
       )
       tab <- summary(sf, rmean = rmst_window_days, extend = TRUE)$table
-      rhs_tt <- c(".__rwiki_theta_z__", "tt(.__rwiki_theta_z__)", covariates)
+      tt_term <- paste0("tt(", z_col, ")")
+      rhs_tt <- c(z_col, tt_term, covariates)
       tt_fit <- survival::coxph(
         stats::as.formula(paste0("survival::Surv(", time_col, ", ", event_col, ") ~ ", paste(rhs_tt, collapse = " + "))),
         data = d2,
         tt = function(x, t, ...) x * t
       )
-      s_tt <- summary(tt_fit)$coefficients["tt(.__rwiki_theta_z__)", ]
+      s_tt <- summary(tt_fit)$coefficients[tt_term, ]
       rmst_rows[[length(rmst_rows) + 1L]] <- data.frame(
         target = ct,
-        rmst_5yr_diff_days = as.numeric(tab[".__rwiki_grp__=high", "rmean"] - tab[".__rwiki_grp__=low", "rmean"]),
+        rmst_5yr_diff_days = as.numeric(tab[paste0(grp_col, "=high"), "rmean"] - tab[paste0(grp_col, "=low"), "rmean"]),
         se_rmst_days = as.numeric(sqrt(sum(tab[, "se(rmean)"]^2))),
         rmean_window_days = rmst_window_days,
         rmst_contrast_type = "unadjusted_median_split_high_minus_low",

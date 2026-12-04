@@ -1,10 +1,11 @@
 # Exploratory Discovery-Only Maxstat Optimal-Cutpoint Survival Stratification.
 # Bucket B Split (variant): Data-driven maximally selected rank-statistic cutpoint search ONLY
-# for discovery cohorts — emits frozen_cutpoint for external validation, reports BOTH maxstat (Lau92)
-# and Bonferroni-adjusted post-selection P values, and explicitly forbids silent median fallback
-# when zero candidate cutpoints satisfy minprop!
-# Three-layer governance compliant: strict binary {0,1} event check, transparent dropped-row accounting,
-# explicit exploratory inference_scope, and complete params_used receipt.
+# for discovery cohorts — emits full double-precision frozen_cutpoint for external validation,
+# aligns grouping (strict x > cut), candidate set, statistic, and Lau92/Bonferroni P 100%
+# directly with native maxstat::maxstat.test, and forbids silent median fallback when zero
+# candidate cutpoints satisfy minprop!
+# Three-layer governance compliant: strict binary {0,1} event check, transparent dropped-row
+# accounting, explicit exploratory inference_scope, and complete params_used receipt.
 
 run_cox_km_maxstat_exploratory <- function(
     surv_df,
@@ -56,12 +57,13 @@ run_cox_km_maxstat_exploratory <- function(
   if (!is.numeric(tm_raw)) stop(sprintf("time_col '%s' must be numeric", time_col))
   if (any(is.infinite(tm_raw))) stop(sprintf("time_col '%s' contains infinite (+/-Inf) values", time_col))
 
-  exploratory_note <- "Discovery-only maxstat optimal cutpoint; nominal log-rank/Cox P is post-selection and MUST be validated using frozen_cutpoint on an independent cohort"
+  exploratory_note <- "Discovery-only maxstat optimal cutpoint (strict x > cut rule matching native maxstat::maxstat.test); nominal log-rank/Cox P is post-selection and MUST be validated using frozen_cutpoint on an independent cohort"
   n_rows_input <- nrow(surv_df)
   stat_rows <- list()
   km_rows <- list()
   frozen_cuts <- numeric(0)
   drop_counts <- list()
+  lau92_status_by_marker <- list()
 
   for (mk in marker_cols) {
     mk_raw <- surv_df[[mk]]
@@ -79,42 +81,92 @@ run_cox_km_maxstat_exploratory <- function(
     time_v <- as.numeric(tm_raw[valid_mask]) / as.numeric(time_scale)
     event_v <- ev_num[valid_mask]
     n_use <- length(x)
-    min_grp_n <- max(3L, as.integer(floor(n_use * minprop)))
+    min_grp_n <- max(3L, as.integer(ceiling(n_use * minprop - 1e-12)))
 
+    # Pre-check that at least one candidate cutpoint under strict (x > cut) satisfies minprop
     ux <- sort(unique(x))
-    q_lo <- stats::quantile(x, probs = minprop)
-    q_hi <- stats::quantile(x, probs = 1 - minprop)
-    cands <- ux[ux >= q_lo & ux <= q_hi]
-
-    best_cut <- NA_real_
-    best_stat <- -Inf
-    n_eval <- 0L
-    for (ct in cands) {
-      grp_c <- factor(ifelse(x >= ct, "High", "Low"), levels = c("Low", "High"))
-      if (min(table(grp_c)) < min_grp_n) next
-      n_eval <- n_eval + 1L
-      sd_fit <- survival::survdiff(survival::Surv(time_v, event_v) ~ grp_c)
-      if (is.finite(sd_fit$chisq) && sd_fit$chisq > best_stat) {
-        best_stat <- sd_fit$chisq
-        best_cut <- ct
-      }
-    }
-    # STRICT GUARD: NEVER silently fall back to median when 0 valid candidate cutpoints exist!
-    if (n_eval == 0L || !is.finite(best_cut)) {
+    valid_cands <- vapply(ux, function(ct) {
+      n_lo <- sum(x <= ct)
+      n_hi <- sum(x > ct)
+      (n_lo >= min_grp_n) && (n_hi >= min_grp_n)
+    }, logical(1L))
+    if (!any(valid_cands)) {
       stop(sprintf(
-        "Zero valid candidate cutpoints satisfied minprop=%.3f (min_group_n=%d) for marker '%s'; refusing silent median fallback",
+        "Zero valid candidate cutpoints satisfied minprop=%.3f (min_group_n=%d under strict x > cut) for marker '%s'; refusing silent median fallback",
         minprop, min_grp_n, mk
       ))
     }
 
-    # Native maxstat::maxstat.test Lau92 post-selection P-value
+    # Native maxstat::maxstat.test — single source of truth for cutpoint, candidate set, and Lau92 P
     ms_df <- data.frame(time = time_v, event = event_v, x = x)
-    ms_p <- tryCatch({
-      mt <- maxstat::maxstat.test(survival::Surv(time, event) ~ x, data = ms_df, smethod = "LogRank", pmethod = "Lau92", minprop = minprop, maxprop = 1 - minprop)
-      as.numeric(mt$p.value)
-    }, error = function(e) NA_real_)
+    mt_err <- NULL
+    mt <- tryCatch(
+      maxstat::maxstat.test(
+        survival::Surv(time, event) ~ x,
+        data = ms_df,
+        smethod = "LogRank",
+        pmethod = "Lau92",
+        minprop = minprop,
+        maxprop = 1 - minprop
+      ),
+      error = function(e) {
+        mt_err <<- conditionMessage(e)
+        NULL
+      }
+    )
 
-    grp <- factor(ifelse(x >= best_cut, "High", "Low"), levels = c("Low", "High"))
+    lau92_status <- "ok"
+    if (is.null(mt)) {
+      # If Lau92 approximation failed specifically, obtain exact native maxstat cutpoint & cuts without p-value
+      # and transparently record the Lau92 failure reason (never fabricate Lau92 P)
+      mt_none <- tryCatch(
+        maxstat::maxstat.test(
+          survival::Surv(time, event) ~ x,
+          data = ms_df,
+          smethod = "LogRank",
+          pmethod = "none",
+          minprop = minprop,
+          maxprop = 1 - minprop
+        ),
+        error = function(e) NULL
+      )
+      if (is.null(mt_none) || is.null(mt_none$cuts) || length(mt_none$cuts) == 0L || !is.finite(as.numeric(mt_none$estimate))) {
+        stop(sprintf(
+          "maxstat::maxstat.test found zero valid candidate cutpoints for marker '%s' (%s); refusing silent median fallback",
+          mk, if (is.null(mt_err)) "no valid cuts" else mt_err
+        ))
+      }
+      mt <- mt_none
+      ms_p <- NA_real_
+      lau92_status <- paste0("failed: ", mt_err)
+    } else {
+      ms_p <- as.numeric(mt$p.value)
+      if (!is.finite(ms_p)) {
+        lau92_status <- "non_finite_p_value"
+      }
+    }
+
+    n_eval <- as.integer(length(mt$cuts))
+    best_cut <- as.numeric(mt$estimate)
+    if (n_eval == 0L || !is.finite(best_cut)) {
+      stop(sprintf(
+        "Zero valid candidate cutpoints evaluated by maxstat::maxstat.test for marker '%s'; refusing silent median fallback",
+        mk
+      ))
+    }
+    lau92_status_by_marker[[mk]] <- lau92_status
+
+    # STRICT x > best_cut grouping rule: 100% identical to native maxstat::maxstat.test!
+    grp <- factor(ifelse(x > best_cut, "High", "Low"), levels = c("Low", "High"))
+    n_hi <- as.integer(sum(grp == "High"))
+    n_lo <- as.integer(sum(grp == "Low"))
+    if (n_hi < 1L || n_lo < 1L) {
+      stop(sprintf(
+        "Estimated maxstat cutpoint %.17g produced an empty group (n_high=%d, n_low=%d) for marker '%s'",
+        best_cut, n_hi, n_lo, mk
+      ))
+    }
+
     sub_use <- data.frame(time = time_v, event = event_v, group = grp, marker = x)
     sf <- survival::survfit(survival::Surv(time, event) ~ group, data = sub_use)
     sd_test <- survival::survdiff(survival::Surv(time, event) ~ group, data = sub_use)
@@ -125,24 +177,28 @@ run_cox_km_maxstat_exploratory <- function(
     hr_low <- cx_sum$conf.int[1, "lower .95"]
     hr_high <- cx_sum$conf.int[1, "upper .95"]
     cox_p <- cx_sum$coefficients[1, "Pr(>|z|)"]
-    bonf_p <- signif(min(1.0, lr_p * as.numeric(n_eval)), 6)
+    bonf_p <- min(1.0, lr_p * as.numeric(n_eval))
 
-    frozen_cuts[[mk]] <- as.numeric(best_cut)
+    # Preserve full IEEE-754 double precision for frozen_cutpoint (NO round(..., 6) truncation!)
+    frozen_cuts[[mk]] <- best_cut
     stat_rows[[mk]] <- data.frame(
       marker = mk,
       cutpoint_mode = "exploratory_maxstat",
-      frozen_cutpoint = round(best_cut, 6),
-      n_candidate_cutpoints = as.integer(n_eval),
+      high_rule = ">",
+      frozen_cutpoint = best_cut,
+      n_candidate_cutpoints = n_eval,
       n_rows_input = as.integer(n_rows_input),
       n_rows_dropped = n_dropped,
       n_samples = nrow(sub_use),
       n_events = as.integer(sum(sub_use$event == 1L)),
-      n_high = as.integer(sum(sub_use$group == "High")),
-      n_low = as.integer(sum(sub_use$group == "Low")),
+      n_high = n_hi,
+      n_low = n_lo,
+      maxstat_statistic = as.numeric(mt$statistic),
       logrank_chisq = round(as.numeric(sd_test$chisq), 4),
       nominal_logrank_p = signif(lr_p, 6),
-      bonferroni_adjusted_p = bonf_p,
+      bonferroni_adjusted_p = signif(bonf_p, 6),
       maxstat_lau92_p = if (is.finite(ms_p)) signif(ms_p, 6) else NA_real_,
+      lau92_status = lau92_status,
       cox_hr = round(as.numeric(hr), 4),
       cox_ci95_low = round(as.numeric(hr_low), 4),
       cox_ci95_high = round(as.numeric(hr_high), 4),
@@ -184,10 +240,12 @@ run_cox_km_maxstat_exploratory <- function(
     event_col = event_col,
     time_scale = as.numeric(time_scale),
     minprop = as.numeric(minprop),
+    high_rule = ">",
     n_markers = length(marker_cols),
     n_rows_input = as.integer(n_rows_input),
     n_rows_dropped_by_marker = drop_counts,
-    frozen_cutpoints = as.list(round(frozen_cuts, 6)),
+    frozen_cutpoints = as.list(frozen_cuts),
+    lau92_status_by_marker = lau92_status_by_marker,
     inference_scope = "exploratory_post_selection_requires_external_validation",
     survival_version = as.character(utils::packageVersion("survival")),
     maxstat_version = as.character(utils::packageVersion("maxstat")),

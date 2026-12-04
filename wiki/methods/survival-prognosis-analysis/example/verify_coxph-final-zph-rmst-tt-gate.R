@@ -5,6 +5,19 @@ expect_error <- function(expr) {
   stopifnot(inherits(err, "error"))
   invisible(err)
 }
+fmt_num_df <- function(d, digits = 12L) {
+  if (!is.data.frame(d) || nrow(d) == 0L) return(d)
+  out <- d
+  for (cn in colnames(out)) {
+    if (is.double(out[[cn]])) {
+      v <- out[[cn]]
+      fin <- is.finite(v)
+      v[fin] <- signif(v[fin], digits = digits)
+      out[[cn]] <- v
+    }
+  }
+  out
+}
 
 args <- parse_args(commandArgs(trailingOnly = TRUE))
 dir.create(args$out, recursive = TRUE, showWarnings = FALSE)
@@ -46,23 +59,37 @@ stopifnot(!bad_row$constant_hr_eligible, is.na(bad_row$HR))
 stopifnot(all(c("rmst_5yr_diff_days", "tt_time_slope_loghr", "rmst_contrast_type", "tt_contrast_type") %in% colnames(res$rmst_tt_table)))
 stopifnot(any(res$zph_table$model_stage == "final_fitted"))
 
-# 2) Default unadjusted model (covariates=NULL) works cleanly
+# 2) Dynamic internal-name collision regression (160-row fixture with covariate literally named '.__rwiki_theta_z__')
+df160 <- df[seq_len(160L), c("OS.time", "OS", "age_years", "target_ok"), drop = FALSE]
+res_orig <- run_coxph_final_zph_rmst_tt_gate(df160, target_cols = "target_ok", covariates = "age_years", ph_alpha = 0.05)
+df160_coll <- df160
+colnames(df160_coll)[colnames(df160_coll) == "age_years"] <- ".__rwiki_theta_z__"
+res_coll <- run_coxph_final_zph_rmst_tt_gate(df160_coll, target_cols = "target_ok", covariates = ".__rwiki_theta_z__", ph_alpha = 0.05)
+stopifnot(
+  identical(res_orig$cox_table$df_model[1], 2L),
+  identical(res_coll$cox_table$df_model[1], 2L),
+  abs(res_coll$cox_table$HR[1] - res_orig$cox_table$HR[1]) < 1e-12,
+  abs(res_coll$cox_table$p_value[1] - res_orig$cox_table$p_value[1]) < 1e-12
+)
+
+# 3) Default unadjusted model (covariates=NULL) works cleanly
 res_unadj <- run_coxph_final_zph_rmst_tt_gate(df, target_cols = c("target_ok", "target_ph_bad"))
 stopifnot(nrow(res_unadj$cox_table) == 2L, length(res_unadj$params_used$covariates) == 0L)
 
-# 3) Negative guards: missing declared covariate, non-binary event (2), invalid ph_alpha
+# 4) Negative guards: missing declared covariate, non-binary event (2), invalid ph_alpha
 expect_error(run_coxph_final_zph_rmst_tt_gate(df, target_cols = "target_ok", covariates = "ABSENT_COV"))
 df_bad_ev <- df; df_bad_ev$OS[1] <- 2L
 expect_error(run_coxph_final_zph_rmst_tt_gate(df_bad_ev, target_cols = "target_ok"))
 expect_error(run_coxph_final_zph_rmst_tt_gate(df, target_cols = "target_ok", ph_alpha = 1.2))
 
-utils::write.csv(res$cox_table, file.path(args$out, "cox_ph_gate_table.csv"), row.names = FALSE)
-utils::write.csv(res$zph_table, file.path(args$out, "zph_table.csv"), row.names = FALSE)
-utils::write.csv(res$rmst_tt_table, file.path(args$out, "rmst_tt_table.csv"), row.names = FALSE)
+# Fixed 12-significant-digit numeric serialization ensures byte-exact cross-locale determinism
+utils::write.csv(fmt_num_df(res$cox_table, 12L), file.path(args$out, "cox_ph_gate_table.csv"), row.names = FALSE)
+utils::write.csv(fmt_num_df(res$zph_table, 12L), file.path(args$out, "zph_table.csv"), row.names = FALSE)
+utils::write.csv(fmt_num_df(res$rmst_tt_table, 12L), file.path(args$out, "rmst_tt_table.csv"), row.names = FALSE)
 if (requireNamespace("jsonlite", quietly = TRUE)) {
   jsonlite::write_json(pu, file.path(args$out, "params_used.json"), auto_unbox = TRUE, pretty = TRUE)
 }
 writeLines(sprintf(
-  '{"scope":"Synthetic 240-patient survival fixture; verified adjusted & default covariates=NULL Cox PH gate, suppressed constant HR on PH violation with separate RMST/tt columns, zero-var target audit, {0,1} event & missing-col guards, and complete params_used.","checks":["n_complete=%d, targets_fitted=%d, skipped_zero_var=1","ph_violated_hr_suppressed_and_rmst_tt_emitted=true","unadjusted_covariates_null_verified=true","missing_cov_and_nonbinary_event_rejected=true","params_used_with_versions_complete=true"]}',
+  '{"scope":"Synthetic 240-patient survival fixture + 160-row covariate-name collision regression; verified dynamic collision-proof internal columns, cross-locale 12-digit serialization, suppressed constant HR on PH violation with separate RMST/tt columns, default covariates=NULL, and complete params_used.","checks":["n_complete=%d, targets_fitted=%d, skipped_zero_var=1","collision_covariate_df2_and_hr_exact_match=true","ph_violated_hr_suppressed_and_rmst_tt_emitted=true","unadjusted_covariates_null_verified=true","params_used_with_versions_complete=true"]}',
   pu$n_rows_complete, pu$n_targets_fitted
 ), file.path(args$out, "checks.json"), useBytes = TRUE)

@@ -4,8 +4,11 @@ Requires numpy/pandas only. Undefined R2/r remain NaN (never coerced to 0 or 1).
 Three-layer governance compliant:
 - Parameterized `summarize(frame, expected_ids=None)` & `main(input_path, output_dir, expected_ids_path)`
   with zero hardcoded paths required at call time.
-- Rejects mismatched model fold membership, duplicate sample_id per fold, inconsistent y_true,
-  non-finite predictions, and incomplete coverage when expected_ids is supplied.
+- Exact constant-y_true guard (np.all(true == true[0]) / np.ptp(true) == 0) prevents floating-point
+  rounding residuals on constant decimals such as [0.1, 0.1, 0.1] from producing bogus R2.
+- Enforces expected_ids coverage across ALL split designs (including time_series & repeated_holdout),
+  and rejects mismatched model fold membership, duplicate sample_id per fold, inconsistent y_true,
+  and non-finite predictions.
 - Attaches & writes sanitized `params_used` receipt (numpy/pandas versions, split_design, n_models,
   n_folds, expected_ids_checked, estimator; zero local absolute paths).
 """
@@ -31,9 +34,16 @@ def metric_row(frame: pd.DataFrame) -> dict:
     true = frame["y_true"].to_numpy(float)
     pred = frame["y_pred"].to_numpy(float)
     residual = pred - true
-    sst = np.square(true - true.mean()).sum()
-    r2 = 1.0 - np.square(residual).sum() / sst if len(true) >= 2 and sst > 0 else np.nan
-    corr = np.corrcoef(true, pred)[0, 1] if len(true) >= 2 and np.ptp(true) > 0 and np.ptp(pred) > 0 else np.nan
+    # Exact constant-value check prevents floating-point residual sst > 0 on e.g. [0.1, 0.1, 0.1]
+    is_const_true = (len(true) < 2) or bool(np.all(true == true[0])) or (float(np.ptp(true)) == 0.0)
+    is_const_pred = (len(pred) < 2) or bool(np.all(pred == pred[0])) or (float(np.ptp(pred)) == 0.0)
+    if is_const_true:
+        r2 = np.nan
+        corr = np.nan
+    else:
+        sst = float(np.square(true - true.mean()).sum())
+        r2 = 1.0 - float(np.square(residual).sum()) / sst if sst > 0.0 else np.nan
+        corr = float(np.corrcoef(true, pred)[0, 1]) if not is_const_pred else np.nan
     return dict(
         n_test=int(len(true)),
         RMSE=float(np.sqrt(np.square(residual).mean())),
@@ -85,10 +95,11 @@ def summarize(frame: pd.DataFrame, expected_ids=None) -> pd.DataFrame:
     expected_set = None
     if expected_ids is not None:
         expected_list = [str(x).strip() for x in expected_ids]
-        if any(not x for x in expected_list) or len(set(expected_list)) != len(expected_list):
-            raise ValueError("expected_ids contains blank or duplicate sample_id values")
+        if not expected_list or any(not x for x in expected_list) or len(set(expected_list)) != len(expected_list):
+            raise ValueError("expected_ids must be a non-empty sequence of unique non-blank sample_id values")
         expected_set = set(expected_list)
 
+    expected_ids_checked = False
     for model in models:
         sub = frame.loc[frame["model"] == model]
         membership = set(map(tuple, sub[["repeat", "fold", "sample_id"]].to_numpy()))
@@ -96,10 +107,19 @@ def summarize(frame: pd.DataFrame, expected_ids=None) -> pd.DataFrame:
             reference = membership
         elif membership != reference:
             raise ValueError("Models do not share the same held-out folds/samples")
-        if expected_set is not None and design in {"kfold", "repeated_kfold", "group_kfold"}:
-            for _, rep in sub.groupby("repeat"):
-                if set(rep["sample_id"]) != expected_set:
-                    raise ValueError("Incomplete or unexpected sample coverage")
+        if expected_set is not None:
+            expected_ids_checked = True
+            if design in {"kfold", "repeated_kfold", "group_kfold"}:
+                for _, rep in sub.groupby("repeat"):
+                    if set(rep["sample_id"]) != expected_set:
+                        raise ValueError("Incomplete or unexpected sample coverage")
+            else:
+                # For time_series and repeated_holdout, verify the evaluated held-out sample IDs
+                # exactly match the declared expected_ids set (catching both missing and wrong IDs).
+                if set(sub["sample_id"]) != expected_set:
+                    raise ValueError(
+                        f"Incomplete or unexpected sample coverage for split_design='{design}'"
+                    )
 
     rows = []
     for (model, repeat, fold), sub in frame.groupby(["model", "repeat", "fold"], sort=True):
@@ -114,7 +134,7 @@ def summarize(frame: pd.DataFrame, expected_ids=None) -> pd.DataFrame:
         "n_repeats": int(out["repeat"].nunique()),
         "n_folds_per_model": int(len(out) // max(1, len(models))),
         "n_unique_samples": int(frame["sample_id"].nunique()),
-        "expected_ids_checked": expected_set is not None,
+        "expected_ids_checked": bool(expected_ids_checked),
         "n_undefined_r2_folds": int(out["R2"].isna().sum()),
         "n_undefined_r_folds": int(out["r"].isna().sum()),
         "numpy_version": np.__version__,

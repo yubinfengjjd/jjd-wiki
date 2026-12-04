@@ -182,12 +182,13 @@ steps:
 - step_id: step_08b_km_cox
   title: TCGA-THCA OS/PFS maxstat 探索与中位数盲法双截断 KM 曲线、Cox 回归与 PH 检验
   script_path: code/08_bulk_ssgsea_survival_oncoplot.R
-  method_disposition: reuse_impl
-  method_id: survival-prognosis-analysis
-  implementation_id: cox-km-maxstat-exploratory
-  disposition_note: 复用现网已验证实现 survival-prognosis-analysis/cox-km-maxstat-exploratory（原
-    cox-km-optimal-cutpoint 已按三层边界法则拆分为 cox-km-fixed-cutpoint 与 cox-km-maxstat-exploratory）开展
-    OS/PFS 预后探索分层，并配合 cox-km-fixed-cutpoint 完成中位数盲法敏感性核查。
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 原始复刻脚本内联调用 survminer::surv_cutpoint(minprop=0.1) 与中位数盲法双截断及
+    survival::survdiff/coxph，未直接 source 库内独立封装模块；现网等价可复用实现为
+    survival-prognosis-analysis/cox-km-maxstat-exploratory（探索截断）与
+    survival-prognosis-analysis/cox-km-fixed-cutpoint（固定中位数/外置截断）。
 - step_id: step_08c_fixed60m_or
   title: 固定 60 月时点右删失剔除单因素 Logistic / Firth 惩罚回归 OR 估算
   script_path: code/08_bulk_ssgsea_survival_oncoplot.R

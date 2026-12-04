@@ -3,13 +3,14 @@
   "implementation": "cox-km-maxstat-exploratory",
   "method_id": "survival-prognosis-analysis",
   "state": "passed",
-  "verified_at": "2026-12-04T16:43:31+00:00",
-  "scope": "Real TCGA-SKCM 120-patient cohort (5 markers); verified Bucket B variant discovery-only maxstat optimal-cutpoint search with frozen_cutpoint, Lau92 + Bonferroni adjusted P, zero-valid-cutpoint refusal (no silent median fallback), strict {0,1} event guard, and complete params_used.",
+  "verified_at": "2026-12-04T18:33:20+00:00",
+  "scope": "Real TCGA-SKCM 120-patient cohort (5 markers) + 21-row tied-marker native maxstat parity + 12-row 4e-7 full-precision CSV/JSON round-trip into external_fixed; verified strict x > cut consistency, Lau92/Bonferroni parity, zero-valid-cutpoint refusal, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_cox-km-maxstat-exploratory.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "8ec5cee718be7fdf6180bb5eb0b0194fd15e61062cdd3a90a6dd14cbf56632d0",
+  "driver_sha256": "56c246012d0da53f02e10cd64d7318d9d7e2b9dff59648130ee3d8dcdd766e7c",
   "checks": [
     "cohort_n=120, markers=5",
-    "frozen_cutpoints_and_lau92_bonferroni_p_finite=true",
+    "tied_21row_native_maxstat_exact_parity=true (cut=6, High=7, Low=14)",
+    "tiny_4e-7_csv_json_roundtrip_external_fixed_exact=true (Low=3, High=9)",
     "zero_valid_cutpoint_and_nonbinary_event_rejected=true",
     "params_used_with_versions_complete=true"
   ],
@@ -20,12 +21,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/cox_km_maxstat_exploratory.R": "7ce7477e50c211d1f469364193f0605de093be52aeb0279d24ea1e1bcbdd180f"
+    "code/cox_km_maxstat_exploratory.R": "02f0fa23c2aa2daa78fa4ac420d4d9f6cbbc1430736c723a20a9629d2d14e940"
   },
   "output_sha256": {
-    "checks.json": "6cdff75d0a72205f03442ce21cb0fc2abd65b0a125fdf20c0064b1bf9a859f1f",
+    "checks.json": "0fe0a7774ff08788b99cf0e7a1dd59dd342a2977a4da2cc88df22f831831fd53",
     "km_curves_maxstat.csv": "54f724b1351f7bdf8dbe667bf1e65cc6fbfed2cfe964be56380247a282126bfc",
-    "maxstat_exploratory_stats.csv": "3bdcdbf4e08cc2471d1ec8cfbbf5da96958d4f003c87dbd21a6752ffa03ff901",
-    "params_used.json": "f434ef1fb1dc3300143ef4ef33252b159d52a3ed84174b260bfea3e596c22268"
+    "maxstat_exploratory_stats.csv": "c24a9a5ddefcabb120cea96d34dcd4d0256cfb2a0045afad49979b41bf1fb7c2",
+    "params_used.json": "27beed3db7775912cdc24b6463cc4bf727631691b00277abf0f5d96065dd0035"
   }
 }

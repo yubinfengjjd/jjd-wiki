@@ -3,12 +3,13 @@
   "implementation": "meta-prognosis-forest",
   "method_id": "survival-prognosis-analysis",
   "state": "passed",
-  "verified_at": "2026-12-04T16:57:07+00:00",
-  "scope": "Real MOESM11 9-cohort PDAC LMIC Cox HR table (Li 2026); verified native meta::metagen REML random-effects pooling, HR/CI validity guards, and complete params_used.",
+  "verified_at": "2026-12-04T18:34:10+00:00",
+  "scope": "Real MOESM11 9-cohort PDAC LMIC Cox HR table (Li 2026) + 2-study input_ci_level vs output conf_level separation regression; verified native meta::metagen REML pooling invariance, HR/CI validity guards, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_meta-prognosis-forest.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "85245240a2afe265d8ee05bad82263964b609ec32d3c0c80e3ce747f3e6f7fae",
+  "driver_sha256": "8cd9386b4e75cc516b4fcab0493bcffe60aba080265a3b829eefb6e47e5feee0",
   "checks": [
     "cohorts=9, pooled_HR=1.344, I2=0.000",
+    "conf_level_0.95_to_0.90_preserves_hr_weights_tau2_and_narrows_ci=true",
     "invalid_hr_ci_and_single_cohort_rejected=true",
     "params_used_with_versions_complete=true"
   ],
@@ -19,12 +20,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/meta_prognosis_forest.R": "3215e7927914e06c57f04f229744caf65b7a00ba2d8c0aad81dee7650d84b414"
+    "code/meta_prognosis_forest.R": "8b5f58f390452d4e328da77b4f7d5e45a2c7ebca6cab3934ad76b8ef7a752644"
   },
   "output_sha256": {
-    "checks.json": "cecc5ed87f146d77df352d4e0131507e6473c0ab0a6e0ca7f377cc852cdcd9d2",
+    "checks.json": "201cf4aad0249fcb2d7c6d86f6db97bd96e4838510a5dfedb3e5f45c09564148",
     "meta_cohort_weights.csv": "e35131df89d04ad976bc124d642814741c64523c310f5350c6b7d1c93d9fce96",
     "meta_pooled_summary.csv": "adbc0bf9a91ed299f3007d7b27f89e5a12eeaf65dd668ad50ffa136838fa6cf5",
-    "params_used.json": "869dd0f17214892407990e3a1e5b7c4bec8fecb7a25595add5cfc900ab8786e0"
+    "params_used.json": "915d5797680be0d04fe9181fac965f4678bf6a386b199d8a6beb53705091ef71"
   }
 }

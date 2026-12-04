@@ -66,14 +66,35 @@ def main() -> None:
         assert (out_dir / "params_used.json").exists()
         assert cli_res["params_used"]["input_basename"] == "regression-predictions.csv"
 
-    # 3) Constant y_true MUST yield NaN R2 and NaN r (NEVER fabricated 0 or 1!)
+    # 3) Constant y_true (both integer 5.0 and non-dyadic decimal [0.1, 0.1, 0.1]) MUST yield NaN R2 and NaN r!
     const_df = pred_df.copy()
     const_df["y_true"] = 5.0
     m_const = summarize(const_df, expected_ids=sample_ids)
-    assert m_const["R2"].isna().all(), "Constant y_true must return NaN R2"
-    assert m_const["r"].isna().all(), "Constant y_true must return NaN r"
+    assert m_const["R2"].isna().all(), "Constant integer y_true must return NaN R2"
+    assert m_const["r"].isna().all(), "Constant integer y_true must return NaN r"
 
-    # 4) Negative guards: mismatched model fold membership, duplicate sample_id, inconsistent y_true, incomplete coverage
+    dec_const_df = pd.DataFrame([
+        {"sample_id": "D1", "model": "M1", "repeat": 1, "fold": 1, "y_true": 0.1, "y_pred": 0.2, "split_design": "kfold"},
+        {"sample_id": "D2", "model": "M1", "repeat": 1, "fold": 1, "y_true": 0.1, "y_pred": 0.3, "split_design": "kfold"},
+        {"sample_id": "D3", "model": "M1", "repeat": 1, "fold": 1, "y_true": 0.1, "y_pred": 0.4, "split_design": "kfold"},
+    ])
+    m_dec = summarize(dec_const_df, expected_ids=["D1", "D2", "D3"])
+    assert m_dec["R2"].isna().all(), f"Constant decimal [0.1, 0.1, 0.1] must return NaN R2; got {m_dec['R2'].tolist()}"
+    assert m_dec["r"].isna().all(), "Constant decimal [0.1, 0.1, 0.1] must return NaN r"
+
+    # 4) time_series split_design MUST genuinely enforce expected_ids and reject mismatched IDs
+    ts_df = pred_df.copy()
+    ts_df["split_design"] = "time_series"
+    m_ts = summarize(ts_df, expected_ids=sample_ids)
+    assert m_ts.attrs["params_used"]["expected_ids_checked"] is True
+    ts_wrong_raised = False
+    try:
+        summarize(ts_df, expected_ids=["WRONG_1", "WRONG_2"])
+    except ValueError:
+        ts_wrong_raised = True
+    assert ts_wrong_raised, "time_series with wrong expected_ids MUST raise ValueError"
+
+    # 5) Negative guards: mismatched model fold membership, duplicate sample_id, inconsistent y_true, incomplete coverage
     bad_mismatch = pred_df.copy()
     bad_mismatch.loc[(bad_mismatch["model"] == "Tree") & (bad_mismatch["sample_id"] == "S01"), "fold"] = 2
     bad_dup = pd.concat([pred_df, pred_df.iloc[[0]]], ignore_index=True)
@@ -92,11 +113,12 @@ def main() -> None:
             pass
 
     (out_dir / "checks.json").write_text(json.dumps({
-        "scope": "Synthetic 2-model x 3-fold kfold regression fixture (12 samples); verified exact hand-calculated RMSE/MAE/R2/r, parameterized main(), constant y_true -> NaN R2/r, mismatched-fold/duplicate/inconsistent-y/coverage guards, and sanitized params_used.",
+        "scope": "Synthetic 2-model x 3-fold kfold fixture + constant decimal [0.1, 0.1, 0.1] NaN R2 guard + time_series expected_ids enforcement; verified exact hand-calculated RMSE/MAE/R2/r, parameterized main(), negative guards, and sanitized params_used.",
         "checks": [
             f"rows={len(metrics)}, models={pu['n_models']}, folds_per_model={pu['n_folds_per_model']}",
             "exact_rmse_mae_r_match=true",
-            "constant_y_true_returns_nan_r2_and_r=true",
+            "constant_decimal_0_1_returns_nan_r2_and_r=true",
+            "time_series_expected_ids_enforced_and_wrong_ids_rejected=true",
             "mismatched_fold_dup_inconsistent_y_coverage_rejected=true",
             "params_used_with_versions_and_zero_abs_paths=true",
         ],

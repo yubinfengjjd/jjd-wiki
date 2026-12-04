@@ -3,26 +3,59 @@
 # Cleanly separated from pure Bayesian deconvolution (bayesprism-bulk-deconv) per Layer 1 governance:
 # excludes overlapping target genes before deconvolution, supports configurable expr_scale
 # ('log2_cpm1' | 'log2_count1'), strictly guards against empty high/low groups from median ties,
-# enforces sample/cell key alignment, and emits complete params_used receipt.
+# enforces sample/cell key alignment, auto-locates sibling bayesprism_bulk_deconv.R at source()
+# time for standalone single-file sourcing, and emits complete params_used receipt.
 
-.load_bayesprism_deconv_helper <- function() {
-  if (exists("run_bayesprism_deconv", mode = "function")) return(invisible(NULL))
-  script_dir <- NULL
+.capture_anticircular_script_dir <- function() {
   for (i in rev(seq_len(sys.nframe()))) {
     cand <- tryCatch(sys.frame(i)$ofile, error = function(e) NULL)
     if (!is.null(cand) && nzchar(cand)) {
-      script_dir <- dirname(normalizePath(cand, mustWork = TRUE))
-      break
+      return(dirname(normalizePath(cand, mustWork = TRUE)))
     }
   }
-  if (!is.null(script_dir)) {
-    helper <- file.path(script_dir, "bayesprism_bulk_deconv.R")
+  cmd_args <- commandArgs(trailingOnly = FALSE)
+  file_arg <- grep("^--file=", cmd_args, value = TRUE)
+  if (length(file_arg) >= 1L) {
+    fpath <- sub("^--file=", "", file_arg[1L])
+    if (nzchar(fpath) && file.exists(fpath)) {
+      return(dirname(normalizePath(fpath, mustWork = TRUE)))
+    }
+  }
+  NULL
+}
+
+.bayesprism_anticircular_script_dir <- .capture_anticircular_script_dir()
+
+.load_bayesprism_deconv_helper <- function() {
+  if (exists("run_bayesprism_deconv", mode = "function")) return(invisible(NULL))
+  cand_dirs <- character(0)
+  if (exists(".bayesprism_anticircular_script_dir") &&
+      is.character(.bayesprism_anticircular_script_dir) &&
+      length(.bayesprism_anticircular_script_dir) == 1L &&
+      nzchar(.bayesprism_anticircular_script_dir)) {
+    cand_dirs <- c(cand_dirs, .bayesprism_anticircular_script_dir)
+  }
+  dyn_dir <- .capture_anticircular_script_dir()
+  if (!is.null(dyn_dir) && nzchar(dyn_dir)) {
+    cand_dirs <- unique(c(cand_dirs, dyn_dir))
+  }
+  for (sd in cand_dirs) {
+    helper <- file.path(sd, "bayesprism_bulk_deconv.R")
     if (file.exists(helper)) {
       source(helper, local = FALSE)
-      return(invisible(NULL))
+      if (exists("run_bayesprism_deconv", mode = "function")) {
+        return(invisible(NULL))
+      }
     }
   }
   stop("Helper function run_bayesprism_deconv not found; source code/bayesprism_bulk_deconv.R alongside this script")
+}
+
+# Eagerly load sibling helper on source() when available so standalone single-file sourcing works immediately
+if (!exists("run_bayesprism_deconv", mode = "function") && !is.null(.bayesprism_anticircular_script_dir)) {
+  .sibling_bp <- file.path(.bayesprism_anticircular_script_dir, "bayesprism_bulk_deconv.R")
+  if (file.exists(.sibling_bp)) source(.sibling_bp, local = FALSE)
+  rm(.sibling_bp)
 }
 
 run_bayesprism_anticircular_group_test <- function(

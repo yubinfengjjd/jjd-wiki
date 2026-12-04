@@ -3,14 +3,33 @@
 Pure SHAP attribution wrapper supporting tree, linear, and model_agnostic explainers.
 Caller owns background, sample selection, and positive-class meaning.
 Input DataFrames must have identical ordered unique finite numeric feature columns.
-Three-layer governance compliant: deterministic tie-breaking, strict input guards,
-backward-compatible `diagnostics`, and standardized `params_used` receipt.
+Three-layer governance compliant:
+- Strict class/output_index bounds enforcement across multi-output (3D) and binary
+  single-output (2D log-odds/margin) classifiers: rejects out-of-bounds indices (e.g., 99),
+  negates binary log-odds attributions faithfully when class 0 is requested, and records
+  requested_output_index / effective_output_index / shap_output_mode / output_scale honestly
+  in both diagnostics and params_used.
+- Deterministic tie-breaking, strict input guards, backward-compatible diagnostics, and
+  standardized params_used receipt.
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 import shap
+
+
+def _infer_n_classes(model) -> int | None:
+    classes = getattr(model, "classes_", None)
+    if classes is not None:
+        try:
+            return int(len(classes))
+        except TypeError:
+            return None
+    n_cls = getattr(model, "n_classes_", None)
+    if isinstance(n_cls, (int, np.integer)):
+        return int(n_cls)
+    return None
 
 
 def explain_model(
@@ -42,6 +61,13 @@ def explain_model(
     if isinstance(output_index, bool) or not isinstance(output_index, (int, np.integer)) or int(output_index) < 0:
         raise ValueError("output_index must be a non-negative integer")
 
+    req_idx = int(output_index)
+    n_classes = _infer_n_classes(model) if task == "classification" else None
+    if task == "classification" and n_classes is not None and req_idx >= n_classes:
+        raise ValueError(
+            f"output_index={req_idx} is out of bounds for classifier with {n_classes} classes (valid: 0..{n_classes - 1})"
+        )
+
     try:
         raw = samples.to_numpy(dtype=float, copy=True)
         bg_raw = background.to_numpy(dtype=float, copy=True)
@@ -56,19 +82,65 @@ def explain_model(
     elif explainer_kind == "linear":
         explainer = shap.LinearExplainer(model, background.copy(), **options)
     elif explainer_kind == "model_agnostic":
-        predict = (
-            (lambda x: model.predict_proba(x)[:, int(output_index)])
-            if task == "classification"
-            else model.predict
-        )
+        if task == "classification":
+            probe_proba = np.asarray(model.predict_proba(background.iloc[:1].copy()))
+            if probe_proba.ndim != 2 or req_idx >= probe_proba.shape[1]:
+                raise ValueError(
+                    f"output_index={req_idx} is out of bounds for predict_proba with shape {probe_proba.shape}"
+                )
+            predict = lambda x: model.predict_proba(x)[:, req_idx]
+        else:
+            predict = model.predict
         explainer = shap.Explainer(predict, background.copy(), **options)
     else:
         raise ValueError("Unknown explainer_kind")
 
     explanation = explainer(samples.copy(), **dict(call_parameters or {}))
     values = np.asarray(explanation.values, dtype=float)
+
     if values.ndim == 3:
-        values = values[:, :, int(output_index)]
+        n_outputs = int(values.shape[2])
+        if req_idx >= n_outputs:
+            raise ValueError(
+                f"output_index={req_idx} is out of bounds for 3D SHAP output with {n_outputs} outputs"
+            )
+        values = values[:, :, req_idx]
+        effective_output_index = req_idx
+        shap_output_mode = "multi_output_indexed"
+        output_scale = str(options.get("model_output", "raw_or_probability_per_explainer"))
+    elif values.ndim == 2:
+        if task == "classification":
+            if explainer_kind == "model_agnostic":
+                effective_output_index = req_idx
+                shap_output_mode = "predict_proba_indexed"
+                output_scale = "probability"
+            else:
+                # Single-output 2D binary classification SHAP (e.g. LogisticRegression LinearExplainer
+                # or binary margin TreeExplainer) explains positive class (class 1) on log-odds/margin scale.
+                if n_classes is not None and n_classes != 2:
+                    raise ValueError(
+                        f"Expected 3D SHAP output for {n_classes}-class classifier, got 2D array {values.shape}"
+                    )
+                if req_idx not in (0, 1):
+                    raise ValueError(
+                        f"output_index={req_idx} is out of bounds for binary single-output classifier (valid: 0 or 1)"
+                    )
+                output_scale = "log_odds_or_margin"
+                if req_idx == 1:
+                    effective_output_index = 1
+                    shap_output_mode = "binary_single_output_positive_class"
+                else:
+                    # Antisymmetry of binary log-odds: logit(P(y=0)) = -logit(P(y=1))
+                    values = -values
+                    effective_output_index = 0
+                    shap_output_mode = "binary_single_output_negated_for_class_0"
+        else:
+            effective_output_index = 0
+            shap_output_mode = "single_output_regression"
+            output_scale = "model_output"
+    else:
+        raise ValueError(f"Unexpected SHAP array rank {values.ndim} with shape {values.shape}")
+
     if values.shape != raw.shape:
         raise ValueError(f"Expected sample by feature SHAP array, got {values.shape}")
 
@@ -91,7 +163,11 @@ def explain_model(
     diagnostics = dict(
         explainer_kind=explainer_kind,
         task=task,
-        output_index=int(output_index),
+        output_index=effective_output_index,
+        requested_output_index=req_idx,
+        effective_output_index=effective_output_index,
+        shap_output_mode=shap_output_mode,
+        output_scale=output_scale,
         n_background=int(len(background)),
         n_samples=int(len(samples)),
         n_features=int(len(samples.columns)),
@@ -104,7 +180,11 @@ def explain_model(
     params_used = dict(
         explainer_kind=explainer_kind,
         task=task,
-        output_index=int(output_index),
+        output_index=effective_output_index,
+        requested_output_index=req_idx,
+        effective_output_index=effective_output_index,
+        shap_output_mode=shap_output_mode,
+        output_scale=output_scale,
         top_n=int(top_n),
         min_mean_abs_shap=float(min_mean_abs_shap),
         n_background=int(len(background)),

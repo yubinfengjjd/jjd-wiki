@@ -15,7 +15,7 @@ source(file.path(args$code, "spatial_patient_coloc_niche.R"))
 RNGkind("Mersenne-Twister", "Inversion", "Rejection")
 set.seed(42L)
 
-# Layer-2 confirmed-patient colocalization + Top-25% tie + 4-gene z-score
+# 1) Layer-2 confirmed-patient colocalization + Top-25% tie + 4-gene z-score
 w2 <- do.call(rbind, lapply(1:8, function(k) {
   a <- stats::runif(20)
   b <- a * 0.8 + stats::runif(20, 0, 0.2)
@@ -35,15 +35,55 @@ l2 <- run_spatial_patient_coloc_niche(
   zscore_gene_cols = c("G1", "G2", "G3", "G4"),
   top_quantile = 0.75, min_confirmed_patients = 3L
 )
-stopifnot(all(l2$patient_clustered_stats$n_confirmed_patients == 6L))
-stopifnot(nrow(l2$joint_top25_summary) == 8L, nrow(l2$zscore_ranking) == 8L)
-stopifnot(is.list(l2$params_used), l2$params_used$n_confirmed_patients == 6L, l2$params_used$n_unconfirmed_slices == 2L)
+stopifnot(
+  all(l2$patient_clustered_stats$n_confirmed_patients == 6L),
+  all(l2$patient_clustered_stats$n_valid_patients == 6L),
+  all(l2$patient_clustered_stats$inference_role == "formal_confirmed_patient_clustered"),
+  nrow(l2$joint_top25_summary) == 8L,
+  nrow(l2$zscore_ranking) == 8L,
+  is.list(l2$params_used),
+  l2$params_used$n_confirmed_patients == 6L,
+  l2$params_used$n_unconfirmed_slices == 2L
+)
 
-# Negative guards: missing zscore_gene_cols, insufficient confirmed patients, missing anchor_col, invalid top_quantile
+# 2) Per-channel all-NA patient regression: 3 confirmed patients (P1, P2, P3), but P3 has all-NA in CT_C
+# CT_B has 3 valid patients -> formal inference; CT_C has only 2 valid patients (<3) -> insufficient_valid_patients & p=NA!
+w_part_na <- w2[w2$slice_id %in% c("SL1", "SL2", "SL3"), , drop = FALSE]
+w_part_na$CT_C[w_part_na$patient_id == "PT3"] <- NA_real_
+l_part <- run_spatial_patient_coloc_niche(w_part_na, anchor_col = "CT_A", partner_col = "CT_B", min_confirmed_patients = 3L)
+row_b <- l_part$patient_clustered_stats[l_part$patient_clustered_stats$celltype == "CT_B", ]
+row_c <- l_part$patient_clustered_stats[l_part$patient_clustered_stats$celltype == "CT_C", ]
+stopifnot(
+  identical(row_b$n_valid_patients, 3L),
+  identical(row_b$inference_role, "formal_confirmed_patient_clustered"),
+  is.finite(row_b$p_value),
+  identical(row_c$n_valid_patients, 2L),
+  identical(row_c$inference_role, "insufficient_valid_patients"),
+  is.na(row_c$patient_median_spearman_rho),
+  is.na(row_c$p_value),
+  is.na(row_c$p_adj_BH),
+  identical(l_part$params_used$n_channels_insufficient_valid, 1L)
+)
+
+# 3) Negative guards:
 expect_err <- function(expr, label) {
   ok <- tryCatch({ force(expr); FALSE }, error = function(e) TRUE)
   if (!ok) stop(sprintf("Expected error for: %s", label))
 }
+# P1 / P2 / NA confirmed rows MUST refuse counting NA as a 3rd confirmed patient!
+w_na_pat <- w2[w2$slice_id %in% c("SL1", "SL2", "SL3"), , drop = FALSE]
+w_na_pat$patient_id[w_na_pat$slice_id == "SL3"] <- NA_character_
+expect_err(
+  run_spatial_patient_coloc_niche(w_na_pat, anchor_col = "CT_A", partner_col = "CT_B", min_confirmed_patients = 3L),
+  "NA patient_id on confirmed slice"
+)
+# Blank patient_id on confirmed slice also rejected
+w_blank_pat <- w2[w2$slice_id %in% c("SL1", "SL2", "SL3"), , drop = FALSE]
+w_blank_pat$patient_id[w_blank_pat$slice_id == "SL3"] <- "   "
+expect_err(
+  run_spatial_patient_coloc_niche(w_blank_pat, anchor_col = "CT_A", partner_col = "CT_B", min_confirmed_patients = 3L),
+  "blank patient_id on confirmed slice"
+)
 expect_err(
   run_spatial_patient_coloc_niche(w2, anchor_col = "CT_A", partner_col = "CT_B", zscore_gene_cols = c("G1", "MISSING_GENE")),
   "missing zscore_gene_cols"
@@ -68,7 +108,7 @@ utils::write.csv(l2$zscore_ranking, file.path(args$out, "zscore_ranking.csv"), r
 jsonlite::write_json(l2$params_used, file.path(args$out, "params_used.json"), auto_unbox = TRUE, pretty = TRUE)
 
 writeLines(
-  '{"scope":"Synthetic 8-slice (6 confirmed patients + 2 unmapped) spatial colocalization fixture; verified confirmed-patient clustered Spearman inference, Top-25% tie-rule niche summary, 4-gene z-score ranking, negative guards, and params_used.","checks":["confirmed_patients=6, unconfirmed_slices=2","slices_summarized=8","negative_guards_passed=4","params_used_recorded=true"]}',
+  '{"scope":"Synthetic 8-slice (6 confirmed patients + 2 unmapped) spatial colocalization fixture + NA/blank patient_id & partial-NA channel valid-patient regression; verified confirmed-patient clustered Spearman inference, Top-25% tie-rule niche summary, 4-gene z-score ranking, negative guards, and params_used.","checks":["confirmed_patients=6, unconfirmed_slices=2","na_and_blank_confirmed_patient_id_rejected=true","partial_na_channel_marks_insufficient_valid_patients=true","negative_guards_passed=6","params_used_recorded=true"]}',
   file.path(args$out, "checks.json"),
   useBytes = TRUE
 )

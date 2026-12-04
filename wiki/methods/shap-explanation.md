@@ -155,7 +155,7 @@ data_domains:
 
 ## 原始实现与家族范围
 
-来源是公众号的 XGBoost＋SHAP 示例；原生片段只保留在画廊条目 `2026-08-17-shap-feature-mechanism/figures/fig01-shap-a-f` 的 `original_code/`，manifest 记录字节哈希。Wiki 的 `code/shap_explain.py` 是历史复用脚本，保留原字节和旧行为；`code/explain_model.py` 是本次新增的纯函数封装，不训练、不划分、不调参。
+来源是公众号的 XGBoost＋SHAP 示例；原生片段只保留在画廊条目 `2026-08-17-shap-feature-mechanism/figures/fig01-shap-a-f` 的 `original_code/`，manifest 记录字节哈希。历史混合脚本 `code/shap_explain.py` 已在档位二治理中退库清理；`code/explain_model.py`（`shap-explain-model`）是本页唯一已验证的纯函数封装，不训练、不划分、不调参。
 
 可推广的核心是“明确模型输出→选择适用解释器/背景→计算归因→整理结果”，而非承诺所有模型都支持同一入口：
 - 树分支：TreeExplainer 支持列出的模型家族，输出模式与特征依赖假设有条件。
@@ -168,8 +168,8 @@ data_domains:
 
 | 策略 / 实现 | 原始来源 | 输入与目标 | 本库状态 |
 |---|---|---|---|
-| 原帖 XGBoost + SHAP 示例 | 画廊 `2026-08-17-shap-feature-mechanism/figures/fig01-shap-a-f` `original_code/`；旧复用脚本 `code/shap_explain.py` | 训练/预测/归因的组合脚本 | 原字节保留；历史脚本未提升为已验证实现 |
-| 纯函数 `explain_model` | 本次从旧脚本归因分支提炼；`code/explain_model.py` | 已拟合模型 + background + samples；values/summary/samples | verified：解析线性模型数值、顺序、输入不变 |
+| 原帖 XGBoost + SHAP 示例 | 画廊 `2026-08-17-shap-feature-mechanism/figures/fig01-shap-a-f` `original_code/` | 训练/预测/归因的组合脚本 | 画廊原字节留存溯源；Wiki 历史孤立脚本已退库 |
+| 纯函数 `explain_model` | 从旧归因分支提炼并固化为 `shap-explain-model`；`code/explain_model.py` | 已拟合模型 + background + samples；values/summary/samples/diagnostics/params_used | verified：解析线性模型、二分类类索引语义/越界拦截与树解释器均通过回归验证 |
 | 树/线性/通用解释器 | 同上 | 不同模型/输出 | 代码分支存在；真实模型/课题未运行 |
 ## 适用
 
