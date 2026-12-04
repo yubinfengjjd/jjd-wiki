@@ -1588,3 +1588,5 @@
 ## [2026-12-04 08:54 UTC] verify black-canvas-kde-umap-density
 
 ## [2026-12-04 08:54 UTC] verify unrooted-transcriptomic-tree-hull
+
+## [2026-12-04 08:54 UTC] verify multi-cluster-strip-volcano

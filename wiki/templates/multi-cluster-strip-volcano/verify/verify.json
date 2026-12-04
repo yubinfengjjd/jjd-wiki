@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-04T08:54:24.198266+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/multi-cluster-strip-volcano/spec.json": "9fbd315e3d99ab6c2385a18ed974672e2c2403c78241d99fcf85da29fce48c30",
+    "templates/multi-cluster-strip-volcano/code/render.R": "e6c45a28f04c930dcab021e8cf1b1539bd79af08c9b547b7521877cfe7f8f159",
+    "interfaces/deg-result-table#columns": "9ed7fc1854459b0950332ca020b29620b944260d17e391b27e20941c6c64eb21",
+    "templates/multi-cluster-strip-volcano/example/deg-result-table.csv": "fa01f6ba06b8d9672ecd1b3caf636acc93dd50bc92312f419ea98dfffad273cc"
+  },
+  "outputs": {
+    "png": "d85a8acd47bd2a21656fb9462156dce416512c5161fe21a5b6448075298ca6bd",
+    "pdf": "278bfc887a6693bf67ae2f7569eb7759a790361cac1936fbdf05519c8c0cc93e",
+    "svg": "af43a1581a1bb4a6d693905130061a8b9c7f8b95a4eb28936e85efe4df14f839"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
