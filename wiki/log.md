@@ -1692,3 +1692,5 @@
 ## [2026-12-04 12:09 UTC] acceptance check methods/cell-cell-communication
 
 ## [2026-12-04 12:09 UTC] acceptance check methods/spatial-transcriptomics-microenvironment
+
+## [2026-12-04 12:09 UTC] acceptance check methods/regression-resampling-evaluation
