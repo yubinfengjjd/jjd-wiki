@@ -37,7 +37,27 @@ stopifnot(
   identical(pu$n_sig_rows, nrow(res$filtered_lr)),
   identical(pu$n_pathways, nrow(res$pathway_ranking)),
   identical(pu$estimator, "posthoc_lr_table_aggregation"),
+  identical(pu$sort_order, "c_radix_locale_invariant"),
   nzchar(pu$stats_version)
+)
+
+# Round 2 MAJOR regression: mixed-case/underscore cell type names MUST sort in C-radix ASCII order regardless of locale!
+mix_df <- data.frame(
+  source = c("a_cell", "A_cell", "C1_Fib", "C10_Fib"),
+  target = c("b_cell", "B_cell", "T_cd8", "T_CD4"),
+  ligand = c("L1", "L2", "L3", "L4"),
+  receptor = c("R1", "R2", "R3", "R4"),
+  pathway_name = c("pw_b", "PW_A", "pw_a", "PW_B"),
+  prob = c(0.1, 0.1, 0.1, 0.1),
+  pval = c(0.01, 0.01, 0.01, 0.01),
+  stringsAsFactors = FALSE
+)
+res_mix <- run_cellchat_lr_inference(mix_df)
+# Strict C-ASCII byte order puts uppercase ('A'..'Z') before lowercase ('a'..'z') and 'C10_Fib' before 'C1_Fib'
+stopifnot(
+  identical(res_mix$sender_receiver_matrix$source, c("A_cell", "C10_Fib", "C1_Fib", "a_cell")),
+  identical(colnames(res_mix$sender_receiver_matrix)[-1L], c("B_cell", "T_CD4", "T_cd8", "b_cell")),
+  identical(res_mix$pathway_ranking$pathway_name, c("PW_A", "PW_B", "pw_a", "pw_b"))
 )
 
 # Negative guards: non-numeric prob string, Inf prob, pval > 1, NA with drop_na=FALSE, missing col

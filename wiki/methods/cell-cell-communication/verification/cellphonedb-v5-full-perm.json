@@ -3,10 +3,10 @@
   "implementation": "cellphonedb-v5-full-perm",
   "method_id": "cell-cell-communication",
   "state": "passed",
-  "verified_at": "2026-12-04T15:31:17+00:00",
+  "verified_at": "2026-12-04T16:26:04+00:00",
   "scope": "Synthetic 20-cell x 12-gene Ensembl fixture with official CellPhoneDB v5 database (explicit iterations=100 override; prod default=1000); verified raw tables, interaction count matrix, missing-file/parameter guards, and sanitized params_used.",
   "command": "<PYTHON> -X utf8 example/verify_cellphonedb-v5-full-perm.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "e6bcbc43c60bc1694a9747ad3e5d4ce0f5518fe1acd9f37992bd318d03733d71",
+  "driver_sha256": "ac8de8fd18ed10dfb6ae13addfa622fefbdbcd76d0edcc21eb6a39e2a4b56260",
   "checks": [
     "pairs=4, raw_rows=2, sig_pairs=2",
     "three_raw_tables_and_count_matrix_written=true",
@@ -20,11 +20,14 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/cellphonedb_v5_full_perm.py": "5d1c84e0eb579e03d41344c3957e74840e187da13ca8e63535ae51baf3b6e04d"
+    "code/cellphonedb_v5_full_perm.py": "b695ffbd010d52451334c597b2aa388f57f85261b0120de817b8c95b3570c975"
   },
   "output_sha256": {
     "checks.json": "9bc1a7f0faf4907442dd4b247ef53da0793c4694a04b13cbc96ef20402bf4685",
     "interaction_counts.tsv": "dda5efc67adc061654e74d5b5b98a387db9aeca07395a9717a794bfbd280e673",
-    "params_used.json": "53ac6cc8b13815ea65b3a4d23e5751befe7045949f55ca7330502d8fb28d70da"
+    "means.txt": "1057dc4d6c7a6c51dfbfcf6687e96d8a345ea8bf5ff76fadfa8142bec9cdacee",
+    "params_used.json": "53ac6cc8b13815ea65b3a4d23e5751befe7045949f55ca7330502d8fb28d70da",
+    "pvalues.txt": "9bd70dc5b97cd408e97d5c25ca40c64961c6e9df7a5a06efdb68a62df5827367",
+    "significant_means.txt": "7162e7c2c1716644982718ca2f4e7b1cdebabbf972e881590daa3d3658318139"
   }
 }

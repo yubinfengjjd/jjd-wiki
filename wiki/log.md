@@ -1710,3 +1710,5 @@
 ## [2026-12-04 15:48 UTC] acceptance check methods/reference-mapping
 
 ## [2026-12-04 15:48 UTC] acceptance check methods/trajectory-inference
+
+## [2026-12-04 16:26 UTC] acceptance check methods/reference-mapping

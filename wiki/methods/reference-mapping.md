@@ -161,7 +161,7 @@ query/reference Seurat 对象、`ref_group_col` 标签列、`dims`；reference �
 
 ## 代码
 
-本目录是所选分支的最小调用闭包：复制 `code/`（以及 `runtime.json` 列出的资源）即可在课题环境运行，不再需要完整 `SCP-local`。`bundle` 参数仅为兼容旧调用而接受，函数不会读取；必要/可选依赖、复制清单和独立性证据见 `runtime.json` 与 `verification/*-portability.json`。
+本目录是所选分支的最小调用闭包：复制 `code/`（以及 `runtime.json` 列出的资源）即可在课题环境运行，不再需要完整 `SCP-local`。`bundle` 参数仅为兼容旧调用而接受，函数不会读取；必要/可选依赖、复制清单和当前实测验证收据见 `runtime.json` 与 `verification/seurat-label-transfer.json`。
 
 - 标签转移分支：`methods/reference-mapping/code/transfer.R:run_reference_label_transfer(query, reference, ref_group_col, ...)`，从 SCP `RunSeuratMap` 提取 `FindTransferAnchors` + `TransferData`，返回每 query 细胞预测标签、最大置信度、margin、anchor 数与 `params_used` 收据。该分支不包含 UMAP 投影。
 - UMAP 投影分支（未实现）：SCP `RunSeuratMap` 的参考 UMAP 投影分支在 Seurat 5.6 下报 `Argument 'dim.' must be an integer vector of length two`，本目录已清理未注册遗留脚本，不声称支持 UMAP 投影。

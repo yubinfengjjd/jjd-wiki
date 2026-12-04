@@ -88,10 +88,21 @@ def run_cellphonedb_v5_full_perm(
         output_path=str(output_dir),
         output_suffix="v5",
     )
-    pvals = res["pvalues"]
-    means = res["means"]
-    sig_means = res["significant_means"]
-    # Persist standard three raw tables
+    def _canonicalize_cpdb_table(df: pd.DataFrame) -> pd.DataFrame:
+        out = df.copy()
+        meta_cols = [c for c in out.columns if "|" not in str(c)]
+        pair_cols_sorted = sorted((c for c in out.columns if "|" in str(c)), key=str)
+        out = out[meta_cols + pair_cols_sorted]
+        if len(out) > 0:
+            sort_keys = [c for c in ("id_cp_interaction", "interacting_pair") if c in out.columns]
+            if sort_keys:
+                out = out.sort_values(sort_keys, kind="mergesort").reset_index(drop=True)
+        return out
+
+    pvals = _canonicalize_cpdb_table(res["pvalues"])
+    means = _canonicalize_cpdb_table(res["means"])
+    sig_means = _canonicalize_cpdb_table(res["significant_means"])
+    # Persist canonicalized standard three raw tables
     pvals.to_csv(os.path.join(output_dir, "pvalues.txt"), sep="\t", index=False)
     means.to_csv(os.path.join(output_dir, "means.txt"), sep="\t", index=False)
     sig_means.to_csv(os.path.join(output_dir, "significant_means.txt"), sep="\t", index=False)

@@ -1,8 +1,14 @@
 # CellChat-style ligand-receptor communication aggregation, pathway ranking, and sender-receiver matrix.
 # Adapted from Cai et al., npj Precision Oncology 2026 (05_crosstalk_metabolism.R).
 # Three-layer governance compliant: pre-coercion finite numeric validation on prob/pval,
-# explicit NA/non-finite handling with honest drop counts, canonical deterministic sorting,
+# explicit NA/non-finite handling with honest drop counts, locale-invariant C-radix byte-order sorting,
 # and complete params_used receipt.
+
+.sort_c <- function(x) {
+  x <- as.character(x)
+  if (length(x) <= 1L) return(x)
+  x[order(x, method = "radix")]
+}
 
 run_cellchat_lr_inference <- function(
   lr_df,
@@ -85,9 +91,9 @@ run_cellchat_lr_inference <- function(
   }
   rownames(sig) <- NULL
 
-  # 1. Pathway-level communication probability aggregation & ranking
+  # 1. Pathway-level communication probability aggregation & locale-invariant C-radix ranking
   pw_split <- split(sig, sig$pathway_name)
-  pathway_ranking <- do.call(rbind, lapply(sort(names(pw_split)), function(pw) {
+  pathway_ranking <- do.call(rbind, lapply(.sort_c(names(pw_split)), function(pw) {
     sub <- pw_split[[pw]]
     data.frame(
       pathway_name = pw,
@@ -101,17 +107,22 @@ run_cellchat_lr_inference <- function(
       stringsAsFactors = FALSE
     )
   }))
-  pathway_ranking <- pathway_ranking[order(-pathway_ranking$total_prob, -pathway_ranking$n_edges, pathway_ranking$pathway_name), , drop = FALSE]
+  pathway_ranking <- pathway_ranking[
+    order(-pathway_ranking$total_prob, -pathway_ranking$n_edges, pathway_ranking$pathway_name, method = "radix"),
+    ,
+    drop = FALSE
+  ]
   pathway_ranking$rank <- seq_len(nrow(pathway_ranking))
   rownames(pathway_ranking) <- NULL
 
-  # 2. Directed sender -> receiver interaction count and total probability matrix
+  # 2. Directed sender -> receiver interaction count and total probability matrix (locale-invariant C-radix order)
   pair_key <- paste(sig$source, sig$target, sep = "||")
   pair_split <- split(sig, pair_key)
-  sender_receiver <- do.call(rbind, lapply(sort(names(pair_split)), function(pk) {
+  sender_receiver <- do.call(rbind, lapply(.sort_c(names(pair_split)), function(pk) {
     sub <- pair_split[[pk]]
     pw_tab <- table(sub$pathway_name)
-    pw_ord <- names(pw_tab)[order(-as.integer(pw_tab), names(pw_tab))]
+    pw_names <- names(pw_tab)
+    pw_ord <- pw_names[order(-as.integer(pw_tab), pw_names, method = "radix")]
     data.frame(
       source = as.character(sub$source[1]),
       target = as.character(sub$target[1]),
@@ -122,19 +133,34 @@ run_cellchat_lr_inference <- function(
       stringsAsFactors = FALSE
     )
   }))
-  sender_receiver <- sender_receiver[order(-sender_receiver$n_interactions, -sender_receiver$total_prob, sender_receiver$source, sender_receiver$target), , drop = FALSE]
+  sender_receiver <- sender_receiver[
+    order(-sender_receiver$n_interactions, -sender_receiver$total_prob, sender_receiver$source, sender_receiver$target, method = "radix"),
+    ,
+    drop = FALSE
+  ]
   rownames(sender_receiver) <- NULL
 
-  count_tab <- stats::xtabs(n_interactions ~ source + target, data = sender_receiver)
+  # Explicit C-radix factor levels eliminate locale-dependent xtabs row/column ordering!
+  src_levels <- .sort_c(unique(sender_receiver$source))
+  tgt_levels <- .sort_c(unique(sender_receiver$target))
+  sr_fac <- data.frame(
+    source = factor(sender_receiver$source, levels = src_levels),
+    target = factor(sender_receiver$target, levels = tgt_levels),
+    n_interactions = sender_receiver$n_interactions,
+    stringsAsFactors = FALSE
+  )
+  count_tab <- stats::xtabs(n_interactions ~ source + target, data = sr_fac)
+  count_tab <- count_tab[src_levels, tgt_levels, drop = FALSE]
   count_matrix <- data.frame(
     source = rownames(count_tab),
     as.data.frame.matrix(count_tab),
     check.names = FALSE,
     stringsAsFactors = FALSE
   )
+  rownames(count_matrix) <- NULL
 
-  # 3. Outgoing / incoming signaling hub strength per cell type
-  all_cells <- sort(unique(c(as.character(sig$source), as.character(sig$target))))
+  # 3. Outgoing / incoming signaling hub strength per cell type (locale-invariant C-radix tie-break)
+  all_cells <- .sort_c(unique(c(as.character(sig$source), as.character(sig$target))))
   out_n <- stats::setNames(integer(length(all_cells)), all_cells)
   in_n <- stats::setNames(integer(length(all_cells)), all_cells)
   out_p <- stats::setNames(numeric(length(all_cells)), all_cells)
@@ -155,13 +181,18 @@ run_cellchat_lr_inference <- function(
     incoming_prob = round(as.numeric(in_p), 6),
     stringsAsFactors = FALSE
   )
-  hub_strength <- hub_strength[order(-(hub_strength$outgoing_prob + hub_strength$incoming_prob), hub_strength$cell_type), , drop = FALSE]
+  hub_strength <- hub_strength[
+    order(-(hub_strength$outgoing_prob + hub_strength$incoming_prob), hub_strength$cell_type, method = "radix"),
+    ,
+    drop = FALSE
+  ]
   rownames(hub_strength) <- NULL
 
   params_used <- list(
     pval_cutoff = as.numeric(pval_cutoff),
     min_prob = as.numeric(min_prob),
     drop_na = isTRUE(drop_na),
+    sort_order = "c_radix_locale_invariant",
     n_input_rows = as.integer(n_input_rows),
     n_na_dropped = as.integer(n_na_dropped),
     n_sig_rows = as.integer(nrow(sig)),

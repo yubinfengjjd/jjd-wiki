@@ -3,16 +3,16 @@
   "implementation": "infercnvpy-totalcnv",
   "method_id": "genomic-epigenomic-landscape",
   "state": "passed",
-  "verified_at": "2026-12-04T15:38:02+00:00",
-  "scope": "Real GSE197177 PDAC scRNA slice (110 genes x 90 cells; explicit window_size=25/step=3 override, prod defaults=100/10); verified CRITICAL fake-coordinate refusal when gene_pos_df omitted, real gene_pos_df chromosomal CNV + Plasma diploid ref TotalCNV, shuffled-meta parity, negative guards, and complete params_used.",
+  "verified_at": "2026-12-04T16:16:27+00:00",
+  "scope": "Real GSE197177 PDAC scRNA slice (110 genes x 90 cells) with REAL GENCODE v36 GRCh38 gene coordinates (explicit window_size=10/step=2 override, prod defaults=100/10); verified UCSC/mixed/Ensembl bare chromosome equivalence, invalid/zero-window chromosome refusal, missing gene_pos_df refusal, synthetic_smoke_opt_in receipt, and complete params_used.",
   "command": "<PYTHON> -X utf8 example/verify_infercnvpy-totalcnv.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "09c3e8acf8746fe0c12b12a3525da831e12c36cd45fbf8d5198d70a6352a6eb0",
+  "driver_sha256": "707880a9afcf5cd5e5a7297328f4e408f859ef0cbaf2912f3da2d053061f094f",
   "checks": [
-    "cells=90, n_ref_cells=15, n_cnv_windows=6",
-    "median_totalcnv=1.0",
-    "missing_gene_pos_df_refused_by_default=true",
-    "explicit_synthetic_opt_in_warning_recorded=true",
-    "shuffled_meta_parity_and_negative_guards_verified=true",
+    "cells=90, n_ref_cells=15, genome_build=GRCh38, n_chromosomes_used=22, n_genes_used=108, n_cnv_windows=25",
+    "median_totalcnv=2.5",
+    "ucsc_mixed_bare_chromosome_exact_parity=true",
+    "invalid_or_empty_window_chrom_and_missing_pos_refused=true",
+    "explicit_synthetic_smoke_opt_in_warning_recorded=true",
     "params_used_with_versions_complete=true"
   ],
   "environment": {
@@ -22,11 +22,11 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/infercnvpy_totalcnv.py": "5bdf2ce0dbc5d179d9ce9662deb3f5121718d7a9b5dbe5cf87f21860330e0224"
+    "code/infercnvpy_totalcnv.py": "b870dc8606c52d6bc35028056499bc743833beed0421b6bf971f4ca853d885e6"
   },
   "output_sha256": {
-    "checks.json": "38fcef888faf032eb827df1bc130e196a7c0933339ef32604078535b23bf6634",
-    "infercnvpy_totalcnv.csv": "e9ada8f738e9beb527782e96306fbb1da2345a369edeb5621ef45ee99bfe8ab7",
-    "params_used.json": "351ddec69f6498adc0b8e7e385e88f38f3ecc6c39aa5cc34159e79a948ce91e3"
+    "checks.json": "f38a2e36ec9a554c27f1d618c129ad3b4901fd7f5042d2b8c51ec61948ddfbc7",
+    "infercnvpy_totalcnv.csv": "c3f89f38e9397cb48494496de67b7e95a64bcf0addc9838ccf641e2b4d6ab42d",
+    "params_used.json": "acc9c33366ac92aa84f692c5734c94555db74ecc228e2acaed6cba3bc6f489b4"
   }
 }

@@ -3,10 +3,10 @@
   "implementation": "cellchat-lr-inference",
   "method_id": "cell-cell-communication",
   "state": "passed",
-  "verified_at": "2026-12-04T15:30:56+00:00",
+  "verified_at": "2026-12-04T16:25:48+00:00",
   "scope": "Real Cai 2026 CellChat LR slice (600 significant edges); verified pre-coercion finite numeric guards, pathway ranking, sender-receiver conservation, negative-path rejections, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_cellchat-lr-inference.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "50e79950d2d62d00bf10cd372e2834cb2c6a7a14b4bc254d82f6555c9c70a136",
+  "driver_sha256": "ffaac55a47890ec0b641ac86eb9d9fc1b81888eb99668fc651e7dec28c8dc312",
   "checks": [
     "significant_lr_edges=600, pathways_ranked=20",
     "pathway_total_prob_monotone_nonincreasing=true",
@@ -21,13 +21,13 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/cellchat_lr_inference.R": "a1e56d3a1f0ae2e01838749f824adb837de1ea31f1278562e60bf98f80b9eb7c"
+    "code/cellchat_lr_inference.R": "b89ff853e92c7fd1cee56c045a14b91eb7bad87402768b633b502f534361ba1c"
   },
   "output_sha256": {
     "checks.json": "17db285cafb6af9b3c6163157d132b4c521ff7c57743d2d9f59715a72840f7db",
     "hub_strength.csv": "3c7df9049805458f39c7fab1693b1ed884428913a57ada46cab53ce3df0fffad",
-    "params_used.json": "7cd07e87f9e9c17a2149d2cdfdcf5f680fe09af280572d44b84aa39ace880465",
+    "params_used.json": "60d7185da135b9e0376e741faa70fbb7b391ea0e5c125feae3fa0d36ec450637",
     "pathway_ranking.csv": "b000943a8ba038117012025f517ae98fa09ff4422fdf8df91444bbb3fc102349",
-    "sender_receiver_matrix.csv": "258e9ebba97fcc048462a2e1df47fb15f815d56bf6fb1b5e027af11060449c27"
+    "sender_receiver_matrix.csv": "7f82abe3484c1aceb7c7650a11594cbbcc7412016a3fefa6c6a7be0ddc2884d4"
   }
 }

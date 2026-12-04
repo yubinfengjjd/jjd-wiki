@@ -2,16 +2,22 @@
 
 Boss-approved cross-language variant (`trajectory-inference / cytotrace2-potency-python`)
 complementing R `cytotrace2-potency`:
-- Retains full gene matrix without truncation (full-gene CytoTRACE2 neural ensemble).
+- Retains full submitted gene matrix without truncation and audits exact model-feature overlap
+  BEFORE inference (refuses zero-hit gene matrices with explicit ValueError; reports both
+  `n_genes_submitted` and `n_genes_matched_model`).
+- Isolates upstream `cytotrace2_py` working directory inside a temporary sandbox (`try/finally` cwd restore)
+  so Windows `mkdir -p` never leaves an orphan `-p` directory in caller's working directory.
 - Explicit species validation ('human' | 'mouse'), symmetric dual-entry cell_id alignment for optional
-  annotations, strict finite non-negative count guards, deterministic single-thread PyTorch CPU execution,
-  and sanitized params_used receipt (zero local absolute paths).
+  annotations, deterministic single-thread PyTorch CPU execution, and sanitized params_used receipt.
 """
 from __future__ import annotations
 
 import importlib.metadata
+import math
+import os
 import random
 import tempfile
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -81,6 +87,35 @@ def _align_annotation(
     return out_ann, key_source
 
 
+def _count_model_gene_matches(gene_names: list[str], species_norm: str, ct2_gu) -> tuple[int, int]:
+    """Compute exact overlap between submitted genes and cytotrace2_py's species-specific model features."""
+    mt_dict, mt_dict_alias, mt_mouse_alias_dict, features = ct2_gu.build_mapping_dict()
+    feat_set = set(str(f) for f in features)
+    g_idx = pd.Index(gene_names, dtype=object)
+    if species_norm == "human":
+        mapped = g_idx.map(mt_dict).astype(object)
+        miss_mask = mapped.isna()
+        if miss_mask.any():
+            mapped_vals = mapped.to_numpy().copy()
+            mapped_vals[miss_mask] = g_idx[miss_mask].map(mt_dict_alias)
+        else:
+            mapped_vals = mapped.to_numpy()
+        matched_feats = {str(v) for v in mapped_vals if not pd.isna(v) and str(v) in feat_set}
+    else:
+        mapped_vals = g_idx.to_numpy().copy()
+        present = set(str(g) for g in mapped_vals)
+        matched_feats = set()
+        for g in mapped_vals:
+            gs = str(g)
+            if gs in feat_set:
+                matched_feats.add(gs)
+            elif gs in mt_mouse_alias_dict:
+                aliased = str(mt_mouse_alias_dict[gs])
+                if aliased not in present and aliased in feat_set:
+                    matched_feats.add(aliased)
+    return len(matched_feats), len(feat_set)
+
+
 def run_cytotrace2_potency_python(
     counts_df: pd.DataFrame,
     *,
@@ -94,7 +129,7 @@ def run_cytotrace2_potency_python(
     annotation_col: str | None = None,
     cell_id_col: str | None = None,
 ) -> dict:
-    """Run native Python cytotrace2_py full-gene potency scoring with strict guards and deterministic seeding."""
+    """Run native Python cytotrace2_py full-gene potency scoring with pre-inference gene-match guard and cwd isolation."""
     if not isinstance(counts_df, pd.DataFrame) or counts_df.shape[0] < 10 or counts_df.shape[1] < 4:
         raise ValueError("counts_df must be a DataFrame with >= 10 genes and >= 4 cells")
     if not isinstance(species, str) or species.strip().lower() not in {"human", "mouse"}:
@@ -139,10 +174,19 @@ def run_cytotrace2_potency_python(
     if annotation_df is not None:
         ann_out, ann_align = _align_annotation(cell_ids_str, annotation_df, annotation_col, cell_id_col)
 
-    import warnings
     from scipy import stats as scipy_stats
     from cytotrace2_py import cytotrace2_py as ct2_mod
     from cytotrace2_py.common import gen_utils as ct2_gu
+
+    # Pre-inference species-specific model feature audit: hard-refuse 0-hit gene matrices!
+    n_genes_submitted = int(len(gene_ids_str))
+    n_genes_matched_model, n_model_features_total = _count_model_gene_matches(gene_ids_str, species_norm, ct2_gu)
+    if n_genes_matched_model == 0:
+        raise ValueError(
+            f"Zero submitted genes ({n_genes_submitted}) matched cytotrace2_py {species_norm} model features "
+            f"(model feature space={n_model_features_total}); verify gene symbol format and species before scoring"
+        )
+    model_gene_match_rate = round(float(n_genes_matched_model) / float(n_genes_submitted), 6)
 
     def _safe_preprocess(expression, sp, cores_to_use=1):
         """Compatibility shim for upstream cytotrace2_py gen_utils.preprocess under pandas 2.x (pd.isna instead of `is not np.nan`)."""
@@ -189,7 +233,6 @@ def run_cytotrace2_potency_python(
         seed=14, maxiter=1e4, rescale=True, rescale_deg=1, rescale_ratio=None,
     ):
         """Run exact upstream diffusion smoothing in-process when single-core/non-parallel (Windows-safe & deterministic)."""
-        import math
         if not disable_parallelization and int(smooth_cores_to_use) > 1:
             return orig_gu_smooth(
                 predicted_df, log2_data, top_col_inds, smooth_batch_size, smooth_cores_to_use,
@@ -216,7 +259,7 @@ def run_cytotrace2_potency_python(
     except Exception:
         pass
 
-    # Retain 100% of input genes (zero gene truncation) in canonical sorted gene order
+    # Retain 100% of submitted genes (zero gene truncation) in canonical sorted gene order
     gene_order = sorted(range(len(gene_ids_str)), key=lambda i: gene_ids_str[i])
     expr_export = pd.DataFrame(
         arr[gene_order, :],
@@ -232,9 +275,12 @@ def run_cytotrace2_potency_python(
     ct2_gu.preprocess = _safe_preprocess
     ct2_mod.smoothing_by_diffusion = _safe_smoothing_by_diffusion
     ct2_gu.smoothing_by_diffusion = _safe_smoothing_by_diffusion
+    orig_cwd = os.getcwd()
     try:
         with tempfile.TemporaryDirectory(prefix="ct2py_") as tmpd:
             td = Path(tmpd)
+            cwd_sandbox = td / "cwd_sandbox"
+            cwd_sandbox.mkdir(parents=True, exist_ok=True)
             expr_tsv = td / "counts_full_genes.txt"
             out_dir = td / "ct2_out"
             expr_export.to_csv(expr_tsv, sep="\t")
@@ -244,20 +290,27 @@ def run_cytotrace2_potency_python(
                 ann_out.to_csv(ann_tsv, sep="\t", index=False)
                 ann_arg = str(ann_tsv)
 
-            res_df = ct2_mod.cytotrace2(
-                input_path=str(expr_tsv),
-                annotation_path=ann_arg,
-                species=species_norm,
-                batch_size=int(batch_size),
-                smooth_batch_size=int(smooth_batch_size),
-                disable_parallelization=bool(disable_parallelization),
-                max_cores=int(max_cores),
-                seed=int(seed),
-                output_dir=str(out_dir),
-                disable_plotting=True,
-                disable_verbose=True,
-            )
+            # Isolate working directory so upstream Windows `mkdir -p` side-effects never touch caller's CWD!
+            os.chdir(cwd_sandbox)
+            try:
+                res_df = ct2_mod.cytotrace2(
+                    input_path=str(expr_tsv),
+                    annotation_path=ann_arg,
+                    species=species_norm,
+                    batch_size=int(batch_size),
+                    smooth_batch_size=int(smooth_batch_size),
+                    disable_parallelization=bool(disable_parallelization),
+                    max_cores=int(max_cores),
+                    seed=int(seed),
+                    output_dir=str(out_dir),
+                    disable_plotting=True,
+                    disable_verbose=True,
+                )
+            finally:
+                os.chdir(orig_cwd)
     finally:
+        if os.getcwd() != orig_cwd:
+            os.chdir(orig_cwd)
         ct2_mod.preprocess = orig_mod_prep
         ct2_gu.preprocess = orig_gu_prep
         ct2_mod.smoothing_by_diffusion = orig_mod_smooth
@@ -286,11 +339,15 @@ def run_cytotrace2_potency_python(
         "max_cores": int(max_cores),
         "seed": int(seed),
         "full_genes_retained": True,
-        "n_genes": int(len(gene_ids_str)),
+        "n_genes": n_genes_submitted,
+        "n_genes_submitted": n_genes_submitted,
+        "n_genes_matched_model": int(n_genes_matched_model),
+        "model_gene_match_rate": model_gene_match_rate,
         "n_cells": int(len(cell_ids_str)),
         "n_na_scores": n_na_scores,
         "annotation_used": ann_out is not None,
         "annotation_alignment": ann_align,
+        "cwd_sandbox_isolated": True,
         "pandas_nan_preprocess_shim_applied": True,
         "inprocess_diffusion_smoothing_shim_applied": bool(disable_parallelization or int(max_cores) <= 1),
         "cytotrace2_py_version": _pkg_version("cytotrace2_py"),

@@ -3,15 +3,16 @@
   "implementation": "cytotrace2-potency-python",
   "method_id": "trajectory-inference",
   "state": "passed",
-  "verified_at": "2026-12-04T15:46:29+00:00",
-  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells); verified native Python cytotrace2_py full-gene potency scoring (zero gene truncation), deterministic CPU execution, negative guards, and complete params_used.",
+  "verified_at": "2026-12-04T16:22:49+00:00",
+  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells; 120/140 model genes matched) + valid mouse fixture + 0-hit fake-gene refusal + Windows CWD '-p' leak isolation check.",
   "command": "<PYTHON> -X utf8 example/verify_cytotrace2-potency-python.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "8863be4500963023465ea3bd2104974f99b92f09d7d8b86477537d06bb67d8b8",
+  "driver_sha256": "48c397e963f7da9d5672a524452bcb75b4729be06da8efebe7821084173c9e78",
   "checks": [
-    "cells=54, full_genes=140, n_na_scores=0",
-    "score_range=[0.0000, 0.1667]",
-    "full_genes_retained=true, scores_in_0_1=true",
-    "bad_species_neg_nan_ann_mismatch_rejected=true",
+    "human_cells=54, genes_submitted=140, genes_matched_model=120, n_na_scores=0",
+    "mouse_cells=12, mouse_genes_matched=18",
+    "human_score_range=[0.0000, 0.1667]",
+    "zero_match_fake_genes_refused_before_inference=true",
+    "cwd_restored_and_zero_dash_p_dir_leak=true",
     "params_used_with_versions_and_zero_abs_paths=true"
   ],
   "environment": {
@@ -21,11 +22,11 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/cytotrace2_potency_python.py": "ab6b578f214440582b8f38d48b8c713db0c0a399960a6ec17bfc4e5e5de24e03"
+    "code/cytotrace2_potency_python.py": "9521c7f314a1053ef08c6ac2c8a6074b57abc4cb5f3985faa6d16770a01972e6"
   },
   "output_sha256": {
-    "checks.json": "20dd28194b1e3a6d3d25457a427c363c39ec8303fe063aed062e8abdba2691e5",
+    "checks.json": "30278610e277403fb95036a14ac29b85b14905bd2a550a56ff3eebece954c4ef",
     "cytotrace2_python_scores.csv": "11e9ef16aa348ca02374633fb35307594f3ec983069cc8f8d8bbf9ef95151a65",
-    "params_used.json": "d5ba341ea28a51a09d20ef96384e4c66a2802b13749a7f24cc59b1568302727b"
+    "params_used.json": "119b5a8422ac37921064f9fa2215cdb06f33ec02feec1783b023debc8f7ae958"
   }
 }

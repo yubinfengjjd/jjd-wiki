@@ -55,6 +55,12 @@ with tempfile.TemporaryDirectory() as td:
     for fn in ("pvalues.txt", "means.txt", "significant_means.txt", "interaction_counts.tsv"):
         assert os.path.exists(os.path.join(od, fn)), f"Missing {fn}"
     assert list(res["interaction_counts"].columns) == ["source", "target", "count"]
+    for tbl_key in ("pvalues", "means", "significant_means"):
+        tbl = res[tbl_key]
+        assert len(tbl) >= 1, f"Empty {tbl_key} table"
+        assert "id_cp_interaction" in tbl.columns and "interacting_pair" in tbl.columns
+        pair_cols = [c for c in tbl.columns if "|" in str(c)]
+        assert len(pair_cols) == len(res["interaction_counts"])
     pu = res["params_used"]
     assert pu["iterations"] == 100
     assert pu["cellphonedb_version"] and pu["cellphonedb_version"] != "unknown"
@@ -74,6 +80,10 @@ with tempfile.TemporaryDirectory() as td:
         except bad_exc:
             pass
 
+    # Persist all 3 canonical raw tables + interaction_counts + params_used into out_dir so verify-method SHA-256 hashes all of them!
+    res["pvalues"].to_csv(out_dir / "pvalues.txt", sep="\t", index=False)
+    res["means"].to_csv(out_dir / "means.txt", sep="\t", index=False)
+    res["significant_means"].to_csv(out_dir / "significant_means.txt", sep="\t", index=False)
     res["interaction_counts"].to_csv(out_dir / "interaction_counts.tsv", sep="\t", index=False)
     (out_dir / "params_used.json").write_text(json.dumps(pu, indent=2) + "\n", encoding="utf-8")
 
