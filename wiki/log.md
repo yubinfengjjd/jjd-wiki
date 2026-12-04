@@ -1616,3 +1616,5 @@
 ## [2026-12-04 09:01 UTC] acceptance check unrooted-transcriptomic-tree-hull
 
 ## [2026-12-04 09:01 UTC] acceptance check multi-cluster-strip-volcano
+
+## [2026-12-04 09:01 UTC] acceptance check functional-grouped-physical-cell-heatmap
