@@ -52,7 +52,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/multivar-lm-adjusted-forest|多变量线性回归Beta与FDR森林图]]
 <!-- facts:end -->
 
 ## 含义

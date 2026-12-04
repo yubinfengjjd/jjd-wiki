@@ -47,7 +47,7 @@ columns:
 
 - 产出方法：[[methods/cell-proportion-composition|细胞亚群组成比例与流向分析]] · [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]
 - 读取方法：无
-- 使用的模板：[[templates/batch-umap-ratio-patient-prop-panel|批次 UMAP 与组织占比柱及患者级比例箱线组合图]] · [[templates/roe-centered-colorbar-heatmap|顶居中色条 Ro/e 与有符号 Z-score 富集矩阵热图]] · [[templates/stacked-cox-phhatch-roe-heatmap|三段纵向对齐 Cox 生存 PH 斜线与双层 Ro/e 热图]]
+- 使用的模板：[[templates/batch-umap-ratio-patient-prop-panel|批次 UMAP 与组织占比柱及患者级比例箱线组合图]] · [[templates/circlize-quarterarc-multitrack-roe|共尺多轨90度circlize富集环图]] · [[templates/roe-centered-colorbar-heatmap|顶居中色条 Ro/e 与有符号 Z-score 富集矩阵热图]] · [[templates/stacked-cox-phhatch-roe-heatmap|三段纵向对齐 Cox 生存 PH 斜线与双层 Ro/e 热图]]
 <!-- facts:end -->
 
 ## 含义

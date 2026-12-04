@@ -1,6 +1,37 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "spatial_spots": {
+      "interface": "spatial-spot-feature-table",
+      "description": "多切片空转 Spot 坐标、特征值与生态位分组长表（slice_id, spot_id, x, y, feature, value, group）",
+      "required": true
+    },
+    "box_values": {
+      "interface": "render-grouped-values",
+      "description": "按切片（celltype=slice_id）与比较组（group）分离传入的箱线分布原始观测表",
+      "required": true
+    },
+    "slice_stats": {
+      "interface": "slice-group-stats",
+      "description": "逐切片预计算统计注记表（零内联统计检验）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "coord_transform": "neg_yx",
+    "header_bg": "#CBE3C0",
+    "border_col": "#4F7D43",
+    "spatial_palette": ["#F4C2A1", "#94BBE0", "#B8DAB8", "#D97C42", "#C8A8D8"],
+    "box_palette": ["#F4C2A1", "#94BBE0", "#B8DAB8", "#D97C42"],
+    "ylab": "Co-expression",
+    "pt_size": 0.75,
+    "font_family": "sans",
+    "ncol": 2,
+    "width_in": 9.2,
+    "height_in": 3.9,
+    "dpi": 300
+  },
+  "parameters": {}
 }

@@ -24,7 +24,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：[[templates/beeswarm-median-iqr-brackets|蜂群散点+中位IQR与P括号]] · [[templates/borderless-violin-pointrange|无描边纯色小提琴与内嵌点须均值标准差图（顶标注中位数）]] · [[templates/classic-grouped-boxplot-outliers-bh|经典开放轴留离群点与预计算 BH 星号分组箱线图]] · [[templates/discrete-1dkde-quantile-band|离散分列1D-KDE分位带图]] · [[templates/grouped-spearman-lm-scatter|分组Spearman回归散点图]] · [[templates/split-half-violin-pointrange|左右真拼合半小提琴与偏置点须双条件对比图（纯画布）]]
+- 使用的模板：[[templates/beeswarm-median-iqr-brackets|蜂群散点+中位IQR与P括号]] · [[templates/borderless-violin-pointrange|无描边纯色小提琴与内嵌点须均值标准差图（顶标注中位数）]] · [[templates/classic-grouped-boxplot-outliers-bh|经典开放轴留离群点与预计算 BH 星号分组箱线图]] · [[templates/discrete-1dkde-quantile-band|离散分列1D-KDE分位带图]] · [[templates/grouped-spearman-lm-scatter|分组Spearman回归散点图]] · [[templates/split-half-violin-pointrange|左右真拼合半小提琴与偏置点须双条件对比图（纯画布）]] · [[templates/split-half-violin-raincloud-box|半小提琴嵌白箱线雨云对比图]] · [[templates/visium-compact-card-paired-box|Visium空间卡片配对窄竖箱线图]]
 <!-- facts:end -->
 
 ## 含义

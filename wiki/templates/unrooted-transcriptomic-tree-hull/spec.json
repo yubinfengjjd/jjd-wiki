@@ -1,6 +1,26 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "feature_matrix": {
+      "interface": "group-feature-matrix",
+      "description": "聚合亚群×特征表达矩阵长表（(group, feature) 唯一；可选 lineage 用于树叶着色与透明包络）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "dist_method": "euclidean",
+    "hclust_method": "ward.D2",
+    "n_clades": 3,
+    "clade_palette": ["#C5B4D8", "#95CE98", "#F3C79E", "#A4CBE4", "#F2B6B0"],
+    "lineage_palette": ["#6A8E5F", "#9FA0CE", "#E69A9A", "#D97C42", "#5D9E6C", "#8858A8"],
+    "branch_color": "#5F7896",
+    "hull_alpha": 0.28,
+    "font_family": "sans",
+    "width_in": 5.6,
+    "height_in": 4.2,
+    "dpi": 300
+  },
+  "parameters": {}
 }

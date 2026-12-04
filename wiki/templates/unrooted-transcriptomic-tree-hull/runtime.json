@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "unrooted-transcriptomic-tree-hull",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": ["code/render.R"],
+  "resources": [],
+  "required_packages": {
+    "R": ["ggplot2", "ape", "ggtree", "ggrepel", "readr", "jsonlite"]
+  },
+  "optional_packages": {
+    "R": {"svglite": "vector SVG device when installed; otherwise grDevices::svg"}
+  },
+  "source": {
+    "package": "pmc13169754-ironlaw7",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": ["2026-wang-arthritis-cnbp src/panels/fig03/fig03_B.R"],
+    "modifications": [
+      "standalone unrooted transcriptomic similarity tree bound cleanly to group-feature-matrix (zero percent semantics)",
+      "handles single-node clades/lineages and long labels cleanly via oval clade halos and ggrepel"
+    ]
+  }
+}

@@ -1,6 +1,27 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "feature_matrix": {
+      "interface": "group-feature-matrix",
+      "description": "聚合亚群×特征表达长表（(group, feature) 唯一；显式区分 precomputed 与 row_zscore 标准化模式）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "value_mode": "precomputed",
+    "z_clip": 1.5,
+    "cell_width_mm": 7.5,
+    "cell_height_mm": 7.5,
+    "heatmap_palette": ["#5B84B1", "#F7F7F7", "#D98A82"],
+    "group_palette": ["#9DC591", "#D5D98C", "#E5B486", "#7FA9D6", "#C8A6D6", "#8CC9BE", "#F2B6B0"],
+    "rect_border_col": "#FFFFFF",
+    "legend_title": "Scale expression",
+    "font_family": "sans",
+    "width_in": 9.0,
+    "height_in": 3.0,
+    "dpi": 300
+  },
+  "parameters": {}
 }

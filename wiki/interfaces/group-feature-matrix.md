@@ -47,7 +47,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/functional-grouped-physical-cell-heatmap|物理锁格功能分组基因表达热图]] · [[templates/unrooted-transcriptomic-tree-hull|无根转录组相似树与谱系包络图]]
 <!-- facts:end -->
 
 ## 含义

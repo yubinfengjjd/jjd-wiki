@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-04T08:53:40.100827+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/circlize-quarterarc-multitrack-roe/spec.json": "979d31d00b54d7c295789a5bf35448e7ac85a22de44796765e84b2198afe0665",
+    "templates/circlize-quarterarc-multitrack-roe/code/render.R": "31f2cbc0f16ca19985384db6992f225d0c175d1525adfea515fffb77393866a6",
+    "interfaces/cell-proportion-stats#columns": "6dd806fb3efd3b673523e48fe7e39be5b3d5024eb238532ada80f436d389c235",
+    "templates/circlize-quarterarc-multitrack-roe/example/cell-proportion-stats.csv": "42eb34cdeaa2219a9e888d43b15daed0b4be7f26e68e2840179587ed2b764df7"
+  },
+  "outputs": {
+    "png": "55ca75cbf656ecb27d27769c87685aefc2b11e03646b70b35e527ae0dbb31e29",
+    "pdf": "eddc22d9434b75b1e7e8ede46f76be4238e6776a0b6aa36623b1e37006b2890f",
+    "svg": "8ef6604599f316b935cd09fd1f53b2fe2a96b908d39fa1fc0a98f7ffe3e75793"
+  },
+  "environment": {
+    "executable": "D:\\R-4.5.0\\bin\\Rscript.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

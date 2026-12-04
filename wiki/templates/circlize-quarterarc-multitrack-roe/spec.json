@@ -1,6 +1,26 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "proportion_stats": {
+      "interface": "cell-proportion-stats",
+      "description": "跨分组细胞亚群比例与 Ro/e 偏好统计表（按 group × cell_type 聚合绘制共尺单轨/多轨环图）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "value_col": "roe_value",
+    "arc_span_deg": 90,
+    "shared_ylim_max": null,
+    "track_modes": ["line", "bar", "line"],
+    "group_palette": ["#F0B9B3", "#6F8EC0", "#B6CE82", "#5D9E6C", "#D97C42", "#8858A8", "#9EC1DE", "#C6A8D8"],
+    "track_line_palette": ["#C8A94E", "#5D9E6C", "#6B98C4", "#AD3B46", "#8858A8", "#D97C42"],
+    "scale_caption": "Common R(o/e) radial scale",
+    "font_family": "sans",
+    "width_in": 4.6,
+    "height_in": 3.8,
+    "dpi": 300
+  },
+  "parameters": {}
 }

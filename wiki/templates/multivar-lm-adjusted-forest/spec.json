@@ -1,6 +1,25 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "forest_table": {
+      "interface": "linear-regression-forest-table",
+      "description": "多变量协变量校正线性回归 Beta、95% CI、P 与 FDR 效应量森林表（null_value 默认 0.0）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "Multivariable adjusted linear regression",
+    "xlab": "Adjusted effect size (Beta, 95% CI)",
+    "null_value": 0.0,
+    "sig_color": "#B83227",
+    "ns_color": "#111111",
+    "fdr_cutoff": 0.05,
+    "point_size": 3.0,
+    "font_family": "sans",
+    "width_in": 7.0,
+    "height_in": 3.8,
+    "dpi": 300
+  },
+  "parameters": {}
 }

@@ -151,7 +151,7 @@ next_steps:
 - 分析用途：注释与参考映射、细胞通讯与微环境
 - 输入接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
 - 输出接口：[[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：暂无
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/circlize-quarterarc-multitrack-roe|共尺多轨90度circlize富集环图]]（draft）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/cell-proportion-composition/code/compartment_prop_stats.py](/files/wiki/methods/cell-proportion-composition/code/compartment_prop_stats.py) · [methods/cell-proportion-composition/code/paired_patient_clustered_prop_perm.R](/files/wiki/methods/cell-proportion-composition/code/paired_patient_clustered_prop_perm.R) · [methods/cell-proportion-composition/code/roe_tissue_enrichment.R](/files/wiki/methods/cell-proportion-composition/code/roe_tissue_enrichment.R)
 - 下一步分析导航（Step N → Step N+1）：

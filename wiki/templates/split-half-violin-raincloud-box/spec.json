@@ -1,6 +1,30 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "grouped_values": {
+      "interface": "render-grouped-values",
+      "description": "分组连续打分原始观测表（celltype, group, value；通过 coord_cartesian 保留 100% 未过滤观测）",
+      "required": true
+    },
+    "stat_notes": {
+      "interface": "slice-group-stats",
+      "description": "可选上游预计算统计注记表（按分面/全局键绑定展示文本，零内联统计检验）",
+      "required": false
+    }
+  },
+  "style": {
+    "title": "",
+    "mode": "multi_raincloud",
+    "sort_by_median": true,
+    "show_ref_median": true,
+    "ref_line_col": "#B83227",
+    "palette": ["#E69A9A", "#F4C2A1", "#F4CA64", "#B6CE82", "#94BBE0", "#C8A8D8", "#8CC9BE", "#D97C42"],
+    "ylab": "Signature score",
+    "font_family": "sans",
+    "width_in": 6.0,
+    "height_in": 4.0,
+    "dpi": 300
+  },
+  "parameters": {}
 }

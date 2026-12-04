@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "multi-cluster-strip-volcano",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": ["code/render.R"],
+  "resources": [],
+  "required_packages": {
+    "R": ["ggplot2", "ggrepel", "readr", "jsonlite", "scales"]
+  },
+  "optional_packages": {
+    "R": {"svglite": "vector SVG device when installed; otherwise grDevices::svg"}
+  },
+  "source": {
+    "package": "pmc13169754-ironlaw7",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": ["2026-wang-arthritis-cnbp src/panels/fig01/fig01_J.R"],
+    "modifications": [
+      "parameterized multi-cluster side-by-side strip volcano supporting both positive-only and bidirectional log2FC",
+      "handles single-cluster fallback when cell_type is omitted and long cluster/gene labels cleanly"
+    ]
+  }
+}

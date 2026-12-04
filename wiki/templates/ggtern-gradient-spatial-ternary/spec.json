@@ -1,6 +1,27 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "ternary_table": {
+      "interface": "spatial-ternary-table",
+      "description": "空间切片 Spot 级三元非负组成与分组表（(slice_id, spot_id) 联合键唯一且三轴和 > 0）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "axis_labels": ["Axis A", "Axis B", "Axis C"],
+    "vertex_colors": ["#E8A885", "#BCD9A6", "#BCD9A6"],
+    "center_color": "#FFFFFC",
+    "palette": ["#EDAC8B", "#A6D49F", "#9BC7E6", "#C8A8D8", "#F4CA64", "#D97C42"],
+    "bg_grid_n": 24,
+    "point_size": 1.3,
+    "point_alpha": 0.85,
+    "font_family": "sans",
+    "ncol": 2,
+    "width_in": 8.4,
+    "height_in": 4.2,
+    "dpi": 300
+  },
+  "parameters": {}
 }

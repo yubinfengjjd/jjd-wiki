@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "visium-compact-card-paired-box",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": ["code/render.R"],
+  "resources": [],
+  "required_packages": {
+    "R": ["ggplot2", "patchwork", "cowplot", "readr", "jsonlite", "scales", "grid"]
+  },
+  "optional_packages": {
+    "R": {"svglite": "vector SVG device when installed; otherwise grDevices::svg"}
+  },
+  "source": {
+    "package": "pmc13169754-ironlaw12",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": ["2026-wang-arthritis-cnbp src/panels/fig08/fig08_A.R", "src/figures/jtm_primitives.R"],
+    "modifications": [
+      "strictly separates spatial spots, grouped boxplot observations, and precomputed per-slice stats (0 inline stat calls)",
+      "explicit coord_transform parameter (none|swap_xy|flip_x|flip_y|rot90_cw|rot90_ccw|neg_yx); never silently auto-rotates"
+    ]
+  }
+}

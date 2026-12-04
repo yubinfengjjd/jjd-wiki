@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "split-half-violin-raincloud-box",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": ["code/render.R"],
+  "resources": [],
+  "required_packages": {
+    "R": ["ggplot2", "gghalves", "dplyr", "readr", "jsonlite", "scales"]
+  },
+  "optional_packages": {
+    "R": {"svglite": "vector SVG device when installed; otherwise grDevices::svg"}
+  },
+  "source": {
+    "package": "pmc13169754-ironlaw7",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": ["2026-wang-arthritis-cnbp src/panels/fig06/fig06_E.R", "src/panels/sfig08/sfig08_B.R"],
+    "modifications": [
+      "native gghalves::geom_half_violin + embedded white narrow boxplot + coord_cartesian unfiltered observations",
+      "supports multi_raincloud (K clusters) and two_group_portrait modes with optional precomputed slice-group-stats (0 inline stats)"
+    ]
+  }
+}

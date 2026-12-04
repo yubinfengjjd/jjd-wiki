@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "multivar-lm-adjusted-forest",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": ["code/render.R"],
+  "resources": [],
+  "required_packages": {
+    "R": ["ggplot2", "readr", "jsonlite", "scales"]
+  },
+  "optional_packages": {
+    "R": {"svglite": "vector SVG device when installed; otherwise grDevices::svg"}
+  },
+  "source": {
+    "package": "pmc13169754-ironlaw7",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": ["2026-wang-arthritis-cnbp src/panels/sfig09/sfig09_A.R"],
+    "modifications": [
+      "dedicated continuous linear-regression forest renderer enforcing additive beta, null_value=0.0, lower<=beta<=upper, and fdr contract",
+      "dynamic zero-overlap P/FDR placement above CI whiskers strictly clear of dashed null line"
+    ]
+  }
+}

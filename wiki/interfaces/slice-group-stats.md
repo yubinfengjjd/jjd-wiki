@@ -52,7 +52,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/split-half-violin-raincloud-box|半小提琴嵌白箱线雨云对比图]] · [[templates/visium-compact-card-paired-box|Visium空间卡片配对窄竖箱线图]]
 <!-- facts:end -->
 
 ## 含义

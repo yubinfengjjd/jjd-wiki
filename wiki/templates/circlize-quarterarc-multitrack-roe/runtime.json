@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "circlize-quarterarc-multitrack-roe",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": ["code/render.R"],
+  "resources": [],
+  "required_packages": {
+    "R": ["circlize", "readr", "jsonlite", "dplyr"]
+  },
+  "optional_packages": {
+    "R": {"svglite": "vector SVG device when installed; otherwise grDevices::svg"}
+  },
+  "source": {
+    "package": "pmc13169754-ironlaw12",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": ["2026-wang-arthritis-cnbp src/panels/fig07/fig07_K.R"],
+    "modifications": [
+      "parameterized standalone circlize 90/180-deg shared-scale radial multi-track renderer",
+      "supports single-track to 6-track cell_type inputs, missing-group zero-fill, and true circlize::circos.yaxis ticks"
+    ]
+  }
+}

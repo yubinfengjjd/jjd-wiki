@@ -9,20 +9,35 @@ sources:
 panels: []
 language: r
 primary_method: dimensionality-reduction
-tags: []
+style_tier: default
+craft_tier: gold
+journal_style: Journal of Translational Medicine 2026
+tags:
+- single-cell
+- dimensionality-reduction
 chart_types:
 - umap
-keywords: []
+- density
+keywords:
+- umap
+- kde2d
+- density
+- black-canvas
+- magma
+- contour
+- 铁律8
 favorite: false
 ---
 # 纯黑底2D-KDE等高线UMAP密度网格
 
+![[templates/black-canvas-kde-umap-density/preview.png]]
+
 <!-- facts:start -->
 - 来源：[[methods/dimensionality-reduction|单细胞降维分析]]
 - 语言：r
-- 标签：
-- 图型：[[chart-types/umap]]
-- 输入接口：未声明
+- 标签：single-cell、dimensionality-reduction
+- 图型：[[chart-types/umap]] · [[chart-types/density]]
+- 输入接口：[[interfaces/render-umap-groups|UMAP 坐标与分组表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
@@ -31,15 +46,21 @@ favorite: false
 
 ## 适用
 
+适用于在统一正方形视口（铁律 8A `coord_fixed(1)`）下按疾病/条件分面比较高密单细胞 UMAP 的二维核密度分布（`MASS::kde2d` + 纯黑底 Magma 连续密度面 + 可选 `cluster` 虚线轮廓），前置断言 `cell_id` 唯一并内置带宽稳健回退。对应 Wang et al. (*Journal of Translational Medicine*, 2026;24:673) Fig. 1E / 3D / 7C 标杆工艺。
+
 ## 不适用
+
+不适用于按单基因连续表达值着色 UMAP（请使用 `scrna-feature-umap-grid`）或离散细胞散点图（请使用 `scrna-celltype-umap` / `split-condition-umap`）。
 
 ## 知识关联检查
 
-2026-12-04：新建模板主归属方法 [[methods/dimensionality-reduction]]。
+2026-12-04：归属主方法 [[methods/dimensionality-reduction]]，作为 `(dimensionality-reduction, umap)` 新槽位 `default (gold)` 模板；经 `rwiki check-dup` 确认与白底散点 UMAP 与空间热点图零重复；绑定标准接口 [[interfaces/render-umap-groups]]；已通过单条件/多条件、重复键拦截与长标签边界压测。
 
 ## 数据要求
 
-待填写 spec.json。
+### umap_groups（render-umap-groups.csv） [[interfaces/render-umap-groups|UMAP 坐标与分组表]]
+
+必填列：`cell_id`（唯一）, `umap_1`, `umap_2`, `group`；可选列：`cluster`（提供时叠加亚群虚线等高线）。
 
 ## 使用记录
 

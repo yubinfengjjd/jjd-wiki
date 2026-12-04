@@ -1,6 +1,26 @@
 {
   "entry": "code/render.R",
   "language": "r",
-  "tables": {},
-  "style": {}
+  "tables": {
+    "deg_table": {
+      "interface": "deg-result-table",
+      "description": "多亚群差异表达标准结果表（按 cell_type 拆分并列条带，标注各亚群 Top-N 显著差异基因）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "top_n": 4,
+    "padj_cutoff": 0.05,
+    "bg_color": "#8DA8CE",
+    "top_color": "#AD3B46",
+    "strip_palette": ["#B4D69C", "#F4B4B0", "#9EC1DE", "#F4CA64", "#C8A8D8", "#D97C42", "#8CC9BE", "#E69A9A"],
+    "ylab": "Log2 fold change",
+    "max_bg_per_cluster": 1500,
+    "font_family": "sans",
+    "width_in": 7.6,
+    "height_in": 3.6,
+    "dpi": 300
+  },
+  "parameters": {}
 }

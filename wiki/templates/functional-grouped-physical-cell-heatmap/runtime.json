@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "functional-grouped-physical-cell-heatmap",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": ["code/render.R"],
+  "resources": [],
+  "required_packages": {
+    "R": ["ComplexHeatmap", "circlize", "grid", "readr", "jsonlite"]
+  },
+  "optional_packages": {
+    "R": {"svglite": "vector SVG device when installed; otherwise grDevices::svg"}
+  },
+  "source": {
+    "package": "pmc13169754-ironlaw12",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": ["2026-wang-arthritis-cnbp src/panels/fig07/fig07_J.R", "src/figures/jtm_primitives.R"],
+    "modifications": [
+      "native ComplexHeatmap renderer locking physical cell width/height in mm (12th-dim primitive_geometry_scale)",
+      "explicit value_mode (precomputed vs row_zscore) and single/multi feature_group column-split annotation"
+    ]
+  }
+}

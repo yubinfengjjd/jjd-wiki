@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "black-canvas-kde-umap-density",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": ["code/render.R"],
+  "resources": [],
+  "required_packages": {
+    "R": ["ggplot2", "MASS", "viridis", "patchwork", "readr", "jsonlite"]
+  },
+  "optional_packages": {
+    "R": {"svglite": "vector SVG device when installed; otherwise grDevices::svg"}
+  },
+  "source": {
+    "package": "pmc13169754-ironlaw8",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": ["2026-wang-arthritis-cnbp src/panels/fig01/fig01_E.R"],
+    "modifications": [
+      "parameterized black-canvas MASS::kde2d magma UMAP density grid with optional cluster dashed contours",
+      "enforces unique cell_id, Iron Law 8A uniform square viewport (coord_fixed), and robust KDE bandwidth fallback"
+    ]
+  }
+}

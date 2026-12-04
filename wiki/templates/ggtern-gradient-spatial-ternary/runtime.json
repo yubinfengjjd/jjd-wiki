@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "ggtern-gradient-spatial-ternary",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": ["code/render.R"],
+  "resources": [],
+  "required_packages": {
+    "R": ["ggplot2", "ggtern", "gridExtra", "readr", "jsonlite", "grid"]
+  },
+  "optional_packages": {
+    "R": {"svglite": "vector SVG device when installed; otherwise grDevices::svg"}
+  },
+  "source": {
+    "package": "pmc13169754-ironlaw11",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": ["2026-wang-arthritis-cnbp src/panels/fig04/fig04_B.R"],
+    "modifications": [
+      "parameterized standalone ggtern renderer with 11th-dim tri-color barycentric background gradient mesh",
+      "enforces unique (slice_id, spot_id) composite key and strictly positive three-axis sum (>0)"
+    ]
+  }
+}

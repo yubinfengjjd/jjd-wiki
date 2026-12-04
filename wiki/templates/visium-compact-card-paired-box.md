@@ -9,20 +9,34 @@ sources:
 panels: []
 language: r
 primary_method: spatial-transcriptomics-microenvironment
-tags: []
+style_tier: variant
+craft_tier: gold
+journal_style: Journal of Translational Medicine 2026
+tags:
+- spatial-transcriptomics
+- single-cell
 chart_types:
 - spatial-map
-keywords: []
+- boxplot
+keywords:
+- visium
+- spatial-card
+- paired-boxplot
+- coord-fixed
+- precomputed-stats
+- 铁律8
 favorite: false
 ---
 # Visium空间卡片配对窄竖箱线图
 
+![[templates/visium-compact-card-paired-box/preview.png]]
+
 <!-- facts:start -->
 - 来源：[[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]]
 - 语言：r
-- 标签：
-- 图型：[[chart-types/spatial-map]]
-- 输入接口：未声明
+- 标签：spatial-transcriptomics、single-cell
+- 图型：[[chart-types/spatial-map]] · [[chart-types/boxplot]]
+- 输入接口：[[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]] · [[interfaces/render-grouped-values|分组细胞级数值表]] · [[interfaces/slice-group-stats|切片与分面预计算统计注记表]]
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
@@ -31,15 +45,21 @@ favorite: false
 
 ## 适用
 
+适用于多张 Visium 空转切片以“带彩条标题卡片 + 等比无拉伸空间点云（`coord_fixed(1)`）+ 配对窄竖 `coord_cartesian` 箱线图与上游预计算统计注记”紧凑联排展示（零内联统计检验）。所有坐标朝向变换必须由 `style.coord_transform` 显式声明（`none|swap_xy|flip_x|flip_y|rot90_cw|rot90_ccw|neg_yx`），严禁未经配准自动旋转。对应 Wang et al. (*Journal of Translational Medicine*, 2026;24:673) Fig. 8A / 4A / 5F / SFig. 8A 标杆工艺。
+
 ## 不适用
+
+不适用于需要叠加原始高分辨率 H&E 组织底图的精确像素配准场景（请使用 `visium-he-aspectfit-spatial-panel`），亦不在模板内执行假设检验。
 
 ## 知识关联检查
 
-2026-12-04：新建模板主归属方法 [[methods/spatial-transcriptomics-microenvironment]]。
+2026-12-04：归属主方法 [[methods/spatial-transcriptomics-microenvironment]]，作为 `(spatial-transcriptomics-microenvironment, spatial-map)` 槽位 `variant (gold)`（保留 `spatial-black-canvas-hotspot` 为 `default`）；严格分离绑定三表接口 [[interfaces/spatial-spot-feature-table]]、[[interfaces/render-grouped-values]] 与 [[interfaces/slice-group-stats]]；已通过单切片/多切片、缺组、重复键拦截与显式朝向压测。
 
 ## 数据要求
 
-待填写 spec.json。
+1. `spatial-spot-feature-table.csv`（必填）：切片 Spot 坐标、特征与分组长表；
+2. `render-grouped-values.csv`（必填）：`celltype` 对应 `slice_id`，`group` 与 `value` 供箱线图渲染；
+3. `slice-group-stats.csv`（必填）：上游预计算的逐切片统计注记（零内联统检）。
 
 ## 使用记录
 
