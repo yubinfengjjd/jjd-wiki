@@ -3,10 +3,10 @@
   "implementation": "paired-patient-clustered-prop-perm",
   "method_id": "cell-proportion-composition",
   "state": "passed",
-  "verified_at": "2026-12-04T12:39:12+00:00",
+  "verified_at": "2026-12-04T13:24:01+00:00",
   "scope": "Synthetic 12-patient x 3-tissue fixture plus 4-paired + 4-unpaired contamination counterexample (explicit n_perm=200L; production default 1000L); verified Cartesian true-zero completion, pairing_mode (paired_only / strict_reject_unpaired / mixed_all_donors) isolation preventing -0.300 -> +0.075 unpaired drift, duplicate/NA guards, and complete params_used receipt.",
   "command": "<RSCRIPT> --vanilla example/verify_paired-patient-clustered-prop-perm.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "3e6ad057cf4fcc1dc652936d931b3293ee8a87b0c4e90903c52685947857bae3",
+  "driver_sha256": "de1be9e45892ea674c456ca5947657cdc07d2734d40e6d42fe2ad6ea62d716f0",
   "checks": [
     "cartesian_zero_fill_verified=true",
     "paired_only_excludes_unpaired_and_preserves_effect_and_p=true",
@@ -21,12 +21,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/paired_patient_clustered_prop_perm.R": "7bd9f936d6b120783f838dbc0400de3752502264c03db317ec03945c088a7a3d"
+    "code/paired_patient_clustered_prop_perm.R": "484ad28005173efdcd855cb54f61ca557a8d9192ebc3a93387451cc8c2d41924"
   },
   "output_sha256": {
     "checks.json": "b148ec68fbc99800307e4b7f7f4dbbb7a4ea002953c49bcb7fc1d8858ccb28f6",
     "paired_proportions.csv": "89ea78dee456264031fa4b1adfd59152a2883c1f2271132e74d3e916a92aaafb",
-    "paired_stats.csv": "eb53d615066f921ca83aa709e7e0745b4fbdafa8fb2f6cc5376eed7bc8719338",
-    "params_used.json": "f687bec9eb95b7eb58f317c14dcb2403cdf005cf36a0c1a5e28b334a289ddab1"
+    "paired_stats.csv": "900e8475f39af621f930ae25dada0d9423c08361608d6c30edd6acd2e8d50c94",
+    "params_used.json": "f5e7d51b7acabdd1ef7619925005db5dcc025133425dc227a79c36cc3faff9a6"
   }
 }

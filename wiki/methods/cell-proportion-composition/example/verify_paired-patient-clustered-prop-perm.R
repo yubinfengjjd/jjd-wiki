@@ -103,6 +103,47 @@ stopifnot(
   identical(res_mixed$params_used$n_donors_used_in_test, 8L)
 )
 
+# 3-tissue partial-coverage reconciliation counterexample:
+# 3 donors cover all 3 tissues (A/B/C), 1 donor covers only 2 tissues (A/B) ->
+# Omnibus KW row AND top-level params_used MUST reconcile: 3 complete + 1 partial = 4 total, 1 excluded -> 3 used!
+df_3t <- rbind(
+  do.call(rbind, lapply(paste0("T", 1:3), function(p) {
+    rbind(make_cells(p, "A", 14L, 6L), make_cells(p, "B", 10L, 10L), make_cells(p, "C", 4L, 16L))
+  })),
+  rbind(make_cells("T4_PARTIAL", "A", 12L, 8L), make_cells("T4_PARTIAL", "B", 8L, 12L))
+)
+df_3t$cell_id <- paste0("T3C_", seq_len(nrow(df_3t)))
+res_3t <- run_paired_patient_clustered_prop_perm(df_3t, require_paired = TRUE, min_paired_patients = 3L, n_perm = 100L, seed = 42L)
+kw_3t <- res_3t$stats[res_3t$stats$test == "patient_clustered_perm_KW" & res_3t$stats$subcluster == "S1", , drop = FALSE]
+ab_3t <- res_3t$stats[res_3t$stats$comparison == "A_vs_B" & res_3t$stats$subcluster == "S1", , drop = FALSE]
+ac_3t <- res_3t$stats[res_3t$stats$comparison == "A_vs_C" & res_3t$stats$subcluster == "S1", , drop = FALSE]
+p3t <- res_3t$params_used
+stopifnot(
+  identical(p3t$n_patients, 4L),
+  identical(p3t$n_complete_all_tissues, 3L),
+  identical(p3t$n_partial_donors, 1L),
+  identical(p3t$n_single_tissue_donors, 0L),
+  identical(p3t$n_incomplete_all_tissues, 1L),
+  identical(p3t$n_paired_donors, 3L),
+  identical(p3t$n_unpaired_donors, 1L),
+  identical(p3t$n_unpaired_donors_excluded, 1L),
+  identical(p3t$n_donors_used_in_test, 3L),
+  identical(kw_3t$n_paired_patients, 3L),
+  identical(kw_3t$n_paired_donors, 3L),
+  identical(kw_3t$n_unpaired_donors, 1L),
+  identical(kw_3t$n_partial_donors, 1L),
+  identical(kw_3t$n_single_tissue_donors, 0L),
+  identical(kw_3t$n_unpaired_donors_excluded, 1L),
+  identical(kw_3t$n_donors_used_in_test, 3L),
+  identical(ab_3t$n_paired_donors, 4L),
+  identical(ab_3t$n_unpaired_donors, 0L),
+  identical(ab_3t$n_donors_used_in_test, 4L),
+  identical(ac_3t$n_paired_donors, 3L),
+  identical(ac_3t$n_unpaired_donors, 1L),
+  identical(ac_3t$n_unpaired_donors_excluded, 1L),
+  identical(ac_3t$n_donors_used_in_test, 3L)
+)
+
 # Negative guards:
 # 1) require_paired=TRUE must fail when Normal has 0 paired donors with Tumor
 expect_error(run_paired_patient_clustered_prop_perm(df, require_paired = TRUE, min_paired_patients = 3L, n_perm = 50L))

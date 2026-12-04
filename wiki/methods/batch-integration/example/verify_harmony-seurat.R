@@ -71,11 +71,17 @@ meta_rn_bad <- meta[rev(seq_len(nrow(meta))), setdiff(colnames(meta), "cell_id")
 rownames(meta_rn_bad) <- rev(meta$cell_id)
 rownames(meta_rn_bad)[1] <- "CORRUPTED_CELL_ID"
 expect_error(run_harmony_integration(mat, meta_rn_bad, batch_col = "sample", n_pcs = 12L))
-# 2) Explicit rownames disagreeing with cell_id column MUST error
+# 2) Explicit rownames disagreeing with cell_id column MUST error (both auto and explicit cell_id_col="cell_id")
 meta_rn_conflict <- meta[rev(seq_len(nrow(meta))), , drop = FALSE]
 rownames(meta_rn_conflict) <- rev(meta$cell_id)
 rownames(meta_rn_conflict)[1] <- "CORRUPTED_CELL_ID"
 expect_error(run_harmony_integration(mat, meta_rn_conflict, batch_col = "sample", n_pcs = 12L))
+expect_error(run_harmony_integration(mat, meta_rn_conflict, batch_col = "sample", n_pcs = 12L, cell_id_col = "cell_id"))
+# 2b) Valid rownames but reversed cell_id column under explicit cell_id_col="cell_id" MUST error
+meta_rev_col <- meta
+rownames(meta_rev_col) <- meta$cell_id
+meta_rev_col$cell_id <- rev(meta$cell_id)
+expect_error(run_harmony_integration(mat, meta_rev_col, batch_col = "sample", n_pcs = 12L, cell_id_col = "cell_id"))
 # 3) Duplicate cell_id key MUST error
 meta_dup <- meta
 meta_dup$cell_id[2] <- meta_dup$cell_id[1]

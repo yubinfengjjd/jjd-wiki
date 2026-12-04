@@ -87,8 +87,10 @@ run_paired_patient_clustered_prop_perm <- function(cell_df, patient_col = "patie
   # Strict paired-donor & pairing_mode enforcement
   pairs <- utils::combn(tissues, 2L, simplify = FALSE)
   donor_tissue_n <- pt_tissues[, .N, by = patient_id]
-  n_complete_all_tissues <- sum(donor_tissue_n$N == length(tissues))
-  n_partial_donors_overall <- sum(donor_tissue_n$N < length(tissues))
+  n_complete_all_tissues <- as.integer(sum(donor_tissue_n$N == length(tissues)))
+  n_partial_donors <- as.integer(sum(donor_tissue_n$N > 1L & donor_tissue_n$N < length(tissues)))
+  n_single_tissue_donors <- as.integer(sum(donor_tissue_n$N == 1L))
+  n_incomplete_all_tissues <- as.integer(n_partial_donors + n_single_tissue_donors)
 
   for (pr in pairs) {
     pts_g1 <- pt_tissues[Tissue == pr[1], patient_id]
@@ -171,20 +173,22 @@ run_paired_patient_clustered_prop_perm <- function(cell_df, patient_col = "patie
       if (pairing_mode_eff %in% c("paired_only", "strict_reject_unpaired")) {
         complete_pts <- donor_tissue_n[N == length(tissues), patient_id]
         dsub_kw <- dsub[patient_id %in% complete_pts]
-        kw_unp_excl <- as.integer(n_partial_donors_overall)
+        kw_unp_excl <- n_incomplete_all_tissues
       } else {
         dsub_kw <- dsub
         kw_unp_excl <- 0L
       }
       kw <- perm_kw(dsub_kw$proportion, dsub_kw$Tissue, dsub_kw$patient_id, as.integer(n_perm), as.integer(seed))
       n_kw_used <- data.table::uniqueN(dsub_kw$patient_id)
-      n_kw_paired <- as.integer(sum(donor_tissue_n$N > 1L))
       rows[[length(rows) + 1L]] <- data.frame(
         subcluster = sc, test = "patient_clustered_perm_KW", comparison = paste(tissues, collapse = "_vs_"),
         statistic = kw$stat, p_value = kw$p, n_patients_g1 = n_kw_used,
-        n_patients_g2 = NA_integer_, n_paired_patients = n_kw_paired,
-        n_paired_donors = as.integer(n_complete_all_tissues),
-        n_unpaired_donors = as.integer(n_partial_donors_overall),
+        n_patients_g2 = NA_integer_,
+        n_paired_patients = n_complete_all_tissues,
+        n_paired_donors = n_complete_all_tissues,
+        n_unpaired_donors = n_incomplete_all_tissues,
+        n_partial_donors = n_partial_donors,
+        n_single_tissue_donors = n_single_tissue_donors,
         n_unpaired_donors_excluded = kw_unp_excl,
         n_donors_used_in_test = as.integer(n_kw_used),
         pairing_mode = pairing_mode_eff,
@@ -235,9 +239,11 @@ run_paired_patient_clustered_prop_perm <- function(cell_df, patient_col = "patie
         comparison = paste0(g1, "_vs_", g2),
         statistic = mean(d12_test[Tissue == g2, proportion], na.rm = TRUE) - mean(d12_test[Tissue == g1, proportion], na.rm = TRUE),
         p_value = p_perm, n_patients_g1 = nrow(d12_test[Tissue == g1]), n_patients_g2 = nrow(d12_test[Tissue == g2]),
-        n_paired_patients = n_p,
+        n_paired_patients = as.integer(n_p),
         n_paired_donors = as.integer(n_p),
         n_unpaired_donors = as.integer(n_unp),
+        n_partial_donors = 0L,
+        n_single_tissue_donors = as.integer(n_unp),
         n_unpaired_donors_excluded = n_unp_excl,
         n_donors_used_in_test = as.integer(n_used),
         pairing_mode = pairing_mode_eff,
@@ -250,7 +256,7 @@ run_paired_patient_clustered_prop_perm <- function(cell_df, patient_col = "patie
   stats_dt[, p_adj_BH := stats::p.adjust(p_value, method = "BH"), by = comparison]
   stats_dt[, paired_wilcox_p_adj_BH := ifelse(!is.na(paired_wilcox_p), stats::p.adjust(paired_wilcox_p, method = "BH"), NA_real_), by = comparison]
 
-  # Top-level donor accounting aligned to exact pairwise/overall test scope
+  # Top-level donor accounting aligned to exact pairwise/omnibus denominator
   n_total_donors <- data.table::uniqueN(dt$patient_id)
   if (length(tissues) == 2L) {
     pair_ref <- stats_dt[1L]
@@ -259,9 +265,9 @@ run_paired_patient_clustered_prop_perm <- function(cell_df, patient_col = "patie
     top_n_excluded <- as.integer(pair_ref$n_unpaired_donors_excluded)
     top_n_used <- as.integer(pair_ref$n_donors_used_in_test)
   } else {
-    top_n_paired <- as.integer(sum(donor_tissue_n$N > 1L))
-    top_n_unpaired <- as.integer(sum(donor_tissue_n$N == 1L))
-    top_n_excluded <- if (pairing_mode_eff %in% c("paired_only", "strict_reject_unpaired")) as.integer(n_partial_donors_overall) else 0L
+    top_n_paired <- n_complete_all_tissues
+    top_n_unpaired <- n_incomplete_all_tissues
+    top_n_excluded <- if (pairing_mode_eff %in% c("paired_only", "strict_reject_unpaired")) n_incomplete_all_tissues else 0L
     top_n_used <- as.integer(n_total_donors - top_n_excluded)
   }
 
@@ -278,6 +284,10 @@ run_paired_patient_clustered_prop_perm <- function(cell_df, patient_col = "patie
     seed = as.integer(seed),
     n_cells = nrow(dt),
     n_patients = n_total_donors,
+    n_complete_all_tissues = n_complete_all_tissues,
+    n_partial_donors = n_partial_donors,
+    n_single_tissue_donors = n_single_tissue_donors,
+    n_incomplete_all_tissues = n_incomplete_all_tissues,
     n_paired_donors = top_n_paired,
     n_unpaired_donors = top_n_unpaired,
     n_unpaired_donors_excluded = top_n_excluded,
