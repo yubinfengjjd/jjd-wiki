@@ -1700,3 +1700,5 @@
 ## [2026-12-04 12:17 UTC] verify split-half-violin-raincloud-box
 
 ## [2026-12-04 12:17 UTC] acceptance check visium-compact-card-paired-box
+
+## [2026-12-04 12:17 UTC] acceptance check split-half-violin-raincloud-box
