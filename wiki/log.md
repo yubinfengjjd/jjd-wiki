@@ -1634,3 +1634,5 @@
 ## [2026-12-04 09:31 UTC] acceptance check methods/trajectory-inference
 
 ## [2026-12-04 09:31 UTC] acceptance check methods/regression-resampling-evaluation
+
+## [2026-12-04 09:32 UTC] acceptance check methods/spatial-transcriptomics-microenvironment
