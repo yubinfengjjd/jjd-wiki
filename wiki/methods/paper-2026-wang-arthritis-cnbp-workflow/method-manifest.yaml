@@ -1,0 +1,267 @@
+schema_version: 2
+paper_id: 2026-wang-arthritis-cnbp
+workflow_id: paper-2026-wang-arthritis-cnbp-workflow
+steps:
+- step_id: 00_pii_gate-1
+  title: 8格式像素级RapidOCR PII门禁审计
+  script_path: code/00_pii_gate.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 项目合规与隐私门禁工具，归入治理基础设施。
+- step_id: 00b_update_cohort_manifest-1
+  title: 12发现队列冻结清单与口径同步
+  script_path: code/00b_update_cohort_manifest.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 课题队列元数据治理辅助脚本。
+- step_id: 01_audit_dedup_biostudies-1
+  title: GEO/BioStudies四维去重与队列审计
+  script_path: code/01_audit_dedup_biostudies.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 公开数据检索与四维去重审计脚本。
+- step_id: 01b_fetch_biostudies-1
+  title: BioStudies处理后矩阵拉取
+  script_path: code/01b_fetch_biostudies.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 公开队列断点拉取辅助脚本。
+- step_id: 01b_fetch_ebi_complete-1
+  title: EBI BioStudies完整性拉取与字节校验
+  script_path: code/01b_fetch_ebi_complete.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 公开队列完整性校验拉取脚本。
+- step_id: 02a_fix_and_audit_qc-1
+  title: 单细胞逐样本质控与DoubletFinder审计修复
+  script_path: code/02a_fix_and_audit_qc.R
+  method_disposition: reuse_impl
+  method_id: doublet-detection
+  implementation_id: doubletfinder-seurat
+  disposition_note: '复用 doublet-detection/doubletfinder-seurat（档位二鲁棒升级记入 Item #144）。'
+- step_id: 02a_sc_s1_s2_per_dataset-1
+  title: 单细胞逐队列QC与DoubletFinder预处理
+  script_path: code/02a_sc_s1_s2_per_dataset.R
+  method_disposition: reuse_impl
+  method_id: doublet-detection
+  implementation_id: doubletfinder-seurat
+  disposition_note: 复用 doublet-detection/doubletfinder-seurat，逐样本独立执行双细胞过滤。
+- step_id: 02b_sc_s3_s4_s5_atlas-1
+  title: 12发现队列双步Harmony跨组织批次整合
+  script_path: code/02b_sc_s3_s4_s5_atlas.R
+  method_disposition: reuse_impl
+  method_id: batch-integration
+  implementation_id: harmony-seurat
+  disposition_note: 复用 batch-integration/harmony-seurat，执行 orig.ident + dataset 双步
+    Harmony 整合。
+- step_id: 02b_sc_s3_s4_s5_atlas-2
+  title: 整合前后LISI批次混合与谱系保守性审计
+  script_path: code/02b_sc_s3_s4_s5_atlas.R
+  method_disposition: method_impl
+  method_id: batch-integration
+  implementation_id: lisi-batch-mixing-audit
+  disposition_note: Stage 7B 新增独立方法实现 batch-integration/lisi-batch-mixing-audit（iLISI/cLISI
+    独立样本层审计）。
+- step_id: 02b_sc_s3_s4_s5_atlas-3
+  title: 跨病种跨组织细胞亚群Ro/e偏好与供体配对置换
+  script_path: code/02b_sc_s3_s4_s5_atlas.R
+  method_disposition: reuse_impl
+  method_id: cell-proportion-composition
+  implementation_id: roe-tissue-enrichment
+  disposition_note: 复用 cell-proportion-composition/roe-tissue-enrichment 与供体配对符号翻转检验。
+- step_id: 02c_rogue_sweep-1
+  title: 多分辨率ROGUE聚类纯度扫频
+  script_path: code/02c_rogue_sweep.R
+  method_disposition: reuse_impl
+  method_id: cell-quality-control
+  implementation_id: rogue-cluster-purity
+  disposition_note: 复用 cell-quality-control/rogue-cluster-purity（res 0.1..1.0 批量纯度扫频）。
+- step_id: 02d_rogue_gse243917-1
+  title: GSE243917独立队列ROGUE纯度扫频补齐
+  script_path: code/02d_rogue_gse243917.R
+  method_disposition: reuse_impl
+  method_id: cell-quality-control
+  implementation_id: rogue-cluster-purity
+  disposition_note: 复用 cell-quality-control/rogue-cluster-purity 补齐高细胞数验证队列纯度审计。
+- step_id: 03_sc_s12_validation-1
+  title: 外部单细胞验证队列映射与表达核验
+  script_path: code/03_sc_s12_validation.R
+  method_disposition: reuse_impl
+  method_id: gene-set-scoring
+  implementation_id: aucell-scrna-scoring
+  disposition_note: 复用 gene-set-scoring/aucell-scrna-scoring 在独立单细胞验证队列复核 CNBP+ 髓系签名。
+- step_id: 03b_val_gse243917_h5ad-1
+  title: GSE243917 h5ad格式解析与转换
+  script_path: code/03b_val_gse243917_h5ad.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 外部队列 AnnData 格式解析辅助脚本。
+- step_id: 05_bulk_s12-1
+  title: 多Bulk临床队列CNBP+髓系特征ssGSEA打分
+  script_path: code/05_bulk_s12.R
+  method_disposition: reuse_impl
+  method_id: gene-set-scoring
+  implementation_id: ssgsea-bulk-scoring
+  disposition_note: 复用 gene-set-scoring/ssgsea-bulk-scoring 计算多队列 Bulk 特征活性。
+- step_id: 05_bulk_s12-2
+  title: 协变量校正连续临床活动度多因素OLS+HC3森林回归
+  script_path: code/05_bulk_s12.R
+  method_disposition: method_impl
+  method_id: regression-resampling-evaluation
+  implementation_id: multivar-lm-hc3-clinical-forest
+  disposition_note: Stage 7B 新增独立方法实现 regression-resampling-evaluation/multivar-lm-hc3-clinical-forest。
+- step_id: 05_bulk_s12-3
+  title: 病例-对照批量二项式GLM风险基因筛查（精确EPV与1D分离门禁）
+  script_path: code/05_bulk_s12.R
+  method_disposition: method_impl
+  method_id: binary-ml-benchmark
+  implementation_id: binomial-glm-epv-separation-screen
+  disposition_note: Stage 7B 新增独立方法实现 binary-ml-benchmark/binomial-glm-epv-separation-screen。
+- step_id: 06_s6_s7_s8_s9_myeloid-1
+  title: 零泄漏折内LODO单细胞特征签名重建与AUCell/PRROC泛化基准
+  script_path: code/06_s6_s7_s8_s9_myeloid.R
+  method_disposition: method_impl
+  method_id: binary-ml-benchmark
+  implementation_id: lodo-infold-signature-benchmark
+  disposition_note: Stage 7B 新增独立方法实现 binary-ml-benchmark/lodo-infold-signature-benchmark。
+- step_id: 06_s6_s7_s8_s9_myeloid-2
+  title: 髓系亚群供体配对Pseudobulk DESeq2与MSigDB GSEA富集
+  script_path: code/06_s6_s7_s8_s9_myeloid.R
+  method_disposition: reuse_impl
+  method_id: gene-set-enrichment
+  implementation_id: clusterprofiler-gseavis
+  disposition_note: 复用 differential-expression/deseq2-mrseq-de 与 gene-set-enrichment/clusterprofiler-gseavis。
+- step_id: 06b_s9_viper_full_only-1
+  title: DoRothEA A-E全细胞分块VIPER转录因子活性推断
+  script_path: code/06b_s9_viper_full_only.R
+  method_disposition: reuse_impl
+  method_id: gene-set-scoring
+  implementation_id: dorothea-viper-tf
+  disposition_note: 复用 gene-set-scoring/dorothea-viper-tf（扩展 DoRothEA A-E 并执行分块全细胞推断）。
+- step_id: 07_s10_s11_traj_cellchat-1
+  title: 髓系亚群Monocle3主图拟时序推断
+  script_path: code/07_s10_s11_traj_cellchat.R
+  method_disposition: reuse_impl
+  method_id: trajectory-inference
+  implementation_id: monocle3-principal-graph
+  disposition_note: 复用 trajectory-inference/monocle3-principal-graph。
+- step_id: 07_s10_s11_traj_cellchat-2
+  title: 髓系亚群Slingshot MST同步主曲线拟时序与原生RDS直通
+  script_path: code/07_s10_s11_traj_cellchat.R
+  method_disposition: method_impl
+  method_id: trajectory-inference
+  implementation_id: slingshot-principal-curves
+  disposition_note: Stage 7B 新增独立方法实现 trajectory-inference/slingshot-principal-curves。
+- step_id: 07b_run_cytotrace2-1
+  title: 全基因Python CytoTRACE2发育潜能评分
+  script_path: code/07b_run_cytotrace2.py
+  method_disposition: reuse_impl
+  method_id: trajectory-inference
+  implementation_id: cytotrace2-potency
+  disposition_note: 复用 trajectory-inference/cytotrace2-potency 家族范式完成发育干性交叉印证。
+- step_id: 07b_s10_cytotrace2-1
+  title: 髓系子集CytoTRACE2全基因干性评分封装
+  script_path: code/07b_s10_cytotrace2.py
+  method_disposition: reuse_impl
+  method_id: trajectory-inference
+  implementation_id: cytotrace2-potency
+  disposition_note: 复用 trajectory-inference/cytotrace2-potency 家族范式（全基因权重模型）。
+- step_id: 07c_s11_cellchat_only-1
+  title: 滑膜全谱系CellChat v2同源配受体通讯网络重跑与S4落盘
+  script_path: code/07c_s11_cellchat_only.R
+  method_disposition: reuse_impl
+  method_id: cell-cell-communication
+  implementation_id: cellchat-seurat-inference
+  disposition_note: 复用 cell-cell-communication/cellchat-seurat-inference（CellChatDB.human
+    全库与原生 S4 留存）。
+- step_id: 08_s12_clinical_closure-1
+  title: 临床队列随访汇总与治疗响应收口整理
+  script_path: code/08_s12_clinical_closure.R
+  method_disposition: reuse_impl
+  method_id: regression-resampling-evaluation
+  implementation_id: multivar-lm-hc3-clinical-forest
+  disposition_note: 复用 multivar-lm-hc3-clinical-forest 完成临床关联汇总与收口对账。
+- step_id: 09a_export_syn_ref_for_c2l-1
+  title: 滑膜单细胞原始整数计数参考导出
+  script_path: code/09a_export_syn_ref_for_c2l.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: Cell2location 上游原始整数矩阵格式导出辅助脚本。
+- step_id: 09b_s13_bayesspace_sce-1
+  title: Visium切片SCE转换与空间域预处理
+  script_path: code/09b_s13_bayesspace_sce.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: Visium 切片 SingleCellExperiment 格式转换与探索预处理脚本。
+- step_id: 09_s13_s14_spatial_gpu-1
+  title: GPU原生Cell2location两阶段负二项贝叶斯空间解卷积
+  script_path: code/09_s13_s14_spatial_gpu.py
+  method_disposition: method_impl
+  method_id: spatial-transcriptomics-microenvironment
+  implementation_id: cell2location-nb-spatial-deconv
+  disposition_note: Stage 7B 新增独立方法实现 spatial-transcriptomics-microenvironment/cell2location-nb-spatial-deconv。
+- step_id: 09c_s14_spottedpy_perm-1
+  title: 原生SpottedPy双向热点冷点最小距离计算
+  script_path: code/09c_s14_spottedpy_perm.py
+  method_disposition: reuse_impl
+  method_id: spatial-transcriptomics-microenvironment
+  implementation_id: spottedpy-native-hotspot
+  disposition_note: 复用 spatial-transcriptomics-microenvironment/spottedpy-native-hotspot（禁填最大距离护栏）。
+- step_id: 09c_s14_spottedpy_perm-2
+  title: 空间双层父集合三组生态位与掩膜二维环面平移置换检验
+  script_path: code/09c_s14_spottedpy_perm.py
+  method_disposition: method_impl
+  method_id: spatial-transcriptomics-microenvironment
+  implementation_id: spatial-3group-toroidal-perm
+  disposition_note: Stage 7B 新增独立方法实现 spatial-transcriptomics-microenvironment/spatial-3group-toroidal-perm。
+- step_id: 11_verify_t2_gates-1
+  title: Stage 5 T2四项快修门禁自动化对账脚本
+  script_path: code/11_verify_t2_gates.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 项目阶段门禁核验辅助脚本。
+- step_id: 12_planA_backfill_r-1
+  title: 方案A增量回补通路GSEA/AUCell/DoRothEA A-E与HLA均值
+  script_path: code/12_planA_backfill_r.R
+  method_disposition: reuse_impl
+  method_id: gene-set-scoring
+  implementation_id: dorothea-viper-tf
+  disposition_note: 复用 gene-set-scoring 家族执行以图定数增量回补计算。
+- step_id: 12a_visium_ssgsea_only-1
+  title: Visium全基因切片ssGSEA通路空间打分
+  script_path: code/12a_visium_ssgsea_only.R
+  method_disposition: reuse_impl
+  method_id: gene-set-scoring
+  implementation_id: ssgsea-bulk-scoring
+  disposition_note: 复用 gene-set-scoring/ssgsea-bulk-scoring 扩展至 36k 基因 Visium 稀疏表达矩阵。
+- step_id: 12b_spottedpy_ssgsea-1
+  title: Visium ssGSEA与Cell2location按(slice_id,spot_id)汇合及SpottedPy分析
+  script_path: code/12b_spottedpy_ssgsea.py
+  method_disposition: reuse_impl
+  method_id: spatial-transcriptomics-microenvironment
+  implementation_id: spottedpy-native-hotspot
+  disposition_note: 复用 spatial-transcriptomics-microenvironment/spottedpy-native-hotspot
+    汇合双并行空转结果。
+- step_id: 12c_assert_panel_contract-1
+  title: 全篇153面板panel_data_contract数据契约断言
+  script_path: code/12c_assert_panel_contract.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 以图定数数据契约完整性校验脚本。
+- step_id: 13_fig7j_21genes_extract-1
+  title: Fig 7J 21个NK受体基因只读亚群均值提取
+  script_path: code/13_fig7j_21genes_extract.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 单面板 21 基因只读提取微补脚本。

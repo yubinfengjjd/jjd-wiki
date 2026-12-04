@@ -1,0 +1,14 @@
+# Supplementary Figure 2 Methodological Disclosure & Companion Notes (`sfig02`)
+
+- **Paper Mapping**: `SFig 2` (`sfig02-12967-2026-8075-moesm1-e`), Wang et al., *Journal of Translational Medicine* (2026) 24:673 (`PMC13169754`)
+- **Canvas & Imposition**: `13.60 × 11.40 in` single-page vector PDF (`figures/sfig02.pdf`), 1.000000 pure-translation PyMuPDF imposition of 8 atomic panel PDFs (`sfig02_A..H.pdf`), embedded `Times New Roman`, zero canvas disclaimers (Iron Law 7A).
+
+## Panel-by-Panel Data Contract & Methodological Boundaries
+1. **S2A (`sfig02_A.R`, `replicated_full_frozen_scope`)**: PB Harmony UMAP (`data_small/pb_harmony_thin.rds`, `334,914` cells, deterministic 100k stratified raster display) colored by frozen PB diseases (`Healthy, AS, GA, JIA, JIA+TNF, OA, PsA, RA, TNF`; `IA` absent per Owner `e1286`).
+2. **S2B (`sfig02_B.R`, `replicated_full`)**: 2×2 uniform-square (`coord_fixed(1)`) PB lineage marker UMAPs (`CD3D, CD27, CD79A, CD14` from `pb_harmony_thin.rds$expr_key`).
+3. **S2C (`sfig02_C.R`, `partial_subcluster_max_log2fc_sampled_bg`)**: PB 4-major-lineage (`T/NK, Myeloid, B, Other`) differential expression volcano from `data_small/s6_major_cluster_volcano.tsv.gz` mapped via `pb_harmony_thin.rds` (`41` fine subclusters `0..40` mapped to majority major lineage). Consistent with `Fig 1J`, the y-axis is honestly labeled `Max subcluster Log2 FC` (taking the maximum positive `avg_log2FC` per gene across constituent subclusters) with `32,800` sampled background rows in PB (`800 × 41` clusters) + `top200_up/down` and Top-5 labeled markers per lineage.
+4. **S2D (`sfig02_D.R`, `replicated_full`)**: 2×3 uniform-square (`coord_fixed(1)`) Synovium lineage marker UMAPs (`IL7R, CD14, MCAM, CD79A, FLT1, PDGFRA` from `syn_harmony_thin.rds$expr_key`).
+5. **S2E (`sfig02_E.R`, `replicated_full_frozen_scope`)**: PB myeloid Harmony UMAP (`data_small/pb_mye_thin.rds`, `61,621` cells) colored by frozen PB disease groups.
+6. **S2F (`sfig02_F.R`, `partial_replication_available_markers`)**: Stacked uniform-square PB myeloid feature UMAPs showing `S100A8` (top) and `FCGR3A` (bottom) from `pb_mye_thin.rds$expr_key` (`BATF3` is absent from the frozen `pb_mye_thin.rds$expr_key` gene panel and is transparently disclosed rather than fabricated).
+7. **S2G (`sfig02_G.R`, `replicated_full`)**: Native `ape::as.phylo` + `ggraph`/`igraph` unrooted transcriptomic similarity tree of the 12 PB myeloid subclusters from `data_small/similarity_trees.rds$PB_Myeloid$hclust` (Top-20 markers Pearson correlation distance).
+8. **S2H (`sfig02_H.R`, `partial_replication_15_frozen_markers`)**: PB myeloid DotPlot of all 15 frozen contract markers (`CD14, S100A8, S100A9, IL1B, FCGR3A, CNBP, MYC, ENO1, LDHA, LDHB, PKM, ICAM1, CSRNP1, TNFSF14, HLA-DRA`) across 12 subclusters from `data_small/s_wave2to4_subcluster_markers_summary.tsv` (subset of the full original 50-gene panel; transparently disclosed as partial marker set).

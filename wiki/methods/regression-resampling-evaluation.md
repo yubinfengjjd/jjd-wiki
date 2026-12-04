@@ -87,7 +87,9 @@ data_contract:
 implementations:
 - id: summarize-predictions
   title: 折外预测指标汇总
+  impl_tier: default
   language: Python
+  modality: Clinical / Regression
   entrypoint: code/summarize_predictions.py:summarize
   dependencies:
   - numpy

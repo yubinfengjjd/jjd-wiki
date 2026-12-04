@@ -1,0 +1,24 @@
+# Figure 6 Methodological Disclosure & Companion Notes (`fig06`)
+
+- **Paper**: Wang et al., *Journal of Translational Medicine* (2026) 24:673 (`PMC13169754`)
+- **Canvas & Imposition**: `13.60 × 10.85 in` compact single-page vector PDF (`figures/fig06.pdf`), 1.000000 pure-translation PyMuPDF imposition of 12 real atomic panel PDFs (`fig06_A/B/C/E/F/L/M/N/O/P/Q/R.pdf`) in a dense 3-row layout (`0.0%` placeholder boxes; `fig06_C` built via `src/figures/jtm_primitives.R::plot_jtm_corr_scatter()`), embedded `Times New Roman`, zero internal QA disclaimers on figure canvas (Iron Law 7A & 2026-12-03 Gap Two-Tier Rule).
+
+## Replicated Bulk & External scRNA Cohorts (12/18 Panels Full Real Data)
+1. **6A (`GSE89408`, `n = 202`) & 6B (`GSE55235`, `n = 30`)**: `CNBP⁺ macrophage` bulk ssGSEA (`data_small/s12_bulk_scores.tsv`) across `Healthy`, `OA`, and `RA` with exact two-sided Wilcoxon *P* from `data_small/s12_group_wilcox.tsv`.
+2. **6C (`GSE225731`, `n = 74`)**: `CNBP⁺ macrophage` bulk ssGSEA vs `TJC28`, `SJC28`, `VASM`, and `DAS28CRP` with exact signed Spearman `R`, *P*, and BH `FDR` from `data_small/s12_spearman.tsv` (zero negative clamping).
+   - **Age + sex adjusted HC3 robust multivariable sensitivity (`data_small/s12_lm_forest.tsv`)**: `TJC28` (`beta = 33.88`, `p_hc3 = 0.00180`), `SJC28` (`beta = 30.03`, `p_hc3 = 0.00186`), `VASM` (`p_hc3 = 0.521`), `DAS28CRP` (`p_hc3 = 0.221`).
+3. **6E (`GSE46750`, `n = 24`) & 6F (`GSE82107`, `n = 17`)**: Half-violin (`gghalves::geom_half_violin`) + inner boxplot comparing `Normal/reactive` vs `Inflammatory` (`P = 0.008`) and `Healthy` vs `OA` (`P = 0.019`), exact from `data_small/s12_group_wilcox.tsv`.
+4. **6L–6O (`GSE243917`, `n = 21,956` RA myeloid cells across 11 donors, `data_small/val_gse243917_thin.tsv.gz`)**:
+   - `6L`: External RA myeloid UMAP across subtypes `M-0..M-14` (`tidydr::theme_dr` + `ggrastr`).
+   - `6M`: Top-7 RA myeloid subtype proportions (`n = 11` RA donors; `GSE243917` public deposit contains RA donors only without paired OA, hence donor-level boxplots + top summary donut are rendered honestly without fabricating an OA column).
+   - `6N` & `6O` (`partial_replication_proxy_endpoint`): Native `ggridges::geom_density_ridges` / `geom_density_ridges_gradient` of 4-gene mean expression proxy modules (`MYC/ANXA1/CD86/LYZ` and `CD14/CD163/S100A8/S100A9`) across top-7 RA myeloid subtypes (`Kruskal–Wallis P < 2.2e-16`), explicitly disclosed as partial-replication proxy endpoints relative to the original paper's full `CNBP⁺` macrophage AUCell signature and `T cell differentiation involved in immune response` AUCell score (not included in frozen `val_gse243917_thin.tsv.gz`).
+5. **6P–6R (`GSE134420`, `n = 15,483` mouse SIA synovial mononuclear phagocytes, `data_small/val_sc_thin.rds$GSE134420`)**:
+   - `6P`: Mouse SIA myeloid UMAP (`clusters 0..9`).
+   - `6Q`: Alluvial subcluster proportion flow across `SIA_0`, `SIA_1`, `SIA_2`, `SIA_5`.
+   - `6R` (`partial_replication_proxy_endpoint`): Stacked `Cnbp` single-gene half-violins (`gghalves`) and 5-gene `Myc/Eno1/Pkm/Ldha/Ldhb` glycolytic proxy module boxplots + jitter (`Kruskal–Wallis P < 2.2e-16`), explicitly disclosed as partial-replication proxy endpoints relative to the original paper's mouse `CNBP⁺` macrophage and T-cell differentiation AUCell signatures (not precomputed in frozen `val_sc_thin.rds$GSE134420`).
+
+## External Objectively Unavailable Slots (6/18 Panels — Two-Tier Gap Policy, Omitted from Canvas)
+All 6 slots below represent **external objectively unavailable cohorts/labels** (not internal computable omissions). Per the 2026-12-03 Gap Two-Tier Rule and Plan A compact layout standard, they are cleanly omitted from the figure canvas (eliminating ~35% empty placeholder area while conserving exact JTM panel letters `A–C, E–F, L–R`) and transparently documented here and in `figures/fig06_source.json`:
+- **6D (`GSE277596`)**: Public GEO metadata (`metadata_i`/`metadata_q`) contains `Diagnosis/Tissue/PID/Populations` (`121,561` cells, `73` unique PIDs: `48 PsA`, `9 OA`, `16 Control`) but **omits clinical treatment-response labels** (`Responder/Nonresponder/Refractory`; `response_columns_in_public_geo_metadata: []` in `runs/s12_wave2_closure_receipt.json`). Donor-clustered disease comparison was audited (`median_prop_mo_mf`: PsA `0.4641` vs Control `0.1423`, `P = 2.955e-11`; PsA vs OA `0.6178`, `P = 0.2742`), and treatment-response stratification was NOT silently replaced by diagnosis.
+- **6G (`E-MTAB-11611`) & 6H (`E-MTAB-6141`)**: Raw FASTQ-only ArrayExpress cohorts excluded per Gate 1 Option B.
+- **6I, 6J, 6K (`E-MTAB-8322`)**: Frozen as `excluded_partial_replication_approved` per Owner `e1286` (81 raw files cached on `big-ram` after EBI Fire partial-transfer interruptions; `0` processed samples in `val_sc_thin.rds`).

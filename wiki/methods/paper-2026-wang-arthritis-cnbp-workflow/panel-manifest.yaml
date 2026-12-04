@@ -1,0 +1,2913 @@
+schema_version: 2
+paper_id: 2026-wang-arthritis-cnbp
+workflow_id: paper-2026-wang-arthritis-cnbp-workflow
+doi: 10.1186/s12967-026-08075-4
+notes_archive: notes/README.md
+panels:
+- panel_key: fig01/B
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1B replicated panel
+  curation_cluster: C01
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Basic bars/pie/radar/slope/2D contour
+    one-offs。
+- panel_key: fig01/C
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1C replicated panel
+  curation_cluster: C01
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Basic bars/pie/radar/slope/2D contour
+    one-offs。
+- panel_key: fig01/D
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1D replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: fig01/E
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: black-canvas-kde-umap-density
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1E replicated panel
+  curation_cluster: A04
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 black-canvas-kde-umap-density；JTM 2026 black-canvas
+    magma 2D-KDE + dashed cluster contours。
+- panel_key: fig01/F
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: cell-prop-flow-bar
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig01/fig01_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1F replicated panel
+  curation_cluster: B12
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 cell-prop-flow-bar 骨架并 100% 覆写 JTM 2026 原刊皮肤；Alluvial stacked
+    proportion flow (deferred from Stage 7A per Owner e1523 9-template scope)。
+- panel_key: fig01/G
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1G replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: fig01/H
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1H replicated panel
+  curation_cluster: C01
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Basic bars/pie/radar/slope/2D contour
+    one-offs。
+- panel_key: fig01/I
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1I replicated panel
+  curation_cluster: C01
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Basic bars/pie/radar/slope/2D contour
+    one-offs。
+- panel_key: fig01/J
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: multi-cluster-strip-volcano
+  methods:
+  - differential-expression
+  script_path: code/panels/fig01/fig01_J.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1J replicated panel
+  curation_cluster: A06
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 multi-cluster-strip-volcano；JTM 2026 parallel multi-cluster
+    strip volcano + ggrepel。
+- panel_key: fig01/K
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig01/fig01_K.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1K replicated panel
+  curation_cluster: C01
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Basic bars/pie/radar/slope/2D contour
+    one-offs。
+- panel_key: fig02/A
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig02/fig02_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2A replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: fig02/B
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: roe-centered-colorbar-heatmap
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig02/fig02_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2B replicated panel
+  curation_cluster: B10
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 roe-centered-colorbar-heatmap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Log2(Ro/e)
+    heatmap + top/left composition stacked bars (moved out of A07)。
+- panel_key: fig02/C
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig02/fig02_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2C replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: fig02/D
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig02/fig02_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2D replicated panel
+  curation_cluster: C02
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Paper-specific R(o/e) lollipops/dotplots/lines
+    (sfig11_F cap-arrow rule documented in playbook)。
+- panel_key: fig02/E
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig02/fig02_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2E replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: fig02/F
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig02/fig02_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2F replicated panel
+  curation_cluster: C05
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；External-missing disclosure / dual-ellipse
+    Venn / 1000x permutation histogram。
+- panel_key: fig02/G
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: monocle3-umap-pseudotime
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig02/fig02_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2G replicated panel
+  curation_cluster: B09
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 monocle3-umap-pseudotime 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: fig02/H
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig02/fig02_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2H replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: fig02/I
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: borderless-violin-pointrange
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig02/fig02_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2I replicated panel
+  curation_cluster: B06
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 borderless-violin-pointrange 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: fig02/J
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig02/fig02_J.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2J replicated panel
+  curation_cluster: B02
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-feature-umap-grid 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: fig02/K
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: outlier-free-classic-grouped-boxplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig02/fig02_K.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2K replicated panel
+  curation_cluster: B05
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 outlier-free-classic-grouped-boxplot 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: fig02/L
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2L
+  panel_letter: L
+  evidence_tier: local_recompute
+  template_id: gseavis-multigrid-running-es
+  methods:
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_L.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2L replicated panel
+  curation_cluster: B13
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 gseavis-multigrid-running-es 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM dual-pathway skin override。
+- panel_key: fig02/M
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2M
+  panel_letter: M
+  evidence_tier: local_recompute
+  template_id: circlize-quarterarc-multitrack-roe
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig02/fig02_M.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2M replicated panel
+  curation_cluster: A02
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 circlize-quarterarc-multitrack-roe；JTM 2026 skin
+    (90°/180° shared-scale circlize rings)。
+- panel_key: fig02/N
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2N
+  panel_letter: N
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig02/fig02_N.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2N replicated panel
+  curation_cluster: C03
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Fixed-node TF networks / profile
+    lines / 2D CellChat scatter。
+- panel_key: fig03/A
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig03/fig03_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3A replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: fig03/B
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: unrooted-transcriptomic-tree-hull
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig03/fig03_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3B replicated panel
+  curation_cluster: A05
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 unrooted-transcriptomic-tree-hull；JTM 2026 unrooted
+    ape+ggtree + translucent lineage hulls。
+- panel_key: fig03/C
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig03/fig03_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3C replicated panel
+  curation_cluster: B02
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-feature-umap-grid 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: fig03/D
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: black-canvas-kde-umap-density
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig03/fig03_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3D replicated panel
+  curation_cluster: A04
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 black-canvas-kde-umap-density；JTM 2026 black-canvas
+    magma 2D-KDE + dashed cluster contours。
+- panel_key: fig03/E
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig03/fig03_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3E replicated panel
+  curation_cluster: B03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 seurat-classic-openaxis-dotplot 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (sfig06_E disk-verified 9-marker DotPlot)。
+- panel_key: fig03/F
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig03/fig03_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3F replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: fig03/G
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig03/fig03_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3G replicated panel
+  curation_cluster: C03
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Fixed-node TF networks / profile
+    lines / 2D CellChat scatter。
+- panel_key: fig03/H
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig03/fig03_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3H replicated panel
+  curation_cluster: C03
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Fixed-node TF networks / profile
+    lines / 2D CellChat scatter。
+- panel_key: fig04/A
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: visium-compact-card-paired-box
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig04/fig04_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig04_notes.md
+  description: Fig. 4A replicated panel
+  curation_cluster: A03
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 visium-compact-card-paired-box；JTM 2026 green-header
+    Visium card + paired narrow boxplot。
+- panel_key: fig04/B
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: ggtern-gradient-spatial-ternary
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig04/fig04_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig04_notes.md
+  description: Fig. 4B replicated panel
+  curation_cluster: A01
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 ggtern-gradient-spatial-ternary；JTM 2026 skin (tri-color
+    gradient bg + dual ternary)。
+- panel_key: fig04/C
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig04/fig04_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig04_notes.md
+  description: Fig. 4C replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: fig05/A
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig05/fig05_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5A replicated panel
+  curation_cluster: B02
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-feature-umap-grid 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: fig05/B
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig05/fig05_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5B replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: fig05/C
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig05/fig05_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5C replicated panel
+  curation_cluster: C03
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Fixed-node TF networks / profile
+    lines / 2D CellChat scatter。
+- panel_key: fig05/D
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: grouped-spearman-lm-scatter
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig05/fig05_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5D replicated panel
+  curation_cluster: B08
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 grouped-spearman-lm-scatter 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + unified 7.5pt dot token (deferred to P1 enhancement)。
+- panel_key: fig05/E
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: gam-pseudotime-gene-curves
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig05/fig05_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5E replicated panel
+  curation_cluster: B09
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 gam-pseudotime-gene-curves 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: fig05/F
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: visium-compact-card-paired-box
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig05/fig05_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5F replicated panel
+  curation_cluster: A03
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 visium-compact-card-paired-box；JTM 2026 green-header
+    Visium card + paired narrow boxplot。
+- panel_key: fig06/A
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig06/fig06_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6A replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: fig06/B
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig06/fig06_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6B replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: fig06/C
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: grouped-spearman-lm-scatter
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig06/fig06_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6C replicated panel
+  curation_cluster: B08
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 grouped-spearman-lm-scatter 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + unified 7.5pt dot token (deferred to P1 enhancement)。
+- panel_key: fig06/E
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig06/fig06_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6E replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: fig06/F
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig06/fig06_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6F replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: fig06/L
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6L
+  panel_letter: L
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig06/fig06_L.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6L replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: fig06/M
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6M
+  panel_letter: M
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig06/fig06_M.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6M replicated panel
+  curation_cluster: C01
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Basic bars/pie/radar/slope/2D contour
+    one-offs。
+- panel_key: fig06/N
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6N
+  panel_letter: N
+  evidence_tier: local_recompute
+  template_id: monocle3-umap-pseudotime
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig06/fig06_N.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6N replicated panel
+  curation_cluster: B09
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 monocle3-umap-pseudotime 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: fig06/O
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6O
+  panel_letter: O
+  evidence_tier: local_recompute
+  template_id: gam-pseudotime-gene-curves
+  methods:
+  - trajectory-inference
+  script_path: code/panels/fig06/fig06_O.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6O replicated panel
+  curation_cluster: B09
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 gam-pseudotime-gene-curves 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: fig06/P
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6P
+  panel_letter: P
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig06/fig06_P.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6P replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: fig06/Q
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6Q
+  panel_letter: Q
+  evidence_tier: local_recompute
+  template_id: cell-prop-flow-bar
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig06/fig06_Q.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6Q replicated panel
+  curation_cluster: B12
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 cell-prop-flow-bar 骨架并 100% 覆写 JTM 2026 原刊皮肤；Alluvial stacked
+    proportion flow (deferred from Stage 7A per Owner e1523 9-template scope)。
+- panel_key: fig06/R
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6R
+  panel_letter: R
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig06/fig06_R.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6R replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: fig07/A
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig07/fig07_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7A replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: fig07/B
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: cell-prop-flow-bar
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig07/fig07_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7B replicated panel
+  curation_cluster: B12
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 cell-prop-flow-bar 骨架并 100% 覆写 JTM 2026 原刊皮肤；Alluvial stacked
+    proportion flow (deferred from Stage 7A per Owner e1523 9-template scope)。
+- panel_key: fig07/C
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: black-canvas-kde-umap-density
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig07/fig07_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7C replicated panel
+  curation_cluster: A04
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 black-canvas-kde-umap-density；JTM 2026 black-canvas
+    magma 2D-KDE + dashed cluster contours。
+- panel_key: fig07/D
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig07/fig07_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7D replicated panel
+  curation_cluster: C03
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Fixed-node TF networks / profile
+    lines / 2D CellChat scatter。
+- panel_key: fig07/E
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: borderless-violin-pointrange
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig07/fig07_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7E replicated panel
+  curation_cluster: B06
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 borderless-violin-pointrange 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: fig07/F
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: borderless-violin-pointrange
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig07/fig07_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7F replicated panel
+  curation_cluster: B06
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 borderless-violin-pointrange 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: fig07/G
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig07/fig07_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7G replicated panel
+  curation_cluster: C02
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Paper-specific R(o/e) lollipops/dotplots/lines
+    (sfig11_F cap-arrow rule documented in playbook)。
+- panel_key: fig07/H
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig07/fig07_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7H replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: fig07/I
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig07/fig07_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7I replicated panel
+  curation_cluster: C02
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Paper-specific R(o/e) lollipops/dotplots/lines
+    (sfig11_F cap-arrow rule documented in playbook)。
+- panel_key: fig07/J
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: functional-grouped-physical-cell-heatmap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig07/fig07_J.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7J replicated panel
+  curation_cluster: A07
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 functional-grouped-physical-cell-heatmap；JTM 2026
+    physical-mm-locked ComplexHeatmap + row-split group bar。
+- panel_key: fig07/K
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: circlize-quarterarc-multitrack-roe
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/fig07/fig07_K.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7K replicated panel
+  curation_cluster: A02
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 circlize-quarterarc-multitrack-roe；JTM 2026 skin
+    (90°/180° shared-scale circlize rings)。
+- panel_key: fig07/L
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7L
+  panel_letter: L
+  evidence_tier: local_recompute
+  template_id: grouped-spearman-lm-scatter
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig07/fig07_L.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7L replicated panel
+  curation_cluster: B08
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 grouped-spearman-lm-scatter 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + unified 7.5pt dot token (deferred to P1 enhancement)。
+- panel_key: fig07/M
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7M
+  panel_letter: M
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig07/fig07_M.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7M replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: fig07/N
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7N
+  panel_letter: N
+  evidence_tier: local_recompute
+  template_id: grouped-spearman-lm-scatter
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/fig07/fig07_N.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7N replicated panel
+  curation_cluster: B08
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 grouped-spearman-lm-scatter 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + unified 7.5pt dot token (deferred to P1 enhancement)。
+- panel_key: fig07/O
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7O
+  panel_letter: O
+  evidence_tier: local_recompute
+  template_id: cellchat-single-prgn-bottomleft-bubble
+  methods:
+  - cell-cell-communication
+  script_path: code/panels/fig07/fig07_O.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7O replicated panel
+  curation_cluster: B14
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 cellchat-single-prgn-bottomleft-bubble 骨架并 100% 覆写 JTM
+    2026 原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: fig08/A
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: visium-compact-card-paired-box
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/fig08/fig08_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig08_notes.md
+  description: Fig. 8A replicated panel
+  curation_cluster: A03
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 visium-compact-card-paired-box；JTM 2026 green-header
+    Visium card + paired narrow boxplot。
+- panel_key: sfig01-12967-2026-8075-moesm1-e/A
+  figure: Supplementary Fig. 1
+  figure_slug: sfig01-12967-2026-8075-moesm1-e
+  panel: S1A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - batch-integration
+  script_path: code/panels/sfig01/sfig01_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig01_notes.md
+  description: Supplementary Fig. 1A replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig01-12967-2026-8075-moesm1-e/B
+  figure: Supplementary Fig. 1
+  figure_slug: sfig01-12967-2026-8075-moesm1-e
+  panel: S1B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - batch-integration
+  script_path: code/panels/sfig01/sfig01_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig01_notes.md
+  description: Supplementary Fig. 1B replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig02-12967-2026-8075-moesm1-e/A
+  figure: Supplementary Fig. 2
+  figure_slug: sfig02-12967-2026-8075-moesm1-e
+  panel: S2A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig02/sfig02_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig02_notes.md
+  description: Supplementary Fig. 2A replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig02-12967-2026-8075-moesm1-e/B
+  figure: Supplementary Fig. 2
+  figure_slug: sfig02-12967-2026-8075-moesm1-e
+  panel: S2B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig02/sfig02_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig02_notes.md
+  description: Supplementary Fig. 2B replicated panel
+  curation_cluster: B02
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-feature-umap-grid 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig02-12967-2026-8075-moesm1-e/C
+  figure: Supplementary Fig. 2
+  figure_slug: sfig02-12967-2026-8075-moesm1-e
+  panel: S2C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: multi-cluster-strip-volcano
+  methods:
+  - differential-expression
+  script_path: code/panels/sfig02/sfig02_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig02_notes.md
+  description: Supplementary Fig. 2C replicated panel
+  curation_cluster: A06
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 multi-cluster-strip-volcano；JTM 2026 parallel multi-cluster
+    strip volcano + ggrepel。
+- panel_key: sfig02-12967-2026-8075-moesm1-e/D
+  figure: Supplementary Fig. 2
+  figure_slug: sfig02-12967-2026-8075-moesm1-e
+  panel: S2D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig02/sfig02_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig02_notes.md
+  description: Supplementary Fig. 2D replicated panel
+  curation_cluster: B02
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-feature-umap-grid 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig02-12967-2026-8075-moesm1-e/E
+  figure: Supplementary Fig. 2
+  figure_slug: sfig02-12967-2026-8075-moesm1-e
+  panel: S2E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig02/sfig02_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig02_notes.md
+  description: Supplementary Fig. 2E replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig02-12967-2026-8075-moesm1-e/F
+  figure: Supplementary Fig. 2
+  figure_slug: sfig02-12967-2026-8075-moesm1-e
+  panel: S2F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig02/sfig02_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig02_notes.md
+  description: Supplementary Fig. 2F replicated panel
+  curation_cluster: B02
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-feature-umap-grid 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig02-12967-2026-8075-moesm1-e/G
+  figure: Supplementary Fig. 2
+  figure_slug: sfig02-12967-2026-8075-moesm1-e
+  panel: S2G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: unrooted-transcriptomic-tree-hull
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig02/sfig02_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig02_notes.md
+  description: Supplementary Fig. 2G replicated panel
+  curation_cluster: A05
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 unrooted-transcriptomic-tree-hull；JTM 2026 unrooted
+    ape+ggtree + translucent lineage hulls。
+- panel_key: sfig02-12967-2026-8075-moesm1-e/H
+  figure: Supplementary Fig. 2
+  figure_slug: sfig02-12967-2026-8075-moesm1-e
+  panel: S2H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig02/sfig02_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig02_notes.md
+  description: Supplementary Fig. 2H replicated panel
+  curation_cluster: B03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 seurat-classic-openaxis-dotplot 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (sfig06_E disk-verified 9-marker DotPlot)。
+- panel_key: sfig03-12967-2026-8075-moesm1-e/A
+  figure: Supplementary Fig. 3
+  figure_slug: sfig03-12967-2026-8075-moesm1-e
+  panel: S3A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  script_path: code/panels/sfig03/sfig03_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig03_notes.md
+  description: Supplementary Fig. 3A replicated panel
+  curation_cluster: C04
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；QC ROGUE resolution 0.1..1.0 sweep
+    barplots。
+- panel_key: sfig03-12967-2026-8075-moesm1-e/B
+  figure: Supplementary Fig. 3
+  figure_slug: sfig03-12967-2026-8075-moesm1-e
+  panel: S3B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  script_path: code/panels/sfig03/sfig03_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig03_notes.md
+  description: Supplementary Fig. 3B replicated panel
+  curation_cluster: C04
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；QC ROGUE resolution 0.1..1.0 sweep
+    barplots。
+- panel_key: sfig03-12967-2026-8075-moesm1-e/C
+  figure: Supplementary Fig. 3
+  figure_slug: sfig03-12967-2026-8075-moesm1-e
+  panel: S3C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  script_path: code/panels/sfig03/sfig03_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig03_notes.md
+  description: Supplementary Fig. 3C replicated panel
+  curation_cluster: C04
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；QC ROGUE resolution 0.1..1.0 sweep
+    barplots。
+- panel_key: sfig03-12967-2026-8075-moesm1-e/E
+  figure: Supplementary Fig. 3
+  figure_slug: sfig03-12967-2026-8075-moesm1-e
+  panel: S3E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  script_path: code/panels/sfig03/sfig03_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig03_notes.md
+  description: Supplementary Fig. 3E replicated panel
+  curation_cluster: C04
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；QC ROGUE resolution 0.1..1.0 sweep
+    barplots。
+- panel_key: sfig03-12967-2026-8075-moesm1-e/F
+  figure: Supplementary Fig. 3
+  figure_slug: sfig03-12967-2026-8075-moesm1-e
+  panel: S3F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  script_path: code/panels/sfig03/sfig03_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig03_notes.md
+  description: Supplementary Fig. 3F replicated panel
+  curation_cluster: C04
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；QC ROGUE resolution 0.1..1.0 sweep
+    barplots。
+- panel_key: sfig03-12967-2026-8075-moesm1-e/G
+  figure: Supplementary Fig. 3
+  figure_slug: sfig03-12967-2026-8075-moesm1-e
+  panel: S3G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - batch-integration
+  script_path: code/panels/sfig03/sfig03_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig03_notes.md
+  description: Supplementary Fig. 3G replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig04-12967-2026-8075-moesm1-e/A
+  figure: Supplementary Fig. 4
+  figure_slug: sfig04-12967-2026-8075-moesm1-e
+  panel: S4A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: ml-111-combo-auc-heatmap
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/sfig04/sfig04_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig04_notes.md
+  description: Supplementary Fig. 4A replicated panel
+  curation_cluster: B11
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 ml-111-combo-auc-heatmap 骨架并 100% 覆写 JTM 2026 原刊皮肤；LODO
+    AUROC cohort-by-threshold heatmaps (moved out of A07)。
+- panel_key: sfig04-12967-2026-8075-moesm1-e/B
+  figure: Supplementary Fig. 4
+  figure_slug: sfig04-12967-2026-8075-moesm1-e
+  panel: S4B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: ml-multimodel-pr-curve
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/sfig04/sfig04_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig04_notes.md
+  description: Supplementary Fig. 4B replicated panel
+  curation_cluster: B16
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 ml-multimodel-pr-curve 骨架并 100% 覆写 JTM 2026 原刊皮肤；7-fold
+    LODO PR curves + exact AUPRC header。
+- panel_key: sfig05-12967-2026-8075-moesm1-e/A
+  figure: Supplementary Fig. 5
+  figure_slug: sfig05-12967-2026-8075-moesm1-e
+  panel: S5A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scmetabolism-multidot-ribbon-lollipop
+  methods:
+  - gene-set-enrichment
+  script_path: code/panels/sfig05/sfig05_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig05_notes.md
+  description: Supplementary Fig. 5A replicated panel
+  curation_cluster: B17
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scmetabolism-multidot-ribbon-lollipop 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM GO-BP lollipop skin override。
+- panel_key: sfig05-12967-2026-8075-moesm1-e/B
+  figure: Supplementary Fig. 5
+  figure_slug: sfig05-12967-2026-8075-moesm1-e
+  panel: S5B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig05/sfig05_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig05_notes.md
+  description: Supplementary Fig. 5B replicated panel
+  curation_cluster: B02
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-feature-umap-grid 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig05-12967-2026-8075-moesm1-e/C
+  figure: Supplementary Fig. 5
+  figure_slug: sfig05-12967-2026-8075-moesm1-e
+  panel: S5C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig05/sfig05_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig05_notes.md
+  description: Supplementary Fig. 5C replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: sfig05-12967-2026-8075-moesm1-e/D
+  figure: Supplementary Fig. 5
+  figure_slug: sfig05-12967-2026-8075-moesm1-e
+  panel: S5D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig05/sfig05_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig05_notes.md
+  description: Supplementary Fig. 5D replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: sfig05-12967-2026-8075-moesm1-e/E
+  figure: Supplementary Fig. 5
+  figure_slug: sfig05-12967-2026-8075-moesm1-e
+  panel: S5E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig05/sfig05_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig05_notes.md
+  description: Supplementary Fig. 5E replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig05-12967-2026-8075-moesm1-e/F
+  figure: Supplementary Fig. 5
+  figure_slug: sfig05-12967-2026-8075-moesm1-e
+  panel: S5F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: irgsea-activated-upset
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/sfig05/sfig05_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig05_notes.md
+  description: Supplementary Fig. 5F replicated panel
+  curation_cluster: B15
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 irgsea-activated-upset 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig06-12967-2026-8075-moesm1-e/A
+  figure: Supplementary Fig. 6
+  figure_slug: sfig06-12967-2026-8075-moesm1-e
+  panel: S6A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig06/sfig06_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig06_notes.md
+  description: Supplementary Fig. 6A replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig06-12967-2026-8075-moesm1-e/B
+  figure: Supplementary Fig. 6
+  figure_slug: sfig06-12967-2026-8075-moesm1-e
+  panel: S6B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig06/sfig06_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig06_notes.md
+  description: Supplementary Fig. 6B replicated panel
+  curation_cluster: B02
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-feature-umap-grid 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig06-12967-2026-8075-moesm1-e/C
+  figure: Supplementary Fig. 6
+  figure_slug: sfig06-12967-2026-8075-moesm1-e
+  panel: S6C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig06/sfig06_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig06_notes.md
+  description: Supplementary Fig. 6C replicated panel
+  curation_cluster: B03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 seurat-classic-openaxis-dotplot 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (sfig06_E disk-verified 9-marker DotPlot)。
+- panel_key: sfig06-12967-2026-8075-moesm1-e/D
+  figure: Supplementary Fig. 6
+  figure_slug: sfig06-12967-2026-8075-moesm1-e
+  panel: S6D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: monocle3-umap-pseudotime
+  methods:
+  - trajectory-inference
+  script_path: code/panels/sfig06/sfig06_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig06_notes.md
+  description: Supplementary Fig. 6D replicated panel
+  curation_cluster: B09
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 monocle3-umap-pseudotime 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig06-12967-2026-8075-moesm1-e/E
+  figure: Supplementary Fig. 6
+  figure_slug: sfig06-12967-2026-8075-moesm1-e
+  panel: S6E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig06/sfig06_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig06_notes.md
+  description: Supplementary Fig. 6E replicated panel
+  curation_cluster: B03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 seurat-classic-openaxis-dotplot 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (sfig06_E disk-verified 9-marker DotPlot)。
+- panel_key: sfig06-12967-2026-8075-moesm1-e/F
+  figure: Supplementary Fig. 6
+  figure_slug: sfig06-12967-2026-8075-moesm1-e
+  panel: S6F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig06/sfig06_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig06_notes.md
+  description: Supplementary Fig. 6F replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig06-12967-2026-8075-moesm1-e/G
+  figure: Supplementary Fig. 6
+  figure_slug: sfig06-12967-2026-8075-moesm1-e
+  panel: S6G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: ml-111-combo-auc-heatmap
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/sfig06/sfig06_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig06_notes.md
+  description: Supplementary Fig. 6G replicated panel
+  curation_cluster: B11
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 ml-111-combo-auc-heatmap 骨架并 100% 覆写 JTM 2026 原刊皮肤；LODO
+    AUROC cohort-by-threshold heatmaps (moved out of A07)。
+- panel_key: sfig06-12967-2026-8075-moesm1-e/H
+  figure: Supplementary Fig. 6
+  figure_slug: sfig06-12967-2026-8075-moesm1-e
+  panel: S6H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig06/sfig06_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig06_notes.md
+  description: Supplementary Fig. 6H replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig06-12967-2026-8075-moesm1-e/I
+  figure: Supplementary Fig. 6
+  figure_slug: sfig06-12967-2026-8075-moesm1-e
+  panel: S6I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig06/sfig06_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig06_notes.md
+  description: Supplementary Fig. 6I replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig07-12967-2026-8075-moesm1-e/A
+  figure: Supplementary Fig. 7
+  figure_slug: sfig07-12967-2026-8075-moesm1-e
+  panel: S7A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig07/sfig07_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig07_notes.md
+  description: Supplementary Fig. 7A replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: sfig07-12967-2026-8075-moesm1-e/B
+  figure: Supplementary Fig. 7
+  figure_slug: sfig07-12967-2026-8075-moesm1-e
+  panel: S7B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig07/sfig07_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig07_notes.md
+  description: Supplementary Fig. 7B replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: sfig07-12967-2026-8075-moesm1-e/C
+  figure: Supplementary Fig. 7
+  figure_slug: sfig07-12967-2026-8075-moesm1-e
+  panel: S7C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig07/sfig07_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig07_notes.md
+  description: Supplementary Fig. 7C replicated panel
+  curation_cluster: B02
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-feature-umap-grid 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig07-12967-2026-8075-moesm1-e/D
+  figure: Supplementary Fig. 7
+  figure_slug: sfig07-12967-2026-8075-moesm1-e
+  panel: S7D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: outlier-free-classic-grouped-boxplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig07/sfig07_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig07_notes.md
+  description: Supplementary Fig. 7D replicated panel
+  curation_cluster: B05
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 outlier-free-classic-grouped-boxplot 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig07-12967-2026-8075-moesm1-e/E
+  figure: Supplementary Fig. 7
+  figure_slug: sfig07-12967-2026-8075-moesm1-e
+  panel: S7E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig07/sfig07_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig07_notes.md
+  description: Supplementary Fig. 7E replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: sfig07-12967-2026-8075-moesm1-e/F
+  figure: Supplementary Fig. 7
+  figure_slug: sfig07-12967-2026-8075-moesm1-e
+  panel: S7F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: gam-pseudotime-gene-curves
+  methods:
+  - trajectory-inference
+  script_path: code/panels/sfig07/sfig07_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig07_notes.md
+  description: Supplementary Fig. 7F replicated panel
+  curation_cluster: B09
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 gam-pseudotime-gene-curves 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig07-12967-2026-8075-moesm1-e/G
+  figure: Supplementary Fig. 7
+  figure_slug: sfig07-12967-2026-8075-moesm1-e
+  panel: S7G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: gam-pseudotime-gene-curves
+  methods:
+  - trajectory-inference
+  script_path: code/panels/sfig07/sfig07_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig07_notes.md
+  description: Supplementary Fig. 7G replicated panel
+  curation_cluster: B09
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 gam-pseudotime-gene-curves 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig07-12967-2026-8075-moesm1-e/H
+  figure: Supplementary Fig. 7
+  figure_slug: sfig07-12967-2026-8075-moesm1-e
+  panel: S7H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig07/sfig07_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig07_notes.md
+  description: Supplementary Fig. 7H replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: sfig08-12967-2026-8075-moesm1-e/A
+  figure: Supplementary Fig. 8
+  figure_slug: sfig08-12967-2026-8075-moesm1-e
+  panel: S8A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: visium-compact-card-paired-box
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig08/sfig08_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig08_notes.md
+  description: Supplementary Fig. 8A replicated panel
+  curation_cluster: A03
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 visium-compact-card-paired-box；JTM 2026 green-header
+    Visium card + paired narrow boxplot。
+- panel_key: sfig08-12967-2026-8075-moesm1-e/B
+  figure: Supplementary Fig. 8
+  figure_slug: sfig08-12967-2026-8075-moesm1-e
+  panel: S8B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig08/sfig08_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig08_notes.md
+  description: Supplementary Fig. 8B replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: sfig08-12967-2026-8075-moesm1-e/C
+  figure: Supplementary Fig. 8
+  figure_slug: sfig08-12967-2026-8075-moesm1-e
+  panel: S8C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig08/sfig08_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig08_notes.md
+  description: Supplementary Fig. 8C replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig08-12967-2026-8075-moesm1-e/D
+  figure: Supplementary Fig. 8
+  figure_slug: sfig08-12967-2026-8075-moesm1-e
+  panel: S8D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig08/sfig08_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig08_notes.md
+  description: Supplementary Fig. 8D replicated panel
+  curation_cluster: C05
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；External-missing disclosure / dual-ellipse
+    Venn / 1000x permutation histogram。
+- panel_key: sfig09-12967-2026-8075-moesm1-e/A
+  figure: Supplementary Fig. 9
+  figure_slug: sfig09-12967-2026-8075-moesm1-e
+  panel: S9A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: multivar-lm-adjusted-forest
+  methods:
+  - regression-resampling-evaluation
+  script_path: code/panels/sfig09/sfig09_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig09_notes.md
+  description: Supplementary Fig. 9A replicated panel
+  curation_cluster: A09
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 multivar-lm-adjusted-forest；JTM 2026 multivariable
+    linear Beta ± 95% CI (null=0) + P/FDR table。
+- panel_key: sfig10-12967-2026-8075-moesm1-e/E
+  figure: Supplementary Fig. 10
+  figure_slug: sfig10-12967-2026-8075-moesm1-e
+  panel: S10E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig10/sfig10_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig10_notes.md
+  description: Supplementary Fig. 10E replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig10-12967-2026-8075-moesm1-e/F
+  figure: Supplementary Fig. 10
+  figure_slug: sfig10-12967-2026-8075-moesm1-e
+  panel: S10F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig10/sfig10_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig10_notes.md
+  description: Supplementary Fig. 10F replicated panel
+  curation_cluster: B03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 seurat-classic-openaxis-dotplot 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (sfig06_E disk-verified 9-marker DotPlot)。
+- panel_key: sfig10-12967-2026-8075-moesm1-e/G
+  figure: Supplementary Fig. 10
+  figure_slug: sfig10-12967-2026-8075-moesm1-e
+  panel: S10G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig10/sfig10_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig10_notes.md
+  description: Supplementary Fig. 10G replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig10-12967-2026-8075-moesm1-e/H
+  figure: Supplementary Fig. 10
+  figure_slug: sfig10-12967-2026-8075-moesm1-e
+  panel: S10H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig10/sfig10_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig10_notes.md
+  description: Supplementary Fig. 10H replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: sfig10-12967-2026-8075-moesm1-e/I
+  figure: Supplementary Fig. 10
+  figure_slug: sfig10-12967-2026-8075-moesm1-e
+  panel: S10I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig10/sfig10_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig10_notes.md
+  description: Supplementary Fig. 10I replicated panel
+  curation_cluster: B03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 seurat-classic-openaxis-dotplot 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (sfig06_E disk-verified 9-marker DotPlot)。
+- panel_key: sfig10-12967-2026-8075-moesm1-e/J
+  figure: Supplementary Fig. 10
+  figure_slug: sfig10-12967-2026-8075-moesm1-e
+  panel: S10J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: borderless-violin-pointrange
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig10/sfig10_J.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig10_notes.md
+  description: Supplementary Fig. 10J replicated panel
+  curation_cluster: B06
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 borderless-violin-pointrange 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig10-12967-2026-8075-moesm1-e/K
+  figure: Supplementary Fig. 10
+  figure_slug: sfig10-12967-2026-8075-moesm1-e
+  panel: S10K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig10/sfig10_K.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig10_notes.md
+  description: Supplementary Fig. 10K replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig10-12967-2026-8075-moesm1-e/L
+  figure: Supplementary Fig. 10
+  figure_slug: sfig10-12967-2026-8075-moesm1-e
+  panel: S10L
+  panel_letter: L
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig10/sfig10_L.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig10_notes.md
+  description: Supplementary Fig. 10L replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig10-12967-2026-8075-moesm1-e/M
+  figure: Supplementary Fig. 10
+  figure_slug: sfig10-12967-2026-8075-moesm1-e
+  panel: S10M
+  panel_letter: M
+  evidence_tier: local_recompute
+  template_id: borderless-violin-pointrange
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig10/sfig10_M.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig10_notes.md
+  description: Supplementary Fig. 10M replicated panel
+  curation_cluster: B06
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 borderless-violin-pointrange 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig10-12967-2026-8075-moesm1-e/N
+  figure: Supplementary Fig. 10
+  figure_slug: sfig10-12967-2026-8075-moesm1-e
+  panel: S10N
+  panel_letter: N
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig10/sfig10_N.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig10_notes.md
+  description: Supplementary Fig. 10N replicated panel
+  curation_cluster: B03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 seurat-classic-openaxis-dotplot 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (sfig06_E disk-verified 9-marker DotPlot)。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/A
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig11/sfig11_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11A replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/B
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig11/sfig11_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11B replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/C
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig11/sfig11_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11C replicated panel
+  curation_cluster: B03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 seurat-classic-openaxis-dotplot 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (sfig06_E disk-verified 9-marker DotPlot)。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/D
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig11/sfig11_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11D replicated panel
+  curation_cluster: B02
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-feature-umap-grid 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/E
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig11/sfig11_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11E replicated panel
+  curation_cluster: C01
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Basic bars/pie/radar/slope/2D contour
+    one-offs。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/F
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/sfig11/sfig11_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11F replicated panel
+  curation_cluster: C02
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Paper-specific R(o/e) lollipops/dotplots/lines
+    (sfig11_F cap-arrow rule documented in playbook)。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/G
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig11/sfig11_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11G replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/H
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig11/sfig11_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11H replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/I
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: stacked-zero-gap-multi-method-violin
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/sfig11/sfig11_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11I replicated panel
+  curation_cluster: B07
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 stacked-zero-gap-multi-method-violin 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/J
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: stacked-zero-gap-multi-method-violin
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/sfig11/sfig11_J.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11J replicated panel
+  curation_cluster: B07
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 stacked-zero-gap-multi-method-violin 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/L
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11L
+  panel_letter: L
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/sfig11/sfig11_L.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11L replicated panel
+  curation_cluster: C02
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Paper-specific R(o/e) lollipops/dotplots/lines
+    (sfig11_F cap-arrow rule documented in playbook)。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/M
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11M
+  panel_letter: M
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig11/sfig11_M.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11M replicated panel
+  curation_cluster: B02
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-feature-umap-grid 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/N
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11N
+  panel_letter: N
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig11/sfig11_N.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11N replicated panel
+  curation_cluster: B03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 seurat-classic-openaxis-dotplot 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (sfig06_E disk-verified 9-marker DotPlot)。
+- panel_key: sfig11-12967-2026-8075-moesm1-e/O
+  figure: Supplementary Fig. 11
+  figure_slug: sfig11-12967-2026-8075-moesm1-e
+  panel: S11O
+  panel_letter: O
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig11/sfig11_O.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig11_notes.md
+  description: Supplementary Fig. 11O replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig12-12967-2026-8075-moesm1-e/A
+  figure: Supplementary Fig. 12
+  figure_slug: sfig12-12967-2026-8075-moesm1-e
+  panel: S12A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig12/sfig12_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig12_notes.md
+  description: Supplementary Fig. 12A replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig12-12967-2026-8075-moesm1-e/B
+  figure: Supplementary Fig. 12
+  figure_slug: sfig12-12967-2026-8075-moesm1-e
+  panel: S12B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: scrna-feature-umap-grid
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig12/sfig12_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig12_notes.md
+  description: Supplementary Fig. 12B replicated panel
+  curation_cluster: B02
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-feature-umap-grid 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override。
+- panel_key: sfig12-12967-2026-8075-moesm1-e/C
+  figure: Supplementary Fig. 12
+  figure_slug: sfig12-12967-2026-8075-moesm1-e
+  panel: S12C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: seurat-classic-openaxis-dotplot
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig12/sfig12_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig12_notes.md
+  description: Supplementary Fig. 12C replicated panel
+  curation_cluster: B03
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 seurat-classic-openaxis-dotplot 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (sfig06_E disk-verified 9-marker DotPlot)。
+- panel_key: sfig12-12967-2026-8075-moesm1-e/D
+  figure: Supplementary Fig. 12
+  figure_slug: sfig12-12967-2026-8075-moesm1-e
+  panel: S12D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - cell-proportion-composition
+  script_path: code/panels/sfig12/sfig12_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig12_notes.md
+  description: Supplementary Fig. 12D replicated panel
+  curation_cluster: C02
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；Paper-specific R(o/e) lollipops/dotplots/lines
+    (sfig11_F cap-arrow rule documented in playbook)。
+- panel_key: sfig12-12967-2026-8075-moesm1-e/E
+  figure: Supplementary Fig. 12
+  figure_slug: sfig12-12967-2026-8075-moesm1-e
+  panel: S12E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: scrna-celltype-umap
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig12/sfig12_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig12_notes.md
+  description: Supplementary Fig. 12E replicated panel
+  curation_cluster: B01
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 scrna-celltype-umap 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + 100% JTM skin override (not reuse_identical)。
+- panel_key: sfig12-12967-2026-8075-moesm1-e/F
+  figure: Supplementary Fig. 12
+  figure_slug: sfig12-12967-2026-8075-moesm1-e
+  panel: S12F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: stacked-zero-gap-multi-method-violin
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/sfig12/sfig12_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig12_notes.md
+  description: Supplementary Fig. 12F replicated panel
+  curation_cluster: B07
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 stacked-zero-gap-multi-method-violin 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig12-12967-2026-8075-moesm1-e/G
+  figure: Supplementary Fig. 12
+  figure_slug: sfig12-12967-2026-8075-moesm1-e
+  panel: S12G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig12/sfig12_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig12_notes.md
+  description: Supplementary Fig. 12G replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig12-12967-2026-8075-moesm1-e/H
+  figure: Supplementary Fig. 12
+  figure_slug: sfig12-12967-2026-8075-moesm1-e
+  panel: S12H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: classic-grouped-boxplot-outliers-bh
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig12/sfig12_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig12_notes.md
+  description: Supplementary Fig. 12H replicated panel
+  curation_cluster: B04
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 classic-grouped-boxplot-outliers-bh 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig12-12967-2026-8075-moesm1-e/I
+  figure: Supplementary Fig. 12
+  figure_slug: sfig12-12967-2026-8075-moesm1-e
+  panel: S12I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: grouped-spearman-lm-scatter
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig12/sfig12_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig12_notes.md
+  description: Supplementary Fig. 12I replicated panel
+  curation_cluster: B08
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 grouped-spearman-lm-scatter 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + unified 7.5pt dot token (deferred to P1 enhancement)。
+- panel_key: sfig12-12967-2026-8075-moesm1-e/J
+  figure: Supplementary Fig. 12
+  figure_slug: sfig12-12967-2026-8075-moesm1-e
+  panel: S12J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: grouped-spearman-lm-scatter
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig12/sfig12_J.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig12_notes.md
+  description: Supplementary Fig. 12J replicated panel
+  curation_cluster: B08
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 grouped-spearman-lm-scatter 骨架并 100% 覆写 JTM 2026 原刊皮肤；Skeleton
+    reuse + unified 7.5pt dot token (deferred to P1 enhancement)。
+- panel_key: sfig12-12967-2026-8075-moesm1-e/K
+  figure: Supplementary Fig. 12
+  figure_slug: sfig12-12967-2026-8075-moesm1-e
+  panel: S12K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - cell-type-annotation
+  script_path: code/panels/sfig12/sfig12_K.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig12_notes.md
+  description: Supplementary Fig. 12K replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: sfig13-12967-2026-8075-moesm1-e/A
+  figure: Supplementary Fig. 13
+  figure_slug: sfig13-12967-2026-8075-moesm1-e
+  panel: S13A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: visium-multislice-uniform-square-grid
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig13/sfig13_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig13_notes.md
+  description: Supplementary Fig. 13A replicated panel
+  curation_cluster: B18
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有模板 visium-multislice-uniform-square-grid 骨架并 100% 覆写 JTM 2026
+    原刊皮肤；Skeleton reuse + 100% JTM skin override。
+- panel_key: sfig13-12967-2026-8075-moesm1-e/B
+  figure: Supplementary Fig. 13
+  figure_slug: sfig13-12967-2026-8075-moesm1-e
+  panel: S13B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: split-half-violin-raincloud-box
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig13/sfig13_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig13_notes.md
+  description: Supplementary Fig. 13B replicated panel
+  curation_cluster: A08
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律7/8/12金标模板 split-half-violin-raincloud-box；JTM 2026 gghalves
+    half-violin + embedded white box + coord_cartesian。
+- panel_key: sfig13-12967-2026-8075-moesm1-e/C
+  figure: Supplementary Fig. 13
+  figure_slug: sfig13-12967-2026-8075-moesm1-e
+  panel: S13C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - spatial-transcriptomics-microenvironment
+  script_path: code/panels/sfig13/sfig13_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/sfig13_notes.md
+  description: Supplementary Fig. 13C replicated panel
+  curation_cluster: C05
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: 本论文特定一次性面板，保留于工作流 code/panels/；External-missing disclosure / dual-ellipse
+    Venn / 1000x permutation histogram。

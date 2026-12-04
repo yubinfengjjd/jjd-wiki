@@ -1,0 +1,2304 @@
+{
+  "schema_version": 1,
+  "paper_id": "2026-wang-arthritis-cnbp",
+  "workflow_id": "paper-2026-wang-arthritis-cnbp-workflow",
+  "generated_at": "2026-12-04T09:45:56.823163+00:00",
+  "total_panels": 153,
+  "panels": [
+    {
+      "panel_key": "fig01/B",
+      "script_path": "code/panels/fig01/fig01_B.R",
+      "script_sha256": "9497ba9a132a5b8a3172dc7f88285a06a3b76baf22b27681f110803f227684b0",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig01/C",
+      "script_path": "code/panels/fig01/fig01_C.R",
+      "script_sha256": "4ae995de4cba01afed25aed863361abb723a5772bf8b8134dc85d01cea927d66",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig01/D",
+      "script_path": "code/panels/fig01/fig01_D.R",
+      "script_sha256": "94ac6f342c674ef2c6cce81237506de74797adc08d0af54ab5ea8a032ee817bc",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig01/E",
+      "script_path": "code/panels/fig01/fig01_E.R",
+      "script_sha256": "ce6fefcef03b1d34b0e636ae216483bbc84b269f76e6c83db5730aa22837af49",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig01/F",
+      "script_path": "code/panels/fig01/fig01_F.R",
+      "script_sha256": "1ffdb83333597de50beb59cd273cf8676407b4d39e64aaf7ce6cc8b480451c1d",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig01/G",
+      "script_path": "code/panels/fig01/fig01_G.R",
+      "script_sha256": "f7c7093269313fd4c80a42d1b15c0fb79b6e7daf3abe229fdd721bcf7721883a",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig01/H",
+      "script_path": "code/panels/fig01/fig01_H.R",
+      "script_sha256": "9d6beda214bee7e223d6abe50900651c5ec1ce769ef6cd8a96a9230fe789172b",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig01/I",
+      "script_path": "code/panels/fig01/fig01_I.R",
+      "script_sha256": "600fb282763ded2884a3af3b41e3662ab9cb89366a9f498700257aa1340b66ac",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig01/J",
+      "script_path": "code/panels/fig01/fig01_J.R",
+      "script_sha256": "a2f786797e7898cef91d0135cad6f181cd86b1b48b1eed18ad54f524f83d80d4",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig01/K",
+      "script_path": "code/panels/fig01/fig01_K.R",
+      "script_sha256": "6262f15b6fd2e75b49bc86318dc3d6df0f395d3a4765e13cbd94e6ff8602ea0c",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/A",
+      "script_path": "code/panels/fig02/fig02_A.R",
+      "script_sha256": "9756bd2b11550656a76559e805464970ebc13684d97ad5a29b30de00b04a7f54",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/B",
+      "script_path": "code/panels/fig02/fig02_B.R",
+      "script_sha256": "8fec14f8fa20310418069884ab2fb63fd4ec86517b4f4f084f3f82aea01bb048",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/C",
+      "script_path": "code/panels/fig02/fig02_C.R",
+      "script_sha256": "43c1a11c6939a9e343ab96d3be2b84c74eead9a1b32004b4a7b154908f630df2",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/D",
+      "script_path": "code/panels/fig02/fig02_D.R",
+      "script_sha256": "7385bf31c46f3f5d09ea7ad906674e268af93e1ee3c8d1a760374a55ef34a288",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/E",
+      "script_path": "code/panels/fig02/fig02_E.R",
+      "script_sha256": "cc09809dc2ac9500f7d1a7f3482f02149ef8496306caaca18e26e653881c0f2c",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/F",
+      "script_path": "code/panels/fig02/fig02_F.R",
+      "script_sha256": "b1735b94002b1c99ed4c05ca53433448c7a23573dd1acd0067e5a3c03ec8b310",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/G",
+      "script_path": "code/panels/fig02/fig02_G.R",
+      "script_sha256": "cc47e4138ce8797a757a5a638e14e004b1c57c1b5a1b1d18d74421ded7bd4948",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/H",
+      "script_path": "code/panels/fig02/fig02_H.R",
+      "script_sha256": "8d67a87c0f6312db49616fad41e477e3b59887c42a9812ad6013d2f1e6546508",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/I",
+      "script_path": "code/panels/fig02/fig02_I.R",
+      "script_sha256": "d94cfe3b5f8bed3aa71e5a812f5543fb74ed9c8445eb1ef1adcb5439bba5407f",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/J",
+      "script_path": "code/panels/fig02/fig02_J.R",
+      "script_sha256": "f94d9ad83376a6615b69fbf38779f4199476aad5812a3e00d64b6dae5888ccb1",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/K",
+      "script_path": "code/panels/fig02/fig02_K.R",
+      "script_sha256": "a63bc26e8bc90fd1f5868ce6e36a6ec35865a68196cc95b659865f2f54f6bc23",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/L",
+      "script_path": "code/panels/fig02/fig02_L.R",
+      "script_sha256": "3ae7d27023b99c6789189be822aed1e9918681bb5a03630d962a1e6be6ce5b9c",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/M",
+      "script_path": "code/panels/fig02/fig02_M.R",
+      "script_sha256": "1836aeb8cade4b399f29149fb4a9b4a7484aae197a5b98b549e1423477483314",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig02/N",
+      "script_path": "code/panels/fig02/fig02_N.R",
+      "script_sha256": "8f2ea36c19d5884a37e4a1640ab8bedc62795c8e43591a86eabf5211a2fdf7c2",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig03/A",
+      "script_path": "code/panels/fig03/fig03_A.R",
+      "script_sha256": "c42706efb0e0668e8697719e01b19ad1ceeaa2d597c1d593b9c802be90fafa48",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig03/B",
+      "script_path": "code/panels/fig03/fig03_B.R",
+      "script_sha256": "6df8fa3a29e90a7a20ce213d733fcd487a19a6a2b77ea924477768da041465e3",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig03/C",
+      "script_path": "code/panels/fig03/fig03_C.R",
+      "script_sha256": "a5403fae7d80060e97f7e904d9912cf7c27c48a5ead39e27daf704aeebd189a8",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig03/D",
+      "script_path": "code/panels/fig03/fig03_D.R",
+      "script_sha256": "9312dc771b3e8a9ad097ff3caff7f92b01916a40d41ff6e0d9573fb3a827f121",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig03/E",
+      "script_path": "code/panels/fig03/fig03_E.R",
+      "script_sha256": "726405a8dcfaae1aaaccb7a37defbe5ea9e1078a4c644e4207f10a2b4f5b12e9",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig03/F",
+      "script_path": "code/panels/fig03/fig03_F.R",
+      "script_sha256": "27b30525e9deaf78ce82b72d7e25740dc8c24b9c77edad4e738a7ddbfaa1cc2f",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig03/G",
+      "script_path": "code/panels/fig03/fig03_G.R",
+      "script_sha256": "4aed5e072919cf525775d8a6624ac2939e1691d0d1d093cbfcf9f2cb5b3b2feb",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig03/H",
+      "script_path": "code/panels/fig03/fig03_H.R",
+      "script_sha256": "bf1cda70b2a30919f0a5a66c2c6a754e397496eec134d5c125bd6768bcec9cef",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig04/A",
+      "script_path": "code/panels/fig04/fig04_A.R",
+      "script_sha256": "2e6e1a5c87e01983f4176fb1bf7cce81c0032a092e618b3fc8a1072de0997536",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig04/B",
+      "script_path": "code/panels/fig04/fig04_B.R",
+      "script_sha256": "111628774924b180e43f2d17ea2f58a26db2e5b751e51784195c64c140d5deaa",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig04/C",
+      "script_path": "code/panels/fig04/fig04_C.R",
+      "script_sha256": "9e3e85d4353322b667ac244a4132dc89c7aad996dce343ec49efec719588dc77",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig05/A",
+      "script_path": "code/panels/fig05/fig05_A.R",
+      "script_sha256": "16d16aaf4d085749a07de78135e7d068123367dd4d685ee4ed36a983166a7075",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig05/B",
+      "script_path": "code/panels/fig05/fig05_B.R",
+      "script_sha256": "dbd067cca1579a57fb1fcd6d478e6578f2b7fa4f6b322c94bc0dc3f5b7714cc3",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig05/C",
+      "script_path": "code/panels/fig05/fig05_C.R",
+      "script_sha256": "0a4101f9b9c48f0aaf7718fa1c3a08c748e2bd8aa2daaa0de289372e2ae1f496",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig05/D",
+      "script_path": "code/panels/fig05/fig05_D.R",
+      "script_sha256": "949e1b7ae103db144782db006afb3d149b79643a6c93e4a7528f4ed92225729e",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig05/E",
+      "script_path": "code/panels/fig05/fig05_E.R",
+      "script_sha256": "8fe096ec793815e282edd96836242f926a682033146b52a5a65c91344c51b124",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig05/F",
+      "script_path": "code/panels/fig05/fig05_F.R",
+      "script_sha256": "12d7705d1a2e0f25d3f1b1fa711414104a19a21eff12fe1f66c388b241fbfd8c",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig06/A",
+      "script_path": "code/panels/fig06/fig06_A.R",
+      "script_sha256": "1ea5b75373e3fd805a2706217e12981e4c2256a6242cc5a0e6f667c9d1ebf21a",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig06/B",
+      "script_path": "code/panels/fig06/fig06_B.R",
+      "script_sha256": "ea97e209688825ddecbfdb5984a471a2f6a85d593805d5906c7dc37d9d9baad2",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig06/C",
+      "script_path": "code/panels/fig06/fig06_C.R",
+      "script_sha256": "afc5975dde8f096abb3456910af2a2fbaecbe57173d7464f1335aaf422cef889",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig06/E",
+      "script_path": "code/panels/fig06/fig06_E.R",
+      "script_sha256": "83cb8795243536ecf2b87c43dbffc4710a782015782b730b00fcb476d1d7fb34",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig06/F",
+      "script_path": "code/panels/fig06/fig06_F.R",
+      "script_sha256": "64d66cca963c742580422b1551c17ac6c87023d3ef0080a5e6fc8e561fd319c1",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig06/L",
+      "script_path": "code/panels/fig06/fig06_L.R",
+      "script_sha256": "24ad5a055194decb5fbe9fe5bf90543ffc972d7e259aadbf40ecfddfc7fa705c",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig06/M",
+      "script_path": "code/panels/fig06/fig06_M.R",
+      "script_sha256": "49b0789d6d6d1e06bc80c32860843e51af7bbc05682482f7464e1e58e0d9d592",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig06/N",
+      "script_path": "code/panels/fig06/fig06_N.R",
+      "script_sha256": "eeaf36c75809a04fee94fe646268aad3dd3cf611c7be30c23da371927c42f995",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig06/O",
+      "script_path": "code/panels/fig06/fig06_O.R",
+      "script_sha256": "d577a37ddf6c0bdea821f9a9ed7e8530692daa249d2d0081e8e5a3f1721a2922",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig06/P",
+      "script_path": "code/panels/fig06/fig06_P.R",
+      "script_sha256": "5e78198e660c88e32fdddef8d26cf1e9920509e47688762e11968a4add1ac9d5",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig06/Q",
+      "script_path": "code/panels/fig06/fig06_Q.R",
+      "script_sha256": "a55a07bd4921192809da8a2814c8b47738ed13aea3f60268cd24512a28b5cda6",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig06/R",
+      "script_path": "code/panels/fig06/fig06_R.R",
+      "script_sha256": "84e955c3011d1423671c64396c0ac0ff801ae255df101780eb2094b0a0ab1896",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/A",
+      "script_path": "code/panels/fig07/fig07_A.R",
+      "script_sha256": "91ed231f6ecc285256d40216664f3c855ba96553d7457330e8feb9662c79d6dc",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/B",
+      "script_path": "code/panels/fig07/fig07_B.R",
+      "script_sha256": "a1647afca41f9e31fdd24033e0e961f7a5e430fde3bc04e54e14360bd46bc75a",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/C",
+      "script_path": "code/panels/fig07/fig07_C.R",
+      "script_sha256": "25599f94ea239bb8b622b0d43f2a800d33ea220578f9b8f7ad8402a3860829a7",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/D",
+      "script_path": "code/panels/fig07/fig07_D.R",
+      "script_sha256": "aa2ba02c594122aeb1455639cdc9d9d56c27b1ef575769d514f4fefe0a1bdc88",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/E",
+      "script_path": "code/panels/fig07/fig07_E.R",
+      "script_sha256": "5576b07753f3fe22d7a2619ebedced3e9911535476bf31ccb16ca5751ce304ef",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/F",
+      "script_path": "code/panels/fig07/fig07_F.R",
+      "script_sha256": "0424ec8db06084306e7ad12748ec73822e882ae1e2dd6da28dd6132be2e84dd4",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/G",
+      "script_path": "code/panels/fig07/fig07_G.R",
+      "script_sha256": "ccc05835e3a6086711423b4b76e9b1dab1c000b783957b9cd5a710ee21f2f91b",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/H",
+      "script_path": "code/panels/fig07/fig07_H.R",
+      "script_sha256": "a77a88594edd936fb7262bb9d92dff4fc8d93aa78ccd707a5e95afe17ecd7c34",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/I",
+      "script_path": "code/panels/fig07/fig07_I.R",
+      "script_sha256": "aef5d5be84ff45674eedf2c5d3572673bb430c47d612bac8d03f894959a100a1",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/J",
+      "script_path": "code/panels/fig07/fig07_J.R",
+      "script_sha256": "7a6837b8ce3c64fd5e524f8c7d7a95a36a6c0cd7e65bcc85e5602ab0677f9144",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/K",
+      "script_path": "code/panels/fig07/fig07_K.R",
+      "script_sha256": "eaf6967aff1d0157db155353068c4a02cbe1b8b9623bfa833c769bddb74f5a18",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/L",
+      "script_path": "code/panels/fig07/fig07_L.R",
+      "script_sha256": "a908e1c7efa3951a00aacb0ce14b0a728f8d8912219b6fb156f8991da8ee5da1",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/M",
+      "script_path": "code/panels/fig07/fig07_M.R",
+      "script_sha256": "91a33a26861ee0a9aed858fcdfcab9250da5a3f6b16c517ba92a3be71cb45acb",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/N",
+      "script_path": "code/panels/fig07/fig07_N.R",
+      "script_sha256": "fac72307a5552b0138fd9e700385f6d8ba03e9fb82fe55f7d48c40c8d628a242",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig07/O",
+      "script_path": "code/panels/fig07/fig07_O.R",
+      "script_sha256": "9767f51310c76d67b156418b53cdf6503ffb155497af18d06e395a72bbd3910f",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "fig08/A",
+      "script_path": "code/panels/fig08/fig08_A.R",
+      "script_sha256": "8f44d574a6e5a5508758bf4f93635f635540d500ff9ea6032cc024228d5ffa19",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/fig08_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig01-12967-2026-8075-moesm1-e/A",
+      "script_path": "code/panels/sfig01/sfig01_A.R",
+      "script_sha256": "02c698469e2bf8e996f5a9b7ebf6e3bc836847a91b3fb9744055949a7b22b913",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig01-12967-2026-8075-moesm1-e/B",
+      "script_path": "code/panels/sfig01/sfig01_B.R",
+      "script_sha256": "60cd118ff7f7e7949f09629408287ed157b472bf90833ea6d0bbc1afd99858fb",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig01_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig02-12967-2026-8075-moesm1-e/A",
+      "script_path": "code/panels/sfig02/sfig02_A.R",
+      "script_sha256": "2de503ab031db8940be59dab66865ed74addda43b037c55dac4791c7e14d2282",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig02-12967-2026-8075-moesm1-e/B",
+      "script_path": "code/panels/sfig02/sfig02_B.R",
+      "script_sha256": "a56e68ef6cd8001c585d688b3a0ed94628d530ed8b0fc8930f32426984af65fd",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig02-12967-2026-8075-moesm1-e/C",
+      "script_path": "code/panels/sfig02/sfig02_C.R",
+      "script_sha256": "f0e7ab5e5a26abec15e871ffe32f31f946723446e4013eed21b749381f2f1936",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig02-12967-2026-8075-moesm1-e/D",
+      "script_path": "code/panels/sfig02/sfig02_D.R",
+      "script_sha256": "4a6bc30587bc37a5c575858b0bbe4a3eb75fc5a06aa70247873e98300bf73eee",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig02-12967-2026-8075-moesm1-e/E",
+      "script_path": "code/panels/sfig02/sfig02_E.R",
+      "script_sha256": "504511b3419d1bef38091670d296b41aeb20b02b536d710cf3717e64bfcc6617",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig02-12967-2026-8075-moesm1-e/F",
+      "script_path": "code/panels/sfig02/sfig02_F.R",
+      "script_sha256": "914f53a21fe04b54a54a5ac1e16a19b5d69a189b10c0f9361e23c0098c0c8e8b",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig02-12967-2026-8075-moesm1-e/G",
+      "script_path": "code/panels/sfig02/sfig02_G.R",
+      "script_sha256": "9ec2db13873df43a6e8ffc65aefd3c0303a8f188d1c3a1cd52f1c8bf185ebe00",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig02-12967-2026-8075-moesm1-e/H",
+      "script_path": "code/panels/sfig02/sfig02_H.R",
+      "script_sha256": "8f64a1e01150d1f12d08aadb8cd04f934ed3265238d27d0e8e9b27bddd44cd55",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig02_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig03-12967-2026-8075-moesm1-e/A",
+      "script_path": "code/panels/sfig03/sfig03_A.R",
+      "script_sha256": "e3bc365e1aa903b9e3dec920e98a30c688b55b5e5bac43fad77cd588c7492540",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig03-12967-2026-8075-moesm1-e/B",
+      "script_path": "code/panels/sfig03/sfig03_B.R",
+      "script_sha256": "8e0846d3ff1f6500bd56031e220cb1eda85fc078b14c8d1a23fbad20e5071b1b",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig03-12967-2026-8075-moesm1-e/C",
+      "script_path": "code/panels/sfig03/sfig03_C.R",
+      "script_sha256": "99aa648afe80828c3e67a94cfd54ed71171b34c2084b1564df271506702ad733",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig03-12967-2026-8075-moesm1-e/E",
+      "script_path": "code/panels/sfig03/sfig03_E.R",
+      "script_sha256": "5f94fc4bcfa02244b2cd854617924adceaa2dd5a659620895f8f15c7004ac554",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig03-12967-2026-8075-moesm1-e/F",
+      "script_path": "code/panels/sfig03/sfig03_F.R",
+      "script_sha256": "1ee19fb5848cfdfb98f6c921732feded8690c90c3022039285ce39732eae0db0",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig03-12967-2026-8075-moesm1-e/G",
+      "script_path": "code/panels/sfig03/sfig03_G.R",
+      "script_sha256": "01cc27677caffbd18b658e0eb517cfe2582bc12a1cf89f33563692425c6ae8a7",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig03_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig04-12967-2026-8075-moesm1-e/A",
+      "script_path": "code/panels/sfig04/sfig04_A.R",
+      "script_sha256": "051047f49b033ea9a9ffaa2ce9e51ca19ec53a57642a0a1e43390fdbb98b6019",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig04-12967-2026-8075-moesm1-e/B",
+      "script_path": "code/panels/sfig04/sfig04_B.R",
+      "script_sha256": "a31227658c535a8b7df5f3a20f2b67fd8b739afab7dc41e7d7114364cd0aeb1c",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig04_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig05-12967-2026-8075-moesm1-e/A",
+      "script_path": "code/panels/sfig05/sfig05_A.R",
+      "script_sha256": "e53955242edf8e13452533d97f986d5003318bec1335df2b04a935b39405a0a7",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig05-12967-2026-8075-moesm1-e/B",
+      "script_path": "code/panels/sfig05/sfig05_B.R",
+      "script_sha256": "d36ce78713953ac5b22a03283b130777200fcbc0d17d5c883832ba3a4d6286dc",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig05-12967-2026-8075-moesm1-e/C",
+      "script_path": "code/panels/sfig05/sfig05_C.R",
+      "script_sha256": "815fc20ec66ba1c28a7cb0dfc4addf2e5e4d69e182ff15d765959f863464674b",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig05-12967-2026-8075-moesm1-e/D",
+      "script_path": "code/panels/sfig05/sfig05_D.R",
+      "script_sha256": "7ff6cc0de087225f1927cd271acc9f4e601c7173a8be1b6036df4b1dec2a30ca",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig05-12967-2026-8075-moesm1-e/E",
+      "script_path": "code/panels/sfig05/sfig05_E.R",
+      "script_sha256": "274285a4c08dc353be24e685821ed14e5a4ffada3f8b0a4764240ea67bab9f02",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig05-12967-2026-8075-moesm1-e/F",
+      "script_path": "code/panels/sfig05/sfig05_F.R",
+      "script_sha256": "b584d0f4cfb94c419d47c7961871193f4b04810642a1f19ee42f3c002adfe757",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig05_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig06-12967-2026-8075-moesm1-e/A",
+      "script_path": "code/panels/sfig06/sfig06_A.R",
+      "script_sha256": "9d3d7e2d16de8cfc61844b7e1f8059a3783b96a5b3f3c7d1f379d20888820166",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig06-12967-2026-8075-moesm1-e/B",
+      "script_path": "code/panels/sfig06/sfig06_B.R",
+      "script_sha256": "5dab51bc331152fbb4d5661379329739c45eea8059b05e7fa0d29c0c02126142",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig06-12967-2026-8075-moesm1-e/C",
+      "script_path": "code/panels/sfig06/sfig06_C.R",
+      "script_sha256": "1de2b5d5f1dc3840c5be0b9d70cbc576d4710e5563357e6f8b45112b7c00f4f7",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig06-12967-2026-8075-moesm1-e/D",
+      "script_path": "code/panels/sfig06/sfig06_D.R",
+      "script_sha256": "cab0a2328552ae267c06c1a592447f826cc98dc7ef27fefd79b150a5df4af938",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig06-12967-2026-8075-moesm1-e/E",
+      "script_path": "code/panels/sfig06/sfig06_E.R",
+      "script_sha256": "e14996714cf0df594179c4d1ce4e44c9bf520fad1c59d27e4fe36eba0f94393a",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig06-12967-2026-8075-moesm1-e/F",
+      "script_path": "code/panels/sfig06/sfig06_F.R",
+      "script_sha256": "8906d8ea67c0c41709c464cffa143aa2ee96b1f4614283515b95f6321eaad7dc",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig06-12967-2026-8075-moesm1-e/G",
+      "script_path": "code/panels/sfig06/sfig06_G.R",
+      "script_sha256": "2b2981ee57875ae337adda48544831b2cecb60ebcd9c99fdc8dd50aad9c4c086",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig06-12967-2026-8075-moesm1-e/H",
+      "script_path": "code/panels/sfig06/sfig06_H.R",
+      "script_sha256": "6a7eace599a026de0958cee8e5ecc08ba324c8a459d2b7856a0af9fe184f3e05",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig06-12967-2026-8075-moesm1-e/I",
+      "script_path": "code/panels/sfig06/sfig06_I.R",
+      "script_sha256": "7c563a42217648c3a01c004012555427c3e784a4336224b3ec0f8006c454785d",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig06_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig07-12967-2026-8075-moesm1-e/A",
+      "script_path": "code/panels/sfig07/sfig07_A.R",
+      "script_sha256": "689a7dc43b2c907bcff99b4f9a7b5eea7c4cb84d48e425c913f29069dad3aa99",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig07-12967-2026-8075-moesm1-e/B",
+      "script_path": "code/panels/sfig07/sfig07_B.R",
+      "script_sha256": "0a686ed6eda27927c98d98bbc1f17a451cbb3bea505d9e78df04269972c31408",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig07-12967-2026-8075-moesm1-e/C",
+      "script_path": "code/panels/sfig07/sfig07_C.R",
+      "script_sha256": "47da6d3954899859d2b670cf938f58abe9ebe597b8fbeb53a6fde8a302842a1b",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig07-12967-2026-8075-moesm1-e/D",
+      "script_path": "code/panels/sfig07/sfig07_D.R",
+      "script_sha256": "a867e4a7a529387b013fad443276c3b1b5dcad748319a3d00d4ee6c50842b40f",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig07-12967-2026-8075-moesm1-e/E",
+      "script_path": "code/panels/sfig07/sfig07_E.R",
+      "script_sha256": "2584467e3357b75c2791e49b66580a8fbdbcc8de68bd53bad6af27ca6aa69220",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig07-12967-2026-8075-moesm1-e/F",
+      "script_path": "code/panels/sfig07/sfig07_F.R",
+      "script_sha256": "5b6e6400a119f6ca07c0f09a9b69605ff704eeeb2ee95475a3d29ab0f35a4def",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig07-12967-2026-8075-moesm1-e/G",
+      "script_path": "code/panels/sfig07/sfig07_G.R",
+      "script_sha256": "41776d76be1714e2d6d3a7a9cc07f6a4bc25edb54097348520df85d06fc8c6e3",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig07-12967-2026-8075-moesm1-e/H",
+      "script_path": "code/panels/sfig07/sfig07_H.R",
+      "script_sha256": "626ef157e2293f31b68e0c5a94389f663b46ac7e7c2eb35fff357b27b54615db",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig07_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig08-12967-2026-8075-moesm1-e/A",
+      "script_path": "code/panels/sfig08/sfig08_A.R",
+      "script_sha256": "0061675f2b6d4cb7824abd2a0240023f8672f9153a9c47bb947757c988b34ab2",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig08_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig08-12967-2026-8075-moesm1-e/B",
+      "script_path": "code/panels/sfig08/sfig08_B.R",
+      "script_sha256": "c492e91a6c39432a618d004ae7119c544d6dfbf619305aa5c7b25e5e57b1ee54",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig08_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig08-12967-2026-8075-moesm1-e/C",
+      "script_path": "code/panels/sfig08/sfig08_C.R",
+      "script_sha256": "394080ced0957d00b62216797b6af24ef7823ce82d9ef41f3403338664110ab3",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig08_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig08-12967-2026-8075-moesm1-e/D",
+      "script_path": "code/panels/sfig08/sfig08_D.R",
+      "script_sha256": "66a09cdf580ddc5f4f20605bb5e0c76a71a180e668d7f08b36f8024ba8e1837b",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig08_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig09-12967-2026-8075-moesm1-e/A",
+      "script_path": "code/panels/sfig09/sfig09_A.R",
+      "script_sha256": "ed17bd69ac57e82226d6e6b139d4c99a5f8d69c8d50baeab20c59e50eeb57688",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig09_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig10-12967-2026-8075-moesm1-e/E",
+      "script_path": "code/panels/sfig10/sfig10_E.R",
+      "script_sha256": "06e4885521f6d8c4ff6a6465dd20eea674d4c3b224af8cc9aef07aafe05a3241",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig10_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig10-12967-2026-8075-moesm1-e/F",
+      "script_path": "code/panels/sfig10/sfig10_F.R",
+      "script_sha256": "2446fb8f3803bc6fe022c14167bb8fb2682d1ae0fcb6b06e4e8bf2158b761258",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig10_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig10-12967-2026-8075-moesm1-e/G",
+      "script_path": "code/panels/sfig10/sfig10_G.R",
+      "script_sha256": "17d85b1c1546cdc6be24d1a53d2e1839a6e0927c3ef9734e68535af5d8d6b5bc",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig10_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig10-12967-2026-8075-moesm1-e/H",
+      "script_path": "code/panels/sfig10/sfig10_H.R",
+      "script_sha256": "152aa45fb7bb0f4aa493f0f5e7507e2cad63a728833a0cae3a171c7a4a995423",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig10_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig10-12967-2026-8075-moesm1-e/I",
+      "script_path": "code/panels/sfig10/sfig10_I.R",
+      "script_sha256": "d6063852b5ef6654d81213ed36ec427a610e44a68510f1fe589e2805b28b20c3",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig10_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig10-12967-2026-8075-moesm1-e/J",
+      "script_path": "code/panels/sfig10/sfig10_J.R",
+      "script_sha256": "5fce493a1f186fe8f4ff2a00cf8842e37ab03d638ab8213fa0b3f66d19813d8e",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig10_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig10-12967-2026-8075-moesm1-e/K",
+      "script_path": "code/panels/sfig10/sfig10_K.R",
+      "script_sha256": "e071a8e96bd6a2c4ae465cf13f6bf60de83f4a2a91392a6dd292e7ca4aa17d98",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig10_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig10-12967-2026-8075-moesm1-e/L",
+      "script_path": "code/panels/sfig10/sfig10_L.R",
+      "script_sha256": "6396489cdab91bb751b46fc2cdf930d9481ca3a67cd0d00eba0db1f07f4b6126",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig10_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig10-12967-2026-8075-moesm1-e/M",
+      "script_path": "code/panels/sfig10/sfig10_M.R",
+      "script_sha256": "a1a93670f3a7f4402badaa1d0f465b67f9e14870cfd829b4c483e19c3bf36565",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig10_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig10-12967-2026-8075-moesm1-e/N",
+      "script_path": "code/panels/sfig10/sfig10_N.R",
+      "script_sha256": "4543e592df9729e9de89f5f001868971bfacc58b597758cad3cd38472bb9f1dc",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig10_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/A",
+      "script_path": "code/panels/sfig11/sfig11_A.R",
+      "script_sha256": "bf067f1ef5014752241e4b365a2671dd582e82668bea2ba0f5ad4634043e734f",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/B",
+      "script_path": "code/panels/sfig11/sfig11_B.R",
+      "script_sha256": "76e6d529a90b211b94280b2ff8f49d3ef52ca31d9968e4d0d1abd33e4f9a6528",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/C",
+      "script_path": "code/panels/sfig11/sfig11_C.R",
+      "script_sha256": "a554a87b017629bcae59d8ef6b6dbdb6815748f68a074a0f28b9d11eaf290fe2",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/D",
+      "script_path": "code/panels/sfig11/sfig11_D.R",
+      "script_sha256": "9348b20a666fcfd8d2117af3c14432ad52577aa0ead04bc79e6c21c4ec693666",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/E",
+      "script_path": "code/panels/sfig11/sfig11_E.R",
+      "script_sha256": "038b7e82412664100535e009d5c1c5c0bc0fb9900b321b4414c0fa5451003522",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/F",
+      "script_path": "code/panels/sfig11/sfig11_F.R",
+      "script_sha256": "e066fb50af7739ab812645a59dbdc9bf7ebfb89fc1e93042d243389093c88854",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/G",
+      "script_path": "code/panels/sfig11/sfig11_G.R",
+      "script_sha256": "8baa0d038d25e9512243c644ef188abbb13a174fe4e5837dd9633980bdca4e05",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/H",
+      "script_path": "code/panels/sfig11/sfig11_H.R",
+      "script_sha256": "5aa234f530e80f5a32728922f1c231a4470abc7e65d1800030d72785f62f0c45",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/I",
+      "script_path": "code/panels/sfig11/sfig11_I.R",
+      "script_sha256": "112d00414ffd0305f18fb8156daf7f2cde89e23fad0b245ddd0a011a0492a99a",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/J",
+      "script_path": "code/panels/sfig11/sfig11_J.R",
+      "script_sha256": "8653064648c15e5a913b90b9da646f6cd646c881a74defd37116a044c22da1b7",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/L",
+      "script_path": "code/panels/sfig11/sfig11_L.R",
+      "script_sha256": "71af03c34eaabe5a14b9881bf5adc3c63b538fe84cbdef9c45c8ad27b124d9cb",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/M",
+      "script_path": "code/panels/sfig11/sfig11_M.R",
+      "script_sha256": "a961a0bfd49f575ed5155988274989938d2238c5821b3f8c270d6f6521c4f86e",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/N",
+      "script_path": "code/panels/sfig11/sfig11_N.R",
+      "script_sha256": "91541e20bacf1a5012a60e40cc5ab8c6aeebf632358bf71f2cbffb9e26fd1d9d",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig11-12967-2026-8075-moesm1-e/O",
+      "script_path": "code/panels/sfig11/sfig11_O.R",
+      "script_sha256": "35efb14c821de6fc0e750bc65ec270a4f753f2eb4344856bf4ddf75039c779d5",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig11_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig12-12967-2026-8075-moesm1-e/A",
+      "script_path": "code/panels/sfig12/sfig12_A.R",
+      "script_sha256": "6fcf2c544137c02f42a48cf3c142931ce32cb280fefe25190888e8406cf25d17",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig12_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig12-12967-2026-8075-moesm1-e/B",
+      "script_path": "code/panels/sfig12/sfig12_B.R",
+      "script_sha256": "61860afa5cc934ae974b8fbe7fdc86315175425bd4343afb0f37826a3cc391ff",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig12_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig12-12967-2026-8075-moesm1-e/C",
+      "script_path": "code/panels/sfig12/sfig12_C.R",
+      "script_sha256": "0d0a9460e664126ed5d12f1ef921a5bd4c02e020fb333d0e40569dd556bdc1c4",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig12_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig12-12967-2026-8075-moesm1-e/D",
+      "script_path": "code/panels/sfig12/sfig12_D.R",
+      "script_sha256": "0919cd4dd60fb2fa9bed8752585514ec74fbc28c7dc8e2db47ab743341969acf",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig12_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig12-12967-2026-8075-moesm1-e/E",
+      "script_path": "code/panels/sfig12/sfig12_E.R",
+      "script_sha256": "6cd327dadb011a7c884cb3fa512910d0cbb53a4d93e57f6a6e4fabda8b4fb5f0",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig12_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig12-12967-2026-8075-moesm1-e/F",
+      "script_path": "code/panels/sfig12/sfig12_F.R",
+      "script_sha256": "6075e7907c91727db2612313f87f8ec9169200726293a2e661ebe7a9b1f1d882",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig12_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig12-12967-2026-8075-moesm1-e/G",
+      "script_path": "code/panels/sfig12/sfig12_G.R",
+      "script_sha256": "d3719802166977455a6b43823d95663b43751b7a372d78108ffcc2565271e2c3",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig12_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig12-12967-2026-8075-moesm1-e/H",
+      "script_path": "code/panels/sfig12/sfig12_H.R",
+      "script_sha256": "9b487456bf9c6cd4bc3fcff6be736e1f13b0331dddecab8264fb976bf89e43bf",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig12_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig12-12967-2026-8075-moesm1-e/I",
+      "script_path": "code/panels/sfig12/sfig12_I.R",
+      "script_sha256": "44a95e38cf4239f1b5d201d33b3e11f3a22a774f33e8e0637ff2ddedf277096c",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig12_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig12-12967-2026-8075-moesm1-e/J",
+      "script_path": "code/panels/sfig12/sfig12_J.R",
+      "script_sha256": "2c772498811e781bd2c89dd15daedf86033ed15505485d712210639488d26664",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig12_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig12-12967-2026-8075-moesm1-e/K",
+      "script_path": "code/panels/sfig12/sfig12_K.R",
+      "script_sha256": "e820afe2c5bb3c014cf1f9f29a23d03c71d5d45125d71d7319bf82c7e7f97084",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig12_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig13-12967-2026-8075-moesm1-e/A",
+      "script_path": "code/panels/sfig13/sfig13_A.R",
+      "script_sha256": "1bc3e79156a98f6918a755c68865d9e5d7b39313fcd056d7f49809ce9665b460",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig13_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig13-12967-2026-8075-moesm1-e/B",
+      "script_path": "code/panels/sfig13/sfig13_B.R",
+      "script_sha256": "f952107bd85a31c105ee9275f6103e01aa52e622dfd039a5ac0bccee6dfe47a6",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig13_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    },
+    {
+      "panel_key": "sfig13-12967-2026-8075-moesm1-e/C",
+      "script_path": "code/panels/sfig13/sfig13_C.R",
+      "script_sha256": "b1d9ad8f567b5b6163a0ef988433ff12490a01b5612d16af40dbb5697bbf9fbd",
+      "input_tables": [
+        "01_analysis/panel_data_contract.yaml"
+      ],
+      "notes_file": "notes/sfig13_notes.md",
+      "status": "verified",
+      "state": "verified",
+      "reviewer": "Reviewer-QA",
+      "gate3_by": "Reviewer-QA",
+      "gate3_round": 1,
+      "gate3_reviewed_at": "2026-12-04T06:00:00+00:00"
+    }
+  ]
+}

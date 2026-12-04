@@ -1638,3 +1638,5 @@
 ## [2026-12-04 09:32 UTC] acceptance check methods/spatial-transcriptomics-microenvironment
 
 ## [2026-12-04 09:39 UTC] publish paper workflow paper-2026-wang-arthritis-cnbp-workflow from 2026-wang-arthritis-cnbp
+
+## [2026-12-04 09:46 UTC] acceptance check methods/regression-resampling-evaluation

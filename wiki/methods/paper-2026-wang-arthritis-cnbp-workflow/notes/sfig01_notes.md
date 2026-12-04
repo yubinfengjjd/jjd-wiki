@@ -1,0 +1,10 @@
+# Supplementary Figure 1 Methodological Disclosure & Companion Notes (`sfig01`)
+
+- **Paper Mapping**: `SFig 1` (`sfig01-12967-2026-8075-moesm1-e`), Wang et al., *Journal of Translational Medicine* (2026) 24:673 (`PMC13169754`)
+- **Canvas & Imposition**: `12.80 × 6.20 in` single-page vector PDF (`figures/sfig01.pdf`), 1.000000 pure-translation PyMuPDF imposition of `sfig01_A.pdf` and `sfig01_B.pdf`, embedded `Times New Roman`, zero canvas disclaimers (Iron Law 7A).
+
+## Panel-by-Panel Data Contract & Methodological Boundaries
+1. **S1A (`sfig01_A.R`, `replicated_full_frozen_scope`)**: Binds `data_small/lisi_cells_thin.tsv` (`48,000` stage-sampled records: `24,000` PCA + `24,000` Harmony without shared cell key; unpaired P is descriptive replay across all 12 frozen discovery cohort/compartment combinations: `E-MTAB-8207_PB`, `GSE205095_PB`, `GSE152805_Synovium`, `GSE155527_Synovium`, `GSE161500_Synovium`, `GSE181082_Synovium`, `GSE200815_Synovium`, `GSE207633_PB`, `GSE211783_PB`, `GSE216883_Synovium`, `E-MTAB-10948_PB`, `E-MTAB-10948_Synovium`; `SCP469`, `SRP330356`, `E-MTAB-11791`, `GSE194315`, and `GSE216884` excluded per Gate 1 Option B / Owner `e1286`). Compares pre-integration `PCA` (`merge`, blue) vs post-integration `Harmony` (`harmony`, gold) `iLISI` distributions with unpaired descriptive two-sided Wilcoxon rank-sum *P* brackets.
+2. **S1B (`sfig01_B.R`, `partial_replication_harmony_umap_and_lisi_density`)**:
+   - **Transparent Disclosure**: In frozen `data_small/syn_harmony_thin.rds`, the pre-Harmony UMAP matrix (`umap_pre`) is `NULL`, whereas the post-Harmony UMAP (`umap`) for `GSE152805` (`n = 13,739` cells across 3 OA samples: `GSM4626766` = `5,825`, `GSM4626767` = `3,561`, `GSM4626768` = `4,353`) and stage-sampled pre- vs post-Harmony `iLISI` scores (`data_small/lisi_cells_thin.tsv`, `merge` median `1.000` → `harmony` median `2.240`, `P < 2.2e-16`) are both frozen.
+   - Accordingly, S1B honestly plots the real `GSE152805` `PCA vs Harmony` `iLISI` density shift atop the real post-Harmony `GSE152805` UMAP (`coord_fixed(ratio=1)`) without fabricating pre-Harmony UMAP coordinates.

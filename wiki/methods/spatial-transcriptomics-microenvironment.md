@@ -189,7 +189,7 @@ implementations:
   entrypoint: code/cell2location_nb_spatial_deconv.py:run_cell2location_nb_spatial_deconv
   dependencies:
   - cell2location
-  - scvi-tools
+  - scvi
   - torch
   - anndata
   - numpy
