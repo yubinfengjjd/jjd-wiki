@@ -1682,3 +1682,5 @@
 ## [2026-12-04 12:09 UTC] acceptance check methods/cell-quality-control
 
 ## [2026-12-04 12:09 UTC] acceptance check methods/cell-proportion-composition
+
+## [2026-12-04 12:09 UTC] acceptance check methods/gene-set-enrichment
