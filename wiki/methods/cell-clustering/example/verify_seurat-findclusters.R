@@ -43,9 +43,46 @@ stopifnot(
   identical(pu$k_param, 15L),
   identical(pu$algorithm, 1L),
   identical(pu$algorithm_name, "Louvain"),
+  identical(pu$graph_name, "RNA_pca_snn"),
+  identical(pu$assay, "RNA"),
   nzchar(pu$seurat_version),
   nzchar(pu$seuratobject_version),
   nzchar(pu$estimator)
+)
+
+# MAJOR regression (#5): pre-existing RNA_snn graph MUST NOT contaminate clustering on another assay's reduction (altpca)!
+set.seed(99L)
+nc_alt <- 60L
+cnt_a <- matrix(stats::rpois(40L * nc_alt, lambda = 2), nrow = 40L, ncol = nc_alt,
+                dimnames = list(paste0("AG", 1:40), paste0("AC_", seq_len(nc_alt))))
+cnt_a[1:20, 1:30] <- cnt_a[1:20, 1:30] + 15L
+cnt_a[21:40, 31:60] <- cnt_a[21:40, 31:60] + 15L
+srt_alt <- Seurat::CreateSeuratObject(counts = cnt_a, min.cells = 0, min.features = 0)
+srt_alt <- Seurat::NormalizeData(srt_alt, verbose = FALSE)
+srt_alt <- Seurat::FindVariableFeatures(srt_alt, nfeatures = 40L, verbose = FALSE)
+srt_alt <- Seurat::ScaleData(srt_alt, verbose = FALSE)
+srt_alt <- Seurat::RunPCA(srt_alt, npcs = 10L, verbose = FALSE)
+# Create a second assay 'ALT' with an orthogonal 3-group embedding 'altpca'
+srt_alt[["ALT"]] <- SeuratObject::CreateAssayObject(counts = cnt_a)
+alt_emb <- matrix(stats::rnorm(nc_alt * 5L, sd = 0.05), nrow = nc_alt, ncol = 5L,
+                  dimnames = list(colnames(srt_alt), paste0("ALTPCA_", 1:5)))
+alt_emb[seq(1L, nc_alt, by = 3L), 1] <- 8.0
+alt_emb[seq(2L, nc_alt, by = 3L), 2] <- 8.0
+alt_emb[seq(3L, nc_alt, by = 3L), 3] <- 8.0
+srt_alt[["altpca"]] <- SeuratObject::CreateDimReducObject(embeddings = alt_emb, key = "ALTPCA_", assay = "ALT")
+
+# Clean baseline (no pre-existing RNA_snn)
+res_alt_clean <- run_seurat_clustering(srt_alt, reduction = "altpca", dims = 1:5, resolution = 0.5, k_param = 8L, seed = 11L)
+# Now pollute object with an old RNA_snn graph from RNA pca
+srt_alt_polluted <- Seurat::FindNeighbors(srt_alt, reduction = "pca", dims = 1:5, k.param = 8L, verbose = FALSE)
+stopifnot("RNA_snn" %in% SeuratObject::Graphs(srt_alt_polluted))
+res_alt_polluted <- run_seurat_clustering(srt_alt_polluted, reduction = "altpca", dims = 1:5, resolution = 0.5, k_param = 8L, seed = 11L)
+res_rna_only <- run_seurat_clustering(srt_alt_polluted, reduction = "pca", dims = 1:5, resolution = 0.5, k_param = 8L, seed = 11L)
+stopifnot(
+  identical(res_alt_clean$cluster, res_alt_polluted$cluster),
+  !identical(res_alt_polluted$cluster, res_rna_only$cluster),
+  identical(attr(res_alt_polluted, "params_used")$assay, "ALT"),
+  identical(attr(res_alt_polluted, "params_used")$graph_name, "ALT_altpca_snn")
 )
 
 # Negative guards: invalid algorithm, dims overflow, k_param >= ncol, resolution <= 0, missing reduction, non-Seurat object

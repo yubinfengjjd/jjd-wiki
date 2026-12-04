@@ -1704,3 +1704,5 @@
 ## [2026-12-04 12:17 UTC] acceptance check split-half-violin-raincloud-box
 
 ## [2026-12-04 13:49 UTC] acceptance check methods/cell-clustering
+
+## [2026-12-04 14:18 UTC] acceptance check methods/cell-proportion-composition

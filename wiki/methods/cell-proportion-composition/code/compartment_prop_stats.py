@@ -2,7 +2,8 @@
 
 Adapted from Nirmal et al., Cancer Discovery 2022 (PMC9167783).
 Three-layer governance compliant: generic defaults ('sample_id', 'group', 'cell_type'),
-exposed min_replicates=3 gate, pre-astype(str) missing/blank label guard (error or explicit drop with counts),
+exposed min_replicates=3 gate, strict sample-disjointness guard across compared groups
+(overlap_policy='error'|'mark_untestable'), pre-astype(str) missing/blank label guard,
 and complete params_used receipt with package versions.
 """
 from __future__ import annotations
@@ -45,8 +46,9 @@ def run_compartment_prop_stats(
     compartment_col: str | None = None,
     min_replicates: int = 3,
     missing_policy: str = "error",
+    overlap_policy: str = "error",
 ) -> dict:
-    """Compute per-sample/compartment normalized cell proportions and replicate-gated Mann-Whitney U tests."""
+    """Compute per-sample/compartment normalized cell proportions and disjoint-sample Mann-Whitney U tests."""
     if not isinstance(cells_df, pd.DataFrame) or len(cells_df) == 0:
         raise ValueError("cells_df must be a non-empty DataFrame")
     if isinstance(min_replicates, bool) or not isinstance(min_replicates, (int, np.integer)) or int(min_replicates) < 2:
@@ -54,6 +56,8 @@ def run_compartment_prop_stats(
     min_replicates = int(min_replicates)
     if missing_policy not in ("error", "drop"):
         raise ValueError("missing_policy must be 'error' or 'drop'")
+    if overlap_policy not in ("error", "mark_untestable"):
+        raise ValueError("overlap_policy must be 'error' or 'mark_untestable'")
 
     required = [sample_col, group_col, celltype_col]
     if compartment_col is not None:
@@ -88,14 +92,12 @@ def run_compartment_prop_stats(
     if len(df) == 0:
         raise ValueError("No valid rows remain after dropping missing/blank grouping values")
 
-    # Standardize all grouping columns to str after validating no NA/blank values exist
     for col in required:
         df[col] = df[col].astype(str)
 
     group_keys = [sample_col, group_col] + ([compartment_col] if compartment_col is not None else [])
     all_celltypes = sorted(df[celltype_col].unique().tolist())
 
-    # Complete sample x compartment x celltype table so missing types get proportion 0
     counts = (
         df.groupby(group_keys + [celltype_col], observed=True)
         .size()
@@ -111,7 +113,6 @@ def run_compartment_prop_stats(
     prop_df.rename(columns={celltype_col: "cell_type"}, inplace=True)
     prop_df["total_cells"] = prop_df.groupby(group_keys, observed=True)["count"].transform("sum")
 
-    # Compartment-level summary across groups
     sum_keys = [group_col] + ([compartment_col] if compartment_col is not None else []) + ["cell_type"]
     summary_df = (
         prop_df.groupby(sum_keys, observed=True)["proportion"]
@@ -119,23 +120,40 @@ def run_compartment_prop_stats(
         .reset_index()
     )
 
-    # Pairwise group tests across independent samples/ROIs (gated by min_replicates per side)
+    # Pairwise independent two-sample Mann-Whitney U tests: strictly require disjoint sample_id sets per arm
     test_rows = []
+    n_pairs_overlapping_samples = 0
     split_cols = ([compartment_col] if compartment_col is not None else []) + ["cell_type"]
     for keys, sub in prop_df.groupby(split_cols, observed=True):
         if not isinstance(keys, tuple):
             keys = (keys,)
         groups_present = sorted(sub[group_col].unique().tolist())
-        roi_by_group = {
-            g: g_df.groupby(sample_col, sort=False)["proportion"].mean().to_numpy(dtype=float)
+        roi_series_by_group = {
+            g: g_df.groupby(sample_col, sort=False)["proportion"].mean()
             for g, g_df in sub.groupby(group_col, observed=True)
         }
         for grp_a, grp_b in combinations(groups_present, 2):
-            vals_a = roi_by_group[grp_a]
-            vals_b = roi_by_group[grp_b]
+            sa = roi_series_by_group[grp_a]
+            sb = roi_series_by_group[grp_b]
+            overlap_ids = sorted(set(sa.index.astype(str)) & set(sb.index.astype(str)))
+            n_ov = int(len(overlap_ids))
+            vals_a = sa.to_numpy(dtype=float)
+            vals_b = sb.to_numpy(dtype=float)
             n_roi_a = int(len(vals_a))
             n_roi_b = int(len(vals_b))
-            if n_roi_a < min_replicates or n_roi_b < min_replicates:
+
+            if n_ov > 0:
+                if overlap_policy == "error":
+                    raise ValueError(
+                        f"Overlapping {sample_col!r} values across groups {grp_a!r} and {grp_b!r} "
+                        f"({n_ov} shared sample(s), first: {overlap_ids[0]!r}); independent two-sample "
+                        "Mann-Whitney U requires disjoint samples across arms (use a paired test or set overlap_policy='mark_untestable')"
+                    )
+                n_pairs_overlapping_samples += 1
+                u_stat = np.nan
+                p_val = np.nan
+                status = "untestable_overlapping_samples"
+            elif n_roi_a < min_replicates or n_roi_b < min_replicates:
                 u_stat = np.nan
                 p_val = np.nan
                 status = "untestable_insufficient_replicates"
@@ -155,6 +173,7 @@ def run_compartment_prop_stats(
                 "group_b": grp_b,
                 "n_roi_a": n_roi_a,
                 "n_roi_b": n_roi_b,
+                "n_overlapping_samples": n_ov,
                 "mean_prop_a": round(float(np.mean(vals_a)), 6),
                 "mean_prop_b": round(float(np.mean(vals_b)), 6),
                 "u_statistic": round(u_stat, 4) if np.isfinite(u_stat) else np.nan,
@@ -175,6 +194,7 @@ def run_compartment_prop_stats(
         "compartment_col": compartment_col,
         "min_replicates": min_replicates,
         "missing_policy": missing_policy,
+        "overlap_policy": overlap_policy,
         "n_rows_input": n_rows_input,
         "n_rows_retained": int(len(df)),
         "n_rows_dropped_missing": n_rows_dropped_missing,
@@ -184,10 +204,12 @@ def run_compartment_prop_stats(
         "n_celltypes": int(len(all_celltypes)),
         "n_test_pairs_total": int(len(tests_df)),
         "n_test_pairs_tested": int((tests_df["test_status"] == "tested_mann_whitney_u").sum()) if len(tests_df) > 0 else 0,
+        "n_pairs_overlapping_samples": int(n_pairs_overlapping_samples),
+        "bh_scope": "all_testable_pairs_across_compartments_and_celltypes",
         "scipy_version": scipy.__version__,
         "pandas_version": pd.__version__,
         "numpy_version": np.__version__,
-        "estimator": f"per-sample/compartment proportion normalization + Mann-Whitney U (min_replicates={min_replicates}) + BH-FDR",
+        "estimator": f"per-sample/compartment proportion normalization + independent disjoint-sample Mann-Whitney U (min_replicates={min_replicates}) + BH-FDR",
     }
 
     return {

@@ -93,6 +93,8 @@ def run_preranked_gsea(
     min_size: int = 15,
     max_size: int = 500,
     max_leading_edge: int | None = None,
+    duplicate_policy: str = "error",
+    missing_policy: str = "error",
     seed: int = 42,
 ) -> dict:
     """Compute Preranked GSEA Running ES, NES, empirical permutation p-value, and leading-edge genes."""
@@ -115,6 +117,10 @@ def run_preranked_gsea(
         if isinstance(max_leading_edge, bool) or not isinstance(max_leading_edge, (int, np.integer)) or int(max_leading_edge) < 1:
             raise ValueError("max_leading_edge must be None or a positive integer")
         max_leading_edge = int(max_leading_edge)
+    if duplicate_policy not in ("error", "keep_first", "keep_max_abs"):
+        raise ValueError("duplicate_policy must be 'error', 'keep_first', or 'keep_max_abs'")
+    if missing_policy not in ("error", "drop"):
+        raise ValueError("missing_policy must be 'error' or 'drop'")
 
     n_rows_input = int(len(ranked_df))
     sub = ranked_df[[gene_col, stat_col]].copy()
@@ -123,18 +129,36 @@ def run_preranked_gsea(
     stat_nonfinite = ~np.isfinite(stat_num.to_numpy(dtype=float))
     invalid_mask = gene_na_or_blank.to_numpy() | stat_nonfinite
     n_invalid_dropped = int(invalid_mask.sum())
+    if n_invalid_dropped > 0 and missing_policy == "error":
+        raise ValueError(
+            f"ranked_df contains {n_invalid_dropped} row(s) with missing/blank {gene_col!r} or non-finite {stat_col!r} "
+            "(clean input explicitly or pass missing_policy='drop')"
+        )
 
     valid_df = pd.DataFrame({
         gene_col: sub.loc[~invalid_mask, gene_col].astype(str).str.strip().values,
         stat_col: stat_num.loc[~invalid_mask].to_numpy(dtype=float),
     })
     n_before_dedup = int(len(valid_df))
-    clean = (
-        valid_df
-        .drop_duplicates(subset=[gene_col], keep="first")
-        .sort_values(stat_col, ascending=False, kind="mergesort")
-        .reset_index(drop=True)
-    )
+    dup_mask = valid_df.duplicated(subset=[gene_col], keep=False)
+    if dup_mask.any():
+        dup_examples = valid_df.loc[dup_mask, gene_col].unique().tolist()
+        if duplicate_policy == "error":
+            raise ValueError(
+                f"ranked_df contains {len(dup_examples)} duplicated {gene_col!r} key(s) (first: {dup_examples[0]!r}); "
+                "deduplicate explicitly or pass duplicate_policy='keep_max_abs'/'keep_first'"
+            )
+        if duplicate_policy == "keep_max_abs":
+            valid_df = (
+                valid_df.assign(_abs_stat=np.abs(valid_df[stat_col]))
+                .sort_values("_abs_stat", ascending=False, kind="mergesort")
+                .drop_duplicates(subset=[gene_col], keep="first")
+                .drop(columns=["_abs_stat"])
+            )
+        else:
+            valid_df = valid_df.drop_duplicates(subset=[gene_col], keep="first")
+
+    clean = valid_df.sort_values(stat_col, ascending=False, kind="mergesort").reset_index(drop=True)
     n_duplicates_dropped = n_before_dedup - int(len(clean))
     if len(clean) < 2:
         raise ValueError("Fewer than 2 valid ranked genes remain after cleaning")
@@ -228,6 +252,8 @@ def run_preranked_gsea(
         "min_size": int(min_size),
         "max_size": int(max_size),
         "max_leading_edge": max_leading_edge,
+        "duplicate_policy": duplicate_policy,
+        "missing_policy": missing_policy,
         "seed": int(seed),
         "n_rows_input": n_rows_input,
         "n_invalid_dropped": n_invalid_dropped,

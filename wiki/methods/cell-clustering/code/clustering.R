@@ -4,11 +4,12 @@
 # The caller supplies an already embedded object; this function never
 # normalizes, scales, integrates, or chooses a resolution.
 # Three-layer governance compliant: production defaults (dims=1:30, k_param=20L, resolution=0.8),
+# explicit graph.name binding between FindNeighbors & FindClusters (preventing stale RNA_snn reuse),
 # strict algorithm/dims/k_param validation, and complete params_used receipt.
 
 run_seurat_clustering <- function(object, reduction = "pca", dims = 1:30,
                                   resolution = 0.8, algorithm = 1L,
-                                  k_param = 20L, seed = 11L) {
+                                  k_param = 20L, graph_name = NULL, seed = 11L) {
   if (!requireNamespace("Seurat", quietly = TRUE)) stop("Missing required R package: Seurat")
   if (!requireNamespace("SeuratObject", quietly = TRUE)) stop("Missing required R package: SeuratObject")
   if (!inherits(object, "Seurat")) stop("object must be a Seurat object")
@@ -44,14 +45,45 @@ run_seurat_clustering <- function(object, reduction = "pca", dims = 1:30,
   if (k_param >= ncol(object)) {
     stop(sprintf("k_param (%d) must be strictly less than ncol(object) (%d)", k_param, ncol(object)))
   }
+  if (!is.null(graph_name) && (!is.character(graph_name) || length(graph_name) != 1L || is.na(graph_name) || !nzchar(trimws(graph_name)))) {
+    stop("graph_name must be NULL or one non-empty string")
+  }
   if (!is.numeric(seed) || length(seed) != 1L || !is.finite(seed)) {
     stop("seed must be a finite numeric value")
   }
   seed <- as.integer(seed)
 
+  # Resolve target assay from the reduction itself and bind FindNeighbors & FindClusters to the EXACT same SNN graph!
+  red_obj <- object[[reduction]]
+  target_assay <- tryCatch(SeuratObject::DefaultAssay(red_obj), error = function(e) "")
+  if (is.null(target_assay) || !nzchar(target_assay)) {
+    target_assay <- SeuratObject::DefaultAssay(object)
+  }
+  if (!is.null(graph_name)) {
+    snn_graph_name <- trimws(graph_name)
+    nn_graph_name <- paste0(sub("_snn$", "", snn_graph_name), "_nn")
+  } else {
+    snn_graph_name <- paste0(target_assay, "_", reduction, "_snn")
+    nn_graph_name <- paste0(target_assay, "_", reduction, "_nn")
+  }
+
   set.seed(seed)
-  object <- Seurat::FindNeighbors(object, reduction = reduction, dims = dims, k.param = k_param, verbose = FALSE)
-  object <- Seurat::FindClusters(object, resolution = resolution, algorithm = algorithm, random.seed = seed, verbose = FALSE)
+  object <- Seurat::FindNeighbors(
+    object,
+    reduction = reduction,
+    dims = dims,
+    k.param = k_param,
+    graph.name = c(nn_graph_name, snn_graph_name),
+    verbose = FALSE
+  )
+  object <- Seurat::FindClusters(
+    object,
+    graph.name = snn_graph_name,
+    resolution = resolution,
+    algorithm = algorithm,
+    random.seed = seed,
+    verbose = FALSE
+  )
   cl_vec <- as.character(SeuratObject::Idents(object))
   algo_names <- c("1" = "Louvain", "2" = "Louvain_multilevel", "3" = "SLM", "4" = "Leiden")
   out <- data.frame(
@@ -62,7 +94,9 @@ run_seurat_clustering <- function(object, reduction = "pca", dims = 1:30,
     stringsAsFactors = FALSE
   )
   attr(out, "params_used") <- list(
+    assay = target_assay,
     reduction = reduction,
+    graph_name = snn_graph_name,
     dims = dims,
     n_dims = length(dims),
     resolution = as.numeric(resolution),
@@ -74,7 +108,7 @@ run_seurat_clustering <- function(object, reduction = "pca", dims = 1:30,
     n_clusters = length(unique(cl_vec)),
     seurat_version = as.character(utils::packageVersion("Seurat")),
     seuratobject_version = as.character(utils::packageVersion("SeuratObject")),
-    estimator = sprintf("Seurat::FindNeighbors(k=%d) + FindClusters(%s, res=%g)", k_param, algo_names[[as.character(algorithm)]], resolution)
+    estimator = sprintf("Seurat::FindNeighbors(graph=%s, k=%d) + FindClusters(%s, res=%g)", snn_graph_name, k_param, algo_names[[as.character(algorithm)]], resolution)
   )
   out
 }

@@ -12,7 +12,8 @@ run_deseq2_mrseq_de <- function(
   alt_level = NULL,
   covariate_cols = NULL,
   sample_id_col = NULL,
-  min_row_sum = 10L
+  min_row_sum = 10L,
+  integer_tol = 0
 ) {
   if (!requireNamespace("DESeq2", quietly = TRUE)) {
     stop("Missing required R package: DESeq2")
@@ -38,6 +39,9 @@ run_deseq2_mrseq_de <- function(
   if (!is.numeric(min_row_sum) || length(min_row_sum) != 1L || !is.finite(min_row_sum) || min_row_sum < 0 || min_row_sum != floor(min_row_sum)) {
     stop("min_row_sum must be a non-negative integer")
   }
+  if (!is.numeric(integer_tol) || length(integer_tol) != 1L || !is.finite(integer_tol) || integer_tol < 0 || integer_tol >= 0.5) {
+    stop("integer_tol must be a finite numeric value in [0, 0.5)")
+  }
   if (!is.null(covariate_cols)) {
     if (!is.character(covariate_cols) || length(covariate_cols) < 1L || anyNA(covariate_cols) || any(!nzchar(trimws(covariate_cols)))) {
       stop("covariate_cols must be NULL or a non-empty character vector of column names")
@@ -49,7 +53,9 @@ run_deseq2_mrseq_de <- function(
     if (group_col %in% covariate_cols) stop("covariate_cols must not include group_col")
   }
 
-  # Strict pre-coercion non-negative integer raw-count validation (refuses floats, negatives, NA/Inf)
+  # Strict pre-coercion non-negative integer raw-count validation:
+  # Default integer_tol=0 rejects ANY non-exact integer (e.g. 162 - 1e-9);
+  # when integer_tol > 0 is explicitly set, round() is used (NEVER silent trunc() downwards!).
   counts_num <- as.matrix(counts_mat)
   if (!is.numeric(counts_num)) stop("counts_mat must be numeric raw integer counts")
   storage.mode(counts_num) <- "double"
@@ -62,14 +68,24 @@ run_deseq2_mrseq_de <- function(
   if (any(counts_num < 0)) {
     stop("counts_mat contains negative values; DESeq2 requires non-negative integer raw counts")
   }
-  if (any(abs(counts_num - round(counts_num)) > 1e-8)) {
-    stop("counts_mat contains non-integer floating-point values; DESeq2 requires unnormalized integer raw counts")
+  if (integer_tol == 0) {
+    if (any(counts_num != trunc(counts_num))) {
+      stop("counts_mat contains non-integer floating-point values (integer_tol=0); DESeq2 requires exact unnormalized integer raw counts")
+    }
+  } else {
+    if (any(abs(counts_num - round(counts_num)) > integer_tol)) {
+      stop(sprintf("counts_mat contains values deviating from integers by > integer_tol=%g", integer_tol))
+    }
   }
   if (max(counts_num) > .Machine$integer.max) {
     stop("counts_mat exceeds R 32-bit integer maximum")
   }
-  counts_int <- counts_num
-  storage.mode(counts_int) <- "integer"
+  counts_int <- matrix(
+    as.integer(round(counts_num)),
+    nrow = nrow(counts_num),
+    ncol = ncol(counts_num),
+    dimnames = dimnames(counts_num)
+  )
 
   sample_ids <- colnames(counts_int)
   gene_ids <- rownames(counts_int)
@@ -151,10 +167,9 @@ run_deseq2_mrseq_de <- function(
     stop("Too few expressed genes after min_row_sum filtering")
   }
 
-  design_df <- data.frame(
-    group = factor(as.character(sub_meta[[group_col]]), levels = c(ref_level, alt_level)),
-    row.names = rownames(sub_meta)
-  )
+  contrast_col <- ".__rwiki_contrast_arm__"
+  design_df <- data.frame(row.names = rownames(sub_meta))
+  design_df[[contrast_col]] <- factor(as.character(sub_meta[[group_col]]), levels = c(ref_level, alt_level))
   cov_terms <- character(0)
   if (!is.null(covariate_cols)) {
     for (cv in covariate_cols) {
@@ -170,11 +185,12 @@ run_deseq2_mrseq_de <- function(
       cov_terms <- c(cov_terms, cv)
     }
   }
-  rhs <- c(cov_terms, "group")
+  rhs <- c(cov_terms, contrast_col)
   fml <- stats::as.formula(paste("~", paste(rhs, collapse = " + ")))
   mm <- stats::model.matrix(fml, data = design_df)
   if (qr(mm)$rank < ncol(mm)) {
-    stop(sprintf("DESeq2 design matrix (%s) is rank-deficient (%d < %d columns)", deparse(fml), qr(mm)$rank, ncol(mm)))
+    stop(sprintf("DESeq2 design matrix (~ %s) is rank-deficient / collinear (%d < %d columns)",
+                 paste(c(cov_terms, group_col), collapse = " + "), qr(mm)$rank, ncol(mm)))
   }
 
   dds <- suppressMessages(
@@ -185,7 +201,7 @@ run_deseq2_mrseq_de <- function(
     )
   )
   dds <- suppressMessages(DESeq2::DESeq(dds, quiet = TRUE))
-  res <- DESeq2::results(dds, contrast = c("group", alt_level, ref_level))
+  res <- DESeq2::results(dds, contrast = c(contrast_col, alt_level, ref_level))
 
   res_df <- as.data.frame(res)
   res_df$gene_id <- rownames(res_df)
@@ -196,13 +212,15 @@ run_deseq2_mrseq_de <- function(
   norm_counts <- DESeq2::counts(dds, normalized = TRUE)
   log2_norm <- round(log2(norm_counts + 1), 5)
 
+  display_fml <- paste("~", paste(c(cov_terms, group_col), collapse = " + "))
   params_used <- list(
     group_col = group_col,
     ref_level = ref_level,
     alt_level = alt_level,
     covariate_cols = covariate_cols,
-    design_formula = paste(deparse(fml), collapse = ""),
+    design_formula = display_fml,
     min_row_sum = as.integer(min_row_sum),
+    integer_tol = as.numeric(integer_tol),
     sample_id_alignment = key_source,
     n_genes_input = nrow(counts_int),
     n_genes_tested = nrow(sub_counts),
@@ -210,7 +228,7 @@ run_deseq2_mrseq_de <- function(
     n_samples_ref = as.integer(n_ref),
     n_samples_alt = as.integer(n_alt),
     deseq2_version = as.character(utils::packageVersion("DESeq2")),
-    estimator = sprintf("DESeq2 negative-binomial Wald (%s vs %s; design=%s)", alt_level, ref_level, paste(deparse(fml), collapse = ""))
+    estimator = sprintf("DESeq2 negative-binomial Wald (%s vs %s; design=%s)", alt_level, ref_level, display_fml)
   )
 
   list(

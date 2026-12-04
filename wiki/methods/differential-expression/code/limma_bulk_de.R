@@ -111,10 +111,9 @@ run_limma_bulk_de <- function(expr_mat, col_data, group_col = "group",
     stop(sprintf("limma bulk DE requires >= 2 samples per arm (found %s=%d, %s=%d)", ref_level, n_ref, alt_level, n_alt))
   }
 
-  design_df <- data.frame(
-    grp = factor(as.character(sub_meta[[group_col]]), levels = c(ref_level, alt_level)),
-    row.names = rownames(sub_meta)
-  )
+  contrast_col <- ".__rwiki_contrast_arm__"
+  design_df <- data.frame(row.names = rownames(sub_meta))
+  design_df[[contrast_col]] <- factor(as.character(sub_meta[[group_col]]), levels = c(ref_level, alt_level))
   cov_terms <- character(0)
   if (!is.null(covariate_cols)) {
     for (cv in covariate_cols) {
@@ -130,14 +129,19 @@ run_limma_bulk_de <- function(expr_mat, col_data, group_col = "group",
       cov_terms <- c(cov_terms, cv)
     }
   }
-  fml <- stats::as.formula(paste("~", paste(c("grp", cov_terms), collapse = " + ")))
+  fml <- stats::as.formula(paste("~", paste(c(contrast_col, cov_terms), collapse = " + ")))
   design <- stats::model.matrix(fml, data = design_df)
   if (qr(design)$rank < ncol(design)) {
-    stop(sprintf("limma design matrix (%s) is rank-deficient (%d < %d columns)", deparse(fml), qr(design)$rank, ncol(design)))
+    stop(sprintf("limma design matrix (~ %s) is rank-deficient / collinear (%d < %d columns)",
+                 paste(c(group_col, cov_terms), collapse = " + "), qr(design)$rank, ncol(design)))
+  }
+  coef_name <- paste0(contrast_col, alt_level)
+  if (!(coef_name %in% colnames(design))) {
+    stop(sprintf("Expected contrast coefficient '%s' absent from limma design matrix", coef_name))
   }
 
   fit <- limma::eBayes(limma::lmFit(sub_expr, design), trend = isTRUE(trend), robust = isTRUE(robust))
-  res <- limma::topTable(fit, coef = 2L, number = Inf, sort.by = "P")
+  res <- limma::topTable(fit, coef = coef_name, number = Inf, sort.by = "P")
   res$gene <- rownames(res)
   out <- res[, c("gene", "logFC", "AveExpr", "t", "P.Value", "adj.P.Val", "B")]
   rownames(out) <- NULL
@@ -147,7 +151,8 @@ run_limma_bulk_de <- function(expr_mat, col_data, group_col = "group",
     ref_level = ref_level,
     alt_level = alt_level,
     covariate_cols = covariate_cols,
-    design_formula = paste(deparse(fml), collapse = ""),
+    design_formula = paste("~", paste(c(group_col, cov_terms), collapse = " + ")),
+    contrast_coef = coef_name,
     trend = isTRUE(trend),
     robust = isTRUE(robust),
     sample_id_alignment = key_source,

@@ -60,6 +60,25 @@ stopifnot(
   identical(params_none$dropped_gene_sets, "TOO_SMALL")
 )
 
+# MAJOR regression (#9): constant genes dropped internally by native GSVA ->
+# final n_sets_retained & dropped_gene_sets MUST match ACTUAL GSVA output (NOT pre-GSVA count)!
+set.seed(55L)
+syn_g <- matrix(stats::rnorm(6L * 12L), nrow = 6L, ncol = 12L,
+                dimnames = list(c("V1", "V2", "V3", "V4", "C1", "C2"), paste0("S", 1:12)))
+syn_g["C1", ] <- 5.0
+syn_g["C2", ] <- 3.0
+gs_const <- list(SET_VAR = c("V1", "V2", "V3"), SET_CONST_DROP = c("V4", "C1", "C2"))
+res_const <- suppressWarnings(run_gsva_bulk_scoring(syn_g, gs_const, kcdf = "Gaussian", min_size = 2L))
+p_const <- attr(res_const, "params_used")
+stopifnot(
+  identical(p_const$n_sets_input, 2L),
+  identical(p_const$n_sets_pre_gsva, 2L),
+  identical(p_const$n_sets_retained, 1L),
+  identical(ncol(res_const) - 1L, 1L),
+  identical(p_const$dropped_by_gsva, "SET_CONST_DROP"),
+  identical(p_const$dropped_gene_sets, "SET_CONST_DROP")
+)
+
 utils::write.csv(res, file.path(args$out, "gsva_bulk_scores.csv"), row.names = FALSE)
 utils::write.csv(res_none, file.path(args$out, "gsva_bulk_scores_kcdf_none.csv"), row.names = FALSE)
 if (requireNamespace("jsonlite", quietly = TRUE)) {

@@ -3,10 +3,10 @@
   "implementation": "preranked-gsea-scoring",
   "method_id": "gene-set-enrichment",
   "state": "passed",
-  "verified_at": "2026-12-04T13:40:07+00:00",
+  "verified_at": "2026-12-04T14:17:43+00:00",
   "scope": "Real PickSeq IM-vs-EM DESeq2 ranked gene list (Nirmal 2022, 3284 genes) x 5 MSigDB Hallmark gene sets (explicit n_perm=300, min_size=5; production defaults 1000/15); verified untruncated leading_edge, NaN NES on empty same-sign null, duplicate & skipped_gene_sets audit, and complete params_used.",
   "command": "<PYTHON> -X utf8 example/verify_preranked-gsea-scoring.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "0225ce2adc43a7ff4c6aa55f0b446196af15674ebf72a29ca13862b114471c28",
+  "driver_sha256": "e8e24fecd1aa1ad82dbd7e2e7cbee27e155bb00f5d102b692eb80cd20e9ede33",
   "checks": [
     "ranked_genes=3284, pathways_tested=5",
     "running_es_bounded_in_minus1_1=true",
@@ -24,12 +24,12 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/preranked_gsea_scoring.py": "d09f4d07add15bbbbce0eea932f65e14680b674617cda3af1727268aadaf8196"
+    "code/preranked_gsea_scoring.py": "7b65baba9cbafc5b32f2ecc135ba5bd50562025fbce18d1cbc1edf3d9e879dbe"
   },
   "output_sha256": {
     "checks.json": "47df979a6ee6bb02966874b188de7b9efde9ec1d927266ac8e1f137dafa56a51",
     "gsea_running_curves.csv": "6005fa635a4e8099aff8e6a826029083ccb70e240bd23f433c8567f131444fb3",
     "gsea_summary.csv": "fa4b23acacde565406f534f598f8e154b7ed89fbbba7b6c4afbead51c6698a8c",
-    "params_used.json": "a5209f9e8e7a957ed1eadbb180b28ed1d9c83126b6755c925eee3663e66fa9df"
+    "params_used.json": "534ec2d18e4bcc4008bccff8fed745ef7b57c1f2cb51787228189b7c234a1f67"
   }
 }

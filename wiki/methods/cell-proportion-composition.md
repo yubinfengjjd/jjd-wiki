@@ -197,7 +197,7 @@ next_steps:
 本目录已封装 2 套独立可运行的双语言细胞组成统计实现（均通过 `verify-method` 实跑真实论文切片并附 SHA256 收据，依赖声明见 `runtime.json`）：
 
 - `roe-tissue-enrichment`（`default`, R, scRNA-seq）：`code/roe_tissue_enrichment.R:run_roe_tissue_enrichment`，计算亚群×组织/亚型列联表的卡方期望频数、$R_{o/e} = \text{Observed} / \text{Expected}$ 与富集等级符号。
-- `compartment-prop-stats`（`variant`, Python, CyCIF）：`code/compartment_prop_stats.py:run_compartment_prop_stats`，按独立样本/ROI 与组织分区（如 Epidermis/Dermis）归一化细胞占比并执行 BH 校正 Kruskal-Wallis 组间检验。
+- `compartment-prop-stats`（`variant`, Python, CyCIF）：`code/compartment_prop_stats.py:run_compartment_prop_stats`，按独立样本/ROI 与组织分区（如 Epidermis/Dermis）归一化细胞占比，在严格校验组间 `sample_id` 互斥后执行两两独立样本 Mann-Whitney U 组间检验与全部分区×细胞类型×可检验组对范围的 BH-FDR 校正。
 
 参考配方亦可查阅 ；统计表可通过下方 `render_bridges` 规范导出至组成与流向可视化模板。
 

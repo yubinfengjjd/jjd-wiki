@@ -169,37 +169,76 @@ run_libra_singlecell_donor_boundary <- function(
   rownames(dmat) <- rownames(cts)
   colnames(dmat) <- colnames(cts)
 
-  pos_idx <- as.character(libra_meta$label) == case_label
-  neg_idx <- as.character(libra_meta$label) == ref_label
-  pct_pos <- Matrix::rowMeans(dmat[, pos_idx, drop = FALSE] > 0)
-  pct_neg <- Matrix::rowMeans(dmat[, neg_idx, drop = FALSE] > 0)
-  mean_pos <- Matrix::rowMeans(dmat[, pos_idx, drop = FALSE])
-  mean_neg <- Matrix::rowMeans(dmat[, neg_idx, drop = FALSE])
-
-  de_df$pct_case <- unname(pct_pos[de_df$gene])
-  de_df$pct_ref <- unname(pct_neg[de_df$gene])
-  de_df$delta_pct <- de_df$pct_case - de_df$pct_ref
-  de_df$empirical_diff_case_minus_ref <- unname(mean_pos[de_df$gene] - mean_neg[de_df$gene])
-
-  cor_sign <- suppressWarnings(stats::cor(de_df$avg_logFC, de_df$empirical_diff_case_minus_ref, use = "complete.obs"))
-  sign_flipped <- FALSE
+  # Strictly compute pct_case, pct_ref, delta_pct, empirical diff, donor counts, and sign alignment
+  # PER cell_type x gene x arm (NEVER pooled across distinct cell types!)
+  de_df$pct_case <- NA_real_
+  de_df$pct_ref <- NA_real_
+  de_df$delta_pct <- NA_real_
+  de_df$empirical_diff_case_minus_ref <- NA_real_
   de_df$avg_logFC_raw_libra <- de_df$avg_logFC
-  if (is.finite(cor_sign) && cor_sign < 0) {
-    de_df$avg_logFC <- -de_df$avg_logFC
-    sign_flipped <- TRUE
+  de_df$n_donors_case_ct <- NA_integer_
+  de_df$n_donors_ref_ct <- NA_integer_
+
+  ct_vec <- as.character(libra_meta$cell_type)
+  lbl_vec <- as.character(libra_meta$label)
+  rep_vec <- as.character(libra_meta$replicate)
+  de_cts <- unique(as.character(de_df$cell_type))
+  per_ct_sign_cor <- list()
+  per_ct_sign_flipped <- list()
+  per_ct_donor_counts <- list()
+  any_sign_flipped <- FALSE
+
+  for (ct in de_cts) {
+    row_idx <- which(as.character(de_df$cell_type) == ct)
+    pos_idx <- which(ct_vec == ct & lbl_vec == case_label)
+    neg_idx <- which(ct_vec == ct & lbl_vec == ref_label)
+    if (length(pos_idx) < 1L || length(neg_idx) < 1L) {
+      stop(sprintf("Cell type '%s' lacks cells in one contrast arm (%s=%d, %s=%d)", ct, case_label, length(pos_idx), ref_label, length(neg_idx)))
+    }
+    genes_ct <- as.character(de_df$gene[row_idx])
+    pct_pos <- Matrix::rowMeans(dmat[genes_ct, pos_idx, drop = FALSE] > 0)
+    pct_neg <- Matrix::rowMeans(dmat[genes_ct, neg_idx, drop = FALSE] > 0)
+    mean_pos <- Matrix::rowMeans(dmat[genes_ct, pos_idx, drop = FALSE])
+    mean_neg <- Matrix::rowMeans(dmat[genes_ct, neg_idx, drop = FALSE])
+    emp_diff <- unname(as.numeric(mean_pos - mean_neg))
+
+    de_df$pct_case[row_idx] <- unname(as.numeric(pct_pos))
+    de_df$pct_ref[row_idx] <- unname(as.numeric(pct_neg))
+    de_df$delta_pct[row_idx] <- unname(as.numeric(pct_pos - pct_neg))
+    de_df$empirical_diff_case_minus_ref[row_idx] <- emp_diff
+
+    n_dc_ct <- length(unique(rep_vec[pos_idx]))
+    n_dr_ct <- length(unique(rep_vec[neg_idx]))
+    de_df$n_donors_case_ct[row_idx] <- as.integer(n_dc_ct)
+    de_df$n_donors_ref_ct[row_idx] <- as.integer(n_dr_ct)
+    per_ct_donor_counts[[ct]] <- list(n_donors_case = as.integer(n_dc_ct), n_donors_ref = as.integer(n_dr_ct))
+
+    # Align Libra avg_logFC orientation strictly within THIS cell_type against empirical (case - ref)
+    raw_lfc <- de_df$avg_logFC_raw_libra[row_idx]
+    agree_score <- sum(sign(raw_lfc) * sign(emp_diff), na.rm = TRUE)
+    cor_ct <- suppressWarnings(stats::cor(raw_lfc, emp_diff, use = "complete.obs"))
+    flip_ct <- (is.finite(cor_ct) && cor_ct < 0) || (!is.finite(cor_ct) && agree_score < 0)
+    if (flip_ct) {
+      de_df$avg_logFC[row_idx] <- -raw_lfc
+      any_sign_flipped <- TRUE
+    }
+    per_ct_sign_flipped[[ct]] <- isTRUE(flip_ct)
+    per_ct_sign_cor[[ct]] <- suppressWarnings(stats::cor(de_df$avg_logFC[row_idx], emp_diff, use = "complete.obs"))
   }
 
   de_df$contrast <- paste0(case_label, "_vs_", ref_label)
   de_df$p_val_adj_BH <- stats::p.adjust(de_df$p_val, method = "BH")
   de_df$significant <- abs(de_df$avg_logFC) > logfc_threshold & de_df$p_val_adj < padj_threshold
   de_df$inference_scope <- inference_scope
+  de_df$p_value_scope <- "descriptive_cell_level_wilcoxon"
   de_df$donor_design_note <- sprintf(
-    "descriptive single-cell Wilcoxon (case=%d donors, ref=%d donors); nominal P/FDR not generalizable donor-level inference when min_donors<2",
+    "descriptive single-cell Wilcoxon (overall case=%d donors, ref=%d donors; per-cell-type donor counts in n_donors_*_ct); nominal cell-level P/FDR are descriptive and not generalizable donor-level inference",
     length(donors_case), length(donors_ref)
   )
   de_df <- de_df[order(de_df$p_val_adj, -abs(de_df$avg_logFC)), , drop = FALSE]
   rownames(de_df) <- NULL
   aligned_cor <- suppressWarnings(stats::cor(de_df$avg_logFC, de_df$empirical_diff_case_minus_ref, use = "complete.obs"))
+  sign_flipped <- any_sign_flipped
 
   params_used <- list(
     replicate_col = replicate_col,
@@ -220,15 +259,21 @@ run_libra_singlecell_donor_boundary <- function(
     n_cells_ref = as.integer(n_cells_ref),
     n_donors_case = length(donors_case),
     n_donors_ref = length(donors_ref),
+    per_celltype_donor_counts = per_ct_donor_counts,
     donor_collinear_warning = donor_collinear,
     inference_scope = inference_scope,
+    inference_unit = "cell_level_descriptive_wilcoxon",
+    p_value_disclosure = "Libra singlecell Wilcoxon P/FDR are cell-level descriptive metrics; donor-level inference requires pseudobulk DE",
+    sign_alignment_scope = "per_cell_type",
     sign_flipped = sign_flipped,
+    per_celltype_sign_flipped = per_ct_sign_flipped,
+    per_celltype_sign_cor = per_ct_sign_cor,
     aligned_sign_cor = aligned_cor,
     n_genes_tested = nrow(de_df),
     libra_version = as.character(utils::packageVersion("Libra")),
     matrix_version = as.character(utils::packageVersion("Matrix")),
     seurat_version = as.character(utils::packageVersion("Seurat")),
-    estimator = sprintf("Libra::run_de (singlecell wilcox; %s vs %s; scope=%s)", case_label, ref_label, inference_scope)
+    estimator = sprintf("Libra::run_de (singlecell descriptive wilcox; %s vs %s; per-cell-type orientation; scope=%s)", case_label, ref_label, inference_scope)
   )
 
   list(

@@ -3,10 +3,10 @@
   "implementation": "compartment-prop-stats",
   "method_id": "cell-proportion-composition",
   "state": "passed",
-  "verified_at": "2026-12-04T13:38:09+00:00",
+  "verified_at": "2026-12-04T14:17:03+00:00",
   "scope": "Two real Nirmal 2022 CyCIF slices: verified generic column defaults, min_replicates=3 production gate and explicit min_replicates=2 override, pre-astype(str) NA/blank interception and explicit drop accounting, integer cell_type robustness, Mann-Whitney U + BH FDR exact parity, and complete params_used receipt.",
   "command": "<PYTHON> -X utf8 example/verify_compartment-prop-stats.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "455af47aef29e07a36850d4d8c3c85f3a46f54614977f3f13a78ae4a244c0230",
+  "driver_sha256": "d25039d560252940606dd989defb2d1214f40a6b858149d3f6470a076b2a82dc",
   "checks": [
     "compartment_slice_cells=1418, units=7, untestable_pairs=144",
     "unit_proportion_sums_equal_1=true",
@@ -24,13 +24,13 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/compartment_prop_stats.py": "82c20785f5360cab8280395f473585d2263a4cf289676bffe734cce55ee5e21a"
+    "code/compartment_prop_stats.py": "37e8bd5fa9061ea9ba71d1ce5d3741566f803cc8efc186203b79136808c4a301"
   },
   "output_sha256": {
     "checks.json": "110927aef59679d623d0900271965de138b7fcd2fe3e6f493efe1c2b156f346e",
     "compartment_proportions.csv": "c9e60c3f6a9983c58ad9caca3ff4f5075f0321196a6febb00b5b0846866b2b6c",
-    "compartment_single_roi_tests.csv": "74037b1384bf3b33847f8fd08b5e6ab81f84ba8fa07597464b628f9d6817d562",
-    "params_used.json": "8da6ee76c81ed5639065b472dad6f44b52479ff9143b9775ef4e55cd2c4fd887",
-    "stratified_multi_roi_tests.csv": "51a40b6f6c6ffe86ba76b7f6268bfc3c050ce39528479aa792b681ccd3e10093"
+    "compartment_single_roi_tests.csv": "e034cbcc28edc247cd61ae1f4da3aa183c4524a5b07f30cc359a6c80e5b7c179",
+    "params_used.json": "edd88c36e32505b346fee02b10526700690523a0d6aa8268a5ff8e0921349898",
+    "stratified_multi_roi_tests.csv": "85b47ef1bac629f77787cd1120ea7710da6833227248a6e84d41e4fc82dbe87a"
   }
 }

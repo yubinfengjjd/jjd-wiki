@@ -100,6 +100,14 @@ def main() -> None:
         raise AssertionError("Expected ValueError for inverted clip_percentiles")
     except ValueError:
         pass
+    # MAJOR regression (#8c): explicit absent cell_id_col MUST raise ValueError (never silently auto-generate!)
+    try:
+        run_scimap_gmm_phenotyping(raw_df, rules_df, cell_id_col="cell_ids")
+        raise AssertionError("Expected ValueError for absent declared cell_id_col='cell_ids'")
+    except ValueError as exc:
+        assert "cell_ids" in str(exc)
+    res_auto = run_scimap_gmm_phenotyping(raw_df.drop(columns=["cell_uid"]), rules_df, cell_id_col=None)
+    assert res_auto["params_used"]["cell_id_source"] == "auto_generated"
 
     gates_df.to_csv(out_dir / "gmm_gates.csv", index=False)
     pheno_df.to_csv(out_dir / "phenotyped_cells.csv", index=False)

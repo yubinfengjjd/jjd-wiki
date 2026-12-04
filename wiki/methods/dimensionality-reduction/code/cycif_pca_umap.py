@@ -22,7 +22,7 @@ def run_cycif_pca_umap(
     cells_df: pd.DataFrame,
     feature_cols: list[str],
     *,
-    cell_id_col: str = "cell_uid",
+    cell_id_col: str | None = "cell_uid",
     meta_cols: list[str] | None = None,
     n_pcs: int = 10,
     n_neighbors: int = 15,
@@ -66,15 +66,26 @@ def run_cycif_pca_umap(
         raise ValueError("allow_clamp must be boolean")
 
     df = cells_df.reset_index(drop=True).copy()
-    if cell_id_col in df.columns:
+    if cell_id_col is None:
+        id_col_out = "cell_id"
+        df[id_col_out] = [f"cell_{i}" for i in range(len(df))]
+        cell_id_source = "auto_generated"
+    else:
+        if not isinstance(cell_id_col, str) or not cell_id_col.strip():
+            raise ValueError("cell_id_col must be None or a non-empty column name")
+        if cell_id_col not in df.columns:
+            raise ValueError(
+                f"Declared cell_id_col {cell_id_col!r} is absent from cells_df; refusing silent auto-generation "
+                "(pass cell_id_col=None explicitly to auto-generate sequential IDs)"
+            )
         cid = df[cell_id_col]
         if cid.isna().any() or cid.astype(str).str.strip().eq("").any():
             raise ValueError(f"cell_id_col {cell_id_col!r} contains missing or blank values")
         if cid.astype(str).duplicated().any():
             raise ValueError(f"cell_id_col {cell_id_col!r} contains duplicate cell IDs")
         df[cell_id_col] = cid.astype(str)
-    else:
-        df[cell_id_col] = [f"cell_{i}" for i in range(len(df))]
+        id_col_out = cell_id_col
+        cell_id_source = f"column:{cell_id_col}"
 
     # Validate every feature column is numeric and finite before PCA/UMAP
     for col in feature_cols:
@@ -142,7 +153,7 @@ def run_cycif_pca_umap(
     emb = reducer.fit_transform(umap_mat)
 
     embedding_df = pd.DataFrame({
-        cell_id_col: df[cell_id_col].values,
+        id_col_out: df[id_col_out].values,
         "PC1": np.round(pcs[:, 0], 5),
         "PC2": np.round(pcs[:, 1], 5),
         "UMAP_1": np.round(emb[:, 0], 5),
@@ -156,7 +167,8 @@ def run_cycif_pca_umap(
                 carried_meta.append(mc)
 
     params_used = {
-        "cell_id_col": cell_id_col,
+        "cell_id_col": id_col_out,
+        "cell_id_source": cell_id_source,
         "n_features": int(len(feature_cols)),
         "n_cells": int(len(df)),
         "meta_cols": carried_meta,

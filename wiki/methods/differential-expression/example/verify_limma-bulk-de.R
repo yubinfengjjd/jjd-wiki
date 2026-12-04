@@ -38,6 +38,30 @@ res_cov <- run_limma_bulk_de(mat, meta, group_col = "group", ref_level = "LMIC_L
 pu_cov <- attr(res_cov, "params_used")
 stopifnot(isTRUE(pu_cov$trend), isTRUE(pu_cov$robust), identical(pu_cov$covariate_cols, "batch"))
 
+# BLOCKER regression: covariate literally named 'grp' MUST NOT collide with internal contrast column!
+# (a) 8-sample arm (A/B) + reversed collinear covariate named 'grp' MUST error on collinearity
+set.seed(7L)
+syn_e <- matrix(stats::rnorm(10L * 8L, 5, 0.1), nrow = 10L, ncol = 8L,
+                dimnames = list(paste0("SG", 1:10), paste0("SS", 1:8)))
+syn_e[1, 5:8] <- syn_e[1, 5:8] + 4.0
+syn_m_collin <- data.frame(
+  sample_id = colnames(syn_e),
+  arm = c(rep("A", 4L), rep("B", 4L)),
+  grp = c(rep("B", 4L), rep("A", 4L)),
+  stringsAsFactors = FALSE
+)
+expect_error(run_limma_bulk_de(syn_e, syn_m_collin, group_col = "arm", ref_level = "A", alt_level = "B", covariate_cols = "grp"))
+# (b) Non-collinear covariate named 'grp' runs cleanly AND main effect SG1 is strictly positive (~ +4.0, B vs A, never sign-flipped!)
+syn_m_ok <- data.frame(
+  sample_id = colnames(syn_e),
+  arm = c(rep("A", 4L), rep("B", 4L)),
+  grp = c("X", "Y", "X", "Y", "X", "Y", "X", "Y"),
+  stringsAsFactors = FALSE
+)
+res_grp_cov <- run_limma_bulk_de(syn_e, syn_m_ok, group_col = "arm", ref_level = "A", alt_level = "B", covariate_cols = "grp")
+sg1_fc <- res_grp_cov$logFC[res_grp_cov$gene == "SG1"]
+stopifnot(length(sg1_fc) == 1L, sg1_fc > 3.0)
+
 # Negative guards: omitted ref/alt_level, rownames vs sample conflict, non-finite expr, <2 samples/arm
 expect_error(run_limma_bulk_de(mat, meta, group_col = "group"))
 meta_conf <- meta; rownames(meta_conf) <- meta$sample; meta_conf$sample <- rev(meta$sample)

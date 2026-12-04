@@ -2,11 +2,13 @@
 
 Adapted from Li et al., JTM 2026 (PMC13508459, Fig 1G).
 Loads scMalignantFinder.classifier directly so optional spatial/squidpy dependencies are not required.
-Three-layer governance compliant (CRITICAL anti-leakage fix):
-- Defaults to REFUSING same-dataset train/predict self-leakage: callers MUST supply an independent
-  training reference via `train_h5ad_path` OR `(ref_counts_df, ref_meta_df)` unless explicitly opting in
-  to `allow_self_train_smoke=True` (which flags `self_train_smoke_leakage_warning=True` in `params_used`).
-- Enforces symmetric dual-entry `cell_id`/index alignment and pre-coercion finite/non-negative count guards.
+Three-layer governance compliant:
+- Enforces zero cell-ID overlap across BOTH `train_h5ad_path` and `(ref_counts_df, ref_meta_df)` by default;
+  any overlap or missing reference raises ValueError unless `allow_self_train_smoke=True` is explicitly passed
+  (in which case `n_overlapping_cells`, `self_train_smoke_leakage_warning=True`, and non-independent
+  `train_source` are recorded transparently).
+- Deterministic feature ordering (`sorted(...)`) and explicit `random_state=seed` on core sklearn/xgb models
+  override upstream `set(...)` nondeterminism, guaranteeing byte-exact reproducibility across PYTHONHASHSEEDs.
 """
 from __future__ import annotations
 
@@ -62,7 +64,6 @@ def _align_meta_to_counts(counts_df: pd.DataFrame, meta_df: pd.DataFrame, cell_i
     if len(set(str(g) for g in gene_ids)) != len(gene_ids):
         raise ValueError(f"{tag} counts_df has duplicate gene row names")
 
-    # Validate numeric, finite, non-negative counts before float32 coercion
     try:
         arr = counts_df.to_numpy(dtype=float)
     except (ValueError, TypeError) as exc:
@@ -88,7 +89,6 @@ def _align_meta_to_counts(counts_df: pd.DataFrame, meta_df: pd.DataFrame, cell_i
         raw_ids = None
         key_source = "positional"
 
-    # Symmetric dual-entry guard when BOTH explicit index and ID column exist
     if raw_ids is not None and has_explicit_idx and key_source != "index":
         idx_s = pd.Series(meta_df.index)
         if idx_s.isna().any() or idx_s.astype(str).str.strip().eq("").any() or idx_s.astype(str).duplicated().any():
@@ -125,6 +125,35 @@ def _align_meta_to_counts(counts_df: pd.DataFrame, meta_df: pd.DataFrame, cell_i
     return aligned, key_source
 
 
+def _attach_deterministic_train(model, smf_mod, seed: int) -> None:
+    """Override upstream scMalignantFinder._train_model to sort intersected features and fix random_state."""
+    def _det_train() -> None:
+        # Canonical sorted feature order eliminates Python hash-seed nondeterminism from set intersection
+        filter_features = sorted(
+            set(map(str, model.features))
+            & set(map(str, model.train_adata.var_names))
+            & set(map(str, model.test_adata.var_names))
+        )
+        if not filter_features:
+            raise RuntimeError("No overlapping features found between test and training sets.")
+        core = smf_mod.init_core_model(model.model_method, model.n_thread)
+        if hasattr(core, "get_params") and "random_state" in core.get_params():
+            core.set_params(random_state=int(seed))
+        X_train = model.train_adata[:, filter_features].X
+        if hasattr(X_train, "toarray"):
+            X_train = X_train.toarray()
+        X_train = np.asarray(X_train, dtype=np.float64)
+        y_train = model.train_adata.obs["Raw_annotation"].map({"Normal": 0, "Malignant": 1, "Tumor": 1}).tolist()
+        if any(pd.isna(v) for v in y_train):
+            raise ValueError("Training Raw_annotation contains unmapped class labels (expected Normal / Malignant / Tumor)")
+        core.fit(X_train, y_train)
+        model.core_model = core
+        model.fitted = True
+        model.features = filter_features
+
+    model._train_model = _det_train
+
+
 def run_scmalignantfinder(
     counts_df: pd.DataFrame,
     meta_df: pd.DataFrame,
@@ -141,7 +170,7 @@ def run_scmalignantfinder(
     seed: int = 42,
     allow_self_train_smoke: bool = False,
 ) -> dict:
-    """Run native scMalignantFinder with strict anti-self-leakage training reference enforcement."""
+    """Run native scMalignantFinder with strict cross-entry overlap audit and hash-seed determinism."""
     if not isinstance(norm_type, bool):
         raise ValueError("norm_type must be boolean")
     if isinstance(n_thread, bool) or not isinstance(n_thread, (int, np.integer)) or int(n_thread) < 1:
@@ -159,12 +188,15 @@ def run_scmalignantfinder(
     np.random.seed(int(seed))
 
     test_meta, test_align = _align_meta_to_counts(counts_df, meta_df, cell_id_col, tag="test")
-    test_genes = [str(g) for g in counts_df.index]
+    test_genes = sorted(str(g) for g in counts_df.index)
+    counts_sorted = counts_df.loc[test_genes]
     test_cells = test_meta.index.tolist()
+    test_cell_set = set(test_cells)
 
     self_train_warning = False
     ref_align = None
-    n_train_cells = None
+    n_train_cells = 0
+    n_overlapping_cells = 0
     train_ref_basename = None
 
     with tempfile.TemporaryDirectory(prefix="smf_") as tmpd:
@@ -173,22 +205,44 @@ def run_scmalignantfinder(
             t_path = Path(train_h5ad_path)
             if not t_path.exists():
                 raise ValueError(f"train_h5ad_path does not exist: {t_path.name}")
-            train_source = "external_train_h5ad"
             train_ref_basename = t_path.name
+            # Inspect training H5AD cell IDs BEFORE training to block silent self-train / cell overlap leakage!
+            h5_ref = ad.read_h5ad(t_path)
+            train_cell_ids = set(h5_ref.obs_names.astype(str).tolist())
+            if "cell_id" in h5_ref.obs.columns:
+                train_cell_ids |= set(h5_ref.obs["cell_id"].dropna().astype(str).tolist())
+            n_train_cells = int(h5_ref.n_obs)
+            overlap_cells = sorted(train_cell_ids & test_cell_set)
+            n_overlapping_cells = len(overlap_cells)
+            if n_overlapping_cells > 0:
+                if not allow_self_train_smoke:
+                    raise ValueError(
+                        f"Data leakage detected in train_h5ad_path ({t_path.name}): {n_overlapping_cells} overlapping cell_id(s) "
+                        f"with query set (first: {overlap_cells[0]!r}); supply a disjoint reference or set allow_self_train_smoke=True explicitly"
+                    )
+                self_train_warning = True
+                train_source = "self_train_smoke_overlapping_h5ad"
+            else:
+                train_source = "external_train_h5ad"
+
             train_h5_use = str(t_path)
             if feature_path is not None:
                 f_path = Path(feature_path)
                 if not f_path.exists():
                     raise ValueError(f"feature_path does not exist: {f_path.name}")
                 feat_use = str(f_path)
-                n_features_used = len([ln for ln in f_path.read_text(encoding="utf-8").splitlines() if ln.strip()])
+                feat_list = [ln.strip() for ln in f_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+                n_features_used = len(sorted(set(feat_list) & set(h5_ref.var_names.astype(str)) & set(test_genes)))
             else:
+                shared_h5_genes = sorted(set(h5_ref.var_names.astype(str)) & set(test_genes))
+                if len(shared_h5_genes) < 5:
+                    raise ValueError(f"Too few shared genes between train_h5ad_path and query counts ({len(shared_h5_genes)} < 5)")
                 feat_txt = td / "features.txt"
-                feat_txt.write_text("\n".join(test_genes), encoding="utf-8")
+                feat_txt.write_text("\n".join(shared_h5_genes), encoding="utf-8")
                 feat_use = str(feat_txt)
-                n_features_used = len(test_genes)
+                n_features_used = len(shared_h5_genes)
             test_ad = ad.AnnData(
-                X=counts_df.to_numpy(dtype=np.float32).T,
+                X=counts_sorted.to_numpy(dtype=np.float32).T,
                 obs=test_meta.copy(),
                 var=pd.DataFrame(index=pd.Index(test_genes)),
             )
@@ -202,13 +256,20 @@ def run_scmalignantfinder(
             lbl_str = raw_lbl.astype(str)
             if lbl_str.nunique() < 2:
                 raise ValueError(f"ref_meta_df[{label_col!r}] must contain at least 2 classes (found {lbl_str.nunique()})")
-            overlap_cells = sorted(set(ref_meta.index.tolist()) & set(test_cells))
-            if overlap_cells and not allow_self_train_smoke:
-                raise ValueError(
-                    f"Data leakage detected: {len(overlap_cells)} overlapping cell_id(s) between reference and test sets (first: {overlap_cells[0]!r})"
-                )
-            ref_genes = [str(g) for g in ref_counts_df.index]
-            shared_genes = [g for g in test_genes if g in set(ref_genes)]
+            overlap_cells = sorted(set(ref_meta.index.tolist()) & test_cell_set)
+            n_overlapping_cells = len(overlap_cells)
+            if n_overlapping_cells > 0:
+                if not allow_self_train_smoke:
+                    raise ValueError(
+                        f"Data leakage detected: {n_overlapping_cells} overlapping cell_id(s) between reference and test sets (first: {overlap_cells[0]!r})"
+                    )
+                self_train_warning = True
+                train_source = "self_train_smoke_overlapping_matrix"
+            else:
+                train_source = "independent_reference_matrix"
+
+            ref_genes = {str(g) for g in ref_counts_df.index}
+            shared_genes = sorted(set(test_genes) & ref_genes)
             if len(shared_genes) < 5:
                 raise ValueError(f"Too few shared genes between reference and test matrices ({len(shared_genes)} < 5)")
             ref_sub = ref_counts_df.loc[shared_genes]
@@ -225,7 +286,6 @@ def run_scmalignantfinder(
             feat_txt.write_text("\n".join(shared_genes), encoding="utf-8")
             train_h5_use = str(train_h5)
             feat_use = str(feat_txt)
-            train_source = "independent_reference_matrix"
             n_train_cells = int(ref_ad.n_obs)
             n_features_used = int(len(shared_genes))
             test_ad = ad.AnnData(
@@ -248,8 +308,9 @@ def run_scmalignantfinder(
                 raise ValueError(f"meta_df[{label_col!r}] must contain at least 2 classes")
             self_train_warning = True
             train_source = "self_train_smoke_only"
+            n_overlapping_cells = int(len(test_cells))
             test_ad = ad.AnnData(
-                X=counts_df.to_numpy(dtype=np.float32).T,
+                X=counts_sorted.to_numpy(dtype=np.float32).T,
                 obs=test_meta.copy(),
                 var=pd.DataFrame(index=pd.Index(test_genes)),
             )
@@ -273,6 +334,7 @@ def run_scmalignantfinder(
             n_thread=int(n_thread),
         )
         model.load()
+        _attach_deterministic_train(model, smf_mod, seed=int(seed))
         res_ad = model.predict()
 
     preds = pd.DataFrame({
@@ -286,6 +348,8 @@ def run_scmalignantfinder(
         "train_ref_basename": train_ref_basename,
         "allow_self_train_smoke": allow_self_train_smoke,
         "self_train_smoke_leakage_warning": self_train_warning,
+        "n_overlapping_cells": int(n_overlapping_cells),
+        "deterministic_feature_order": True,
         "label_col": label_col,
         "model_method": model_method,
         "norm_type": norm_type,
@@ -293,7 +357,7 @@ def run_scmalignantfinder(
         "seed": int(seed),
         "test_cell_id_alignment": test_align,
         "ref_cell_id_alignment": ref_align,
-        "n_train_cells": n_train_cells,
+        "n_train_cells": int(n_train_cells),
         "n_test_cells": int(len(preds)),
         "n_features_used": int(n_features_used),
         "anndata_version": _pkg_version("anndata", ad),

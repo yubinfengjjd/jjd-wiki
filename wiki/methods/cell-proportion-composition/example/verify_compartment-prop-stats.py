@@ -161,6 +161,27 @@ def main() -> None:
     assert res_drop["params_used"]["n_rows_dropped_missing"] == 1
     assert res_drop["params_used"]["n_rows_retained"] == len(cells) - 1
 
+    # 4. BLOCKER regression: overlapping sample_id across compared arms MUST NOT run pseudo-independent Mann-Whitney U
+    ov_rows = []
+    for sid in ("S1", "S2", "S3"):
+        ov_rows.extend([{"sample_id": sid, "group": "A", "cell_type": "T"}] * 8)
+        ov_rows.extend([{"sample_id": sid, "group": "A", "cell_type": "B"}] * 2)
+        ov_rows.extend([{"sample_id": sid, "group": "B", "cell_type": "T"}] * 2)
+        ov_rows.extend([{"sample_id": sid, "group": "B", "cell_type": "B"}] * 8)
+    ov_df = pd.DataFrame(ov_rows)
+    try:
+        run_compartment_prop_stats(ov_df)
+        raise AssertionError("Expected ValueError rejecting overlapping sample_id across groups A and B")
+    except ValueError as exc:
+        assert "overlapping" in str(exc).lower()
+
+    res_ov_mark = run_compartment_prop_stats(ov_df, overlap_policy="mark_untestable")
+    gt_ov = res_ov_mark["group_tests"]
+    assert (gt_ov["test_status"] == "untestable_overlapping_samples").all()
+    assert gt_ov["p_value"].isna().all() and gt_ov["padj"].isna().all()
+    assert (gt_ov["n_overlapping_samples"] == 3).all()
+    assert res_ov_mark["params_used"]["n_pairs_overlapping_samples"] == len(gt_ov)
+
     prop_df.to_csv(out_dir / "compartment_proportions.csv", index=False)
     tests_df.to_csv(out_dir / "compartment_single_roi_tests.csv", index=False)
     strat_tests.to_csv(out_dir / "stratified_multi_roi_tests.csv", index=False)

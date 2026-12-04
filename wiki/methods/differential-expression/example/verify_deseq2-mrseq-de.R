@@ -50,7 +50,8 @@ stopifnot(
   all(is.finite(res$size_factors) & res$size_factors > 0),
   identical(pu$ref_level, "EM"),
   identical(pu$alt_level, "IM"),
-  identical(pu$design_formula, "~group"),
+  identical(pu$design_formula, "~ site"),
+  identical(pu$integer_tol, 0),
   nzchar(pu$deseq2_version),
   nzchar(pu$estimator)
 )
@@ -69,6 +70,37 @@ res_cov <- run_deseq2_mrseq_de(
   covariate_cols = "batch_cov", min_row_sum = 10L
 )
 stopifnot(identical(res_cov$params_used$covariate_cols, "batch_cov"), grepl("batch_cov", res_cov$params_used$design_formula))
+
+# BLOCKER regression: covariate literally named 'group' MUST NOT collide with internal contrast column!
+set.seed(19L)
+syn_cnt <- matrix(stats::rpois(25L * 8L, lambda = 40), nrow = 25L, ncol = 8L,
+                  dimnames = list(paste0("G", 1:25), paste0("S", 1:8)))
+syn_cnt[1, 5:8] <- syn_cnt[1, 5:8] * 4L
+syn_m_collin <- data.frame(
+  sample_id = colnames(syn_cnt),
+  arm = c(rep("A", 4L), rep("B", 4L)),
+  group = c(rep("B", 4L), rep("A", 4L)),
+  stringsAsFactors = FALSE
+)
+expect_error(run_deseq2_mrseq_de(syn_cnt, syn_m_collin, group_col = "arm", ref_level = "A", alt_level = "B", covariate_cols = "group"))
+syn_m_ok <- data.frame(
+  sample_id = colnames(syn_cnt),
+  arm = c(rep("A", 4L), rep("B", 4L)),
+  group = c("X", "Y", "X", "Y", "X", "Y", "X", "Y"),
+  stringsAsFactors = FALSE
+)
+res_gcov <- run_deseq2_mrseq_de(syn_cnt, syn_m_ok, group_col = "arm", ref_level = "A", alt_level = "B", covariate_cols = "group")
+g1_lfc <- res_gcov$results$log2FoldChange[res_gcov$results$gene_id == "G1"]
+stopifnot(length(g1_lfc) == 1L, g1_lfc > 1.0)
+
+# MAJOR regression (#8b): 162 - 1e-9 MUST be rejected under default integer_tol=0,
+# and under explicit integer_tol=1e-6 MUST round to 162L (NOT truncate to 161L)!
+syn_exact <- syn_cnt; syn_exact[2, 1] <- 162L
+syn_eps   <- syn_exact; storage.mode(syn_eps) <- "double"; syn_eps[2, 1] <- 162 - 1e-9
+expect_error(run_deseq2_mrseq_de(syn_eps, syn_m_ok, group_col = "arm", ref_level = "A", alt_level = "B"))
+res_exact162 <- run_deseq2_mrseq_de(syn_exact, syn_m_ok, group_col = "arm", ref_level = "A", alt_level = "B")
+res_eps162   <- run_deseq2_mrseq_de(syn_eps, syn_m_ok, group_col = "arm", ref_level = "A", alt_level = "B", integer_tol = 1e-6)
+stopifnot(isTRUE(all.equal(res_exact162$results, res_eps162$results, tolerance = 1e-12)))
 
 # Negative guards: missing ref_level/alt_level, float counts, negative counts, NA counts, rownames conflict, <2 samples/arm
 expect_error(run_deseq2_mrseq_de(counts_mat, meta_df, group_col = "site"))

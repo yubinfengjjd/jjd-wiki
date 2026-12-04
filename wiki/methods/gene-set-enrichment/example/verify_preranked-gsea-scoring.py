@@ -55,15 +55,34 @@ def main() -> None:
     assert pu["n_duplicates_dropped"] == 0 and pu["skipped_gene_sets"] == []
     assert pu["numpy_version"] and pu["pandas_version"] and pu["estimator"]
 
-    # Leading-edge zero-truncation check (>30 genes preserved when max_leading_edge=None),
-    # duplicate & skipped_gene_sets audit, and empty same-sign null -> NaN NES check!
+    # MAJOR regression (#8a): duplicate keys and missing/non-finite stats MUST raise ValueError by default!
     ranked_dup = pd.concat([ranked_df, ranked_df.iloc[:2]], ignore_index=True)
     top_45 = ranked_df.sort_values("stat", ascending=False)["gene_symbol"].astype(str).iloc[:45].tolist()
     gs_extra = {"SYN_LARGE_LE_45": top_45, "SYN_TOO_SMALL": top_45[:2]}
+    try:
+        run_preranked_gsea(ranked_dup, gs_extra, n_perm=50, min_size=5, max_size=500, seed=42)
+        raise AssertionError("Expected ValueError for duplicate gene keys under default duplicate_policy='error'")
+    except ValueError:
+        pass
+
+    ranked_na = ranked_df.copy()
+    ranked_na.loc[ranked_na.index[0], "stat"] = np.nan
+    try:
+        run_preranked_gsea(ranked_na, gs_extra, n_perm=50, min_size=5, max_size=500, seed=42)
+        raise AssertionError("Expected ValueError for NaN stat under default missing_policy='error'")
+    except ValueError:
+        pass
+
+    # Explicit duplicate_policy='keep_max_abs' + missing_policy='drop' runs, audits dropped counts, and preserves >30 leading-edge genes
+    ranked_dirty = pd.concat([ranked_na, ranked_df.iloc[1:3]], ignore_index=True)
     res_aud = run_preranked_gsea(
-        ranked_dup, gs_extra, n_perm=50, min_size=5, max_size=500, max_leading_edge=None, seed=42
+        ranked_dirty, gs_extra, n_perm=50, min_size=5, max_size=500, max_leading_edge=None,
+        duplicate_policy="keep_max_abs", missing_policy="drop", seed=42,
     )
+    assert res_aud["params_used"]["n_invalid_dropped"] == 1
     assert res_aud["params_used"]["n_duplicates_dropped"] == 2
+    assert res_aud["params_used"]["duplicate_policy"] == "keep_max_abs"
+    assert res_aud["params_used"]["missing_policy"] == "drop"
     assert any(x["pathway"] == "SYN_TOO_SMALL" for x in res_aud["params_used"]["skipped_gene_sets"])
     le_genes = res_aud["summary"].loc[0, "leading_edge"].split("/")
     assert len(le_genes) == int(res_aud["summary"].loc[0, "n_leading_edge"]) and len(le_genes) > 30

@@ -40,7 +40,7 @@ run_gsva_bulk_scoring <- function(expr_mat, gene_sets, kcdf = "Gaussian", min_si
   gs_ov <- lapply(gene_sets, function(g) intersect(unique(as.character(g)), rownames(expr_mat)))
   ov_len <- vapply(gs_ov, length, integer(1))
   keep_gs <- (ov_len >= as.integer(min_size)) & (ov_len <= max_size)
-  dropped_gene_sets <- names(gs_ov)[!keep_gs]
+  dropped_pre_gsva <- names(gs_ov)[!keep_gs]
   gs_clean <- gs_ov[keep_gs]
   if (length(gs_clean) < 1L) stop("no gene set remains after min_size/max_size filtering")
 
@@ -49,6 +49,10 @@ run_gsva_bulk_scoring <- function(expr_mat, gene_sets, kcdf = "Gaussian", min_si
     kcdf = kcdf, tau = tau, maxDiff = isTRUE(max_diff), absRanking = isTRUE(abs_ranking)
   )
   scores <- GSVA::gsva(param, verbose = FALSE)
+  retained_names <- rownames(scores)
+  dropped_by_gsva <- setdiff(names(gs_clean), retained_names)
+  dropped_all <- setdiff(names(gene_sets), retained_names)
+
   out <- data.frame(sample = colnames(scores), t(scores), check.names = FALSE, stringsAsFactors = FALSE)
   attr(out, "params_used") <- list(
     kcdf = kcdf,
@@ -60,8 +64,11 @@ run_gsva_bulk_scoring <- function(expr_mat, gene_sets, kcdf = "Gaussian", min_si
     n_genes = nrow(expr_mat),
     n_samples = ncol(expr_mat),
     n_sets_input = length(gene_sets),
-    n_sets_retained = length(gs_clean),
-    dropped_gene_sets = dropped_gene_sets,
+    n_sets_pre_gsva = length(gs_clean),
+    n_sets_retained = length(retained_names),
+    dropped_pre_gsva = dropped_pre_gsva,
+    dropped_by_gsva = dropped_by_gsva,
+    dropped_gene_sets = dropped_all,
     gsva_version = as.character(utils::packageVersion("GSVA")),
     estimator = sprintf("GSVA::gsva kernel-density CDF (kcdf=%s, tau=%g)", kcdf, tau)
   )

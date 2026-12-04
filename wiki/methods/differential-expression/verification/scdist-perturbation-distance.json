@@ -3,16 +3,17 @@
   "implementation": "scdist-perturbation-distance",
   "method_id": "differential-expression",
   "state": "passed",
-  "verified_at": "2026-12-04T13:48:16+00:00",
-  "scope": "Real pmc13788201 tumor scRNA slice (120 genes x 120 cells across 2 celltypes, 3 donors; explicit d=10L, production default 20L); verified native scDist perturbation distance, missing random_col hard stop, refusal of silent fixed-only fallback vs explicit opt-in receipt, key-conflict & NA rejection, and complete params_used.",
+  "verified_at": "2026-12-04T14:17:36+00:00",
+  "scope": "Real pmc13788201 tumor scRNA slice (120 genes x 120 cells across 2 celltypes, 3 donors; explicit d=10L, production default 20L); verified deterministic scDist perturbation distance, partial_failure_policy (error vs record_unestimable preventing silent celltype drop), missing random_col & silent-fallback rejection, key-conflict & NA rejection, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_scdist-perturbation-distance.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "5e81888e83f6e8754931a6abb7b881fc1d2c451d6a0210125e7749994bf930ae",
+  "driver_sha256": "ac6d4f9d3ee521057ba84d61a9da395d017f0317bc9b6a398eedce2904dc9c6e",
   "checks": [
     "celltypes=2, model_mode=random=donor_id",
     "donor_collinear_warning=true",
-    "dist_finite_non_negative=true, top_genes_rows=30",
+    "deterministic_repeat_identical=true",
+    "partial_failure_error_and_record_unestimable_verified=true",
     "missing_random_col_and_silent_fallback_rejected=true",
-    "explicit_fallback_warning_receipt_verified=true",
+    "dist_finite_non_negative=true, top_genes_rows=30",
     "params_used_with_version_complete=true"
   ],
   "environment": {
@@ -22,12 +23,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/scdist_perturbation_distance.R": "aab0ee48a1cb497e82db76bf10cabbe4853fe384029a4a4d30dc075c0a38d0e3"
+    "code/scdist_perturbation_distance.R": "bb87eb53801701dc15a2ae0d4ccce29da91e1aa66e323967233942aa79619bd4"
   },
   "output_sha256": {
-    "checks.json": "350a8026cd28024fa9a40f2cc742cd92661d2dadda9dde25b7b012f5e13cf951",
-    "params_used.json": "ee34d03b87072a4012840e3b5cb239d69a1b6ccfb888686c484f7cbafd3df7b7",
-    "scdist_summary.csv": "9b34234dade6e53d788713a423cc8cfd0453f8db04038c199e3fa8177bbee9fb",
+    "checks.json": "4d6493cd5d55538221ba437aad81fb7c823aaf5e251573b053e3d2ee9a6103ab",
+    "params_used.json": "183270987756eb29f99c2f068c85dd2132e5e4656b11ebf002dfbff0a4005953",
+    "scdist_summary.csv": "da0e761fe8a09413d06fadb27a85ec534dcfa8e1a16fd9f9dd75298d340558fc",
     "scdist_top_genes.csv": "916a9bab78e7aaee258132a777b8c14dae32afa9e419e3df42da24450611dffa"
   }
 }

@@ -43,6 +43,39 @@ stopifnot(
   nzchar(pu$estimator)
 )
 
+# MAJOR regression (#4): 2 cell types with OPPOSITE expression of gene G1 (T_cell: case=1/ref=0 -> delta_pct=+1, logFC>0;
+# B_cell: case=0/ref=1 -> delta_pct=-1, logFC<0) MUST NOT pool pct/sign across cell types!
+set.seed(11L)
+ng_m <- 20L; nc_arm <- 12L
+syn_cts <- matrix(stats::rpois(ng_m * (4L * nc_arm), lambda = 3), nrow = ng_m, ncol = 4L * nc_arm,
+                  dimnames = list(paste0("G", seq_len(ng_m)), paste0("MC_", seq_len(4L * nc_arm))))
+# Cols 1:12 = T_cell Case, 13:24 = T_cell Ref, 25:36 = B_cell Case, 37:48 = B_cell Ref
+syn_cts[1, 1:12]  <- 20L; syn_cts[1, 13:24] <- 0L
+syn_cts[1, 25:36] <- 0L;  syn_cts[1, 37:48] <- 20L
+syn_cts[2, 1:12]  <- 0L;  syn_cts[2, 13:24] <- 18L
+syn_cts[2, 25:36] <- 18L; syn_cts[2, 37:48] <- 0L
+syn_meta <- data.frame(
+  cell_id = colnames(syn_cts),
+  cell_type = c(rep("T_cell", 2L * nc_arm), rep("B_cell", 2L * nc_arm)),
+  label = c(rep("Case", nc_arm), rep("Ref", nc_arm), rep("Case", nc_arm), rep("Ref", nc_arm)),
+  replicate = rep(c("D1", "D2"), length.out = 4L * nc_arm),
+  stringsAsFactors = FALSE
+)
+res_opp <- run_libra_singlecell_donor_boundary(
+  Matrix::Matrix(syn_cts, sparse = TRUE), syn_meta,
+  case_label = "Case", ref_label = "Ref", min_cells = 3L, min_reps = 2L
+)
+tb_opp <- res_opp$de_table
+g1_t <- tb_opp[tb_opp$cell_type == "T_cell" & tb_opp$gene == "G1", , drop = FALSE]
+g1_b <- tb_opp[tb_opp$cell_type == "B_cell" & tb_opp$gene == "G1", , drop = FALSE]
+stopifnot(
+  nrow(g1_t) == 1L, nrow(g1_b) == 1L,
+  abs(g1_t$pct_case - 1.0) < 1e-12, abs(g1_t$pct_ref - 0.0) < 1e-12, abs(g1_t$delta_pct - 1.0) < 1e-12,
+  abs(g1_b$pct_case - 0.0) < 1e-12, abs(g1_b$pct_ref - 1.0) < 1e-12, abs(g1_b$delta_pct - (-1.0)) < 1e-12,
+  g1_t$avg_logFC > 0, g1_b$avg_logFC < 0,
+  identical(res_opp$params_used$sign_alignment_scope, "per_cell_type")
+)
+
 # Negative guards: omitted labels, empty post-filter arm, production min_reps=2L rejecting 1-donor arm, negative sparse counts, rownames conflict
 expect_error(run_libra_singlecell_donor_boundary(cts_sp, meta_df, min_cells = 3L, min_reps = 1L))
 expect_error(run_libra_singlecell_donor_boundary(cts_sp, meta_df, case_label = "ABSENT_ARM", ref_label = "LN-", min_cells = 3L, min_reps = 1L))

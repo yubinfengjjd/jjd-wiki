@@ -3,17 +3,18 @@
   "implementation": "scmalignantfinder-malignant",
   "method_id": "cell-type-annotation",
   "state": "passed",
-  "verified_at": "2026-12-04T13:38:19+00:00",
-  "scope": "Real GSE197177 PDAC epithelial slice (110 genes x 50 ref + 24 disjoint test cells); verified default self-train leakage refusal, disjoint independent-reference scMalignantFinder prediction, explicit allow_self_train_smoke warning receipt, overlap/negative/key-conflict rejection, and complete params_used.",
+  "verified_at": "2026-12-04T14:16:34+00:00",
+  "scope": "Real GSE197177 PDAC epithelial slice (110 genes x 50 ref + 24 disjoint test cells); verified cross-entry (matrix & train_h5ad_path) cell-overlap leakage refusal & explicit smoke warning receipts, hash-seed-invariant sorted feature training, negative/key-conflict guards, and complete params_used.",
   "command": "<PYTHON> -X utf8 example/verify_scmalignantfinder-malignant.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "5a1dcf53a3d8325ba825e8a877f698f6deafcf88dde3b5d748f3877c3c2127ee",
+  "driver_sha256": "c1a00ee5bc2e63f96beb52cfce8f2ffb68d10d5811e5034703ad401cd3f4360d",
   "checks": [
     "ref_cells=50, test_cells=24",
     "predictions={'Malignant': 21, 'Normal': 3}",
     "probs_in_0_1=true",
-    "default_self_train_leakage_refused=true",
-    "independent_reference_and_smoke_warning_verified=true",
-    "overlap_negative_and_key_conflict_rejected=true",
+    "default_self_train_and_h5ad_overlap_refused=true",
+    "disjoint_h5ad_and_matrix_exact_parity=true",
+    "overlapping_h5ad_and_matrix_smoke_warning_and_count_verified=true",
+    "deterministic_sorted_feature_order=true",
     "params_used_with_versions_complete=true"
   ],
   "environment": {
@@ -23,11 +24,11 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/scmalignantfinder_malignant.py": "7d7a38841798db9606d59b58306ddc5e93406e7b83832bbe8793d2a0acfa1316"
+    "code/scmalignantfinder_malignant.py": "16291cdf5ba2f9100c43322f1828d018418250d3108e5a22aee66bc34913eb8f"
   },
   "output_sha256": {
-    "checks.json": "f9d7b5b75307e4a2d4d9c79fb0912aa9edc0b307e556ce953c5aa95c34eac1c9",
-    "params_used.json": "e5c62aabeec9ecd87ba37a19aad4d80bebd9c7d6faa92fc2bcf266ef82b3ac1a",
-    "scmalignantfinder_predictions.csv": "5f88e267da6ae83f6d62b61ad1601b1ccf575c0b65c9eb2ab1b0d447658a69bb"
+    "checks.json": "a4ac3b6129e9cbaa1b265c9d7435ad9b0840c0e5bbe020316fab0aec54a96f2e",
+    "params_used.json": "239540b4f4f9cd605a0ac6e935c43fc3c24ab8e33e11492a4e727a9728af7cfa",
+    "scmalignantfinder_predictions.csv": "220c7551dc3463545652b5db8ed1bda88e2acc4b9d867e5cda78892427d6b7e0"
   }
 }

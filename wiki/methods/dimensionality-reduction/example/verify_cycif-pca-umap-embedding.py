@@ -96,6 +96,14 @@ def main() -> None:
         raise AssertionError("Expected ValueError for missing meta_col")
     except ValueError:
         pass
+    # MAJOR regression (#8c): explicit absent cell_id_col MUST raise ValueError (never silently auto-generate!)
+    try:
+        run_cycif_pca_umap(cells, feature_cols=feature_cols, cell_id_col="cell_ids")
+        raise AssertionError("Expected ValueError for absent declared cell_id_col='cell_ids'")
+    except ValueError as exc:
+        assert "cell_ids" in str(exc)
+    res_auto = run_cycif_pca_umap(cells.drop(columns=["cell_uid"]), feature_cols=feature_cols, cell_id_col=None, n_pcs=6, n_neighbors=15, random_state=42)
+    assert res_auto["params_used"]["cell_id_source"] == "auto_generated"
 
     scree_df.to_csv(out_dir / "pca_scree.csv", index=False)
     load_df.to_csv(out_dir / "pca_loadings.csv", index=False)

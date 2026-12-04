@@ -3,14 +3,14 @@
   "implementation": "clusterprofiler-kegg-ora",
   "method_id": "gene-set-enrichment",
   "state": "passed",
-  "verified_at": "2026-12-04T13:40:34+00:00",
-  "scope": "Synthetic offline TERM2GENE ORA fixture (explicit min_gs_size=5L; production defaults 10L/500L); verified hypergeometric ORA + BH-FDR, explicit org_db resolution, organism/org_db mismatch & unsupported-organism hard stop, mapping_rate/n_unmapped receipt, and complete params_used.",
+  "verified_at": "2026-12-04T14:17:41+00:00",
+  "scope": "Synthetic offline TERM2GENE ORA fixture (explicit min_gs_size=5L; production defaults 10L/500L); verified hypergeometric ORA + BH-FDR, species-verified OrgDb resolution blocking rno+org.Hs.eg.db (string & OrgDb object), accurate offline term-mapping 1/1/0.5 receipt, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_clusterprofiler-kegg-ora.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "13e3950bbb250bd7f91623febc8d6c94ca69028953142b50988cc52c1cde99df",
+  "driver_sha256": "3b807d71705a5dd0657cf87e5711088cec741f06668751cc1bdde5d07cc689c2",
   "checks": [
     "top_term=HSA_SYN_01",
-    "mapping_rate_and_n_unmapped_recorded=true",
-    "organism_orgdb_mismatch_and_unsupported_organism_rejected=true",
+    "offline_term_mapping_rate_1_1_0.5_exact=true",
+    "rno_plus_org_hs_string_and_orgdb_rejected=true",
     "empty_inputs_and_zero_overlap_rejected=true",
     "params_used_with_version_complete=true"
   ],
@@ -21,11 +21,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/clusterprofiler_kegg_ora.R": "60582cb72367d5ea81d67503b79fdb1024e94db3cede2353dc301d77740c0eba"
+    "code/clusterprofiler_kegg_ora.R": "fcbfbfea474f7d34cbc4f38199f76db8ade430b2f7063c0f2421fe26a2aae9f4"
   },
   "output_sha256": {
-    "checks.json": "32b9cb57064a9a91b638efe9c7e85813c1afb29c95cddbab31e0dc9c0c8ec3ce",
+    "checks.json": "0a0927c3ca1a2aea6b0d029aec3d810195c4349ef337cd9e4d9c939c23d1ea6f",
     "kegg_ora_results.csv": "4fa98fa06332983647fb2380662a3c88b9a1bc1dd9eb2165a755b35f461d5b88",
-    "params_used.json": "bd8c334e1fea9ad233e91147ccd8b56d02b7a08062cf799dc2ec912a7fe146fe"
+    "params_used.json": "790c733858dae1f493a9a43954024e758bbba8b376df0e1192a937b8a61fb912"
   }
 }

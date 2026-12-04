@@ -1,8 +1,9 @@
 # scdist_perturbation_distance.R — Cross-condition cell-type transcriptional distance (scDist)
 # Source paper: pmc13788201 (npj Precision Oncology 2026;10:452, Fig. 1G-H, Fig. 3E)
 # Three-layer governance compliant: production default d=20L, strict random_col validation,
-# refusal of silent random-effect downgrade (allow_fixed_only_fallback=FALSE default),
-# symmetric dual-entry cell_col/rownames alignment, finite-value guard, and complete params_used receipt.
+# refusal of silent random-effect downgrade (allow_fixed_only_fallback=FALSE), explicit
+# partial_failure_policy=c("error","record_unestimable") preventing silent disappearance of unestimable
+# cell types, pinned RNGkind + canonical ASCII ordering for cross-process determinism, and complete params_used.
 
 run_scdist_perturbation_distance <- function(expr_mat, meta_df,
                                              cell_col = "cell_id",
@@ -12,8 +13,10 @@ run_scdist_perturbation_distance <- function(expr_mat, meta_df,
                                              d = 20L,
                                              top_n_genes = 20L,
                                              seed = 42L,
-                                             allow_fixed_only_fallback = FALSE) {
+                                             allow_fixed_only_fallback = FALSE,
+                                             partial_failure_policy = c("error", "record_unestimable")) {
   if (!requireNamespace("scDist", quietly = TRUE)) stop("Missing required R package: scDist")
+  partial_failure_policy <- match.arg(partial_failure_policy)
   if (!(is.matrix(expr_mat) || inherits(expr_mat, "Matrix"))) stop("expr_mat must be a matrix or Matrix")
   if (!is.data.frame(meta_df) || nrow(meta_df) == 0L) stop("meta_df must be a non-empty data.frame")
   if (!is.numeric(d) || length(d) != 1L || !is.finite(d) || d < 2 || d != floor(d)) stop("d must be an integer >= 2")
@@ -95,6 +98,8 @@ run_scdist_perturbation_distance <- function(expr_mat, meta_df,
     stop(sprintf("fixed_col '%s' must contain at least 2 distinct conditions", fixed_col))
   }
 
+  requested_celltypes <- sort(unique(as.character(meta_df[[cluster_col]])))
+
   # Filter zero-variance genes
   n_genes_input <- nrow(expr_use)
   gv <- apply(expr_use, 1, stats::var)
@@ -103,14 +108,35 @@ run_scdist_perturbation_distance <- function(expr_mat, meta_df,
     stop(sprintf("Insufficient variable genes (%d) for requested d=%d (need >= %d)", nrow(expr_use), as.integer(d), as.integer(d) + 2L))
   }
 
-  # Detect single-donor collinearity per condition
   collinear <- FALSE
   if (!is.null(random_col)) {
     donors_per_cond <- tapply(meta_df[[random_col]], meta_df[[fixed_col]], function(x) length(unique(x)))
     collinear <- any(donors_per_cond < 2L)
   }
 
+  diagnose_unestimable <- function(ct) {
+    sub_m <- meta_df[as.character(meta_df[[cluster_col]]) == ct, , drop = FALSE]
+    reasons <- character(0)
+    if (nrow(sub_m) < as.integer(d)) {
+      reasons <- c(reasons, sprintf("n_cells=%d < d=%d", nrow(sub_m), as.integer(d)))
+    }
+    n_fix <- length(unique(as.character(sub_m[[fixed_col]])))
+    if (n_fix < 2L) {
+      reasons <- c(reasons, sprintf("fixed_col '%s' has only %d level(s)", fixed_col, n_fix))
+    }
+    if (!is.null(random_col)) {
+      n_re <- length(unique(as.character(sub_m[[random_col]])))
+      if (n_re < 2L) {
+        reasons <- c(reasons, sprintf("random_col '%s' has only %d level(s)", random_col, n_re))
+      }
+    }
+    if (length(reasons) == 0L) "unestimable_in_scDist_model_fit" else paste(reasons, collapse = "; ")
+  }
+
   run_one <- function(re_vec) {
+    old_kind <- RNGkind()
+    on.exit(suppressWarnings(do.call(RNGkind, as.list(old_kind))), add = TRUE)
+    suppressWarnings(RNGkind("Mersenne-Twister", "Inversion", "Rejection"))
     set.seed(as.integer(seed))
     scDist::scDist(
       normalized_counts = expr_use,
@@ -152,34 +178,77 @@ run_scdist_perturbation_distance <- function(expr_mat, meta_df,
     used_mode <- "random=none_requested"
   }
 
-  res_df <- as.data.frame(out_primary$results)
-  if (nrow(res_df) == 0L) stop("scDist returned 0 scorable clusters")
-  res_df$celltype <- rownames(res_df)
-  res_df$padj_BH <- stats::p.adjust(res_df$p.val, method = "BH")
-  res_df$model_mode <- used_mode
-  res_df$donor_collinear_warning <- collinear
+  res_est <- as.data.frame(out_primary$results)
+  if (nrow(res_est) == 0L) stop("scDist returned 0 scorable clusters")
+  estimated_celltypes <- rownames(res_est)
+  unestimable_cts <- setdiff(requested_celltypes, estimated_celltypes)
+  unestimable_reasons <- stats::setNames(
+    vapply(unestimable_cts, diagnose_unestimable, character(1)),
+    unestimable_cts
+  )
+
+  if (length(unestimable_cts) > 0L && identical(partial_failure_policy, "error")) {
+    detail <- paste(sprintf("%s (%s)", unestimable_cts, unname(unestimable_reasons)), collapse = ", ")
+    stop(sprintf(
+      "scDist could not estimate %d of %d requested cell type(s): %s. Refusing silent omission (set partial_failure_policy='record_unestimable' to keep explicit unestimable rows)",
+      length(unestimable_cts), length(requested_celltypes), detail
+    ))
+  }
+
+  res_est$celltype <- estimated_celltypes
+  res_est$padj_BH <- stats::p.adjust(res_est$p.val, method = "BH")
+  res_est$status <- "estimated"
+  res_est$unestimable_reason <- NA_character_
+  res_est$model_mode <- used_mode
+  res_est$donor_collinear_warning <- collinear
+  rownames(res_est) <- NULL
+
+  if (length(unestimable_cts) > 0L) {
+    unest_rows <- data.frame(
+      `Dist.` = rep(NA_real_, length(unestimable_cts)),
+      `95% CI (low)` = rep(NA_real_, length(unestimable_cts)),
+      `95% CI (upper)` = rep(NA_real_, length(unestimable_cts)),
+      p.val = rep(NA_real_, length(unestimable_cts)),
+      celltype = unestimable_cts,
+      padj_BH = rep(NA_real_, length(unestimable_cts)),
+      status = rep("unestimable", length(unestimable_cts)),
+      unestimable_reason = unname(unestimable_reasons),
+      model_mode = rep(used_mode, length(unestimable_cts)),
+      donor_collinear_warning = rep(collinear, length(unestimable_cts)),
+      check.names = FALSE,
+      stringsAsFactors = FALSE
+    )
+    res_df <- rbind(res_est, unest_rows)
+  } else {
+    res_df <- res_est
+  }
+  # Canonical ASCII ordering by celltype for cross-process determinism
+  res_df <- res_df[order(res_df$celltype), , drop = FALSE]
   rownames(res_df) <- NULL
 
   gene_rows <- list()
   if (!is.null(out_primary$vals)) {
-    for (ct in names(out_primary$vals)) {
+    for (ct in sort(names(out_primary$vals))) {
       bh <- out_primary$vals[[ct]]$beta.hat
       if (!is.null(bh) && length(bh) > 0L) {
         gnames <- rownames(expr_use)
         if (!is.null(names(bh))) gnames <- names(bh)
-        ord <- order(abs(bh), decreasing = TRUE)[seq_len(min(as.integer(top_n_genes), length(bh)))]
+        ab <- abs(as.numeric(bh))
+        ord <- order(-ab, gnames)[seq_len(min(as.integer(top_n_genes), length(bh)))]
         gene_rows[[ct]] <- data.frame(
           celltype = ct,
           gene = gnames[ord],
           beta_hat = as.numeric(bh[ord]),
-          abs_beta_hat = abs(as.numeric(bh[ord])),
+          abs_beta_hat = ab[ord],
           stringsAsFactors = FALSE
         )
       }
     }
   }
   top_genes_df <- if (length(gene_rows) > 0L) {
-    do.call(rbind, gene_rows)
+    out_tg <- do.call(rbind, gene_rows)
+    rownames(out_tg) <- NULL
+    out_tg
   } else {
     data.frame(celltype = character(0), gene = character(0), beta_hat = numeric(0), abs_beta_hat = numeric(0))
   }
@@ -192,15 +261,22 @@ run_scdist_perturbation_distance <- function(expr_mat, meta_df,
     d = as.integer(d),
     top_n_genes = as.integer(top_n_genes),
     seed = as.integer(seed),
+    rng_kind = "Mersenne-Twister/Inversion/Rejection",
     allow_fixed_only_fallback = isTRUE(allow_fixed_only_fallback),
     fixed_only_fallback_used = fixed_only_fallback_used,
     random_effect_error_msg = random_effect_error_msg,
+    partial_failure_policy = partial_failure_policy,
     model_mode = used_mode,
     donor_collinear_warning = collinear,
     cell_id_alignment = key_source,
     n_genes_input = n_genes_input,
     n_genes_variable = nrow(expr_use),
     n_cells = ncol(expr_use),
+    n_cell_types_requested = length(requested_celltypes),
+    n_cell_types_estimated = length(estimated_celltypes),
+    n_cell_types_unestimable = length(unestimable_cts),
+    unestimable_cell_types = unestimable_cts,
+    unestimable_reasons = as.list(unestimable_reasons),
     n_celltypes = nrow(res_df),
     scdist_version = as.character(utils::packageVersion("scDist")),
     estimator = sprintf("scDist::scDist (%s, d=%d)", used_mode, as.integer(d))

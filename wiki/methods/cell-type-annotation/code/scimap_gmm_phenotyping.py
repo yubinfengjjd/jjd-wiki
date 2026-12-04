@@ -21,7 +21,7 @@ def run_scimap_gmm_phenotyping(
     expr_df: pd.DataFrame,
     rules_df: pd.DataFrame,
     *,
-    cell_id_col: str = "cell_uid",
+    cell_id_col: str | None = "cell_uid",
     image_col: str = "imageid",
     gate: float = 0.5,
     gmm_components: int = 2,
@@ -60,15 +60,26 @@ def run_scimap_gmm_phenotyping(
         raise ValueError(f"image_col {image_col!r} contains missing or blank values")
 
     df = expr_df.reset_index(drop=True).copy()
-    if cell_id_col in df.columns:
+    if cell_id_col is None:
+        id_col_out = "cell_id"
+        df[id_col_out] = [f"cell_{i}" for i in range(len(df))]
+        cell_id_source = "auto_generated"
+    else:
+        if not isinstance(cell_id_col, str) or not cell_id_col.strip():
+            raise ValueError("cell_id_col must be None or a non-empty column name")
+        if cell_id_col not in df.columns:
+            raise ValueError(
+                f"Declared cell_id_col {cell_id_col!r} is absent from expr_df; refusing silent auto-generation "
+                "(pass cell_id_col=None explicitly to auto-generate sequential IDs)"
+            )
         cid_raw = df[cell_id_col]
         if cid_raw.isna().any() or cid_raw.astype(str).str.strip().eq("").any():
             raise ValueError(f"cell_id_col {cell_id_col!r} contains missing or blank values")
         if cid_raw.astype(str).duplicated().any():
             raise ValueError(f"cell_id_col {cell_id_col!r} contains duplicate cell IDs")
         df[cell_id_col] = cid_raw.astype(str)
-    else:
-        df[cell_id_col] = [f"cell_{i}" for i in range(len(df))]
+        id_col_out = cell_id_col
+        cell_id_source = f"column:{cell_id_col}"
 
     declared_rule_markers = [str(c) for c in rules_df.columns[2:]]
     missing_rule_markers = [c for c in declared_rule_markers if c not in df.columns]
@@ -231,7 +242,7 @@ def run_scimap_gmm_phenotyping(
         consolidated.loc[valid] = pheno_table.loc[valid, col]
 
     phenotyped = pd.DataFrame({
-        cell_id_col: df[cell_id_col].values,
+        id_col_out: df[id_col_out].values,
         image_col: df[image_col].values,
         "phenotype": consolidated.astype(str).values,
     })
@@ -243,10 +254,11 @@ def run_scimap_gmm_phenotyping(
     )
     gates_out = gates_table.reset_index().rename(columns={"index": "marker"})
     scaled_out = scaled_df.round(5).copy()
-    scaled_out.insert(0, cell_id_col, df[cell_id_col].values)
+    scaled_out.insert(0, id_col_out, df[id_col_out].values)
 
     params_used = {
-        "cell_id_col": cell_id_col,
+        "cell_id_col": id_col_out,
+        "cell_id_source": cell_id_source,
         "image_col": image_col,
         "gate": gate,
         "gmm_components": gmm_components,

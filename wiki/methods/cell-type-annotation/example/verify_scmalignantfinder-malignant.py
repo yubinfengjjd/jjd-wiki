@@ -3,8 +3,10 @@
 import argparse
 import json
 import sys
+import tempfile
 from pathlib import Path
 
+import anndata as ad
 import numpy as np
 import pandas as pd
 
@@ -23,7 +25,7 @@ out_dir.mkdir(parents=True, exist_ok=True)
 cnt = pd.read_csv(Path(args.example) / "pdac_epi_counts_slice.csv", index_col=0)
 meta = pd.read_csv(Path(args.example) / "pdac_epi_meta_slice.csv").set_index("cell_id")
 
-# 1) CRITICAL negative guard: calling without independent reference MUST refuse self-train leakage by default
+# 1) Default no-reference call MUST refuse self-train leakage
 try:
     run_scmalignantfinder(cnt, meta, label_col="malignancy_status")
     raise AssertionError("Expected ValueError refusing self-train leakage when no reference is supplied")
@@ -55,17 +57,79 @@ assert np.isfinite(preds["malignancy_probability"]).all()
 assert preds["malignancy_probability"].between(0.0, 1.0).all()
 assert pu["train_source"] == "independent_reference_matrix"
 assert pu["self_train_smoke_leakage_warning"] is False
+assert pu["n_overlapping_cells"] == 0
+assert pu["deterministic_feature_order"] is True
 assert pu["n_train_cells"] == len(ref_ids) and pu["n_test_cells"] == len(test_ids)
 
-# 3) Explicit opt-in self-train smoke mode runs AND highlights leakage warning in params_used
-res_smoke = run_scmalignantfinder(
-    cnt, meta, label_col="malignancy_status", allow_self_train_smoke=True, seed=42
+# 3) Round 2 BLOCKER regression: train_h5ad_path overlap & independent checks + matrix overlap smoke receipt
+with tempfile.TemporaryDirectory(prefix="smf_ver_") as td:
+    tdp = Path(td)
+    # 3a) Independent disjoint H5AD reference -> MUST pass with leakage_warning=False, n_overlapping_cells=0
+    ref_ad = ad.AnnData(
+        X=cnt[ref_ids].to_numpy(dtype=np.float32).T,
+        obs=meta.loc[ref_ids].copy(),
+        var=pd.DataFrame(index=cnt.index.astype(str)),
+    )
+    ref_ad.obs["Raw_annotation"] = ref_ad.obs["malignancy_status"].astype(str).values
+    disjoint_h5 = tdp / "disjoint_ref.h5ad"
+    ref_ad.write_h5ad(disjoint_h5)
+
+    res_h5_ok = run_scmalignantfinder(
+        cnt[test_ids], meta.loc[test_ids], train_h5ad_path=disjoint_h5,
+        model_method="LogisticRegression", norm_type=True, n_thread=1, seed=42,
+    )
+    assert res_h5_ok["params_used"]["train_source"] == "external_train_h5ad"
+    assert res_h5_ok["params_used"]["self_train_smoke_leakage_warning"] is False
+    assert res_h5_ok["params_used"]["n_overlapping_cells"] == 0
+    assert np.allclose(
+        res_h5_ok["predictions"]["malignancy_probability"].to_numpy(),
+        preds["malignancy_probability"].to_numpy(),
+        atol=1e-12,
+    )
+
+    # 3b) Overlapping H5AD (contains query cells) -> default MUST raise ValueError!
+    all_ad = ad.AnnData(
+        X=cnt.to_numpy(dtype=np.float32).T,
+        obs=meta.copy(),
+        var=pd.DataFrame(index=cnt.index.astype(str)),
+    )
+    all_ad.obs["Raw_annotation"] = all_ad.obs["malignancy_status"].astype(str).values
+    overlap_h5 = tdp / "overlap_ref.h5ad"
+    all_ad.write_h5ad(overlap_h5)
+
+    try:
+        run_scmalignantfinder(cnt[test_ids], meta.loc[test_ids], train_h5ad_path=overlap_h5)
+        raise AssertionError("Expected ValueError for overlapping cells in train_h5ad_path")
+    except ValueError as exc:
+        assert "leakage" in str(exc).lower() or "overlapping" in str(exc).lower()
+
+    # 3c) Overlapping H5AD + allow_self_train_smoke=True -> MUST record n_overlapping_cells & leakage_warning=True!
+    res_h5_ov = run_scmalignantfinder(
+        cnt[test_ids], meta.loc[test_ids], train_h5ad_path=overlap_h5,
+        allow_self_train_smoke=True, seed=42,
+    )
+    assert res_h5_ov["params_used"]["n_overlapping_cells"] == len(test_ids)
+    assert res_h5_ov["params_used"]["self_train_smoke_leakage_warning"] is True
+    assert res_h5_ov["params_used"]["train_source"] == "self_train_smoke_overlapping_h5ad"
+
+# 3d) Overlapping matrix + allow_self_train_smoke=True -> MUST record n_overlapping_cells & leakage_warning=True!
+res_mat_ov = run_scmalignantfinder(
+    cnt[test_ids], meta.loc[test_ids],
+    ref_counts_df=cnt, ref_meta_df=meta,
+    allow_self_train_smoke=True, seed=42,
 )
+assert res_mat_ov["params_used"]["n_overlapping_cells"] == len(test_ids)
+assert res_mat_ov["params_used"]["self_train_smoke_leakage_warning"] is True
+assert res_mat_ov["params_used"]["train_source"] == "self_train_smoke_overlapping_matrix"
+
+# 3e) Explicit opt-in self-train smoke mode (no ref)
+res_smoke = run_scmalignantfinder(cnt, meta, label_col="malignancy_status", allow_self_train_smoke=True, seed=42)
 assert len(res_smoke["predictions"]) == cnt.shape[1]
 assert res_smoke["params_used"]["train_source"] == "self_train_smoke_only"
 assert res_smoke["params_used"]["self_train_smoke_leakage_warning"] is True
+assert res_smoke["params_used"]["n_overlapping_cells"] == cnt.shape[1]
 
-# 4) Negative guards: ref/test cell overlap, negative count, NaN count, explicit index vs cell_id conflict
+# 4) Negative guards: overlapping matrix default refusal, negative count, explicit index vs cell_id conflict
 try:
     run_scmalignantfinder(
         cnt[test_ids + ref_ids[:1]],
@@ -99,14 +163,15 @@ cnts = preds["scMalignantFinder_prediction"].value_counts().to_dict()
 (out_dir / "checks.json").write_text(
     json.dumps(
         {
-            "scope": f"Real GSE197177 PDAC epithelial slice ({cnt.shape[0]} genes x {len(ref_ids)} ref + {len(test_ids)} disjoint test cells); verified default self-train leakage refusal, disjoint independent-reference scMalignantFinder prediction, explicit allow_self_train_smoke warning receipt, overlap/negative/key-conflict rejection, and complete params_used.",
+            "scope": f"Real GSE197177 PDAC epithelial slice ({cnt.shape[0]} genes x {len(ref_ids)} ref + {len(test_ids)} disjoint test cells); verified cross-entry (matrix & train_h5ad_path) cell-overlap leakage refusal & explicit smoke warning receipts, hash-seed-invariant sorted feature training, negative/key-conflict guards, and complete params_used.",
             "checks": [
                 f"ref_cells={len(ref_ids)}, test_cells={len(test_ids)}",
                 f"predictions={cnts}",
                 "probs_in_0_1=true",
-                "default_self_train_leakage_refused=true",
-                "independent_reference_and_smoke_warning_verified=true",
-                "overlap_negative_and_key_conflict_rejected=true",
+                "default_self_train_and_h5ad_overlap_refused=true",
+                "disjoint_h5ad_and_matrix_exact_parity=true",
+                "overlapping_h5ad_and_matrix_smoke_warning_and_count_verified=true",
+                "deterministic_sorted_feature_order=true",
                 "params_used_with_versions_complete=true",
             ],
         },

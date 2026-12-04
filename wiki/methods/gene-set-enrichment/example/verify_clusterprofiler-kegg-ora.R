@@ -18,7 +18,7 @@ t2g <- rbind(
 )
 t2n <- data.frame(term = c("HSA_SYN_01", "HSA_SYN_02"), name = c("Synthetic Pathway 1", "Synthetic Pathway 2"), stringsAsFactors = FALSE)
 
-# Explicitly pass min_gs_size=5L for small fixture (production defaults stay 10L / 500L)
+# 1) Primary offline ORA (explicit min_gs_size=5L; production defaults stay 10L / 500L)
 res <- run_clusterprofiler_kegg_ora(
   gene_symbols = univ[1:15], universe_symbols = univ, organism = "hsa",
   min_gs_size = 5L, max_gs_size = 500L, term2gene = t2g, term2name = t2n
@@ -32,19 +32,41 @@ stopifnot(
   identical(pu$org_db_resolved, "org.Hs.eg.db"),
   identical(pu$min_gs_size, 5L),
   identical(pu$n_genes_input, 15L),
+  identical(pu$n_mapped, 15L),
   identical(pu$n_unmapped, 0L),
   abs(pu$mapping_rate - 1.0) < 1e-12,
   nzchar(pu$clusterprofiler_version),
   nzchar(pu$estimator)
 )
 
-# Negative guards:
-# 1) Organism / org_db mismatch MUST error (no cross-species ID mapping!)
+# 2) MAJOR regression (#7b): offline mapping receipt accurately separates universe overlap vs term2gene annotation!
+# Candidate c("A","F") in universe c("A".."F"), term2gene only annotates A/B/C -> mapped=1, unmapped=1, mapping_rate=0.5!
+t2g_af <- data.frame(term = "T1", gene = c("A", "B", "C"), stringsAsFactors = FALSE)
+res_af <- run_clusterprofiler_kegg_ora(
+  gene_symbols = c("A", "F"), universe_symbols = c("A", "B", "C", "D", "E", "F"),
+  organism = "hsa", min_gs_size = 1L, max_gs_size = 50L, term2gene = t2g_af
+)
+pu_af <- res_af$params_used
+stopifnot(
+  identical(pu_af$n_genes_input, 2L),
+  identical(pu_af$n_genes_in_universe, 2L),
+  identical(pu_af$n_genes_mapped_to_terms, 1L),
+  identical(pu_af$n_genes_unmapped_to_terms, 1L),
+  identical(pu_af$n_mapped, 1L),
+  identical(pu_af$n_unmapped, 1L),
+  abs(pu_af$mapping_rate - 0.5) < 1e-12
+)
+
+# 3) MAJOR regression (#7a): cross-species organism / org_db mismatch MUST error for BOTH string & loaded OrgDb!
+expect_error(run_clusterprofiler_kegg_ora(gene_symbols = univ[1:15], universe_symbols = univ, organism = "rno", org_db = "org.Hs.eg.db", term2gene = NULL))
 expect_error(run_clusterprofiler_kegg_ora(gene_symbols = univ[1:15], universe_symbols = univ, organism = "mmu", org_db = "org.Hs.eg.db", term2gene = t2g))
 expect_error(run_clusterprofiler_kegg_ora(gene_symbols = univ[1:15], universe_symbols = univ, organism = "hsa", org_db = "org.Mm.eg.db", term2gene = t2g))
-# 2) Unsupported organism without org_db in KEGG mode MUST error (refuses silent org.Hs.eg.db fallback)
+if (requireNamespace("org.Hs.eg.db", quietly = TRUE)) {
+  expect_error(run_clusterprofiler_kegg_ora(gene_symbols = c("TP53", "EGFR"), universe_symbols = c("TP53", "EGFR", "MYC"), organism = "rno", org_db = org.Hs.eg.db::org.Hs.eg.db, term2gene = NULL))
+}
 expect_error(run_clusterprofiler_kegg_ora(gene_symbols = univ[1:15], universe_symbols = univ, organism = "rno", org_db = NULL, term2gene = NULL))
-# 3) Empty gene list, empty universe, and zero overlap MUST error
+
+# 4) Empty gene list, empty universe, and zero overlap MUST error
 expect_error(run_clusterprofiler_kegg_ora(gene_symbols = character(0), universe_symbols = univ, term2gene = t2g))
 expect_error(run_clusterprofiler_kegg_ora(gene_symbols = univ[1:5], universe_symbols = character(0), term2gene = t2g))
 expect_error(run_clusterprofiler_kegg_ora(gene_symbols = c("OUTSIDE_1", "OUTSIDE_2"), universe_symbols = univ, term2gene = t2g))
@@ -55,7 +77,7 @@ if (requireNamespace("jsonlite", quietly = TRUE)) {
 }
 cat("VERIFY_PASS clusterprofiler_kegg_ora top=", res$table$ID[1], "padj=", signif(res$table$p.adjust[1], 3), "\n")
 writeLines(
-  '{"scope":"Synthetic offline TERM2GENE ORA fixture (explicit min_gs_size=5L; production defaults 10L/500L); verified hypergeometric ORA + BH-FDR, explicit org_db resolution, organism/org_db mismatch & unsupported-organism hard stop, mapping_rate/n_unmapped receipt, and complete params_used.","checks":["top_term=HSA_SYN_01","mapping_rate_and_n_unmapped_recorded=true","organism_orgdb_mismatch_and_unsupported_organism_rejected=true","empty_inputs_and_zero_overlap_rejected=true","params_used_with_version_complete=true"]}',
+  '{"scope":"Synthetic offline TERM2GENE ORA fixture (explicit min_gs_size=5L; production defaults 10L/500L); verified hypergeometric ORA + BH-FDR, species-verified OrgDb resolution blocking rno+org.Hs.eg.db (string & OrgDb object), accurate offline term-mapping 1/1/0.5 receipt, and complete params_used.","checks":["top_term=HSA_SYN_01","offline_term_mapping_rate_1_1_0.5_exact=true","rno_plus_org_hs_string_and_orgdb_rejected=true","empty_inputs_and_zero_overlap_rejected=true","params_used_with_version_complete=true"]}',
   file.path(output_dir, "checks.json"),
   useBytes = TRUE
 )

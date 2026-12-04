@@ -2,9 +2,9 @@
 # with explicit universe background and BH-FDR).
 # Adapted from Cai et al., npj Precision Oncology 2026 (2026-cai-brca-stromal, SFig 2D/4D/5C).
 # Output contract aligns with ora-enrichment-table.
-# Three-layer governance compliant: explicit org_db resolution (hsa->org.Hs.eg.db, mmu->org.Mm.eg.db;
-# refuses silent human fallback or organism/org_db mismatch), production defaults min_gs_size=10L/max_gs_size=500L,
-# non-empty gene & universe checks with mapping_rate/n_unmapped receipt, and complete params_used.
+# Three-layer governance compliant: validates organism <-> OrgDb species consistency for BOTH package-name
+# strings and loaded OrgDb objects (refusing cross-species mapping like rno + org.Hs.eg.db), production defaults
+# min_gs_size=10L/max_gs_size=500L, accurate offline/online mapping_rate & n_unmapped receipt, and params_used.
 
 run_clusterprofiler_kegg_ora <- function(gene_symbols, universe_symbols, organism = "hsa",
                                          org_db = NULL, p_adj_cutoff = 0.05,
@@ -14,6 +14,7 @@ run_clusterprofiler_kegg_ora <- function(gene_symbols, universe_symbols, organis
   if (!is.character(organism) || length(organism) != 1L || is.na(organism) || !nzchar(trimws(organism))) {
     stop("organism must be a non-empty KEGG organism code (e.g. 'hsa', 'mmu')")
   }
+  organism <- trimws(organism)
   if (!is.numeric(p_adj_cutoff) || length(p_adj_cutoff) != 1L || !is.finite(p_adj_cutoff) || p_adj_cutoff <= 0 || p_adj_cutoff > 1) {
     stop("p_adj_cutoff must be in (0, 1]")
   }
@@ -24,7 +25,6 @@ run_clusterprofiler_kegg_ora <- function(gene_symbols, universe_symbols, organis
     stop("max_gs_size must be an integer >= min_gs_size")
   }
 
-  # Validate gene_symbols and universe_symbols
   if (!is.character(gene_symbols) || length(gene_symbols) < 1L) stop("gene_symbols must be a non-empty character vector")
   if (!is.character(universe_symbols) || length(universe_symbols) < 2L) stop("universe_symbols must be a character vector of length >= 2")
   if (anyNA(gene_symbols) || any(!nzchar(trimws(gene_symbols)))) stop("gene_symbols contains NA or empty values")
@@ -36,34 +36,83 @@ run_clusterprofiler_kegg_ora <- function(gene_symbols, universe_symbols, organis
     stop("Zero overlap between gene_symbols and universe_symbols")
   }
 
-  # Resolve and cross-check organism <-> org_db (refusing silent fallback to org.Hs.eg.db!)
-  known_org_map <- c(hsa = "org.Hs.eg.db", mmu = "org.Mm.eg.db")
+  # Authoritative KEGG organism <-> OrgDb package <-> AnnotationDbi::species() verification tables
+  known_org_pkg <- c(
+    hsa = "org.Hs.eg.db",
+    mmu = "org.Mm.eg.db",
+    rno = "org.Rn.eg.db",
+    dre = "org.Dr.eg.db",
+    dme = "org.Dm.eg.db",
+    cel = "org.Ce.eg.db",
+    sce = "org.Sc.eg.db"
+  )
+  known_kegg_species <- c(
+    hsa = "Homo sapiens",
+    mmu = "Mus musculus",
+    rno = "Rattus norvegicus",
+    dre = "Danio rerio",
+    dme = "Drosophila melanogaster",
+    cel = "Caenorhabditis elegans",
+    sce = "Saccharomyces cerevisiae"
+  )
+  pkg_to_species <- stats::setNames(unname(known_kegg_species), unname(known_org_pkg))
+
   org_db_name <- NULL
+  org_db_species <- NULL
   if (!is.null(org_db)) {
     if (is.character(org_db)) {
-      if (length(org_db) != 1L || is.na(org_db) || !nzchar(trimws(org_db))) stop("org_db must be NULL, a package name, or an OrgDb object")
+      if (length(org_db) != 1L || is.na(org_db) || !nzchar(trimws(org_db))) {
+        stop("org_db must be NULL, a package name string, or an OrgDb object")
+      }
       org_db_name <- trimws(org_db)
+      if (org_db_name %in% names(pkg_to_species)) {
+        org_db_species <- unname(pkg_to_species[[org_db_name]])
+      } else if (requireNamespace("AnnotationDbi", quietly = TRUE) && requireNamespace(org_db_name, quietly = TRUE)) {
+        org_db_species <- AnnotationDbi::species(getExportedValue(org_db_name, org_db_name))
+      }
     } else if (inherits(org_db, "OrgDb")) {
-      org_db_name <- paste0(class(org_db)[1], ":", AnnotationDbi::species(org_db))
+      if (!requireNamespace("AnnotationDbi", quietly = TRUE)) stop("Missing required R package: AnnotationDbi")
+      org_db_species <- AnnotationDbi::species(org_db)
+      org_db_name <- paste0("OrgDb:", org_db_species)
     } else {
       stop("org_db must be NULL, a package name string (e.g. 'org.Hs.eg.db'), or an OrgDb object")
     }
-    if (is.character(org_db) && (organism %in% names(known_org_map)) && !identical(org_db_name, unname(known_org_map[[organism]]))) {
+
+    # Hard species consistency check against organism (catches rno + org.Hs.eg.db for BOTH string & OrgDb object!)
+    if (organism %in% names(known_kegg_species)) {
+      expected_sp <- unname(known_kegg_species[[organism]])
+      if (!is.null(org_db_species) && !identical(tolower(org_db_species), tolower(expected_sp))) {
+        stop(sprintf(
+          "Species mismatch: organism='%s' (%s) is incompatible with org_db '%s' (%s); refusing cross-species ID mapping",
+          organism, expected_sp, org_db_name, org_db_species
+        ))
+      }
+      if (is.character(org_db) && (organism %in% names(known_org_pkg)) && !identical(org_db_name, unname(known_org_pkg[[organism]]))) {
+        stop(sprintf(
+          "Mismatched organism '%s' and org_db '%s' (expected '%s'); refusing cross-species ID mapping",
+          organism, org_db_name, unname(known_org_pkg[[organism]])
+        ))
+      }
+    } else if (!is.null(org_db_species) && org_db_species %in% unname(known_kegg_species)) {
+      matched_code <- names(known_kegg_species)[match(org_db_species, known_kegg_species)]
       stop(sprintf(
-        "Mismatched organism '%s' and org_db '%s' (expected '%s'); refusing cross-species ID mapping",
-        organism, org_db_name, unname(known_org_map[[organism]])
+        "Species mismatch: org_db '%s' belongs to '%s' (%s), not organism='%s'",
+        org_db_name, org_db_species, matched_code, organism
       ))
     }
   } else if (is.null(term2gene)) {
-    if (!(organism %in% names(known_org_map))) {
+    auto_map <- c(hsa = "org.Hs.eg.db", mmu = "org.Mm.eg.db")
+    if (!(organism %in% names(auto_map))) {
       stop(sprintf(
         "Unsupported organism '%s' with org_db=NULL (auto-resolved: %s); supply matching org_db explicitly rather than silently falling back to org.Hs.eg.db",
-        organism, paste(names(known_org_map), collapse = ", ")
+        organism, paste(names(auto_map), collapse = ", ")
       ))
     }
-    org_db_name <- unname(known_org_map[[organism]])
-  } else if (organism %in% names(known_org_map)) {
-    org_db_name <- unname(known_org_map[[organism]])
+    org_db_name <- unname(auto_map[[organism]])
+    org_db_species <- unname(known_kegg_species[[organism]])
+  } else if (organism %in% names(known_org_pkg)) {
+    org_db_name <- unname(known_org_pkg[[organism]])
+    org_db_species <- unname(known_kegg_species[[organism]])
   }
 
   if (!is.null(term2gene)) {
@@ -71,9 +120,10 @@ run_clusterprofiler_kegg_ora <- function(gene_symbols, universe_symbols, organis
       stop("term2gene must be a non-empty 2-column data.frame")
     }
     t2g_genes <- unique(as.character(term2gene[[2]]))
-    n_mapped <- length(intersect(genes_in_univ, t2g_genes))
-    n_unmapped <- length(genes_u) - length(genes_in_univ)
-    mapping_rate <- length(genes_in_univ) / length(genes_u)
+    mapped_to_terms <- intersect(genes_in_univ, t2g_genes)
+    n_mapped <- length(mapped_to_terms)
+    n_unmapped <- length(genes_u) - n_mapped
+    mapping_rate <- n_mapped / length(genes_u)
     mode_used <- "offline_term2gene"
     res <- clusterProfiler::enricher(
       gene = genes_in_univ,
@@ -93,6 +143,13 @@ run_clusterprofiler_kegg_ora <- function(gene_symbols, universe_symbols, organis
       db_obj <- getExportedValue(org_db_name, org_db_name)
     } else {
       db_obj <- org_db
+    }
+    actual_sp <- AnnotationDbi::species(db_obj)
+    if (organism %in% names(known_kegg_species) && !identical(tolower(actual_sp), tolower(unname(known_kegg_species[[organism]])))) {
+      stop(sprintf(
+        "Loaded OrgDb species '%s' does not match organism='%s' (%s); refusing cross-species ID mapping",
+        actual_sp, organism, unname(known_kegg_species[[organism]])
+      ))
     }
     g_map <- AnnotationDbi::mapIds(db_obj, keys = genes_in_univ, column = "ENTREZID", keytype = "SYMBOL", multiVals = "first")
     u_map <- AnnotationDbi::mapIds(db_obj, keys = univ_u, column = "ENTREZID", keytype = "SYMBOL", multiVals = "first")
@@ -125,6 +182,7 @@ run_clusterprofiler_kegg_ora <- function(gene_symbols, universe_symbols, organis
   params_used <- list(
     organism = organism,
     org_db_resolved = org_db_name,
+    org_db_species = org_db_species,
     mode = mode_used,
     p_adj_cutoff = as.numeric(p_adj_cutoff),
     min_gs_size = as.integer(min_gs_size),
@@ -132,6 +190,8 @@ run_clusterprofiler_kegg_ora <- function(gene_symbols, universe_symbols, organis
     n_genes_input = length(genes_u),
     n_universe_input = length(univ_u),
     n_genes_in_universe = length(genes_in_univ),
+    n_genes_mapped_to_terms = if (identical(mode_used, "offline_term2gene")) as.integer(n_mapped) else NA_integer_,
+    n_genes_unmapped_to_terms = if (identical(mode_used, "offline_term2gene")) as.integer(n_unmapped) else NA_integer_,
     n_mapped = as.integer(n_mapped),
     n_unmapped = as.integer(n_unmapped),
     mapping_rate = round(as.numeric(mapping_rate), 6),
