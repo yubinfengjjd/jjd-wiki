@@ -32,6 +32,7 @@
 - [[templates/visium-compact-card-paired-box|Visium空间卡片配对窄竖箱线图]]
 - [[templates/ggtern-gradient-spatial-ternary|三色渐变背景空间比例三元图]]
 - [[templates/circlize-quarterarc-multitrack-roe|共尺多轨90度circlize富集环图]]
+- [[templates/multi-cluster-strip-volcano|多亚群并列条带全基因组火山图]]
 - [[templates/unrooted-transcriptomic-tree-hull|无根转录组相似树与谱系包络图]]
 - [[templates/black-canvas-kde-umap-density|纯黑底2D-KDE等高线UMAP密度网格]]
 
