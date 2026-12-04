@@ -100,7 +100,7 @@ steps:
 | [[templates/shap-beeswarm|SHAP 蜂群图]] | L2 | ready · 可用 | SHAP 蜂群图（L2） |
 | [[templates/shap-importance-bar|SHAP 条形图（含环形 inset）]] | L2 | ready · 可用 | SHAP 条形图（L2） |
 | [[methods/shap-explanation|基于 SHAP 的模型解释]] | L2 | ready · 可用 | SHAP 模型解释方法页 |
-| [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | note | draft | 多算法组合预后模型比较（重） |
+| [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | L2 | ready · 可用 | 多算法组合预后模型比较（重） |
 <!-- facts:end -->
 
 ## 注意

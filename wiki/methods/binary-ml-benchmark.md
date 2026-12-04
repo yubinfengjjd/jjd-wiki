@@ -2,7 +2,7 @@
 type: method
 id: binary-ml-benchmark
 title: 二分类机器学习多算法组合基准与嵌套防泄漏泛化评估
-status: draft
+status: ready
 tags:
 - 机器学习
 - 实验统计

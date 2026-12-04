@@ -77,7 +77,8 @@ steps:
   next_steps:
   - scbulk-step-3-converge
   preconditions:
-  - 调用 lodo-infold-signature-benchmark 严格在每个训练折内重算正性 Marker 与非目标谱系排斥集，强断言 donor_overlap == 0，使用顺序无关并列安全 PRROC AUPRC，并按 label_mode 显式区分 in_atlas_signature_replay 与 independent_external_label。
+  - 调用 lodo-infold-signature-benchmark 严格在每个训练折内重算正性 Marker 与非目标谱系排斥集，强断言 donor_overlap
+    == 0，使用顺序无关并列安全 PRROC AUPRC，并按 label_mode 显式区分 in_atlas_signature_replay 与 independent_external_label。
 - id: scbulk-step-3-converge
   step: 3
   title: 单细胞核心基因与 Bulk 差异/模块基因取交集
@@ -192,7 +193,8 @@ steps:
   - templates/multivar-lm-adjusted-forest
   next_steps: []
   preconditions:
-  - 调用 multivar-lm-hc3-clinical-forest 前必须完成患者/样本级去重（拦截重复随访样本）；连续结局线性模型严禁套用二分类 EPV 规则（epv_applied=false），同步输出 OLS 与 HC3 异方差稳健标准误及各自独立的预设终点族 BH FDR；本分支独立于 model-prediction-shap。
+  - 调用 multivar-lm-hc3-clinical-forest 前必须完成患者/样本级去重（拦截重复随访样本）；连续结局线性模型严禁套用二分类 EPV
+    规则（epv_applied=false），同步输出 OLS 与 HC3 异方差稳健标准误及各自独立的预设终点族 BH FDR；本分支独立于 model-prediction-shap。
 - id: scbulk-step-4d-risk-gene-glm-epv
   step: 4
   title: 批量单因素二项式 Logistic GLM 风险基因筛查（精确 EPV 与分离门禁）
@@ -209,7 +211,9 @@ steps:
   - methods/binary-ml-benchmark
   next_steps: []
   preconditions:
-  - 调用 binomial-glm-epv-separation-screen 按实际拟合 model.frame 精确计算 epv_fitted = min(n_ctrl, n_case) / df_predictors，强制分流 zero_variance、complete_separation 与 quasi_complete_separation 特征并禁止其进入显著风险基因集合；本分支独立于 model-prediction-shap。
+  - 调用 binomial-glm-epv-separation-screen 按实际拟合 model.frame 精确计算 epv_fitted = min(n_ctrl,
+    n_case) / df_predictors，强制分流 zero_variance、complete_separation 与 quasi_complete_separation
+    特征并禁止其进入显著风险基因集合；本分支独立于 model-prediction-shap。
 ---
 # 单细胞 × Bulk 多组学联合决策树（Playbook）
 
@@ -226,7 +230,7 @@ steps:
 | [[methods/cell-type-annotation|细胞类型注释]] | L2 | ready · 可用 | Step 1：单细胞注释与关键病变亚群锁定 |
 | [[methods/differential-expression|差异表达分析]] | L2 | ready · 可用 | Step 2：提取关键亚群特异 Marker 与拟时序分支基因 |
 | [[methods/gene-set-scoring|基因集与通路签名打分]] | L2 | ready · 可用 | Step 4A：ssGSEA / 反卷积将单细胞亚群丰度投射至 Bulk 队列 |
-| [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | note | draft | Step 4B：联合核心基因构建临床诊断/预后机器学习模型 |
+| [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | L2 | ready · 可用 | Step 4B：联合核心基因构建临床诊断/预后机器学习模型 |
 | [[templates/km-paired-topbox-survminer|双栏顶框分层KM生存曲线]] | L2 | ready · 可用 | Step 5：投射亚群评分/风险得分的 KM 生存分层（L2） |
 <!-- facts:end -->
 

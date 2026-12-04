@@ -70,7 +70,8 @@ steps:
   preconditions:
   - LASSO 变量筛选与最佳截断值（best cutoff）仅允许在训练折内拟合，严禁窥视测试集或外部验证集
   - 多因素 Cox 建模前须检查协变量共线性（VIF/相关性），防止回归系数方向反转
-  - 连续丰度关联使用 coxph-final-zph-rmst-tt-gate；空白分期转 NA，以实际拟合对象记录 n、events、df、EPV，EPV 小于 10 时标明事件支持不足。
+  - 连续丰度关联使用 coxph-final-zph-rmst-tt-gate；空白分期转 NA，以实际拟合对象记录 n、events、df、EPV，EPV 小于
+    10 时标明事件支持不足。
   - 分层后重检终模目标项 PH。目标项 P 小于 0.05 时恒定 HR 留空，分别报告未校正中位分组五年 RMST 差和协变量校正 tt 时间斜率。
   templates:
   - methods/survival-prognosis-analysis
@@ -136,7 +137,7 @@ steps:
 | [[templates/ml-decile-calibration-curve|十分位校准曲线+左上框图例]] | L2 | ready · 可用 | Logistic 诊断模型校准（不用于预后模型） |
 | [[templates/rmda-dual-axis-dca|rmda双底轴临床决策曲线]] | L2 | ready · 可用 | 决策曲线 / 净获益 |
 | [[templates/ml-multimodel-roc-panel|多模型ROC+下三角阶梯AUC]] | L2 | ready · 可用 | 多变量 Logistic 训练/测试 ROC |
-| [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | note | draft | 多算法组合预后模型 C 指数比较（重） |
+| [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | L2 | ready · 可用 | 多算法组合预后模型 C 指数比较（重） |
 <!-- facts:end -->
 
 ## 注意
