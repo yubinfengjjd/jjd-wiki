@@ -2,7 +2,7 @@
 # ==============================================================================
 # Template: visium-compact-card-paired-box (Iron Law 7/8/12 Gold · Pure Canvas)
 # Interfaces: spatial-spot-feature-table + render-grouped-values + slice-group-stats
-# Framed Visium slide card pairing coord_fixed(1) spot map + narrow-portrait boxplot (0 inline stats)
+# Framed Visium slide card pairing coord_fixed(1) spot map + narrow-portrait boxplot (0 inline stats; strict unique-key stat lookup)
 # ==============================================================================
 
 suppressPackageStartupMessages({
