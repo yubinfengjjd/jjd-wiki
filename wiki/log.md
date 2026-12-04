@@ -1642,3 +1642,5 @@
 ## [2026-12-04 09:46 UTC] acceptance check methods/regression-resampling-evaluation
 
 ## [2026-12-04 09:46 UTC] acceptance check methods/spatial-transcriptomics-microenvironment
+
+## [2026-12-04 09:55 UTC] Stage 7B Wave B: 7 verified methods, 2 playbooks, paper-2026-wang-arthritis-cnbp-workflow manifests & 21-fig gallery
