@@ -34,6 +34,7 @@
 - [[templates/circlize-quarterarc-multitrack-roe|共尺多轨90度circlize富集环图]]
 - [[templates/split-half-violin-raincloud-box|半小提琴嵌白箱线雨云对比图]]
 - [[templates/multi-cluster-strip-volcano|多亚群并列条带全基因组火山图]]
+- [[templates/multivar-lm-adjusted-forest|多变量线性回归Beta与FDR森林图]]
 - [[templates/unrooted-transcriptomic-tree-hull|无根转录组相似树与谱系包络图]]
 - [[templates/black-canvas-kde-umap-density|纯黑底2D-KDE等高线UMAP密度网格]]
 
