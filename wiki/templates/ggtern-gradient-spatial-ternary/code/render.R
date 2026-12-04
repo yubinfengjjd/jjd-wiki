@@ -141,14 +141,22 @@ make_one <- function(sl) {
     ) +
     ggplot2::geom_point(ggplot2::aes(colour = group), size = pt_sz, alpha = pt_alp) +
     ggplot2::scale_colour_manual(values = pal_grp, name = NULL, drop = FALSE) +
-    ggtern::Tlab(ax_lbls[1]) + ggtern::Llab(ax_lbls[2]) + ggtern::Rlab(ax_lbls[3]) +
-    ggplot2::labs(title = sl) +
+    ggplot2::labs(
+      title  = sl,
+      x      = "",
+      y      = "",
+      z      = "",
+      Tarrow = ax_lbls[1],
+      Larrow = ax_lbls[2],
+      Rarrow = ax_lbls[3]
+    ) +
     ggtern::theme_bw(base_size = 8.4, base_family = font_fam) +
     ggtern::theme_showarrows() +
     ggtern::theme_gridsontop() +
     ggplot2::theme(
       plot.title = ggplot2::element_text(size = 9.4, face = "bold", hjust = 0.5, colour = "#111111"),
-      tern.axis.title = ggplot2::element_text(size = 7.4, face = "bold", colour = "#111111"),
+      tern.axis.title = ggplot2::element_blank(),
+      tern.axis.arrow.text = ggplot2::element_text(size = 7.2, face = "bold", colour = "#111111"),
       tern.axis.text = ggplot2::element_text(size = 6.8, colour = "#222222"),
       tern.panel.grid.major = ggplot2::element_line(colour = "#FFFFFF", linewidth = 0.45),
       tern.panel.grid.minor = ggplot2::element_blank(),
