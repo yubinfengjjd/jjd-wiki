@@ -2,7 +2,7 @@
 type: template
 id: ggtern-gradient-spatial-ternary
 title: 三色渐变背景空间比例三元图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/spatial-transcriptomics-microenvironment
@@ -56,9 +56,32 @@ favorite: false
 
 ## 数据要求
 
-### ternary_table（spatial-ternary-table.csv） [[interfaces/spatial-ternary-table|空间转录组三元组成表]]
+### ternary_table（spatial-ternary-table.csv）：空间切片 Spot 级三元非负组成与分组表（(slice_id, spot_id) 联合键唯一且三轴和 > 0） [[interfaces/spatial-ternary-table|空间转录组三元组成表]]
 
-必填列：`slice_id`, `spot_id`, `axis_a`, `axis_b`, `axis_c`, `group`（强制 `(slice_id, spot_id)` 唯一且三轴非负、行和 `> 0`）。
+| 列 | 类型 | 含义 |
+|---|---|---|
+| slice_id | str | 空间转录组组织切片唯一标识 |
+| spot_id | str | 切片内 Spot 条形码标识；(slice_id, spot_id) 联合键必须唯一 |
+| axis_a | float | 三元第一顶点非负数值（如通路/细胞类型 A 权重或得分，>=0） |
+| axis_b | float | 三元第二顶点非负数值（如通路/细胞类型 B 权重或得分，>=0） |
+| axis_c | float | 三元第三顶点非负数值（如通路/细胞类型 C 权重或得分，>=0） |
+| group | str | Spot 级离散分组标签（用于散点着色与图例） |
+
+### 可覆盖的 style
+
+- `title`：`""`
+- `axis_labels`：`["Axis A", "Axis B", "Axis C"]`
+- `vertex_colors`：`["#E8A885", "#BCD9A6", "#BCD9A6"]`
+- `center_color`：`"#FFFFFC"`
+- `palette`：`["#EDAC8B", "#A6D49F", "#9BC7E6", "#C8A8D8", "#F4CA64", "#D97C42"]`
+- `bg_grid_n`：`24`
+- `point_size`：`1.3`
+- `point_alpha`：`0.85`
+- `font_family`：`"sans"`
+- `ncol`：`2`
+- `width_in`：`8.4`
+- `height_in`：`4.2`
+- `dpi`：`300`
 
 ## 使用记录
 

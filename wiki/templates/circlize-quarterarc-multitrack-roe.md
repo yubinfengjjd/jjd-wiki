@@ -2,7 +2,7 @@
 type: template
 id: circlize-quarterarc-multitrack-roe
 title: 共尺多轨90度circlize富集环图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-proportion-composition
@@ -56,9 +56,32 @@ favorite: false
 
 ## 数据要求
 
-### proportion_stats（cell-proportion-stats.csv） [[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
+### proportion_stats（cell-proportion-stats.csv）：跨分组细胞亚群比例与 Ro/e 偏好统计表（按 group × cell_type 聚合绘制共尺单轨/多轨环图） [[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
 
-必填列：`sample_id`, `group`, `cell_type`, `count`, `proportion`，可选 `roe_value`（默认绘图指标，可经 `style.value_col` 切换）。
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| sample_id | str | 必需 | 样本编号；用于样本级独立统计与检验 |
+| group | str | 必需 | 实验分组或组织来源（如 Control、Model） |
+| cell_type | str | 必需 | 细胞类型或亚群名称 |
+| count | int | 必需 | 该样本中该细胞类型的细胞计数 |
+| proportion | float | 必需 | 该样本内该细胞类型的比例（0-1 小数，同样本之和为 1） |
+| roe_value | float | 可选 | 组织或分组富集偏好比值 Ro/e（观测数/期望数） |
+| p_adj | float | 可选 | 样本级组间比例差异检验校正后 P 值 |
+
+### 可覆盖的 style
+
+- `title`：`""`
+- `value_col`：`"roe_value"`
+- `arc_span_deg`：`90`
+- `shared_ylim_max`：`null`
+- `track_modes`：`["line", "bar", "line"]`
+- `group_palette`：`["#F0B9B3", "#6F8EC0", "#B6CE82", "#5D9E6C", "#D97C42", "#8858A8", "#9EC1DE", "#C6A8D8"]`
+- `track_line_palette`：`["#C8A94E", "#5D9E6C", "#6B98C4", "#AD3B46", "#8858A8", "#D97C42"]`
+- `scale_caption`：`"Common R(o/e) radial scale"`
+- `font_family`：`"sans"`
+- `width_in`：`4.6`
+- `height_in`：`3.8`
+- `dpi`：`300`
 
 ## 使用记录
 

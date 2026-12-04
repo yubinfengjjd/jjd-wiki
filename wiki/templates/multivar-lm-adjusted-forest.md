@@ -2,7 +2,7 @@
 type: template
 id: multivar-lm-adjusted-forest
 title: 多变量线性回归Beta与FDR森林图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/regression-resampling-evaluation
@@ -56,9 +56,32 @@ favorite: false
 
 ## 数据要求
 
-### forest_table（linear-regression-forest-table.csv） [[interfaces/linear-regression-forest-table|多变量线性回归 Beta 效应量森林表]]
+### forest_table（linear-regression-forest-table.csv）：多变量协变量校正线性回归 Beta、95% CI、P 与 FDR 效应量森林表（null_value 默认 0.0） [[interfaces/linear-regression-forest-table|多变量线性回归 Beta 效应量森林表]]
 
-必填列：`label`, `beta`, `lower`, `upper`, `p_value`, `fdr`；可选列：`n`, `null_value`（默认 `0.0`）。
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| label | str | 必需 | 临床指标或协变量暴露行标签（按显示顺序排列） |
+| beta | float | 必需 | 协变量校正线性回归回归系数 Beta 点估计（连续加性尺度，无效值 null_value 默认为 0） |
+| lower | float | 必需 | Beta 95% 置信区间下限（满足 lower <= beta <= upper） |
+| upper | float | 必需 | Beta 95% 置信区间上限（满足 lower <= beta <= upper） |
+| p_value | float | 必需 | 上游线性模型原始双侧 P 值（模板不重算） |
+| fdr | float | 必需 | 多重检验校正 FDR（BH）值（模板不重算） |
+| n | int | 可选 | 可选模型有效样本量 |
+| null_value | float | 可选 | 可选零假设参考线数值（连续 Beta 固定默认 0.0，严禁与 OR/HR 的 1.0 混淆） |
+
+### 可覆盖的 style
+
+- `title`：`"Multivariable adjusted linear regression"`
+- `xlab`：`"Adjusted effect size (Beta, 95% CI)"`
+- `null_value`：`0.0`
+- `sig_color`：`"#B83227"`
+- `ns_color`：`"#111111"`
+- `fdr_cutoff`：`0.05`
+- `point_size`：`3.0`
+- `font_family`：`"sans"`
+- `width_in`：`7.0`
+- `height_in`：`3.8`
+- `dpi`：`300`
 
 ## 使用记录
 

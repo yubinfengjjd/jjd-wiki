@@ -2,7 +2,7 @@
 type: template
 id: split-half-violin-raincloud-box
 title: 半小提琴嵌白箱线雨云对比图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/gene-set-scoring
@@ -56,8 +56,40 @@ favorite: false
 
 ## 数据要求
 
-1. `render-grouped-values.csv`（必填）：`celltype`, `group`, `value`；
-2. `slice-group-stats.csv`（可选）：上游预计算显著性注记（零内联统检）。
+### grouped_values（render-grouped-values.csv）：分组连续打分原始观测表（celltype, group, value；通过 coord_cartesian 保留 100% 未过滤观测） [[interfaces/render-grouped-values|分组细胞级数值表]]
+
+| 列 | 类型 | 含义 |
+|---|---|---|
+| celltype | str | 细胞类型或类别；x 轴 |
+| group | str | 比较组；用于小提琴/箱线/散点分组 |
+| value | float | 细胞级或样本级数值；采样单位由课题说明 |
+
+### stat_notes（slice-group-stats.csv）（可选表）：可选上游预计算统计注记表（按分面/全局键绑定展示文本，零内联统计检验） [[interfaces/slice-group-stats|切片与分面预计算统计注记表]]
+
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| slice_id | str | 必需 | 切片或分面唯一标识（与空间表 slice_id 或分组表 celltype 一一对应） |
+| feature | str | 必需 | 所检验的基因、通路或指标名称 |
+| group_a | str | 必需 | 比较组 A 名称 |
+| group_b | str | 必需 | 比较组 B 名称（单组全局检验可填 All） |
+| p_value | float | 必需 | 上游预计算原始或校正检验 P 值（绘图模板严禁重算） |
+| stat_label | str | 可选 | 可选预格式化展示文本（如 "P < 2.2e-16" 或 "Global KW P = 1.2e-05"） |
+| n_a | int | 可选 | 可选比较组 A 样本/Spot 数 |
+| n_b | int | 可选 | 可选比较组 B 样本/Spot 数 |
+
+### 可覆盖的 style
+
+- `title`：`""`
+- `mode`：`"multi_raincloud"`
+- `sort_by_median`：`true`
+- `show_ref_median`：`true`
+- `ref_line_col`：`"#B83227"`
+- `palette`：`["#E69A9A", "#F4C2A1", "#F4CA64", "#B6CE82", "#94BBE0", "#C8A8D8", "#8CC9BE", "#D97C42"]`
+- `ylab`：`"Signature score"`
+- `font_family`：`"sans"`
+- `width_in`：`6.0`
+- `height_in`：`4.0`
+- `dpi`：`300`
 
 ## 使用记录
 

@@ -2,7 +2,7 @@
 type: template
 id: functional-grouped-physical-cell-heatmap
 title: 物理锁格功能分组基因表达热图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/cell-type-annotation
@@ -56,9 +56,33 @@ favorite: false
 
 ## 数据要求
 
-### feature_matrix（group-feature-matrix.csv） [[interfaces/group-feature-matrix|聚合分组×特征数值矩阵长表]]
+### feature_matrix（group-feature-matrix.csv）：聚合亚群×特征表达长表（(group, feature) 唯一；显式区分 precomputed 与 row_zscore 标准化模式） [[interfaces/group-feature-matrix|聚合分组×特征数值矩阵长表]]
 
-必填列：`group`, `feature`, `value`（`(group, feature)` 唯一）；可选列：`feature_group`（顶部功能分组色块）, `group_order`, `feature_order`。
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| group | str | 必需 | 细胞亚群、样本或分组名称（列/叶节点标识） |
+| feature | str | 必需 | 基因、通路或特征名称（行标识）；(group, feature) 联合键必须唯一 |
+| value | float | 必需 | 聚合数值（平均表达、伪批量表达或已标准化 Z-score；由模板 value_mode 区分原值展示与行标准化） |
+| lineage | str | 可选 | 可选分组所属谱系/大类（用于无根树透明包络或列注释条） |
+| feature_group | str | 可选 | 可选特征所属功能模块/通路大类（用于热图左侧行拆色带） |
+| group_order | int | 可选 | 可选分组显示顺序（从 1 起） |
+| feature_order | int | 可选 | 可选特征显示顺序（从 1 起） |
+
+### 可覆盖的 style
+
+- `title`：`""`
+- `value_mode`：`"precomputed"`
+- `z_clip`：`1.5`
+- `cell_width_mm`：`7.5`
+- `cell_height_mm`：`7.5`
+- `heatmap_palette`：`["#5B84B1", "#F7F7F7", "#D98A82"]`
+- `group_palette`：`["#9DC591", "#D5D98C", "#E5B486", "#7FA9D6", "#C8A6D6", "#8CC9BE", "#F2B6B0"]`
+- `rect_border_col`：`"#FFFFFF"`
+- `legend_title`：`"Scale expression"`
+- `font_family`：`"sans"`
+- `width_in`：`9.0`
+- `height_in`：`3.0`
+- `dpi`：`300`
 
 ## 使用记录
 

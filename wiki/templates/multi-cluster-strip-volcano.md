@@ -2,7 +2,7 @@
 type: template
 id: multi-cluster-strip-volcano
 title: 多亚群并列条带全基因组火山图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/differential-expression
@@ -55,9 +55,34 @@ favorite: false
 
 ## 数据要求
 
-### deg_table（deg-result-table.csv） [[interfaces/deg-result-table|差异表达标准结果表]]
+### deg_table（deg-result-table.csv）：多亚群差异表达标准结果表（按 cell_type 拆分并列条带，标注各亚群 Top-N 显著差异基因） [[interfaces/deg-result-table|差异表达标准结果表]]
 
-必填列：`gene`, `group_case`, `group_ctrl`, `log2FC`, `p_val`, `padj`；可选列：`cell_type`（多亚群列标识，缺失时自动回退至 `group_case`）。
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| gene | str | 必需 | 基因符号或特征名 |
+| group_case | str | 必需 | 处理组或比较组名称（分子侧） |
+| group_ctrl | str | 必需 | 对照组或参照组名称（分母侧） |
+| cell_type | str | 可选 | 单细胞亚群名称（Bulk 转录组场景填 Bulk 或 All） |
+| log2FC | float | 必需 | log2 倍数变化（group_case 相对 group_ctrl） |
+| pct_1 | float | 可选 | group_case 中阳性表达细胞比例（0-1） |
+| pct_2 | float | 可选 | group_ctrl 中阳性表达细胞比例（0-1） |
+| p_val | float | 必需 | 原始检验 P 值 |
+| padj | float | 必需 | 多重检验校正后 P 值（FDR/BH） |
+
+### 可覆盖的 style
+
+- `title`：`""`
+- `top_n`：`4`
+- `padj_cutoff`：`0.05`
+- `bg_color`：`"#8DA8CE"`
+- `top_color`：`"#AD3B46"`
+- `strip_palette`：`["#B4D69C", "#F4B4B0", "#9EC1DE", "#F4CA64", "#C8A8D8", "#D97C42", "#8CC9BE", "#E69A9A"]`
+- `ylab`：`"Log2 fold change"`
+- `max_bg_per_cluster`：`1500`
+- `font_family`：`"sans"`
+- `width_in`：`7.6`
+- `height_in`：`3.6`
+- `dpi`：`300`
 
 ## 使用记录
 

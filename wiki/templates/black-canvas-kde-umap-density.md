@@ -2,7 +2,7 @@
 type: template
 id: black-canvas-kde-umap-density
 title: 纯黑底2D-KDE等高线UMAP密度网格
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/dimensionality-reduction
@@ -58,9 +58,27 @@ favorite: false
 
 ## 数据要求
 
-### umap_groups（render-umap-groups.csv） [[interfaces/render-umap-groups|UMAP 坐标与分组表]]
+### umap_groups（render-umap-groups.csv）：单细胞 UMAP 坐标与条件分组表（cell_id 唯一；可选 cluster 列叠加虚线亚群等高线） [[interfaces/render-umap-groups|UMAP 坐标与分组表]]
 
-必填列：`cell_id`（唯一）, `umap_1`, `umap_2`, `group`；可选列：`cluster`（提供时叠加亚群虚线等高线）。
+| 列 | 类型 | 含义 |
+|---|---|---|
+| cell_id | str | 细胞标识；同一图内唯一 |
+| umap_1 | float | UMAP 第一维坐标 |
+| umap_2 | float | UMAP 第二维坐标 |
+| group | str | 分组或细胞类型；用于着色、包络和标签 |
+
+### 可覆盖的 style
+
+- `title`：`""`
+- `density_palette`：`"magma"`
+- `contour_palette`：`["#A8C8E8", "#F4C2A1", "#B6CE82", "#C8A8D8", "#F4CA64", "#D97C42"]`
+- `contour_level`：`0.14`
+- `kde_n`：`110`
+- `ncol`：`2`
+- `font_family`：`"sans"`
+- `width_in`：`6.4`
+- `height_in`：`5.6`
+- `dpi`：`300`
 
 ## 使用记录
 
