@@ -3,17 +3,17 @@
   "implementation": "doubletfinder-seurat",
   "method_id": "doublet-detection",
   "state": "passed",
-  "verified_at": "2026-12-02T10:14:03+00:00",
-  "scope": "Real PMC13169754 arthritis PB scRNA count slice (280 genes x 120 cells) plus synthetic high-dimensional compatibility fixture; verified legacy 7-positional call, native DoubletFinder per-sample paramSweep, explicit high-dimensional dims without truncation, homotypic-adjustment switch, alias conflict rejection, and strict invalid-parameter failures.",
+  "verified_at": "2026-12-04T12:05:19+00:00",
+  "scope": "Real PMC13169754 arthritis PB scRNA count slice (280 genes x 120 cells) plus synthetic high-dimensional & small-sample guard fixtures; verified legacy 7-positional call, native DoubletFinder per-sample paramSweep, df_status/df_error_msg small-sample non-Singlet guard, high-dim dims without truncation, complete params_used receipt with versions, and strict invalid-parameter failures.",
   "command": "<RSCRIPT> --vanilla example/verify_doubletfinder-seurat.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "eb3a0ab7fc8194bed70a9adaa9ed4a0945155c751506bb755b49c5ec5bf27fdb",
+  "driver_sha256": "f13ac62568416d6a484d73f1e69e31bb839aa65e64ffd5f4b0ca40dafbcde86e",
   "checks": [
     "cells=120",
-    "singlets=116, doublets=4",
-    "pANN_finite=true",
+    "singlets=100, doublets=4",
+    "df_status_and_small_sample_non_singlet_guard=true",
     "legacy_7_positional_call=true",
     "highdim_dims_1_to_20_preserved=true",
-    "legacy_aliases_and_no_homotypic_adjustment=true",
+    "params_used_with_versions_complete=true",
     "alias_conflict_and_invalid_params_stop=true"
   ],
   "environment": {
@@ -23,11 +23,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/doubletfinder_seurat.R": "ce9cd36e6aacfba17156768c8688895181c147e72de6d54e97678909105696b7"
+    "code/doubletfinder_seurat.R": "810a2d3e7cfa59bbe408b544c15412eefaeff7d2789936388fd01ed6fda1e6ca"
   },
   "output_sha256": {
-    "checks.json": "8b98e2dedbc095ac92eb08c13dcd76f62be9f1131d7b1a01657bee115b4132b1",
-    "doubletfinder_highdim_results.csv": "0ca9fbd3d17c88ac91e5ba59c1bfb3b92a6f750d6ce4e4463b7596d549300b05",
-    "doubletfinder_results.csv": "24707bd2f03aa429a7d58de1b7d15c7a85e0b0114a34dfc1a01feea2b4252aab"
+    "checks.json": "d6fa236b9c120b1f1ac29facfc547e5009b4d0fdc09695488d5b33aedec449c1",
+    "doubletfinder_highdim_results.csv": "5dde19a21e0a62ae479f7751023cff520d2c68596bac9a2bccb5646a36d4e8bc",
+    "doubletfinder_results.csv": "f55e23143444c248d540e0319819a89eaaeb1797e15b549dc97b1b5d9962b0fd",
+    "params_used.json": "dc65a77eaabd96b6942d16a2f68adac861e5ad5e194acff5c2657336a2d3282b"
   }
 }

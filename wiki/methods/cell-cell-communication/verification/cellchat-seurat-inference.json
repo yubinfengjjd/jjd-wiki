@@ -3,16 +3,17 @@
   "implementation": "cellchat-seurat-inference",
   "method_id": "cell-cell-communication",
   "state": "passed",
-  "verified_at": "2026-12-02T10:14:09+00:00",
+  "verified_at": "2026-12-04T12:01:40+00:00",
   "scope": "Synthetic fixture regression for legacy 3-category and production all-category CellChat inference",
   "command": "<RSCRIPT> --vanilla example/verify_cellchat-seurat-inference.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "0cb9512593a7f4e7bd44e4c1333df29d5374c2b904b92ed2f329537d2cf1e448",
+  "driver_sha256": "80f4e1539917faa25f51fb3e7da8a54cf6471af365c3c8fb4c0eb15a11eea7c0",
   "checks": [
     "legacy list without object and params_used exact",
-    "named metadata cell-ID alignment invariant to row shuffle and rejects missing/duplicate IDs",
-    "full 3233-pair database with native S4 netP RDS reload",
-    "custom nboot thresholds min_group_cells filtering and comm_type recorded",
-    "unknown db_categories and invalid comm_type stop"
+    "input_sha256 deterministic and invariant to metadata row shuffle",
+    "named metadata cell-ID alignment rejects missing/duplicate IDs",
+    "full 3233-pair database with native S4 netP out_rds_path readRDS reload & rds_sha256 receipt",
+    "pre/post-filter cell & edge counts and custom params recorded",
+    "unknown db_categories, invalid species, and invalid comm_type stop"
   ],
   "environment": {
     "runtime": "R",
@@ -21,9 +22,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/cellchat_seurat_inference.R": "d96beb09ac1e03593c8194a84fa04681544695626451e3261b02d73beb099abf"
+    "code/cellchat_seurat_inference.R": "765c4d5d26480407164df6714d6900f4457e38ae3613a3a9c3558beeab31d293"
   },
   "output_sha256": {
-    "checks.json": "ae61b53d81c58990a9fab09ceb137d11bf3cc4c41533f9d8185691651100646d"
+    "cellchat_full_s4.rds": "5107daf0106aee652f30b7e95a5d62ff375b9c574b97e625d0b5bf80e89af412",
+    "checks.json": "eb380361fafa178fc67c280959212b669760ab0e6bbc280f64c1d6bce7c9da7d",
+    "params_used.json": "69e368a94f5bfad839991b90e0cf12da27a6ccc3aa09974b5f88eeab49c0cb83"
   }
 }

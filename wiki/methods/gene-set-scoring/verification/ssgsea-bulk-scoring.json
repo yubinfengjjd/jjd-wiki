@@ -3,15 +3,17 @@
   "implementation": "ssgsea-bulk-scoring",
   "method_id": "gene-set-scoring",
   "state": "passed",
-  "verified_at": "2026-12-02T10:14:39+00:00",
-  "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples); verified native ssGSEA Barbie 2009 empirical weighted rank-walk estimator, normalized and unnormalized branches, and exact pure-R formula equivalence.",
+  "verified_at": "2026-12-04T12:05:44+00:00",
+  "scope": "Real TCGA-PAAD bulk expression slice (110 genes x 48 samples) plus synthetic Visium sparse dgCMatrix fixture; verified native ssGSEA Barbie 2009 estimator, exact pure-R formula equivalence, sparse/dense parity (min_r=1.000000, max_diff=0), and complete params_used receipt.",
   "command": "<RSCRIPT> --vanilla example/verify_ssgsea-bulk-scoring.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "e2f587a01cee0c347eaab8d4397e7ab8b559b1dc2d14adc9defd1612a2d0c6f1",
+  "driver_sha256": "cc3373e1d9a5d4f11302debe385866a030f6e233f73c3e683d7d8ba34440aa4b",
   "checks": [
     "samples=48, signatures=3",
     "all_scores_finite=true",
     "barbie_formula_max_abs_diff=0",
-    "alpha_negative_stops=true"
+    "visium_sparse_dense_min_cor=1.000000",
+    "alpha_negative_and_empty_sets_stop=true",
+    "params_used_with_version_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -20,10 +22,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/ssgsea_bulk_scoring.R": "b94cf71c1e20dedfe6740ac67f4f5fc9541f048ae5236f5961728e794bd8f8ec"
+    "code/ssgsea_bulk_scoring.R": "a16e23ae594b00890b394f0720f0d359edf825fb6fb37f4756ab848fe7f36e28"
   },
   "output_sha256": {
-    "checks.json": "1cb626bea9b69c98f8a1f20cda15ce610c0061931b339a6ae71bef37278ff473",
+    "checks.json": "e637eee93a6a8c1830cfb8017a6369908e1e91593b80919d1db5832fd9664015",
+    "params_used.json": "5f7a0149938e06cd5ffb61d9e0d11896d081fc32fb5c0346a020ed200d3e112d",
     "ssgsea_bulk_scores_normalized.csv": "1ce0a2e7f8bdf9da9904ffb95f21d4cfe846d7fe93e7ad40b9ef025cc2153faf",
     "ssgsea_bulk_scores_raw.csv": "db693436917ba0183b7c1e206545ce9441f075234c99ecd5bc91567564ccc497"
   }

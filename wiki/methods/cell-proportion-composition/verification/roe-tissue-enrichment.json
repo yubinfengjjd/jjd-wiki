@@ -3,25 +3,31 @@
   "implementation": "roe-tissue-enrichment",
   "method_id": "cell-proportion-composition",
   "state": "passed",
-  "verified_at": "2026-11-21T07:12:42+00:00",
-  "scope": "Real Cai 2026 fibroblast tissue counts slice (14 subclusters x 3 tissues); verified chi-squared expected counts, Ro/e enrichment ratio matrix, and global chi-squared test.",
+  "verified_at": "2026-12-04T12:05:23+00:00",
+  "scope": "Real Cai 2026 fibroblast tissue counts slice (14 subclusters x 3 tissues) plus Cartesian true-zero restoration, cell-level descriptive scope tagging, and negative input guards.",
   "command": "<RSCRIPT> --vanilla example/verify_roe-tissue-enrichment.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "94066f4d555051de4946746519a952bbc6d02a0beb82bd5b6a3dddad2efa96f1",
   "checks": [
     "subclusters=14, long_pairs=42",
     "chi2_statistic=33.8670, df=26, p_value=0.1384",
-    "roe_values_finite_non_negative=true"
+    "cartesian_true_zero_restored=true",
+    "cell_level_descriptive_scope_tagged=true",
+    "negative_and_na_inputs_rejected=true",
+    "params_used_with_version_complete=true"
   ],
   "environment": {
     "runtime": "R",
     "runner": "<RSCRIPT>",
-    "platform": "Windows"
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/roe_tissue_enrichment.R": "d27eb40c4cd03081ab417337d2a507635538afc988ea3dfdd3399aa0cd323cca"
+    "code/roe_tissue_enrichment.R": "b82f796e4f8603f14ff93c37c53b64377e4018a605267193aa8c9157d1d7fdcd"
   },
   "output_sha256": {
-    "checks.json": "b7a204f3ec41c6da48601353951f658301d2c2dd056d58ca16efbc7bda6784ae",
-    "roe_long.csv": "0bb77a4bc6507866dd4c29dde13df8eb09de8ada568e9721c134b68d98e4575a",
+    "checks.json": "2efbb100444756d82ad104d1d4f133f662238bd5053972771de4c47d850d5dee",
+    "params_used.json": "9bf80e3df7fea7df390dc7c220ecc8e764e28d5b3613e4b33374590222d92e96",
+    "roe_long.csv": "188a229ac08383a4e4a1cb42be3fc7bf180fac80eb57b1d2e1f5857169d2c845",
     "roe_matrix.csv": "3c6d1d124cc18659f478c23728d228c0d3874274673d6da8ef49a136063806b1"
   }
 }

@@ -1,6 +1,8 @@
+#!/usr/bin/env Rscript
 args <- commandArgs(trailingOnly = TRUE)
 code_dir <- args[match("--code", args) + 1L]
 output_dir <- args[match("--out", args) + 1L]
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 if (.Platform$OS.type == "windows" && requireNamespace("clusterProfiler", quietly = TRUE)) {
   invisible(loadNamespace("clusterProfiler"))
 }
@@ -16,7 +18,6 @@ expect_error <- function(expr) {
 ng <- 120; nc <- 40
 gnames <- paste0("G", seq_len(ng))
 raw_mat <- matrix(rpois(ng*nc, lambda=3), nrow=ng, ncol=nc, dimnames=list(gnames, paste0("SYN_C", seq_len(nc))))
-# Elevate Metab_A in ranks 7..25 so auc_max_rank_frac 0.05 (rank 6) vs 0.25 (rank 30) yield distinct AUC
 raw_mat[1:6, ] <- 50L
 raw_mat[7:21, ] <- 20L
 mat <- Matrix::Matrix(raw_mat, sparse=TRUE)
@@ -33,7 +34,10 @@ stopifnot(
   identical(params$auc_max_rank, 6L),
   identical(params$auc_max_rank_effective, 6L),
   identical(params$use_sparse, TRUE),
-  identical(params$seed, 42L)
+  identical(params$seed, 42L),
+  identical(params$n_sets_retained, 2L),
+  nzchar(params$aucell_version),
+  nzchar(params$estimator)
 )
 
 res_25 <- run_aucell_scrna_scoring(mat, gene_sets=gs, auc_max_rank_frac=0.25)
@@ -44,7 +48,21 @@ stopifnot(
   !isTRUE(all.equal(as.matrix(res[, -1, drop=FALSE]), as.matrix(res_25[, -1, drop=FALSE]), tolerance = 1e-12))
 )
 
-# Small 10-gene matrix must never pass hardcoded rank floor 15
+# De-overlapping sensitivity dual output test
+res_sens <- run_aucell_scrna_scoring(mat, gene_sets=gs, auc_max_rank_frac=0.25, exclude_overlap_genes=gnames[7:10])
+sens_df <- attr(res_sens, "sensitivity_excluded_scores")
+ov_aud <- attr(res_sens, "overlap_audit")
+stopifnot(
+  is.data.frame(sens_df),
+  nrow(sens_df) == nc,
+  is.data.frame(ov_aud),
+  ov_aud$n_genes_excluded[ov_aud$gene_set == "Metab_A"] == 4L,
+  ov_aud$n_genes_excluded[ov_aud$gene_set == "Metab_B"] == 0L,
+  isTRUE(attr(res_sens, "params_used")$exclude_overlap_enabled)
+)
+# Negative guard: excluding all genes must error
+expect_error(run_aucell_scrna_scoring(mat, gene_sets=gs, auc_max_rank_frac=0.25, exclude_overlap_genes=gnames))
+
 small_mat <- mat[1:10, 1:10, drop=FALSE]
 res_small <- run_aucell_scrna_scoring(small_mat, gene_sets=list(SmallSet = rownames(small_mat)[1:3]), auc_max_rank_frac=0.20)
 params_small <- attr(res_small, "params_used")
@@ -68,5 +86,8 @@ new <- run_aucell_scrna_scoring(as.matrix(mat), auc_max_rank_frac = 0.25, gmt_pa
 unlink(gmt)
 stopifnot(identical(old, named), identical(old, new), identical(res$cell_id, colnames(mat)))
 
-checks_json <- "{\"scope\": \"Synthetic fixture regression\", \"checks\": [\"Legacy third positional rank argument, named rank argument, sparse input, GMT equivalence, Seurat layer extraction, no hardcoded 15-gene rank floor (0.05 vs 0.25 distinct AUC and 10-gene matrix rank=2), params_used, and invalid rank fractions\"]}"
+if (requireNamespace("jsonlite", quietly = TRUE)) {
+  jsonlite::write_json(params, file.path(output_dir, "params_used.json"), auto_unbox = TRUE, pretty = TRUE)
+}
+checks_json <- "{\"scope\": \"Synthetic fixture regression\", \"checks\": [\"Legacy third positional rank argument, named rank argument, sparse input, GMT equivalence, Seurat layer extraction, exclude_overlap_genes dual sensitivity output + empty-exclusion error guard, no hardcoded 15-gene rank floor, complete params_used with package versions\"]}"
 writeLines(checks_json, file.path(output_dir, "checks.json"), useBytes = TRUE)

@@ -22,21 +22,44 @@ mat <- as.matrix(cnt[, -1, drop = FALSE]); rownames(mat) <- cnt$gene
 
 res_pos <- run_doubletfinder_seurat(mat, meta, "orig.ident", 0.075, 10L, 0.25, 42L)
 params_pos <- attr(res_pos, "params_used")
+scored_pos <- res_pos$df_status == "scored"
+skipped_pos <- res_pos$df_status == "skipped_small_sample"
 stopifnot(
   nrow(res_pos) == ncol(mat),
-  all(is.finite(res_pos$pANN)),
-  all(res_pos$doublet_class %in% c("Singlet", "Doublet")),
+  any(scored_pos),
+  any(skipped_pos),
+  all(is.finite(res_pos$pANN[scored_pos])),
+  all(res_pos$doublet_class[scored_pos] %in% c("Singlet", "Doublet")),
+  all(is.na(res_pos$df_error_msg[scored_pos])),
+  all(is.na(res_pos$pANN[skipped_pos])),
+  all(is.na(res_pos$doublet_class[skipped_pos])),
+  all(is.na(res_pos$pK_selected[skipped_pos])),
+  all(nzchar(res_pos$df_error_msg[skipped_pos])),
   identical(params_pos$dims, 1:10),
   identical(params_pos$expected_rate, 0.075),
   identical(params_pos$pN, 0.25),
-  identical(params_pos$seed, 42L)
+  identical(params_pos$seed, 42L),
+  identical(params_pos$n_samples_scored, 1L),
+  identical(params_pos$n_samples_skipped, 1L),
+  nzchar(params_pos$doubletfinder_version),
+  nzchar(params_pos$seurat_version),
+  nzchar(params_pos$estimator)
 )
 
 res <- run_doubletfinder_seurat(
   mat, meta, sample_col = "orig.ident", expected_rate = 0.075,
   dims = 1:8, n_hvg = 200L, resolution = 0.4, seed = 42L
 )
-stopifnot(nrow(res) == ncol(mat), all(is.finite(res$pANN)), all(res$doublet_class %in% c("Singlet", "Doublet")))
+scored_r <- res$df_status == "scored"
+skipped_r <- res$df_status == "skipped_small_sample"
+stopifnot(
+  nrow(res) == ncol(mat),
+  all(is.finite(res$pANN[scored_r])),
+  all(res$doublet_class[scored_r] %in% c("Singlet", "Doublet")),
+  all(is.finite(res$pK_selected[scored_r])),
+  all(is.na(res$pANN[skipped_r])),
+  all(is.na(res$doublet_class[skipped_r]))
+)
 params <- attr(res, "params_used")
 stopifnot(
   identical(params$dims, 1:8),
@@ -44,7 +67,28 @@ stopifnot(
   identical(params$resolution, 0.4),
   identical(params$expected_rate, 0.075),
   identical(params$homotypic_adjust, TRUE),
-  identical(params$sample_col, "orig.ident")
+  identical(params$sample_col, "orig.ident"),
+  identical(params$n_samples_skipped, 1L)
+)
+
+# Small-sample status guard: sample with < min_cells_per_sample must NEVER be silently labeled Singlet
+tiny_cells <- colnames(mat)[1:5]
+meta_tiny <- meta
+meta_tiny$orig.ident[meta_tiny$cell_id %in% tiny_cells] <- "TINY_SAMPLE"
+res_tiny <- run_doubletfinder_seurat(
+  mat, meta_tiny, sample_col = "orig.ident", expected_rate = 0.075,
+  dims = 1:8, n_hvg = 200L, resolution = 0.4, min_cells_per_sample = 20L, seed = 42L
+)
+tiny_rows <- res_tiny[res_tiny$sample == "TINY_SAMPLE", , drop = FALSE]
+params_tiny <- attr(res_tiny, "params_used")
+stopifnot(
+  nrow(tiny_rows) == 5L,
+  all(tiny_rows$df_status == "skipped_small_sample"),
+  all(is.na(tiny_rows$pANN)),
+  all(is.na(tiny_rows$doublet_class)),
+  all(is.na(tiny_rows$pK_selected)),
+  all(nzchar(tiny_rows$df_error_msg)),
+  params_tiny$n_samples_skipped == 2L
 )
 
 set.seed(123)
@@ -81,11 +125,14 @@ expect_error(run_doubletfinder_seurat(mat, meta, expected_rate = 0.075, dims = 1
 
 utils::write.csv(res, file.path(args$out, "doubletfinder_results.csv"), row.names = FALSE)
 utils::write.csv(res_hi, file.path(args$out, "doubletfinder_highdim_results.csv"), row.names = FALSE)
-n_s <- sum(res$doublet_class == "Singlet")
-n_d <- sum(res$doublet_class == "Doublet")
+if (requireNamespace("jsonlite", quietly = TRUE)) {
+  jsonlite::write_json(params, file.path(args$out, "params_used.json"), auto_unbox = TRUE, pretty = TRUE)
+}
+n_s <- sum(res$doublet_class == "Singlet", na.rm = TRUE)
+n_d <- sum(res$doublet_class == "Doublet", na.rm = TRUE)
 writeLines(
   sprintf(
-    '{"scope":"Real PMC13169754 arthritis PB scRNA count slice (%d genes x %d cells) plus synthetic high-dimensional compatibility fixture; verified legacy 7-positional call, native DoubletFinder per-sample paramSweep, explicit high-dimensional dims without truncation, homotypic-adjustment switch, alias conflict rejection, and strict invalid-parameter failures.","checks":["cells=%d","singlets=%d, doublets=%d","pANN_finite=true","legacy_7_positional_call=true","highdim_dims_1_to_20_preserved=true","legacy_aliases_and_no_homotypic_adjustment=true","alias_conflict_and_invalid_params_stop=true"]}',
+    '{"scope":"Real PMC13169754 arthritis PB scRNA count slice (%d genes x %d cells) plus synthetic high-dimensional & small-sample guard fixtures; verified legacy 7-positional call, native DoubletFinder per-sample paramSweep, df_status/df_error_msg small-sample non-Singlet guard, high-dim dims without truncation, complete params_used receipt with versions, and strict invalid-parameter failures.","checks":["cells=%d","singlets=%d, doublets=%d","df_status_and_small_sample_non_singlet_guard=true","legacy_7_positional_call=true","highdim_dims_1_to_20_preserved=true","params_used_with_versions_complete=true","alias_conflict_and_invalid_params_stop=true"]}',
     nrow(mat), ncol(mat), nrow(res), n_s, n_d
   ),
   file.path(args$out, "checks.json"),

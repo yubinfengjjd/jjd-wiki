@@ -1,10 +1,13 @@
 # Standalone Native DoubletFinder (Seurat v5-compatible) Per-Sample Doublet Detection
 # Derived from Wang et al. (Journal of Translational Medicine, 2026, PMC13169754) preprocessing workflow.
+# Three-layer governance compliant: production defaults in signature, explicit df_status/df_error_msg
+# preventing silent Singlet or silent pK fallback, and complete params_used receipt with package versions.
 
 run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ident",
                                      doublet_rate = 0.075, n_pcs = 30L, pN = 0.25, seed = 42L,
                                      n_hvg = 3000L, dims = NULL, resolution = 0.5,
-                                     expected_rate = NULL, homotypic_adjust = TRUE) {
+                                     expected_rate = NULL, homotypic_adjust = TRUE,
+                                     min_cells_per_sample = 20L, allow_pk_fallback = FALSE) {
   suppressPackageStartupMessages({
     library(Seurat)
     library(DoubletFinder)
@@ -61,11 +64,15 @@ run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ide
   if (length(resolution) != 1L || !is.numeric(resolution) || !is.finite(resolution) || resolution <= 0) {
     stop("resolution must be a finite numeric value > 0")
   }
-  if (!is.numeric(dims) || length(dims) < 1L || any(!is.finite(dims)) || any(dims < 1) || any(dims != floor(dims)) || anyDuplicated(dims)) {
-    stop("dims must be a non-empty vector of distinct positive integers")
-  }
   if (!is.logical(homotypic_adjust) || length(homotypic_adjust) != 1L || is.na(homotypic_adjust)) {
     stop("homotypic_adjust must be TRUE or FALSE")
+  }
+  if (length(min_cells_per_sample) != 1L || !is.numeric(min_cells_per_sample) || !is.finite(min_cells_per_sample) ||
+      min_cells_per_sample < 2 || min_cells_per_sample != floor(min_cells_per_sample)) {
+    stop("min_cells_per_sample must be an integer >= 2")
+  }
+  if (!is.logical(allow_pk_fallback) || length(allow_pk_fallback) != 1L || is.na(allow_pk_fallback)) {
+    stop("allow_pk_fallback must be TRUE or FALSE")
   }
   if (length(seed) != 1L || !is.numeric(seed) || !is.finite(seed)) stop("seed must be one finite numeric value")
   if (!is.character(sample_col) || length(sample_col) != 1L || !nzchar(sample_col)) stop("sample_col must be one non-empty column name")
@@ -74,27 +81,40 @@ run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ide
 
   dims <- as.integer(dims)
   n_hvg <- as.integer(n_hvg)
+  min_cells_per_sample <- as.integer(min_cells_per_sample)
   seed <- as.integer(seed)
   set.seed(seed)
 
   counts_sparse <- if (inherits(counts_mat, "sparseMatrix")) counts_mat else Matrix::Matrix(as.matrix(counts_mat), sparse = TRUE)
   if (is.null(rownames(counts_sparse)) || is.null(colnames(counts_sparse))) stop("counts_mat must have gene row names and cell column names")
-  rownames(meta_df) <- meta_df$cell_id
+  if (anyDuplicated(colnames(counts_sparse))) stop("counts_mat has duplicated cell column names")
+  if (anyNA(meta_df$cell_id) || any(!nzchar(as.character(meta_df$cell_id))) || anyDuplicated(as.character(meta_df$cell_id))) {
+    stop("meta_df$cell_id must contain unique non-empty cell IDs")
+  }
+  rownames(meta_df) <- as.character(meta_df$cell_id)
   if (!all(colnames(counts_sparse) %in% rownames(meta_df))) stop("all count matrix columns must be present in meta_df cell_id")
   meta_df <- meta_df[colnames(counts_sparse), , drop = FALSE]
+  if (anyNA(meta_df[[sample_col]]) || any(!nzchar(as.character(meta_df[[sample_col]])))) {
+    stop("sample_col contains NA or empty values")
+  }
 
   samples <- unique(as.character(meta_df[[sample_col]]))
   out_list <- list()
+  sample_status_map <- stats::setNames(character(length(samples)), samples)
 
   for (sam in samples) {
     idx <- which(as.character(meta_df[[sample_col]]) == sam)
-    if (length(idx) < 20L) {
+    if (length(idx) < min_cells_per_sample) {
+      msg <- sprintf("skipped: n_cells=%d < min_cells_per_sample=%d", length(idx), min_cells_per_sample)
+      sample_status_map[[sam]] <- "skipped_small_sample"
       out_list[[sam]] <- data.frame(
         cell_id = colnames(counts_sparse)[idx],
         sample = sam,
-        pANN = 0.0,
-        doublet_class = "Singlet",
+        pANN = NA_real_,
+        doublet_class = NA_character_,
         pK_selected = NA_real_,
+        df_status = "skipped_small_sample",
+        df_error_msg = msg,
         stringsAsFactors = FALSE
       )
       next
@@ -104,8 +124,8 @@ run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ide
     max_pc_allowed <- min(ncol(srt) - 2L, nrow(srt) - 2L)
     if (max(dims) > max_pc_allowed) {
       stop(sprintf(
-        "requested dims exceed this sample dimensionality limit (max(dims)=%d, limit=%d); refusing silent truncation",
-        max(dims), max_pc_allowed
+        "requested dims exceed this sample dimensionality limit (sample=%s, max(dims)=%d, limit=%d); refusing silent truncation",
+        sam, max(dims), max_pc_allowed
       ))
     }
     srt <- Seurat::NormalizeData(srt, verbose = FALSE)
@@ -113,8 +133,8 @@ run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ide
     srt <- Seurat::FindVariableFeatures(srt, selection.method = "vst", nfeatures = n_hvg_effective, verbose = FALSE)
     if (max(dims) > n_hvg_effective) {
       stop(sprintf(
-        "requested dims exceed the number of variable features (max(dims)=%d, n_hvg_effective=%d); increase n_hvg rather than truncating dims",
-        max(dims), n_hvg_effective
+        "requested dims exceed the number of variable features (sample=%s, max(dims)=%d, n_hvg_effective=%d); increase n_hvg rather than truncating dims",
+        sam, max(dims), n_hvg_effective
       ))
     }
     srt <- Seurat::ScaleData(srt, verbose = FALSE)
@@ -126,7 +146,17 @@ run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ide
     sweep_stats <- DoubletFinder::summarizeSweep(sweep_res, GT = FALSE)
     bcmvn <- DoubletFinder::find.pK(sweep_stats)
     best_pk <- as.numeric(as.character(bcmvn$pK[which.max(bcmvn$BCmetric)]))
-    if (!is.finite(best_pk) || length(best_pk) == 0L) best_pk <- 0.09
+    sam_status <- "scored"
+    sam_err <- NA_character_
+    if (length(best_pk) == 0L || !is.finite(best_pk)) {
+      if (isTRUE(allow_pk_fallback)) {
+        best_pk <- 0.09
+        sam_status <- "pk_fallback"
+        sam_err <- "find.pK returned non-finite pK; explicit fallback pK=0.09 used"
+      } else {
+        stop(sprintf("DoubletFinder::find.pK failed to select a finite pK for sample '%s' (refusing silent fallback)", sam))
+      }
+    }
 
     homotypic_prop <- if (isTRUE(homotypic_adjust)) DoubletFinder::modelHomotypic(srt$seurat_clusters) else 0
     n_exp <- max(1L, round(expected_rate * ncol(srt)))
@@ -138,18 +168,25 @@ run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ide
     )
     pann_col <- grep("^pANN_", colnames(srt@meta.data), value = TRUE)[1]
     cls_col  <- grep("^DF\\.classifications_", colnames(srt@meta.data), value = TRUE)[1]
+    if (is.na(pann_col) || is.na(cls_col)) {
+      stop(sprintf("DoubletFinder output columns missing for sample '%s'", sam))
+    }
 
+    sample_status_map[[sam]] <- sam_status
     out_list[[sam]] <- data.frame(
       cell_id = colnames(srt),
       sample = sam,
       pANN = as.numeric(srt@meta.data[[pann_col]]),
       doublet_class = as.character(srt@meta.data[[cls_col]]),
       pK_selected = best_pk,
+      df_status = sam_status,
+      df_error_msg = sam_err,
       stringsAsFactors = FALSE
     )
   }
 
   out <- do.call(rbind, out_list)
+  rownames(out) <- NULL
   attr(out, "params_used") <- list(
     n_hvg = n_hvg,
     dims = dims,
@@ -157,10 +194,22 @@ run_doubletfinder_seurat <- function(counts_mat, meta_df, sample_col = "orig.ide
     pN = pN,
     expected_rate = expected_rate,
     homotypic_adjust = homotypic_adjust,
+    min_cells_per_sample = min_cells_per_sample,
+    allow_pk_fallback = allow_pk_fallback,
     seed = seed,
     sample_col = sample_col,
     doublet_rate = doublet_rate,
-    n_pcs = n_pcs
+    n_pcs = n_pcs,
+    n_genes = nrow(counts_sparse),
+    n_cells = ncol(counts_sparse),
+    n_samples = length(samples),
+    n_samples_scored = sum(sample_status_map == "scored"),
+    n_samples_skipped = sum(sample_status_map == "skipped_small_sample"),
+    n_samples_pk_fallback = sum(sample_status_map == "pk_fallback"),
+    seurat_version = as.character(utils::packageVersion("Seurat")),
+    doubletfinder_version = as.character(utils::packageVersion("DoubletFinder")),
+    matrix_version = as.character(utils::packageVersion("Matrix")),
+    estimator = "DoubletFinder::paramSweep + doubletFinder (per-sample Seurat v5)"
   )
   out
 }

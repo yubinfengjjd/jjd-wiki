@@ -17,7 +17,6 @@ n <- 60L
 x <- stats::rnorm(n, mean = 0, sd = 1)
 age <- stats::rnorm(n, mean = 55, sd = 10)
 sex <- factor(sample(c("F", "M"), n, replace = TRUE))
-# Endpoint 1: homoscedastic positive slope; Endpoint 2: heteroscedastic noise scaling with |x|
 ep1 <- 1.5 + 0.8 * x + 0.03 * age + stats::rnorm(n, 0, 0.6)
 ep2 <- 2.0 + 0.6 * x - 0.02 * age + stats::rnorm(n, 0, 0.2 + 0.8 * abs(x))
 
@@ -31,32 +30,37 @@ df <- data.frame(
   stringsAsFactors = FALSE
 )
 
-# 1) HC3 mode (production default) and OLS mode
+# 1) HC3 mode (production default), OLS mode, and non-default HC0 mode
 res_hc3 <- run_multivar_lm_hc3_clinical_forest(
-  df = df,
-  predictor_col = "cnbp_score",
-  endpoints = c("DAS28_CRP", "ESR_score"),
-  cov_cols = c("age", "sex"),
-  sample_col = "patient_id",
-  hc_type = "HC3",
-  forest_inference = "HC3",
-  p_adjust_method = "BH",
-  conf_level = 0.95
+  df = df, predictor_col = "cnbp_score", endpoints = c("DAS28_CRP", "ESR_score"),
+  cov_cols = c("age", "sex"), sample_col = "patient_id",
+  hc_type = "HC3", forest_inference = "HC3", p_adjust_method = "BH", conf_level = 0.95
 )
 
 res_ols <- run_multivar_lm_hc3_clinical_forest(
-  df = df,
-  predictor_col = "cnbp_score",
-  endpoints = c("DAS28_CRP", "ESR_score"),
-  cov_cols = c("age", "sex"),
-  sample_col = "patient_id",
-  hc_type = "HC3",
-  forest_inference = "OLS",
-  p_adjust_method = "BH",
-  conf_level = 0.95
+  df = df, predictor_col = "cnbp_score", endpoints = c("DAS28_CRP", "ESR_score"),
+  cov_cols = c("age", "sex"), sample_col = "patient_id",
+  hc_type = "HC3", forest_inference = "OLS", p_adjust_method = "BH", conf_level = 0.95
 )
 
-# 2) Verify duplicate sample_id rejection guard
+res_hc0 <- run_multivar_lm_hc3_clinical_forest(
+  df = df, predictor_col = "cnbp_score", endpoints = c("DAS28_CRP", "ESR_score"),
+  cov_cols = c("age", "sex"), sample_col = "patient_id",
+  hc_type = "HC0", forest_inference = "HC0", p_adjust_method = "BH", conf_level = 0.95
+)
+
+# 2) Stage 8 corner-case guard: mismatched hc_type="HC0" vs forest_inference="HC3" MUST error!
+hc_mismatch_caught <- FALSE
+tryCatch(
+  run_multivar_lm_hc3_clinical_forest(
+    df = df, predictor_col = "cnbp_score", endpoints = c("DAS28_CRP"),
+    cov_cols = c("age", "sex"), sample_col = "patient_id",
+    hc_type = "HC0", forest_inference = "HC3"
+  ),
+  error = function(e) { hc_mismatch_caught <<- grepl("Inconsistent hc_type", conditionMessage(e)) }
+)
+
+# 3) Verify duplicate sample_id rejection guard
 df_dup <- rbind(df, df[1, ])
 dup_caught <- FALSE
 tryCatch(
@@ -64,7 +68,7 @@ tryCatch(
   error = function(e) { dup_caught <<- grepl("Duplicate sample IDs", conditionMessage(e)) }
 )
 
-# 3) Regression: missing declared covariate column must error immediately
+# 4) Verify missing declared covariate column rejection guard
 df_nosex <- df[, setdiff(colnames(df), "sex"), drop = FALSE]
 missing_cov_caught <- FALSE
 tryCatch(
@@ -77,10 +81,10 @@ tryCatch(
   }
 )
 
-# 4) Verify full dual-inference results table AND exact linear-regression-forest-table contract for both HC3 and OLS
 full_res <- res_hc3$results
 ft_hc3 <- res_hc3$forest_table
 ft_ols <- res_ols$forest_table
+ft_hc0 <- res_hc0$forest_table
 req_forest_cols <- c("label", "beta", "lower", "upper", "p_value", "fdr", "n", "null_value")
 
 stopifnot(
@@ -89,9 +93,17 @@ stopifnot(
   all(is.finite(full_res$se_ols)),
   all(is.finite(full_res$se_hc3)),
   all(abs(full_res$se_hc3 - full_res$se_ols) > 1e-6),
-  all(c("fdr_bh_ols", "fdr_bh_hc3", "shapiro_resid_p", "heteroscedasticity_p", "max_cooks_d") %in% colnames(full_res)),
+  all(c("fdr_bh_ols", "fdr_bh_hc3", "se_hc", "fdr_bh_hc", "shapiro_resid_p", "heteroscedasticity_p", "max_cooks_d") %in% colnames(full_res)),
+  # HC0 assertions: honest se_hc0/fdr_bh_hc0 columns, NO bogus se_hc3 column, distinct SE from HC3
+  all(c("se_hc0", "conf_low_hc0", "conf_high_hc0", "p_value_hc0", "fdr_bh_hc0") %in% colnames(res_hc0$results)),
+  !("se_hc3" %in% colnames(res_hc0$results)),
+  all(abs(res_hc0$results$se_hc0 - full_res$se_hc3) > 1e-6),
+  isTRUE(all.equal(ft_hc0$lower, res_hc0$results$conf_low_hc0, tolerance = 1e-12)),
+  identical(res_hc0$params_used$hc_type, "HC0"),
+  identical(res_hc0$params_used$forest_inference, "HC0"),
   identical(colnames(ft_hc3), req_forest_cols),
   identical(colnames(ft_ols), req_forest_cols),
+  identical(colnames(ft_hc0), req_forest_cols),
   all(ft_hc3$lower <= ft_hc3$beta & ft_hc3$beta <= ft_hc3$upper),
   all(ft_ols$lower <= ft_ols$beta & ft_ols$beta <= ft_ols$upper),
   all(ft_hc3$null_value == 0.0),
@@ -108,6 +120,7 @@ stopifnot(
   identical(res_hc3$params_used$forest_inference, "HC3"),
   identical(res_ols$params_used$forest_inference, "OLS"),
   isFALSE(res_hc3$params_used$epv_applied),
+  isTRUE(hc_mismatch_caught),
   isTRUE(dup_caught),
   isTRUE(missing_cov_caught)
 )
@@ -168,6 +181,6 @@ if (requireNamespace("jsonlite", quietly = TRUE)) {
 }
 
 writeLines(sprintf(
-  '{"scope":"Synthetic 60-patient covariate-adjusted clinical regression fixture (1 homoscedastic + 1 heteroscedastic endpoint); verified dual OLS+HC3 diagnostics, consistent HC3/OLS forest_table matching linear-regression-forest-table, duplicate-sample & missing-covariate guards, and end-to-end rendering via templates/multivar-lm-adjusted-forest/code/render.R.","checks":["n_endpoints=%d, epv_applied=false","forest_inference_HC3_and_OLS_strictly_consistent=true","duplicate_sample_guard_caught=true, missing_declared_covariate_rejected=true","e2e_template_render_exit=0, pdf_bytes=%d, png_bytes=%d","sandwich=%s, lmtest=%s"]}',
+  '{"scope":"Synthetic 60-patient covariate-adjusted clinical regression fixture (1 homoscedastic + 1 heteroscedastic endpoint); verified dual OLS+HC3/HC0 diagnostics, hc_type vs forest_inference consistency guard, honest HC-specific columns, duplicate-sample & missing-covariate guards, and end-to-end rendering via templates/multivar-lm-adjusted-forest/code/render.R.","checks":["n_endpoints=%d, epv_applied=false","hc_type_forest_inference_mismatch_rejected=true","hc0_honest_columns_and_distinct_se_verified=true","duplicate_sample_guard_caught=true, missing_declared_covariate_rejected=true","e2e_template_render_exit=0, pdf_bytes=%d, png_bytes=%d","sandwich=%s, lmtest=%s"]}',
   nrow(full_res), pdf_bytes, png_bytes, res_hc3$params_used$sandwich_version, res_hc3$params_used$lmtest_version
 ), file.path(args$out, "checks.json"), useBytes = TRUE)

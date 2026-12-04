@@ -3,13 +3,16 @@
   "implementation": "harmony-seurat",
   "method_id": "batch-integration",
   "state": "passed",
-  "verified_at": "2026-11-21T23:04:04+00:00",
-  "scope": "Real GSE197177 3-sample PDAC scRNA slice (110 genes x 90 cells); verified native harmony::RunHarmony PCA-space batch correction (also covers Cai 2026).",
+  "verified_at": "2026-12-04T12:00:16+00:00",
+  "scope": "Real GSE197177 3-sample PDAC scRNA slice (110 genes x 90 cells, explicit n_pcs=12L); verified native harmony::RunHarmony single-var & two-stage sequential multi-var batch correction, missing-column & n_pcs-overflow rejection, and complete params_used receipt.",
   "command": "<RSCRIPT> --vanilla example/verify_harmony-seurat.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "9b75be8d5a605ab232a3a6701b2a09e32b4fc60f4a12d58a86eff73655c19918",
+  "driver_sha256": "10cba5da39ecb4e137796461d7e018c70ae961958ec247f83e6e31a1b61df698",
   "checks": [
     "cells=90, harmony_dims=12",
-    "all_embeddings_finite=true"
+    "all_embeddings_finite=true",
+    "two_stage_sequential_multi_var_verified=true",
+    "missing_batch_and_npcs_overflow_rejected=true",
+    "params_used_with_version_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -18,10 +21,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/harmony_seurat.R": "037b29ecf9dfeaa435ab6da521c9cdd6ce3c9a9e15163c39618287b66a91943c"
+    "code/harmony_seurat.R": "beff9b0ddb880970fac6d1bc407b59505f273e921ee8ed894787e83b396eb6ad"
   },
   "output_sha256": {
-    "checks.json": "63444103a3b2e0e5bd297d968c357d1959c31ca36eb88009c563af2fbfc9c691",
-    "harmony_embeddings.csv": "f8999821f5ab8720fb2e13e46cfd07e804dc639ebc159a9dbe39069776fc423f"
+    "checks.json": "151099b8c798d412eca3d7cb5bcb6976b5a00e8d67a2c0b3b36895a9394a56a9",
+    "harmony_embeddings.csv": "f8999821f5ab8720fb2e13e46cfd07e804dc639ebc159a9dbe39069776fc423f",
+    "params_used.json": "6b7cf01b232fd31ac204320f2ec8c3c4d75cc812469599b92c66bb03df5fcebc"
   }
 }
