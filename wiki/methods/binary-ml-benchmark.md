@@ -49,6 +49,31 @@ implementations:
   - stats
   - utils
   verification: verification/nested-cv-ml-benchmark.json
+- id: lodo-infold-signature-benchmark
+  title: 零泄漏 Leave-One-Dataset-Out（LODO）折内单细胞签名重建与 AUCell/PRROC 泛化基准
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-wang-arthritis-cnbp
+  entrypoint: code/lodo_infold_signature_benchmark.R:run_lodo_infold_signature_benchmark
+  dependencies:
+  - Seurat
+  - AUCell
+  - pROC
+  - PRROC
+  - Matrix
+  - stats
+  verification: verification/lodo-infold-signature-benchmark.json
+- id: binomial-glm-epv-separation-screen
+  title: 批量单因素二项式 Logistic GLM 风险基因筛查（精确拟合 EPV 与 1D 分离门禁）
+  impl_tier: variant
+  language: R
+  modality: Bulk RNA-seq / Microarray
+  source_paper: 2026-wang-arthritis-cnbp
+  entrypoint: code/binomial_glm_epv_separation_screen.R:run_binomial_glm_epv_separation_screen
+  dependencies:
+  - stats
+  verification: verification/binomial-glm-epv-separation-screen.json
 keywords:
 - machine learning
 - binary classification
@@ -93,7 +118,7 @@ next_steps:
 - 输出接口：未声明
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/binary-ml-benchmark/code/nested_cv_ml_benchmark.R](/files/wiki/methods/binary-ml-benchmark/code/nested_cv_ml_benchmark.R)
+- 代码模板：[methods/binary-ml-benchmark/code/binomial_glm_epv_separation_screen.R](/files/wiki/methods/binary-ml-benchmark/code/binomial_glm_epv_separation_screen.R) · [methods/binary-ml-benchmark/code/lodo_infold_signature_benchmark.R](/files/wiki/methods/binary-ml-benchmark/code/lodo_infold_signature_benchmark.R) · [methods/binary-ml-benchmark/code/nested_cv_ml_benchmark.R](/files/wiki/methods/binary-ml-benchmark/code/nested_cv_ml_benchmark.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：最优分类模型的 SHAP 可解释性归因**（触发条件：经嵌套交叉验证与冻结泛化锁定最优二分类模型后，量化各关键标志基因对个体转移概率的边际贡献时；中间表：model-prediction-shap；分析模版：methods/shap-explanation；可视化模版：templates/shap-beeswarm、templates/shap-importance-bar）
   - **方向 2：预测风险分层与队列预后生存验证**（触发条件：将冻结模型输出的二分类风险概率投射至临床随访队列评估 OS/PFI 预后价值时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
@@ -141,6 +166,9 @@ next_steps:
 当前为本库首个二分类机器学习多算法嵌套基准方法（与连续结局 `regression-resampling-evaluation` 互补，无语义重复）；后续由文献复刻衍生模板（如 111 组合热图、多曲线对比图与混淆矩阵指标卡）补齐 `figure_relations` 直连，下游衔接 [[methods/shap-explanation]] 与 [[methods/survival-prognosis-analysis]]。
 
 ## 使用记录
+
+- `lodo-infold-signature-benchmark`（`2026-wang-arthritis-cnbp`）：折内零泄漏 Leave-One-Dataset-Out 单细胞特征签名验证，严格在每个训练折内重算 `Seurat::FindMarkers` 与可选非髓系排斥基因集，强断言 `donor_overlap == 0`，结合 `AUCell` 折外打分与 `PRROC` 顺序无关并列安全 AUPRC，并通过 `label_mode` 显式区分 `in_atlas_signature_replay` 与 `independent_external_label`。
+- `binomial-glm-epv-separation-screen`（`2026-wang-arthritis-cnbp`）：批量单因素二项式 Logistic GLM 风险基因筛查，基于实际拟合 `model.frame` 计算精确 `epv_fitted = min(n_ctrl, n_case) / df_predictors`，严格识别并分流 `zero_variance`、`complete_separation`、`quasi_complete_separation` 与 `numerical_instability`，禁止分离或常数特征进入显著风险基因集合。
 
 <!-- user:start -->
 <!-- user:end -->

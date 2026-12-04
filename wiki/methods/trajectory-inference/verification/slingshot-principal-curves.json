@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "implementation": "slingshot-principal-curves",
+  "method_id": "trajectory-inference",
+  "state": "passed",
+  "verified_at": "2026-12-04T09:30:19+00:00",
+  "scope": "Synthetic 150-cell 3-cluster continuous trajectory fixture (explicit approx_points=50L); verified native slingshot::slingshot MST + principal curves and PseudotimeOrdering .rds persistence.",
+  "command": "<RSCRIPT> --vanilla example/verify_slingshot-principal-curves.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "a219abfd0954c892201edd2a08b4758f98da90a95981d8658609895277932dc0",
+  "checks": [
+    "n_cells=150, n_lineages=1, object_class=PseudotimeOrdering",
+    "root_mid_term_mean_pt=0.42 < 1.65 < 2.47",
+    "rds_saved=true, slingshot_version=2.16.0"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/slingshot_principal_curves.R": "4b1d7b7f3914201b6df576786f2e3e47b49e04c838466d73283fe2a03b19f8e2"
+  },
+  "output_sha256": {
+    "checks.json": "f12310b8e9d4ad6ec50f2dd629ae52def476375668c31124f78707be99a49ea7",
+    "params_used.json": "acdbf8e011935c6ca0fbf7116d50e19e67d0b3c84a9760fef0f420e5324e0904",
+    "slingshot_pseudotime.csv": "5c3cabdb6a70ba8f089e3ad1d1a9a43dc9b46c9d9d5047a6574ace74f783f1c4",
+    "slingshot_sds.rds": "7448c523425819aacd2998f7a1e827b06e5ff0c04a5e5b8fb0d47bcf55aab1be"
+  }
+}

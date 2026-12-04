@@ -1624,3 +1624,5 @@
 ## [2026-12-04 09:01 UTC] acceptance check multivar-lm-adjusted-forest
 
 ## [2026-12-04 09:02 UTC] ready 9: ggtern-gradient-spatial-ternary, circlize-quarterarc-multitrack-roe, visium-compact-card-paired-box, black-canvas-kde-umap-density, unrooted-transcriptomic-tree-hull, multi-cluster-strip-volcano, functional-grouped-physical-cell-heatmap, split-half-violin-raincloud-box, multivar-lm-adjusted
+
+## [2026-12-04 09:31 UTC] acceptance check methods/batch-integration

@@ -42,6 +42,67 @@
           "nested_cv_ml_benchmark.R:run_nested_cv_ml_benchmark"
         ]
       }
+    },
+    {
+      "id": "lodo-infold-signature-benchmark",
+      "entry": "code/lodo_infold_signature_benchmark.R",
+      "entry_function": "run_lodo_infold_signature_benchmark",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/lodo_infold_signature_benchmark.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "Seurat",
+          "AUCell",
+          "pROC",
+          "PRROC",
+          "Matrix",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt"
+        }
+      },
+      "source": {
+        "package": "2026-wang-arthritis-cnbp-adapted",
+        "license": "CC-BY-4.0",
+        "functions": [
+          "lodo_infold_signature_benchmark.R:run_lodo_infold_signature_benchmark"
+        ]
+      }
+    },
+    {
+      "id": "binomial-glm-epv-separation-screen",
+      "entry": "code/binomial_glm_epv_separation_screen.R",
+      "entry_function": "run_binomial_glm_epv_separation_screen",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/binomial_glm_epv_separation_screen.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt"
+        }
+      },
+      "source": {
+        "package": "2026-wang-arthritis-cnbp-adapted",
+        "license": "CC-BY-4.0",
+        "functions": [
+          "binomial_glm_epv_separation_screen.R:run_binomial_glm_epv_separation_screen"
+        ]
+      }
     }
   ]
 }

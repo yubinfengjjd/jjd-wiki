@@ -39,7 +39,9 @@ favorite: false
 - 接口结构匹配的分析方法（仅结构候选，未核实语义）：暂无
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[methods/regression-resampling-evaluation|回归模型的重采样评估与折外预测]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-04 核对 multivar-lm-hc3-clinical-forest 输出列与 multivar-lm-adjusted-forest 模板接口；分析与绘图独立验证。
+    - 依据：multivar-lm-hc3-clinical-forest 输出的协变量校正连续结局 beta、OLS/HC3 95% CI 与双口径 BH FDR 可直接映射至森林图模板；计算与绘图严格解耦。；前提：患者/样本级已去重，且结局为连续变量（严禁对连续 lm 套用二分类 EPV 规则）。；OLS 与 HC3 异方差稳健标准误及各自独立的终点族 BH FDR 必须同时保留并显式区分口径。；适配：从 forest_table 导出 linear-regression-forest-table.csv 对接 templates/multivar-lm-adjusted-forest。
+    - 关系证据：methods/regression-resampling-evaluation.md#输出；templates/multivar-lm-adjusted-forest/spec.json；templates/multivar-lm-adjusted-forest/verify/verify.json；运行证据：无
 <!-- facts:end -->
 
 ## 适用

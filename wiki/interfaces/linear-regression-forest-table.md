@@ -53,6 +53,7 @@ columns:
 - 产出方法：无
 - 读取方法：无
 - 使用的模板：[[templates/multivar-lm-adjusted-forest|多变量线性回归Beta与FDR森林图]]
+- 经模板关联的方法（经读取该接口的模板；不是 direct，按方法页准备数据）：[[methods/regression-resampling-evaluation|回归模型的重采样评估与折外预测]]（adaptable）
 <!-- facts:end -->
 
 ## 含义

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "implementation": "spatial-3group-toroidal-perm",
+  "method_id": "spatial-transcriptomics-microenvironment",
+  "state": "passed",
+  "verified_at": "2026-12-04T09:30:24+00:00",
+  "scope": "Synthetic 10x10 irregular-masked Visium grid (explicit n_perm=50, min_group_spots=3); verified two-level parent-set 3-group partition, upper-tailed 3-group label permutation keeping other in pool, masked 2D toroidal-shift permutation, and within_slice_spatial_sensitivity scope.",
+  "command": "<PYTHON> -X utf8 example/verify_spatial-3group-toroidal-perm.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "9cea1b271085e11c6225599031572597acf82cbe898f60ef3a312661b9cc6e2a",
+  "checks": [
+    "n_spots=94 (g1=9, g2=27, other=58)",
+    "obs_diff=2.262, p_std_upper=0.0196, p_torus_upper=0.0100",
+    "n_valid_torus_shifts=99/99",
+    "inference_unit=within_slice_spatial_sensitivity"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/spatial_3group_toroidal_perm.py": "965271fab1f0447c41fcee377243a47b928456f82a9efcbcf4e309a4255b8976"
+  },
+  "output_sha256": {
+    "checks.json": "08256a1796755c05b413075d744fe6cf0ff8450e36fdfd07514fa89158ea96b4",
+    "params_used.json": "972d1321872ee48254c8fb976da3dffb43d34bfbabd33b4103e882361e266354",
+    "summary.json": "e412c2ca795ee06f083081faa521a99b8c766175dfcffe120cae3b3c231162e6"
+  }
+}

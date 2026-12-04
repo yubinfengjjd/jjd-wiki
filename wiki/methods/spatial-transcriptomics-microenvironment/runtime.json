@@ -326,6 +326,65 @@
           "stats"
         ]
       }
+    },
+    {
+      "id": "cell2location-nb-spatial-deconv",
+      "entry": "code/cell2location_nb_spatial_deconv.py",
+      "entry_function": "run_cell2location_nb_spatial_deconv",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/cell2location_nb_spatial_deconv.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "cell2location",
+          "scvi",
+          "torch",
+          "anndata",
+          "numpy",
+          "pandas",
+          "scipy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "cell2location",
+        "license": "Apache-2.0",
+        "functions": [
+          "cell2location_nb_spatial_deconv.py:run_cell2location_nb_spatial_deconv"
+        ]
+      }
+    },
+    {
+      "id": "spatial-3group-toroidal-perm",
+      "entry": "code/spatial_3group_toroidal_perm.py",
+      "entry_function": "run_spatial_3group_toroidal_perm",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/spatial_3group_toroidal_perm.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "numpy",
+          "pandas"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "2026-wang-arthritis-cnbp-adapted",
+        "license": "CC-BY-4.0",
+        "functions": [
+          "spatial_3group_toroidal_perm.py:run_spatial_3group_toroidal_perm"
+        ]
+      }
     }
   ]
 }

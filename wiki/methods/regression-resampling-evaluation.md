@@ -53,6 +53,23 @@ figure_relations:
     state: not_run
     scope: 本轮只验证模板绘图与合成规模；未验证真实方法→准备表→出图流水线。
     evidence: []
+- figure: templates/multivar-lm-adjusted-forest
+  compatibility: adaptable
+  reason: multivar-lm-hc3-clinical-forest 输出的协变量校正连续结局 beta、OLS/HC3 95% CI 与双口径 BH
+    FDR 可直接映射至森林图模板；计算与绘图严格解耦。
+  prerequisites:
+  - 患者/样本级已去重，且结局为连续变量（严禁对连续 lm 套用二分类 EPV 规则）。
+  - OLS 与 HC3 异方差稳健标准误及各自独立的终点族 BH FDR 必须同时保留并显式区分口径。
+  adaptation: 从 forest_table 导出 linear-regression-forest-table.csv 对接 templates/multivar-lm-adjusted-forest。
+  evidence:
+  - methods/regression-resampling-evaluation.md#输出
+  - templates/multivar-lm-adjusted-forest/spec.json
+  - templates/multivar-lm-adjusted-forest/verify/verify.json
+  verification:
+    state: not_run
+    scope: 2026-12-04 核对 multivar-lm-hc3-clinical-forest 输出列与 multivar-lm-adjusted-forest
+      模板接口；分析与绘图独立验证。
+    evidence: []
 keywords:
 - regression
 - cross-validation
@@ -76,6 +93,18 @@ implementations:
   - numpy
   - pandas
   verification: verification/summarize-predictions.json
+- id: multivar-lm-hc3-clinical-forest
+  title: 协变量校正多因素线性回归（OLS + HC3 异方差稳健标准误）临床森林表分析
+  impl_tier: variant
+  language: R
+  modality: Clinical / Bulk
+  source_paper: 2026-wang-arthritis-cnbp
+  entrypoint: code/multivar_lm_hc3_clinical_forest.R:run_multivar_lm_hc3_clinical_forest
+  dependencies:
+  - sandwich
+  - lmtest
+  - stats
+  verification: verification/multivar-lm-hc3-clinical-forest.json
 data_domains:
 - clinical-prognosis
 - general-viz-stats
@@ -121,7 +150,7 @@ next_steps:
 - 输出接口：[[interfaces/regression-fold-metrics|回归模型逐折评估指标表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/regression-resampling-evaluation/code/summarize_predictions.py](/files/wiki/methods/regression-resampling-evaluation/code/summarize_predictions.py)
+- 代码模板：[methods/regression-resampling-evaluation/code/multivar_lm_hc3_clinical_forest.R](/files/wiki/methods/regression-resampling-evaluation/code/multivar_lm_hc3_clinical_forest.R) · [methods/regression-resampling-evaluation/code/summarize_predictions.py](/files/wiki/methods/regression-resampling-evaluation/code/summarize_predictions.py)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：最优预测模型的 SHAP 可解释性归因**（触发条件：通过折外重采样评估锁定稳健回归/预测模型后，解析核心特征对预测输出的局部与全局贡献时；中间表：model-prediction-shap；分析模版：methods/shap-explanation；可视化模版：templates/shap-beeswarm、templates/shap-importance-bar、templates/shap-radial-bar）
   - **方向 2：临床队列预后分层与净获益外推验证**（触发条件：将预测风险评分投射至随访队列进行 KM 生存分层、亚组森林图及临床决策曲线验证时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis、templates/rmda-dual-axis-dca；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
@@ -133,6 +162,9 @@ next_steps:
   - [[templates/resampling-metric-box|箱线、散点与均值]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：本轮只验证模板绘图与合成规模；未验证真实方法→准备表→出图流水线。
     - 依据：逐折指标可用于该单指标分组分布，需上游按已确认规则准备同源点与箱线摘要。；前提：同一验证方案、指标定义与单位；明确折间相关性。；按已确认的箱体/须/均值规则产生一致结果，横向抖动仅作展示。；适配：课题内选定指标、明确采样单位/须规则、整理同源points/summaries；不自动新写统计算法。
     - 关系证据：methods/regression-resampling-evaluation.md#输出；layouts/2026-10-19-regression-stability__fig04-boxplot-panel.md#适用；templates/resampling-metric-box/spec.json；templates/resampling-metric-box/verify/function-verification.json；运行证据：无
+  - [[templates/multivar-lm-adjusted-forest|多变量线性回归Beta与FDR森林图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-04 核对 multivar-lm-hc3-clinical-forest 输出列与 multivar-lm-adjusted-forest 模板接口；分析与绘图独立验证。
+    - 依据：multivar-lm-hc3-clinical-forest 输出的协变量校正连续结局 beta、OLS/HC3 95% CI 与双口径 BH FDR 可直接映射至森林图模板；计算与绘图严格解耦。；前提：患者/样本级已去重，且结局为连续变量（严禁对连续 lm 套用二分类 EPV 规则）。；OLS 与 HC3 异方差稳健标准误及各自独立的终点族 BH FDR 必须同时保留并显式区分口径。；适配：从 forest_table 导出 linear-regression-forest-table.csv 对接 templates/multivar-lm-adjusted-forest。
+    - 关系证据：methods/regression-resampling-evaluation.md#输出；templates/multivar-lm-adjusted-forest/spec.json；templates/multivar-lm-adjusted-forest/verify/verify.json；运行证据：无
 <!-- facts:end -->
 
 ## 用途
@@ -226,6 +258,10 @@ next_steps:
 ## 本机组学课题来源增量（2026-11-02）
 
 GMM-LR、ML/CV、stacking/DNN 与 ROC 的上游来源；训练、选模、模型性能聚类与指标汇总区分，未证明切分无泄漏。 来源清单见 [[methods/uc-ptm-source-catalog]]、[[methods/asthma-lactylation-source-catalog]]；具体实现与原始路径对照见 [[methods/local-omics-analysis-guide]]，图形调用见 [[methods/local-omics-visualization-guide]]。本段只补知识与来源，不更改现有实现、运行/独立性收据、状态或作者确认。
+
+## 泛关节炎 CNBP 复刻方法与复用边界（`multivar-lm-hc3-clinical-forest`）
+
+`code/multivar_lm_hc3_clinical_forest.R:run_multivar_lm_hc3_clinical_forest` 针对连续临床活动度终点执行协变量校正多因素线性回归（`stats::lm`）与 `sandwich::vcovHC(type="HC3")` 异方差稳健标准误检验，强制患者/样本级去重拦截，并分别对 OLS 与 HC3 的预设终点族做独立 BH 校正，显式标记 `epv_applied = FALSE`（严禁将二分类 EPV 规则误用于连续线性模型）；输出森林表直接对接 `templates/multivar-lm-adjusted-forest`。
 
 <!-- user:start -->
 <!-- user:end -->

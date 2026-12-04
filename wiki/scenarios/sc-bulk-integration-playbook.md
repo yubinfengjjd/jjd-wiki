@@ -55,10 +55,29 @@ steps:
   - methods/dynamic-feature-analysis
   - templates/seurat-faceted-multibox-dotplot
   next_steps:
+  - scbulk-step-2b-lodo-signature-validation
   - scbulk-step-3-converge
   preconditions:
   - 提取用于 Bulk 投射的单细胞亚群特征基因时，须剔除核糖体、线粒体及通用细胞周期基因，避免非特异背景污染亚群丰度代理
   - 从 GAM 曲线筛 Bulk 签名时预先确定方向、最小效应和常见背景基因过滤规则。
+- id: scbulk-step-2b-lodo-signature-validation
+  step: 2
+  title: （可选）单细胞跨数据集 LODO 折内特征签名稳健性验证
+  method_id: binary-ml-benchmark
+  when: 具备多个独立单细胞数据集与供体标识，需在向 Bulk 投射前先做跨队列零泄漏签名泛化检验时
+  inputs:
+  - scrna-annotated-cells
+  requires:
+  - scrna-annotated-cells
+  outputs:
+  - ml-multi-cohort-auc-matrix
+  interface: ml-multi-cohort-auc-matrix
+  templates:
+  - methods/binary-ml-benchmark
+  next_steps:
+  - scbulk-step-3-converge
+  preconditions:
+  - 调用 lodo-infold-signature-benchmark 严格在每个训练折内重算正性 Marker 与非目标谱系排斥集，强断言 donor_overlap == 0，使用顺序无关并列安全 PRROC AUPRC，并按 label_mode 显式区分 in_atlas_signature_replay 与 independent_external_label。
 - id: scbulk-step-3-converge
   step: 3
   title: 单细胞核心基因与 Bulk 差异/模块基因取交集
@@ -156,6 +175,41 @@ steps:
   preconditions:
   - 先筛选预指定亚群或转为每样本一行，再按唯一 sample_id 连接连续 theta、个体随访和协变量。禁止按行序或 group 连接。记录终模 PH、实际事件数与
     EPV。终模 PH 违背时恒定 HR 留空，分列 RMST 与时变效应。
+- id: scbulk-step-4c-clinical-lm-hc3
+  step: 4
+  title: 连续临床活动度协变量校正多因素线性回归（OLS + HC3 森林表）
+  method_id: regression-resampling-evaluation
+  when: 将 Bulk 投射的亚群/通路评分与患者级连续临床活动度指标（如 DAS28、ESR、CRP）做年龄/性别协变量校正关联分析时
+  inputs:
+  - pathway-score-table
+  requires:
+  - pathway-score-table
+  outputs:
+  - linear-regression-forest-table
+  interface: linear-regression-forest-table
+  templates:
+  - methods/regression-resampling-evaluation
+  - templates/multivar-lm-adjusted-forest
+  next_steps: []
+  preconditions:
+  - 调用 multivar-lm-hc3-clinical-forest 前必须完成患者/样本级去重（拦截重复随访样本）；连续结局线性模型严禁套用二分类 EPV 规则（epv_applied=false），同步输出 OLS 与 HC3 异方差稳健标准误及各自独立的预设终点族 BH FDR；本分支独立于 model-prediction-shap。
+- id: scbulk-step-4d-risk-gene-glm-epv
+  step: 4
+  title: 批量单因素二项式 Logistic GLM 风险基因筛查（精确 EPV 与分离门禁）
+  method_id: binary-ml-benchmark
+  when: 面向病例-对照二元临床队列对候选单细胞特征基因批量筛查正向风险基因时
+  inputs:
+  - candidate-biomarker-list
+  requires:
+  - candidate-biomarker-list
+  outputs:
+  - binary-ml-predictions
+  interface: binary-ml-predictions
+  templates:
+  - methods/binary-ml-benchmark
+  next_steps: []
+  preconditions:
+  - 调用 binomial-glm-epv-separation-screen 按实际拟合 model.frame 精确计算 epv_fitted = min(n_ctrl, n_case) / df_predictors，强制分流 zero_variance、complete_separation 与 quasi_complete_separation 特征并禁止其进入显著风险基因集合；本分支独立于 model-prediction-shap。
 ---
 # 单细胞 × Bulk 多组学联合决策树（Playbook）
 

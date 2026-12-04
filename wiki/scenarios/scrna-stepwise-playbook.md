@@ -56,7 +56,8 @@ steps:
   next_steps:
   - step-2-integration
   preconditions:
-  - 双细胞剔除必须按单样本分别运行；线粒体比例与基因数阈值须结合目标组织生物学特性设定（避免误杀高代谢实质细胞）
+  - 双细胞剔除必须按单样本分别运行（DoubletFinder）；线粒体比例与基因数阈值须结合目标组织生物学特性设定（避免误杀高代谢实质细胞）
+  - 跨队列聚类前建议结合 ROGUE 纯度扫频按独立数据集（含低深度/高细胞数队列）核验亚群同质性与分辨率边界
 - id: step-2-integration
   step: 2
   title: 多样本批次整合、降维与无监督聚类
@@ -73,6 +74,8 @@ steps:
   - step-3-annotation
   preconditions:
   - 采用 fastmnn-batchelor 时，先核对跨批共享细胞状态及相同基因空间，并评估生物分组是否与批次混淆。
+  - 整合前后批次混合度与谱系保守性须通过 lisi-batch-mixing-audit（iLISI/cLISI）定量审计，统计汇总与配对检验严格限定于独立样本层（严禁细胞级伪重复
+    p 值）。
 - id: step-3-annotation
   step: 3
   title: 细胞类型注释与 Marker 表达验证
@@ -156,7 +159,10 @@ steps:
   preconditions:
   - 多算法单细胞打分（如 irGSEA Hallmark 6 法 / CancerSEA 5 法）须在 Seurat v5 下显式 JoinLayers，完整保留
     up/down 双向 RRA 结果并按分层族执行 BH-FDR 校正
-  - 代谢活性评分复用 aucell-scrna-scoring，固定 GMT 版本、基因 ID 和 AUC 排名窗口。
+  - 代谢活性评分复用 aucell-scrna-scoring，固定 GMT 版本、基因 ID 和 AUC 排名窗口；跨谱系特征打分须执行 noOverlap
+    非目标谱系排斥审计避免串扰。
+  - 转录因子活性推断（VIPER/decoupleR）开算前须核查目标 TF 在置信度分层中的覆盖度，必要时由 DoRothEA A–C 扩展至 DoRothEA
+    A–E 或 CollecTRI 并显式记录库版本。
 - id: branch-4-trajectory
   step: 4
   title: 分支 4：关键亚群拟时序轨迹与 RNA 速率
@@ -179,7 +185,8 @@ steps:
   - 拟时序与 RNA 速率仅在存在真实连续分化关系的同一谱系内运行，禁止把无演化关系的远缘细胞大类硬连成轨迹
   - Monocle 2（DDRTree）分支轨迹须采用客观定根规则（如正常参照亚群占比或最高 CytoTRACE2 干性得分）并留存原生 CellDataSet
     .rds 对象，严禁人工臆断起点
-  - monocle3-principal-graph 显式确定起点。mgcv-gam-pseudotime-smooth 仅接收同一谱系、方向已定且有限的拟时序。
+  - monocle3-principal-graph 与 slingshot-principal-curves 均须显式确定起点并留存原生轨迹对象（CDS /
+    PseudotimeOrdering .rds）。mgcv-gam-pseudotime-smooth 仅接收同一谱系、方向已定且有限的拟时序。
 - id: branch-5-cellchat
   step: 4
   title: 分支 5：细胞通讯配受体互作网络（CellChat）
@@ -232,11 +239,18 @@ steps:
   interface: cell-proportion-stats
   templates:
   - methods/spatial-transcriptomics-microenvironment
+  - methods/gene-set-scoring
   - templates/spatial-black-canvas-hotspot
+  - templates/ggtern-gradient-spatial-ternary
+  - templates/visium-compact-card-paired-box
   next_steps: []
   preconditions:
-  - 单供体（n=1）空转切片严禁做患者级统计推断；空间反卷积须使用同组织来源的单细胞参考图谱并核查 H&E 配准质量
+  - 单供体（n=1）空转切片严禁做患者级统计推断；空间反卷积须使用同组织来源的单细胞参考图谱并核查 H&E 配准质量与 Visium 切片物理朝向一致性。
   - 使用稀疏 rctd-spatial-deconv 后再调用 spatial-patient-coloc-niche。正式患者级共定位只接收独立患者映射已确证的队列，未映射切片仅作描述。
+  - 并行空间解卷积与通路互作路线：先并行执行 cell2location-nb-spatial-deconv（强制原始整数 UMI counts，导出保守 q05
+    丰度）与 Visium ssgsea-bulk-scoring，再严格按 (slice_id, spot_id) 联合主键汇合，依次接入 spottedpy-native-hotspot（严禁
+    empty_hotspot_default_to_max_distance=TRUE）与 spatial-3group-toroidal-perm（双层父集合三组
+    + 上尾三组置换 + 掩膜二维环面平移置换），全部片内检验强制标注 within_slice_spatial_sensitivity 边界。
   - MOESM7[ST] 等公开汇总只匹配同细胞群和相同统计定义。
 ---
 # 单细胞转录组步进决策树（Playbook）
@@ -259,10 +273,10 @@ steps:
 | [[templates/roe-centered-colorbar-heatmap|顶居中色条 Ro/e 与有符号 Z-score 富集矩阵热图]] | L2 | ready · 可用 | 分支 1：多因素 Cox 与 Ro/e 组织/亚型偏好热图 |
 | [[methods/differential-expression|差异表达分析]] | L2 | ready · 可用 | 分支 2：亚群间/组间差异表达与 Marker 分析 |
 | [[methods/gene-set-scoring|基因集与通路签名打分]] | L2 | ready · 可用 | 分支 3：主题基因集多算法活性打分（AUCell/UCell/ssGSEA） |
-| [[methods/trajectory-inference|拟时序与轨迹推断]] | L2 | ready · 可用 | 分支 4：关键亚群拟时序轨迹与动态基因 |
+| [[methods/trajectory-inference|拟时序与轨迹推断]] | note | ready | 分支 4：关键亚群拟时序轨迹与动态基因 |
 | [[templates/cellchat-circos-multi|细胞通讯多轨环形图（配受体互作+表达热图+柱状轨）]] | L2 | ready · 可用 | 分支 5：CellChat 细胞通讯配受体互作弦图 |
 | [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | note | draft | 分支 6：投射 Bulk 临床队列验证与机器学习建模 |
-| [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] | L2 | ready · 可用 | 分支 7（专题子树）：汇合 Visium 空转切片解析空间微环境与免疫排斥 |
+| [[methods/spatial-transcriptomics-microenvironment|空间转录组空间域识别、微生态定位与微环境解析]] | note | ready | 分支 7（专题子树）：汇合 Visium 空转切片解析空间微环境与免疫排斥 |
 | [[templates/spatial-black-canvas-hotspot|纯黑底高对比空间转录组活性热点图（单特征/多通路）]] | L2 | ready · 可用 | 分支 7：空间转录组特征分布网格（主推默认） |
 <!-- facts:end -->
 

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "implementation": "cell2location-nb-spatial-deconv",
+  "method_id": "spatial-transcriptomics-microenvironment",
+  "state": "passed",
+  "verified_at": "2026-12-04T09:31:01+00:00",
+  "scope": "CPU-bounded synthetic fixture (45 ref cells x 40 genes x 20 spots, explicit ref_max_epochs=3, spatial_max_epochs=5, num_samples=10, num_threads=2, accelerator=cpu); verified native cell2location RegressionModel + Cell2location NB deconvolution and non-integer count rejection.",
+  "command": "<PYTHON> -X utf8 example/verify_cell2location-nb-spatial-deconv.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "ea6566399747ad13aa83814c0c076dcff0bb43ab6bdf802b5b5563841ef8fbee",
+  "checks": [
+    "q05_shape=[20, 3], non_negative_finite=true",
+    "non_integer_log_counts_rejected=true",
+    "cpu_elapsed_sec=1.158 (ref=0.651s, spatial=0.497s)",
+    "versions=cell2location:0.1.5, scvi:1.5.2, torch:2.15.0+cpu"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/cell2location_nb_spatial_deconv.py": "91bc5835f047897d6aba82c0f760e10d40313715867f4c44948a9a544a5968ca"
+  },
+  "output_sha256": {
+    "checks.json": "b0512ff3b9d5a9898dcba0420feccc8ed0fd4c93cce26ae851f6e66a2e221579",
+    "params_used.json": "e0365b0802e7320750ca11a47f45410aa7d502fefd4a803132b557338bd00810",
+    "q05_abundance.csv": "4502aa14e0c546b520e94d0140d19b165285094892f08ee669044bbecf33d4c1"
+  }
+}

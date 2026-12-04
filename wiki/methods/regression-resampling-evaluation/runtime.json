@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "regression-resampling-evaluation",
+  "implementations": [
+    {
+      "id": "summarize-predictions",
+      "entry": "code/summarize_predictions.py",
+      "entry_function": "summarize",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/summarize_predictions.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "numpy",
+          "pandas"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "written",
+        "license": "none",
+        "functions": [
+          "summarize_predictions.py:summarize"
+        ]
+      }
+    },
+    {
+      "id": "multivar-lm-hc3-clinical-forest",
+      "entry": "code/multivar_lm_hc3_clinical_forest.R",
+      "entry_function": "run_multivar_lm_hc3_clinical_forest",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/multivar_lm_hc3_clinical_forest.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "sandwich",
+          "lmtest",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt"
+        }
+      },
+      "source": {
+        "package": "2026-wang-arthritis-cnbp-adapted",
+        "license": "CC-BY-4.0",
+        "functions": [
+          "multivar_lm_hc3_clinical_forest.R:run_multivar_lm_hc3_clinical_forest"
+        ]
+      }
+    }
+  ]
+}

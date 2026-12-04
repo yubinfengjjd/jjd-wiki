@@ -139,6 +139,36 @@
           "igraph"
         ]
       }
+    },
+    {
+      "id": "slingshot-principal-curves",
+      "entry": "code/slingshot_principal_curves.R",
+      "entry_function": "run_slingshot_principal_curves",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/slingshot_principal_curves.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "slingshot",
+          "SingleCellExperiment",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt"
+        }
+      },
+      "source": {
+        "package": "slingshot",
+        "license": "Artistic-2.0",
+        "functions": [
+          "slingshot_principal_curves.R:run_slingshot_principal_curves"
+        ]
+      }
     }
   ]
 }

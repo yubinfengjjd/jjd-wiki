@@ -47,6 +47,35 @@
           "SingleCellExperiment"
         ]
       }
+    },
+    {
+      "id": "lisi-batch-mixing-audit",
+      "entry": "code/lisi_batch_mixing_audit.R",
+      "entry_function": "run_lisi_batch_mixing_audit",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/lisi_batch_mixing_audit.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "lisi",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt"
+        }
+      },
+      "source": {
+        "package": "lisi",
+        "license": "GPL-3",
+        "functions": [
+          "lisi_batch_mixing_audit.R:run_lisi_batch_mixing_audit"
+        ]
+      }
     }
   ]
 }

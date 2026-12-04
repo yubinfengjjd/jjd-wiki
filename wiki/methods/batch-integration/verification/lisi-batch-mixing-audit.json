@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "implementation": "lisi-batch-mixing-audit",
+  "method_id": "batch-integration",
+  "state": "passed",
+  "verified_at": "2026-12-04T09:29:43+00:00",
+  "scope": "Synthetic 3-batch x 6-sample x 2-celltype 180-cell pre/post embedding fixture (explicit perplexity=10, max_cells=180L); verified native lisi::compute_lisi batch mixing & independent sample-level summary.",
+  "command": "<RSCRIPT> --vanilla example/verify_lisi-batch-mixing-audit.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "12d821459abae8c831fe04019cc7ed409e1b86be9b932f9ffa0ff4d44708c5ed",
+  "checks": [
+    "n_cells=180, n_samples=6",
+    "iLISI_median: 1.000 -> 2.264 (delta=1.264)",
+    "cLISI_median_post=1.000",
+    "inference_unit=independent_sample_level, lisi_version=1.0"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/lisi_batch_mixing_audit.R": "dbb8a2e43d1e45062e58bcc62cbd664ff38e827398970dc3afa5c12b2540f054"
+  },
+  "output_sha256": {
+    "checks.json": "60e7eb43885110d6f488068405df02b2b667e465ac45d29f0d6f6596a336f3bc",
+    "lisi_sample_summary.csv": "9dce21bf94f0d597a009e61dd51357666b9e97389b18748c27b10eac69a403b1",
+    "lisi_summary.csv": "21f49b181e589a0f1f1d2dbc8119ff5b26765b875e2cfcc88f4e476f78139998",
+    "params_used.json": "e8d6ede00dcfd9755ce2285b4978185bfeda75472b1be29f6a2bf10582ee2f72"
+  }
+}

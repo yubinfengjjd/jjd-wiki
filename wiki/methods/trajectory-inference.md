@@ -93,6 +93,18 @@ implementations:
   - SingleCellExperiment
   - igraph
   verification: verification/monocle3-principal-graph.json
+- id: slingshot-principal-curves
+  title: 原生 Slingshot MST 最小生成树与同步主曲线拟时序推断
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  source_paper: 2026-wang-arthritis-cnbp
+  entrypoint: code/slingshot_principal_curves.R:run_slingshot_principal_curves
+  dependencies:
+  - slingshot
+  - SingleCellExperiment
+  - stats
+  verification: verification/slingshot-principal-curves.json
 keywords:
 - Slingshot
 - pseudotime
@@ -197,7 +209,7 @@ data_domains:
 - 输出接口：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/diffusionmap-loess-bifurcation-trajectory|DiffusionMap 单双联拟时序与分岔平滑轨迹图]]（ready） · [[templates/gam-pseudotime-gene-curves|GAM 拟时序多基因平滑预测曲线分面图]]（ready） · [[templates/monocle2-ddrtree-pseudotime-ridges|DDRTree 拟时序分支轨迹与亚群密度山脊组合图]]（ready） · [[templates/monocle3-umap-pseudotime|Monocle3 UMAP 连续 PiYG 拟时序映射图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]（ready）
-- 代码模板：[methods/trajectory-inference/code/cytotrace2_potency.R](/files/wiki/methods/trajectory-inference/code/cytotrace2_potency.R) · [methods/trajectory-inference/code/destiny_diffusionmap.R](/files/wiki/methods/trajectory-inference/code/destiny_diffusionmap.R) · [methods/trajectory-inference/code/monocle2_ddrtree_trajectory.R](/files/wiki/methods/trajectory-inference/code/monocle2_ddrtree_trajectory.R) · [methods/trajectory-inference/code/monocle3_principal_graph.R](/files/wiki/methods/trajectory-inference/code/monocle3_principal_graph.R) · [methods/trajectory-inference/code/sctour_vae_ode.py](/files/wiki/methods/trajectory-inference/code/sctour_vae_ode.py)
+- 代码模板：[methods/trajectory-inference/code/cytotrace2_potency.R](/files/wiki/methods/trajectory-inference/code/cytotrace2_potency.R) · [methods/trajectory-inference/code/destiny_diffusionmap.R](/files/wiki/methods/trajectory-inference/code/destiny_diffusionmap.R) · [methods/trajectory-inference/code/monocle2_ddrtree_trajectory.R](/files/wiki/methods/trajectory-inference/code/monocle2_ddrtree_trajectory.R) · [methods/trajectory-inference/code/monocle3_principal_graph.R](/files/wiki/methods/trajectory-inference/code/monocle3_principal_graph.R) · [methods/trajectory-inference/code/sctour_vae_ode.py](/files/wiki/methods/trajectory-inference/code/sctour_vae_ode.py) · [methods/trajectory-inference/code/slingshot_principal_curves.R](/files/wiki/methods/trajectory-inference/code/slingshot_principal_curves.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：拟时序动态特征基因识别与热图**（触发条件：沿推断 pseudotime 拟合 GAM 平滑曲线，筛选分支分化关键动态表达基因时；中间表：pseudotime-trajectory-table；分析模版：methods/dynamic-feature-analysis；可视化模版：templates/dual-scale-pathway-comp-heatmap、templates/scrna-feature-umap-grid、templates/monocle2-ddrtree-pseudotime-ridges）
   - **方向 2：RNA 速率方向性交叉验证**（触发条件：拥有 spliced/unspliced 计数层，需要独立检验拟时序起止方向合理性时；中间表：pseudotime-trajectory-table；分析模版：methods/rna-velocity；可视化模版：templates/scrna-celltype-umap）
@@ -295,3 +307,8 @@ SCP RunMonocle2 与原生 monocle 的新来源配置；不是已验证 Slingshot
 ## 乳腺癌基质复刻方法与复用边界
 
 Monocle3 从带细胞 ID 的表达矩阵、UMAP 和可解释的起始群学习主图，保留原生 CDS。用来源谱系提供 `branch_state`，测得 `umap_1/2` 映射 `dim1/2`。
+
+
+## 泛关节炎 CNBP 复刻方法与复用边界（`slingshot-principal-curves`）
+
+`code/slingshot_principal_curves.R:run_slingshot_principal_curves` 封装原生 `slingshot::slingshot`（最小生成树 MST + 同步主曲线），与 Monocle2/3、CytoTRACE2 在同一轨迹家族互补；强制显式提供连续谱系内 `start_clus` 并回传 `PseudotimeOrdering` 原生 `.rds` 对象（遵循铁律 5 计算-绘图直通），默认 `approx_points = 150L`。
