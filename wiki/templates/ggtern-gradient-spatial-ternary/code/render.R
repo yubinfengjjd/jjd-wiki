@@ -141,15 +141,9 @@ make_one <- function(sl) {
     ) +
     ggplot2::geom_point(ggplot2::aes(colour = group), size = pt_sz, alpha = pt_alp) +
     ggplot2::scale_colour_manual(values = pal_grp, name = NULL, drop = FALSE) +
-    ggplot2::labs(
-      title  = sl,
-      x      = "",
-      y      = "",
-      z      = "",
-      Tarrow = ax_lbls[1],
-      Larrow = ax_lbls[2],
-      Rarrow = ax_lbls[3]
-    ) +
+    ggplot2::ggtitle(sl) +
+    ggtern::Tlab("") + ggtern::Llab("") + ggtern::Rlab("") +
+    ggtern::Tarrowlab(ax_lbls[1]) + ggtern::Larrowlab(ax_lbls[2]) + ggtern::Rarrowlab(ax_lbls[3]) +
     ggtern::theme_bw(base_size = 8.4, base_family = font_fam) +
     ggtern::theme_showarrows() +
     ggtern::theme_gridsontop() +
