@@ -1706,3 +1706,7 @@
 ## [2026-12-04 13:49 UTC] acceptance check methods/cell-clustering
 
 ## [2026-12-04 14:18 UTC] acceptance check methods/cell-proportion-composition
+
+## [2026-12-04 15:48 UTC] acceptance check methods/reference-mapping
+
+## [2026-12-04 15:48 UTC] acceptance check methods/trajectory-inference

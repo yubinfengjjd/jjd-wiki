@@ -3,13 +3,15 @@
   "implementation": "beyondcell-scrna-drug",
   "method_id": "drug-sensitivity-repositioning",
   "state": "passed",
-  "verified_at": "2026-11-21T23:11:59+00:00",
-  "scope": "Real GSE197177 PDAC malignant slice (180 genes x 50 cells); verified native beyondcell PSc drug sensitivity scoring and >=10% coverage QC.",
+  "verified_at": "2026-12-04T15:32:24+00:00",
+  "scope": "Real GSE197177 PDAC malignant slice (180 genes x 50 cells); verified native beyondcell PSc scoring, default NA preservation (no silent NA->0), explicit impute_na=TRUE opt-in, negative guards, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_beyondcell-scrna-drug.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "e63b59b96dc4a857459c56623c3737e3bd5f04076007cbad2d07e385d0017df6",
+  "driver_sha256": "f6163c230633208880356a5a163cffbf788692fcdeaa01b13d3df63d8d090018",
   "checks": [
-    "drug_sigs_passed=6, cells=50",
-    "scores_finite=true"
+    "drug_sigs_passed=6, cells=50, n_na_preserved=146",
+    "explicit_impute_na_parity=true",
+    "negative_counts_dimnames_collection_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -18,10 +20,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/beyondcell_scrna_drug.R": "c31ae7bee5a0ca6f30e304dbcd26a086f29ce20379856c521fc37613be9c0fc6"
+    "code/beyondcell_scrna_drug.R": "93a3e1a5d815531ff6a799cc1bf921bd84329ead8aa7f0ad2f1cdfee2a021f80"
   },
   "output_sha256": {
-    "beyondcell_scores.csv": "54dc8bb82b562c202144d0f4409ae049945e352c6ff0364f0f599ef20b4911a8",
-    "checks.json": "cf80728819e21f3dacf3cab6f3309c0ea6d7b8ee0b8593e76cedd28bbde9b5e5"
+    "beyondcell_scores.csv": "0fb303d5e15747802fae2ca73ced6a9f9a8531f0b2206a000bfaeff2f5d50f80",
+    "checks.json": "d95ce5357e9274923735c3686dc62a3afdc1674526b2dad87e0456280d98f64d",
+    "params_used.json": "626549d0ddd5f0c7f1418e4e738e076393588f92cde534a2fc9af46de3eb8798"
   }
 }

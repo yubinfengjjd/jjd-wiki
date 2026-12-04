@@ -3,14 +3,16 @@
   "implementation": "irgsea-multi-method-rra",
   "method_id": "gene-set-scoring",
   "state": "passed",
-  "verified_at": "2026-11-27T19:59:42+00:00",
-  "scope": "Real pmc13788201 epithelial scRNA slice (2600 genes x 60 cells across 3 subtypes, 6 MSigDB Hallmark sets); verified native irGSEA 6-method Hallmark mode (incl. JASMINE) and 5-method CancerSEA mode, bidirectional up/down retention, and per-stratum BH-FDR adjustment.",
+  "verified_at": "2026-12-04T15:36:51+00:00",
+  "scope": "Real pmc13788201 epithelial scRNA sparse slice (2600 genes x 60 cells across 3 subtypes, 6 MSigDB Hallmark sets; explicit min_cells=3L/min_genes_per_set=3L, prod defaults=10L/5L); verified sparse preservation, 6-method & 5-method irGSEA RRA, negative guards, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_irgsea-multi-method-rra.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "86881e2c77644dd0354aea573bfd7fc3b404f63f16d271931632aa2ceaea8e4f",
+  "driver_sha256": "1e1bf589472987c8efce2d92a922a7ab666aa9b8a62e1de8e03b1a6222c76553",
   "checks": [
     "mode6_rra_rows=4 (up=3, down=1)",
     "mode5_rra_rows=4",
-    "padj_BH_finite_0_1=true, seurat_v5_joinlayers_ready=true"
+    "sparse_preserved=true, padj_BH_finite_0_1=true",
+    "neg_counts_missing_group_keyconflict_kcdf_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -19,11 +21,12 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/irgsea_multi_method_rra.R": "2290923cf6edee8b13ce776baa7b181f180692003d24ff028ae59641f80b2985"
+    "code/irgsea_multi_method_rra.R": "0449d5a0095666f18562205537b53f1418e79007e31cdf55cf45e3e7d5522ce7"
   },
   "output_sha256": {
-    "checks.json": "a39688e855076f255cf2cd5358dc1f63fed6345c6b2a4151d662c5d70726b963",
-    "irgsea_rra_5method.csv": "b3fbe82413c200918cae855600a12744f77685cb6a7f7f70aca0ea7848a90b7c",
-    "irgsea_rra_6method.csv": "62385d6cb26dd1be617c67a65f4ace65b2e6fb8db163f57ab375807fae2ce2f6"
+    "checks.json": "55150f458ced63cd3328b239385fe5191f8fe0ed7974a1297cb585a85b7cae4a",
+    "irgsea_rra_5method.csv": "41c2c3998d43cb130a3b2c3aa8268cc9d44191e91b5bd9c1578a65b35b4ce769",
+    "irgsea_rra_6method.csv": "113aebff6d8f91bd3e5a883cf24b6ed1302576d3f6c9abc20c0b82d5c64a900b",
+    "params_used.json": "ecf4ffa34c32eb0a9baca775e34330a2faabb950769f6d73fc4a927d79922cf2"
   }
 }

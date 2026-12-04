@@ -25,12 +25,14 @@ data_contract:
 implementations:
 - id: seurat-label-transfer
   title: Seurat 锚点标签转移分支
+  impl_tier: default
   language: R
+  modality: scRNA-seq
   entrypoint: code/transfer.R:run_reference_label_transfer
   dependencies:
   - Seurat
   - SeuratObject
-  verification: verification/seurat-label-transfer-standalone.json
+  verification: verification/seurat-label-transfer.json
 keywords:
 - reference mapping
 - label transfer
@@ -102,7 +104,7 @@ next_steps:
 - 输出接口：未声明
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/reference-mapping/code/analysis.R](/files/wiki/methods/reference-mapping/code/analysis.R) · [methods/reference-mapping/code/reference_native.R](/files/wiki/methods/reference-mapping/code/reference_native.R) · [methods/reference-mapping/code/transfer.R](/files/wiki/methods/reference-mapping/code/transfer.R)
+- 代码模板：[methods/reference-mapping/code/transfer.R](/files/wiki/methods/reference-mapping/code/transfer.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：按样本统计映射后细胞亚群组成比例**（触发条件：核对预测细胞类型在不同临床分组或样本中的占比变化及映射置信度分布时；中间表：cell-proportion-stats；分析模版：methods/cell-proportion-composition、templates/cell-prop-flow-bar；可视化模版：templates/cell-prop-flow-bar）
   - **方向 2：映射亚群内疾病 vs 对照差异表达与通路打分**（触发条件：在对齐后的参考注释亚群内比较条件间差异基因与关键基因集活性时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-scoring；可视化模版：templates/seurat-faceted-multibox-dotplot、templates/borderless-violin-pointrange）
@@ -161,8 +163,8 @@ query/reference Seurat 对象、`ref_group_col` 标签列、`dims`；reference �
 
 本目录是所选分支的最小调用闭包：复制 `code/`（以及 `runtime.json` 列出的资源）即可在课题环境运行，不再需要完整 `SCP-local`。`bundle` 参数仅为兼容旧调用而接受，函数不会读取；必要/可选依赖、复制清单和独立性证据见 `runtime.json` 与 `verification/*-portability.json`。
 
-- 标签转移分支：`methods/reference-mapping/code/transfer.R:run_reference_label_transfer(query, reference, ref_group_col, ...)`，从 SCP `RunSeuratMap` 提取 `FindTransferAnchors` + `TransferData`。2026-10-23 在 `pancreas_sub` 300 参考/700 查询细胞上实际运行，返回每 query 细胞预测、顺序和 anchor 数；scope 仅软件调用。该分支不包含 UMAP 投影。
-- UMAP 投影分支：`methods/reference-mapping/code/analysis.R:run_reference_mapping(srt_query, srt_ref, bundle = NULL, parameters)`，封装 SCP `RunSeuratMap`；在 Seurat 5.6 下报 `Argument 'dim.' must be an integer vector of length two`，保留 `not_run`。
+- 标签转移分支：`methods/reference-mapping/code/transfer.R:run_reference_label_transfer(query, reference, ref_group_col, ...)`，从 SCP `RunSeuratMap` 提取 `FindTransferAnchors` + `TransferData`，返回每 query 细胞预测标签、最大置信度、margin、anchor 数与 `params_used` 收据。该分支不包含 UMAP 投影。
+- UMAP 投影分支（未实现）：SCP `RunSeuratMap` 的参考 UMAP 投影分支在 Seurat 5.6 下报 `Argument 'dim.' must be an integer vector of length two`，本目录已清理未注册遗留脚本，不声称支持 UMAP 投影。
 
 两个分支独立验证；标签转移通过不批准 UMAP 投影分支。
 

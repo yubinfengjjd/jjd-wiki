@@ -3,13 +3,15 @@
   "implementation": "scmetabolism-vision",
   "method_id": "gene-set-scoring",
   "state": "passed",
-  "verified_at": "2026-11-21T23:05:35+00:00",
-  "scope": "Real GSE197177 PDAC epithelial slice (140 genes x 74 cells); verified native scMetabolism KEGG GMT + VISION signature scoring.",
+  "verified_at": "2026-12-04T15:35:20+00:00",
+  "scope": "Real GSE197177 PDAC epithelial slice (140 genes x 74 cells; explicit min_signature_genes=2L override, prod default=5L); verified native scMetabolism KEGG/VISION scoring, database typo & negative guards, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_scmetabolism-vision.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "b8ff32a54667dcf640f391d37ad188bdf4bee5871f87a3938e91e29df5681cd9",
+  "driver_sha256": "a171b4193f09995bbac826e7f5c0b63a2933e50e438ed225d755ba4211b8d4fc",
   "checks": [
     "cells=74, kegg_pathways=12",
-    "all_scores_finite=true"
+    "all_scores_finite=true",
+    "typo_db_neg_dimnames_overfilter_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -18,10 +20,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/scmetabolism_vision.R": "b25cf0710c9cb53da941781ba9bd67e19cffcccb154129aa3ecaa8559a409299"
+    "code/scmetabolism_vision.R": "dab05a4889372427f51658d015dd84e97111b01d50dc27d15c543d2230a35df9"
   },
   "output_sha256": {
-    "checks.json": "444e623c04e7591194a6418ca131f91e0538c42a6c10dc2e95ebd1e3c5c762a7",
-    "scmetabolism_kegg_scores.csv": "061c52848da076eb4c01711cd2124481b803515ff5dd80af5b7da8362de498ea"
+    "checks.json": "d363ffb6ff6ba30f630eeeca365179a1314430c47a585410caafc03d0859825e",
+    "params_used.json": "f1866d1c76599c987f718ac028012599bb3468e48a5658faa7528dcb619de896",
+    "scmetabolism_kegg_scores.csv": "714edba61e3318a813616485cc577493332b448118045990aef629e08d6d1a96"
   }
 }

@@ -3,14 +3,15 @@
   "implementation": "sctour-vae-ode",
   "method_id": "trajectory-inference",
   "state": "passed",
-  "verified_at": "2026-11-21T23:13:37+00:00",
-  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells); verified native scTour PyTorch CPU VAE+ODE pseudotime and vector field.",
+  "verified_at": "2026-12-04T15:37:30+00:00",
+  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells; explicit nepoch=15/batch_size=32 override, prod defaults=400/1024); verified native scTour PyTorch CPU VAE+ODE pseudotime and vector field, negative guards, and complete params_used.",
   "command": "<PYTHON> -X utf8 example/verify_sctour-vae-ode.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "6739aa6b6c7bc328b42f1444a0144718b235a5dbb7aca47b968d0e3244669f7d",
+  "driver_sha256": "7cd490b1cf8bad93dc64d95d19b38fe34e4f2afd26a8273a4f86f78db3e95b0f",
   "checks": [
-    "cells=54",
+    "cells=54, genes_used=95",
     "ptime_range=[0.066, 0.490]",
-    "vf_finite=true"
+    "vf_finite=true, empty_gene_and_negative_guards_verified=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "Python",
@@ -19,10 +20,11 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/sctour_vae_ode.py": "6579a66c85cf7bc0ed6edb8ca6af14a8d8030e38455c548a1bd8a10db6f6c098"
+    "code/sctour_vae_ode.py": "a8a5d4bd7fcae2dec739a519e207aff6e60c89eb99801cdbf2d65d4099eb5b95"
   },
   "output_sha256": {
-    "checks.json": "21c780abb767955a19d25b8adfe2c686ee3f9ef914728a3631f36e8828c77866",
-    "sctour_trajectory.csv": "a4b7ab9edabf7c0d7907703254d1b677598457c9bf56ae15b360dbf60673f4ad"
+    "checks.json": "a8d3b6d36fd395702c0881df969b055fefd6229285f29ad3f61b68624324ca92",
+    "params_used.json": "880329d104094931ef59d2f7085d0cf9ec1538a1f13f14f451a96cc7f07ac55c",
+    "sctour_trajectory.csv": "6b92b9d066c629145fd157417bdafed1d9a760dd1e7b0cddaddf2158b37bc40d"
   }
 }

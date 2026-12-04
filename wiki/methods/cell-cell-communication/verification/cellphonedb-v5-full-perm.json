@@ -3,12 +3,15 @@
   "implementation": "cellphonedb-v5-full-perm",
   "method_id": "cell-cell-communication",
   "state": "passed",
-  "verified_at": "2026-11-30T17:24:22+00:00",
-  "scope": "合成夹具与本地官方数据库",
+  "verified_at": "2026-12-04T15:31:17+00:00",
+  "scope": "Synthetic 20-cell x 12-gene Ensembl fixture with official CellPhoneDB v5 database (explicit iterations=100 override; prod default=1000); verified raw tables, interaction count matrix, missing-file/parameter guards, and sanitized params_used.",
   "command": "<PYTHON> -X utf8 example/verify_cellphonedb-v5-full-perm.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "3a34b15699a8aefd68c3bc575d1e61def05e26d18ba7d4764bd3a370eb8aacf2",
+  "driver_sha256": "e6bcbc43c60bc1694a9747ad3e5d4ce0f5518fe1acd9f37992bd318d03733d71",
   "checks": [
-    "官方数据库与合成表达数据，检查三张原表及成对互作计数"
+    "pairs=4, raw_rows=2, sig_pairs=2",
+    "three_raw_tables_and_count_matrix_written=true",
+    "missing_file_and_invalid_param_guards_verified=true",
+    "params_used_with_versions_and_zero_abs_paths=true"
   ],
   "environment": {
     "runtime": "Python",
@@ -17,9 +20,11 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/cellphonedb_v5_full_perm.py": "8f8fa49164a540601717947d31e32ef267d215523c3b18e0987f9066f71314c3"
+    "code/cellphonedb_v5_full_perm.py": "5d1c84e0eb579e03d41344c3957e74840e187da13ca8e63535ae51baf3b6e04d"
   },
   "output_sha256": {
-    "checks.json": "fa0544af56112830e8c13a6c2a0e87a5143845ec0a83d38d26550adbbe9eb052"
+    "checks.json": "9bc1a7f0faf4907442dd4b247ef53da0793c4694a04b13cbc96ef20402bf4685",
+    "interaction_counts.tsv": "dda5efc67adc061654e74d5b5b98a387db9aeca07395a9717a794bfbd280e673",
+    "params_used.json": "53ac6cc8b13815ea65b3a4d23e5751befe7045949f55ca7330502d8fb28d70da"
   }
 }

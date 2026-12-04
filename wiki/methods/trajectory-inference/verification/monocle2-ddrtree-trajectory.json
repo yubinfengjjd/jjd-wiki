@@ -3,14 +3,15 @@
   "implementation": "monocle2-ddrtree-trajectory",
   "method_id": "trajectory-inference",
   "state": "passed",
-  "verified_at": "2026-11-27T19:58:01+00:00",
-  "scope": "Real pmc13788201 epithelial scRNA slice (220 genes x 90 cells); verified native monocle 2 DDRTree manifold construction, objective rooting (highest_nTFCs_fraction_then_potency -> State 4), native plot_cell_trajectory() compatibility, and CellDataSet RDS persistence.",
+  "verified_at": "2026-12-04T15:41:00+00:00",
+  "scope": "Real pmc13788201 epithelial scRNA sparse slice (220 genes x 90 cells; explicit min_cells_per_gene=5L/n_order_genes=150L, prod defaults=10L/1000L); verified sparse preservation, native monocle 2 DDRTree + objective rooting (highest_nTFCs_fraction_then_potency -> State 4), absent prefer_root_subtype refusal, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_monocle2-ddrtree-trajectory.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "7b334cfa17077f7fde00d68ea6086ac87ab97f2512ff392af93af17fb7ee3cd7",
+  "driver_sha256": "426852ecdcac9aeebcc024d9cd0ee363cd80ecf07bf6a19015a92226759781a4",
   "checks": [
     "n_cells=90, n_states=8, root_state=4",
     "pseudotime_finite_non_negative=true, max_pt=4.5412",
-    "native_cds_rds_and_plot_ok=true"
+    "sparse_preserved=true, absent_root_and_neg_guards_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -19,11 +20,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/monocle2_ddrtree_trajectory.R": "371ab2e45360494764a55147656222cb126fb0138abf893efdfb26fdafd172c8"
+    "code/monocle2_ddrtree_trajectory.R": "79fbdacc267c61cfdf6bf373b86f3584f3f327c47bb548f630a86f12dd4723f2"
   },
   "output_sha256": {
-    "checks.json": "d0981a2f1ae7dcde1c38ae53e286bd93f3da9d4e832e261e6653735dc8e4d229",
-    "monocle2_cds.rds": "aff81bcbbd2abee6f00254ff4feb3baf30cbee157c80161f2f403de3d3e70b7e",
-    "monocle2_trajectory.csv": "b979239c07b2c1c6c290d72c23de5f84c409e258d083fbdbf603034da693f818"
+    "checks.json": "151a96b8fd8fdc973641282d4ad1984068eb80c216e247e64b7d219cd638f4b7",
+    "monocle2_trajectory.csv": "b979239c07b2c1c6c290d72c23de5f84c409e258d083fbdbf603034da693f818",
+    "params_used.json": "47172eccca7ae3b7ae7172c3eec5ad4dc459ed58bb33bc68208334dff105f6bd"
   }
 }

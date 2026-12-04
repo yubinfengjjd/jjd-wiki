@@ -1,7 +1,8 @@
 # Headless VECTOR directional cellular velocity vector field on 2D embedding (UMAP/PCA).
 # Adapted from Feng Zhang's VECTOR (v0.0.4, jumphone/Vector) and Li et al., JTM 2026 (PMC13508459, Fig 4B).
-# Estimates spliced-free developmental velocity vectors via PCA quantile polarization (QP),
-# grid adjacency graph (igraph), automated root summit detection, and distance-weighted flow arrows.
+# Three-layer governance compliant: production defaults n_pcs=30L, grid_n=30L, min_grid_cells=3L
+# (tests override explicitly), strict umap_coords cell_id/rownames alignment, refuses silent n_pcs truncation
+# by default (allow_clamp_pcs=FALSE), and complete params_used receipt.
 
 .vector_norm01 <- function(x) {
   rng <- max(x) - min(x)
@@ -9,23 +10,131 @@
   (x - min(x)) / rng
 }
 
-run_vector_umap_flow <- function(expr_mat, umap_coords = NULL, n_pcs = 15L, grid_n = 12L, min_grid_cells = 1L, summit_quantile = 0.85, decay_p = 0.9, arrow_scale = 1.2) {
+run_vector_umap_flow <- function(
+    expr_mat,
+    umap_coords = NULL,
+    n_pcs = 30L,
+    grid_n = 30L,
+    min_grid_cells = 3L,
+    summit_quantile = 0.85,
+    decay_p = 0.9,
+    arrow_scale = 1.2,
+    allow_clamp_pcs = FALSE) {
   if (!requireNamespace("igraph", quietly = TRUE)) stop("Missing required R package: igraph")
   if (!requireNamespace("stringr", quietly = TRUE)) stop("Missing required R package: stringr")
-  expr_mat <- as.matrix(expr_mat)
-  lib <- pmax(colSums(expr_mat), 1)
-  lognorm <- log1p(t(t(expr_mat) / lib * 10000))
+  if (!is.numeric(n_pcs) || length(n_pcs) != 1L || !is.finite(n_pcs) || n_pcs < 2 || n_pcs != floor(n_pcs)) {
+    stop("n_pcs must be an integer >= 2")
+  }
+  if (!is.numeric(grid_n) || length(grid_n) != 1L || !is.finite(grid_n) || grid_n < 3 || grid_n != floor(grid_n)) {
+    stop("grid_n must be an integer >= 3")
+  }
+  if (!is.numeric(min_grid_cells) || length(min_grid_cells) != 1L || !is.finite(min_grid_cells) || min_grid_cells < 1 || min_grid_cells != floor(min_grid_cells)) {
+    stop("min_grid_cells must be a positive integer")
+  }
+  if (!is.numeric(summit_quantile) || length(summit_quantile) != 1L || !is.finite(summit_quantile) || summit_quantile <= 0 || summit_quantile >= 1) {
+    stop("summit_quantile must be a finite numeric value in (0, 1)")
+  }
+  if (!is.numeric(decay_p) || length(decay_p) != 1L || !is.finite(decay_p) || decay_p <= 0 || decay_p >= 1) {
+    stop("decay_p must be a finite numeric value in (0, 1)")
+  }
+  if (!is.numeric(arrow_scale) || length(arrow_scale) != 1L || !is.finite(arrow_scale) || arrow_scale <= 0) {
+    stop("arrow_scale must be a positive finite number")
+  }
+  if (!is.logical(allow_clamp_pcs) || length(allow_clamp_pcs) != 1L || is.na(allow_clamp_pcs)) {
+    stop("allow_clamp_pcs must be TRUE or FALSE")
+  }
+
+  mat <- as.matrix(expr_mat)
+  if (!is.numeric(mat) || nrow(mat) < 5L || ncol(mat) < 6L) {
+    stop("expr_mat must be a numeric matrix with >= 5 genes and >= 6 cells")
+  }
+  storage.mode(mat) <- "double"
+  if (any(!is.finite(mat))) stop("expr_mat contains non-finite values (NA/NaN/Inf)")
+  if (any(mat < 0)) stop("expr_mat contains negative count values")
+
+  rn <- rownames(mat)
+  cn <- colnames(mat)
+  if (is.null(rn) || anyNA(rn) || any(!nzchar(trimws(rn))) || anyDuplicated(rn) > 0L) {
+    stop("expr_mat must have unique non-empty gene rownames")
+  }
+  if (is.null(cn) || anyNA(cn) || any(!nzchar(trimws(cn))) || anyDuplicated(cn) > 0L) {
+    stop("expr_mat must have unique non-empty cell colnames")
+  }
+
+  lib <- pmax(colSums(mat), 1)
+  lognorm <- log1p(t(t(mat) / lib * 10000))
   v <- apply(lognorm, 1, stats::var)
   keep <- which(is.finite(v) & v > 0)
   if (length(keep) < 5L) stop("Insufficient variable genes for VECTOR PCA")
-  k <- min(as.integer(n_pcs), length(keep) - 1L, ncol(lognorm) - 1L)
+
+  max_k <- min(length(keep) - 1L, ncol(lognorm) - 1L)
+  n_pcs_req <- as.integer(n_pcs)
+  if (n_pcs_req > max_k && !isTRUE(allow_clamp_pcs)) {
+    stop(sprintf(
+      "Requested n_pcs=%d exceeds maximum computable PCs (%d); refusing silent truncation (set allow_clamp_pcs=TRUE to opt in)",
+      n_pcs_req, max_k
+    ))
+  }
+  k <- min(n_pcs_req, max_k)
   pca <- stats::prcomp(t(lognorm[keep, , drop = FALSE]), center = TRUE, scale. = TRUE, rank. = k)$x
+
   if (is.null(umap_coords)) {
     vec <- pca[, 1:2, drop = FALSE]
+    rownames(vec) <- cn
+    emb_source <- "internal_pca_1_2"
+    umap_align <- "none"
   } else {
-    vec <- as.matrix(umap_coords[, 1:2, drop = FALSE])
+    emb_source <- "user_umap_coords"
+    if (is.data.frame(umap_coords)) {
+      udf <- umap_coords
+      has_explicit_rn <- is.character(attr(udf, "row.names"))
+      if ("cell_id" %in% colnames(udf)) {
+        u_ids <- as.character(udf[["cell_id"]])
+        umap_align <- "column:cell_id"
+        if (has_explicit_rn && !identical(rownames(udf), u_ids)) {
+          stop("umap_coords explicit rownames disagree with column 'cell_id'; refusing ambiguous alignment")
+        }
+        coord_cols <- setdiff(colnames(udf), "cell_id")
+      } else if (has_explicit_rn) {
+        u_ids <- rownames(udf)
+        umap_align <- "rownames"
+        coord_cols <- colnames(udf)
+      } else {
+        u_ids <- NULL
+        umap_align <- "positional"
+        coord_cols <- colnames(udf)
+      }
+      if (length(coord_cols) < 2L) stop("umap_coords must provide at least 2 numeric coordinate columns")
+      umat <- as.matrix(udf[, coord_cols[1:2], drop = FALSE])
+    } else {
+      umat <- as.matrix(umap_coords)
+      if (ncol(umat) < 2L) stop("umap_coords must have at least 2 columns")
+      umat <- umat[, 1:2, drop = FALSE]
+      u_ids <- rownames(umat)
+      umap_align <- if (!is.null(u_ids)) "rownames" else "positional"
+    }
+    if (!is.numeric(umat)) stop("umap_coords must contain numeric coordinates")
+    storage.mode(umat) <- "double"
+    if (any(!is.finite(umat))) stop("umap_coords contains non-finite values (NA/NaN/Inf)")
+
+    if (!is.null(u_ids)) {
+      if (anyNA(u_ids) || any(!nzchar(trimws(u_ids))) || anyDuplicated(u_ids) > 0L) {
+        stop("umap_coords contains missing, blank, or duplicate cell IDs")
+      }
+      miss_u <- setdiff(cn, u_ids)
+      if (length(miss_u) > 0L) {
+        stop(sprintf("umap_coords is missing %d cell IDs present in expr_mat (first: %s)", length(miss_u), miss_u[1L]))
+      }
+      vec <- umat[match(cn, u_ids), , drop = FALSE]
+      rownames(vec) <- cn
+    } else {
+      if (nrow(umat) != ncol(mat)) {
+        stop(sprintf("Unnamed umap_coords row count (%d) must equal ncol(expr_mat) (%d)", nrow(umat), ncol(mat)))
+      }
+      vec <- umat
+      rownames(vec) <- cn
+    }
   }
-  rownames(vec) <- colnames(expr_mat)
 
   # 1. VECTOR quantile polarization (QP) score in PCA space (vector.calValue)
   pca_rc <- apply(apply(pca, 2, rank), 2, .vector_norm01)
@@ -93,7 +202,7 @@ run_vector_umap_flow <- function(expr_mat, umap_coords = NULL, n_pcs = 15L, grid
   best_score <- -Inf; summit <- high_idx[1L]
   for (ci in seq_len(sub_cpt$no)) {
     nm <- names(which(sub_cpt$membership == ci))
-    ii <- as.numeric(stringr::str_replace(nm, "P", ""))
+    ii <- sort(as.numeric(stringr::str_replace(nm, "P", "")))
     d_vec <- if (length(ii) == 1L) dist_mat[used, ii] else rowMeans(dist_mat[used, ii, drop = FALSE])
     d_cor <- suppressWarnings(stats::cor(d_vec, used_val, method = "spearman"))
     if (!is.finite(d_cor)) d_cor <- 0
@@ -145,7 +254,7 @@ run_vector_umap_flow <- function(expr_mat, umap_coords = NULL, n_pcs = 15L, grid
     stringsAsFactors = FALSE
   )
   cell_df <- data.frame(
-    cell_id = colnames(expr_mat),
+    cell_id = cn,
     emb_1 = vec[, 1],
     emb_2 = vec[, 2],
     qp_value = qp_value,
@@ -153,5 +262,29 @@ run_vector_umap_flow <- function(expr_mat, umap_coords = NULL, n_pcs = 15L, grid
     vector_pseudotime = cell_ps,
     stringsAsFactors = FALSE
   )
-  list(grid_vectors = grid_df, cell_scores = cell_df)
+
+  params_used <- list(
+    n_pcs_requested = n_pcs_req,
+    n_pcs_effective = as.integer(k),
+    n_pcs_clamped = isTRUE(k < n_pcs_req),
+    allow_clamp_pcs = isTRUE(allow_clamp_pcs),
+    grid_n = as.integer(grid_n),
+    min_grid_cells = as.integer(min_grid_cells),
+    summit_quantile = as.numeric(summit_quantile),
+    decay_p = as.numeric(decay_p),
+    arrow_scale = as.numeric(arrow_scale),
+    embedding_source = emb_source,
+    umap_alignment = umap_align,
+    n_cells = ncol(mat),
+    n_genes_input = nrow(mat),
+    n_genes_variable = length(keep),
+    n_grid_occupied = as.integer(cnum),
+    n_grid_lcc = as.integer(length(used)),
+    n_summit_nodes = as.integer(length(summit)),
+    igraph_version = as.character(utils::packageVersion("igraph")),
+    stringr_version = as.character(utils::packageVersion("stringr")),
+    estimator = "VECTOR_PCA_QP_igraph_grid_velocity_flow"
+  )
+
+  list(grid_vectors = grid_df, cell_scores = cell_df, params_used = params_used)
 }

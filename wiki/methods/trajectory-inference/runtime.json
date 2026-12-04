@@ -30,6 +30,35 @@
       }
     },
     {
+      "id": "cytotrace2-potency-python",
+      "entry": "code/cytotrace2_potency_python.py",
+      "entry_function": "run_cytotrace2_potency_python",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/cytotrace2_potency_python.py"
+      ],
+      "resources": [],
+      "required_packages": {
+        "Python": [
+          "cytotrace2_py",
+          "torch",
+          "numpy",
+          "pandas"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "cytotrace2_py",
+        "license": "Non-Commercial",
+        "functions": [
+          "cytotrace2_potency_python.py:run_cytotrace2_potency_python"
+        ]
+      }
+    },
+    {
       "id": "destiny-diffusionmap",
       "entry": "code/destiny_diffusionmap.R",
       "entry_function": "run_destiny_diffusionmap",

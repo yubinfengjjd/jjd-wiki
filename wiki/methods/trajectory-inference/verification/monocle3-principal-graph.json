@@ -3,12 +3,15 @@
   "implementation": "monocle3-principal-graph",
   "method_id": "trajectory-inference",
   "state": "passed",
-  "verified_at": "2026-11-30T17:24:47+00:00",
-  "scope": "Synthetic fixture regression",
+  "verified_at": "2026-12-04T15:38:31+00:00",
+  "scope": "Synthetic 120-cell sparse Monocle3 fixture; verified 3-way symmetric cell_id alignment across counts/meta/UMAP, explicit root_value enforcement (forbids silent V(g)[1] fallback), negative guards, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_monocle3-principal-graph.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "b5713c579cf1651b01817dfe1deaeb11c4762aaf01b43ace42966533a1269cc5",
+  "driver_sha256": "650c88a66738678eddec90a5a8c6e84b3e879278e0f2ccaf89b87eea40068cbe",
   "checks": [
-    "Rooted native CDS and finite synthetic pseudotime"
+    "n_cells=120, root_pr_node=Y_3, root_rule=explicit_root_value",
+    "shuffled_3way_alignment_parity=true",
+    "absent_root_null_root_umap_mismatch_neg_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -17,9 +20,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/monocle3_principal_graph.R": "27d4087a1f5d246127bb4fc74d084052b68ddf4580074bf56431abd4219c6b2a"
+    "code/monocle3_principal_graph.R": "c36e7d259ac35b8386c3d83165e6c44cf174a636e34d6b37513c3ce21a338bef"
   },
   "output_sha256": {
-    "checks.json": "24729d59afa4ac71ca5864b30633f842fe9154f68bdb4644093196153722f0d6"
+    "checks.json": "de449d32cc35baf41d6edd0743e26db65038398661ab6e8ff005385311ada539",
+    "monocle3_pseudotime.csv": "19a74be9fb58da9d36c6ec95abeb656848799dd74fe63cedf63495bb4ee7316b",
+    "params_used.json": "2d8e7c9fb22d4abc33ec9bdfcabc7033e1520588a337ac03c30bad12b4604d71"
   }
 }

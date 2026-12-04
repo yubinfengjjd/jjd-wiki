@@ -42,9 +42,6 @@
           "SeuratObject >= 5 compatibility shims",
           "compiled asMatrix helper excluded; unreachable upstream call"
         ]
-      },
-      "evidence": {
-        "portability": "verification/seurat-label-transfer-portability.json"
       }
     }
   ]

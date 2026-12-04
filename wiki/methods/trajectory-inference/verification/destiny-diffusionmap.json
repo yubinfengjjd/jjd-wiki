@@ -3,13 +3,16 @@
   "implementation": "destiny-diffusionmap",
   "method_id": "trajectory-inference",
   "state": "passed",
-  "verified_at": "2026-11-21T23:06:55+00:00",
-  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells); verified native destiny::DiffusionMap + DPT (also covers Cai 2026).",
+  "verified_at": "2026-12-04T15:36:53+00:00",
+  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells; explicit n_pcs=10L/n_eigs=4L override, prod defaults=30L/10L); verified native destiny::DiffusionMap + DPT (dpt_status=native_dpt), precomputed embedding + root_cell_idx, negative guards, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_destiny-diffusionmap.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "f590e40cd54a5808c3bca5c777ea3a5b62ea8c6689bf374d9d115381b7f20bcd",
+  "driver_sha256": "e8fffaa3f6005ff41820966a82b448a10c88698c1aadb989e4acd7168415961f",
   "checks": [
-    "cells=54",
-    "dc1_dc2_finite=true"
+    "cells=54, dpt_status=native_dpt",
+    "dc1_dc2_finite=true",
+    "precomputed_embedding_and_root_idx_verified=true",
+    "npcs_overflow_neg_bad_root_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -18,10 +21,11 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/destiny_diffusionmap.R": "cb1ee40c96ec1541024825e30608eff29548459261b441ecdf90c8a2a9ec9f9c"
+    "code/destiny_diffusionmap.R": "f0fdb95cff509b555324b6d103e062fcc1a493942da7f06ec9ebfbf49948baf7"
   },
   "output_sha256": {
-    "checks.json": "30768c255791e2d14fb4fc2c429d159c860d919586c9fe22b6aeae89bdbbab8c",
-    "destiny_dm_dpt.csv": "e10214511049040955c53cedfe9e0e0d1562ba655a496784c8291f841b466979"
+    "checks.json": "296ca4096d674ae640388c47bfa70f17cdda34258c3ddf53ecee4728aaeb0091",
+    "destiny_dm_dpt.csv": "e10214511049040955c53cedfe9e0e0d1562ba655a496784c8291f841b466979",
+    "params_used.json": "299ff90e6c9061f191401438f33683ce163c93307b2fd6a27b620d5f1690f4d4"
   }
 }

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "implementation": "cytotrace2-potency-python",
+  "method_id": "trajectory-inference",
+  "state": "passed",
+  "verified_at": "2026-12-04T15:46:29+00:00",
+  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells); verified native Python cytotrace2_py full-gene potency scoring (zero gene truncation), deterministic CPU execution, negative guards, and complete params_used.",
+  "command": "<PYTHON> -X utf8 example/verify_cytotrace2-potency-python.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "8863be4500963023465ea3bd2104974f99b92f09d7d8b86477537d06bb67d8b8",
+  "checks": [
+    "cells=54, full_genes=140, n_na_scores=0",
+    "score_range=[0.0000, 0.1667]",
+    "full_genes_retained=true, scores_in_0_1=true",
+    "bad_species_neg_nan_ann_mismatch_rejected=true",
+    "params_used_with_versions_and_zero_abs_paths=true"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/cytotrace2_potency_python.py": "ab6b578f214440582b8f38d48b8c713db0c0a399960a6ec17bfc4e5e5de24e03"
+  },
+  "output_sha256": {
+    "checks.json": "20dd28194b1e3a6d3d25457a427c363c39ec8303fe063aed062e8abdba2691e5",
+    "cytotrace2_python_scores.csv": "11e9ef16aa348ca02374633fb35307594f3ec983069cc8f8d8bbf9ef95151a65",
+    "params_used.json": "d5ba341ea28a51a09d20ef96384e4c66a2802b13749a7f24cc59b1568302727b"
+  }
+}

@@ -3,14 +3,16 @@
   "implementation": "cellphonedb-perm-lr",
   "method_id": "cell-cell-communication",
   "state": "passed",
-  "verified_at": "2026-11-21T23:04:20+00:00",
-  "scope": "Real GSE197177 PDAC scRNA slice (140 genes x 90 cells); verified CellPhoneDB-style 100-perm L-R statistical test.",
+  "verified_at": "2026-12-04T15:31:01+00:00",
+  "scope": "Real GSE197177 PDAC scRNA slice (140 genes x 90 cells); verified explicit lr_pairs requirement, cell_id alignment parity, BH-FDR, negative guards, and complete params_used (n_perm=100 override; prod default=1000).",
   "command": "<PYTHON> -X utf8 example/verify_cellphonedb-perm-lr.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "51b9dcc46f10f8d9ad480380abb7811b5c0980f9562463925a67f24fcf1a2378",
+  "driver_sha256": "e93fc536a96f6124d20d9cc5616f9a78ae6504effd928a24d84ec3dbe06b9628",
   "checks": [
-    "tested_dyads=405",
-    "sig_p_lt_0.05=126",
-    "pvals_valid=true"
+    "tested_dyads=405, pairs_matched=17/17",
+    "sig_nominal=126, sig_bh=86",
+    "shuffled_meta_exact_parity=true",
+    "omitted_lr_neg_na_keyconflict_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "Python",
@@ -19,10 +21,11 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/cellphonedb_perm_lr.py": "d55a56d4268fa32239468fe1ffe2e75984f104cbba3746e0c1c78aea76e7af56"
+    "code/cellphonedb_perm_lr.py": "9d4c062c793d541ede75c762aacbe429931196bd43cc2002cf6d239ca3db5c27"
   },
   "output_sha256": {
-    "cellphonedb_perm_lr.csv": "a507794f54e4d81599d7d8538e95b9e97ae52d7b97a8597f9518adaa8b80a522",
-    "checks.json": "56e77332110afb93fb0fd0a89aefadd545f8fcd9e3d40e7ae757cb6e15be219d"
+    "cellphonedb_perm_lr.csv": "84071d2c22974c6dfe937ac0337c176322da39dd8bb03f4d7aefa5da9f45137e",
+    "checks.json": "42f1b58c5eb4ca3f48cfaf9b4a31ea22d466ece24e760199794954ff0478d1d3",
+    "params_used.json": "b44bbc1212704eb5e73573efadce9928391964d3352928a2f93ee5779c36465f"
   }
 }

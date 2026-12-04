@@ -3,15 +3,16 @@
   "implementation": "sctour-velocity-field",
   "method_id": "rna-velocity",
   "state": "passed",
-  "verified_at": "2026-11-22T02:00:20+00:00",
-  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells); verified native scTour PyTorch VAE+Neural ODE spliced-free cellular velocity vector field.",
+  "verified_at": "2026-12-04T15:36:21+00:00",
+  "scope": "Real GSE197177 PDAC malignant slice (140 genes x 54 cells; explicit nepoch=15/batch_size=32 override, prod defaults=400/1024); verified native scTour PyTorch VAE+Neural ODE velocity field, post-filter empty-gene & negative guards, and complete params_used.",
   "command": "<PYTHON> -X utf8 example/verify_sctour-velocity-field.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "2d88a1c7a22abb7a5249839425339fe0e58dda35c3bba68258aceb45a0181287",
+  "driver_sha256": "bdca5c783c14c1e3476feb17c0a75b406bc24a03f848f476dbd8ba44a34afa0d",
   "checks": [
-    "cells=54",
+    "cells=54, genes_used=95",
     "latent_time_range=[0.066, 0.490]",
     "mean_speed=2.6123",
-    "vf_finite=true"
+    "vf_finite=true, empty_gene_and_negative_guards_verified=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "Python",
@@ -20,10 +21,11 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/sctour_velocity_field.py": "95b5ceaad0e196f5bf8e8993207b9caec3fc7493205b581dfc9049ecfca456d2"
+    "code/sctour_velocity_field.py": "c0ca4460fdae631888076a3939b688094fa9055a6d19386bdb4e4bb593e12882"
   },
   "output_sha256": {
-    "checks.json": "59955b5a4848156a144113ab708bf9e325d12ba245e6738117a8ed3a5988293d",
-    "sctour_velocity_field.csv": "4cc7f3b6304b158a8f35275bea6d392848433120e17dae6839af3086bab5d695"
+    "checks.json": "84e813a6cd8e6a75edddc207c347ec9e91020e425b708bd7c74167be6091c7cf",
+    "params_used.json": "bb62f0ce3ea321daa7a79f107e5ec6fc864731639c2c5c963df027e5791cc596",
+    "sctour_velocity_field.csv": "3c6ee61ab925324d5b3cf733172b38c8078d8976371d0ea4ac20f9958914c1e2"
   }
 }

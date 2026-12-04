@@ -3,14 +3,16 @@
   "implementation": "scfea-gnn-flux",
   "method_id": "gene-set-scoring",
   "state": "passed",
-  "verified_at": "2026-11-21T23:05:32+00:00",
-  "scope": "Real GSE197177 PDAC epithelial slice (140 genes x 74 cells); verified PyTorch scFEA-style stoichiometric flux & balance inference.",
+  "verified_at": "2026-12-04T15:35:34+00:00",
+  "scope": "Real GSE197177 PDAC epithelial slice (140 genes x 74 cells; explicit epochs=35 override, prod default=100); verified deterministic PyTorch MLP chain-balance flux surrogate, custom stoichiometry, negative guards, and honest params_used.",
   "command": "<PYTHON> -X utf8 example/verify_scfea-gnn-flux.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "893660bf43ac86847657f94281083b8ea5e536875173066dda95f71c042ebe66",
+  "driver_sha256": "7061562fa35524684537f6bb2b23f9b4d77d9ec045df8a0ada0da9b52fb89ddd",
   "checks": [
-    "cells=74, modules=10",
-    "flux_nonnegative_finite=true",
-    "balance_finite=true"
+    "cells=74, active_modules=10, skipped_modules=0",
+    "final_loss=0.667997",
+    "flux_nonnegative_finite=true, balance_finite=true",
+    "custom_stoichiometry_and_negative_guards_verified=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "Python",
@@ -19,11 +21,12 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/scfea_gnn_flux.py": "0680e84279e86164dd1f61461395b36e5eae254199575d122162626252f5bc30"
+    "code/scfea_gnn_flux.py": "b6e61aa8dc01b221d0b3a106f9c7c544745838835a9417da0be0011dbef81895"
   },
   "output_sha256": {
-    "checks.json": "657d7fa63621c17ecd25fd9c45843f811fc8b3d8efebec1752a5ec6cccb18869",
-    "scfea_balance.csv": "3029977be019ebfecce878d002535bc31804ab70f68eceda863e344473225610",
-    "scfea_flux.csv": "ec98548ebd15810b8b917ca7e56f08a6f996b6dd00cb9f54091a7bad59b85c3d"
+    "checks.json": "c072cdaeebbd0d6b154c34487a5962d775796b06108dc06052be350ffa3bd420",
+    "params_used.json": "7a00dc55e1740b9a0fb8d82d36ceb9c42ff2354cc98e3e145f8a73960b3c131e",
+    "scfea_balance.csv": "927a4e34d6f83b19a80d2328131db9b508892ae871ad6b2d291ebcdccffebb4d",
+    "scfea_flux.csv": "a0bf19251d0f308211c57e4703404484f86b6749e5862b07cf3988f3c287f23d"
   }
 }

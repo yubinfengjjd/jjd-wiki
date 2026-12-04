@@ -3,14 +3,16 @@
   "implementation": "genenmf-intratumoral-mp",
   "method_id": "molecular-subtyping-clustering",
   "state": "passed",
-  "verified_at": "2026-11-26T18:39:22+00:00",
-  "scope": "Real pmc13788201 epithelial scRNA slice (150 genes x 90 cells across 3 donors); verified SVD numerical matrix rank preflight, native GeneNMF::multiNMF + getMetaPrograms, and UCell signature scoring.",
+  "verified_at": "2026-12-04T15:38:44+00:00",
+  "scope": "Real pmc13788201 epithelial scRNA slice (150 genes x 90 cells across 3 donors; explicit k_grid=2:3/n_mp=3L/nfeatures=100L, prod defaults=4:9/6L/2000L); verified SVD rank preflight, native GeneNMF + UCell scoring, negative/NA/rank/key-conflict guards, and complete params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_genenmf-intratumoral-mp.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "15b091f89a0626a094ba17997f035b921477e019db82b6bc8c8e2e5c1c225271",
+  "driver_sha256": "cc2fc0d140ea304ee2dc270ba5cb3dba00c29fb9c582b17af5ab3d58aad3d5f3",
   "checks": [
     "donors=3, min_matrix_rank=30",
     "metaprograms=3, total_mp_genes=35",
-    "ucell_scores_finite=true"
+    "ucell_scores_finite=true",
+    "neg_na_rank_keyconflict_rejected=true",
+    "params_used_with_versions_complete=true"
   ],
   "environment": {
     "runtime": "R",
@@ -19,12 +21,13 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/genenmf_intratumoral_mp.R": "0460c90130e862cabb0ea70d79e63014e753ca4e9a3d9b70e78255a21b32f3df"
+    "code/genenmf_intratumoral_mp.R": "9bccc15f175b20ed7a33cddee6b1978b9843a8b0356f36f01b41ab4fb51551e5"
   },
   "output_sha256": {
-    "checks.json": "c06c214bc6ea3f564bc33cfe9850316a12295b851fc615c9ff47ead2e7be3d2e",
+    "checks.json": "2ee4e2530171a94a19e393d19ed1fdbac1c4cab51cccb1b8c4a91bbd8f789669",
     "genenmf_mp_genes.csv": "1483c0017402f7e12b5316732d59351a82846934cff67ac9d15a7bb5110d1c95",
     "genenmf_rank_preflight.csv": "40e84b3052c639f6f3147a7ce6a94af1c8efb871744634355220ef2ad6698605",
-    "genenmf_ucell_scores.csv": "2f3eb9cefdc315bff362ec059cbed3ec1d43c3fc0ad55314614cae677fed272a"
+    "genenmf_ucell_scores.csv": "2f3eb9cefdc315bff362ec059cbed3ec1d43c3fc0ad55314614cae677fed272a",
+    "params_used.json": "509a904237d985271be753758ac4b66a992c151f1a47781396c584a7d6bf2e22"
   }
 }
