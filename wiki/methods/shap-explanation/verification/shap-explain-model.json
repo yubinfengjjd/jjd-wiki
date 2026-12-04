@@ -3,10 +3,10 @@
   "implementation": "shap-explain-model",
   "method_id": "shap-explanation",
   "state": "passed",
-  "verified_at": "2026-12-04T18:33:58+00:00",
+  "verified_at": "2026-12-04T18:59:21+00:00",
   "scope": "Analytical linear regression (exact closed-form SHAP parity < 1e-6) + binary LogisticRegression LinearExplainer class-index antisymmetry & OOB rejection + deterministic DecisionTree TreeExplainer; verified diagnostics and complete params_used.",
   "command": "<PYTHON> -X utf8 example/verify_shap-explain-model.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "b6c02b307d42a2166d9990765b6687d00cda889d4dbbb18ef46f3879f380a4a0",
+  "driver_sha256": "77a2dabf930fe46971c1ba00f3bf09ca00401b5d601ad584a093a0b1eed478fb",
   "checks": [
     "n_bg=80, n_samples=25, n_features=4",
     "closed_form_linear_shap_exact_parity=true",
@@ -22,7 +22,7 @@
     "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
   },
   "files": {
-    "code/explain_model.py": "4ef28ed11c03a6ae5aacbc99cd9b42516c53ff101514a6f3861a9578ba7ba2e8"
+    "code/explain_model.py": "ffe84d3f790f77b2cde4008183f51f9f7923fa1b219561682683c41d5e9a5a10"
   },
   "output_sha256": {
     "checks.json": "d5f8ef0eb228b861302457232e6bd617e25539b030479fc14655fb400bd10d8e",

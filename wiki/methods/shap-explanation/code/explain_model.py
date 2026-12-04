@@ -97,6 +97,18 @@ def explain_model(
 
     explanation = explainer(samples.copy(), **dict(call_parameters or {}))
     values = np.asarray(explanation.values, dtype=float)
+    raw_base = np.asarray(explanation.base_values, dtype=float)
+
+    raw_model_output = getattr(explainer, "model_output", None)
+    if raw_model_output is None:
+        raw_model_output = options.get("model_output")
+    mo_norm = str(raw_model_output).strip().lower() if raw_model_output is not None else ""
+    if mo_norm == "probability":
+        inferred_scale = "probability"
+    elif mo_norm in ("log_loss", "logloss"):
+        inferred_scale = "log_loss"
+    else:
+        inferred_scale = "log_odds_or_margin"
 
     if values.ndim == 3:
         n_outputs = int(values.shape[2])
@@ -105,10 +117,20 @@ def explain_model(
                 f"output_index={req_idx} is out of bounds for 3D SHAP output with {n_outputs} outputs"
             )
         values = values[:, :, req_idx]
+        if raw_base.ndim == 2 and raw_base.shape[1] == n_outputs:
+            base_values = raw_base[:, req_idx]
+        elif raw_base.ndim == 1 and raw_base.shape[0] == n_outputs:
+            base_values = np.full(len(samples), float(raw_base[req_idx]), dtype=float)
+        else:
+            base_values = np.broadcast_to(raw_base, (len(samples),)).astype(float, copy=True)
         effective_output_index = req_idx
         shap_output_mode = "multi_output_indexed"
-        output_scale = str(options.get("model_output", "raw_or_probability_per_explainer"))
+        output_scale = inferred_scale if raw_model_output is not None else "raw_or_probability_per_explainer"
     elif values.ndim == 2:
+        if raw_base.ndim == 0:
+            base_values = np.full(len(samples), float(raw_base), dtype=float)
+        else:
+            base_values = np.broadcast_to(raw_base, (len(samples),)).astype(float, copy=True)
         if task == "classification":
             if explainer_kind == "model_agnostic":
                 effective_output_index = req_idx
@@ -116,7 +138,7 @@ def explain_model(
                 output_scale = "probability"
             else:
                 # Single-output 2D binary classification SHAP (e.g. LogisticRegression LinearExplainer
-                # or binary margin TreeExplainer) explains positive class (class 1) on log-odds/margin scale.
+                # or binary TreeExplainer in raw/probability mode) explains positive class (class 1).
                 if n_classes is not None and n_classes != 2:
                     raise ValueError(
                         f"Expected 3D SHAP output for {n_classes}-class classifier, got 2D array {values.shape}"
@@ -125,13 +147,17 @@ def explain_model(
                     raise ValueError(
                         f"output_index={req_idx} is out of bounds for binary single-output classifier (valid: 0 or 1)"
                     )
-                output_scale = "log_odds_or_margin"
+                output_scale = inferred_scale
                 if req_idx == 1:
                     effective_output_index = 1
                     shap_output_mode = "binary_single_output_positive_class"
                 else:
-                    # Antisymmetry of binary log-odds: logit(P(y=0)) = -logit(P(y=1))
+                    # Antisymmetry for binary margin (logit(P0)=-logit(P1)) and probability (P0=1-P1)
                     values = -values
+                    if output_scale == "probability":
+                        base_values = 1.0 - base_values
+                    else:
+                        base_values = -base_values
                     effective_output_index = 0
                     shap_output_mode = "binary_single_output_negated_for_class_0"
         else:
@@ -197,4 +223,11 @@ def explain_model(
         pandas_version=pd.__version__,
         estimator=f"shap_{explainer_kind}_explainer ({task})",
     )
-    return dict(values=values, summary=summary, samples=long_df, diagnostics=diagnostics, params_used=params_used)
+    return dict(
+        values=values,
+        base_values=base_values,
+        summary=summary,
+        samples=long_df,
+        diagnostics=diagnostics,
+        params_used=params_used,
+    )

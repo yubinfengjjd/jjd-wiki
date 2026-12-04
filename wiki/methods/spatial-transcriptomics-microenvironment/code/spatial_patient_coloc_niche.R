@@ -31,6 +31,11 @@ run_spatial_patient_coloc_niche <- function(weights_df, anchor_col, partner_col,
   min_pts_int <- as.integer(round(min_confirmed_patients))
 
   dt <- data.table::copy(data.table::as.data.table(weights_df))
+  # Normalize patient_id up front (trim whitespace while preserving NA) so counting,
+  # aggregation, and per-channel pairing 100% share the exact same canonical patient key!
+  raw_pat <- dt[[patient_col]]
+  dt[, (patient_col) := ifelse(is.na(raw_pat), NA_character_, trimws(as.character(raw_pat)))]
+
   conf_vec <- dt[[confirmed_col]]
   if (!is.logical(conf_vec) || any(is.na(conf_vec))) {
     stop(sprintf("confirmed_col '%s' must be a non-NA logical vector", confirmed_col))

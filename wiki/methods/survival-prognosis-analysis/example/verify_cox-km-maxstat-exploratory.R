@@ -59,8 +59,8 @@ stopifnot(
   abs(res_tie$stats$maxstat_lau92_p[1] - signif(as.numeric(mt_ref$p.value), 6)) < 1e-12
 )
 
-# 3) Full double-precision frozen_cutpoint CSV & JSON round-trip into cox-km-fixed-cutpoint (external_fixed)
-# Tiny-scale marker 4e-7 + (1:12)*1e-8 MUST NOT truncate to 0!
+# 3) Full lossless 17-digit IEEE-754 frozen_cutpoint CSV & JSON round-trip into cox-km-fixed-cutpoint (external_fixed)
+# 3a) Tiny-scale marker 4e-7 + (1:12)*1e-8 MUST NOT truncate to 0!
 tiny_df <- data.frame(
   OS.time = c(50, 48, 45, 10, 12, 8, 9, 7, 6, 5, 4, 3) * 365.25,
   OS = rep(1L, 12L),
@@ -72,25 +72,52 @@ stopifnot(
   identical(res_tiny$stats$n_low[1], 3L),
   identical(res_tiny$stats$n_high[1], 9L)
 )
-tmp_csv <- tempfile(fileext = ".csv")
-tmp_json <- tempfile(fileext = ".json")
-on.exit(unlink(c(tmp_csv, tmp_json)), add = TRUE)
-utils::write.csv(res_tiny$stats, tmp_csv, row.names = FALSE)
-jsonlite::write_json(res_tiny$params_used, tmp_json, auto_unbox = TRUE, digits = NA, pretty = TRUE)
-cut_from_csv <- utils::read.csv(tmp_csv, stringsAsFactors = FALSE)$frozen_cutpoint[1]
-cut_from_json <- as.numeric(jsonlite::fromJSON(tmp_json)$frozen_cutpoints$TINY)
+tmp_tiny_dir <- file.path(args$out, "_tmp_tiny_rt")
+on.exit(unlink(tmp_tiny_dir, recursive = TRUE, force = TRUE), add = TRUE)
+tiny_paths <- write_maxstat_exploratory_outputs(res_tiny, tmp_tiny_dir)
+cut_from_csv <- utils::read.csv(tiny_paths$stats_path, stringsAsFactors = FALSE)$frozen_cutpoint[1]
+cut_from_json <- as.numeric(jsonlite::fromJSON(tiny_paths$params_path)$frozen_cutpoints$TINY)
+unlink(tmp_tiny_dir, recursive = TRUE, force = TRUE)
 stopifnot(
-  abs(cut_from_csv - res_tiny$frozen_cutpoints[["TINY"]]) <= 1e-20,
-  abs(cut_from_json - res_tiny$frozen_cutpoints[["TINY"]]) <= 1e-20
+  identical(cut_from_csv, res_tiny$frozen_cutpoints[["TINY"]]),
+  identical(cut_from_json, res_tiny$frozen_cutpoints[["TINY"]])
 )
-ext_csv_res <- run_cox_km_fixed_cutpoint(tiny_df, marker_cols = "TINY", cutpoint_mode = "external_fixed", fixed_cutpoint = cut_from_csv)
-ext_json_res <- run_cox_km_fixed_cutpoint(tiny_df, marker_cols = "TINY", cutpoint_mode = "external_fixed", fixed_cutpoint = cut_from_json)
+ext_csv_res <- run_cox_km_fixed_cutpoint(tiny_df, marker_cols = "TINY", cutpoint_mode = "external_fixed", fixed_cutpoint = cut_from_csv, high_rule = ">")
+ext_json_res <- run_cox_km_fixed_cutpoint(tiny_df, marker_cols = "TINY", cutpoint_mode = "external_fixed", fixed_cutpoint = cut_from_json, high_rule = ">")
 stopifnot(
   identical(ext_csv_res$stats$n_low[1], 3L),
   identical(ext_csv_res$stats$n_high[1], 9L),
   identical(ext_json_res$stats$n_low[1], 3L),
   identical(ext_json_res$stats$n_high[1], 9L),
   abs(ext_csv_res$stats$logrank_p[1] - res_tiny$stats$nominal_logrank_p[1]) < 1e-12
+)
+
+# 3b) 17-digit tied-boundary regression: 0.5234567891234563 + (M - 6)*0.001
+# Default 15-digit write.csv/write_json drops the last 2 digits causing 3 tied samples to cross High/Low (14/7 -> 11/10);
+# lossless 17-digit serialization MUST recover bit-identical cutpoint and preserve exact Low=14, High=7!
+tie17_df <- tie_df
+tie17_df$M17 <- 0.5234567891234563 + (tie_df$M - 6) * 0.001
+res_tie17 <- run_cox_km_maxstat_exploratory(tie17_df, marker_cols = "M17", minprop = 0.25)
+cut17_mem <- res_tie17$frozen_cutpoints[["M17"]]
+stopifnot(identical(res_tie17$stats$n_low[1], 14L), identical(res_tie17$stats$n_high[1], 7L))
+tmp_17_dir <- file.path(args$out, "_tmp_17digit_rt")
+on.exit(unlink(tmp_17_dir, recursive = TRUE, force = TRUE), add = TRUE)
+p17 <- write_maxstat_exploratory_outputs(res_tie17, tmp_17_dir)
+cut17_csv <- utils::read.csv(p17$stats_path, stringsAsFactors = FALSE)$frozen_cutpoint[1]
+cut17_json <- as.numeric(jsonlite::fromJSON(p17$params_path)$frozen_cutpoints$M17)
+unlink(tmp_17_dir, recursive = TRUE, force = TRUE)
+stopifnot(
+  identical(cut17_csv, cut17_mem),
+  identical(cut17_json, cut17_mem)
+)
+ext17_csv <- run_cox_km_fixed_cutpoint(tie17_df, marker_cols = "M17", cutpoint_mode = "external_fixed", fixed_cutpoint = cut17_csv, high_rule = ">")
+ext17_json <- run_cox_km_fixed_cutpoint(tie17_df, marker_cols = "M17", cutpoint_mode = "external_fixed", fixed_cutpoint = cut17_json, high_rule = ">")
+stopifnot(
+  identical(ext17_csv$stats$n_low[1], 14L),
+  identical(ext17_csv$stats$n_high[1], 7L),
+  identical(ext17_json$stats$n_low[1], 14L),
+  identical(ext17_json$stats$n_high[1], 7L),
+  abs(ext17_csv$stats$logrank_p[1] - res_tie17$stats$nominal_logrank_p[1]) < 1e-12
 )
 
 # 4) Negative guards:
@@ -103,12 +130,8 @@ expect_error(run_cox_km_maxstat_exploratory(tcga_bad_ev, marker_cols = markers[1
 # Invalid minprop >= 0.5 rejected
 expect_error(run_cox_km_maxstat_exploratory(tcga, marker_cols = markers[1], minprop = 0.6))
 
-utils::write.csv(st, file.path(args$out, "maxstat_exploratory_stats.csv"), row.names = FALSE)
-utils::write.csv(res$km_curves, file.path(args$out, "km_curves_maxstat.csv"), row.names = FALSE)
-if (requireNamespace("jsonlite", quietly = TRUE)) {
-  jsonlite::write_json(pu, file.path(args$out, "params_used.json"), auto_unbox = TRUE, digits = NA, pretty = TRUE)
-}
+write_maxstat_exploratory_outputs(res, args$out)
 writeLines(sprintf(
-  '{"scope":"Real TCGA-SKCM 120-patient cohort (%d markers) + 21-row tied-marker native maxstat parity + 12-row 4e-7 full-precision CSV/JSON round-trip into external_fixed; verified strict x > cut consistency, Lau92/Bonferroni parity, zero-valid-cutpoint refusal, and complete params_used.","checks":["cohort_n=%d, markers=%d","tied_21row_native_maxstat_exact_parity=true (cut=6, High=7, Low=14)","tiny_4e-7_csv_json_roundtrip_external_fixed_exact=true (Low=3, High=9)","zero_valid_cutpoint_and_nonbinary_event_rejected=true","params_used_with_versions_complete=true"]}',
+  '{"scope":"Real TCGA-SKCM 120-patient cohort (%d markers) + 21-row tied-marker native maxstat parity + 12-row 4e-7 & 21-row 17-digit lossless IEEE-754 CSV/JSON round-trip into external_fixed; verified strict x > cut consistency, Lau92/Bonferroni parity, zero-valid-cutpoint refusal, and complete params_used.","checks":["cohort_n=%d, markers=%d","tied_21row_native_maxstat_exact_parity=true (cut=6, High=7, Low=14)","tiny_4e-7_and_17digit_csv_json_roundtrip_bit_identical=true (Low=14, High=7)","zero_valid_cutpoint_and_nonbinary_event_rejected=true","params_used_with_versions_complete=true"]}',
   length(markers), nrow(tcga), length(markers)
 ), file.path(args$out, "checks.json"), useBytes = TRUE)

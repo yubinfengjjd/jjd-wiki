@@ -65,6 +65,34 @@ stopifnot(
   identical(l_part$params_used$n_channels_insufficient_valid, 1L)
 )
 
+# 2b) Whitespace-padded duplicate patient_id regression (QA 4-group x 3-spot all-confirmed fixture):
+# P1 / P2 / " P1 " / P3 where P3 has all-NA in CT_C -> canonical patients = {P1, P2, P3} (3 confirmed),
+# so CT_C has ONLY 2 valid paired patients (P1, P2) and MUST report insufficient_valid_patients & p=NA!
+w_ws <- data.frame(
+  slice_id = rep(c("SL_A", "SL_B", "SL_C", "SL_D"), each = 3L),
+  patient_id = rep(c("P1", "P2", " P1 ", "P3"), each = 3L),
+  patient_confirmed = rep(TRUE, 12L),
+  barcode = paste0("B", seq_len(12L)),
+  CT_A = c(0.1, 0.2, 0.3,  0.4, 0.5, 0.6,  0.15, 0.25, 0.35,  0.7, 0.8, 0.9),
+  CT_B = c(0.2, 0.3, 0.4,  0.5, 0.6, 0.7,  0.22, 0.32, 0.42,  0.8, 0.85, 0.95),
+  CT_C = c(0.9, 0.8, 0.7,  0.6, 0.5, 0.4,  0.85, 0.75, 0.65,  NA_real_, NA_real_, NA_real_),
+  stringsAsFactors = FALSE
+)
+l_ws <- run_spatial_patient_coloc_niche(w_ws, anchor_col = "CT_A", partner_col = "CT_B", min_confirmed_patients = 3L)
+ws_b <- l_ws$patient_clustered_stats[l_ws$patient_clustered_stats$celltype == "CT_B", ]
+ws_c <- l_ws$patient_clustered_stats[l_ws$patient_clustered_stats$celltype == "CT_C", ]
+stopifnot(
+  identical(l_ws$params_used$n_confirmed_patients, 3L),
+  identical(ws_b$n_confirmed_patients, 3L),
+  identical(ws_b$n_valid_patients, 3L),
+  identical(ws_b$inference_role, "formal_confirmed_patient_clustered"),
+  identical(ws_c$n_confirmed_patients, 3L),
+  identical(ws_c$n_valid_patients, 2L),
+  identical(ws_c$inference_role, "insufficient_valid_patients"),
+  is.na(ws_c$patient_median_spearman_rho),
+  is.na(ws_c$p_value)
+)
+
 # 3) Negative guards:
 expect_err <- function(expr, label) {
   ok <- tryCatch({ force(expr); FALSE }, error = function(e) TRUE)

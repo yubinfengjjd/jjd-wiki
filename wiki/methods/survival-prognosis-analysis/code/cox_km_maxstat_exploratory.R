@@ -179,13 +179,14 @@ run_cox_km_maxstat_exploratory <- function(
     cox_p <- cx_sum$coefficients[1, "Pr(>|z|)"]
     bonf_p <- min(1.0, lr_p * as.numeric(n_eval))
 
-    # Preserve full IEEE-754 double precision for frozen_cutpoint (NO round(..., 6) truncation!)
+    # Preserve full IEEE-754 double precision for frozen_cutpoint (plus lossless 17-digit string)
     frozen_cuts[[mk]] <- best_cut
     stat_rows[[mk]] <- data.frame(
       marker = mk,
       cutpoint_mode = "exploratory_maxstat",
       high_rule = ">",
       frozen_cutpoint = best_cut,
+      frozen_cutpoint_exact = sprintf("%.17g", best_cut),
       n_candidate_cutpoints = n_eval,
       n_rows_input = as.integer(n_rows_input),
       n_rows_dropped = n_dropped,
@@ -245,6 +246,7 @@ run_cox_km_maxstat_exploratory <- function(
     n_rows_input = as.integer(n_rows_input),
     n_rows_dropped_by_marker = drop_counts,
     frozen_cutpoints = as.list(frozen_cuts),
+    frozen_cutpoints_exact = as.list(stats::setNames(sprintf("%.17g", frozen_cuts), names(frozen_cuts))),
     lau92_status_by_marker = lau92_status_by_marker,
     inference_scope = "exploratory_post_selection_requires_external_validation",
     survival_version = as.character(utils::packageVersion("survival")),
@@ -254,4 +256,28 @@ run_cox_km_maxstat_exploratory <- function(
   )
 
   list(stats = stats_df, km_curves = km_df, frozen_cutpoints = frozen_cuts, params_used = params_used)
+}
+
+# Lossless IEEE-754 17-significant-digit writer for CSV & JSON deliverables so round-trip
+# read.csv() / jsonlite::fromJSON() recovers bit-identical cutpoints even on tied boundaries.
+write_maxstat_exploratory_outputs <- function(res, out_dir,
+                                              stats_file = "maxstat_exploratory_stats.csv",
+                                              km_file = "km_curves_maxstat.csv",
+                                              params_file = "params_used.json") {
+  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+  st_out <- res$stats
+  if ("frozen_cutpoint" %in% colnames(st_out)) {
+    st_out$frozen_cutpoint <- sprintf("%.17g", as.numeric(st_out$frozen_cutpoint))
+  }
+  utils::write.csv(st_out, file.path(out_dir, stats_file), row.names = FALSE)
+  utils::write.csv(res$km_curves, file.path(out_dir, km_file), row.names = FALSE)
+  if (requireNamespace("jsonlite", quietly = TRUE)) {
+    jsonlite::write_json(res$params_used, file.path(out_dir, params_file),
+                         auto_unbox = TRUE, digits = I(17), pretty = TRUE)
+  }
+  invisible(list(
+    stats_path = file.path(out_dir, stats_file),
+    km_path = file.path(out_dir, km_file),
+    params_path = file.path(out_dir, params_file)
+  ))
 }

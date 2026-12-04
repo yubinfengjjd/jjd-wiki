@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.tree import DecisionTreeRegressor
+from xgboost import XGBClassifier
 
 
 def main() -> None:
@@ -81,12 +82,32 @@ def main() -> None:
         oob_raised = True
     assert oob_raised, "output_index=99 on binary classifier MUST raise ValueError"
 
-    # 3) Deterministic TreeExplainer smoke check
+    # 3) Deterministic TreeExplainer smoke check + XGBClassifier probability output_scale regression
     tree_model = DecisionTreeRegressor(max_depth=3, random_state=42).fit(X_bg, y_bg)
     res_tree = explain_model(tree_model, X_bg, X_exp, explainer_kind="tree", task="regression", top_n=3)
     assert res_tree["values"].shape == X_exp.shape
     assert len(res_tree["summary"]) == 3
     assert res_tree["params_used"]["estimator"] == "shap_tree_explainer (regression)"
+
+    xgb_clf = XGBClassifier(
+        n_estimators=12, max_depth=2, learning_rate=0.2,
+        random_state=42, n_jobs=1, eval_metric="logloss",
+    ).fit(X_bg, y_bin)
+    res_xgb_prob = explain_model(
+        xgb_clf, X_bg, X_exp,
+        explainer_kind="tree",
+        task="classification",
+        output_index=1,
+        explainer_parameters={"data": X_bg.copy(), "model_output": "probability"},
+    )
+    assert res_xgb_prob["diagnostics"]["output_scale"] == "probability"
+    assert res_xgb_prob["params_used"]["output_scale"] == "probability"
+    assert res_xgb_prob["params_used"]["effective_output_index"] == 1
+    prob_reconstructed = res_xgb_prob["base_values"] + res_xgb_prob["values"].sum(axis=1)
+    prob_true = xgb_clf.predict_proba(X_exp)[:, 1]
+    assert np.max(np.abs(prob_reconstructed - prob_true)) < 1e-6, (
+        f"XGB probability SHAP additivity error: {np.max(np.abs(prob_reconstructed - prob_true))}"
+    )
 
     # 4) Negative guards: mismatched feature order, NaN feature, unknown explainer_kind, top_n < 1
     X_bad_order = X_exp[list(reversed(cols))]

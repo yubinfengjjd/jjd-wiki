@@ -3,10 +3,10 @@
   "implementation": "spatial-patient-coloc-niche",
   "method_id": "spatial-transcriptomics-microenvironment",
   "state": "passed",
-  "verified_at": "2026-12-04T18:33:40+00:00",
+  "verified_at": "2026-12-04T18:59:14+00:00",
   "scope": "Synthetic 8-slice (6 confirmed patients + 2 unmapped) spatial colocalization fixture + NA/blank patient_id & partial-NA channel valid-patient regression; verified confirmed-patient clustered Spearman inference, Top-25% tie-rule niche summary, 4-gene z-score ranking, negative guards, and params_used.",
   "command": "<RSCRIPT> --vanilla example/verify_spatial-patient-coloc-niche.R --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "bdbc32c1a4f50556f1fe59d88a70cb1e87dd5e488822e3a557a009274140fef3",
+  "driver_sha256": "503aab4b3670094782e2e8116bf5d3d370312e3c5c99471d8254ff811ac4e043",
   "checks": [
     "confirmed_patients=6, unconfirmed_slices=2",
     "na_and_blank_confirmed_patient_id_rejected=true",
@@ -21,7 +21,7 @@
     "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
   },
   "files": {
-    "code/spatial_patient_coloc_niche.R": "bfb2a5c6972e84d802fb3e3469a88506b9d2659d477d9bd2f0ca3328d701a1e1"
+    "code/spatial_patient_coloc_niche.R": "2836dd7af25105230979740359b06b1d80fbc9c76ecbf23e479f410b2abad9a9"
   },
   "output_sha256": {
     "checks.json": "64723378e42667a3915319e9dae0b11cdc3ce16c8b3e4d8998f6b36ea5808e20",
