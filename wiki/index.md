@@ -29,6 +29,7 @@
 
 ### draft
 
+- [[templates/visium-compact-card-paired-box|Visium空间卡片配对窄竖箱线图]]
 - [[templates/ggtern-gradient-spatial-ternary|三色渐变背景空间比例三元图]]
 - [[templates/circlize-quarterarc-multitrack-roe|共尺多轨90度circlize富集环图]]
 
