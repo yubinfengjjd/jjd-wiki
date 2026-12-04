@@ -1620,3 +1620,5 @@
 ## [2026-12-04 09:01 UTC] acceptance check functional-grouped-physical-cell-heatmap
 
 ## [2026-12-04 09:01 UTC] acceptance check split-half-violin-raincloud-box
+
+## [2026-12-04 09:01 UTC] acceptance check multivar-lm-adjusted-forest
