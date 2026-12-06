@@ -56,7 +56,8 @@ steps:
   step: 2
   title: 临床表达与 DepMap CERES 联合靶点筛选
   method_id: depmap-ceres-target-screen
-  when: 需联合临床队列基因表达与表型/风险评分的正 Pearson 相关、DepMap CRISPR 基因效应 CERES 与表型/风险评分的负 Pearson 相关（同时 CERES 基因效应值 < 0 提示体外细胞系增殖依赖性线索，候选是否过筛遵循方法阈值口径）并交叉可成药基因库（如 DGIdb）锁定候选靶蛋白时
+  when: 需联合临床队列基因表达与表型/风险评分的正 Pearson 相关、DepMap CRISPR 基因效应 CERES 与表型/风险评分的负 Pearson
+    相关（同时 CERES 基因效应值 < 0 提示体外细胞系增殖依赖性线索，候选是否过筛遵循方法阈值口径）并交叉可成药基因库（如 DGIdb）锁定候选靶蛋白时
   inputs:
   - candidate-biomarker-list
   outputs:
@@ -122,9 +123,9 @@ steps:
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
 | [[methods/drug-sensitivity-repositioning|药物敏感性预测、CMap 重定位与靶点关联分析]] | L2 | ready · 可用 | Step 1：体外药敏重定位与单细胞/Bulk 药物反应趋势筛查 |
-| [[methods/depmap-ceres-target-screen|DepMap CERES 依赖性与临床表达联合靶点筛选]] | note | draft | Step 2：临床表达相关性与 DepMap CERES 依赖性联合可成药靶点筛选 |
-| [[methods/admet-druglikeness-filter|小分子 ADMET 药物相似性与结构警示过滤]] | note | draft | Step 3：RDKit 理化 ADMET、Lipinski Ro5/QED 与 PAINS/Brenk 假阳性卫生筛查 |
-| [[methods/protein-ligand-docking|RDKit/Meeko 三维配体准备与确定性 Vina 分子对接]] | note | draft | Step 4：RDKit/Meeko 三维配体准备、确定性 AutoDock Vina 对接、原地 RMSD 红对接与 ProLIF 2.2.3 真氢键解析 |
+| [[methods/depmap-ceres-target-screen|DepMap CERES 依赖性与临床表达联合靶点筛选]] | L2 | ready · 可用 | Step 2：临床表达相关性与 DepMap CERES 依赖性联合可成药靶点筛选 |
+| [[methods/admet-druglikeness-filter|小分子 ADMET 药物相似性与结构警示过滤]] | L2 | ready · 可用 | Step 3：RDKit 理化 ADMET、Lipinski Ro5/QED 与 PAINS/Brenk 假阳性卫生筛查 |
+| [[methods/protein-ligand-docking|RDKit/Meeko 三维配体准备与确定性 Vina 分子对接]] | L2 | ready · 可用 | Step 4：RDKit/Meeko 三维配体准备、确定性 AutoDock Vina 对接、原地 RMSD 红对接与 ProLIF 2.2.3 真氢键解析 |
 <!-- facts:end -->
 
 ## 算力路由与 Phase 2 扩展边界

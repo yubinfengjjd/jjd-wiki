@@ -119,15 +119,11 @@
 
 ## 分析家族
 
-### draft
-
-- [[methods/depmap-ceres-target-screen|DepMap CERES 依赖性与临床表达联合靶点筛选]] — 联合临床肿瘤表达-表型相关性与 DepMap 细胞系 CERES 基因依赖-表型相关性，交叉可成药基因清单筛选候选治疗靶点；输出双侧 Pearson p 值、BH FDR、有效样本/基因计数与体外依赖性边界说明。
-- [[methods/protein-ligand-docking|RDKit/Meeko 三维配体准备与确定性 Vina 分子对接]] — 对接前严格校验受体、非空配体表、合法 SMILES、三维非平面构象、正尺寸对接盒与显式随机种子；用 RDKit ETKDGv3 加 MMFF/UFF 生成三维构象、Meeko 写 PDBQT，并以固定 seed、CPU=1 的 AutoDock Vina 输出构象、打分、几何互作摘要和参数收据。
-- [[methods/admet-druglikeness-filter|小分子 ADMET 药物相似性与结构警示过滤]] — 用 RDKit 计算小分子 MW、cLogP、HBD、HBA、TPSA、可旋转键、Lipinski 违例数与 QED，并用 FilterCatalog 标注 PAINS/Brenk 结构警示；文献复刻模式保留全部药物透明披露，原创虚拟筛选模式可按预设阈值过滤并输出漏斗计数。
-
 ### ready
 
 - [[methods/bulk-expression-preprocessing|Bulk 转录组表达定量、探针重注释与批次校正]] — 完成 Bulk RNA-seq 原始 Counts 向 TPM/FPKM 的标化换算、芯片探针向 Gene Symbol/lncRNA 的重注释、子集表达矩阵提取与多队列 limma/ComBat 批次效应校正；已内置原生 R `limma::removeBatchEffect` 可执行实现并在真实 TCGA-PAAD 队列验证。
+- [[methods/depmap-ceres-target-screen|DepMap CERES 依赖性与临床表达联合靶点筛选]] — 联合临床肿瘤表达-表型相关性与 DepMap 细胞系 CERES 基因依赖-表型相关性，交叉可成药基因清单筛选候选治疗靶点；输出双侧 Pearson p 值、BH FDR、有效样本/基因计数与体外依赖性边界说明。
+- [[methods/protein-ligand-docking|RDKit/Meeko 三维配体准备与确定性 Vina 分子对接]] — 对接前严格校验受体、非空配体表、合法 SMILES、三维非平面构象、正尺寸对接盒与显式随机种子；用 RDKit ETKDGv3 加 MMFF/UFF 生成三维构象、Meeko 写 PDBQT，并以固定 seed、CPU=1 的 AutoDock Vina 输出构象、打分、几何互作摘要和参数收据。
 - [[methods/rna-velocity|RNA 速度与细胞速率向量场分析]] — 推断单细胞转录动态方向与细胞速率向量场：支持基于 spliced/unspliced 剪接动力学的 scVelo，以及无需内含子计数的 VECTOR（PCA 分位数极化 + UMAP 网格方向流场）和 scTour（PyTorch VAE + Neural ODE 潜空间细胞速率向量场），后者两套原生实现已在真实 PDAC 切片实跑验证。
 - [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] — 面向临床二分类结局（如淋巴结转移 pN1 vs pN0）执行患者级零交集分层划分、折内独立标准化与向量化 Rao 稳定性特征筛选、多算法组合嵌套交叉验证选型、固定方向 pROC 评估（levels=c(0,1), direction="<" 杜绝 AUC 翻转）及折外冻结 Youden 阈值泛化验证（含患者级 Bootstrap 95% CI）。
 - [[methods/coexpression-ppi-network|共表达网络（WGCNA）与分子互作网络分析]] — 基于标准化表达谱构建基因共表达网络（Spearman/WGCNA）识别核心枢纽基因 1-hop 邻域与性状关联模块，并结合 STRING/PPI 证据挖掘候选生物标志物集合；已封装 Spearman 共表达网络与 Hub 模块打分 Python 实现。
@@ -142,6 +138,7 @@
 - [[methods/genomic-epigenomic-landscape|基因组突变、CNV 与表观遗传图谱]] — 涵盖体细胞突变景观（oncoplot / TMB / TiTv / 共现互斥 / COSMIC 突变签名）、拷贝数变异（GISTIC CNV / 单细胞 infercnvpy TotalCNV）、DNA 甲基化年龄/差异及 ChIP-seq/bigWig 信号轨迹分析；已内置原生 Python `infercnvpy` 单细胞拷贝数负荷可执行实现。
 - [[methods/gene-set-scoring|基因集与通路签名打分]] — 覆盖单细胞与 Bulk 通路签名打分（AddModuleScore / AUCell / GSVA）、14 通路活性推断（PROGENy）、DoRothEA + VIPER 转录因子调控子与虚拟蛋白活性推断（Virtual Inference of Protein-activity）、scMetabolism + VISION 代谢通路打分，以及 scFEA PyTorch 图神经网络单细胞代谢通量与化学计量平衡动力学模拟（8 套已验证原生 R/Python 实现）。
 - [[methods/gene-set-enrichment|基因集富集分析]] — 同时支持过代表检验（clusterProfiler ORA）与排序基因集富集分析（原生 R fgseaMultilevel + msigdbr 及 Python 预排序 GSEA），覆盖 GO、KEGG 与 Hallmark 基因集（3 套已验证 R/Python 实现）。
+- [[methods/admet-druglikeness-filter|小分子 ADMET 药物相似性与结构警示过滤]] — 用 RDKit 计算小分子 MW、cLogP、HBD、HBA、TPSA、可旋转键、Lipinski 违例数与 QED，并用 FilterCatalog 标注 PAINS/Brenk 结构警示；文献复刻模式保留全部药物透明披露，原创虚拟筛选模式可按预设阈值过滤并输出漏斗计数。
 - [[methods/differential-expression|差异表达分析]] — 在明确对比组之间检验单细胞与 Bulk 表达差异：覆盖单细胞 Wilcoxon 秩和检验（Seurat/SCP）、Bulk 原始计数负二项模型（DESeq2）与经验贝叶斯线性模型（原生 R limma::eBayes）（3 套已验证 R 实现）。
 - [[methods/trajectory-inference|拟时序与轨迹推断]] — 在低维嵌入或潜空间推断单细胞分化轨迹、分支拟时序与发育潜能：涵盖 Slingshot、Monocle2/3、destiny DiffusionMap 扩散拟时序（DPT）、CytoTRACE2 干性/发育潜能评分，以及 scTour PyTorch VAE + Neural ODE 无根拟时序与细胞速率向量场（8 套已验证 R/Python 实现）。
 - [[methods/dynamic-feature-analysis|拟时序动态特征分析]] — 沿 pseudotime 拟合每个特征的平滑趋势，输出变化显著性、解释度和峰/谷时间。

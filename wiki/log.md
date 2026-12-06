@@ -1752,3 +1752,5 @@
 ## [2026-12-06 10:03 UTC] feat(wiki): add user block to playbook and refresh facts/index
 
 ## [2026-12-06 10:03 UTC] acceptance check methods/drug-sensitivity-repositioning.md
+
+## [2026-12-06 10:53 UTC] ready 3: protein-ligand-docking, admet-druglikeness-filter, depmap-ceres-target-screen

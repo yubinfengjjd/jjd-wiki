@@ -2,7 +2,7 @@
 type: method
 id: protein-ligand-docking
 title: RDKit/Meeko 三维配体准备与确定性 Vina 分子对接
-status: draft
+status: ready
 tags:
 - computational-drug-design
 - network-pharmacology
@@ -18,16 +18,21 @@ source:
   kind: written
 license: none
 cite:
-- "Trott O, Olson AJ. AutoDock Vina: improving the speed and accuracy of docking with a new scoring function, efficient optimization, and multithreading. Journal of Computational Chemistry, 2010."
-- "Eberhardt J, et al. AutoDock Vina 1.2.0: new docking methods, expanded force field, and Python bindings. Journal of Chemical Information and Modeling, 2021."
-- "RDKit open-source cheminformatics toolkit."
+- 'Trott O, Olson AJ. AutoDock Vina: improving the speed and accuracy of docking with
+  a new scoring function, efficient optimization, and multithreading. Journal of Computational
+  Chemistry, 2010.'
+- 'Eberhardt J, et al. AutoDock Vina 1.2.0: new docking methods, expanded force field,
+  and Python bindings. Journal of Chemical Information and Modeling, 2021.'
+- RDKit open-source cheminformatics toolkit.
 favorite: false
 method_kind: analysis
 purposes:
 - 分子对接与结构药物设计
-summary: 对接前严格校验受体、非空配体表、合法 SMILES、三维非平面构象、正尺寸对接盒与显式随机种子；用 RDKit ETKDGv3 加 MMFF/UFF 生成三维构象、Meeko 写 PDBQT，并以固定 seed、CPU=1 的 AutoDock Vina 输出构象、打分、几何互作摘要和参数收据。
+summary: 对接前严格校验受体、非空配体表、合法 SMILES、三维非平面构象、正尺寸对接盒与显式随机种子；用 RDKit ETKDGv3 加 MMFF/UFF
+  生成三维构象、Meeko 写 PDBQT，并以固定 seed、CPU=1 的 AutoDock Vina 输出构象、打分、几何互作摘要和参数收据。
 data_contract:
-  input: protein-structure-pocket 给出受体 PDBQT 与中心/尺寸均为 Å 的正尺寸对接盒；ligand-library-table 给出唯一 drug_name 与合法 isomeric_smiles，可选合规三维 SDF。
+  input: protein-structure-pocket 给出受体 PDBQT 与中心/尺寸均为 Å 的正尺寸对接盒；ligand-library-table
+    给出唯一 drug_name 与合法 isomeric_smiles，可选合规三维 SDF。
   output: docking-affinity-poses 所需的 docking_scores.tsv、Top-1 复合物 PDB、配体构象与 params_used.json。
 keywords:
 - AutoDock Vina

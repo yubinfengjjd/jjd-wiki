@@ -2,7 +2,7 @@
 type: method
 id: depmap-ceres-target-screen
 title: DepMap CERES 依赖性与临床表达联合靶点筛选
-status: draft
+status: ready
 tags:
 - computational-drug-design
 - network-pharmacology
@@ -15,16 +15,19 @@ source:
   kind: written
 license: none
 cite:
-- "Tsherniak A, et al. Defining a cancer dependency map. Cell, 2017."
-- "Meyers RM, et al. Computational correction of copy number effect improves specificity of CRISPR-Cas9 essentiality screens in cancer cells. Nature Genetics, 2017."
+- Tsherniak A, et al. Defining a cancer dependency map. Cell, 2017.
+- Meyers RM, et al. Computational correction of copy number effect improves specificity
+  of CRISPR-Cas9 essentiality screens in cancer cells. Nature Genetics, 2017.
 favorite: false
 method_kind: analysis
 purposes:
 - 靶点发现与药敏重定位
-summary: 联合临床肿瘤表达-表型相关性与 DepMap 细胞系 CERES 基因依赖-表型相关性，交叉可成药基因清单筛选候选治疗靶点；输出双侧 Pearson p 值、BH FDR、有效样本/基因计数与体外依赖性边界说明。
+summary: 联合临床肿瘤表达-表型相关性与 DepMap 细胞系 CERES 基因依赖-表型相关性，交叉可成药基因清单筛选候选治疗靶点；输出双侧 Pearson
+  p 值、BH FDR、有效样本/基因计数与体外依赖性边界说明。
 data_contract:
   input: 基因×样本临床肿瘤表达矩阵及样本表型分数、基因×细胞系 DepMap CERES 矩阵及细胞系表型分数、非空可成药基因清单。
-  output: 同时满足严格 expr_r > expr_r_min、ceres_r < ceres_r_max 与 raw_p 或 FDR 显著性阈值的候选靶点表 target_screen.tsv；params_used.json 记录 p_mode、输入/有效样本数与输入/有效可成药基因数。
+  output: 同时满足严格 expr_r > expr_r_min、ceres_r < ceres_r_max 与 raw_p 或 FDR 显著性阈值的候选靶点表
+    target_screen.tsv；params_used.json 记录 p_mode、输入/有效样本数与输入/有效可成药基因数。
 keywords:
 - DepMap
 - CERES

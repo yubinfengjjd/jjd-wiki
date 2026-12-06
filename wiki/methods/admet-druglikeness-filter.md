@@ -2,7 +2,7 @@
 type: method
 id: admet-druglikeness-filter
 title: 小分子 ADMET 药物相似性与结构警示过滤
-status: draft
+status: ready
 tags:
 - computational-drug-design
 data_domains:
@@ -16,14 +16,18 @@ source:
   kind: written
 license: none
 cite:
-- "RDKit open-source cheminformatics toolkit."
-- "Baell JB, Holloway GA. New substructure filters for removal of pan assay interference compounds (PAINS) from screening libraries and for their exclusion in bioassays. Journal of Medicinal Chemistry, 2010."
-- "Brenk R, et al. Lessons learnt from assembling screening libraries for drug discovery for neglected diseases. ChemMedChem, 2008."
+- RDKit open-source cheminformatics toolkit.
+- Baell JB, Holloway GA. New substructure filters for removal of pan assay interference
+  compounds (PAINS) from screening libraries and for their exclusion in bioassays.
+  Journal of Medicinal Chemistry, 2010.
+- Brenk R, et al. Lessons learnt from assembling screening libraries for drug discovery
+  for neglected diseases. ChemMedChem, 2008.
 favorite: false
 method_kind: analysis
 purposes:
 - 分子对接与结构药物设计
-summary: 用 RDKit 计算小分子 MW、cLogP、HBD、HBA、TPSA、可旋转键、Lipinski 违例数与 QED，并用 FilterCatalog 标注 PAINS/Brenk 结构警示；文献复刻模式保留全部药物透明披露，原创虚拟筛选模式可按预设阈值过滤并输出漏斗计数。
+summary: 用 RDKit 计算小分子 MW、cLogP、HBD、HBA、TPSA、可旋转键、Lipinski 违例数与 QED，并用 FilterCatalog
+  标注 PAINS/Brenk 结构警示；文献复刻模式保留全部药物透明披露，原创虚拟筛选模式可按预设阈值过滤并输出漏斗计数。
 data_contract:
   input: ligand-library-table 或至少含 drug_name、isomeric_smiles 两列的小分子表。
   output: 追加 ADMET/PAINS/Brenk 字段后的 ligand-library-table；params_used.json 记录输入数、有效数、结构警示计数与过滤漏斗。
@@ -68,7 +72,7 @@ next_steps:
 - 输入接口：[[interfaces/ligand-library-table|小分子配体库 ADMET 与三维构象表]]
 - 输出接口：[[interfaces/ligand-library-table|小分子配体库 ADMET 与三维构象表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
-- 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/admet-druglikeness-filter|小分子 ADMET 药物相似性与结构警示过滤]]（draft）
+- 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/admet-druglikeness-filter|小分子 ADMET 药物相似性与结构警示过滤]]（ready）
 - 代码模板：[methods/admet-druglikeness-filter/code/rdkit_admet_pains_screen.py](/files/wiki/methods/admet-druglikeness-filter/code/rdkit_admet_pains_screen.py)
 - 下一步分析导航（Step N → Step N+1）：
   - **三维构象准备与受体口袋分子对接**（触发条件：配体表完成 SMILES 校验和结构警示披露后进入结构药物设计对接；中间表：ligand-library-table；分析模版：methods/protein-ligand-docking；可视化模版：无）
