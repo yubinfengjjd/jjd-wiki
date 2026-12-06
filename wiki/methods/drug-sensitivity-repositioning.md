@@ -10,6 +10,7 @@ tags:
 data_domains:
 - bulk-transcriptomics
 - multi-omics
+- drug-design
 inputs:
 - bulk-de-table
 - candidate-biomarker-list

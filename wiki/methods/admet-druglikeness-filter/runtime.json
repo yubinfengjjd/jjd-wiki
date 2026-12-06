@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "admet-druglikeness-filter",
+  "implementations": [
+    {
+      "id": "rdkit-admet-pains-screen",
+      "entry": "code/rdkit_admet_pains_screen.py",
+      "entry_function": "run_admet_pains_screen",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/rdkit_admet_pains_screen.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "rdkit",
+          "pandas"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "in-house-staged-draft",
+        "license": "none",
+        "functions": [
+          "rdkit_admet_pains_screen.py:run_admet_pains_screen"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "depmap-ceres-target-screen",
+  "implementations": [
+    {
+      "id": "depmap-ceres-target-screen",
+      "entry": "code/depmap_ceres_target_screen.py",
+      "entry_function": "run_depmap_ceres_target_screen",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/depmap_ceres_target_screen.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "numpy",
+          "pandas",
+          "scipy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "in-house-staged-draft",
+        "license": "none",
+        "functions": [
+          "depmap_ceres_target_screen.py:run_depmap_ceres_target_screen"
+        ]
+      }
+    }
+  ]
+}

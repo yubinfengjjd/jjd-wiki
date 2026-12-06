@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "implementation": "rdkit-admet-pains-screen",
+  "method_id": "admet-druglikeness-filter",
+  "state": "passed",
+  "verified_at": "2026-12-06T10:00:20+00:00",
+  "scope": "RDKit ADMET/drug-likeness verification on a compact three-ligand set: PAINS disclosure and filter modes, caffeine negative control, rhodanine PAINS positive control, and Ro5 violator.",
+  "command": "<PYTHON> -X utf8 example/verify_rdkit-admet-pains-screen.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "fadfb4fed7e6ca0abb716fbca642d51343e9f8a68f8b811d1e625668c1369e14",
+  "checks": [
+    "input_ligands=3, disclosure_effective=3, filter_effective=2",
+    "rhodanine_pains_alert=true",
+    "ro5_violator_lipinski_violations=2",
+    "caffeine_lipinski_violations=0",
+    "pains_filter_removed_exactly_rhodanine=true",
+    "params_used_versions_estimator_complete=true"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.11.18 | packaged by conda-forge | (main, Oct 26 2026, 11:29:07) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/rdkit_admet_pains_screen.py": "8358b8d9964480c2e2cefa7f83f6ed81fb3a265251c9c655d6bb772da36a03d1"
+  },
+  "output_sha256": {
+    "admet_pains.tsv": "958f9eaf4fb8c90ce6bce60451c9af2e8b5864f6079f050d1b0f759724b9e68b",
+    "checks.json": "d326214e29d1a1fc45c8c36d098f9b4dd921f039dcb203b799e4bdabe058278d",
+    "params_used.json": "a2a1cbe7822bc0de1368fd639ad571e4d9c88978f2fd9a490bed69d6556b8c47"
+  },
+  "params_used_verified": true,
+  "params_used_source": "params_used.json",
+  "params_used_keys": [
+    "disclosure",
+    "estimator",
+    "estimator_scope",
+    "filter_pains",
+    "funnel",
+    "max_lipinski_violations",
+    "n_brenk_flagged",
+    "n_filter_mode_effective",
+    "n_ligands_effective",
+    "n_ligands_input",
+    "n_pains_flagged",
+    "pandas_version",
+    "rdkit_version",
+    "verification_modes"
+  ],
+  "has_version_field": true,
+  "has_estimator_field": true,
+  "params_used_has_abs_path": false
+}

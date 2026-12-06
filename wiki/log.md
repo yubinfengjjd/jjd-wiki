@@ -1744,3 +1744,11 @@
 ## [2026-12-04 18:36 UTC] acceptance check methods/paper-2026-cai-brca-stromal-workflow
 
 ## [2026-12-04 18:36 UTC] acceptance check methods/ptc-spp1-tam-multiomics-ml-workflow
+
+## [2026-12-06 10:01 UTC] feat(wiki): Item #221 Phase 1 CADD vault migration (3 interfaces + 3 verified methods + drug-design domain + CADD playbook)
+
+## [2026-12-06 10:01 UTC] feat(wiki): fix playbook tags and refresh facts/index
+
+## [2026-12-06 10:03 UTC] feat(wiki): add user block to playbook and refresh facts/index
+
+## [2026-12-06 10:03 UTC] acceptance check methods/drug-sensitivity-repositioning.md

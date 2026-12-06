@@ -16,6 +16,7 @@
 - [[scenarios/correlation|相关性分析]] — 变量两两相关、基因与免疫浸润/通路的相关，以及相关结果的热图、连线、散点展示。
 - [[scenarios/composition-flow|组成与流向]] — 分类变量的构成比例、层级之间的流向与分型对应关系。
 - [[scenarios/group-comparison|组间比较]] — 两组或多组连续指标的分布与差异展示：箱线、小提琴、密度、均值柱。
+- [[scenarios/drug-discovery-cadd-playbook|计算药物设计与结构药理全链路决策树（CADD Phase 1 Playbook）]] — 计算药物设计与结构药理（Phase 1）端到端决策树：串联药敏重定位、临床表达∩DepMap CERES 可成药靶点发现、RDKit ADMET/PAINS 卫生过滤到确定性 AutoDock Vina 对接、原地对称 RMSD 红对接对照与 ProLIF 真氢键解析，并明确本机 cadd-python 与 Phase 2 算力/科学边界。
 - [[scenarios/dimension-reduction-single-cell|降维与单细胞]] — 样本或细胞的降维展示、单细胞注释与 marker、细胞通讯和轨迹。
 
 ## 课题
@@ -118,6 +119,12 @@
 
 ## 分析家族
 
+### draft
+
+- [[methods/depmap-ceres-target-screen|DepMap CERES 依赖性与临床表达联合靶点筛选]] — 联合临床肿瘤表达-表型相关性与 DepMap 细胞系 CERES 基因依赖-表型相关性，交叉可成药基因清单筛选候选治疗靶点；输出双侧 Pearson p 值、BH FDR、有效样本/基因计数与体外依赖性边界说明。
+- [[methods/protein-ligand-docking|RDKit/Meeko 三维配体准备与确定性 Vina 分子对接]] — 对接前严格校验受体、非空配体表、合法 SMILES、三维非平面构象、正尺寸对接盒与显式随机种子；用 RDKit ETKDGv3 加 MMFF/UFF 生成三维构象、Meeko 写 PDBQT，并以固定 seed、CPU=1 的 AutoDock Vina 输出构象、打分、几何互作摘要和参数收据。
+- [[methods/admet-druglikeness-filter|小分子 ADMET 药物相似性与结构警示过滤]] — 用 RDKit 计算小分子 MW、cLogP、HBD、HBA、TPSA、可旋转键、Lipinski 违例数与 QED，并用 FilterCatalog 标注 PAINS/Brenk 结构警示；文献复刻模式保留全部药物透明披露，原创虚拟筛选模式可按预设阈值过滤并输出漏斗计数。
+
 ### ready
 
 - [[methods/bulk-expression-preprocessing|Bulk 转录组表达定量、探针重注释与批次校正]] — 完成 Bulk RNA-seq 原始 Counts 向 TPM/FPKM 的标化换算、芯片探针向 Gene Symbol/lncRNA 的重注释、子集表达矩阵提取与多队列 limma/ComBat 批次效应校正；已内置原生 R `limma::removeBatchEffect` 可执行实现并在真实 TCGA-PAAD 队列验证。
@@ -194,12 +201,14 @@
 - [[interfaces/model-prediction-shap|临床模型预测风险与 SHAP 贡献表]]
 - [[interfaces/binary-ml-predictions|二分类机器学习逐样本预测与预计算评估曲线表]]
 - [[interfaces/subgroup-effect-table|亚组效应量汇总表]]
+- [[interfaces/docking-affinity-poses|分子对接亲和能与构象互作汇总表]]
 - [[interfaces/render-category-points|分组数值与显式抖动表]]
 - [[interfaces/render-group-heatmap|分组热图长表]]
 - [[interfaces/render-grouped-values|分组细胞级数值表]]
 - [[interfaces/slice-group-stats|切片与分面预计算统计注记表]]
 - [[interfaces/cnv-chromosome-matrix|单细胞全染色体拷贝数变异（CNV）窗口矩阵长表]]
 - [[interfaces/scrna-raw-integer-counts|单细胞参考整数基因计数]]
+- [[interfaces/protein-structure-pocket|受体结构清洗与对接口袋参数表]]
 - [[interfaces/regression-fold-metrics|回归模型逐折评估指标表]]
 - [[interfaces/regression-predictions|回归模型逐样本验证预测表]]
 - [[interfaces/ora-enrichment-table|多亚群ORA功能通路富集结果表]]
@@ -208,6 +217,7 @@
 - [[interfaces/linear-regression-forest-table|多变量线性回归 Beta 效应量森林表]]
 - [[interfaces/candidate-biomarker-list|多算法筛选候选特征基因表]]
 - [[interfaces/ml-multi-cohort-auc-matrix|多算法组合跨队列 AUC 基准矩阵表]]
+- [[interfaces/ligand-library-table|小分子配体库 ADMET 与三维构象表]]
 - [[interfaces/deg-result-table|差异表达标准结果表]]
 - [[interfaces/render-de-results|差异表达结果表]]
 - [[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]

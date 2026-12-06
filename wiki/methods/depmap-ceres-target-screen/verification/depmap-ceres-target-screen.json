@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "implementation": "depmap-ceres-target-screen",
+  "method_id": "depmap-ceres-target-screen",
+  "state": "passed",
+  "verified_at": "2026-12-06T10:00:25+00:00",
+  "scope": "Compact DepMap/CERES target-screen verification exercising raw_p and fdr modes, per-side full-gene-family BH FDR prior to druggable intersection (including 76-gene counterexample), strict boundary equality, and invalid-mode rejection.",
+  "command": "<PYTHON> -X utf8 example/verify_depmap-ceres-target-screen.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "e7c9e1dcc5e22f24b630faa028d972a16b96582180894f46f62ca1816efce5e1",
+  "checks": [
+    "raw_p_hits=1, fdr_hits=1",
+    "gene_A_tumor_r=1.000000, depmap_r=-1.000000",
+    "full_76gene_bh_raw_p_retains_fdr_excludes=true (cand_q=1.0000)",
+    "raw_p_and_fdr_modes_both_pass=true",
+    "strict_boundary_equality_rejected=true",
+    "invalid_p_mode_rejected=true",
+    "params_used_versions_estimator_complete=true"
+  ],
+  "environment": {
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows",
+    "python_version": "3.11.18 | packaged by conda-forge | (main, Oct 26 2026, 11:29:07) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "files": {
+    "code/depmap_ceres_target_screen.py": "5bf6b464864b9a913ef2424b0987f900e17a201a44ac583eb087e6935234e160"
+  },
+  "output_sha256": {
+    "checks.json": "7e74770a5e5b891a8eba9d673aa71f27ff4c8f985c05034cfb722c916ffa1263",
+    "params_used.json": "59962750d74cfffaed1870afd81f394a9d1f2d4e5565c9d1f9917b3eeab15184",
+    "target_screen.tsv": "c6c3870c99822a3ddddbef7d323d5220d0365d5180b686c8dea162ab1398eab9"
+  },
+  "params_used_verified": true,
+  "params_used_source": "params_used.json",
+  "params_used_keys": [
+    "boundary_note",
+    "ceres_r_max",
+    "estimator",
+    "estimator_scope",
+    "expr_r_min",
+    "fdr_correction_scope",
+    "n_celllines_effective",
+    "n_celllines_input",
+    "n_depmap_genes_input",
+    "n_depmap_genes_tested",
+    "n_druggable_effective",
+    "n_druggable_input",
+    "n_fdr_mode_hits",
+    "n_shared_genes",
+    "n_tumor_effective",
+    "n_tumor_genes_input",
+    "n_tumor_genes_tested",
+    "n_tumor_input",
+    "p_adjust",
+    "p_max",
+    "p_mode",
+    "pandas_version",
+    "scipy_version",
+    "verification_modes"
+  ],
+  "has_version_field": true,
+  "has_estimator_field": true,
+  "params_used_has_abs_path": false
+}

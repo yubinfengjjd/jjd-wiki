@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "protein-ligand-docking",
+  "implementations": [
+    {
+      "id": "autodock-vina-meeko",
+      "entry": "code/autodock_vina_meeko.py",
+      "entry_function": "run_vina_meeko_docking",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/autodock_vina_meeko.py"
+      ],
+      "resources": [],
+      "tools": [
+        {
+          "name": "vina",
+          "notes": "external executable resolved relative to the Python environment or PATH"
+        },
+        {
+          "name": "mk_prepare_ligand",
+          "notes": "external executable resolved relative to the Python environment or PATH"
+        }
+      ],
+      "required_packages": {
+        "Python": [
+          "rdkit",
+          "pandas",
+          "numpy",
+          "meeko",
+          "prolif"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "in-house-staged-draft",
+        "license": "none",
+        "functions": [
+          "autodock_vina_meeko.py:run_vina_meeko_docking"
+        ]
+      }
+    }
+  ]
+}
