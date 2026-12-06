@@ -56,7 +56,7 @@ steps:
   step: 2
   title: 临床表达与 DepMap CERES 联合靶点筛选
   method_id: depmap-ceres-target-screen
-  when: 需联合临床队列基因表达相关性（正相关）与 DepMap CRISPR 基因效应 CERES（负相关且 <0 提示生存必需性）交叉可成药基因库（如 DGIdb）锁定候选靶蛋白时
+  when: 需联合临床队列基因表达与表型/风险评分的正 Pearson 相关、DepMap CRISPR 基因效应 CERES 与表型/风险评分的负 Pearson 相关（同时 CERES 基因效应值 < 0 提示体外细胞系增殖依赖性线索，候选是否过筛遵循方法阈值口径）并交叉可成药基因库（如 DGIdb）锁定候选靶蛋白时
   inputs:
   - candidate-biomarker-list
   outputs:
@@ -129,9 +129,9 @@ steps:
 
 ## 算力路由与 Phase 2 扩展边界
 
-- **本机隔离环境（`cadd-python`）**：`< 50` 配体的 ADMET/PAINS、受体清洗与局部 OpenMM 侧链松弛、确定性 AutoDock Vina CLI 对接、ProLIF 2.2.3 互作解析及 PyMOL 无头渲染；严禁混装入 `bio-python`、`wiki-python` 或系统 R 环境。
-- **大规模多核虚拟筛选（`big-ram`）**：`>= 50` 配体多核批量对接与未来 Phase 2 大规模 CPU 虚拟筛选/GROMACS 轨迹任务路由至远程大内存多核节点，完成后及时释放终端。
-- **Phase 2 预留能力（尚未入库，勿虚标 ready）**：无共晶盲口袋检测（`fpocket`/`P2Rank`）、显式水分子动力学与 MM-GBSA（GPU OpenMM / `big-ram` GROMACS）、AI 共折叠与重打分（Boltz / Chai-1 / GNINA）。
+- **本机隔离环境（`cadd-python`）**：仅用于受体局部能量最小化、`< 50` 配体的小规模对接、ADMET/PAINS、ProLIF 2.2.3 互作解析与出图（严禁在本机硬跑 MD；严禁混装入 `bio-python`、`wiki-python` 或系统 R 环境）。
+- **远程算力机（`big-ram`）**：按 2026-12-06 定规，`>= 50` 配体多核批量对接，以及 OpenMM / GROMACS 显式水分子动力学长轨迹与 MM-PBSA/MM-GBSA 结合自由能计算一律路由远程算力机 `big-ram` 执行（严禁在本机硬跑 MD），完成后及时释放终端。
+- **Phase 2 预留能力（尚未入库，勿虚标 ready）**：无共晶盲口袋检测（`fpocket`/`P2Rank`）、`big-ram` 远程 OpenMM / GROMACS 显式水分子动力学长轨迹与 MM-PBSA/MM-GBSA 结合自由能计算；Google Colab 仅用于高显存 AI 结构共折叠大模型（Boltz / Chai-1 / GNINA；严禁上传未脱敏私有数据或保密分子）。
 
 ## 科学红线摘要
 
