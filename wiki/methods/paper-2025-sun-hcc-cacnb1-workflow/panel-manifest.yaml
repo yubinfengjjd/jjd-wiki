@@ -24,6 +24,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  bbox: [0.0076, 0.0083, 0.2804, 0.2373]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合细黑框 PCA 质心放射散点皮肤：紫/红/蓝三队列空心圆/三角/加号点型配红色点状零位十字线与左上角黑框图例。
 - panel_key: fig01/B
   figure: Fig. 1
   figure_slug: fig01
@@ -43,6 +46,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  bbox: [0.2962, 0.0083, 0.2804, 0.2373]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合细黑框 ComBat 校正后 PCA 质心放射散点皮肤：紫/红/蓝三队列空心点型重叠交汇于红色点状零位十字线，无内嵌图例。
 - panel_key: fig01/C
   figure: Fig. 1
   figure_slug: fig01
@@ -62,6 +68,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  bbox: [0.5848, 0.0083, 0.1997, 0.2373]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 共识聚类蓝白渐变对称热图皮肤：顶部层次聚类树配绿/红 MBC1/MBC2 分组色条，对角分块以粗黑框及亮绿/亮红字样标出。
 - panel_key: fig01/D
   figure: Fig. 1
   figure_slug: fig01
@@ -81,6 +90,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  bbox: [0.7924, 0.0083, 0.1997, 0.2373]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合细黑框 PCoA 质心十字须线皮肤：绿实心圆 C1 与红空心圆 C2 配同色双向 SD 须线，左上角单行标注 PERMANOVA P 值。
 - panel_key: fig01/E
   figure: Fig. 1
   figure_slug: fig01
@@ -100,6 +112,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  bbox: [0.0076, 0.2542, 0.4762, 0.287]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合黑框多通路分组小提琴嵌凹口箱线皮肤：草绿 MBC1 与绯红 MBC2 淡色半透明琴身配深色带凹口箱体、零位灰虚线及顶部星号。
 - panel_key: fig01/F
   figure: Fig. 1
   figure_slug: fig01
@@ -119,13 +134,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  bbox: [0.4895, 0.2542, 0.5026, 0.287]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合黑框多通路分组小提琴嵌凹口箱线皮肤：MBC2 上调 10 通路沿用草绿/绯红双色凹口箱体与零位灰虚线，右侧外置共享图例。
 - panel_key: fig01/G
   figure: Fig. 1
   figure_slug: fig01
   panel: 1G
   panel_letter: G
   evidence_tier: local_recompute
-  template_id: null
+  template_id: outlier-free-classic-grouped-boxplot
   methods:
   - bulk-expression-preprocessing
   - gene-set-scoring
@@ -135,16 +153,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig01_notes.md
   description: Fig. 1G 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 outlier-free-classic-grouped-boxplot 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.0076, 0.55, 0.4947, 0.2292]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合黑框多特征无离群点凹口分组箱线皮肤：15 类适应性免疫细胞采用草绿 MBC1/绯红 MBC2 凹口箱体、零位灰虚线与顶部显著性星号/# 标记。
 - panel_key: fig01/H
   figure: Fig. 1
   figure_slug: fig01
   panel: 1H
   panel_letter: H
   evidence_tier: local_recompute
-  template_id: null
+  template_id: outlier-free-classic-grouped-boxplot
   methods:
   - bulk-expression-preprocessing
   - gene-set-scoring
@@ -154,9 +175,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig01_notes.md
   description: Fig. 1H 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 outlier-free-classic-grouped-boxplot 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.5086, 0.55, 0.4828, 0.2292]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合黑框多特征无离群点凹口分组箱线皮肤：13 类固有免疫细胞沿用草绿/绯红凹口箱体与零位灰虚线，顶部标注星号/# 并在右侧外置共享图例。
 - panel_key: fig01/I
   figure: Fig. 1
   figure_slug: fig01
@@ -176,13 +200,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  bbox: [0.0076, 0.7875, 0.1825, 0.2037]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合黑框双组描边小提琴嵌黑箱线皮肤：浅绿 MBC1 与浅粉 MBC2 细黑描边琴身内嵌粗中位线小箱体，顶框外居中标注三星显著性。
 - panel_key: fig01/J
   figure: Fig. 1
   figure_slug: fig01
   panel: 1J
   panel_letter: J
   evidence_tier: local_recompute
-  template_id: null
+  template_id: split-half-violin-raincloud-box
   methods:
   - bulk-expression-preprocessing
   - gene-set-scoring
@@ -192,16 +219,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig01_notes.md
   description: Fig. 1J 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 split-half-violin-raincloud-box 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.1981, 0.7875, 0.1693, 0.2037]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴双组雨云对比皮肤：Notch 通路左侧草绿/绯红抖动散点、居中带黑色离群点细箱线与右侧淡色半小提琴三联排布，顶部居中三星标注。
 - panel_key: fig01/K
   figure: Fig. 1
   figure_slug: fig01
   panel: 1K
   panel_letter: K
   evidence_tier: local_recompute
-  template_id: null
+  template_id: split-half-violin-raincloud-box
   methods:
   - bulk-expression-preprocessing
   - gene-set-scoring
@@ -211,16 +241,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig01_notes.md
   description: Fig. 1K 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 split-half-violin-raincloud-box 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.3752, 0.7875, 0.1534, 0.2037]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴双组雨云对比皮肤：ECM 组装通路沿用草绿/绯红左散点+中箱线+右半小提琴紧凑三联布局，省略纵轴标题与图例。
 - panel_key: fig01/L
   figure: Fig. 1
   figure_slug: fig01
   panel: 1L
   panel_letter: L
   evidence_tier: local_recompute
-  template_id: null
+  template_id: split-half-violin-raincloud-box
   methods:
   - bulk-expression-preprocessing
   - gene-set-scoring
@@ -230,9 +263,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig01_notes.md
   description: Fig. 1L 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 split-half-violin-raincloud-box 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.5371, 0.7875, 0.2275, 0.2037]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴双组雨云对比皮肤：Pan_F_TBRs 沿用草绿/绯红左散点+中箱线+右半小提琴三联布局，并在右侧外置 MBC1/MBC2 共享图例。
 - panel_key: fig01/M
   figure: Fig. 1
   figure_slug: fig01
@@ -252,6 +288,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+  bbox: [0.7733, 0.7875, 0.2169, 0.2037]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合黑框双群二维核密度等高填充皮肤：MBC1 绿阶与 MBC2 粉红阶半透明 2D-KDE 等高面叠印，左上与右下分别以同色粗字标注 r/p 值。
 - panel_key: fig02/A
   figure: Fig. 2
   figure_slug: fig02
@@ -281,6 +320,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.0094, 0.1878, 0.2214]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合黑框单队列双组淡色小提琴嵌凹口箱线皮肤：Combined_NASH 采用浅绿/浅粉无描边琴身叠草绿/绯红凹口箱体，顶部居中三星标注。
 - panel_key: fig02/C
   figure: Fig. 2
   figure_slug: fig02
@@ -299,6 +341,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.2038, 0.0094, 0.1931, 0.2214]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴三组淡色小提琴嵌粗中位箱线皮肤：GSE59045 采用天蓝 Control/杏黄 NAFL/砖红 NASH 三色无描边琴身配粗黑中位箱体与顶横杠 ns 标注。
 - panel_key: fig02/D
   figure: Fig. 2
   figure_slug: fig02
@@ -317,6 +362,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.4057, 0.0094, 0.1878, 0.2214]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴双组淡色小提琴嵌凹口箱线皮肤：GSE167523 采用杏黄 NAFL 与砖红 NASH 淡色琴身叠深色凹口箱体及顶部黑横杠三星显著性。
 - panel_key: fig02/E
   figure: Fig. 2
   figure_slug: fig02
@@ -335,6 +383,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.6019, 0.0094, 0.1931, 0.2214]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴三组淡色小提琴嵌箱线皮肤：GSE48452 沿用天蓝/杏黄/砖红三色无描边琴身与粗中位箱体，顶置黑横杠三星标注。
 - panel_key: fig02/F
   figure: Fig. 2
   figure_slug: fig02
@@ -353,6 +404,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.8038, 0.0094, 0.1878, 0.2214]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴三组淡色小提琴嵌箱线皮肤：GSE61260 沿用天蓝/杏黄/砖红三色小提琴嵌箱体与顶部黑横杠三星标注。
 - panel_key: fig02/G
   figure: Fig. 2
   figure_slug: fig02
@@ -371,6 +425,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.2406, 0.1931, 0.2214]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴三组淡色小提琴嵌箱线皮肤：E-MEXP-3291 保留纵轴标题，采用天蓝/杏黄/砖红三色小提琴嵌箱体与顶部黑横杠三星标注。
 - panel_key: fig02/H
   figure: Fig. 2
   figure_slug: fig02
@@ -389,6 +446,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.2095, 0.2406, 0.1931, 0.2214]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴纤维化分期单色阶蓝调小提琴嵌箱线皮肤：GSE135251 & GSE162694 以冰蓝 F0-1/中蓝 F2/深海蓝 F3-4 渐变琴身配箱体及顶横杠三星。
 - panel_key: fig02/I
   figure: Fig. 2
   figure_slug: fig02
@@ -407,6 +467,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.4114, 0.2406, 0.1825, 0.2214]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴双分期蓝阶小提琴嵌箱线皮肤：GSE49541 采用冰蓝 F0-1 与深海蓝 F3-4 双色小提琴嵌粗中位箱体及顶部黑横杠三星标注。
 - panel_key: fig02/J
   figure: Fig. 2
   figure_slug: fig02
@@ -425,6 +488,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.6019, 0.2406, 0.1931, 0.2214]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴三分期蓝阶小提琴嵌箱线皮肤：GSE130970 沿用冰蓝/中蓝/深海蓝渐进三色小提琴嵌箱体及顶部黑横杠三星标注。
 - panel_key: fig02/K
   figure: Fig. 2
   figure_slug: fig02
@@ -443,6 +509,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.8038, 0.2406, 0.1878, 0.2214]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴邻域密度着色散点回归皮肤：Viridis 紫蓝绿黄渐变编码局部点密度配灰粗 OLS 回归线，左上内嵌迷你色条、右下标注 r/p/n。
 - panel_key: fig02/L
   figure: Fig. 2
   figure_slug: fig02
@@ -461,6 +530,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.4764, 0.9841, 0.5136]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 无边框 aPEAR 通路相似聚类网络皮肤：蓝绿-浅黄-朱红发散色标编码 NES、圆点面积编码 Pathway size，浅灰细边串联同类簇并直接标注代表 GO 名称。
 - panel_key: fig03/A
   figure: Fig. 3
   figure_slug: fig03
@@ -478,6 +550,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.0088, 0.3373, 0.3241]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合黑框 9 簇 GMM 散点与椭圆包络皮肤：九色异形散点叠加黑框置信椭圆与星号质心，右下角黑框三列紧凑图例展示 C1–C9。
 - panel_key: fig03/B
   figure: Fig. 3
   figure_slug: fig03
@@ -495,6 +570,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.3533, 0.0088, 0.3373, 0.3241]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 浅灰底闭合黑框梯度山脊密度皮肤：C1 至 C9 纵排 ggridges 山脊按蓝-青-黄-橙-红光谱填充密度，右侧配细长无框连续色条。
 - panel_key: fig03/C
   figure: Fig. 3
   figure_slug: fig03
@@ -512,13 +590,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.699, 0.0088, 0.2923, 0.3241]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合黑框 AUC 排序阶梯与双嵌图复合皮肤：浅杏色排序面积配深棕顶线与左侧灰密度轮廓，黑色虚箭指向右下内嵌 Apparent 黑实线 vs OOF 红虚线 ROC 小图。
 - panel_key: fig03/D
   figure: Fig. 3
   figure_slug: fig03
   panel: 3D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: null
+  template_id: ml-single-roc-bootstrap-ci
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig03/fig03_D.R
@@ -526,16 +607,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig03_notes.md
   description: Fig. 3D 复刻面板：65,535 基因组合 GMM 模型选择、10 折嵌套交叉验证及多外部验证队列 ROC/AUC 森林比较
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 ml-single-roc-bootstrap-ci 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.0076, 0.3439, 0.3228, 0.3192]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合黑框单模型 ROC 与天蓝置信带皮肤：Specificity 反向横轴（1.0→0.0）配纯黑阶梯 ROC 线、浅天蓝 95% Bootstrap 置信带、灰对角线及右下 AUC/CI 文本。
 - panel_key: fig03/E
   figure: Fig. 3
   figure_slug: fig03
   panel: 3E
   panel_letter: E
   evidence_tier: local_recompute
-  template_id: null
+  template_id: ml-single-roc-bootstrap-ci
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig03/fig03_E.R
@@ -543,16 +627,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig03_notes.md
   description: Fig. 3E 复刻面板：65,535 基因组合 GMM 模型选择、10 折嵌套交叉验证及多外部验证队列 ROC/AUC 森林比较
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 ml-single-roc-bootstrap-ci 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.3381, 0.3439, 0.3228, 0.3192]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合黑框单模型 ROC 与天蓝置信带皮肤：GSE162694 沿用反向 Specificity 轴、纯黑 ROC 线、天蓝 95% CI 丝带与右下两行 AUC/CI 标注。
 - panel_key: fig03/F
   figure: Fig. 3
   figure_slug: fig03
   panel: 3F
   panel_letter: F
   evidence_tier: local_recompute
-  template_id: null
+  template_id: ml-single-roc-bootstrap-ci
   methods:
   - binary-ml-benchmark
   script_path: code/panels/fig03/fig03_F.R
@@ -560,9 +647,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig03_notes.md
   description: Fig. 3F 复刻面板：65,535 基因组合 GMM 模型选择、10 折嵌套交叉验证及多外部验证队列 ROC/AUC 森林比较
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 ml-single-roc-bootstrap-ci 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.6686, 0.3439, 0.3228, 0.3192]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 闭合黑框单模型 ROC 与天蓝置信带皮肤：GSE130970 外部验证沿用反向 Specificity 轴、纯黑 ROC 线、天蓝 95% CI 丝带与右下 AUC/CI 标注。
 - panel_key: fig03/G
   figure: Fig. 3
   figure_slug: fig03
@@ -580,6 +670,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.6754, 0.3228, 0.2851]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴横向 AUC 对比条形误差棒皮肤：橙红高亮 GMM-LR model 条配三根浅灰基线对照条，黑描边与横误差棒叠加 0.5 灰虚线及右侧粗体数值。
 - panel_key: fig03/H
   figure: Fig. 3
   figure_slug: fig03
@@ -597,6 +690,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.3381, 0.6754, 0.3228, 0.2851]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴横向 AUC 对比条形误差棒皮肤：GSE162694 沿用橙红高亮条与浅灰对照条配 95% CI 误差棒、0.5 虚线及右侧粗体 AUC 数值。
 - panel_key: fig03/I
   figure: Fig. 3
   figure_slug: fig03
@@ -614,13 +710,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+  bbox: [0.6686, 0.6754, 0.3228, 0.2851]
+  theme_tokens_path: code/theme_tokens.R
+  skin_summary: IJBM 2025 开放 L 轴横向 AUC 对比条形误差棒皮肤：GSE130970 外部验证沿用橙红/浅灰横向误差棒条图与底部跨三联共享比较横标。
 - panel_key: fig04/A
   figure: Fig. 4
   figure_slug: fig04
   panel: 4A
   panel_letter: A
   evidence_tier: local_recompute
-  template_id: null
+  template_id: scrna-celltype-umap
   methods:
   - batch-integration
   - cell-cell-communication
@@ -629,16 +728,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig04_notes.md
   description: Fig. 4A 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 scrna-celltype-umap 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.0076, 0.0059, 0.2235, 0.1797]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 无边框 tidydr 短箭头轴 10 亚群 UMAP 皮肤：十色柔和单细胞散点去外置图例，群内直接排斥标注细胞名，左下角配黑色 UMAP1/UMAP2 短箭头。
 - panel_key: fig04/B
   figure: Fig. 4
   figure_slug: fig04
   panel: 4B
   panel_letter: B
   evidence_tier: local_recompute
-  template_id: null
+  template_id: feature-umap-contrast-grid
   methods:
   - batch-integration
   - cell-cell-communication
@@ -647,16 +749,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig04_notes.md
   description: Fig. 4B 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 feature-umap-contrast-grid 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.2381, 0.0059, 0.2381, 0.1797]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 闭合细黑框通路活性 UMAP 皮肤：深蓝-天蓝-翠绿-明黄-正红五段光谱连续映射谷胱甘肽代谢评分，群内直标细胞名、右侧配无框真实数值色条。
 - panel_key: fig04/C
   figure: Fig. 4
   figure_slug: fig04
   panel: 4C
   panel_letter: C
   evidence_tier: local_recompute
-  template_id: null
+  template_id: split-half-violin-raincloud-box
   methods:
   - batch-integration
   - cell-cell-communication
@@ -665,16 +770,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig04_notes.md
   description: Fig. 4C 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 split-half-violin-raincloud-box 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.4838, 0.0059, 0.2659, 0.1797]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 开放 L 轴 10 亚群排序雨云皮肤：按中位活性降序排布十色散点+居中细黑箱线+右侧淡色半小提琴，底部 45° 倾斜亚群标签无冗余图例。
 - panel_key: fig04/D
   figure: Fig. 4
   figure_slug: fig04
   panel: 4D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: null
+  template_id: cellchat-zero-collision-circle
   methods:
   - batch-integration
   - cell-cell-communication
@@ -683,9 +791,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig04_notes.md
   description: Fig. 4D 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 cellchat-zero-collision-circle 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.7581, 0.0059, 0.2341, 0.1797]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 无边框 20 节点 CellChat 定向圆环网络皮肤：high/low 双十节点沿圆周等距排布并配同色粗细弧边，外围径向零重叠标注全部节点名。
 - panel_key: fig04/E
   figure: Fig. 4
   figure_slug: fig04
@@ -704,6 +815,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.1926, 0.3228, 0.3636]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 上热图下二分层次 CellChat 通路双联皮肤：SPP1 上半白-橙-深红通讯热图配顶/右彩色边缘柱与色条，下半 Source-Target-Source 双侧彩点彩线层次网络。
 - panel_key: fig04/F
   figure: Fig. 4
   figure_slug: fig04
@@ -722,6 +836,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+  bbox: [0.3381, 0.1926, 0.3228, 0.3636]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 上热图下二分层次 CellChat 通路双联皮肤：ANNEXIN 沿用白-深红热图+顶右边缘柱及下半红蓝分组线与双侧 Source-Target-Source 层次网络。
 - panel_key: fig04/G
   figure: Fig. 4
   figure_slug: fig04
@@ -740,13 +857,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+  bbox: [0.6686, 0.1926, 0.3228, 0.3636]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 上热图下二分层次 CellChat 通路双联皮肤：PARs 沿用白-深红通讯概率热图+顶右边缘柱与下半双侧彩色层次连线网络。
 - panel_key: fig04/H
   figure: Fig. 4
   figure_slug: fig04
   panel: 4H
   panel_letter: H
   evidence_tier: local_recompute
-  template_id: null
+  template_id: cellchat-single-prgn-bottomleft-bubble
   methods:
   - batch-integration
   - cell-cell-communication
@@ -755,16 +875,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig04_notes.md
   description: Fig. 4H 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 cellchat-single-prgn-bottomleft-bubble 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.0076, 0.5632, 0.9841, 0.2124]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 闭合黑框单发送端 CellChat 配受体气泡皮肤：顶部竖排 37 对 L-R 名称配彩虹渐变通讯概率气泡与右侧蓝虚线发送端提示框及概率色条/P 值点径图例。
 - panel_key: fig04/I
   figure: Fig. 4
   figure_slug: fig04
   panel: 4I
   panel_letter: I
   evidence_tier: local_recompute
-  template_id: null
+  template_id: cellchat-single-prgn-bottomleft-bubble
   methods:
   - batch-integration
   - cell-cell-communication
@@ -773,9 +896,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig04_notes.md
   description: Fig. 4I 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 cellchat-single-prgn-bottomleft-bubble 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.0076, 0.7809, 0.9841, 0.2124]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 闭合黑框单发送端 CellChat 配受体气泡皮肤：高 GM 上皮发送端与 4H 等宽锁列，沿用彩虹气泡色标与右侧红虚线发送端提示框及同源图例。
 - panel_key: fig05/A
   figure: Fig. 5
   figure_slug: fig05
@@ -794,6 +920,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.0066, 0.4484, 0.2254]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 左全局右放大双联 UMAP 皮肤：左侧开放轴 10 亚群 UMAP 以粗黑圆圈标定 Mesenchyme 并用 Higher resolution 箭头引出右侧黑框 3 状态绿/粉/蓝散点与框内图例。
 - panel_key: fig05/B
   figure: Fig. 5
   figure_slug: fig05
@@ -812,6 +941,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.2377, 0.4854, 0.1924]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 虚线外框标志基因表达双联卡片皮肤：COL1A2 左侧黑框黄-橙-品红-深紫 FeaturePlot 配独立色条，右侧开放轴 3 状态纯色小提琴叠加黑色单细胞散点与右上黑框图例。
 - panel_key: fig05/C
   figure: Fig. 5
   figure_slug: fig05
@@ -830,13 +962,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+  bbox: [0.5029, 0.2377, 0.4894, 0.1924]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 虚线外框标志基因表达双联卡片皮肤：MYH11 与 5B 锁定同款虚线卡片框架，左配黄-深紫 FeaturePlot、右配绿/粉/蓝三状态小提琴散点与左上黑框图例。
 - panel_key: fig05/D
   figure: Fig. 5
   figure_slug: fig05
   panel: 5D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: null
+  template_id: monocle2-ddrtree-pseudotime-ridges
   methods:
   - trajectory-inference
   - gene-set-scoring
@@ -845,16 +980,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig05_notes.md
   description: Fig. 5D 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 monocle2-ddrtree-pseudotime-ridges 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.4648, 0.0066, 0.2963, 0.2254]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 开放 L 轴 Monocle2 DDRTree 轨迹与右上嵌框皮肤：绿/粉/蓝三状态细胞沿黑色主干曲线排布，右上独立黑框内嵌蓝阶 Pseudotime 渐变小轨迹图与水平色条。
 - panel_key: fig05/E
   figure: Fig. 5
   figure_slug: fig05
   panel: 5E
   panel_letter: E
   evidence_tier: local_recompute
-  template_id: null
+  template_id: gam-pseudotime-gene-curves
   methods:
   - trajectory-inference
   - gene-set-scoring
@@ -863,9 +1001,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig05_notes.md
   description: Fig. 5E 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 gam-pseudotime-gene-curves 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.7695, 0.0066, 0.2222, 0.2254]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 开放 L 轴双基因拟时序平滑曲线皮肤：COL1A2 正蓝与 MYH11 正红预计算 LOESS 粗线配浅灰 95% CI 丝带，去图例直接以同色粗体字内标基因名。
 - panel_key: fig05/F
   figure: Fig. 5
   figure_slug: fig05
@@ -884,6 +1025,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.4377, 0.4921, 0.304]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 闭合黑框 2×3 分面 Mfuzz 轨迹聚类皮肤：Cluster 1–6 各子图采用浅绿背景成员折线叠加粗红中心趋势线，共享开放式纵横坐标轴。
 - panel_key: fig05/G
   figure: Fig. 5
   figure_slug: fig05
@@ -902,13 +1046,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+  bbox: [0.5086, 0.4377, 0.2447, 0.304]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 无边框 ComplexHeatmap 33 基因动态时序热图皮肤：左侧冻结行聚类树与四色簇竖条配深蓝-淡黄-正红 Z-score 热图矩阵、右侧基因名、右置色条及底向 Pseudotime 箭头。
 - panel_key: fig05/H
   figure: Fig. 5
   figure_slug: fig05
   panel: 5H
   panel_letter: H
   evidence_tier: local_recompute
-  template_id: null
+  template_id: grouped-spearman-lm-scatter
   methods:
   - trajectory-inference
   - gene-set-scoring
@@ -917,16 +1064,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig05_notes.md
   description: Fig. 5H 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 grouped-spearman-lm-scatter 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.7619, 0.4377, 0.2302, 0.1651]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 开放 L 轴三状态着色拟时序相关散点皮肤：绿 HSC/粉 Intermediate/蓝 MFB 实心圆点叠加深灰 LOESS 平滑线与灰 CI 丝带，右上标注 r/p、底部横排三状态图例。
 - panel_key: fig05/I
   figure: Fig. 5
   figure_slug: fig05
   panel: 5I
   panel_letter: I
   evidence_tier: local_recompute
-  template_id: null
+  template_id: split-half-violin-raincloud-box
   methods:
   - trajectory-inference
   - gene-set-scoring
@@ -935,9 +1085,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig05_notes.md
   description: Fig. 5I 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 split-half-violin-raincloud-box 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.7619, 0.6082, 0.2302, 0.1343]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 开放 L 轴三状态雨云对比皮肤：N_Glycan_Biosynthesis 沿用绿/粉/蓝三状态左抖动散点+中黑框箱线+右半小提琴布局与顶部黑横杠三星显著性。
 - panel_key: fig05/J
   figure: Fig. 5
   figure_slug: fig05
@@ -956,6 +1109,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.7492, 0.2354, 0.2436]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 开放 L 轴代谢通路双向火山皮肤：横轴为 ssGSEA 均值差并配零位/阈值灰虚线，蓝-黄-红渐变与点径双编码 -log10(FDR)，左上黑框内嵌色条并排斥标注关键通路。
 - panel_key: fig05/K
   figure: Fig. 5
   figure_slug: fig05
@@ -974,13 +1130,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+  bbox: [0.2514, 0.7492, 0.4815, 0.2436]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 闭合黑框 10 通路小提琴嵌凹口箱线与底部虚线索引皮肤：绿 HSC/红 MFB 凹口箱体配零位灰虚线与顶部三星，右侧外置图例、下方虚线框列明 M1–M10 全称。
 - panel_key: fig05/L
   figure: Fig. 5
   figure_slug: fig05
   panel: 5L
   panel_letter: L
   evidence_tier: local_recompute
-  template_id: null
+  template_id: ml-multimodel-roc-panel
   methods:
   - trajectory-inference
   - gene-set-scoring
@@ -989,9 +1148,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig05_notes.md
   description: Fig. 5L 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 ml-multimodel-roc-panel 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.741, 0.7492, 0.2513, 0.2436]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 开放 L 轴 11 曲线多模型 ROC 皮肤：粗橙色 Combine 主曲线（AUC=0.9807）配黑色粗箭头指向，叠印 10 条彩色单通路阶梯 ROC 曲线与右下无框多行图例。
 - panel_key: fig06/A
   figure: Fig. 6
   figure_slug: fig06
@@ -1010,6 +1172,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 6 WGCNA 模块与富集定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.0138, 0.4854, 0.6106]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 WGCNA 模块聚类树与 1×6 MBDS 相关条带复合皮肤：上部开放 Height 树经竖虚线精准对齐下部橙红/天蓝热图块及竖排 r(p) 数值，底端双黑折箭头指向 B/C。
 - panel_key: fig06/B
   figure: Fig. 6
   figure_slug: fig06
@@ -1028,6 +1193,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 6 WGCNA 模块与富集定制面板，保留于工作流 code/panels/。
+  bbox: [0.0333, 0.6345, 0.2209, 0.3496]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 闭合黑框 Turquoise 模块二维核密度等高线皮肤：酒红单色阶半透明 2D-KDE 填充等高面叠加深红粗 OLS 直线，左上内标基因数 n=847。
 - panel_key: fig06/C
   figure: Fig. 6
   figure_slug: fig06
@@ -1046,13 +1214,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 6 WGCNA 模块与富集定制面板，保留于工作流 code/panels/。
+  bbox: [0.2667, 0.6345, 0.2209, 0.3496]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 闭合黑框 Yellow 模块二维核密度等高线皮肤：钴蓝单色阶半透明 2D-KDE 填充等高面叠加深蓝粗 OLS 直线，左上内标基因数 n=273。
 - panel_key: fig06/D
   figure: Fig. 6
   figure_slug: fig06
   panel: 6D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: null
+  template_id: coexpr-module-enrich-bars
   methods:
   - coexpression-ppi-network
   - gene-set-enrichment
@@ -1061,16 +1232,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig06_notes.md
   description: Fig. 6D 复刻面板：TCGA-LIHC WGCNA 模块聚类树与相关性热图、turquoise/yellow 模块 MM-GS 2D KDE/OLS 与 GO/BP 富集
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 6 WGCNA 模块与富集定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 coexpr-module-enrich-bars 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.501, 0.0138, 0.4907, 0.4813]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 开放 L 轴模块 GO BP 猩红渐变水平富集条图皮肤：Turquoise 模块 Top 10 通路按 -log10(q) 降序排布粉红至暗红无描边条块，右侧内嵌无框垂直色条。
 - panel_key: fig06/E
   figure: Fig. 6
   figure_slug: fig06
   panel: 6E
   panel_letter: E
   evidence_tier: local_recompute
-  template_id: null
+  template_id: coexpr-module-enrich-bars
   methods:
   - coexpression-ppi-network
   - gene-set-enrichment
@@ -1079,16 +1253,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig06_notes.md
   description: Fig. 6E 复刻面板：TCGA-LIHC WGCNA 模块聚类树与相关性热图、turquoise/yellow 模块 MM-GS 2D KDE/OLS 与 GO/BP 富集
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 6 WGCNA 模块与富集定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 coexpr-module-enrich-bars 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.501, 0.5069, 0.4907, 0.4813]
+  theme_tokens_path: code/theme_tokens_wave2.R
+  skin_summary: IJBM 2025 开放 L 轴模块 GO BP 钴蓝渐变水平富集条图皮肤：Yellow 模块与 6D 等宽锁轴，按 -log10(q) 映射淡蓝至深钴蓝条块并右嵌无框垂直色条。
 - panel_key: fig07/A
   figure: Fig. 7
   figure_slug: fig07
   panel: 7A
   panel_letter: A
   evidence_tier: local_recompute
-  template_id: null
+  template_id: aligned-table-arrow-forest
   methods:
   - coexpression-ppi-network
   - genomic-epigenomic-landscape
@@ -1097,11 +1274,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7A 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  description: Fig. 7A 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 aligned-table-arrow-forest 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.0076, 0.0066, 0.3228, 0.1651]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 极简表图锁行差异突变森林图皮肤：左侧 OR=1 灰虚线配深蓝/猩红圆点横须与超界箭头，右侧严格同行对齐 Low/High 频数、OR 及星号显著性四列纯文本表。
 - panel_key: fig07/B
   figure: Fig. 7
   figure_slug: fig07
@@ -1117,11 +1296,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7B 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7B 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.3371, 0.0066, 0.2222, 0.1651]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 双向蛋白结构域突变棒棒糖皮肤（CTNNB1）：浅灰蛋白骨架嵌 ARM 橙色功能域块，上下双向分别展示 Low 与 High 组突变位点棒棒糖，底部彩色突变类型图例。
 - panel_key: fig07/C
   figure: Fig. 7
   figure_slug: fig07
@@ -1137,11 +1318,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7C 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7C 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.5657, 0.0066, 0.2222, 0.1651]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 双向蛋白结构域突变棒棒糖皮肤（RB1）：沿用上下双向蛋白骨架与红/黄/蓝多色结构域块及绿/橙/紫突变圆点棒棒糖，底部四列突变分类图例。
 - panel_key: fig07/D
   figure: Fig. 7
   figure_slug: fig07
@@ -1157,11 +1340,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7D 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7D 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.7943, 0.0066, 0.1971, 0.1651]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 三队列简约 Oncoprint 互斥条带皮肤：MSK/INSERM/TCGA-HCC 纵向三联浅灰背景条嵌亮绿 CTNNB1 与橙红 RB1 突变竖块，左标百分比、顶标样本量及 Fisher P 值。
 - panel_key: fig07/E
   figure: Fig. 7
   figure_slug: fig07
@@ -1177,11 +1362,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7E 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7E 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.177, 0.1759, 0.2004]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 开放 L 轴双组散点叠加箱线皮肤：CTNNB1 WT 钢蓝与 Mut 橘橙半透明箱体叠加黑描边随机抖动样本点，顶部黑横杠标注三星显著性。
 - panel_key: fig07/F
   figure: Fig. 7
   figure_slug: fig07
@@ -1197,11 +1384,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7F 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7F 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.1905, 0.177, 0.3386, 0.2004]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 四行 96 三碱基 COSMIC 突变谱皮肤：六色碱基替换分类细柱按 COSMIC_5/12/6/22 四行纵排并附余弦相似度与斜体病因注记，右侧单列六色图例。
 - panel_key: fig07/G
   figure: Fig. 7
   figure_slug: fig07
@@ -1217,11 +1406,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7G 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7G 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.5352, 0.177, 0.205, 0.2004]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 双层堆叠圆环占比皮肤：紫/橙/绿/青四色 COSMIC 突变特征环状图上下分呈 MBDS low 与 high 占比白字百分比，右侧竖排带病因括号图例。
 - panel_key: fig07/H
   figure: Fig. 7
   figure_slug: fig07
@@ -1237,11 +1428,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7H 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7H 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.7467, 0.177, 0.2447, 0.2004]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 开放 L 轴双组配对柱状对比皮肤：钢蓝 MBDS-low 与橘橙 MBDS-high 并排展示 4 个 COSMIC 特征比例，柱顶标示 ns/**，右上无框两行图例。
 - panel_key: fig07/I
   figure: Fig. 7
   figure_slug: fig07
@@ -1261,6 +1454,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.3836, 0.5026, 0.1651]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 双联闭合黑框全基因组 5 Mb CNV 代理轨道皮肤：左右并排 MBDS-low/high 红增蓝减灰中性双极条轨，零位嵌黑白交替染色体分段带与右上黑框三项图例。
 - panel_key: fig07/J
   figure: Fig. 7
   figure_slug: fig07
@@ -1276,11 +1472,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7J 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7J 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.5162, 0.3836, 0.2183, 0.1651]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 双联开放 L 轴 CNV 负荷柱状误差棒皮肤：Focal 与 Arm-level 左右分面，沿用钢蓝 low/橘橙 high 柱体叠加黑误差棒与顶部 ns 标注。
 - panel_key: fig07/K
   figure: Fig. 7
   figure_slug: fig07
@@ -1296,11 +1494,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7K 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7K 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.741, 0.3836, 0.2513, 0.1651]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 蓝橙双顶栏四行摘要对照卡片皮肤：顶部蓝底白字 Low MBDS 与橙底白字 High MBDS 表头，下接细黑框四行基因组与生物学特征对照表。
 - panel_key: fig07/L
   figure: Fig. 7
   figure_slug: fig07
@@ -1316,11 +1516,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7L 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7L 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.5541, 0.2619, 0.2095]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 无边框 CIBERSORT 22 细胞环形相关网络皮肤：23 节点环排并以粗黑环突出 MBDS 枢纽，半透明红正/蓝负直线连边，底部黑框分列 8 谱系点色与正负连线图例。
 - panel_key: fig07/M
   figure: Fig. 7
   figure_slug: fig07
@@ -1336,11 +1538,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7M 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7M 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.7689, 0.2619, 0.2243]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 锁宽双队列样本级 22 免疫细胞堆叠柱皮肤：高饱和彩虹 22 色全样本无隙堆叠条下接天蓝 MBDS-low 与浅橙 MBDS-high 分组色块及底部双列细胞图例。
 - panel_key: fig07/N
   figure: Fig. 7
   figure_slug: fig07
@@ -1356,11 +1560,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7N 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7N 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.2762, 0.5541, 0.3016, 0.4383]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 ComplexHeatmap 五类 51 基因四组学多色阶热图皮肤：左列免疫检查点极性条与四联蓝-白-红组学热图配底端绿/粉/黄/青轨道标识，右侧四组彩色框独立色条图例。
 - panel_key: fig07/O
   figure: Fig. 7
   figure_slug: fig07
@@ -1376,11 +1582,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7O 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7O 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.5848, 0.5541, 0.4074, 0.1423]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 灰虚线外框四联免疫基质小提琴箱线皮肤：钢蓝 low/橘橙 high 淡色小提琴嵌深色黑框箱体置入 4 个独立闭合黑框小图，顶部外标三星显著性。
 - panel_key: fig07/P
   figure: Fig. 7
   figure_slug: fig07
@@ -1396,11 +1604,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7P 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7P 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.5848, 0.7025, 0.4074, 0.1423]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 灰虚线外框四联异质性突变小提琴箱线皮肤：沿用 7O 同款钢蓝/橘橙四联闭合黑框小提琴嵌箱线排版与顶外星号显著性。
 - panel_key: fig07/Q
   figure: Fig. 7
   figure_slug: fig07
@@ -1416,11 +1626,13 @@ panels:
   input_tables:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig07_notes.md
-  description: Fig. 7Q 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
-    免疫性状
+  description: Fig. 7Q 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12 免疫性状
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+  bbox: [0.5848, 0.8508, 0.4074, 0.1423]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 灰虚线外框四联 TCR/Th 家族小提琴箱线皮肤：沿用 7O/7P 同款钢蓝/橘橙四联闭合黑框小提琴嵌箱线排版与顶外显著性星号。
 - panel_key: fig08/A
   figure: Fig. 8
   figure_slug: fig08
@@ -1439,13 +1651,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+  bbox: [0.0075, 0.0055, 0.2285, 0.1995]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 极简底轴负相关 CTRP 药敏棒棒糖皮肤：横轴反向延伸并配水平灰虚线与宝蓝实心圆点（面积映射 -log10P），底部单行点径图例无纵轴线。
 - panel_key: fig08/B
   figure: Fig. 8
   figure_slug: fig08
   panel: 8B
   panel_letter: B
   evidence_tier: local_recompute
-  template_id: null
+  template_id: outlier-free-classic-grouped-boxplot
   methods:
   - drug-sensitivity-repositioning
   - depmap-ceres-target-screen
@@ -1454,9 +1669,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig08_notes.md
   description: Fig. 8B 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 outlier-free-classic-grouped-boxplot 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.2421, 0.0055, 0.2544, 0.1995]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 开放 L 轴去离群点 CTRP 药物 AUC 分组箱线皮肤：5 种负相关药采用深蓝 MBDS-high 与天蓝 MBDS-low 同色描边箱体、顶三星与右下虚线框图例。
 - panel_key: fig08/C
   figure: Fig. 8
   figure_slug: fig08
@@ -1475,13 +1693,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+  bbox: [0.5028, 0.0055, 0.2285, 0.1995]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 极简底轴正相关 CTRP 药敏棒棒糖皮肤：与 8A 等宽锁轴，5 种正相关药沿正向横轴配灰虚茎与宝蓝变径圆点及底部 -log10P 图例。
 - panel_key: fig08/D
   figure: Fig. 8
   figure_slug: fig08
   panel: 8D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: null
+  template_id: outlier-free-classic-grouped-boxplot
   methods:
   - drug-sensitivity-repositioning
   - depmap-ceres-target-screen
@@ -1490,9 +1711,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig08_notes.md
   description: Fig. 8D 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 outlier-free-classic-grouped-boxplot 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.7374, 0.0055, 0.2544, 0.1995]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 开放 L 轴去离群点 CTRP 药物 AUC 分组箱线皮肤：与 8B 等宽锁轴，5 种正相关药采用深蓝/天蓝无离群点箱体、顶三星与左下虚线框图例。
 - panel_key: fig08/E
   figure: Fig. 8
   figure_slug: fig08
@@ -1511,6 +1735,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+  bbox: [0.0075, 0.2099, 0.1623, 0.2053]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 纵叠双圆靶点筛选维恩图皮肤：上部暖黄与下部淡紫粗黑描边双圆上下交叠，白色交集区直标严格筛选计数并上下标注肿瘤样本与细胞系来源。
 - panel_key: fig08/F
   figure: Fig. 8
   figure_slug: fig08
@@ -1529,13 +1756,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+  bbox: [0.1757, 0.2099, 0.196, 0.2053]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 开放 L 轴药物靶点相关性 U 形火山皮肤：浅灰 U 形背景散点配右侧阈值竖虚线外橘橙高亮显著点，粗黑箭头加粗体字精准指向 CACNB1 大圆点。
 - panel_key: fig08/G
   figure: Fig. 8
   figure_slug: fig08
   panel: 8G
   panel_letter: G
   evidence_tier: local_recompute
-  template_id: null
+  template_id: grouped-spearman-lm-scatter
   methods:
   - drug-sensitivity-repositioning
   - depmap-ceres-target-screen
@@ -1544,9 +1774,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig08_notes.md
   description: Fig. 8G 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 grouped-spearman-lm-scatter 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.3785, 0.2099, 0.2025, 0.2053]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 开放 L 轴表达相关散点线性回归皮肤：橘橙实心圆点叠加深橙 OLS 回归线与浅橙 95% CI 丝带，右下角简洁标注相关系数 r 与科学计数 P 值。
 - panel_key: fig08/H
   figure: Fig. 8
   figure_slug: fig08
@@ -1565,13 +1798,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+  bbox: [0.5869, 0.2099, 0.196, 0.2053]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 开放 L 轴 DepMap CERES 依赖性 U 形火山皮肤：与 8F 锁宽对齐，左侧阈值竖虚线外淡紫高亮散点配粗黑箭头指向正蓝 CACNB1 大圆点。
 - panel_key: fig08/I
   figure: Fig. 8
   figure_slug: fig08
   panel: 8I
   panel_letter: I
   evidence_tier: local_recompute
-  template_id: null
+  template_id: grouped-spearman-lm-scatter
   methods:
   - drug-sensitivity-repositioning
   - depmap-ceres-target-screen
@@ -1580,9 +1816,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig08_notes.md
   description: Fig. 8I 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 grouped-spearman-lm-scatter 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.7897, 0.2099, 0.2025, 0.2053]
+  theme_tokens_path: code/theme_tokens_wave3.R
+  skin_summary: IJBM 2025 开放 L 轴 22 株肝癌细胞 CERES 相关散点回归皮肤：宝蓝圆点配蓝色 OLS 直线、浅蓝 95% CI 丝带与顶部 y=0 红虚参考线，左下角如实标注 r 与 p=0.089。
 - panel_key: fig08/J
   figure: Fig. 8
   figure_slug: fig08
@@ -1601,13 +1840,15 @@ panels:
   curation_action: new_gold_template
   template_disposition: paper_variant
   disposition_note: 新建铁律 12 金标模板 docking-3d-2d-panel（IJBM 2025 PyMOL 3D 受体-配体口袋渲染 + ProLIF 2D 原子互作组合面板，已转 ready）。
+  bbox: [0.0, 0.4213, 1.0, 0.5732]
+  skin_summary: IJBM 2025 虚线外框 5×2 分子对接三维与二维互作网格皮肤：青蓝/洋红 PyMOL 蛋白口袋配黑框放大深红配体（标注结合能与青色氢键距离）经黑箭头联接右侧 ProLIF 二维残基互作图与底栏三项图例。
 - panel_key: fig09/A
   figure: Fig. 9
   figure_slug: fig09
   panel: 9A
   panel_letter: A
   evidence_tier: local_recompute
-  template_id: null
+  template_id: ml-111-combo-auc-heatmap
   methods:
   - survival-prognosis-analysis
   script_path: code/panels/fig09/fig09_A.R
@@ -1615,16 +1856,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig09_notes.md
   description: Fig. 9A 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 9 多队列预后模型与生存曲线定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 ml-111-combo-auc-heatmap 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.0057, 0.0074, 0.4431, 0.9842]
+  theme_tokens_path: code/theme_tokens_wave4.R
+  skin_summary: IJBM 2025 ComplexHeatmap 77 模型三队列 C-index 矩阵与均值条皮肤：蓝绿-米白-琥珀连续色阶嵌三位小数数值，顶部绿/蓝/粉队列色条配红虚框高亮 GBM 行，右侧对齐钢蓝均值条图及数值。
 - panel_key: fig09/B
   figure: Fig. 9
   figure_slug: fig09
   panel: 9B
   panel_letter: B
   evidence_tier: local_recompute
-  template_id: null
+  template_id: km-paired-topbox-survminer
   methods:
   - survival-prognosis-analysis
   script_path: code/panels/fig09/fig09_B.R
@@ -1632,16 +1876,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig09_notes.md
   description: Fig. 9B 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 9 多队列预后模型与生存曲线定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 km-paired-topbox-survminer 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.4552, 0.0074, 0.537, 0.2438]
+  theme_tokens_path: code/theme_tokens_wave4.R
+  skin_summary: IJBM 2025 闭合黑框训练集风险分层与 KM 生存双联卡片皮肤：GSE14520 左半红/蓝风险排序散点配竖黑虚截断线，右半红 RS-low/深蓝 RS-high survminer 阶梯生存曲线、Log-rank P 与底部紧凑风险表。
 - panel_key: fig09/C
   figure: Fig. 9
   figure_slug: fig09
   panel: 9C
   panel_letter: C
   evidence_tier: local_recompute
-  template_id: null
+  template_id: km-paired-topbox-survminer
   methods:
   - survival-prognosis-analysis
   script_path: code/panels/fig09/fig09_C.R
@@ -1649,16 +1896,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig09_notes.md
   description: Fig. 9C 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 9 多队列预后模型与生存曲线定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 km-paired-topbox-survminer 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.4552, 0.2555, 0.537, 0.2438]
+  theme_tokens_path: code/theme_tokens_wave4.R
+  skin_summary: IJBM 2025 闭合黑框外验一风险分层与 KM 生存双联卡片皮肤：TCGA-LIHC 沿用 9B 同款双联卡片布局、锁定截断虚线与红/深蓝 KM 曲线及两行风险表。
 - panel_key: fig09/D
   figure: Fig. 9
   figure_slug: fig09
   panel: 9D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: null
+  template_id: km-paired-topbox-survminer
   methods:
   - survival-prognosis-analysis
   script_path: code/panels/fig09/fig09_D.R
@@ -1666,9 +1916,12 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig09_notes.md
   description: Fig. 9D 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 9 多队列预后模型与生存曲线定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 km-paired-topbox-survminer 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.4552, 0.5037, 0.537, 0.2438]
+  theme_tokens_path: code/theme_tokens_wave4.R
+  skin_summary: IJBM 2025 闭合黑框外验二风险分层与 KM 生存双联卡片皮肤：LIRI-JP 沿用 9B/9C 同款双联风险排序+KM 生存卡片与两行风险表皮肤。
 - panel_key: fig09/E
   figure: Fig. 9
   figure_slug: fig09
@@ -1686,6 +1939,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 9 多队列预后模型与生存曲线定制面板，保留于工作流 code/panels/。
+  bbox: [0.4552, 0.7518, 0.537, 0.24]
+  theme_tokens_path: code/theme_tokens_wave4.R
+  skin_summary: IJBM 2025 闭合外框双队列临床 C-index 渐变柱状误差棒皮肤：TCGA-LIHC 与 LIRI-JP 左右分面，暗猩红至淡粉单色阶柱体配黑 ±SE 误差棒及柱顶三位数值（GBM 加粗）。
 - panel_key: fig10/A
   figure: Fig. 10
   figure_slug: fig10
@@ -1703,6 +1959,9 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 10 泛癌 MBDS-EMT 关联定制面板，保留于工作流 code/panels/。
+  bbox: [0.0076, 0.0058, 0.3003, 0.2653]
+  theme_tokens_path: code/theme_tokens_wave4.R
+  skin_summary: IJBM 2025 开放 L 轴随机森林 OOB 误差收敛曲线皮肤：纯白画布单条粗紫红（#961496）连续折线展示 500 棵树收敛过程，无网格无冗余图例。
 - panel_key: fig10/B
   figure: Fig. 10
   figure_slug: fig10
@@ -1720,13 +1979,16 @@ panels:
   curation_action: paper_specific_only
   template_disposition: paper_specific_only
   disposition_note: IJBM 2025 Fig. 10 泛癌 MBDS-EMT 关联定制面板，保留于工作流 code/panels/。
+  bbox: [0.3143, 0.0058, 0.2354, 0.2653]
+  theme_tokens_path: code/theme_tokens_wave4.R
+  skin_summary: IJBM 2025 开放箭头轴 Hallmark 重要性紫阶水平条图皮肤：Top 10 通路按深紫红至淡丁香紫渐进排布，通路名称直接内嵌于条块左端（OXPHO 白字加粗），底轴配右向箭头。
 - panel_key: fig10/C
   figure: Fig. 10
   figure_slug: fig10
   panel: 10C
   panel_letter: C
   evidence_tier: local_recompute
-  template_id: null
+  template_id: pred-density-scatter
   methods:
   - gene-set-scoring
   script_path: code/panels/fig10/fig10_C.R
@@ -1734,16 +1996,19 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig10_notes.md
   description: Fig. 10C 复刻面板：TCGA 32 实体瘤泛癌（n=9,676）500 树随机森林 Hallmark 重要性、OOB 误差及 MBDS-EMT 汇总/分癌种关联
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 10 泛癌 MBDS-EMT 关联定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 pred-density-scatter 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.5562, 0.0058, 0.4352, 0.2653]
+  theme_tokens_path: code/theme_tokens_wave4.R
+  skin_summary: IJBM 2025 开放轴泛癌散点与边缘密度双联皮肤：32 癌种多色微点配粗正蓝 OLS 直线，顶右双侧附淡紫填充边缘密度曲线，左上斜体标注 R/p、右侧双列 32 癌种图例。
 - panel_key: fig10/D
   figure: Fig. 10
   figure_slug: fig10
   panel: 10D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: null
+  template_id: grouped-spearman-lm-scatter
   methods:
   - gene-set-scoring
   script_path: code/panels/fig10/fig10_D.R
@@ -1751,6 +2016,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig10_notes.md
   description: Fig. 10D 复刻面板：TCGA 32 实体瘤泛癌（n=9,676）500 树随机森林 Hallmark 重要性、OOB 误差及 MBDS-EMT 汇总/分癌种关联
-  curation_action: paper_specific_only
-  template_disposition: paper_specific_only
-  disposition_note: IJBM 2025 Fig. 10 泛癌 MBDS-EMT 关联定制面板，保留于工作流 code/panels/。
+  curation_action: reuse_style_adapt
+  template_disposition: paper_variant
+  disposition_note: 复用既有骨架 grouped-spearman-lm-scatter 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  bbox: [0.0076, 0.2779, 0.9841, 0.7155]
+  theme_tokens_path: code/theme_tokens_wave4.R
+  skin_summary: IJBM 2025 4×8 分面 32 实体瘤白底黑框标题相关散点皮肤：每癌种沿用 10C 同源专属半透明圆点色配统一正蓝 OLS 回归线及框内居中斜体 R/p，共享外缘坐标轴。
