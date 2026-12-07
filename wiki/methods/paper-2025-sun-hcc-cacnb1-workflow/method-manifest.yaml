@@ -89,12 +89,12 @@ steps:
   disposition_note: Stage 7 Phase 1 新增原生 Bulk 药敏实现分枝 drug-sensitivity-repositioning/ctrp-prrophetic-bulk-drug（原生 pRRophetic::calcPhenotype
     EB + powerTransform，全家族 BH FDR）。
 - step_id: 09_survival_77ml_dualtrack-1
-  title: 77 模型生存展示矩阵（Fig. 9A）与 Track A GSE14520 锁模 GBM 外部验证（Fig. 9B–D）
+  title: Track A 77 模型展示矩阵（Fig. 9A）与锁模 GBM 的训练集分层（Fig. 9B）及外部验证（Fig. 9C–D）
   script_path: code/09_survival_77ml_dualtrack.R
   method_disposition: reuse_impl
   method_id: survival-prognosis-analysis
   implementation_id: cox-km-fixed-cutpoint
-  disposition_note: 复用 survival-prognosis-analysis/cox-km-fixed-cutpoint 零泄漏口径：Track A 在 GSE14520 训练集内基于 20 个预注册候选模型、5 折 OOF 选定并锁定 GBM（含训练预处理与截断值），随后原样用于 TCGA-LIHC 与 HCCDB18（LIRI-JP）外部验证；明确区分 77 模型展示矩阵（Fig. 9A）与 20 候选锁模流程（Track A）的各自用途。
+  disposition_note: 复用 survival-prognosis-analysis/cox-km-fixed-cutpoint 零泄漏口径：Fig. 9A 展示 Track A 的 77 个模型，全部有效（231/231 C-index 单元格有限）；探索性 Track B 另有 75 个有效、2 个 NA。Track A 锁模流程在 GSE14520 训练集内基于 20 个预注册候选模型、5 折 OOF 选定并锁定 GBM（含训练预处理与截断值），用于 GSE14520 训练集分层（Fig. 9B）及 TCGA-LIHC 与 HCCDB18（LIRI-JP）外部验证（Fig. 9C–D）。
 - step_id: 09_survival_77ml_dualtrack-2
   title: Cox 比例风险 Schoenfeld 残差与 EPV 诊断门禁
   script_path: code/09_survival_77ml_dualtrack.R

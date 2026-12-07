@@ -118,7 +118,7 @@ derived_templates:
 - **步骤 2 · 肝硬化单细胞整合、CellChat 与 Monocle2 拟时序（Fig. 4–5）**：`code/04_scrna_gm_cellchat_monocle.R`，串联 `GSE136103` `Cirrhotic1` 3 份分选文库 `library_gsm` Harmony 校正（`Cirrhotic4` 单列敏感性）、114 代谢随机森林、CellChat 配受体推断（Fig. 4E `SPP1`、Fig. 4F/G `ANNEXIN`/`PARs`，`TGFb` 无显著信号）、Monocle2 DDRTree 轨迹与 Mfuzz 6 动态模式。
 - **步骤 3 · TCGA-LIHC WGCNA 与多组学/免疫微环境景观（Fig. 6–7）**：`code/06_tcga_wgcna_multiomics.R`，串联 `WGCNA::blockwiseModules()` + Pearson MM/GS、`clusterProfiler::enrichGO(BP)`、3 队列 WES 互斥、Sigminer 4 特征、5 Mb CNV 有符号幅度代理（`amp_proxy_score` / `del_proxy_score`）、450K 组内甲基化、CIBERSORT 22 免疫网络与 Thorsson 12 性状。
 - **步骤 4 · CTRP v2.0 `pRRophetic` 药敏、DepMap CERES 靶点筛查与 CACNB1 10 药结构对接（Fig. 8）**：`code/08a_tcga_mbds_ctrp_handoff.R` + `code/cadd/`，串联原生 `pRRophetic::calcPhenotype()`、DepMap CERES + 临床表达锁定 CACNB1、RDKit ADMET/PAINS、AutoDock Vina 对接与 ProLIF/PyMOL 渲染（10 个展示构象中 3 药检出 4 个 ProLIF 真氢键，盐桥均为 `none`）。
-- **步骤 5 · 77-ML 展示矩阵、Track A 锁模预后与泛癌 32 实体瘤 MBDS-EMT 关联（Fig. 9–10）**：`code/09_survival_77ml_dualtrack.R` + `code/10_pancancer_32cancers_emt_rf.R`，明确区分 Fig. 9A 77 模型展示矩阵与 Track A（`GSE14520` 20 候选 5 折 OOF 锁定 GBM 后外推验证 `TCGA-LIHC` 与 `HCCDB18/LIRI-JP`），附 Cox PH/EPV 诊断与 9,676 例泛癌 500 树随机森林及分癌种 EMT 关联。
+- **步骤 5 · 77-ML 展示矩阵、Track A 锁模预后与泛癌 32 实体瘤 MBDS-EMT 关联（Fig. 9–10）**：`code/09_survival_77ml_dualtrack.R` + `code/10_pancancer_32cancers_emt_rf.R`，Fig. 9A 展示 Track A 的 77 个模型且全部有效（231/231 C-index 单元格有限；探索性 Track B 另有 75 个有效、2 个 NA），Track A 在 `GSE14520` 训练集内基于 20 个预注册候选模型、5 折 OOF 锁定 GBM 用于 `GSE14520` 训练集分层（Fig. 9B）及 `TCGA-LIHC` 与 `HCCDB18（LIRI-JP）` 外部验证（Fig. 9C–D），附 Cox PH/EPV 诊断与 9,676 例泛癌 500 树随机森林及分癌种 EMT 关联。
 
 ## 代码
 
