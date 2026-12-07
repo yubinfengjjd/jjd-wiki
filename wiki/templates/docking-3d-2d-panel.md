@@ -2,7 +2,7 @@
 type: template
 id: docking-3d-2d-panel
 title: 分子对接三维口袋与二维互作组合图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/protein-ligand-docking
@@ -64,27 +64,56 @@ favorite: false
 
 ## 数据要求
 
-### docking_poses（docking-affinity-poses.csv）：分子对接亲和能、ProLIF 残基级真氢键/极性/疏水互作与 Top-1 复合物 PDB 路径汇总表 [[interfaces/docking-affinity-poses|分子对接亲和能与构象互作汇总表]]
+### docking_poses（docking-affinity-poses.csv）：分子对接亲和能、ProLIF 残基级真氢键/极性/疏水互作、Top-1 复合物 PDB（complex_pdb_path）与匹配键级配体 SDF/MOL2（ligand_sdf_path/ligand_mol2_path，必需）汇总表；可选 display_name、best_enantiomer 列 [[interfaces/docking-affinity-poses|分子对接亲和能与构象互作汇总表]]
 
-除 `docking-affinity-poses` 全部必需列外，本模板**强制要求**同时提供 `complex_pdb_path`（Top-1 蛋白-配体复合物 PDB）与 `ligand_sdf_path`（或 `ligand_mol2_path`，保留键级/芳香性与三维坐标的匹配配体结构；严禁静默回退到纯 PDB 猜键），渲染前自动核验重原子数、元素分子式及原地重原子 RMSD（`≤ 0.20 Å`、最大原子对 `≤ 0.35 Å`），拦截任何跨药错挂；可选读取 `display_name`（展示标题）与 `best_enantiomer`（`R`/`S` 构型标记）。
-
-2D 框渲染遵循三项确定性化学与清晰度规则：（1）**按链号+残基名+残基号 `(chain, resname, resnum)` 去重**，多链复合物自动在图面显式标注链号（如 `C:Asn392` / `D:Asn392`），同残基多重互作按 `ProLIF 真化学氢键 > 最短距离非氢键极性接触 > ProLIF 疏水接触` 合并；（2）**原生 ProLIF 疏水阈值透传**，`hydrophobic_max_dist_a` 直接透传给 `prolif.Fingerprint(..., count=True, parameters={"Hydrophobic": {"distance": ...}})`；（3）**外围残基上限**：默认最多显示 `max_2d_residues = 8` 项（按上述优先级确定性截断），全部未合并/未截断原始原子对明细完整保留在上游 `interactions_10drugs.tsv` 或方法输出表中。
+| 列 | 类型 | 必需 | 含义 |
+|---|---|---|---|
+| receptor_id | str | 必需 | 受体结构唯一标识（建议含 PDB ID、链 ID 与清洗版本） |
+| drug_name | str | 必需 | 配体/药物唯一名称或项目内唯一标识 |
+| vina_seed | int | 必需 | AutoDock Vina 显式随机种子；严禁为空 |
+| exhaustiveness | int | 必需 | Vina 搜索 exhaustiveness 参数 |
+| best_affinity_kcal_mol | float | 必需 | 最优 Vina docking score（kcal/mol 口径） |
+| mode_count | int | 必需 | 成功解析到的 Vina 输出构象数 |
+| redock_rmsd_angstrom | float | 可选 | 原生配体红对接重原子 RMSD（Å）；未执行红对接时为空 |
+| n_hbonds | int | 必需 | 严格满足供体-H...受体几何（D-A ≤3.5 Å，D-H...A ≥130°）的真氢键数量 |
+| hbond_residues | str | 必需 | 真氢键相关受体残基列表，按链、残基名与残基号记录 |
+| hbond_atom_pairs | str | 必需 | 真氢键配体原子-受体原子对及距离/角度明细，分号分隔 |
+| n_polar_contacts | int | 必需 | 不满足真氢键几何的 N/O/S 重原子极性接触（≤3.5 Å）数量 |
+| polar_contacts | str | 必需 | 非氢键极性接触相关受体残基列表，按链、残基名与残基号记录 |
+| hydrophobic_residues | str | 必需 | 疏水接触相关受体残基列表，按链、残基名与残基号记录 |
+| complex_pdb_path | str | 可选 | 受体与 Top-1 配体构象合并复合物文件路径（相对项目目录） |
 
 ### 可覆盖的 style
 
-- `n_cols`：`null`（`N=1` 自动 1 列、`N≥2` 自动 2 列；可设为 `1` 或 `2`）
-- `card_width_in` / `card_height_in`：`5.1` / `1.48`（单药卡片物理尺寸，英寸）
-- `dpi`：`300`（示例默认；期刊投稿可覆写为 `600`）
-- `helix_color` / `sheet_color` / `loop_color` / `ligand_color`：`"#00CCD9"` / `"#C705B8"` / `"#CC8F8F"` / `"#CC0F14"`
-- `hbond_3d_color` / `hbond_2d_color` / `polar_2d_color` / `hydrophobic_2d_color`：`"#D97706"` / `"#15803D"` / `"#2563EB"` / `"#C82333"`
+- `n_cols`：`null`
+- `card_width_in`：`5.1`
+- `card_height_in`：`1.48`
+- `dpi`：`300`
+- `font_family`：`"DejaVu Sans"`
+- `helix_color`：`"#00CCD9"`
+- `sheet_color`：`"#C705B8"`
+- `loop_color`：`"#CC8F8F"`
+- `ligand_color`：`"#CC0F14"`
+- `hbond_3d_color`：`"#D97706"`
+- `hbond_2d_color`：`"#15803D"`
+- `polar_2d_color`：`"#2563EB"`
+- `hydrophobic_2d_color`：`"#C82333"`
 - `cartoon_transparency`：`0.78`
-- `overview_turn_y` / `overview_turn_x` / `overview_zoom_buffer` / `overview_cyan_fill_ratio`：`8.0` / `-8.0` / `0.4` / `0.72`
+- `overview_turn_y`：`8.0`
+- `overview_turn_x`：`-8.0`
+- `overview_zoom_buffer`：`0.4`
+- `overview_cyan_fill_ratio`：`0.72`
 - `max_2d_residues`：`8`
-- `sort_order`：`"input"`（可选 `"affinity"` 或 `"alphabetical"`）
-- `show_score_badge` / `show_outer_frame` / `show_legend_strip`：`true` / `true` / `true`
-- `hbond_max_dist_a` / `hbond_min_angle_deg` / `polar_max_dist_a` / `hydrophobic_max_dist_a`：`3.5` / `130.0` / `3.5` / `4.5`
-- `export_atomic_panels`：`false`（设为 `true` 时同步输出逐药 `atomic_panels/fig_<drug>.{pdf,png}`）
-- `title`：`""`（默认留空守铁律 7A 图面纯净）
+- `show_score_badge`：`true`
+- `show_outer_frame`：`true`
+- `show_legend_strip`：`true`
+- `sort_order`：`"input"`
+- `hbond_max_dist_a`：`3.5`
+- `hbond_min_angle_deg`：`130.0`
+- `polar_max_dist_a`：`3.5`
+- `hydrophobic_max_dist_a`：`4.5`
+- `export_atomic_panels`：`false`
+- `title`：`""`
 
 ## 使用记录
 

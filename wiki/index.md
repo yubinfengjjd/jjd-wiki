@@ -30,7 +30,6 @@
 
 ### draft
 
-- [[templates/docking-3d-2d-panel|分子对接三维口袋与二维互作组合图]]
 
 ### ready
 
@@ -56,6 +55,7 @@
 - [[templates/corrplot-hclust-box-leader-matrix|全对称 corrplot 层次聚类黑框与右侧引线相关矩阵图]]
 - [[templates/circlize-quarterarc-multitrack-roe|共尺多轨90度circlize富集环图]]
 - [[templates/coexpr-module-enrich-bars|共表达模块功能富集分面条图]]
+- [[templates/docking-3d-2d-panel|分子对接三维口袋与二维互作组合图]]
 - [[templates/grouped-spearman-lm-scatter|分组Spearman回归散点图]]
 - [[templates/seurat-faceted-multibox-dotplot|分面独立多框标志基因气泡点图（Seurat风格+谱系色条）]]
 - [[templates/ml-decile-calibration-curve|十分位校准曲线+左上框图例]]

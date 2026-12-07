@@ -77,7 +77,7 @@ next_steps:
 - 分析用途：分子对接与结构药物设计
 - 输入接口：[[interfaces/protein-structure-pocket|受体结构清洗与对接口袋参数表]] · [[interfaces/ligand-library-table|小分子配体库 ADMET 与三维构象表]]
 - 输出接口：[[interfaces/docking-affinity-poses|分子对接亲和能与构象互作汇总表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/docking-3d-2d-panel|分子对接三维口袋与二维互作组合图]]（draft）
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/docking-3d-2d-panel|分子对接三维口袋与二维互作组合图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/protein-ligand-docking/code/autodock_vina_meeko.py](/files/wiki/methods/protein-ligand-docking/code/autodock_vina_meeko.py)
 - 下一步分析导航（Step N → Step N+1）：
