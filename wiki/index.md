@@ -148,7 +148,7 @@
 - [[methods/cell-type-annotation|细胞类型注释]] — 综合参考标签映射（SingleR）、CyCIF 多重蛋白表型聚类（scimap GMM）与泛癌预训练监督学习恶性/正常上皮判别（scMalignantFinder），为单细胞分配细胞类型与恶性状态（3 套已验证 R/Python 实现）。
 - [[methods/cell-cell-communication|细胞通讯与配受体网络分析]] — 基于已注释单细胞或空间转录组推断细胞亚群间配体-受体互作概率、信号通路层级强度及发送/接收角色；已封装原生 R CellChat 2.2 通讯网络与 Python CellPhoneDB 风格置换检验互作推断（3 套已验证 R/Python 实现）。
 - [[methods/immune-infiltration-tme|肿瘤微环境与免疫浸润评估]] — 基于 Bulk 转录组表达谱结合单细胞参考图谱（BayesPrism 贝叶斯 in silico 反卷积）及 CIBERSORT/ssGSEA/ESTIMATE 等策略定量肿瘤微环境细胞浸润丰度，并关联分子分型与临床预后；已内置原生 R BayesPrism 可执行实现并在真实 TCGA-PAAD 队列验证。
-- [[methods/drug-sensitivity-repositioning|药物敏感性预测、CMap 重定位与靶点关联分析]] — 基于体外细胞系药敏特征库（GDSC/CTRP/PRISM）、单细胞药敏重定位模拟（beyondcell PSc）及 DepMap CRISPR 基因依赖性验证预测细胞亚群与分子分型的治疗脆弱性；已内置原生 R beyondcell 单细胞药敏打分可执行实现。
+- [[methods/drug-sensitivity-repositioning|药物敏感性预测、CMap 重定位与靶点关联分析]] — 基于体外细胞系药敏特征库（GDSC/CTRP/PRISM）、Bulk 队列 pRRophetic 岭回归药敏预测、单细胞药敏重定位模拟（beyondcell PSc）及 DepMap CRISPR 基因依赖性验证预测细胞亚群与分子分型的治疗脆弱性；已内置原生 R beyondcell 单细胞与 pRRophetic Bulk CTRP 两条可执行实现。
 - [[methods/molecular-subtyping-clustering|表达谱无监督聚类、分子分型与降维排序]] — 面向 Bulk 转录组、单细胞与多组学矩阵执行无监督分层聚类、共识聚类（ConsensusClusterPlus / MOVICS 等分子分型）、多供体 GeneNMF 瘤内共识元程序分解（含 SVD 矩阵秩预检与 UCell 活性评分）以及 PCA/PCoA/PERMANOVA(Adonis) 群落与亚型方差解释分析。
 - [[methods/set-intersection-and-group-stats|集合交集与通用组间统计分析]] — 提供多集合交集定量（Venn / UpSet）、多变量两两相关性与距离检验、组间分布假设检验（Wilcoxon / Kruskal-Wallis / PERMANOVA）及探索性降维排序（PCA / PCoA）的通用分析规范与模板桥接。
 

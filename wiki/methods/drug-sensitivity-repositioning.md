@@ -26,12 +26,16 @@ cite:
 - 'Maeser D, Gruener RF, Huang RS. oncoPredict: an R package for predicting in vivo
   or cancer patient drug response and biomarkers from cell line screening data. Briefings
   in Bioinformatics, 2021.'
+- 'Geeleher P, Cox NJ, Huang RS. pRRophetic: an R package for prediction of clinical
+  chemotherapeutic response from tumor gene expression levels. PLoS ONE, 2014.'
 favorite: false
 method_kind: analysis
 purposes:
 - 差异与功能分析
-summary: 基于体外细胞系药敏特征库（GDSC/CTRP/PRISM）、单细胞药敏重定位模拟（beyondcell PSc）及 DepMap CRISPR 基因依赖性验证预测细胞亚群与分子分型的治疗脆弱性；已内置原生
-  R beyondcell 单细胞药敏打分可执行实现。
+- 靶点发现与药敏重定位
+summary: 基于体外细胞系药敏特征库（GDSC/CTRP/PRISM）、Bulk 队列 pRRophetic 岭回归药敏预测、单细胞药敏重定位模拟（beyondcell
+  PSc）及 DepMap CRISPR 基因依赖性验证预测细胞亚群与分子分型的治疗脆弱性；已内置原生 R beyondcell 单细胞与 pRRophetic
+  Bulk CTRP 两条可执行实现。
 data_contract:
   input: 组间差异基因表达特征 bulk-de-table（供 CMap 富集）、临床队列标准化表达谱（供 pRRophetic/oncoPredict 药敏预测）及候选靶点基因
     list candidate-biomarker-list。
@@ -84,20 +88,32 @@ implementations:
   - beyondcell
   - utils
   verification: verification/beyondcell-scrna-drug.json
+- id: ctrp-prrophetic-bulk-drug
+  title: 原生 pRRophetic Bulk 队列 CTRP 岭回归药敏预测与亚组关联分析
+  impl_tier: variant
+  language: R
+  modality: bulk-RNA
+  source_paper: 2025-sun-hcc-cacnb1
+  entrypoint: code/ctrp_prrophetic_bulk_drug.R:run_ctrp_prrophetic_bulk_drug
+  dependencies:
+  - pRRophetic
+  - stats
+  - utils
+  verification: verification/ctrp-prrophetic-bulk-drug.json
 ---
 # 药物敏感性预测、CMap 重定位与靶点关联分析
 
 <!-- facts:start -->
 - 来源：依据文献 / 官方文档编写
 - 许可证：仅供个人研究参考
-- 引用：Subramanian A, et al. A Next Generation Connectivity Map (CMap) L1000 Platform and the First 1,000,000 Profiles. Cell, 2017.；Maeser D, Gruener RF, Huang RS. oncoPredict: an R package for predicting in vivo or cancer patient drug response and biomarkers from cell line screening data. Briefings in Bioinformatics, 2021.
+- 引用：Subramanian A, et al. A Next Generation Connectivity Map (CMap) L1000 Platform and the First 1,000,000 Profiles. Cell, 2017.；Maeser D, Gruener RF, Huang RS. oncoPredict: an R package for predicting in vivo or cancer patient drug response and biomarkers from cell line screening data. Briefings in Bioinformatics, 2021.；Geeleher P, Cox NJ, Huang RS. pRRophetic: an R package for prediction of clinical chemotherapeutic response from tumor gene expression levels. PLoS ONE, 2014.
 - 标签：computational-drug-design、network-pharmacology、transcriptomics
-- 分析用途：差异与功能分析
+- 分析用途：差异与功能分析、靶点发现与药敏重定位
 - 输入接口：[[interfaces/bulk-de-table|bulk 差异表达结果表]] · [[interfaces/candidate-biomarker-list|多算法筛选候选特征基因表]]
 - 输出接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]（ready） · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/drug-sensitivity-repositioning/code/beyondcell_scrna_drug.R](/files/wiki/methods/drug-sensitivity-repositioning/code/beyondcell_scrna_drug.R)
+- 代码模板：[methods/drug-sensitivity-repositioning/code/beyondcell_scrna_drug.R](/files/wiki/methods/drug-sensitivity-repositioning/code/beyondcell_scrna_drug.R) · [methods/drug-sensitivity-repositioning/code/ctrp_prrophetic_bulk_drug.R](/files/wiki/methods/drug-sensitivity-repositioning/code/ctrp_prrophetic_bulk_drug.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：联合高风险亚组生存特征筛选获益人群**（触发条件：验证候选药物敏感组或目标基因抑制表型与患者临床预后的关系时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
   - **方向 2：探索候选药物靶点在共表达/PPI 网络中的拓扑位置**（触发条件：进一步分析敏感药物对应靶蛋白在核心互作模块或信号通路中的协同调控角色时；中间表：highlight-gene-sets；分析模版：methods/coexpression-ppi-network、methods/gene-set-enrichment；可视化模版：无）
@@ -133,7 +149,9 @@ implementations:
 
 ## 代码
 
-本锚点页当前尚未封装独立可运行的本库 R/Python 分析模块。请参考下方的 FigureYa L1 参考源码配方（、）查看 CMap 化合物富集、亚组药敏预测与药物靶点火山图源码。
+已内置两条独立可执行的原生 R 实现分枝（均带隔离验证夹具与 `params_used` 收据）：
+- **单细胞药敏打分（`beyondcell-scrna-drug`）**：`code/beyondcell_scrna_drug.R:run_beyondcell_drug`，面向 `scRNA-seq` 计数矩阵执行原生 `beyondcell::bcScore()` 药敏特征打分。
+- **Bulk 队列 CTRP 药敏预测（`ctrp-prrophetic-bulk-drug`）**：`code/ctrp_prrophetic_bulk_drug.R:run_ctrp_prrophetic_bulk_drug`，面向 `bulk-RNA` 表达矩阵调用原生 `pRRophetic::calcPhenotype()`（默认 `batch_correct="eb"`、`power_transform=TRUE`、`fdr_method="BH"`、`min_overlap_genes=200L`），输出按完整可检药家族校正的 Pearson/Wilcoxon 关联表与 `direction_note = "CTRP lower predicted AUC = higher sensitivity"`。
 
 ## 输出
 

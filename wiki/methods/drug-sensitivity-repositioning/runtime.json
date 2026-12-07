@@ -29,6 +29,36 @@
           "beyondcell_scrna_drug.R:run_beyondcell_drug"
         ]
       }
+    },
+    {
+      "id": "ctrp-prrophetic-bulk-drug",
+      "entry": "code/ctrp_prrophetic_bulk_drug.R",
+      "entry_function": "run_ctrp_prrophetic_bulk_drug",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/ctrp_prrophetic_bulk_drug.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "pRRophetic",
+          "stats",
+          "utils"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "写出 params_used.json 参数收据"
+        }
+      },
+      "source": {
+        "package": "pRRophetic",
+        "license": "GPL-2",
+        "functions": [
+          "ctrp_prrophetic_bulk_drug.R:run_ctrp_prrophetic_bulk_drug"
+        ]
+      }
     }
   ]
 }
