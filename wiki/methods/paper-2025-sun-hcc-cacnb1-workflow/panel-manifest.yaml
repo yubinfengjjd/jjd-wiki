@@ -971,7 +971,7 @@ panels:
   panel: 5D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: monocle2-ddrtree-pseudotime-ridges
+  template_id: null
   methods:
   - trajectory-inference
   - gene-set-scoring
@@ -980,9 +980,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig05_notes.md
   description: Fig. 5D 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 monocle2-ddrtree-pseudotime-ridges 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 单细胞间充质状态轨迹与拟时序插图定制面板（不含下方对齐密度山脊），保留于工作流 code/panels/。
   bbox: [0.4648, 0.0066, 0.2963, 0.2254]
   theme_tokens_path: code/theme_tokens_wave2.R
   skin_summary: IJBM 2025 开放 L 轴 Monocle2 DDRTree 轨迹与右上嵌框皮肤：绿/粉/蓝三状态细胞沿黑色主干曲线排布，右上独立黑框内嵌蓝阶 Pseudotime 渐变小轨迹图与水平色条。
@@ -992,7 +992,7 @@ panels:
   panel: 5E
   panel_letter: E
   evidence_tier: local_recompute
-  template_id: gam-pseudotime-gene-curves
+  template_id: null
   methods:
   - trajectory-inference
   - gene-set-scoring
@@ -1001,9 +1001,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig05_notes.md
   description: Fig. 5E 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 gam-pseudotime-gene-curves 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 COL1A2 与 MYH11 同轴双基因预计算 LOESS 拟时序曲线定制面板（非 GAM 分面），保留于工作流 code/panels/。
   bbox: [0.7695, 0.0066, 0.2222, 0.2254]
   theme_tokens_path: code/theme_tokens_wave2.R
   skin_summary: IJBM 2025 开放 L 轴双基因拟时序平滑曲线皮肤：COL1A2 正蓝与 MYH11 正红预计算 LOESS 粗线配浅灰 95% CI 丝带，去图例直接以同色粗体字内标基因名。
@@ -1055,7 +1055,7 @@ panels:
   panel: 5H
   panel_letter: H
   evidence_tier: local_recompute
-  template_id: grouped-spearman-lm-scatter
+  template_id: null
   methods:
   - trajectory-inference
   - gene-set-scoring
@@ -1064,9 +1064,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig05_notes.md
   description: Fig. 5H 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 grouped-spearman-lm-scatter 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 N_Glycan_Biosynthesis 与拟时序 Pearson 相关散点及 LOESS 曲线定制面板，保留于工作流 code/panels/。
   bbox: [0.7619, 0.4377, 0.2302, 0.1651]
   theme_tokens_path: code/theme_tokens_wave2.R
   skin_summary: IJBM 2025 开放 L 轴三状态着色拟时序相关散点皮肤：绿 HSC/粉 Intermediate/蓝 MFB 实心圆点叠加深灰 LOESS 平滑线与灰 CI 丝带，右上标注 r/p、底部横排三状态图例。
@@ -1139,7 +1139,7 @@ panels:
   panel: 5L
   panel_letter: L
   evidence_tier: local_recompute
-  template_id: ml-multimodel-roc-panel
+  template_id: null
   methods:
   - trajectory-inference
   - gene-set-scoring
@@ -1148,9 +1148,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig05_notes.md
   description: Fig. 5L 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 ml-multimodel-roc-panel 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 11 曲线多通路 ROC 定制面板（含普通图例与单 Combine AUC 标注），保留于工作流 code/panels/。
   bbox: [0.741, 0.7492, 0.2513, 0.2436]
   theme_tokens_path: code/theme_tokens_wave2.R
   skin_summary: IJBM 2025 开放 L 轴 11 曲线多模型 ROC 皮肤：粗橙色 Combine 主曲线（AUC=0.9807）配黑色粗箭头指向，叠印 10 条彩色单通路阶梯 ROC 曲线与右下无框多行图例。
@@ -1223,7 +1223,7 @@ panels:
   panel: 6D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: coexpr-module-enrich-bars
+  template_id: null
   methods:
   - coexpression-ppi-network
   - gene-set-enrichment
@@ -1232,9 +1232,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig06_notes.md
   description: Fig. 6D 复刻面板：TCGA-LIHC WGCNA 模块聚类树与相关性热图、turquoise/yellow 模块 MM-GS 2D KDE/OLS 与 GO/BP 富集
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 coexpr-module-enrich-bars 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 6 WGCNA Turquoise 单模块 GO BP -log10(q) 连续渐变色条水平富集柱图定制面板，保留于工作流 code/panels/。
   bbox: [0.501, 0.0138, 0.4907, 0.4813]
   theme_tokens_path: code/theme_tokens_wave2.R
   skin_summary: IJBM 2025 开放 L 轴模块 GO BP 猩红渐变水平富集条图皮肤：Turquoise 模块 Top 10 通路按 -log10(q) 降序排布粉红至暗红无描边条块，右侧内嵌无框垂直色条。
@@ -1244,7 +1244,7 @@ panels:
   panel: 6E
   panel_letter: E
   evidence_tier: local_recompute
-  template_id: coexpr-module-enrich-bars
+  template_id: null
   methods:
   - coexpression-ppi-network
   - gene-set-enrichment
@@ -1253,9 +1253,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig06_notes.md
   description: Fig. 6E 复刻面板：TCGA-LIHC WGCNA 模块聚类树与相关性热图、turquoise/yellow 模块 MM-GS 2D KDE/OLS 与 GO/BP 富集
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 coexpr-module-enrich-bars 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 6 WGCNA Yellow 单模块 GO BP -log10(q) 连续渐变色条水平富集柱图定制面板，保留于工作流 code/panels/。
   bbox: [0.501, 0.5069, 0.4907, 0.4813]
   theme_tokens_path: code/theme_tokens_wave2.R
   skin_summary: IJBM 2025 开放 L 轴模块 GO BP 钴蓝渐变水平富集条图皮肤：Yellow 模块与 6D 等宽锁轴，按 -log10(q) 映射淡蓝至深钴蓝条块并右嵌无框垂直色条。
@@ -1765,7 +1765,7 @@ panels:
   panel: 8G
   panel_letter: G
   evidence_tier: local_recompute
-  template_id: grouped-spearman-lm-scatter
+  template_id: null
   methods:
   - drug-sensitivity-repositioning
   - depmap-ceres-target-screen
@@ -1774,9 +1774,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig08_notes.md
   description: Fig. 8G 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 grouped-spearman-lm-scatter 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 8 CACNB1 表达与 MBDS Pearson 相关散点及预计算 OLS 95% CI 定制面板，保留于工作流 code/panels/。
   bbox: [0.3785, 0.2099, 0.2025, 0.2053]
   theme_tokens_path: code/theme_tokens_wave3.R
   skin_summary: IJBM 2025 开放 L 轴表达相关散点线性回归皮肤：橘橙实心圆点叠加深橙 OLS 回归线与浅橙 95% CI 丝带，右下角简洁标注相关系数 r 与科学计数 P 值。
@@ -1807,7 +1807,7 @@ panels:
   panel: 8I
   panel_letter: I
   evidence_tier: local_recompute
-  template_id: grouped-spearman-lm-scatter
+  template_id: null
   methods:
   - drug-sensitivity-repositioning
   - depmap-ceres-target-screen
@@ -1816,9 +1816,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig08_notes.md
   description: Fig. 8I 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 grouped-spearman-lm-scatter 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 8 DepMap 22 株肝癌细胞 CACNB1 CERES 与 MBDS Pearson 相关散点及预计算 OLS 95% CI 定制面板，保留于工作流 code/panels/。
   bbox: [0.7897, 0.2099, 0.2025, 0.2053]
   theme_tokens_path: code/theme_tokens_wave3.R
   skin_summary: IJBM 2025 开放 L 轴 22 株肝癌细胞 CERES 相关散点回归皮肤：宝蓝圆点配蓝色 OLS 直线、浅蓝 95% CI 丝带与顶部 y=0 红虚参考线，左下角如实标注 r 与 p=0.089。
@@ -1848,7 +1848,7 @@ panels:
   panel: 9A
   panel_letter: A
   evidence_tier: local_recompute
-  template_id: ml-111-combo-auc-heatmap
+  template_id: null
   methods:
   - survival-prognosis-analysis
   script_path: code/panels/fig09/fig09_A.R
@@ -1856,9 +1856,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig09_notes.md
   description: Fig. 9A 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 ml-111-combo-auc-heatmap 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 9 77 组生存机器学习 C-index 矩阵与均值条定制面板（生存 C-index 口径），保留于工作流 code/panels/。
   bbox: [0.0057, 0.0074, 0.4431, 0.9842]
   theme_tokens_path: code/theme_tokens_wave4.R
   skin_summary: IJBM 2025 ComplexHeatmap 77 模型三队列 C-index 矩阵与均值条皮肤：蓝绿-米白-琥珀连续色阶嵌三位小数数值，顶部绿/蓝/粉队列色条配红虚框高亮 GBM 行，右侧对齐钢蓝均值条图及数值。
@@ -1868,7 +1868,7 @@ panels:
   panel: 9B
   panel_letter: B
   evidence_tier: local_recompute
-  template_id: km-paired-topbox-survminer
+  template_id: null
   methods:
   - survival-prognosis-analysis
   script_path: code/panels/fig09/fig09_B.R
@@ -1876,9 +1876,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig09_notes.md
   description: Fig. 9B 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 km-paired-topbox-survminer 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 9 GSE14520 训练集风险排序散点 + 带风险表 KM 生存双联卡片定制面板，保留于工作流 code/panels/。
   bbox: [0.4552, 0.0074, 0.537, 0.2438]
   theme_tokens_path: code/theme_tokens_wave4.R
   skin_summary: IJBM 2025 闭合黑框训练集风险分层与 KM 生存双联卡片皮肤：GSE14520 左半红/蓝风险排序散点配竖黑虚截断线，右半红 RS-low/深蓝 RS-high survminer 阶梯生存曲线、Log-rank P 与底部紧凑风险表。
@@ -1888,7 +1888,7 @@ panels:
   panel: 9C
   panel_letter: C
   evidence_tier: local_recompute
-  template_id: km-paired-topbox-survminer
+  template_id: null
   methods:
   - survival-prognosis-analysis
   script_path: code/panels/fig09/fig09_C.R
@@ -1896,9 +1896,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig09_notes.md
   description: Fig. 9C 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 km-paired-topbox-survminer 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 9 TCGA-LIHC 外验一风险排序散点 + 带风险表 KM 生存双联卡片定制面板，保留于工作流 code/panels/。
   bbox: [0.4552, 0.2555, 0.537, 0.2438]
   theme_tokens_path: code/theme_tokens_wave4.R
   skin_summary: IJBM 2025 闭合黑框外验一风险分层与 KM 生存双联卡片皮肤：TCGA-LIHC 沿用 9B 同款双联卡片布局、锁定截断虚线与红/深蓝 KM 曲线及两行风险表。
@@ -1908,7 +1908,7 @@ panels:
   panel: 9D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: km-paired-topbox-survminer
+  template_id: null
   methods:
   - survival-prognosis-analysis
   script_path: code/panels/fig09/fig09_D.R
@@ -1916,9 +1916,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig09_notes.md
   description: Fig. 9D 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 km-paired-topbox-survminer 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 9 LIRI-JP 外验二风险排序散点 + 带风险表 KM 生存双联卡片定制面板，保留于工作流 code/panels/。
   bbox: [0.4552, 0.5037, 0.537, 0.2438]
   theme_tokens_path: code/theme_tokens_wave4.R
   skin_summary: IJBM 2025 闭合黑框外验二风险分层与 KM 生存双联卡片皮肤：LIRI-JP 沿用 9B/9C 同款双联风险排序+KM 生存卡片与两行风险表皮肤。
@@ -1988,7 +1988,7 @@ panels:
   panel: 10C
   panel_letter: C
   evidence_tier: local_recompute
-  template_id: pred-density-scatter
+  template_id: null
   methods:
   - gene-set-scoring
   script_path: code/panels/fig10/fig10_C.R
@@ -1996,9 +1996,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig10_notes.md
   description: Fig. 10C 复刻面板：TCGA 32 实体瘤泛癌（n=9,676）500 树随机森林 Hallmark 重要性、OOB 误差及 MBDS-EMT 汇总/分癌种关联
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 pred-density-scatter 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 10 泛癌 32 癌种分类着色 MBDS-EMT Pearson OLS 散点与平滑边缘密度定制面板，保留于工作流 code/panels/。
   bbox: [0.5562, 0.0058, 0.4352, 0.2653]
   theme_tokens_path: code/theme_tokens_wave4.R
   skin_summary: IJBM 2025 开放轴泛癌散点与边缘密度双联皮肤：32 癌种多色微点配粗正蓝 OLS 直线，顶右双侧附淡紫填充边缘密度曲线，左上斜体标注 R/p、右侧双列 32 癌种图例。
@@ -2008,7 +2008,7 @@ panels:
   panel: 10D
   panel_letter: D
   evidence_tier: local_recompute
-  template_id: grouped-spearman-lm-scatter
+  template_id: null
   methods:
   - gene-set-scoring
   script_path: code/panels/fig10/fig10_D.R
@@ -2016,9 +2016,9 @@ panels:
   - 01_analysis/panel_data_contract.yaml
   notes_file: notes/fig10_notes.md
   description: Fig. 10D 复刻面板：TCGA 32 实体瘤泛癌（n=9,676）500 树随机森林 Hallmark 重要性、OOB 误差及 MBDS-EMT 汇总/分癌种关联
-  curation_action: reuse_style_adapt
-  template_disposition: paper_variant
-  disposition_note: 复用既有骨架 grouped-spearman-lm-scatter 并 100% 覆写 Sun 2025 IJBM 原刊皮肤（paper_variant，非 reuse_identical）。
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 10 32 实体瘤分面 MBDS-EMT Pearson 相关散点定制面板，保留于工作流 code/panels/。
   bbox: [0.0076, 0.2779, 0.9841, 0.7155]
   theme_tokens_path: code/theme_tokens_wave4.R
   skin_summary: IJBM 2025 4×8 分面 32 实体瘤白底黑框标题相关散点皮肤：每癌种沿用 10C 同源专属半透明圆点色配统一正蓝 OLS 回归线及框内居中斜体 R/p，共享外缘坐标轴。

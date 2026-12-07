@@ -1786,3 +1786,5 @@
 ## [2026-12-07 07:41 UTC] Stage 8 Gate 4 final wording: Track A 77/77 in Fig 9A and 9B train vs 9C-D external
 
 ## [2026-12-07 07:45 UTC] ready paper-2025-sun-hcc-cacnb1-workflow
+
+## [2026-12-07 19:51 UTC] Item #299 Track B R2: align Sun 2025 skeleton contracts (19/95 across 9 ready templates) and refresh workflow facts
