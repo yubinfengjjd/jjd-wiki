@@ -212,4 +212,33 @@ for (fp in out_files) {
 }
 cat("PASS\n")
 
-cat("[ALL 8/8 NEGATIVE COUNTEREXAMPLE TESTS PASSED]\n")
+# 9. Factor-encoded numeric score exact equivalence vs numeric (never silent factor-level code coercion)
+cat("[Test 9/10] Factor vs numeric score exact equivalence & non-numeric factor rejection ... ")
+meta_fac <- meta_df
+meta_fac$score <- factor(as.character(meta_df$score), levels = rev(sort(unique(as.character(meta_df$score)))))
+res_fac <- run_ctrp_prrophetic_bulk_drug(tr_expr_df, tr_auc_df, te_expr_df, meta_fac, min_overlap_genes = 20L)
+stopifnot(
+  identical(base_res$drug_summary$drug, res_fac$drug_summary$drug),
+  max(abs(base_res$drug_summary$r - res_fac$drug_summary$r)) < 1e-12,
+  max(abs(base_res$drug_summary$p_value - res_fac$drug_summary$p_value)) < 1e-12,
+  max(abs(base_res$drug_summary$fdr - res_fac$drug_summary$fdr)) < 1e-12
+)
+meta_bad_fac <- meta_df
+meta_bad_fac$score <- factor(paste0("bad_", seq_len(nrow(meta_df))))
+expect_error(run_ctrp_prrophetic_bulk_drug(tr_expr_df, tr_auc_df, te_expr_df, meta_bad_fac, min_overlap_genes = 20L), "non-numeric")
+cat("PASS\n")
+
+# 10. Unsupported batch_correct='standardize' rejected upfront + pre-pRRophetic gene count note
+cat("[Test 10/10] batch_correct='standardize' upfront rejection & pre-pRRophetic gene count field ... ")
+expect_error(
+  run_ctrp_prrophetic_bulk_drug(tr_expr_df, tr_auc_df, te_expr_df, meta_df, batch_correct = "standardize", min_overlap_genes = 20L),
+  "eb.*qn.*none"
+)
+stopifnot(
+  identical(base_res$params_used$n_genes_pre_prrophetic_positive_var, 60L),
+  identical(base_res$params_used$n_genes_effective, 60L),
+  grepl("doVariableSelection", base_res$params_used$prrophetic_low_var_filter_note)
+)
+cat("PASS\n")
+
+cat("[ALL 10/10 NEGATIVE COUNTEREXAMPLE & REGRESSION TESTS PASSED]\n")

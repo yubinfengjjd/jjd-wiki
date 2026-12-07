@@ -83,7 +83,23 @@ stopifnot(
   max(abs(res$drug_summary$fdr - res_shuf$drug_summary$fdr)) < 1e-12
 )
 
-# Negative guards: zero overlap, duplicate sample_id, missing group column
+# Factor-encoded numeric score MUST match numeric score exactly (never coerce factor level codes)
+meta_fac <- meta_df
+meta_fac$score <- factor(as.character(meta_df$score))
+res_fac <- run_ctrp_prrophetic_bulk_drug(
+  train_expr = tr_expr_df,
+  train_auc  = tr_auc_df,
+  test_expr  = te_expr_df,
+  sample_meta = meta_fac,
+  min_overlap_genes = 20L
+)
+stopifnot(
+  identical(res$drug_summary$drug, res_fac$drug_summary$drug),
+  max(abs(res$drug_summary$r - res_fac$drug_summary$r)) < 1e-12,
+  max(abs(res$drug_summary$p_value - res_fac$drug_summary$p_value)) < 1e-12
+)
+
+# Negative guards: zero overlap, duplicate sample_id, missing group column, unsupported batch_correct
 te_disjoint <- te_expr_df
 te_disjoint$gene <- paste0("UNMATCHED_", seq_len(nrow(te_disjoint)))
 expect_error(run_ctrp_prrophetic_bulk_drug(tr_expr_df, tr_auc_df, te_disjoint, meta_df, min_overlap_genes = 20L))
@@ -93,6 +109,8 @@ expect_error(run_ctrp_prrophetic_bulk_drug(tr_expr_df, tr_auc_df, te_expr_df, me
 
 meta_nogrp <- meta_df[, c("sample_id", "score"), drop = FALSE]
 expect_error(run_ctrp_prrophetic_bulk_drug(tr_expr_df, tr_auc_df, te_expr_df, meta_nogrp, min_overlap_genes = 20L))
+
+expect_error(run_ctrp_prrophetic_bulk_drug(tr_expr_df, tr_auc_df, te_expr_df, meta_df, batch_correct = "standardize", min_overlap_genes = 20L))
 
 # Zero absolute-path leakage guard on written params_used.json
 pj_txt <- paste(readLines(file.path(args$out, "params_used.json"), warn = FALSE), collapse = "\n")

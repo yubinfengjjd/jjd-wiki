@@ -132,8 +132,8 @@ run_ctrp_prrophetic_bulk_drug <- function(
     stop("Missing required R package: pRRophetic")
   }
   if (!is.character(batch_correct) || length(batch_correct) != 1L ||
-      !(batch_correct %in% c("eb", "qn", "none", "standardize"))) {
-    stop("batch_correct must be one of 'eb', 'qn', 'none', 'standardize'")
+      !(batch_correct %in% c("eb", "qn", "none"))) {
+    stop("batch_correct must be one of 'eb', 'qn', 'none' (native pRRophetic::homogenizeData options)")
   }
   if (!.ctrp_is_scalar_flag(power_transform)) {
     stop("power_transform must be TRUE or FALSE")
@@ -193,7 +193,25 @@ run_ctrp_prrophetic_bulk_drug <- function(
     stop("sample_meta sample_id_col contains duplicate sample IDs")
   }
 
-  meta_scores <- suppressWarnings(as.numeric(sample_meta[[score_col]]))
+  raw_scores <- sample_meta[[score_col]]
+  if (is.factor(raw_scores)) {
+    raw_chr <- as.character(raw_scores)
+    non_empty_s <- !is.na(raw_chr) & nzchar(trimws(raw_chr))
+    meta_scores <- suppressWarnings(as.numeric(trimws(raw_chr)))
+    if (any(non_empty_s & is.na(meta_scores))) {
+      stop(sprintf("score_col '%s' is a factor containing non-numeric level labels", score_col))
+    }
+  } else if (is.character(raw_scores)) {
+    non_empty_s <- !is.na(raw_scores) & nzchar(trimws(raw_scores))
+    meta_scores <- suppressWarnings(as.numeric(trimws(raw_scores)))
+    if (any(non_empty_s & is.na(meta_scores))) {
+      stop(sprintf("score_col '%s' is character and contains non-numeric strings", score_col))
+    }
+  } else if (is.numeric(raw_scores)) {
+    meta_scores <- as.numeric(raw_scores)
+  } else {
+    stop(sprintf("score_col '%s' must be numeric or numeric-formatted character/factor", score_col))
+  }
   meta_groups <- as.character(sample_meta[[group_col]])
 
   # Align training CCLs in deterministic C-locale order
@@ -446,7 +464,12 @@ run_ctrp_prrophetic_bulk_drug <- function(
     n_genes_train_input = as.integer(nrow(tr_expr)),
     n_genes_test_input = as.integer(nrow(te_expr)),
     n_genes_overlap = as.integer(n_genes_overlap),
+    n_genes_pre_prrophetic_positive_var = as.integer(length(eff_genes)),
     n_genes_effective = as.integer(length(eff_genes)),
+    prrophetic_low_var_filter_note = sprintf(
+      "n_genes_pre_prrophetic_positive_var=%d enter pRRophetic::calcPhenotype(); pRRophetic internally drops the lowest %.0f%% varying genes via doVariableSelection() per drug",
+      length(eff_genes), 100 * as.numeric(remove_low_varying_genes)
+    ),
     n_drugs_input = as.integer(n_drugs_input),
     n_drugs_screened = as.integer(length(cand_drugs)),
     n_drugs_effective = as.integer(length(eff_drugs)),

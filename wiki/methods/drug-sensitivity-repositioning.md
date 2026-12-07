@@ -161,7 +161,8 @@ implementations:
 
 - `drug_reference`：GDSC1 / GDSC2 / CTRP / PRISM / CMap L1000。
 - `signature_size`：CMap 上下调输入基因数阈值。
-- `batchCorrect`：训练集与测试队列的标准化方式（如 `eb` / `qn` / `standardize`）。
+- `batch_correct`（`batchCorrect`）：原生 `pRRophetic::homogenizeData()` 支持的批次校正方式，严格限定 `eb`（ComBat 经验贝叶斯，默认）/ `qn`（分位数归一化）/ `none`（不校正），传入不支持取值在拟合前显式报错。
+- `remove_low_varying_genes` 与基因计数口径：`params_used` 中的 `n_genes_overlap` 为训练/测试矩阵原始基因名交集数，`n_genes_pre_prrophetic_positive_var`（同 `n_genes_effective`）为进入 `pRRophetic::calcPhenotype()` 前在双队列均具正方差的基因数；随后 `pRRophetic` 内部按 `remove_low_varying_genes`（默认 `0.2`）调用 `doVariableSelection()` 剔除低方差基因再拟合岭回归。
 
 ## 上一步 / 下一步
 
