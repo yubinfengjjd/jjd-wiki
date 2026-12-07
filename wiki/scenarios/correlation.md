@@ -90,7 +90,7 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[templates/grouped-spearman-lm-scatter|分组Spearman回归散点图]] | L2 | ready · 可用 | 基因 × 免疫浸润相关点图与散点 |
+| [[templates/grouped-spearman-lm-scatter|分组Spearman回归散点图]] | L2 | ready | 基因 × 免疫浸润相关点图与散点 |
 | [[templates/pred-density-scatter|密度散点与边缘分布]] | L2 | ready · 可用 | 密度散点与边缘分布（L2） |
 <!-- facts:end -->
 

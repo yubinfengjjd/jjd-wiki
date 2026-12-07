@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-07T04:31:46.409887+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/docking-3d-2d-panel/spec.json": "83cf1bb0051a0815755cd880c1771981ea3ae373c1ec63f00b7a0309beb6eee6",
+    "templates/docking-3d-2d-panel/code/render.py": "614dd71abf1798723f333de199982b9681ca439348e94e6c7153cc4bc5120bb7",
+    "templates/docking-3d-2d-panel/code/panel.py": "2f379ad2d955be759352c40328b017c6c0f1d774f5e5bb3f1e57c041445e5375",
+    "templates/docking-3d-2d-panel/code/__init__.py": "4cd9715f79e6a794a37d83a21d98fea6d3d6063dc92feff6e97a998208c6c35d",
+    "interfaces/docking-affinity-poses#columns": "1b6a24b4f73e128b118532ac5af7b1a29a8745db0bf4ac225a2854bd01afd7bf",
+    "templates/docking-3d-2d-panel/example/complexes/amlodipine_S_top1_ligand.sdf": "a09d86bc79bc9b385c7387d58edfc9936169a9e550358b59cae20b5a4695e7b5",
+    "templates/docking-3d-2d-panel/example/complexes/amlodipine_top1_complex.pdb": "c59f8f4dfa900386723106b45c5d35fbfc14a60411e3ebc6d59e1d1f58f90a5b",
+    "templates/docking-3d-2d-panel/example/complexes/gabapentin-enacarbil_R_top1_ligand.sdf": "a83ac1affd10346436731a7e76cfda0aeba50feb7cd6a4a7e240b5422d529f9a",
+    "templates/docking-3d-2d-panel/example/complexes/gabapentin-enacarbil_top1_complex.pdb": "74cea97fc024d6227c5de05c271492b14f88c1cebf0fd41b8afbf0588f87daee",
+    "templates/docking-3d-2d-panel/example/docking-affinity-poses.csv": "cbada4d68c648b407ea9465b6a40ddcf3a8347af5946993e2816894fc9bd7942"
+  },
+  "outputs": {
+    "png": "87bd1a96e3b46e7c4d5caa1a6ca1b290bcc48145db9d7820615afa97eb9906c3",
+    "pdf": "b12a31b23c7d6d3e7183151459a18e10d4c4337ec92a9bac9a16fd3343d5ec12",
+    "svg": "2160460d5cee74d612d7aa3556502ffafc0b05c6f5428b67db8a700f49fed9ea"
+  },
+  "environment": {
+    "executable": "E:\\research-wiki-env\\cadd-python\\python.exe",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

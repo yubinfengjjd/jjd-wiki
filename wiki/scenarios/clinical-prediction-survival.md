@@ -132,11 +132,11 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[templates/km-paired-topbox-survminer|双栏顶框分层KM生存曲线]] | L2 | ready · 可用 | 两组/多组 KM 曲线 + 风险表，最常用起点 |
-| [[templates/ml-single-roc-bootstrap-ci|单模型pROC+Bootstrap置信带]] | L2 | ready · 可用 | 时间依赖 ROC |
-| [[templates/ml-decile-calibration-curve|十分位校准曲线+左上框图例]] | L2 | ready · 可用 | Logistic 诊断模型校准（不用于预后模型） |
-| [[templates/rmda-dual-axis-dca|rmda双底轴临床决策曲线]] | L2 | ready · 可用 | 决策曲线 / 净获益 |
-| [[templates/ml-multimodel-roc-panel|多模型ROC+下三角阶梯AUC]] | L2 | ready · 可用 | 多变量 Logistic 训练/测试 ROC |
+| [[templates/km-paired-topbox-survminer|双栏顶框分层KM生存曲线]] | L2 | ready | 两组/多组 KM 曲线 + 风险表，最常用起点 |
+| [[templates/ml-single-roc-bootstrap-ci|单模型pROC+Bootstrap置信带]] | L2 | ready | 时间依赖 ROC |
+| [[templates/ml-decile-calibration-curve|十分位校准曲线+左上框图例]] | L2 | ready | Logistic 诊断模型校准（不用于预后模型） |
+| [[templates/rmda-dual-axis-dca|rmda双底轴临床决策曲线]] | L2 | ready | 决策曲线 / 净获益 |
+| [[templates/ml-multimodel-roc-panel|多模型ROC+下三角阶梯AUC]] | L2 | ready | 多变量 Logistic 训练/测试 ROC |
 | [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | L2 | ready · 可用 | 多算法组合预后模型 C 指数比较（重） |
 <!-- facts:end -->
 
