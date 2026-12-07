@@ -57,9 +57,9 @@ data_contract:
     21Q1；CACNB1 PDB 7VFS chain C）。
   output: 复用与新增方法分枝（bulk-expression-preprocessing, gene-set-scoring, gene-set-enrichment,
     binary-ml-benchmark, batch-integration, cell-cell-communication, trajectory-inference,
-    coexpression-ppi-network, drug-sensitivity-repositioning, survival-prognosis-analysis,
-    depmap-ceres-target-screen, admet-druglikeness-filter, protein-ligand-docking）、本地
-    `src/` 与 Wiki `methods/paper-2025-sun-hcc-cacnb1-workflow/code/` 源码及新建可视化模板 `docking-3d-2d-panel`。
+    drug-sensitivity-repositioning, survival-prognosis-analysis, depmap-ceres-target-screen,
+    admet-druglikeness-filter, protein-ligand-docking）、本地 `src/` 与 Wiki `methods/paper-2025-sun-hcc-cacnb1-workflow/code/`
+    源码及新建可视化模板 `docking-3d-2d-panel`。
 derived_methods:
 - bulk-expression-preprocessing
 - gene-set-scoring
@@ -68,7 +68,6 @@ derived_methods:
 - batch-integration
 - cell-cell-communication
 - trajectory-inference
-- coexpression-ppi-network
 - drug-sensitivity-repositioning
 - survival-prognosis-analysis
 - depmap-ceres-target-screen
@@ -115,17 +114,17 @@ derived_templates:
 
 ## 怎么做
 
-- **步骤 1 · NAFLD 多队列整合、MBC1/MBC2 共识聚类、MBDS 构建与 GMM 诊断（Fig. 1–3）**：`code/01_nafld_mbc_mbds_gmm.R`，串联 ComBat 去批次、114 代谢/28 免疫/16 基因 MBDS ssGSEA、aPEAR GSEA 聚类及 65,535 组合 GMM + 10 折嵌套 CV。
-- **步骤 2 · 肝硬化单细胞整合、CellChat 与 Monocle2 拟时序（Fig. 4–5）**：`code/04_scrna_gm_cellchat_monocle.R`，串联 GSE136103 Harmony 整合、114 代谢随机森林、CellChat 配受体推断、Monocle2 DDRTree 轨迹与 Mfuzz 6 动态模式。
-- **步骤 3 · TCGA-LIHC WGCNA 与多组学/免疫微环境景观（Fig. 6–7）**：`code/06_tcga_wgcna_multiomics.R`，串联 WGCNA、GO/BP 富集、3 队列 WES 互斥、Sigminer 4 特征、5 Mb CNV 代理、450K 组内甲基化、CIBERSORT 22 免疫网络与 Thorsson 12 性状。
-- **步骤 4 · CTRP v2.0 `pRRophetic` 药敏、DepMap CERES 靶点筛查与 CACNB1 10 药结构对接（Fig. 8）**：`code/08a_tcga_mbds_ctrp_handoff.R` + `code/cadd/`，串联原生 `pRRophetic::calcPhenotype()`、DepMap CERES + 临床表达锁定 CACNB1、RDKit ADMET/PAINS、AutoDock Vina 对接与 ProLIF/PyMOL 渲染。
-- **步骤 5 · 77-ML 双轨生存基准与泛癌 32 实体瘤 MBDS-EMT 关联（Fig. 9–10）**：`code/09_survival_77ml_dualtrack.R` + `code/10_pancancer_32cancers_emt_rf.R`，串联 Track A 锁模 KM（TCGA/LIRI-JP/GSE14520）、Cox PH/EPV 诊断与 9,676 例泛癌 500 树随机森林及分癌种 EMT 关联。
+- **步骤 1 · NAFLD 多队列整合、MBC1/MBC2 共识聚类、MBDS 构建与 GMM 诊断（Fig. 1–3）**：`code/01_nafld_mbc_mbds_gmm.R`，串联 ComBat 去批次、114 代谢/28 免疫/16 基因 MBDS ssGSEA、按 `Combined_NASH` 基因-MBDS Pearson 相关排序执行 `clusterProfiler::gseGO(BP)` + `aPEAR` 聚类，以及 `GSE49541` 5 折 OOF（各训练折内重做标准化与 65,535 组合特征筛选）GMM 诊断建模。
+- **步骤 2 · 肝硬化单细胞整合、CellChat 与 Monocle2 拟时序（Fig. 4–5）**：`code/04_scrna_gm_cellchat_monocle.R`，串联 `GSE136103` `Cirrhotic1` 3 份分选文库 `library_gsm` Harmony 校正（`Cirrhotic4` 单列敏感性）、114 代谢随机森林、CellChat 配受体推断（Fig. 4E `SPP1`、Fig. 4F/G `ANNEXIN`/`PARs`，`TGFb` 无显著信号）、Monocle2 DDRTree 轨迹与 Mfuzz 6 动态模式。
+- **步骤 3 · TCGA-LIHC WGCNA 与多组学/免疫微环境景观（Fig. 6–7）**：`code/06_tcga_wgcna_multiomics.R`，串联 `WGCNA::blockwiseModules()` + Pearson MM/GS、`clusterProfiler::enrichGO(BP)`、3 队列 WES 互斥、Sigminer 4 特征、5 Mb CNV 有符号幅度代理（`amp_proxy_score` / `del_proxy_score`）、450K 组内甲基化、CIBERSORT 22 免疫网络与 Thorsson 12 性状。
+- **步骤 4 · CTRP v2.0 `pRRophetic` 药敏、DepMap CERES 靶点筛查与 CACNB1 10 药结构对接（Fig. 8）**：`code/08a_tcga_mbds_ctrp_handoff.R` + `code/cadd/`，串联原生 `pRRophetic::calcPhenotype()`、DepMap CERES + 临床表达锁定 CACNB1、RDKit ADMET/PAINS、AutoDock Vina 对接与 ProLIF/PyMOL 渲染（10 个展示构象中 3 药检出 4 个 ProLIF 真氢键，盐桥均为 `none`）。
+- **步骤 5 · 77-ML 展示矩阵、Track A 锁模预后与泛癌 32 实体瘤 MBDS-EMT 关联（Fig. 9–10）**：`code/09_survival_77ml_dualtrack.R` + `code/10_pancancer_32cancers_emt_rf.R`，明确区分 Fig. 9A 77 模型展示矩阵与 Track A（`GSE14520` 20 候选 5 折 OOF 锁定 GBM 后外推验证 `TCGA-LIHC` 与 `HCCDB18/LIRI-JP`），附 Cox PH/EPV 诊断与 9,676 例泛癌 500 树随机森林及分癌种 EMT 关联。
 
 ## 代码
 
 - **本地工程工作区**：`<sources_root>/papers/2025-sun-hcc-cacnb1/`（`src/` 分步源码 + `01_analysis/panel_data_contract.yaml`）
 - **Wiki 固定代码存档**：`methods/paper-2025-sun-hcc-cacnb1-workflow/source/`（已归档原文脚本 0 个，见 `source-manifest.json`）与 `methods/paper-2025-sun-hcc-cacnb1-workflow/code/`（已归档复刻脚本 124 个，含 95 个独立计算面板脚本）
-- 关联分析家族：[[methods/bulk-expression-preprocessing]] · [[methods/gene-set-scoring]] · [[methods/gene-set-enrichment]] · [[methods/binary-ml-benchmark]] · [[methods/batch-integration]] · [[methods/cell-cell-communication]] · [[methods/trajectory-inference]] · [[methods/coexpression-ppi-network]] · [[methods/drug-sensitivity-repositioning]] · [[methods/survival-prognosis-analysis]] · [[methods/depmap-ceres-target-screen]] · [[methods/admet-druglikeness-filter]] · [[methods/protein-ligand-docking]]
+- 关联分析家族：[[methods/bulk-expression-preprocessing]] · [[methods/gene-set-scoring]] · [[methods/gene-set-enrichment]] · [[methods/binary-ml-benchmark]] · [[methods/batch-integration]] · [[methods/cell-cell-communication]] · [[methods/trajectory-inference]] · [[methods/drug-sensitivity-repositioning]] · [[methods/survival-prognosis-analysis]] · [[methods/depmap-ceres-target-screen]] · [[methods/admet-druglikeness-filter]] · [[methods/protein-ligand-docking]]
 - 衍生可视化模板：[[templates/docking-3d-2d-panel]]
 
 ## 输出
@@ -134,7 +133,7 @@ derived_templates:
 
 ## 知识关联检查
 
-workflow 页仅记录跨方法串联流程，不声明 `figure_relations` 主记录；已挂载 13 个衍生/复用方法家族（含本篇 Phase 1 落地 4 项：`drug-sensitivity-repositioning/ctrp-prrophetic-bulk-drug`、`depmap-ceres-target-screen`、`admet-druglikeness-filter`、`protein-ligand-docking`）与 1 套新建金标模板 `templates/docking-3d-2d-panel`；95/95 计算面板脚本与 15/15 分析步骤脚本实现 100% 双向覆盖。
+workflow 页仅记录跨方法串联流程，不声明 `figure_relations` 主记录；已挂载 12 个衍生/复用方法家族（含本篇 Phase 1 落地 4 项：`drug-sensitivity-repositioning/ctrp-prrophetic-bulk-drug`、`depmap-ceres-target-screen`、`admet-druglikeness-filter`、`protein-ligand-docking`）与 1 套新建金标模板 `templates/docking-3d-2d-panel`；95/95 计算面板脚本与 15/15 分析步骤脚本实现 100% 双向覆盖。
 
 ## 使用记录
 

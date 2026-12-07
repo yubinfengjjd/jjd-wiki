@@ -25,33 +25,33 @@ steps:
   disposition_note: 复用 gene-set-scoring/ssgsea-bulk-scoring 计算 114 代谢通路、28 免疫细胞及 16 基因 MBDS 活性评分（含 Fig 2K 非 NAFLD 剔除与 Kiel
     去重口径）。
 - step_id: 01_nafld_mbc_mbds_gmm-3
-  title: MBC1/MBC2 GSEA 通路富集与 aPEAR 语义聚类
+  title: Combined_NASH 基因-MBDS Pearson 相关排序 gseGO(BP) 富集与 aPEAR 语义聚类
   script_path: code/01_nafld_mbc_mbds_gmm.R
   method_disposition: reuse_impl
   method_id: gene-set-enrichment
   implementation_id: clusterprofiler-gseavis
-  disposition_note: 复用 gene-set-enrichment/clusterprofiler-gseavis 口径开展 MSigDB GSEA 富集并衔接 aPEAR 网络聚类。
+  disposition_note: 复用 gene-set-enrichment/clusterprofiler-gseavis 口径：按 Combined_NASH 基因与 MBDS 的 Pearson 相关系数排序执行 clusterProfiler::gseGO(..., ont="BP")，随后衔接 aPEAR 网络聚类。
 - step_id: 01_nafld_mbc_mbds_gmm-4
-  title: 65,535 基因组合 GMM 诊断建模与 10 折嵌套交叉验证
+  title: GSE49541 65,535 基因组合 GMM 诊断建模与 5 折 OOF 嵌套交叉验证
   script_path: code/01_nafld_mbc_mbds_gmm.R
   method_disposition: reuse_impl
   method_id: binary-ml-benchmark
   implementation_id: nested-cv-ml-benchmark
-  disposition_note: 复用 binary-ml-benchmark/nested-cv-ml-benchmark 零泄漏嵌套交叉验证框架评估 GMM 诊断模型及外部队列经验 ROC。
+  disposition_note: 复用 binary-ml-benchmark/nested-cv-ml-benchmark 零泄漏框架，在 GSE49541 执行 5 折 OOF（各训练折内重做标准化与 65,535 组合特征筛选）评估 GMM 诊断模型，并导出外部验证队列经验 ROC。
 - step_id: 04_scrna_gm_cellchat_monocle-1
-  title: GSE136103 肝硬化单细胞 Harmony 跨供体批次整合
+  title: GSE136103 Cirrhotic1 3 份分选文库 library_gsm Harmony 批次校正（Cirrhotic4 单列敏感性）
   script_path: code/04_scrna_gm_cellchat_monocle.R
   method_disposition: reuse_impl
   method_id: batch-integration
   implementation_id: harmony-seurat
-  disposition_note: 复用 batch-integration/harmony-seurat 执行 GSE136103 肝硬化供体单细胞整合与亚群聚类。
+  disposition_note: 复用 batch-integration/harmony-seurat，仅对 Cirrhotic1 的 3 份分选文库按 library_gsm 进行批次校正与亚群聚类，Cirrhotic4 单列敏感性分析。
 - step_id: 04_scrna_gm_cellchat_monocle-2
-  title: 上皮-间质 CellChat 配受体通讯推断
+  title: 上皮-间质 CellChat 配受体通讯推断（SPP1 / ANNEXIN / PARs）
   script_path: code/04_scrna_gm_cellchat_monocle.R
   method_disposition: reuse_impl
   method_id: cell-cell-communication
   implementation_id: cellchat-seurat-inference
-  disposition_note: 复用 cell-cell-communication/cellchat-seurat-inference 推断 TGFb/ANNEXIN/PARs 细胞通讯网络。
+  disposition_note: 复用 cell-cell-communication/cellchat-seurat-inference 推断细胞通讯网络：Fig. 4E 展示 SPP1，Fig. 4F/G 展示 ANNEXIN 与 PARs，并如实注明 TGFb 无显著信号通路结果。
 - step_id: 04_scrna_gm_cellchat_monocle-3
   title: HSC 至 MFB Monocle2 DDRTree 拟时序与 Mfuzz 动态模式
   script_path: code/04_scrna_gm_cellchat_monocle.R
@@ -60,27 +60,26 @@ steps:
   implementation_id: monocle2-ddrtree-trajectory
   disposition_note: 复用 trajectory-inference/monocle2-ddrtree-trajectory 拟合间质亚群拟时序并导出原生 LOESS 95% CI（df=290.37）。
 - step_id: 06_tcga_wgcna_multiomics-1
-  title: TCGA-LIHC WGCNA 共表达模块识别与 MM-GS 相关性分析
-  script_path: code/06_tcga_wgcna_multiomics.R
-  method_disposition: reuse_impl
-  method_id: coexpression-ppi-network
-  implementation_id: spearman-coexpr-hub
-  disposition_note: 复用 coexpression-ppi-network/spearman-coexpr-hub 共表达枢纽筛选口径，识别 MBDS 相关模块并冻结 ME 树与 2D KDE/OLS。
-- step_id: 06_tcga_wgcna_multiomics-2
-  title: WGCNA 核心模块 GO/BP 功能过表征富集
-  script_path: code/06_tcga_wgcna_multiomics.R
-  method_disposition: reuse_impl
-  method_id: gene-set-enrichment
-  implementation_id: clusterprofiler-kegg-ora
-  disposition_note: 复用 gene-set-enrichment/clusterprofiler-kegg-ora 口径对 turquoise/yellow 模块基因开展 GO/BP 富集并留存原生 enrichResult
-    RDS。
-- step_id: 06_tcga_wgcna_multiomics-3
-  title: TCGA-LIHC 突变特征、5 Mb CNV 代理、450K 甲基化及 CIBERSORT/Thorsson 免疫景观
+  title: TCGA-LIHC WGCNA::blockwiseModules() 共表达模块识别与 Pearson MM/GS 分析
   script_path: code/06_tcga_wgcna_multiomics.R
   method_disposition: paper_specific_only
   method_id: null
   implementation_id: null
-  disposition_note: 组合 maftools/sigminer 突变签名、5 Mb SNP6 CNV 代理、Illumina 450K 组内独立甲基化相关、CIBERSORT 22 细胞网络及 Thorsson 12 免疫性状（按三层边界法则不混映射至异构方法分枝）。
+  disposition_note: 实际执行 WGCNA::blockwiseModules() 加权共表达网络与 Pearson MM/GS 相关性（并冻结 ME 聚类树与 2D KDE/OLS）；当前 Wiki coexpression-ppi-network 仅有 spearman-coexpr-hub 尚无 WGCNA 实现，按三层边界法则如实标为 paper_specific_only，不跨估计量混绑。
+- step_id: 06_tcga_wgcna_multiomics-2
+  title: WGCNA 核心模块 clusterProfiler::enrichGO(BP) 功能过表征富集
+  script_path: code/06_tcga_wgcna_multiomics.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 实际对 turquoise/yellow 模块基因执行 clusterProfiler::enrichGO(..., ont="BP") 并留存原生 enrichResult RDS；当前 Wiki gene-set-enrichment 仅有 clusterprofiler-kegg-ora 尚无 GO-BP ORA 独立实现，按三层边界法则如实标为 paper_specific_only，不误绑至 KEGG ORA。
+- step_id: 06_tcga_wgcna_multiomics-3
+  title: TCGA-LIHC 突变特征、5 Mb CNV 有符号幅度代理、450K 甲基化及 CIBERSORT/Thorsson 免疫景观
+  script_path: code/06_tcga_wgcna_multiomics.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 组合 maftools/sigminer 突变签名、5 Mb SNP6 CNV 有符号幅度代理（amp_proxy_score / del_proxy_score）、Illumina 450K 组内独立甲基化相关、CIBERSORT 22 细胞网络及 Thorsson 12 免疫性状（按三层边界法则不混映射至异构方法分枝）。
 - step_id: 08a_tcga_mbds_ctrp_handoff-1
   title: TCGA-LIHC Bulk 队列原生 pRRophetic CTRP v2.0 药敏预测与亚组关联
   script_path: code/08a_tcga_mbds_ctrp_handoff.R
@@ -90,13 +89,12 @@ steps:
   disposition_note: Stage 7 Phase 1 新增原生 Bulk 药敏实现分枝 drug-sensitivity-repositioning/ctrp-prrophetic-bulk-drug（原生 pRRophetic::calcPhenotype
     EB + powerTransform，全家族 BH FDR）。
 - step_id: 09_survival_77ml_dualtrack-1
-  title: 77 种机器学习生存基准与 Track A 训练集锁定截断 KM 外部验证
+  title: 77 模型生存展示矩阵（Fig. 9A）与 Track A GSE14520 锁模 GBM 外部验证（Fig. 9B–D）
   script_path: code/09_survival_77ml_dualtrack.R
   method_disposition: reuse_impl
   method_id: survival-prognosis-analysis
   implementation_id: cox-km-fixed-cutpoint
-  disposition_note: 复用 survival-prognosis-analysis/cox-km-fixed-cutpoint 零泄漏口径，在 TCGA-LIHC 锁定 StepCox[both]+RSF 模型与截断值并验证
-    LIRI-JP 与 GSE14520。
+  disposition_note: 复用 survival-prognosis-analysis/cox-km-fixed-cutpoint 零泄漏口径：Track A 在 GSE14520 训练集内基于 20 个预注册候选模型、5 折 OOF 选定并锁定 GBM（含训练预处理与截断值），随后原样用于 TCGA-LIHC 与 HCCDB18（LIRI-JP）外部验证；明确区分 77 模型展示矩阵（Fig. 9A）与 20 候选锁模流程（Track A）的各自用途。
 - step_id: 09_survival_77ml_dualtrack-2
   title: Cox 比例风险 Schoenfeld 残差与 EPV 诊断门禁
   script_path: code/09_survival_77ml_dualtrack.R
@@ -160,7 +158,7 @@ steps:
   method_disposition: method_impl
   method_id: protein-ligand-docking
   implementation_id: autodock-vina-meeko
-  disposition_note: Stage 7 Phase 1 新增独立方法 protein-ligand-docking/autodock-vina-meeko，执行 10 药（含对映体核验）确定性 Vina 对接与 ProLIF 氢键/疏水/盐桥剖析。
+  disposition_note: Stage 7 Phase 1 新增独立方法 protein-ligand-docking/autodock-vina-meeko，执行 10 药（含对映体核验）确定性 Vina 对接与 ProLIF 真实分子互作剖析（10 个展示构象中 3 药合计检出 4 个真氢键、盐桥均为 none）。
 - step_id: cadd_render_fig08j-1
   title: Fig 8J 10 药 PyMOL 3D 口袋与 ProLIF 2D 互作原子面板渲染
   script_path: code/cadd/render_fig08j_panels.py

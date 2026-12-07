@@ -5,10 +5,10 @@
 ## 关键跨图方法学与数据口径披露摘要
 
 - **Fig. 2K（NAFLD 队列纳入与去重口径）**：严格剔除非 NAFLD 对照/无关样本，并在 Kiel 队列（`GSE48452`/`GSE61260` 患者重叠）执行患者级去重敏感性校验（`fig02k_sample_inclusion_manifest.tsv`、`fig02k_kiel_sensitivity.tsv`）。
-- **Fig. 7I（CNV 代理口径）**：采用 TCGA-LIHC SNP6 去多态片段（`TCGA.LIHC.SNP6_nocnv_segment.gz`）的 5 Mb 分箱扩增/缺失频率代理（`evidence_tier: proxy`），而非分层重跑的 GISTIC2 G-score，已在 `fig07_notes.md` 显式披露。
+- **Fig. 7I（CNV 代理口径）**：采用 TCGA-LIHC SNP6 去多态片段（`TCGA.LIHC.SNP6_nocnv_segment.gz`）的 **5 Mb 分箱有符号幅度代理（`amp_proxy_score` / `del_proxy_score`）**（`evidence_tier: proxy`），而非分层重跑的 GISTIC2 G-score，已在 `fig07_notes.md` 显式披露。
 - **Fig. 7N（450K 甲基化探针覆盖与 `ICOSLG` 披露）**：Illumina HumanMethylation450 (`hg19 GPL16304 TCGAlegacy`) 在 `MBDS-low`/`MBDS-high` 两组内分别独立计算表达-甲基化 Spearman 相关与 BH FDR；51 个免疫调节基因中 50/51 两组完整覆盖，`ICOSLG` 因该旧版平台无匹配探针如实保留 `NA`（0 探针）。
-- **Fig. 8J（AutoDock Vina + ProLIF 真实分子互作实测）**：10 种靶向 CACNB1（PDB `7VFS` chain C）候选药均完成 RDKit ADMET/PAINS 筛查、确定性 Vina 3D 构象搜索及 ProLIF 原子级真实互作检测（真实检出氢键、疏水接触与盐桥等非共价作用，并披露同残基互作合并与最多 8 项外围标记规则），同步沉淀为独立模板 `templates/docking-3d-2d-panel`。
-- **Fig. 9（Track A 零泄漏锁模预后口径）**：77 种机器学习模型矩阵中以 TCGA-LIHC 训练集锁定最优模型（`StepCox[both] + RSF`）与风险截断值（Track A `train-locked`），零泄漏外推验证 ICGC-LIRI-JP 与 GSE14520，并附 Cox PH Schoenfeld 残差与 EPV 诊断（同步披露 20 候选参与 OOF、Track B 75 有效/2 NA）。
+- **Fig. 8J（AutoDock Vina + ProLIF 真实分子互作实测）**：10 种靶向 CACNB1（PDB `7VFS` chain C）候选药均完成 RDKit ADMET/PAINS 筛查、确定性 Vina 3D 构象搜索及 ProLIF 原子级真实互作检测；10 个展示构象中**盐桥均为 `none`（0 个盐桥）**，共检出 **3 个药物合计 4 个 ProLIF 真氢键**（外加疏水接触等非共价作用，并披露同残基互作合并与最多 8 项外围标记规则），同步沉淀为独立模板 `templates/docking-3d-2d-panel`。
+- **Fig. 9（Track A 零泄漏锁模预后口径）**：明确区分 **77 模型展示矩阵（Fig. 9A；Track B 75 有效 / 2 NA）** 与 **20 候选锁模流程（Track A）** 的各自用途；Track A 在 **GSE14520** 训练集内基于 **20 个预注册候选模型、5 折 OOF** 选定并锁定 **GBM**（含训练预处理与风险截断值），随后原样用于 **TCGA-LIHC** 与 **HCCDB18（LIRI-JP）** 外部验证，并附 Cox PH Schoenfeld 残差与 EPV 诊断。
 
 ## 逐图披露文档索引
 

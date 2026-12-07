@@ -1780,3 +1780,5 @@
 ## [2026-12-07 06:53 UTC] publish paper workflow paper-2025-sun-hcc-cacnb1-workflow from 2025-sun-hcc-cacnb1
 
 ## [2026-12-07 07:25 UTC] Stage 8 pre-ready: manifests v2, panel receipts, notes and gallery for 2025-sun-hcc-cacnb1
+
+## [2026-12-07 07:36 UTC] Stage 8 Gate 4 R2: align 5 scientific facts in method-manifest, notes README and workflow page
