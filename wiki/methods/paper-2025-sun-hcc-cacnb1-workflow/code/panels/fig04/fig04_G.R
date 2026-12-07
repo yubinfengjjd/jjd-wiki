@@ -1,0 +1,12 @@
+# src/panels/fig04/fig04_G.R — PARs signaling network (native CellChat RDS)
+args <- commandArgs(trailingOnly = FALSE)
+f_arg <- grep("^--file=", args, value = TRUE)
+p_root <- if (length(f_arg) > 0) normalizePath(file.path(dirname(sub("^--file=", "", f_arg[1])), "../../.."), winslash = "/") else getwd()
+Sys.setenv(PAPER_ROOT = p_root)
+source(file.path(p_root, "src", "theme_tokens.R"))
+source(file.path(p_root, "src", "theme_tokens_wave2.R"))
+source(file.path(p_root, "src", "primitives_wave2.R"))
+
+cc <- readRDS(file.path(PAPER_ROOT, "data_small", "objects", "fig04_cellchat_gm.rds"))
+draw_fn <- prim_cellchat_pathway_composite(cc, "PARs", "PARs signaling network")
+save_panel_pdf_png(NULL, file.path(PAPER_ROOT, "runs", "panels", "fig04", "fig04_G.pdf"), 3.40, 4.95, draw_fn = draw_fn)

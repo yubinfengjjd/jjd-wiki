@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "paper_id": "2025-sun-hcc-cacnb1",
+  "notes": "Stage 5 omics runtime SSOT for R 4.5.0 + bio-python. CADD isolated env (cadd-python) is verified separately by DrugDesign-Lead via cadd_env_manifest.json.",
+  "required_packages": {
+    "R": [
+      "sva",
+      "IOBR",
+      "GSVA",
+      "ConsensusClusterPlus",
+      "vegan",
+      "limma",
+      "DESeq2",
+      "xCell",
+      "aPEAR",
+      "mclust",
+      "pROC",
+      "Seurat",
+      "harmony",
+      "monocle",
+      "CellChat",
+      "Mfuzz",
+      "randomForest",
+      "WGCNA",
+      "clusterProfiler",
+      "org.Hs.eg.db",
+      "maftools",
+      "sigminer",
+      "BSgenome.Hsapiens.UCSC.hg38",
+      "NMF",
+      "pRRophetic",
+      "oncoPredict",
+      "survival",
+      "survminer",
+      "survivalsvm",
+      "CoxBoost",
+      "randomForestSRC",
+      "plsRcox",
+      "superpc",
+      "gbm",
+      "glmnet",
+      "ComplexHeatmap",
+      "circlize",
+      "msigdbr",
+      "GEOquery",
+      "rstatix",
+      "e1071"
+    ],
+    "Python": [
+      "pandas",
+      "numpy",
+      "scipy",
+      "requests",
+      "openpyxl",
+      "yaml",
+      "fitz"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "BSgenome.Hsapiens.UCSC.hg19": "If hg19 MAF coordinates are used directly for sigminer mutational signatures"
+    }
+  }
+}

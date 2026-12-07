@@ -1,0 +1,13 @@
+# src/panels/fig08/fig08_A.R — Top 5 negatively correlated CTRP compounds lollipop (locked width with 8C)
+args <- commandArgs(trailingOnly = FALSE)
+f_arg <- grep("^--file=", args, value = TRUE)
+p_root <- if (length(f_arg) > 0) normalizePath(file.path(dirname(sub("^--file=", "", f_arg[1])), "../../.."), winslash = "/") else getwd()
+Sys.setenv(PAPER_ROOT = p_root)
+source(file.path(p_root, "src", "theme_tokens.R"))
+source(file.path(p_root, "src", "theme_tokens_wave3.R"))
+source(file.path(p_root, "src", "primitives_wave3.R"))
+
+ctrp <- read.delim(file.path(PAPER_ROOT, "data_small", "fig08_ctrp_mbds_corr.tsv"), check.names = FALSE)
+top5_neg <- head(ctrp[order(ctrp$r), , drop = FALSE], 5)
+draw_fn <- prim_ctrp_lollipop(top5_neg, reverse_x = TRUE, size_breaks = c(35, 36), size_range = c(1.6, 8.5))
+save_panel_pdf_png(NULL, file.path(PAPER_ROOT, "runs", "panels", "fig08", "fig08_A.pdf"), 2.45, 2.90, draw_fn = draw_fn)

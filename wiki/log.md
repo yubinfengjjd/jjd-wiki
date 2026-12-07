@@ -1776,3 +1776,5 @@
 ## [2026-12-07 06:47 UTC] acceptance check drug-sensitivity-repositioning
 
 ## [2026-12-07 06:47 UTC] ready docking-3d-2d-panel
+
+## [2026-12-07 06:53 UTC] publish paper workflow paper-2025-sun-hcc-cacnb1-workflow from 2025-sun-hcc-cacnb1

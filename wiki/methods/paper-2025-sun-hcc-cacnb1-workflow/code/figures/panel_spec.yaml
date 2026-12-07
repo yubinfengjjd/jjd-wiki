@@ -1,0 +1,2474 @@
+schema_version: 2
+paper_id: 2025-sun-hcc-cacnb1
+journal: International Journal of Biological Macromolecules (2025)
+doi: 10.1016/j.ijbiomac.2025.142315
+wave: Wave 1 (fig01, fig02, fig03)
+canvas_scale_ref_in: 7.2
+notes: >-
+  12-dimension pre-code visual topology anatomy spec locked against 400-DPI original renders
+  (review/orig_pages/fig01..03_orig_400dpi.png) and cropped panels (review/orig_panels/crop_manifest.json).
+  Strict Plan A compute-plot decoupling: zero statistical tests or model refitting in src/panels/**/*.R.
+
+figures:
+  fig01:
+    title: "Metabolic landscape and two distinct metabolic subtypes (MBC1, MBC2) in NASH"
+    orig_source_image: review/orig_pages/fig01_orig_400dpi.png
+    canvas_width_in: 10.5
+    canvas_height_in: 12.0
+    optical_scale_factor: 1.458
+    panels:
+      A:
+        x_in: 0.08
+        y_in: 0.10
+        width_in: 2.95
+        height_in: 2.85
+        script: src/panels/fig01/fig01_A.R
+        pdf: runs/panels/fig01/fig01_A.pdf
+        data_files: [data_small/fig01_pca_before_after_combat.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_segment + geom_point
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "PCA centroid-spider scatter plot (sample points linked to cohort centroids by straight rays; 3 distinct point shapes)"
+          frame_grid_separator: "full_box thin black frame (lwd=0.75); dotted crimson zero reference lines at x=0 and y=0; white background"
+          stroke_and_outliers: "unfilled shapes (circle=1 purple, triangle=2 red, plus=3 blue), stroke=0.45, spider rays lwd=0.35"
+          legend_alignment: "inside_top_left_boxed (white fill, crisp black border, 3 cohort rows with colored text matching symbol)"
+          palette_eyedropper: {GSE135251: "#BD43F3", GSE162694: "#F14040", GSE83452: "#2B2DFC", refline: "#B85C5C"}
+          typography_callouts: "Regular sans-serif title 'PCA before batch correction'; axis labels 'Comp 1: XX.X% variance'; bold colored inline sample-count callouts (n = 155, n = 89, n = 104); true minus signs"
+          typography_optical_scale: "title 11.5pt, axis title 10pt, ticks 8.8pt, legend 8.5pt, n-callouts 9.2pt bold in #111111"
+          spatial_proportion_anchors: "nearly square plot body (~1.05:1), legend compact in top-left quadrant"
+          multi_tile_frame_parity: "paired_identical_frame_with_1B"
+          legend_4d_parity: "scale=22% body width; compact boxed vertical list; anchor=inside_top_left; orientation=vertical_3row"
+          surface_and_background_layers: "pure white (#FFFFFF) canvas with dashed crimson x=0/y=0 crosshairs"
+          primitive_geometry_scale: "point diameter ~3.6pt (ggplot size=1.75, 2.0% of plot width), spider ray lwd=0.35"
+      B:
+        x_in: 3.11
+        y_in: 0.10
+        width_in: 2.95
+        height_in: 2.85
+        script: src/panels/fig01/fig01_B.R
+        pdf: runs/panels/fig01/fig01_B.pdf
+        data_files: [data_small/fig01_pca_before_after_combat.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_segment + geom_point
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Post-ComBat PCA centroid-spider scatter plot (identical grammar to 1A, overlapping centered clusters)"
+          frame_grid_separator: "full_box thin black frame (lwd=0.75); dotted crimson zero reference lines; white background"
+          stroke_and_outliers: "identical shapes and stroke to 1A"
+          legend_alignment: "none (shared with 1A)"
+          palette_eyedropper: {GSE135251: "#BD43F3", GSE162694: "#F14040", GSE83452: "#2B2DFC", refline: "#B85C5C"}
+          typography_callouts: "Title 'PCA after batch correction'; axis labels 'Comp 1: 20.1% variance' / 'Comp 2: 10.4% variance'; true minus"
+          typography_optical_scale: "identical to 1A"
+          spatial_proportion_anchors: "identical square plot body to 1A"
+          multi_tile_frame_parity: "paired_identical_frame_with_1A"
+          legend_4d_parity: "none (shares 1A legend)"
+          surface_and_background_layers: "pure white (#FFFFFF) with dashed crimson zero axes"
+          primitive_geometry_scale: "identical dot diameter ~3.6pt (size=1.75) to 1A"
+      C:
+        x_in: 6.14
+        y_in: 0.10
+        width_in: 2.10
+        height_in: 2.85
+        script: src/panels/fig01/fig01_C.R
+        pdf: runs/panels/fig01/fig01_C.pdf
+        data_files: [data_small/objects/fig01_consensus_k2.rds, data_small/fig01_consensus_clusters.tsv]
+        native_pkg: ComplexHeatmap
+        native_fn: ComplexHeatmap::Heatmap + decorate_heatmap_body
+        native_object_rds: data_small/objects/fig01_consensus_k2.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "ConsensusClusterPlus k=2 symmetric consensus heatmap (348x348 ordered by native hclust consensusTree_k2) with top dendrogram, top MBC1/MBC2 color bar, and thick black diagonal block highlight boxes"
+          frame_grid_separator: "clean outer matrix boundary; zero inner cell gridlines (dense 348x348 matrix); thick black highlight boxes around MBC1 & MBC2 diagonal blocks"
+          stroke_and_outliers: "diagonal highlight frame lwd=2.5 in #111111; dendrogram lwd=0.55"
+          legend_alignment: "no colorbar (matching original ConsensusClusterPlus panel C); bottom centered title 'Consensus matrix k=2'"
+          palette_eyedropper: {low: "#FFFFFF", mid: "#9AA4FE", high: "#2022FB", MBC1: "#71B433", MBC2: "#DB123C"}
+          typography_callouts: "Bold centered block labels 'MBC1' (#71B433) and 'MBC2' (#DB123C); bottom caption 'Consensus matrix k=2'"
+          typography_optical_scale: "block labels 11pt bold, bottom title 10.5pt regular #111111"
+          spatial_proportion_anchors: "square heatmap body (~1.95x1.95 in) + top dendrogram (0.42 in) + top bar (0.10 in) + bottom title (0.28 in)"
+          multi_tile_frame_parity: "single_square_matrix"
+          legend_4d_parity: "none (matching original Fig 1C)"
+          surface_and_background_layers: "pure white background"
+          primitive_geometry_scale: "explicit square heatmap width=height=49.5mm (cell aspect w/h=1.000); rasterized/vector exact square"
+      D:
+        x_in: 8.32
+        y_in: 0.10
+        width_in: 2.10
+        height_in: 2.85
+        script: src/panels/fig01/fig01_D.R
+        pdf: runs/panels/fig01/fig01_D.pdf
+        data_files: [data_small/fig01_pcoa_bray.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_segment + geom_point + geom_text
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Bray-Curtis PCoA centroid-and-SD crossbars plot (2 large centroid circles C1 filled green / C2 white-filled crimson-outlined with horizontal & vertical mean±SD bars)"
+          frame_grid_separator: "full_box black frame (lwd=0.75); white background; zero gridlines"
+          stroke_and_outliers: "C1 filled #7CC538 with white text; C2 white fill + thick #DB123C stroke (lwd=1.6) with crimson text; error crossbars lwd=1.0"
+          legend_alignment: "none (directly labeled C1 / C2 inside circles)"
+          palette_eyedropper: {MBC1: "#7CC538", MBC2: "#DB123C"}
+          typography_callouts: "Title 'PCoA analysis'; top-left text 'PERMANOVA\\ntest: p = 0.001'; axes 'PCoA1 [13.6%]' / 'PCoA2 [12.1%]'; true minus"
+          typography_optical_scale: "title 11.5pt, PERMANOVA 9.5pt, C1/C2 11pt bold, axes 10pt/8.8pt"
+          spatial_proportion_anchors: "clean tall-ish square box (~1.0:1.05)"
+          multi_tile_frame_parity: "single_panel"
+          legend_4d_parity: "none (in-circle labels)"
+          surface_and_background_layers: "pure white (#FFFFFF)"
+          primitive_geometry_scale: "large centroid circles size=12 (diameter ~18pt matching original ~18% of plot width)"
+      E:
+        x_in: 0.08
+        y_in: 3.05
+        width_in: 5.00
+        height_in: 3.45
+        script: src/panels/fig01/fig01_E.R
+        pdf: runs/panels/fig01/fig01_E.pdf
+        data_files: [data_small/fig01_metab114_scores.tsv, data_small/fig01_metab114_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot(notch=TRUE)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Dodged 10-pathway translucent violin + notched inner boxplot comparison (MBC1 vs MBC2) with top significance stars"
+          frame_grid_separator: "full_box black frame (lwd=0.75); horizontal dashed grey line at y=0; zero vertical gridlines"
+          stroke_and_outliers: "borderless translucent violin (alpha=0.35); crisp dark-outlined notched boxplot (lwd=0.45, outlier.shape=NA)"
+          legend_alignment: "none (shared right legend on 1F)"
+          palette_eyedropper: {MBC1: "#71B433", MBC1_violin: "#D4E9C2", MBC2: "#DB123C", MBC2_violin: "#F5B8C5"}
+          typography_callouts: "Title 'Upregulated in MBC1'; y-axis 'ssGSEA z-score'; 45-degree rotated pathway names; bold top '***' stars from frozen stats; true minus"
+          typography_optical_scale: "title 11.5pt, axis title 10pt, x-tick labels 8.2pt 45deg, stars 10.5pt"
+          spatial_proportion_anchors: "plot body height ~55% of panel, bottom 45% accommodates 45-deg pathway labels cleanly without clipping"
+          multi_tile_frame_parity: "paired_identical_y_and_height_with_1F"
+          legend_4d_parity: "none (shared on 1F)"
+          surface_and_background_layers: "pure white with dashed grey y=0 baseline"
+          primitive_geometry_scale: "dodge width=0.76, violin width=0.68, inner notched box width=0.28"
+      F:
+        x_in: 5.14
+        y_in: 3.05
+        width_in: 5.28
+        height_in: 3.45
+        script: src/panels/fig01/fig01_F.R
+        pdf: runs/panels/fig01/fig01_F.pdf
+        data_files: [data_small/fig01_metab114_scores.tsv, data_small/fig01_metab114_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot(notch=TRUE)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical dodged 10-pathway translucent violin + notched inner boxplot (MBC1 vs MBC2) + right-side MBC1/MBC2 legend"
+          frame_grid_separator: "full_box black frame (lwd=0.75); dashed grey y=0 line"
+          stroke_and_outliers: "identical to 1E"
+          legend_alignment: "right_center_borderless (notched box icon key, MBC1 top, MBC2 bottom)"
+          palette_eyedropper: {MBC1: "#71B433", MBC1_violin: "#D4E9C2", MBC2: "#DB123C", MBC2_violin: "#F5B8C5"}
+          typography_callouts: "Title 'Upregulated in MBC2'; y-axis blank (shares 1E scale); 45-deg rotated pathway names; truthful '***' stars"
+          typography_optical_scale: "identical to 1E"
+          spatial_proportion_anchors: "identical plot body width to 1E + 0.28in right legend corridor"
+          multi_tile_frame_parity: "paired_identical_y_and_height_with_1E"
+          legend_4d_parity: "scale=18% body height; compact stacked 2-item boxplot glyph; anchor=right_center; orientation=vertical"
+          surface_and_background_layers: "pure white with dashed grey y=0 baseline"
+          primitive_geometry_scale: "identical to 1E"
+      G:
+        x_in: 0.08
+        y_in: 6.60
+        width_in: 5.20
+        height_in: 2.75
+        script: src/panels/fig01/fig01_G.R
+        pdf: runs/panels/fig01/fig01_G.pdf
+        data_files: [data_small/fig01_immune28_scores.tsv, data_small/fig01_immune28_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_boxplot(notch=TRUE)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Dodged 15-cell-type notched boxplot comparison (Adaptive immune, MBC1 vs MBC2, NO violin layer, matching original 1G)"
+          frame_grid_separator: "full_box black frame (lwd=0.75); dashed grey y=0 line"
+          stroke_and_outliers: "crisp dark-outlined notched boxplots (lwd=0.42, outlier.shape=NA)"
+          legend_alignment: "none (shared right legend on 1H)"
+          palette_eyedropper: {MBC1: "#71B433", MBC2: "#DB123C"}
+          typography_callouts: "Title 'Adaptive immune cell types'; y-axis 'ssGSEA z-score'; 45-deg cell type names ordered by wilcox_p; truthful '***'/'**'/'*'/'#' symbols"
+          typography_optical_scale: "title 11.5pt, axis title 10pt, x-tick labels 8.0pt 45deg, stars 9.5pt"
+          spatial_proportion_anchors: "plot body height ~60%, x-labels ~40%"
+          multi_tile_frame_parity: "paired_identical_y_and_height_with_1H"
+          legend_4d_parity: "none (shared on 1H)"
+          surface_and_background_layers: "pure white with dashed grey y=0 baseline"
+          primitive_geometry_scale: "dodge width=0.74, box width=0.64"
+      H:
+        x_in: 5.34
+        y_in: 6.60
+        width_in: 5.08
+        height_in: 2.75
+        script: src/panels/fig01/fig01_H.R
+        pdf: runs/panels/fig01/fig01_H.pdf
+        data_files: [data_small/fig01_immune28_scores.tsv, data_small/fig01_immune28_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_boxplot(notch=TRUE)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Dodged 13-cell-type notched boxplot comparison (Innate immune, MBC1 vs MBC2) + right-side legend"
+          frame_grid_separator: "full_box black frame (lwd=0.75); dashed grey y=0 line"
+          stroke_and_outliers: "identical to 1G"
+          legend_alignment: "right_center_borderless"
+          palette_eyedropper: {MBC1: "#71B433", MBC2: "#DB123C"}
+          typography_callouts: "Title 'Innate immune cell types'; 45-deg cell type names ordered by wilcox_p; truthful '***'/'**'/'*'/'#' symbols"
+          typography_optical_scale: "identical to 1G"
+          spatial_proportion_anchors: "matched body height to 1G + right legend corridor"
+          multi_tile_frame_parity: "paired_identical_y_and_height_with_1G"
+          legend_4d_parity: "scale=20% body height; stacked 2-item boxplot glyph; anchor=right_center; orientation=vertical"
+          surface_and_background_layers: "pure white with dashed grey y=0 baseline"
+          primitive_geometry_scale: "identical to 1G"
+      I:
+        x_in: 0.08
+        y_in: 9.45
+        width_in: 1.92
+        height_in: 2.45
+        script: src/panels/fig01/fig01_I.R
+        pdf: runs/panels/fig01/fig01_I.pdf
+        data_files: [data_small/fig01_fibrosis_features.tsv, data_small/fig01_fibrosis_features_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Full black-outlined violin + narrow inner boxplot (MBC1 vs MBC2) for StromaScore_xCell"
+          frame_grid_separator: "full_box black frame (lwd=0.75); zero gridlines"
+          stroke_and_outliers: "black-outlined pastel violin (lwd=0.6) + narrow saturated inner boxplot (outlier.shape=NA)"
+          legend_alignment: "none (labeled on x-axis MBC1, MBC2)"
+          palette_eyedropper: {MBC1_violin: "#ACD5AB", MBC1_box: "#5C9F1C", MBC2_violin: "#F6A7A7", MBC2_box: "#D92B50"}
+          typography_callouts: "y-axis 'Stroma score (xCell)'; top '***' above upper frame border (clip=off)"
+          typography_optical_scale: "axis title 10pt, ticks 8.8pt, stars 11.5pt bold"
+          spatial_proportion_anchors: "compact vertical box (~0.75:1)"
+          multi_tile_frame_parity: "row4_aligned_frame_height"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "violin width=0.72, inner box width=0.18"
+      J:
+        x_in: 2.08
+        y_in: 9.45
+        width_in: 1.78
+        height_in: 2.45
+        script: src/panels/fig01/fig01_J.R
+        pdf: runs/panels/fig01/fig01_J.pdf
+        data_files: [data_small/fig01_fibrosis_features.tsv, data_small/fig01_fibrosis_features_stats.tsv]
+        native_pkg: gghalves
+        native_fn: gghalves::geom_half_violin + geom_boxplot + geom_jitter
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Raincloud panel (left jittered points + center narrow boxplot with black outliers + right borderless half-violin) for Notch signaling"
+          frame_grid_separator: "full_box black frame (lwd=0.75); zero x-axis ticks; x-title 'Notch signaling'"
+          stroke_and_outliers: "borderless translucent half-violin (alpha=0.38); crisp black boxplot (lwd=0.50) with solid black outlier dots; saturated colored left points"
+          legend_alignment: "none (shared right legend on 1L)"
+          palette_eyedropper: {MBC1: "#71B434", MBC1_half: "#D5EAC3", MBC2: "#E21D24", MBC2_half: "#F6B5B8"}
+          typography_callouts: "y-axis 'ssGSEA z-score'; x-axis 'Notch signaling'; top '***' above frame"
+          typography_optical_scale: "axis title 10pt, ticks 8.8pt, stars 11.5pt bold"
+          spatial_proportion_anchors: "gtable-locked exact 92.0 x 138.0 pt plot box across J/K/L (0.0% width variance)"
+          multi_tile_frame_parity: "identical_raincloud_triad_J_K_L_92pt_locked"
+          legend_4d_parity: "none (shared on 1L)"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "jitter point size=1.35 (~3.1pt / ~13-14px at 300 DPI matching 400-DPI orig), narrow box width=0.16, half-violin side='r'"
+      K:
+        x_in: 3.94
+        y_in: 9.45
+        width_in: 1.62
+        height_in: 2.45
+        script: src/panels/fig01/fig01_K.R
+        pdf: runs/panels/fig01/fig01_K.pdf
+        data_files: [data_small/fig01_fibrosis_features.tsv, data_small/fig01_fibrosis_features_stats.tsv]
+        native_pkg: gghalves
+        native_fn: gghalves::geom_half_violin + geom_boxplot + geom_jitter
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical raincloud panel to 1J for ECM assembly"
+          frame_grid_separator: "full_box black frame (lwd=0.75)"
+          stroke_and_outliers: "identical to 1J"
+          legend_alignment: "none (shared on 1L)"
+          palette_eyedropper: {MBC1: "#71B434", MBC1_half: "#D5EAC3", MBC2: "#E21D24", MBC2_half: "#F6B5B8"}
+          typography_callouts: "x-axis 'ECM assembly'; y-axis ticks only (no y-title); top '***'"
+          typography_optical_scale: "identical to 1J"
+          spatial_proportion_anchors: "gtable-locked exact 92.0 x 138.0 pt plot box"
+          multi_tile_frame_parity: "identical_raincloud_triad_J_K_L_92pt_locked"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 1J"
+      L:
+        x_in: 5.64
+        y_in: 9.45
+        width_in: 2.40
+        height_in: 2.45
+        script: src/panels/fig01/fig01_L.R
+        pdf: runs/panels/fig01/fig01_L.pdf
+        data_files: [data_small/fig01_fibrosis_features.tsv, data_small/fig01_fibrosis_features_stats.tsv]
+        native_pkg: gghalves
+        native_fn: gghalves::geom_half_violin + geom_boxplot + geom_jitter
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical raincloud panel to 1J/1K for Pan_F_TBRs + right-side MBC1/MBC2 legend strictly outside 92.0pt data frame"
+          frame_grid_separator: "full_box black frame (lwd=0.75)"
+          stroke_and_outliers: "identical to 1J"
+          legend_alignment: "right_center_borderless (boxplot glyph key, MBC1 top, MBC2 bottom)"
+          palette_eyedropper: {MBC1: "#71B434", MBC1_half: "#D5EAC3", MBC2: "#E21D24", MBC2_half: "#F6B5B8"}
+          typography_callouts: "x-axis 'Pan_F_TBRs'; top '***'"
+          typography_optical_scale: "identical to 1J"
+          spatial_proportion_anchors: "gtable-locked exact 92.0 x 138.0 pt plot box + dedicated external right legend corridor"
+          multi_tile_frame_parity: "identical_raincloud_triad_J_K_L_92pt_locked"
+          legend_4d_parity: "scale=22% body height; compact stacked 2-item box glyph; anchor=right_center; orientation=vertical"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 1J"
+      M:
+        x_in: 8.12
+        y_in: 9.45
+        width_in: 2.28
+        height_in: 2.45
+        script: src/panels/fig01/fig01_M.R
+        pdf: runs/panels/fig01/fig01_M.pdf
+        data_files: [data_small/fig01_fibrosis_features.tsv, data_small/fig01_notch_ecm_corr.tsv]
+        native_pkg: ggplot2
+        native_fn: stat_density_2d(geom="polygon")
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Dual-cluster 2D filled kernel density contour plot (Notch signaling vs ECM assembly, MBC1 olive-green + MBC2 coral-red)"
+          frame_grid_separator: "full_box black frame (lwd=0.75); zero gridlines"
+          stroke_and_outliers: "smooth filled translucent contour polygons (no outline stroke)"
+          legend_alignment: "none (inline corner stat blocks: MBC1 top-left, MBC2 bottom-right)"
+          palette_eyedropper: {MBC1_low: "#E8F2DF", MBC1_high: "#689834", MBC2_low: "#FCE1DF", MBC2_high: "#E63E39"}
+          typography_callouts: "Top-left 'MBC1' (green bold) + 'r = 0.783' + 'p < 0.001' (black bold); bottom-right 'MBC2' (red bold) + 'r = 0.781' + 'p < 0.001'; true minus"
+          typography_optical_scale: "annotations 8.8pt bold, axis titles 10pt, ticks 8.8pt"
+          spatial_proportion_anchors: "square plot body aligned with row 4"
+          multi_tile_frame_parity: "row4_aligned_frame_height"
+          legend_4d_parity: "none (inline corner callouts)"
+          surface_and_background_layers: "pure white (#FFFFFF) with layered translucent 2D KDE filled contours"
+          primitive_geometry_scale: "8 contour levels per cluster, alpha gradient 0.25-0.88"
+
+  fig02:
+    title: "Establishment and validation of the metabolic dysfunction score (MBDS) for bulk samples"
+    orig_source_image: review/orig_pages/fig02_orig_400dpi.png
+    canvas_width_in: 10.5
+    canvas_height_in: 10.6
+    optical_scale_factor: 1.458
+    excluded_panels: ["A (excluded_schematic per Gate 1; compact layout without empty placeholder box)"]
+    panels:
+      B:
+        x_in: 0.08
+        y_in: 0.10
+        width_in: 1.98
+        height_in: 2.35
+        script: src/panels/fig02/fig02_B.R
+        pdf: runs/panels/fig02/fig02_B.pdf
+        data_files: [data_small/fig02_mbds_cohorts.tsv, data_small/fig02_mbds_cohorts_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot(notch=TRUE)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Borderless translucent violin + crisp black-outlined notched inner boxplot (MBC1 vs MBC2 in Combined_NASH)"
+          frame_grid_separator: "open_classic L-axes (lwd=0.75); white background; zero gridlines"
+          stroke_and_outliers: "borderless translucent violin (alpha=0.35); crisp notched box (lwd=0.55, outlier.shape=NA)"
+          legend_alignment: "none (x-axis group labels)"
+          palette_eyedropper: {MBC1: "#77AF42", MBC1_v: "#D1E6C2", MBC2: "#D92B50", MBC2_v: "#F3BBC6"}
+          typography_callouts: "Title 'Combined_NASH' at top (matching orig 2B); y-axis 'MBDS (z-score)'; horizontal bracket + '***'; true minus"
+          typography_optical_scale: "title 10.5pt, axis title 9.8pt, ticks 8.8pt, star 11pt bold"
+          spatial_proportion_anchors: "aspect W/H = 0.84 (matching original 2B ~0.88)"
+          multi_tile_frame_parity: "uniform_row1_row2_card_height_2.35in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white (#FFFFFF)"
+          primitive_geometry_scale: "violin width=0.78, notched box width=0.34"
+      C:
+        x_in: 2.14
+        y_in: 0.10
+        width_in: 2.04
+        height_in: 2.35
+        script: src/panels/fig02/fig02_C.R
+        pdf: runs/panels/fig02/fig02_C.pdf
+        data_files: [data_small/fig02_mbds_cohorts.tsv, data_small/fig02_mbds_cohorts_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot(notch=FALSE_for_small_n)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "3-group (Control, NAFL, NASH) borderless violin + crisp boxplot in GSE59045 (n=15; notch=FALSE due to small n=4-6 to prevent inverted hinges)"
+          frame_grid_separator: "open_classic L-axes (lwd=0.75); cohort name below underlined x-axis"
+          stroke_and_outliers: "borderless translucent violin; black-outlined boxplot (outlier.shape=NA)"
+          legend_alignment: "none"
+          palette_eyedropper: {Control: "#7AA3F2", NAFL: "#F7A024", NASH: "#BD4141"}
+          typography_callouts: "Bottom cohort label 'GSE59045' with thin underline rule above it (matching orig 2C-G); truthful 'ns' (Kruskal p=0.361) above top bracket"
+          typography_optical_scale: "cohort label 10pt, axis title 9.8pt, ticks 8.6pt, ns 9.5pt"
+          spatial_proportion_anchors: "aspect W/H = 0.87 (matching orig)"
+          multi_tile_frame_parity: "uniform_row1_row2_card_height_2.35in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "violin width=0.82, box width=0.34"
+      D:
+        x_in: 4.26
+        y_in: 0.10
+        width_in: 1.98
+        height_in: 2.35
+        script: src/panels/fig02/fig02_D.R
+        pdf: runs/panels/fig02/fig02_D.pdf
+        data_files: [data_small/fig02_mbds_cohorts.tsv, data_small/fig02_mbds_cohorts_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot(notch=TRUE)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "2-group (NAFL vs NASH) borderless violin + notched boxplot in GSE167523"
+          frame_grid_separator: "open_classic L-axes (lwd=0.75)"
+          stroke_and_outliers: "identical to 2B/2E"
+          legend_alignment: "none"
+          palette_eyedropper: {NAFL: "#F7A024", NASH: "#BD4141"}
+          typography_callouts: "Bottom cohort label 'GSE167523'; top bracket + '***'"
+          typography_optical_scale: "identical to 2C"
+          spatial_proportion_anchors: "aspect W/H = 0.84"
+          multi_tile_frame_parity: "uniform_row1_row2_card_height_2.35in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "violin width=0.78, notched box width=0.34"
+      E:
+        x_in: 6.32
+        y_in: 0.10
+        width_in: 2.04
+        height_in: 2.35
+        script: src/panels/fig02/fig02_E.R
+        pdf: runs/panels/fig02/fig02_E.pdf
+        data_files: [data_small/fig02_mbds_cohorts.tsv, data_small/fig02_mbds_cohorts_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot(notch=TRUE)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "3-group (Control, NAFL, NASH) borderless violin + notched boxplot in GSE48452"
+          frame_grid_separator: "open_classic L-axes (lwd=0.75)"
+          stroke_and_outliers: "identical to 2D"
+          legend_alignment: "none"
+          palette_eyedropper: {Control: "#7AA3F2", NAFL: "#F7A024", NASH: "#BD4141"}
+          typography_callouts: "Bottom cohort label 'GSE48452'; top bracket + '***'"
+          typography_optical_scale: "identical to 2C"
+          spatial_proportion_anchors: "aspect W/H = 0.87"
+          multi_tile_frame_parity: "uniform_row1_row2_card_height_2.35in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "violin width=0.82, notched box width=0.34"
+      F:
+        x_in: 8.44
+        y_in: 0.10
+        width_in: 1.98
+        height_in: 2.35
+        script: src/panels/fig02/fig02_F.R
+        pdf: runs/panels/fig02/fig02_F.pdf
+        data_files: [data_small/fig02_mbds_cohorts.tsv, data_small/fig02_mbds_cohorts_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot(notch=TRUE)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "3-group (Control, NAFL, NASH) borderless violin + notched boxplot in GSE61260"
+          frame_grid_separator: "open_classic L-axes (lwd=0.75)"
+          stroke_and_outliers: "identical to 2E"
+          legend_alignment: "none"
+          palette_eyedropper: {Control: "#7AA3F2", NAFL: "#F7A024", NASH: "#BD4141"}
+          typography_callouts: "Bottom cohort label 'GSE61260'; top bracket + '***'"
+          typography_optical_scale: "identical to 2C"
+          spatial_proportion_anchors: "aspect W/H = 0.84"
+          multi_tile_frame_parity: "uniform_row1_row2_card_height_2.35in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 2E"
+      G:
+        x_in: 0.08
+        y_in: 2.55
+        width_in: 2.04
+        height_in: 2.35
+        script: src/panels/fig02/fig02_G.R
+        pdf: runs/panels/fig02/fig02_G.pdf
+        data_files: [data_small/fig02_mbds_cohorts.tsv, data_small/fig02_mbds_cohorts_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot(notch=TRUE)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "3-group (Control, NAFL, NASH) borderless violin + notched boxplot in E-MEXP-3291"
+          frame_grid_separator: "open_classic L-axes (lwd=0.75)"
+          stroke_and_outliers: "identical to 2E"
+          legend_alignment: "none"
+          palette_eyedropper: {Control: "#7AA3F2", NAFL: "#F7A024", NASH: "#BD4141"}
+          typography_callouts: "Bottom cohort label 'E-MEXP-3291'; y-axis 'MBDS (z-score)'; top bracket + '***'"
+          typography_optical_scale: "identical to 2C"
+          spatial_proportion_anchors: "aspect W/H = 0.87"
+          multi_tile_frame_parity: "uniform_row1_row2_card_height_2.35in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 2E"
+      H:
+        x_in: 2.20
+        y_in: 2.55
+        width_in: 2.04
+        height_in: 2.35
+        script: src/panels/fig02/fig02_H.R
+        pdf: runs/panels/fig02/fig02_H.pdf
+        data_files: [data_small/fig02_mbds_fibrosis.tsv, data_small/fig02_mbds_fibrosis_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Sequential-blue 3-stage fibrosis (F0-1, F2, F3-4) borderless translucent violin + straight boxplot in GSE135251 & GSE162694"
+          frame_grid_separator: "open_classic L-axes (lwd=0.75)"
+          stroke_and_outliers: "borderless translucent violin (alpha=0.28); straight black-outlined boxplot (outlier.shape=NA)"
+          legend_alignment: "none"
+          palette_eyedropper: {F0_1: "#C6DBEF", F2: "#6BAED6", F3_4: "#2967A4"}
+          typography_callouts: "Bottom cohort label 'GSE135251 & GSE162694'; top bracket + '***'"
+          typography_optical_scale: "cohort label 9.0pt, ticks 8.6pt, star 11pt"
+          spatial_proportion_anchors: "aspect W/H = 0.87"
+          multi_tile_frame_parity: "uniform_row1_row2_card_height_2.35in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "violin width=0.80, box width=0.38"
+      I:
+        x_in: 4.32
+        y_in: 2.55
+        width_in: 1.92
+        height_in: 2.35
+        script: src/panels/fig02/fig02_I.R
+        pdf: runs/panels/fig02/fig02_I.pdf
+        data_files: [data_small/fig02_mbds_fibrosis.tsv, data_small/fig02_mbds_fibrosis_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Sequential-blue 2-stage fibrosis (F0-1 vs F3-4) violin + straight boxplot in GSE49541"
+          frame_grid_separator: "open_classic L-axes (lwd=0.75)"
+          stroke_and_outliers: "identical to 2H"
+          legend_alignment: "none"
+          palette_eyedropper: {F0_1: "#C6DBEF", F3_4: "#2967A4"}
+          typography_callouts: "Bottom cohort label 'GSE49541'; top bracket + '***'"
+          typography_optical_scale: "identical to 2H"
+          spatial_proportion_anchors: "aspect W/H = 0.82"
+          multi_tile_frame_parity: "uniform_row1_row2_card_height_2.35in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "violin width=0.74, box width=0.34"
+      J:
+        x_in: 6.32
+        y_in: 2.55
+        width_in: 2.04
+        height_in: 2.35
+        script: src/panels/fig02/fig02_J.R
+        pdf: runs/panels/fig02/fig02_J.pdf
+        data_files: [data_small/fig02_mbds_fibrosis.tsv, data_small/fig02_mbds_fibrosis_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Sequential-blue 3-stage fibrosis (F0-1, F2, F3-4) violin + straight boxplot in GSE130970"
+          frame_grid_separator: "open_classic L-axes (lwd=0.75)"
+          stroke_and_outliers: "identical to 2H"
+          legend_alignment: "none"
+          palette_eyedropper: {F0_1: "#C6DBEF", F2: "#6BAED6", F3_4: "#2967A4"}
+          typography_callouts: "Bottom cohort label 'GSE130970'; top bracket + '***'"
+          typography_optical_scale: "identical to 2H"
+          spatial_proportion_anchors: "aspect W/H = 0.87"
+          multi_tile_frame_parity: "uniform_row1_row2_card_height_2.35in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 2H"
+      K:
+        x_in: 8.44
+        y_in: 2.55
+        width_in: 1.98
+        height_in: 2.35
+        script: src/panels/fig02/fig02_K.R
+        pdf: runs/panels/fig02/fig02_K.pdf
+        data_files: [data_small/fig02_mbds_ecm_scatter.tsv, data_small/fig02_mbds_ecm_stats.tsv]
+        native_pkg: ggpointdensity
+        native_fn: ggpointdensity::geom_pointdensity + geom_abline_from_frozen_fit
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Point-density correlation scatter plot (MBDS vs ECM assembly, n=744 dedup primary) with viridis neighbor density color + grey linear trend line"
+          frame_grid_separator: "open_classic L-axes (lwd=0.75); white background; zero gridlines"
+          stroke_and_outliers: "solid viridis circles (shape=16, no stroke); smooth thick grey trend line (#C4C4C4, lwd=1.2)"
+          legend_alignment: "inside_top_left_borderless ('neighbors' vertical slim viridis colorbar)"
+          palette_eyedropper: {low: "#440154", mid: "#21908C", high: "#FDE725", line: "#C4C4C4"}
+          typography_callouts: "Axes 'MBDS' / 'ECM assembly'; bottom-right crisp black 'r = 0.738\\np < 0.001\\nn = 744'; true minus"
+          typography_optical_scale: "axis title 9.8pt, ticks 8.6pt, stats 8.8pt, colorbar title 8.5pt"
+          spatial_proportion_anchors: "near-square plot body matching orig 2K"
+          multi_tile_frame_parity: "uniform_row1_row2_card_height_2.35in"
+          legend_4d_parity: "scale=32% body height; slim barwidth=7pt x barheight=34pt; anchor=inside_top_left; orientation=vertical_right_ticks"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "calibrated dot diameter ~3.0pt (size=1.35, matching dense 744-pt cloud in orig 2K without over-crowding)"
+      L:
+        x_in: 0.08
+        y_in: 5.05
+        width_in: 10.34
+        height_in: 5.45
+        script: src/panels/fig02/fig02_L.R
+        pdf: runs/panels/fig02/fig02_L.pdf
+        data_files: [data_small/objects/fig02_gsego_apear.rds, data_small/fig02_apear_gsea_terms.tsv]
+        native_pkg: aPEAR
+        native_fn: aPEAR::enrichmentNetwork
+        native_object_rds: data_small/objects/fig02_gsego_apear.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Native aPEAR enrichment similarity network directly from gseaResult object (335 GO BP terms clustered by Markov/Jaccard, PageRank cluster titles)"
+          frame_grid_separator: "blank frameless canvas (theme_void); clean white background"
+          stroke_and_outliers: "thin grey edges (#888888, alpha=0.55); solid filled nodes sized by setSize, colored by NES"
+          legend_alignment: "right_center_stacked (top: Pathway size black circles 100..500; bottom: vertical slim NES colorbar)"
+          palette_eyedropper: {neg: "#5B9BD5", neg_mid: "#95D095", zero: "#F6E89E", pos_mid: "#FA8A58", pos: "#D53E4F"}
+          typography_callouts: "Crisp readable black cluster labels (repelLabels=TRUE, zero overlap) matching orig 2L typography"
+          typography_optical_scale: "cluster labels 8.8-9.5pt #111111, legend titles 10.5pt, legend ticks 9.2pt"
+          spatial_proportion_anchors: "wide 1.90:1 aspect matching original 2L (1.96:1); network fills 82% width, right legend 15%"
+          multi_tile_frame_parity: "full_width_bottom_panel"
+          legend_4d_parity: "scale=52% panel height combined; slim barwidth=11pt x barheight=88pt; anchor=right_center; orientation=size_top_colorbar_bottom"
+          surface_and_background_layers: "pure white (#FFFFFF)"
+          primitive_geometry_scale: "node diameter range 2.2-12.5pt proportional to setSize"
+
+  fig03:
+    title: "MBDS-derived GMM-LR machine learning model for NAFLD fibrosis differentiation"
+    orig_source_image: review/orig_pages/fig03_orig_400dpi.png
+    canvas_width_in: 10.5
+    canvas_height_in: 11.4
+    optical_scale_factor: 1.458
+    banners:
+      - text: "Comparisons across discovery-overlap and external validation cohorts"
+        x_in: 0.08
+        y_in: 11.00
+        width_in: 10.34
+        height_in: 0.32
+    panels:
+      A:
+        x_in: 0.08
+        y_in: 0.10
+        width_in: 3.55
+        height_in: 3.70
+        script: src/panels/fig03/fig03_A.R
+        pdf: runs/panels/fig03/fig03_A.pdf
+        data_files: [data_small/fig03_gmm_65535_models.tsv, data_small/objects/fig03_gmm_mclust.rds]
+        native_pkg: ggplot2
+        native_fn: geom_point + stat_ellipse_from_mclust_params
+        native_object_rds: data_small/objects/fig03_gmm_mclust.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "9-cluster GMM scatter plot across 65,535 sorted LR models (x=rank 1:65535, y=apparent AUC) with cluster ellipses + centroid asterisks"
+          frame_grid_separator: "full_box black frame (lwd=0.80); white background; zero gridlines"
+          stroke_and_outliers: "distinct cluster shapes & colors (stratified vector thinning for clean PDF size while preserving exact hull/density + all boundary/top points); dark-grey cluster ellipses with centroid star"
+          legend_alignment: "inside_bottom_right_boxed (white fill, crisp black border, 3x3 grid C1-C9)"
+          palette_eyedropper: {C1: "#264B8A", C2: "#F3022C", C3: "#02B3CE", C4: "#F76EBC", C5: "#F2B441", C6: "#9AD2E4", C7: "#9B2226", C8: "#F6AFC0", C9: "#B56E22"}
+          typography_callouts: "Title 'Gaussian Mixture Models'; x-axis 'Sorted models (1:65535)'; y-axis 'AUC of training models'"
+          typography_optical_scale: "title 11.5pt, axis titles 10.2pt, ticks 9.0pt, legend 9.0pt"
+          spatial_proportion_anchors: "near-square plot body matching orig 3A"
+          multi_tile_frame_parity: "uniform_row1_height_3.70in"
+          legend_4d_parity: "scale=48% width x 24% height; 3x3 boxed grid; anchor=inside_bottom_right; orientation=3col_by_3row"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "dot size=1.1 (diameter ~2.6pt), ellipse lwd=0.7"
+      B:
+        x_in: 3.71
+        y_in: 0.10
+        width_in: 3.55
+        height_in: 3.70
+        script: src/panels/fig03/fig03_B.R
+        pdf: runs/panels/fig03/fig03_B.pdf
+        data_files: [data_small/fig03_gmm_65535_models.tsv]
+        native_pkg: ggridges
+        native_fn: ggridges::geom_density_ridges_gradient
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "9-cluster (C1 top to C9 bottom) stacked AUC density ridgeline plot colored by local density gradient"
+          frame_grid_separator: "full_box black frame (lwd=0.80); soft grey panel fill (#EFEFEF) with thin horizontal ridge baselines"
+          stroke_and_outliers: "crisp dark ridge outline (lwd=0.45), Spectral reversed density fill"
+          legend_alignment: "right_top_borderless ('density' slim vertical colorbar)"
+          palette_eyedropper: {bg: "#EFEFEF", low: "#4B63A6", mid_low: "#5FC2A7", mid: "#E8F6A0", mid_high: "#F99B58", high: "#B51946"}
+          typography_callouts: "Title 'AUCs distribution in each cluster'; x-axis 'AUC'; y-axis C1..C9"
+          typography_optical_scale: "title 11.5pt, axis title 10.2pt, ticks 9.0pt, legend 9.0pt"
+          spatial_proportion_anchors: "matched height to 3A + right slim colorbar corridor"
+          multi_tile_frame_parity: "uniform_row1_height_3.70in"
+          legend_4d_parity: "scale=48% body height; slim barwidth=10pt x barheight=95pt; anchor=right_top; orientation=vertical"
+          surface_and_background_layers: "light neutral grey panel background (#EFEFEF) matching orig 3B"
+          primitive_geometry_scale: "ridge scale=1.75, outline lwd=0.45"
+      C:
+        x_in: 7.34
+        y_in: 0.10
+        width_in: 3.08
+        height_in: 3.70
+        script: src/panels/fig03/fig03_C.R
+        pdf: runs/panels/fig03/fig03_C.pdf
+        data_files: [data_small/fig03_gmm_65535_models.tsv, data_small/fig03_train_best_roc.tsv, data_small/fig03_nested_cv_oof_predictions.tsv, data_small/objects/fig03_best_lr_model.rds]
+        native_pkg: ggplot2
+        native_fn: geom_ribbon + geom_line + cowplot::draw_plot(inset_roc)
+        native_object_rds: data_small/objects/fig03_best_lr_model.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "C9 AUC ranking curve (5,590 models) with shaded amber area, left grey marginal density, peak marker + dotted arrow down to boxed inset ROC (displaying apparent AUC 0.895 and nested 5-fold OOF AUC 0.652)"
+          frame_grid_separator: "full_box black frame (lwd=0.80) for main ranking plot and inset ROC box; frameless left grey density strip"
+          stroke_and_outliers: "thick amber ranking curve (#EBA759, lwd=1.8), brown top line (#9E5410, lwd=1.3), peak dot size=3.2; inset skyblue CI ribbon + solid black apparent ROC + dashed crimson nested OOF curve"
+          legend_alignment: "inline text callouts inside inset ROC (Apparent & Nested CV AUCs + 95% CIs)"
+          palette_eyedropper: {curve: "#EBA759", fill: "#FCE2BF", peak: "#9E5410", margin_grey: "#CFCFCF", ci_blue: "#8FD9FC", oof: "#C0392B"}
+          typography_callouts: "Title 'AUC ranking in C9'; left rotated label '5590 models'; peak label '0.895'; inset 'Apparent: 0.895 (0.824-0.967)' & 'Nested CV: 0.652 (0.523-0.780)'"
+          typography_optical_scale: "title 11.5pt, peak 10pt bold, inset stats 7.6pt crisp black"
+          spatial_proportion_anchors: "left grey strip 18% width + main ranking frame 82% width; inset occupies bottom-right ~50%x48%"
+          multi_tile_frame_parity: "uniform_row1_height_3.70in"
+          legend_4d_parity: "none (direct inset annotations)"
+          surface_and_background_layers: "pure white main + inset; soft amber ribbon fill under C9 ranking curve"
+          primitive_geometry_scale: "peak dot ~6.5pt, dotted arrow lwd=1.0"
+      D:
+        x_in: 0.08
+        y_in: 3.92
+        width_in: 3.40
+        height_in: 3.65
+        script: src/panels/fig03/fig03_D.R
+        pdf: runs/panels/fig03/fig03_D.pdf
+        data_files: [data_small/fig03_validation_roc_curves.tsv, data_small/fig03_validation_auc_summary.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_ribbon + geom_step + geom_abline
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "ROC curve with sky-blue 95% sensitivity CI ribbon, grey diagonal reference line, reversed Specificity x-axis (1.0 to 0.0)"
+          frame_grid_separator: "full_box black square frame (lwd=0.80); white background; zero gridlines"
+          stroke_and_outliers: "sky-blue ribbon (#8FD9FC, alpha=0.85) with thin steel-blue edge (#3A9AD9, lwd=0.45); crisp black ROC step line (lwd=0.95)"
+          legend_alignment: "inline bottom-right AUC & 95% CI text block"
+          palette_eyedropper: {ci_fill: "#8FD9FC", ci_edge: "#3A9AD9", curve: "#111111", diag: "#BDBDBD"}
+          typography_callouts: "Title 'GSE135251 (Discovery Overlap)'; axes 'Specificity' / 'Sensitivity'; bottom-right 'AUC = 0.697\\n95% CI: 0.614-0.780'"
+          typography_optical_scale: "title 10.8pt, axis titles 10.2pt, ticks 9.0pt, AUC text 9.8pt"
+          spatial_proportion_anchors: "strict 1:1 square ROC plot area (coord_equal)"
+          multi_tile_frame_parity: "identical_roc_triad_D_E_F"
+          legend_4d_parity: "none (inline bottom-right stats)"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "ROC curve lwd=0.95, diagonal lwd=0.55"
+      E:
+        x_in: 3.55
+        y_in: 3.92
+        width_in: 3.40
+        height_in: 3.65
+        script: src/panels/fig03/fig03_E.R
+        pdf: runs/panels/fig03/fig03_E.pdf
+        data_files: [data_small/fig03_validation_roc_curves.tsv, data_small/fig03_validation_auc_summary.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_ribbon + geom_step + geom_abline
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical ROC+CI panel to 3D for GSE162694"
+          frame_grid_separator: "identical to 3D"
+          stroke_and_outliers: "identical to 3D"
+          legend_alignment: "inline bottom-right AUC & 95% CI"
+          palette_eyedropper: {ci_fill: "#8FD9FC", ci_edge: "#3A9AD9", curve: "#111111", diag: "#BDBDBD"}
+          typography_callouts: "Title 'GSE162694 (Discovery Overlap)'; bottom-right 'AUC = 0.618\\n95% CI: 0.473-0.764'"
+          typography_optical_scale: "identical to 3D"
+          spatial_proportion_anchors: "strict 1:1 square ROC plot area"
+          multi_tile_frame_parity: "identical_roc_triad_D_E_F"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 3D"
+      F:
+        x_in: 7.02
+        y_in: 3.92
+        width_in: 3.40
+        height_in: 3.65
+        script: src/panels/fig03/fig03_F.R
+        pdf: runs/panels/fig03/fig03_F.pdf
+        data_files: [data_small/fig03_validation_roc_curves.tsv, data_small/fig03_validation_auc_summary.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_ribbon + geom_step + geom_abline
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical ROC+CI panel to 3D/3E for GSE130970 (steatosis>=1 primary external validation)"
+          frame_grid_separator: "identical to 3D"
+          stroke_and_outliers: "identical to 3D"
+          legend_alignment: "inline bottom-right AUC & 95% CI"
+          palette_eyedropper: {ci_fill: "#8FD9FC", ci_edge: "#3A9AD9", curve: "#111111", diag: "#BDBDBD"}
+          typography_callouts: "Title 'GSE130970 (External Validation)'; bottom-right 'AUC = 0.681\\n95% CI: 0.520-0.842'"
+          typography_optical_scale: "identical to 3D"
+          spatial_proportion_anchors: "strict 1:1 square ROC plot area"
+          multi_tile_frame_parity: "identical_roc_triad_D_E_F"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 3D"
+      G:
+        x_in: 0.08
+        y_in: 7.70
+        width_in: 3.40
+        height_in: 3.25
+        script: src/panels/fig03/fig03_G.R
+        pdf: runs/panels/fig03/fig03_G.pdf
+        data_files: [data_small/fig03_comparator_auc_forest.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_col + geom_errorbarh + geom_text
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Horizontal comparator AUC bar chart with 95% CI horizontal bars (no caps), dashed vline at AUC=0.5, bold value labels to right of errorbar"
+          frame_grid_separator: "open_classic L-axes (lwd=0.80); dashed vertical reference line at x=0.5"
+          stroke_and_outliers: "crisp black bar outlines (lwd=0.75); vivid orange top bar (#FF6400) for GMM-LR model, light grey (#DCDCDC) for 3 biological comparators; errorbar lwd=0.85"
+          legend_alignment: "none (labeled on y-axis)"
+          palette_eyedropper: {gmm_lr: "#FF6400", comparator: "#DCDCDC", ink: "#111111"}
+          typography_callouts: "Title 'GSE135251 (Discovery Overlap)'; y-labels 'GMM-LR model', 'ECM assembly', 'Fibroblast activation', 'HSC abundance'; bold numeric AUC right of errorbar; bottom-left 'AUC' beside x-ticks 0.4-1.0"
+          typography_optical_scale: "title 10.5pt, y-labels 9.4pt, bold values 9.2pt, x-ticks 8.8pt"
+          spatial_proportion_anchors: "y-label corridor ~42% width, bar area ~58% width (zero text clipping, zero empty gutter)"
+          multi_tile_frame_parity: "identical_comparator_triad_G_H_I"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "bar height=0.62, stroke lwd=0.75, errorbar lwd=0.85"
+      H:
+        x_in: 3.55
+        y_in: 7.70
+        width_in: 3.40
+        height_in: 3.25
+        script: src/panels/fig03/fig03_H.R
+        pdf: runs/panels/fig03/fig03_H.pdf
+        data_files: [data_small/fig03_comparator_auc_forest.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_col + geom_errorbarh + geom_text
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical comparator AUC horizontal bar + CI panel to 3G for GSE162694"
+          frame_grid_separator: "identical to 3G"
+          stroke_and_outliers: "identical to 3G"
+          legend_alignment: "none"
+          palette_eyedropper: {gmm_lr: "#FF6400", comparator: "#DCDCDC", ink: "#111111"}
+          typography_callouts: "Title 'GSE162694 (Discovery Overlap)'; bold numeric AUCs from frozen TSV"
+          typography_optical_scale: "identical to 3G"
+          spatial_proportion_anchors: "identical to 3G"
+          multi_tile_frame_parity: "identical_comparator_triad_G_H_I"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 3G"
+
+      I:
+        x_in: 7.02
+        y_in: 7.70
+        width_in: 3.40
+        height_in: 3.25
+        script: src/panels/fig03/fig03_I.R
+        pdf: runs/panels/fig03/fig03_I.pdf
+        data_files: [data_small/fig03_comparator_auc_forest.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_col + geom_errorbarh + geom_text
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical comparator AUC horizontal bar + CI panel to 3G/3H for GSE130970"
+          frame_grid_separator: "identical to 3G"
+          stroke_and_outliers: "identical to 3G"
+          legend_alignment: "none"
+          palette_eyedropper: {gmm_lr: "#FF6400", comparator: "#DCDCDC", ink: "#111111"}
+          typography_callouts: "Title 'GSE130970 (External Validation)'; bold numeric AUCs from frozen TSV"
+          typography_optical_scale: "identical to 3G"
+          spatial_proportion_anchors: "identical to 3G"
+          multi_tile_frame_parity: "identical_comparator_triad_G_H_I"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 3G"
+
+  fig04:
+    title: "scRNA-seq metabolic heterogeneity and CellChat signaling in NAFLD-derived cirrhosis"
+    orig_source_image: review/orig_pages/fig04_orig_400dpi.png
+    canvas_width_in: 10.5
+    canvas_height_in: 13.6
+    optical_scale_factor: 1.458
+    panels:
+      A:
+        x_in: 0.08
+        y_in: 0.08
+        width_in: 2.35
+        height_in: 2.45
+        script: src/panels/fig04/fig04_A.R
+        pdf: runs/panels/fig04/fig04_A.pdf
+        data_files: [data_small/objects/fig04_seurat_cirrhotic1_slim.rds]
+        native_pkg: Seurat + tidydr
+        native_fn: Seurat::DimPlot + tidydr::theme_dr
+        native_object_rds: data_small/objects/fig04_seurat_cirrhotic1_slim.rds
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "10-cell-type UMAP scatter (Cirrhotic1 n=5,565) with short corner L-arrow axes (tidydr) and direct cluster labels"
+          frame_grid_separator: "frameless short corner arrow axes (UMAP1, UMAP2) via tidydr::theme_dr()"
+          stroke_and_outliers: "dense small solid cells (size=0.35, alpha=0.88), no outline"
+          legend_alignment: "none (direct ggrepel cluster text labels)"
+          palette_eyedropper: {Epithelia: "#E76F51", MP: "#2A52BE", Endothelia: "#F4A261", T_cell: "#D995E8", ILC: "#E6842A", Mesenchyme: "#9E6B52", B_cell: "#7A7A7A", pDC: "#4AC6C4", Plasma: "#BFA97A", Cycling: "#58B957"}
+          typography_callouts: "Title 'NAFLD-derived cirrhosis'; crisp non-overlapping cluster labels"
+          typography_optical_scale: "title 10.6pt, cluster labels 7.4pt, corner axes 8.0pt"
+          spatial_proportion_anchors: "square UMAP area with bottom-left corner arrows"
+          multi_tile_frame_parity: "paired_umap_coordinates_with_4B"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white (#FFFFFF)"
+          primitive_geometry_scale: "cell dot size=0.35 matching dense 5,565-cell UMAP cloud"
+      B:
+        x_in: 2.50
+        y_in: 0.08
+        width_in: 2.50
+        height_in: 2.45
+        script: src/panels/fig04/fig04_B.R
+        pdf: runs/panels/fig04/fig04_B.pdf
+        data_files: [data_small/objects/fig04_seurat_cirrhotic1_slim.rds]
+        native_pkg: Seurat
+        native_fn: Seurat::FeaturePlot + scale_colour_gradientn
+        native_object_rds: data_small/objects/fig04_seurat_cirrhotic1_slim.rds
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Glutathione metabolism continuous-gradient UMAP inside 4-sided closed black box with slim right colorbar"
+          frame_grid_separator: "full_box black frame (lwd=0.72); no axis ticks/labels matching original 4B"
+          stroke_and_outliers: "solid points colored by ssGSEA score (q02-q98 midpoint-anchored jet ramp)"
+          legend_alignment: "right_top_borderless slim vertical colorbar (no title)"
+          palette_eyedropper: {low: "#0D2481", mid_low: "#0088FF", mid: "#37D68C", mid_high: "#F6E029", high: "#E52B1E"}
+          typography_callouts: "Title 'Glutathione metabolism'; direct cell-type labels"
+          typography_optical_scale: "title 10.6pt, labels 7.0pt, colorbar ticks 8.0pt"
+          spatial_proportion_anchors: "identical UMAP coordinates to 4A + right colorbar corridor"
+          multi_tile_frame_parity: "paired_umap_coordinates_with_4A"
+          legend_4d_parity: "scale=48% body height; slim barwidth=9pt x barheight=68pt; anchor=right_top; orientation=vertical"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "cell dot size=0.35 matching 4A"
+      C:
+        x_in: 5.08
+        y_in: 0.08
+        width_in: 2.80
+        height_in: 2.45
+        script: src/panels/fig04/fig04_C.R
+        pdf: runs/panels/fig04/fig04_C.pdf
+        data_files: [data_small/fig04_scrna_umap_meta.tsv]
+        native_pkg: gghalves
+        native_fn: gghalves::geom_half_violin + geom_boxplot + geom_jitter
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "10-cell-type ranked raincloud (descending median Glutathione metabolism, Epithelia left to B_cell/T_cell right)"
+          frame_grid_separator: "full_box black frame (lwd=0.72); zero gridlines"
+          stroke_and_outliers: "stratified background jitter + crisp black-outlined box + colored right half-violin"
+          legend_alignment: "none (45-deg cell-type x-axis labels)"
+          palette_eyedropper: {match_4A: true}
+          typography_callouts: "y-axis 'Glutathione metabolism'; 45-deg rotated cell-type names"
+          typography_optical_scale: "y-title 9.6pt, x-ticks 7.8pt 45deg, y-ticks 8.4pt"
+          spatial_proportion_anchors: "compact closed box matching Row 1 height"
+          multi_tile_frame_parity: "row1_height_2.45in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "jitter size=0.45, box width=0.28, half-violin side='r'"
+      D:
+        x_in: 7.96
+        y_in: 0.08
+        width_in: 2.46
+        height_in: 2.45
+        script: src/panels/fig04/fig04_D.R
+        pdf: runs/panels/fig04/fig04_D.pdf
+        data_files: [data_small/objects/fig04_cellchat_gm.rds, data_small/fig04_cellchat_net_counts.tsv]
+        native_pkg: CellChat
+        native_fn: CellChat::netVisual_circle
+        native_object_rds: data_small/objects/fig04_cellchat_gm.rds
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Native CellChat circular network of total interaction weights across all 20 high/low GM cell groups"
+          frame_grid_separator: "frameless white canvas"
+          stroke_and_outliers: "curved weighted edges colored by sender; vertex size proportional to cell count"
+          legend_alignment: "none (perimeter node labels)"
+          palette_eyedropper: {high_low_celltypes: "CellChat 20-group ring"}
+          typography_callouts: "crisp outer labels (high_*/low_*) without clipping"
+          typography_optical_scale: "vertex.label.cex=0.52 (~6.8pt)"
+          spatial_proportion_anchors: "centered circle filling 78% of panel width"
+          multi_tile_frame_parity: "row1_height_2.45in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "edge.width.max=6, vertex.size.max=10"
+      E:
+        x_in: 0.08
+        y_in: 2.62
+        width_in: 3.40
+        height_in: 4.95
+        script: src/panels/fig04/fig04_E.R
+        pdf: runs/panels/fig04/fig04_E.pdf
+        data_files: [data_small/objects/fig04_cellchat_gm.rds]
+        native_pkg: ComplexHeatmap + CellChat
+        native_fn: ComplexHeatmap::Heatmap + CellChat bipartite hierarchy
+        native_object_rds: data_small/objects/fig04_cellchat_gm.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Composite SPP1 signaling network (top: 20x20 sender x receiver probability heatmap with marginal barplots + red/blue GM bars; bottom: 3-column Source-Target-Source bipartite hierarchy)"
+          frame_grid_separator: "thick black outer heatmap border (lwd=1.6), crisp white cell gaps (lwd=0.35), open frameless bipartite bottom"
+          stroke_and_outliers: "weighted curved edges matching sender colors; solid/open target circles"
+          legend_alignment: "right_center slim vertical 'Communication Prob.' colorbar beside heatmap"
+          palette_eyedropper: {low: "#FFFFFF", mid: "#EB7A57", high: "#67000D", high_gm: "#E31A1C", low_gm: "#2B5CE6"}
+          typography_callouts: "Title 'SPP1 signaling network' (TGFb absent in Cirrhotic1, disclosed in notes); Source/Target/Source headers"
+          typography_optical_scale: "title 10.2pt, heatmap ticks 5.6pt, bipartite labels 6.4pt"
+          spatial_proportion_anchors: "top heatmap 58% height + bottom bipartite 42% height"
+          multi_tile_frame_parity: "identical_signaling_triad_E_F_G"
+          legend_4d_parity: "scale=38% heatmap height; slim barwidth=7pt x barheight=44pt; anchor=right_center; orientation=vertical"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "explicit locked square heatmap cell_w=cell_h=2.25mm (aspect 1.000)"
+      F:
+        x_in: 3.55
+        y_in: 2.62
+        width_in: 3.40
+        height_in: 4.95
+        script: src/panels/fig04/fig04_F.R
+        pdf: runs/panels/fig04/fig04_F.pdf
+        data_files: [data_small/objects/fig04_cellchat_gm.rds, data_small/fig04_cellchat_pathways_tgfb_annexin_pars.tsv]
+        native_pkg: ComplexHeatmap + CellChat
+        native_fn: ComplexHeatmap::Heatmap + CellChat bipartite hierarchy
+        native_object_rds: data_small/objects/fig04_cellchat_gm.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Identical composite signaling network for ANNEXIN pathway (84 interactions)"
+          frame_grid_separator: "identical to 4E"
+          stroke_and_outliers: "identical to 4E"
+          legend_alignment: "identical to 4E"
+          palette_eyedropper: {identical_to_4E: true}
+          typography_callouts: "Title 'ANNEXIN signaling network'"
+          typography_optical_scale: "identical to 4E"
+          spatial_proportion_anchors: "identical to 4E"
+          multi_tile_frame_parity: "identical_signaling_triad_E_F_G"
+          legend_4d_parity: "identical to 4E"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "explicit locked square heatmap cell_w=cell_h=2.25mm (aspect 1.000)"
+      G:
+        x_in: 7.02
+        y_in: 2.62
+        width_in: 3.40
+        height_in: 4.95
+        script: src/panels/fig04/fig04_G.R
+        pdf: runs/panels/fig04/fig04_G.pdf
+        data_files: [data_small/objects/fig04_cellchat_gm.rds, data_small/fig04_cellchat_pathways_tgfb_annexin_pars.tsv]
+        native_pkg: ComplexHeatmap + CellChat
+        native_fn: ComplexHeatmap::Heatmap + CellChat bipartite hierarchy
+        native_object_rds: data_small/objects/fig04_cellchat_gm.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Identical composite signaling network for PARs pathway (20 interactions)"
+          frame_grid_separator: "identical to 4E"
+          stroke_and_outliers: "identical to 4E"
+          legend_alignment: "identical to 4E"
+          palette_eyedropper: {identical_to_4E: true}
+          typography_callouts: "Title 'PARs signaling network'"
+          typography_optical_scale: "identical to 4E"
+          spatial_proportion_anchors: "identical to 4E"
+          multi_tile_frame_parity: "identical_signaling_triad_E_F_G"
+          legend_4d_parity: "identical to 4E"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "explicit locked square heatmap cell_w=cell_h=2.25mm (aspect 1.000)"
+      H:
+        x_in: 0.08
+        y_in: 7.66
+        width_in: 10.34
+        height_in: 2.90
+        script: src/panels/fig04/fig04_H.R
+        pdf: runs/panels/fig04/fig04_H.pdf
+        data_files: [data_small/objects/fig04_cellchat_gm.rds, data_small/fig04_cellchat_epithelia_lr.tsv]
+        native_pkg: CellChat + ggplot2
+        native_fn: CellChat::netVisual_bubble(return.data=TRUE) + gtable-locked Sun 2025 layout
+        native_object_rds: data_small/objects/fig04_cellchat_gm.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Epithelial low-GM sender to 9 target cell types L-R bubble plot with top vertical L-R labels, dashed blue source box, slim Commun. Prob. colorbar + p-value size legend"
+          frame_grid_separator: "full_box black frame (lwd=0.72) with subtle light gridlines (#EFEFEF)"
+          stroke_and_outliers: "solid colored circles (size by pval tier, color by min-max prob)"
+          legend_alignment: "right_stacked (top: dashed blue source box; mid: slim Commun. Prob. bar; bottom: p-value 2-dot size)"
+          palette_eyedropper: {min: "#2E2E8E", mid: "#9DD48E", max: "#D11A2A", box_border: "#4A6FE3"}
+          typography_callouts: "90-deg top x-axis L-R names; left target cell types; dashed blue source box"
+          typography_optical_scale: "x-labels 6.8pt, y-labels 8.2pt, legend 8.0pt"
+          spatial_proportion_anchors: "gtable-locked identical panel width with 4I (0.0% variance)"
+          multi_tile_frame_parity: "paired_identical_frame_with_4I"
+          legend_4d_parity: "scale=42% body height; slim barwidth=9pt x barheight=54pt; anchor=right_center; orientation=box_top_bar_mid_size_bot"
+          surface_and_background_layers: "pure white with subtle #F0F0F0 gridlines"
+          primitive_geometry_scale: "bubble sizes 2.0pt (0.01<p<0.05) and 3.4pt (p<0.01)"
+      I:
+        x_in: 0.08
+        y_in: 10.62
+        width_in: 10.34
+        height_in: 2.90
+        script: src/panels/fig04/fig04_I.R
+        pdf: runs/panels/fig04/fig04_I.pdf
+        data_files: [data_small/objects/fig04_cellchat_gm.rds, data_small/fig04_cellchat_epithelia_lr.tsv]
+        native_pkg: CellChat + ggplot2
+        native_fn: CellChat::netVisual_bubble(return.data=TRUE) + gtable-locked Sun 2025 layout
+        native_object_rds: data_small/objects/fig04_cellchat_gm.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Epithelial high-GM sender to 9 target cell types L-R bubble plot (identical column alignment & locked width with 4H, dashed crimson source box)"
+          frame_grid_separator: "identical to 4H"
+          stroke_and_outliers: "identical to 4H"
+          legend_alignment: "identical to 4H with dashed crimson source box"
+          palette_eyedropper: {box_border: "#E3342F", match_4H: true}
+          typography_callouts: "identical to 4H"
+          typography_optical_scale: "identical to 4H"
+          spatial_proportion_anchors: "gtable-locked identical panel width with 4H"
+          multi_tile_frame_parity: "paired_identical_frame_with_4H"
+          legend_4d_parity: "identical to 4H"
+          surface_and_background_layers: "pure white with subtle #F0F0F0 gridlines"
+          primitive_geometry_scale: "identical to 4H"
+
+  fig05:
+    title: "Metabolic reprogramming during HSC-to-MFB differentiation in NAFLD cirrhosis"
+    orig_source_image: review/orig_pages/fig05_orig_400dpi.png
+    canvas_width_in: 10.5
+    canvas_height_in: 12.2
+    optical_scale_factor: 1.458
+    panels:
+      A:
+        x_in: 0.08
+        y_in: 0.08
+        width_in: 4.72
+        height_in: 2.75
+        script: src/panels/fig05/fig05_A.R
+        pdf: runs/panels/fig05/fig05_A.pdf
+        data_files: [data_small/objects/fig04_seurat_cirrhotic1_slim.rds, data_small/objects/fig05_seurat_mesenchyme.rds]
+        native_pkg: Seurat + cowplot
+        native_fn: Seurat::DimPlot + cowplot::draw_plot
+        native_object_rds: data_small/objects/fig05_seurat_mesenchyme.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Left global 10-cell UMAP with circled Mesenchyme + 'Higher resolution' arrow -> Right zoomed 3-state Mesenchymal cells UMAP in black box"
+          frame_grid_separator: "left open classic axes (umap_1, umap_2); right full black box (lwd=0.80) without ticks"
+          stroke_and_outliers: "solid points (left 0.32, right 1.15)"
+          legend_alignment: "inside_bottom_right of zoomed box ('subclusters': State 1/2/3)"
+          palette_eyedropper: {State1: "#1FB835", State2: "#F8766D", State3: "#5C9EFF"}
+          typography_callouts: "Title 'Mesenchymal cells'; callout badge 'Higher resolution'"
+          typography_optical_scale: "title 10.6pt, labels 7.4pt, legend 8.2pt"
+          spatial_proportion_anchors: "left UMAP 52% width, arrow bridge 6%, right zoomed box 42%"
+          multi_tile_frame_parity: "row1_height_2.75in"
+          legend_4d_parity: "scale=28% box height; compact 3-row boxed legend; anchor=inside_bottom_right; orientation=vertical"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "zoomed dot size=1.15 (~2.8pt)"
+      D:
+        x_in: 4.88
+        y_in: 0.08
+        width_in: 3.12
+        height_in: 2.75
+        script: src/panels/fig05/fig05_D.R
+        pdf: runs/panels/fig05/fig05_D.pdf
+        data_files: [data_small/objects/fig05_monocle_cds.rds, data_small/fig05_monocle_trajectory.tsv]
+        native_pkg: monocle
+        native_fn: monocle::plot_cell_trajectory
+        native_object_rds: data_small/objects/fig05_monocle_cds.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Native Monocle 2 DDRTree trajectory colored by HSC-like/Intermediate/MFB-like + curved progression arrow + top-right Pseudotime DDRTree inset"
+          frame_grid_separator: "open classic axes (Component 1, Component 2); closed black box around Pseudotime inset"
+          stroke_and_outliers: "MST black backbone (lwd=0.75) + colored points (size=1.35)"
+          legend_alignment: "inside_bottom_center (3 cell states); horizontal Pseudotime colorbar at top of inset"
+          palette_eyedropper: {HSC: "#1FB835", Intermediate: "#F8766D", MFB: "#5C9EFF", pt_low: "#132B43", pt_high: "#56B1F7"}
+          typography_callouts: "Axes 'Component 1' / 'Component 2'; inset 'Pseudotime'"
+          typography_optical_scale: "axis titles 9.8pt, ticks 8.4pt, legend 8.2pt"
+          spatial_proportion_anchors: "inset occupies top-right 44%x38% with zero overlap on main curve"
+          multi_tile_frame_parity: "row1_height_2.75in"
+          legend_4d_parity: "inset horizontal colorbar 48pt x 6pt top-center"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "cell dot size=1.35 (~3.1pt)"
+      E:
+        x_in: 8.08
+        y_in: 0.08
+        width_in: 2.34
+        height_in: 2.75
+        script: src/panels/fig05/fig05_E.R
+        pdf: runs/panels/fig05/fig05_E.pdf
+        data_files: [data_small/fig05e_loess_curves.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_ribbon + geom_line (precomputed LOESS span=0.75, zero on-the-fly fit)
+        native_object_rds: data_small/objects/fig05_monocle_cds.rds
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Dual-gene LOESS expression trajectories (COL1A2 blue falling, MYH11 crimson rising) along Pseudotime with 95% SE ribbon"
+          frame_grid_separator: "open classic axes with arrowed bottom Pseudotime axis"
+          stroke_and_outliers: "thick smooth curves (lwd=1.25) + translucent grey SE ribbon"
+          legend_alignment: "direct colored inline gene labels 'COL1A2' / 'MYH11'"
+          palette_eyedropper: {COL1A2: "#2E6BE6", MYH11: "#C82423"}
+          typography_callouts: "Top header 'HSC-like -> MFB-like'; y-axis 'Expression (log-norm)'"
+          typography_optical_scale: "header 9.6pt, gene labels 9.2pt bold, axes 9.6pt"
+          spatial_proportion_anchors: "matched height to 5A/5D"
+          multi_tile_frame_parity: "row1_height_2.75in"
+          legend_4d_parity: "none (inline colored labels)"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "curve lwd=1.25"
+      B:
+        x_in: 0.08
+        y_in: 2.90
+        width_in: 5.10
+        height_in: 2.35
+        script: src/panels/fig05/fig05_B.R
+        pdf: runs/panels/fig05/fig05_B.pdf
+        data_files: [data_small/objects/fig05_seurat_mesenchyme.rds]
+        native_pkg: Seurat
+        native_fn: Seurat::FeaturePlot + Seurat::VlnPlot
+        native_object_rds: data_small/objects/fig05_seurat_mesenchyme.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Dashed-framed 'HSC marker' composite card: left COL1A2 feature UMAP (grey=0, plasma>0) + right 3-state violin+jitter"
+          frame_grid_separator: "outer dashed card frame; left closed black UMAP box; right open classic axes"
+          stroke_and_outliers: "feature dots size=1.15; black-outlined state violins + black jitter dots (size=0.65)"
+          legend_alignment: "center slim vertical plasma colorbar; right-top boxed State 1/2/3 legend"
+          palette_eyedropper: {zero: "#D8D8D8", low: "#FDE725", mid: "#CC4778", high: "#2B0593"}
+          typography_callouts: "Card header 'HSC marker'; bold 'COL1A2' inside bottom-center of UMAP"
+          typography_optical_scale: "header 10.6pt, gene 9.6pt bold, axes 9.4pt"
+          spatial_proportion_anchors: "locked identical card width & sub-panel proportions with 5C"
+          multi_tile_frame_parity: "paired_identical_marker_cards_B_C"
+          legend_4d_parity: "slim vertical colorbar barwidth=9pt x barheight=58pt between UMAP and violin"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "UMAP dots size=1.15, violin jitter size=0.65"
+      C:
+        x_in: 5.28
+        y_in: 2.90
+        width_in: 5.14
+        height_in: 2.35
+        script: src/panels/fig05/fig05_C.R
+        pdf: runs/panels/fig05/fig05_C.pdf
+        data_files: [data_small/objects/fig05_seurat_mesenchyme.rds]
+        native_pkg: Seurat
+        native_fn: Seurat::FeaturePlot + Seurat::VlnPlot
+        native_object_rds: data_small/objects/fig05_seurat_mesenchyme.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Identical dashed-framed 'MFB marker' composite card for MYH11"
+          frame_grid_separator: "identical to 5B"
+          stroke_and_outliers: "identical to 5B"
+          legend_alignment: "identical to 5B"
+          palette_eyedropper: {identical_to_5B: true}
+          typography_callouts: "Card header 'MFB marker'; bold 'MYH11'"
+          typography_optical_scale: "identical to 5B"
+          spatial_proportion_anchors: "identical to 5B"
+          multi_tile_frame_parity: "paired_identical_marker_cards_B_C"
+          legend_4d_parity: "identical to 5B"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 5B"
+      F:
+        x_in: 0.08
+        y_in: 5.34
+        width_in: 5.18
+        height_in: 3.72
+        script: src/panels/fig05/fig05_F.R
+        pdf: runs/panels/fig05/fig05_F.pdf
+        data_files: [data_small/fig05_mfuzz_6patterns.tsv, data_small/objects/fig05_mfuzz_eset.rds]
+        native_pkg: Mfuzz + ggplot2
+        native_fn: facet_wrap(2x3) with native mfuzz_cl$centers centroids
+        native_object_rds: data_small/objects/fig05_mfuzz_eset.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "2x3 grid of 6 Mfuzz metabolic pathway dynamics clusters across HSC -> Inter -> MFB (translucent green members + bold red cluster mean)"
+          frame_grid_separator: "outer black frame around full 2x3 grid + open L-axes per facet"
+          stroke_and_outliers: "member lines #7FC97F alpha=0.55 lwd=0.45; centroid line #E31A1C lwd=1.25"
+          legend_alignment: "none"
+          palette_eyedropper: {member: "#7FC97F", centroid: "#E31A1C"}
+          typography_callouts: "Facet titles 'Cluster 1'..'Cluster 6'; y-title 'Expression changes'; true minus"
+          typography_optical_scale: "facet titles 9.6pt, axis titles 9.0pt, ticks 8.0pt"
+          spatial_proportion_anchors: "balanced 2x3 grid inside crisp black outer border"
+          multi_tile_frame_parity: "uniform_2x3_facet_grid"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "centroid lwd=1.25, member lwd=0.45"
+      G:
+        x_in: 5.34
+        y_in: 5.34
+        width_in: 2.58
+        height_in: 3.72
+        script: src/panels/fig05/fig05_G.R
+        pdf: runs/panels/fig05/fig05_G.pdf
+        data_files: [data_small/fig05_dynamic_heatmap_genes.tsv, data_small/fig05g_row_dendrogram.rds]
+        native_pkg: ComplexHeatmap
+        native_fn: ComplexHeatmap::Heatmap(cluster_rows=frozen_dendrogram, row_split=6)
+        native_object_rds: data_small/fig05g_row_dendrogram.rds
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "33-gene x 50-pseudotime-bin smoothed dynamic heatmap with left dendrogram + 6-cluster color strip + right gene symbols + slim right z-score colorbar + bottom Pseudotime arrow"
+          frame_grid_separator: "clean crisp outer matrix boundary; row cluster split gaps (0.8mm)"
+          stroke_and_outliers: "dendrogram lwd=0.55; zero inner vertical gridlines (continuous pseudotime ribbon)"
+          legend_alignment: "right_center slim vertical colorbar (-3..3, no title)"
+          palette_eyedropper: {low: "#1E3FA3", mid_low: "#3DB4E6", mid: "#E8F57B", mid_high: "#F98B2A", high: "#D7191C"}
+          typography_callouts: "33 right-side gene names (IGF1..SSTR2); bottom 'Pseudotime ->'"
+          typography_optical_scale: "gene names 6.4pt #111111, colorbar ticks 7.8pt, bottom label 8.8pt"
+          spatial_proportion_anchors: "locked matrix 28.0mm x 80.0mm (exact tall ribbon aspect matching orig 5G)"
+          multi_tile_frame_parity: "row3_height_3.72in"
+          legend_4d_parity: "scale=44% matrix height; slim barwidth=3.2mm x barheight=36mm; anchor=right_center; orientation=vertical"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "explicit locked cell_w=0.56mm x cell_h=2.42mm (vector cell aspect locked)"
+      H:
+        x_in: 8.00
+        y_in: 5.34
+        width_in: 2.42
+        height_in: 2.02
+        script: src/panels/fig05/fig05_H.R
+        pdf: runs/panels/fig05/fig05_H.pdf
+        data_files: [data_small/fig05_nglycan_pseudotime.tsv, data_small/fig05_nglycan_stats.tsv, data_small/fig05h_nglycan_loess.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_point + precomputed LOESS ribbon/line (zero on-the-fly fit)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "N_Glycan_Biosynthesis vs Pseudotime scatter (295 cells colored by 3 states) + LOESS trend curve + frozen r & p annotation"
+          frame_grid_separator: "open classic axes with arrowed Pseudotime x-axis"
+          stroke_and_outliers: "solid colored circles (size=1.35, alpha=0.82); charcoal LOESS curve + grey CI"
+          legend_alignment: "bottom horizontal 3-item legend (HSC, Intermediate, MFB)"
+          palette_eyedropper: {HSC: "#1FB835", Intermediate: "#F8766D", MFB: "#5C9EFF"}
+          typography_callouts: "Top-right frozen 'r = −0.406\\np < 0.001' (exact p=3.958e-13); true minus"
+          typography_optical_scale: "axes 9.0pt, ticks 8.0pt, stats 8.4pt, legend 7.8pt"
+          spatial_proportion_anchors: "upper right half of row 3"
+          multi_tile_frame_parity: "stacked_right_pair_H_I"
+          legend_4d_parity: "horizontal bottom 3-item dot key"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "dot size=1.35 (~3.1pt vector circle)"
+      I:
+        x_in: 8.00
+        y_in: 7.42
+        width_in: 2.42
+        height_in: 1.64
+        script: src/panels/fig05/fig05_I.R
+        pdf: runs/panels/fig05/fig05_I.pdf
+        data_files: [data_small/fig05_nglycan_pseudotime.tsv, data_small/fig05_nglycan_stats.tsv]
+        native_pkg: gghalves
+        native_fn: gghalves::geom_half_violin + geom_boxplot + geom_jitter
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "3-state (HSC, Intermediate, MFB) N_Glycan_Biosynthesis raincloud with top horizontal bracket '***'"
+          frame_grid_separator: "open classic axes; no x-axis tick labels (shares legend with 5H above)"
+          stroke_and_outliers: "jitter points + crisp box + right half-violin in state colors"
+          legend_alignment: "none (shared with 5H immediately above)"
+          palette_eyedropper: {HSC: "#1FB835", Intermediate: "#F8766D", MFB: "#5C9EFF"}
+          typography_callouts: "y-axis 'N_Glycan_Biosynthesis'; top bracket '***' (Kruskal p=1.49e-8)"
+          typography_optical_scale: "y-title 8.6pt, ticks 8.0pt, star 10.5pt bold"
+          spatial_proportion_anchors: "lower right half of row 3 aligned with 5H"
+          multi_tile_frame_parity: "stacked_right_pair_H_I"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "dot size=0.85, box width=0.22"
+      J:
+        x_in: 0.08
+        y_in: 9.14
+        width_in: 2.48
+        height_in: 2.98
+        script: src/panels/fig05/fig05_J.R
+        pdf: runs/panels/fig05/fig05_J.pdf
+        data_files: [data_small/fig05_hsc_mfb_metab_diff.tsv]
+        native_pkg: ggplot2 + ggrepel
+        native_fn: geom_point + ggrepel::geom_text_repel
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Gradient-colored volcano plot of 113 metabolic pathways (x = ssgsea_mean_diff, y = -log10(FDR), size & color by -log10(FDR))"
+          frame_grid_separator: "full_box black frame (lwd=0.72); dashed vertical x=0 and dashed horizontal FDR=0.05 lines"
+          stroke_and_outliers: "solid gradient dots sized by -log10(FDR); colored pathway labels with leader lines"
+          legend_alignment: "inside_top_left_boxed ('-log10 FDR' slim vertical colorbar)"
+          palette_eyedropper: {low: "#2C5BA8", mid_low: "#72B8D4", mid: "#E9DF75", high: "#B81D24"}
+          typography_callouts: "HONEST x-axis 'ssGSEA mean difference\\n(HSC − MFB)' (NEVER Log2FC!); top 'Enrich in MFB <- | -> Enrich in HSC'; true minus"
+          typography_optical_scale: "header 8.2pt bold, x-title 8.6pt, labels 6.2pt, colorbar 7.4pt"
+          spatial_proportion_anchors: "tall volcano frame matching row 4 height"
+          multi_tile_frame_parity: "row4_height_2.98in"
+          legend_4d_parity: "scale=36% body height; slim barwidth=7pt x barheight=38pt; anchor=inside_top_left; orientation=vertical"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "point size range 1.0-3.4 proportional to -log10(FDR)"
+      K:
+        x_in: 2.64
+        y_in: 9.14
+        width_in: 5.06
+        height_in: 2.98
+        script: src/panels/fig05/fig05_K.R
+        pdf: runs/panels/fig05/fig05_K.pdf
+        data_files: [data_small/fig05_top10_metab_scores.tsv, data_small/fig05_hsc_mfb_metab_diff.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_violin + geom_boxplot(notch=TRUE)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Top 10 altered metabolic pathways (M1..M10) HSC vs MFB dodged violin + notched box + top '***' + right HSC/MFB legend + bottom dashed 2-column pathway key box"
+          frame_grid_separator: "full_box black frame (lwd=0.72) + dashed grey y=0 line + bottom dashed key rectangle"
+          stroke_and_outliers: "translucent violin (alpha=0.32) + crisp notched box (outlier.shape=NA)"
+          legend_alignment: "right_top_borderless (HSC green, MFB crimson)"
+          palette_eyedropper: {HSC: "#71B433", MFB: "#DB123C"}
+          typography_callouts: "x-ticks M1..M10; y-title 'ssGSEA z-score'; bottom 2-col key M1..M10 exact frozen names; truthful stars"
+          typography_optical_scale: "axis 9.2pt, M1..M10 8.6pt, key box 7.2pt"
+          spatial_proportion_anchors: "top plot 65% height + bottom dashed key box 35% height"
+          multi_tile_frame_parity: "row4_height_2.98in"
+          legend_4d_parity: "right-top stacked 2-item box glyph"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "dodge width=0.76, violin width=0.70, box width=0.30"
+      L:
+        x_in: 7.78
+        y_in: 9.14
+        width_in: 2.64
+        height_in: 2.98
+        script: src/panels/fig05/fig05_L.R
+        pdf: runs/panels/fig05/fig05_L.pdf
+        data_files: [data_small/fig05_top10_roc_curves.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_path
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "11-curve empirical ROC plot (bold orange Combine AUC=0.9807 + 10 individual pathway ROCs, ZERO synthetic CI ribbon)"
+          frame_grid_separator: "full_box black frame (lwd=0.72) + subtle #ECECEC grid"
+          stroke_and_outliers: "Combine curve #F59B00 lwd=1.35; 10 individual curves lwd=0.70"
+          legend_alignment: "inside_bottom_right compact colored legend (Combine bold + 10 pathways)"
+          palette_eyedropper: {Combine: "#F59B00"}
+          typography_callouts: "Axes 'False positive fraction' / 'True positive fraction'; arrow pointing to Combine curve"
+          typography_optical_scale: "axes 9.4pt, ticks 8.2pt, legend 6.0pt"
+          spatial_proportion_anchors: "square ROC plot area matching row 4 height"
+          multi_tile_frame_parity: "row4_height_2.98in"
+          legend_4d_parity: "compact inside bottom-right vertical 11-line legend"
+          surface_and_background_layers: "pure white with subtle grid"
+          primitive_geometry_scale: "Combine lwd=1.35, others lwd=0.70"
+
+  fig06:
+    title: "TCGA-LIHC WGCNA co-expression modules correlated with MBDS and GO BP enrichment"
+    orig_source_image: review/orig_pages/fig06_orig_400dpi.png
+    canvas_width_in: 10.5
+    canvas_height_in: 5.8
+    optical_scale_factor: 1.458
+    panels:
+      A:
+        x_in: 0.08
+        y_in: 0.08
+        width_in: 5.10
+        height_in: 3.55
+        script: src/panels/fig06/fig06_A.R
+        pdf: runs/panels/fig06/fig06_A.pdf
+        data_files: [data_small/fig06a_me_dendrogram_segments.tsv, data_small/fig06a_me_dendrogram_leaves.tsv, data_small/fig06_wgcna_module_trait.tsv]
+        native_pkg: ComplexHeatmap
+        native_fn: precomputed ME dendrogram + native ComplexHeatmap::Heatmap(1x6 locked 11.2x25.0mm, aspect 0.448)
+        native_object_rds: data_small/objects/fig06_wgcna_net.rds
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "WGCNA module eigengene hierarchical clustering dendrogram connected by vertical dotted lines to a 1x6 MBDS module-trait correlation heatmap with rotated 'r (p)' cell text and downward arrows to 6B/6C"
+          frame_grid_separator: "left open Height axis; crisp black-bordered 1x6 heatmap cells (lwd=0.80)"
+          stroke_and_outliers: "dendrogram lwd=0.85, dotted leaders lty=dotted, downward indicator arrows"
+          legend_alignment: "none (numeric r and p printed directly inside every heatmap cell)"
+          palette_eyedropper: {neg: "#49B6FF", zero: "#FFFFFF", pos: "#FF7F50"}
+          typography_callouts: "y-axis 'Height'; row label 'MBDS'; vertical module names & rotated 'r (p)' text; true minus"
+          typography_optical_scale: "axis 10.2pt, module names 9.2pt, cell text 7.6pt"
+          spatial_proportion_anchors: "top dendrogram 52% height, connector 16%, MBDS strip 24%, bottom arrows 8%"
+          multi_tile_frame_parity: "left_top_anchor_above_6B_6C"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "explicit locked 1x6 native ComplexHeatmap cells (cell_w=11.2mm x cell_h=25.0mm, aspect 0.448 vs orig 0.440)"
+      B:
+        x_in: 0.35
+        y_in: 3.68
+        width_in: 2.32
+        height_in: 2.04
+        script: src/panels/fig06/fig06_B.R
+        pdf: runs/panels/fig06/fig06_B.pdf
+        data_files: [data_small/fig06_wgcna_brown_blue_mm_gs.tsv, data_small/fig06bc_mm_gs_kde_grid.tsv, data_small/fig06bc_mm_gs_ols_line.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_contour_filled + geom_contour + geom_line (strictly precomputed KDE/OLS)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Turquoise (positive-MBDS) module MM vs GS 2D filled KDE contour (n=847) + crimson trend line"
+          frame_grid_separator: "full_box black frame (lwd=0.80); zero gridlines"
+          stroke_and_outliers: "sparse contour tiles (zero text overlap) + crisp dark-crimson trend line (lwd=1.0)"
+          legend_alignment: "none (inline top-left 'n = 847' + title 'Turquoise module')"
+          palette_eyedropper: {low: "#F9E2E0", high: "#8E1A16", line: "#8B0000"}
+          typography_callouts: "Axes 'GS' / 'MM'; top-left 'n = 847'; true minus"
+          typography_optical_scale: "axes 10.2pt, ticks 8.8pt, n-label 9.2pt"
+          spatial_proportion_anchors: "gtable-locked identical square frame with 6C"
+          multi_tile_frame_parity: "paired_identical_mm_gs_frames_B_C"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "84x84 sparse contour tiles + trend lwd=1.0"
+      C:
+        x_in: 2.80
+        y_in: 3.68
+        width_in: 2.32
+        height_in: 2.04
+        script: src/panels/fig06/fig06_C.R
+        pdf: runs/panels/fig06/fig06_C.pdf
+        data_files: [data_small/fig06_wgcna_brown_blue_mm_gs.tsv, data_small/fig06bc_mm_gs_kde_grid.tsv, data_small/fig06bc_mm_gs_ols_line.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_contour_filled + geom_contour + geom_line (strictly precomputed KDE/OLS)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Yellow (negative-MBDS) module MM vs GS 2D filled KDE contour (n=273) + dark-blue trend line"
+          frame_grid_separator: "identical to 6B"
+          stroke_and_outliers: "sparse contour tiles + crisp dark-blue trend line (lwd=1.0)"
+          legend_alignment: "none (inline top-left 'n = 273')"
+          palette_eyedropper: {low: "#E3E5FC", high: "#231EE0", line: "#00008B"}
+          typography_callouts: "Axes 'GS' / 'MM'; top-left 'n = 273'; true minus"
+          typography_optical_scale: "identical to 6B"
+          spatial_proportion_anchors: "gtable-locked identical square frame with 6B"
+          multi_tile_frame_parity: "paired_identical_mm_gs_frames_B_C"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 6B"
+      D:
+        x_in: 5.26
+        y_in: 0.08
+        width_in: 5.16
+        height_in: 2.80
+        script: src/panels/fig06/fig06_D.R
+        pdf: runs/panels/fig06/fig06_D.pdf
+        data_files: [data_small/fig06_go_brown_blue.tsv, data_small/objects/fig06_go_enrich.rds]
+        native_pkg: ggplot2 + clusterProfiler
+        native_fn: geom_col(gradient -log10q)
+        native_object_rds: data_small/objects/fig06_go_enrich.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Top 10 GO BP horizontal bar chart for Turquoise (positive-MBDS) module colored by -log10(q) in crimson gradient with inside bottom-right colorbar"
+          frame_grid_separator: "open classic L-axes (lwd=0.80); zero gridlines"
+          stroke_and_outliers: "borderless horizontal bars (width=0.72) filled by -log10(q)"
+          legend_alignment: "inside_bottom_right slim vertical colorbar (no title)"
+          palette_eyedropper: {low: "#FADBD8", mid: "#DF7E7E", high: "#A61111"}
+          typography_callouts: "Title 'Turquoise module (MBDS+)'; x-axis '-log10q' (with subscript 10); crisp right-aligned GO terms"
+          typography_optical_scale: "title 11.2pt, GO terms 9.0pt, x-title 10.4pt, ticks 9.0pt"
+          spatial_proportion_anchors: "gtable-locked identical bar-area width with 6E (0.0% variance)"
+          multi_tile_frame_parity: "paired_identical_go_bars_D_E"
+          legend_4d_parity: "scale=42% body height; slim barwidth=11pt x barheight=52pt; anchor=inside_bottom_right; orientation=vertical"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "bar width=0.72, locked bar-panel width=132pt"
+      E:
+        x_in: 5.26
+        y_in: 2.94
+        width_in: 5.16
+        height_in: 2.80
+        script: src/panels/fig06/fig06_E.R
+        pdf: runs/panels/fig06/fig06_E.pdf
+        data_files: [data_small/fig06_go_brown_blue.tsv, data_small/objects/fig06_go_enrich.rds]
+        native_pkg: ggplot2 + clusterProfiler
+        native_fn: geom_col(gradient -log10q)
+        native_object_rds: data_small/objects/fig06_go_enrich.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Top 10 GO BP horizontal bar chart for Yellow (negative-MBDS) module colored by -log10(q) in royal-blue gradient with inside bottom-right colorbar"
+          frame_grid_separator: "identical to 6D"
+          stroke_and_outliers: "identical to 6D"
+          legend_alignment: "identical to 6D"
+          palette_eyedropper: {low: "#D6DAFA", mid: "#7D85EE", high: "#1317C8"}
+          typography_callouts: "Title 'Yellow module (MBDS−)'; x-axis '-log10q' (with subscript 10)"
+          typography_optical_scale: "identical to 6D"
+          spatial_proportion_anchors: "gtable-locked identical bar-area width with 6D (0.0% variance)"
+          multi_tile_frame_parity: "paired_identical_go_bars_D_E"
+          legend_4d_parity: "identical to 6D"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 6D, locked bar-panel width=132pt"
+
+  fig07:
+    title: "Multi-omics genomic alterations, mutational signatures, CNV, and immune landscape across MBDS groups in HCC"
+    orig_source_image: review/orig_pages/fig07_orig_400dpi.png
+    canvas_width_in: 10.5
+    canvas_height_in: 12.2
+    optical_scale_factor: 1.458
+    panels:
+      A:
+        x_in: 0.08
+        y_in: 0.08
+        width_in: 3.40
+        height_in: 2.02
+        script: src/panels/fig07/fig07_A.R
+        pdf: runs/panels/fig07/fig07_A.pdf
+        data_files: [data_small/fig07_maf_compare_forest.tsv, data_small/objects/fig07_maf_low_high.rds]
+        native_pkg: maftools + ggplot2
+        native_fn: maftools::mafCompare object + forest plot (exact OR, 95% CI, counts & p)
+        native_object_rds: data_small/objects/fig07_maf_low_high.rds
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Top differentially mutated genes forest plot (CTNNB1, RB1, and top hits) with High/Low counts, OR, and exact significance stars"
+          frame_grid_separator: "open bottom x-axis with dashed vertical reference at OR=1"
+          stroke_and_outliers: "colored horizontal 95% CI bars + solid dot point estimates (blue Low-enriched, red High-enriched)"
+          legend_alignment: "bottom-right star key"
+          palette_eyedropper: {low_enrich: "#2B59C3", high_enrich: "#C82423"}
+          typography_callouts: "Header 'High vs Low', 'High/Low', 'OR', 'p'; italic gene names; honest frozen counts"
+          typography_optical_scale: "headers 7.8pt, gene names 7.6pt italic, ticks 7.4pt"
+          spatial_proportion_anchors: "left forest 48%, right tabular columns 52%"
+          multi_tile_frame_parity: "row1_height_2.02in"
+          legend_4d_parity: "none (compact bottom-right p-key)"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "dot size=2.1, CI bar lwd=0.70"
+      B:
+        x_in: 3.54
+        y_in: 0.08
+        width_in: 2.34
+        height_in: 2.02
+        script: src/panels/fig07/fig07_B.R
+        pdf: runs/panels/fig07/fig07_B.pdf
+        data_files: [data_small/objects/fig07_maf_low_high.rds, data_small/fig07_lollipop_ctnnb1_rb1.tsv]
+        native_pkg: maftools
+        native_fn: maftools::lollipopPlot2 (CTNNB1 MBDS-low top vs MBDS-high bottom)
+        native_object_rds: data_small/objects/fig07_maf_low_high.rds
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Native maftools dual lollipop of CTNNB1 protein domains (ARM repeats) with MBDS-low top and MBDS-high bottom mutation hotspots"
+          frame_grid_separator: "open y-count stems above/below central domain track"
+          stroke_and_outliers: "colored lollipop heads by Variant_Classification"
+          legend_alignment: "bottom horizontal variant-type dot legend"
+          palette_eyedropper: {Missense: "#2CA02C", In_Frame_Del: "#E6D800", Frame_Shift_Del: "#1F77B4"}
+          typography_callouts: "Header 'CTNNB1'; exact cohort percentages from frozen MAF"
+          typography_optical_scale: "title 8.4pt, labels 6.4pt"
+          spatial_proportion_anchors: "matched dual lollipop height with 7C"
+          multi_tile_frame_parity: "paired_lollipop_B_C"
+          legend_4d_parity: "compact bottom horizontal legend"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "pointSize=1.1"
+      C:
+        x_in: 5.94
+        y_in: 0.08
+        width_in: 2.34
+        height_in: 2.02
+        script: src/panels/fig07/fig07_C.R
+        pdf: runs/panels/fig07/fig07_C.pdf
+        data_files: [data_small/objects/fig07_maf_low_high.rds, data_small/fig07_lollipop_ctnnb1_rb1.tsv]
+        native_pkg: maftools
+        native_fn: maftools::lollipopPlot2 (RB1 MBDS-low top vs MBDS-high bottom)
+        native_object_rds: data_small/objects/fig07_maf_low_high.rds
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Native maftools dual lollipop of RB1 protein domains (DUF3452, RB_A, RB_B, Rb_C) across MBDS-low and MBDS-high"
+          frame_grid_separator: "identical to 7B"
+          stroke_and_outliers: "identical to 7B"
+          legend_alignment: "bottom horizontal variant-type legend"
+          palette_eyedropper: {match_7B: true}
+          typography_callouts: "Header 'RB1'; exact cohort percentages"
+          typography_optical_scale: "identical to 7B"
+          spatial_proportion_anchors: "identical to 7B"
+          multi_tile_frame_parity: "paired_lollipop_B_C"
+          legend_4d_parity: "compact bottom horizontal legend"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "pointSize=1.1"
+      D:
+        x_in: 8.34
+        y_in: 0.08
+        width_in: 2.08
+        height_in: 2.02
+        script: src/panels/fig07/fig07_D.R
+        pdf: runs/panels/fig07/fig07_D.pdf
+        data_files: [data_small/fig07_wes_3cohorts_exclusivity.tsv]
+        native_pkg: ggplot2
+        native_fn: stacked 3-cohort oncoprint strips (MSK-HCC, INSERM-HCC, TCGA-HCC)
+        native_object_rds: null
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Three stacked 2-gene (CTNNB1, RB1) mutation exclusivity strips across MSK-HCC (n=127), INSERM-HCC (n=243), TCGA-HCC (n=377) with exact Fisher p (all NS)"
+          frame_grid_separator: "light grey background bars with crisp colored mutant ticks"
+          stroke_and_outliers: "CTNNB1 green (#2CA02C), RB1 orange/black (#D95F02/#222222), grey WT (#DCDCDC)"
+          legend_alignment: "none (inline cohort headers with n & exact Fisher p)"
+          palette_eyedropper: {CTNNB1: "#2CA02C", RB1: "#D95F02", WT: "#DCDCDC"}
+          typography_callouts: "Cohort titles with exact n & Fisher p (0.163/0.264/0.306 NS); exact %"
+          typography_optical_scale: "cohort headers 7.0pt, gene labels 6.8pt"
+          spatial_proportion_anchors: "3 equal-height horizontal strips"
+          multi_tile_frame_parity: "row1_height_2.02in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "strip height 0.72"
+      E:
+        x_in: 0.08
+        y_in: 2.16
+        width_in: 1.86
+        height_in: 2.45
+        script: src/panels/fig07/fig07_E.R
+        pdf: runs/panels/fig07/fig07_E.pdf
+        data_files: [data_small/fig07_ctnnb1_wt_mut_mbds.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_jitter + geom_boxplot (frozen Wilcoxon p=4.27e-16)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "CTNNB1 WT vs Mut MBDS jitter+boxplot with top significance bracket '***'"
+          frame_grid_separator: "open classic L-axes (lwd=0.72)"
+          stroke_and_outliers: "blue WT / orange Mut dots with crisp black-outlined boxes (outlier.shape=NA)"
+          legend_alignment: "none"
+          palette_eyedropper: {WT: "#4E79B7", Mut: "#F29C2B"}
+          typography_callouts: "x-title 'CTNNB1', ticks 'WT'/'Mut'; y-title 'MBDS'; bracket '***'"
+          typography_optical_scale: "axes 8.6pt, ticks 8.0pt, star 10.0pt"
+          spatial_proportion_anchors: "tall compact 2-group boxplot matching row 2 height"
+          multi_tile_frame_parity: "row2_height_2.45in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "dot size=1.05, box width=0.52"
+      F:
+        x_in: 2.00
+        y_in: 2.16
+        width_in: 3.56
+        height_in: 2.45
+        script: src/panels/fig07/fig07_F.R
+        pdf: runs/panels/fig07/fig07_F.pdf
+        data_files: [data_small/objects/fig07_sigminer_nmf.rds]
+        native_pkg: sigminer
+        native_fn: sigminer::show_sig_profile(sig_obj$sig_res$Signature.norm[, s, drop=FALSE], mode="SBS", style="default")
+        native_object_rds: data_small/objects/fig07_sigminer_nmf.rds
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "4 stacked 96-trinucleotide mutational signature profiles (COSMIC_5, COSMIC_12, COSMIC_6, COSMIC_22) with 6-base colored bars, bottom base strips, and right 6-substitution legend"
+          frame_grid_separator: "clean open bottom rule + colored 6-substitution strip per signature"
+          stroke_and_outliers: "crisp thin vertical bars across 96 channels"
+          legend_alignment: "right vertical 6-substitution legend (C>A..T>G)"
+          palette_eyedropper: {CA: "#9E5A3E", CG: "#555555", CT: "#D62778", TA: "#D96A32", TC: "#66AA33", TG: "#4A90D9"}
+          typography_callouts: "Exact frozen COSMIC_5 (0.810), COSMIC_12 (0.643), COSMIC_6 (0.917), COSMIC_22 (0.940) headers"
+          typography_optical_scale: "headers 6.6pt italic, legend 7.0pt"
+          spatial_proportion_anchors: "4 equal-height stacked signature tracks + right legend"
+          multi_tile_frame_parity: "row2_height_2.45in"
+          legend_4d_parity: "compact right 6-swatch vertical legend"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "bar width=0.72 across 96 bins"
+      G:
+        x_in: 5.62
+        y_in: 2.16
+        width_in: 2.16
+        height_in: 2.45
+        script: src/panels/fig07/fig07_G.R
+        pdf: runs/panels/fig07/fig07_G.pdf
+        data_files: [data_small/fig07h_cosmic_group_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: stacked dual donut charts (MBDS-low top, MBDS-high bottom)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Dual stacked donut charts showing mean signature proportions for MBDS-low (top) and MBDS-high (bottom) with inside percentage labels and right 4-signature legend"
+          frame_grid_separator: "frameless white canvas with crisp white slice borders"
+          stroke_and_outliers: "4-color donut rings (purple COSMIC_5, orange COSMIC_12, green COSMIC_6, cyan COSMIC_22)"
+          legend_alignment: "right vertical 4-item legend"
+          palette_eyedropper: {COSMIC_5: "#8E24AA", COSMIC_12: "#E66101", COSMIC_6: "#2E7D32", COSMIC_22: "#00B8D4"}
+          typography_callouts: "Center labels 'MBDS low' / 'MBDS high'; crisp % labels"
+          typography_optical_scale: "center 7.4pt, % labels 6.0pt, legend 6.8pt"
+          spatial_proportion_anchors: "2 equal-radius donuts stacked vertically on left 56% + legend right 44%"
+          multi_tile_frame_parity: "row2_height_2.45in"
+          legend_4d_parity: "right stacked 4-swatch legend"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "donut outer radius=1.0, hole=0.45"
+      H:
+        x_in: 7.84
+        y_in: 2.16
+        width_in: 2.58
+        height_in: 2.45
+        script: src/panels/fig07/fig07_H.R
+        pdf: runs/panels/fig07/fig07_H.pdf
+        data_files: [data_small/fig07h_cosmic_group_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_col (grouped bars with frozen BH q stars)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Grouped bar chart comparing MBDS-low vs MBDS-high mean signature proportions across COSMIC_5/_12/_6/_22 with truthful BH q annotations (COSMIC_22 **, others ns)"
+          frame_grid_separator: "open classic L-axes (lwd=0.72)"
+          stroke_and_outliers: "dodged borderless bars (blue MBDS-low, orange MBDS-high)"
+          legend_alignment: "inside_top_right borderless 2-item legend"
+          palette_eyedropper: {MBDS_low: "#2B6A99", MBDS_high: "#E56B24"}
+          typography_callouts: "y-title 'Proportion'; 40-deg x-labels COSMIC_5/_12/_6/_22; truthful BH stars"
+          typography_optical_scale: "axes 8.6pt, ticks 7.6pt, stars 8.6pt"
+          spatial_proportion_anchors: "matched height to 7E/7F/7G"
+          multi_tile_frame_parity: "row2_height_2.45in"
+          legend_4d_parity: "compact top-right 2-item swatch"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "bar width=0.68"
+      I:
+        x_in: 0.08
+        y_in: 4.68
+        width_in: 5.28
+        height_in: 2.02
+        script: src/panels/fig07/fig07_I.R
+        pdf: runs/panels/fig07/fig07_I.pdf
+        data_files: [data_small/fig07i_cnv_bin5mb_proxy.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_col (dual genome-wide 5 Mb CNV amp/del proxy tracks)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Side-by-side genome-wide chr1-22 5 Mb CNV amp/del proxy bar tracks for MBDS-low HCC (left) and MBDS-high HCC (right) with alternating black/white chromosome ideogram bar"
+          frame_grid_separator: "closed black boxes around each cohort with honest y-axis '5 Mb CNV amp/del proxy'"
+          stroke_and_outliers: "red gains (>0.15), blue losses (<-0.15), grey intermediate"
+          legend_alignment: "inside_top_right compact boxed key (CNV Gain / CNV Loss / |Proxy| < 0.15)"
+          palette_eyedropper: {gain: "#E31A1C", loss: "#1F5CE6", ns: "#BDBDBD"}
+          typography_callouts: "Titles 'MBDS-low HCC' / 'MBDS-high HCC'; honest y-axis '5 Mb CNV amp/del proxy' (NEVER G-score)"
+          typography_optical_scale: "titles 8.6pt, y-title 7.8pt, ticks 7.2pt"
+          spatial_proportion_anchors: "2 equal-width cohort boxes side-by-side"
+          multi_tile_frame_parity: "paired_cnv_boxes_in_7I"
+          legend_4d_parity: "compact inside top-right 3-item boxed key"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "5 Mb bin bars across 22 autosomes"
+      J:
+        x_in: 5.42
+        y_in: 4.68
+        width_in: 2.30
+        height_in: 2.02
+        script: src/panels/fig07/fig07_J.R
+        pdf: runs/panels/fig07/fig07_J.pdf
+        data_files: [data_small/fig07_cnv_load_focal_arm.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_col + geom_errorbar (mean +/- SE, frozen Wilcoxon p=0.814 & 0.305 ns)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Paired Focal and Arm-level CNV load mean +/- SE bar plots (MBDS-low blue vs MBDS-high orange) with truthful 'ns' annotations"
+          frame_grid_separator: "open classic L-axes"
+          stroke_and_outliers: "borderless bars + crisp black SE errorbars"
+          legend_alignment: "none (shared MBDS blue/orange coding with 7H/7K)"
+          palette_eyedropper: {MBDS_low: "#2B6A99", MBDS_high: "#E56B24"}
+          typography_callouts: "Headers 'Focal' / 'Arm-level'; y-title 'CNV load'; truthful 'ns' labels"
+          typography_optical_scale: "headers 8.4pt, axes 8.0pt, ticks 7.2pt"
+          spatial_proportion_anchors: "2 equal-width side-by-side subpanels"
+          multi_tile_frame_parity: "row3_height_2.02in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "bar width=0.62, errorbar lwd=0.65"
+      K:
+        x_in: 7.78
+        y_in: 4.68
+        width_in: 2.64
+        height_in: 2.02
+        script: src/panels/fig07/fig07_K.R
+        pdf: runs/panels/fig07/fig07_K.pdf
+        data_files: [data_small/fig07_summary_card_table.tsv]
+        native_pkg: grid
+        native_fn: structured 4-row vector summary card table
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "3-column x 4-row color-coded summary table (Category | Low MBDS light-blue | High MBDS light-peach) reading verbatim frozen summary table"
+          frame_grid_separator: "crisp black outer & horizontal row rules (lwd=0.85)"
+          stroke_and_outliers: "header pills (#2B6A99 Low MBDS, #E56B24 High MBDS), alternating tinted cells"
+          legend_alignment: "top column header badges"
+          palette_eyedropper: {low_hdr: "#2B6A99", high_hdr: "#E56B24", low_bg: "#E3F2FA", high_bg: "#FDEBD9"}
+          typography_callouts: "Exact frozen counts & p-values from fig07_summary_card_table.tsv"
+          typography_optical_scale: "headers 7.8pt bold white, body 6.0pt"
+          spatial_proportion_anchors: "col widths 24% / 38% / 38%"
+          multi_tile_frame_parity: "row3_height_2.02in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "light blue/peach column fills"
+          primitive_geometry_scale: "4 equal rows"
+      L:
+        x_in: 0.08
+        y_in: 6.76
+        width_in: 2.76
+        height_in: 2.56
+        script: src/panels/fig07/fig07_L.R
+        pdf: runs/panels/fig07/fig07_L.pdf
+        data_files: [data_small/fig07l_cibersort22_network_edges.tsv]
+        native_pkg: ggplot2
+        native_fn: circular correlation network consuming all 253 frozen edges (zero label overlap)
+        native_object_rds: null
+        native_level: L2
+        anatomy_12d:
+          geometry_topology: "Circular correlation network (MBDS top node + 22 CIBERSORT immune cells grouped by 8 families; all 253 frozen edges colored red positive / blue negative, scaled by |r| & significance)"
+          frame_grid_separator: "frameless white canvas + boxed bottom 2-row family & edge legend"
+          stroke_and_outliers: "23 circular nodes with radial zero-overlap outer labels"
+          legend_alignment: "bottom_center boxed 8-family dot + 2-edge-color key"
+          palette_eyedropper: {pos_cor: "#E36666", neg_cor: "#5B9BD5"}
+          typography_callouts: "Concise clean cell names outside ring with zero pairwise text-box overlap"
+          typography_optical_scale: "node labels 5.0pt, legend 5.6pt"
+          spatial_proportion_anchors: "network top 78%, legend box bottom 22%"
+          multi_tile_frame_parity: "left_col_width_2.76in"
+          legend_4d_parity: "compact bottom boxed legend"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "node radius=2.4pt"
+      M:
+        x_in: 0.08
+        y_in: 9.38
+        width_in: 2.76
+        height_in: 2.74
+        script: src/panels/fig07/fig07_M.R
+        pdf: runs/panels/fig07/fig07_M.pdf
+        data_files: [data_small/fig07_cibersort22_scores.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_col(position="fill") stacked 22-cell immune proportions
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Side-by-side stacked proportion barplots across all 371 TCGA tumors (MBDS-low left, MBDS-high right) with colored group headers and 2-column 22-cell bottom legend"
+          frame_grid_separator: "closed black boxes around each cohort + blue/orange bottom cohort banners"
+          stroke_and_outliers: "zero border between stacked bars (continuous rainbow bands)"
+          legend_alignment: "bottom 2-column 22-cell compact swatch legend"
+          palette_eyedropper: {palette_22: "PAL_CIBERSORT22"}
+          typography_callouts: "y-title 'Proportion'; bottom banners 'MBDS-low' / 'MBDS-high'; 22 clean cell names"
+          typography_optical_scale: "axes 7.6pt, legend 5.1pt"
+          spatial_proportion_anchors: "stacked bars top 52%, 22-item 2-col legend bottom 48%"
+          multi_tile_frame_parity: "left_col_width_2.76in"
+          legend_4d_parity: "bottom 2-col 11x2 compact key"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "bar width=1.0 (flush)"
+      N:
+        x_in: 2.90
+        y_in: 6.76
+        width_in: 3.18
+        height_in: 5.36
+        script: src/panels/fig07/fig07_N.R
+        pdf: runs/panels/fig07/fig07_N.pdf
+        data_files: [data_small/fig07_immunomodulators_multiomics.tsv]
+        native_pkg: ComplexHeatmap
+        native_fn: ComplexHeatmap::Heatmap (4 paired tracks x 51 genes, unified blue-white-red, 4 bottom keys, 4 boxed legends, ICOSLG NA key, locked cell aspect 1.21)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Native ComplexHeatmap 51-gene x 4-paired-track composite (mRNA Expr 0..12, Expr vs. Methyl -0.6..0.6 with ICOSLG NA light-grey, Amp Freq 0..0.8, Del Freq 0..0.6) with 4 colored bottom keys and 4 matching colored boxed right legends"
+          frame_grid_separator: "5 row category splits (Co-stm, Co-inb, Ligand, Receptor, Cell adhesion), crisp thin grey cell outlines"
+          stroke_and_outliers: "ICOSLG methyl cells explicitly na_col='#DCDCDC' with dedicated NA (0 probes) legend swatch; full-range Amp/Del scales with 0 saturation overflow"
+          legend_alignment: "right stacked vertical legends (MBDS level, Immune checkpoint + NA (0 probes), 4 colored boxed colorbar cards)"
+          palette_eyedropper: {MBDS_low: "#2B6A99", MBDS_high: "#E56B24", Inhibitory: "#111111", Stimulatory: "#E69F00", na_col: "#DCDCDC"}
+          typography_callouts: "Left category & 51 gene names; top MBDS strips; 4 colored bottom track keys; 4 colored boxed right colorbars"
+          typography_optical_scale: "gene names 4.8pt, category labels 6.2pt, legends 5.0-5.8pt"
+          spatial_proportion_anchors: "explicit locked cells 2.54mm x 2.10mm (aspect 1.210 vs independent 400-DPI orig anchor 1.21)"
+          multi_tile_frame_parity: "center_col_height_5.36in"
+          legend_4d_parity: "4 colored boxed colorbars matching original Fig 7N bottom keys"
+          surface_and_background_layers: "pure white with explicit #DCDCDC NA cell & swatch for ICOSLG"
+          primitive_geometry_scale: "explicit locked ComplexHeatmap cell_w=2.54mm x cell_h=2.10mm (aspect 1.210 vs orig 1.21)"
+      O:
+        x_in: 6.14
+        y_in: 6.76
+        width_in: 4.28
+        height_in: 1.74
+        script: src/panels/fig07/fig07_O.R
+        pdf: runs/panels/fig07/fig07_O.pdf
+        data_files: [data_small/fig07oq_thorsson12_violin_density.tsv, data_small/fig07_thorsson_12traits_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: 4-trait dashed row via pure geom_polygon + geom_rect/segment from pre-frozen density TSV (zero geom_violin/StatYdensity)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Dashed-framed 4-subpanel violin+boxplot row (Leukocyte_Fraction, Stromal_Fraction, Macrophage_Regulation, TGFbeta_Response)"
+          frame_grid_separator: "outer dashed border + 4 closed black sub-frames"
+          stroke_and_outliers: "translucent violin + black-outlined boxplot (outlier.shape=NA)"
+          legend_alignment: "none (x-ticks low/high colored blue/orange)"
+          palette_eyedropper: {low: "#2B6A99", high: "#E56B24"}
+          typography_callouts: "Header 'Immune and stromal features'; truthful FDR stars from frozen stats"
+          typography_optical_scale: "header 8.8pt, y-titles 7.4pt, ticks 6.8-7.6pt"
+          spatial_proportion_anchors: "gtable-locked 44x76pt subpanels identical across O, P, Q"
+          multi_tile_frame_parity: "identical_thorsson_triad_O_P_Q"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "locked 44x76pt sub-boxes"
+      P:
+        x_in: 6.14
+        y_in: 8.57
+        width_in: 4.28
+        height_in: 1.74
+        script: src/panels/fig07/fig07_P.R
+        pdf: runs/panels/fig07/fig07_P.pdf
+        data_files: [data_small/fig07oq_thorsson12_violin_density.tsv, data_small/fig07_thorsson_12traits_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: 4-trait dashed row via pure geom_polygon (Heterogeneity and mutations)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical 4-subpanel row (Intratumor_Heterogeneity, Nonsilent_Mutation_Rate, Aneuploidy_Score, HRD_Score)"
+          frame_grid_separator: "identical to 7O"
+          stroke_and_outliers: "identical to 7O"
+          legend_alignment: "none"
+          palette_eyedropper: {match_7O: true}
+          typography_callouts: "Header 'Heterogeneity and mutations'; truthful FDR stars (* for Aneuploidy_Score FDR=0.0135, *** for others)"
+          typography_optical_scale: "identical to 7O"
+          spatial_proportion_anchors: "identical to 7O"
+          multi_tile_frame_parity: "identical_thorsson_triad_O_P_Q"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "locked 44x76pt sub-boxes"
+      Q:
+        x_in: 6.14
+        y_in: 10.38
+        width_in: 4.28
+        height_in: 1.74
+        script: src/panels/fig07/fig07_Q.R
+        pdf: runs/panels/fig07/fig07_Q.pdf
+        data_files: [data_small/fig07oq_thorsson12_violin_density.tsv, data_small/fig07_thorsson_12traits_stats.tsv]
+        native_pkg: ggplot2
+        native_fn: 4-trait dashed row via pure geom_polygon (TCR and Th cell family)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical 4-subpanel row (TCR_Richness, Th1_Cells, Th2_Cells, Th17_Cells)"
+          frame_grid_separator: "identical to 7O"
+          stroke_and_outliers: "identical to 7O"
+          legend_alignment: "none"
+          palette_eyedropper: {match_7O: true}
+          typography_callouts: "Header 'TCR and Th cell family'; truthful FDR stars (** for Th2_Cells FDR=0.0038, *** for others)"
+          typography_optical_scale: "identical to 7O"
+          spatial_proportion_anchors: "identical to 7O"
+          multi_tile_frame_parity: "identical_thorsson_triad_O_P_Q"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "locked 44x76pt sub-boxes"
+
+  fig08:
+    title: "Potential therapeutic drugs and CACNB1 target screening with 3D/2D molecular docking in HCC"
+    orig_source_image: review/orig_pages/fig08_orig_400dpi.png
+    canvas_width_in: 10.7
+    canvas_height_in: 14.48
+    optical_scale_factor: 1.486
+    panels:
+      A:
+        x_in: 0.08
+        y_in: 0.08
+        width_in: 2.45
+        height_in: 2.90
+        script: src/panels/fig08/fig08_A.R
+        pdf: runs/panels/fig08/fig08_A.pdf
+        data_files: [data_small/fig08_ctrp_mbds_corr.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_segment + geom_point (top 5 negatively correlated CTRP compounds)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Top 5 MBDS-high-sensitive CTRP compounds horizontal lollipop (reversed negative x-axis, dot size by -log10 P)"
+          frame_grid_separator: "open bottom x-axis, dashed stems"
+          stroke_and_outliers: "vivid blue solid dots (#1E74C9)"
+          legend_alignment: "bottom horizontal -log10P dot-size legend"
+          palette_eyedropper: {dot: "#1E74C9"}
+          typography_callouts: "Exact frozen top 5 neg compounds (ML320, dasatinib, semagacestat, sildenafil, BRD8958)"
+          typography_optical_scale: "y-labels 8.4pt, x-title 8.8pt"
+          spatial_proportion_anchors: "gtable-locked 96pt panel width identical to 8C"
+          multi_tile_frame_parity: "paired_lollipop_A_C"
+          legend_4d_parity: "bottom horizontal 2-dot size key"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "dot size 2.6-5.4"
+      B:
+        x_in: 2.59
+        y_in: 0.08
+        width_in: 2.73
+        height_in: 2.90
+        script: src/panels/fig08/fig08_B.R
+        pdf: runs/panels/fig08/fig08_B.pdf
+        data_files: [data_small/fig08_ctrp_top10_auc.tsv, data_small/fig08_ctrp_mbds_corr.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_boxplot (MBDS-high vs MBDS-low estimated AUC, locked width with 8D)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Dodged two-blue estimated AUC boxplots for top 5 negative CTRP drugs with frozen wilcox_fdr stars and dashed bottom-right legend"
+          frame_grid_separator: "open classic L-axes"
+          stroke_and_outliers: "deep blue MBDS-high (#1E74C9) vs sky blue MBDS-low (#6ECBF5), outlier.shape=NA"
+          legend_alignment: "inside_bottom_right dashed box"
+          palette_eyedropper: {high: "#1E74C9", low: "#6ECBF5"}
+          typography_callouts: "y-title 'Estimated AUC'; 40-deg drug labels; '***'"
+          typography_optical_scale: "axes 8.8pt, ticks 8.0pt"
+          spatial_proportion_anchors: "gtable-locked 148pt panel width identical to 8D"
+          multi_tile_frame_parity: "paired_auc_box_B_D"
+          legend_4d_parity: "compact dashed box legend"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "box width=0.56"
+      C:
+        x_in: 5.38
+        y_in: 0.08
+        width_in: 2.45
+        height_in: 2.90
+        script: src/panels/fig08/fig08_C.R
+        pdf: runs/panels/fig08/fig08_C.pdf
+        data_files: [data_small/fig08_ctrp_mbds_corr.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_segment + geom_point (top 5 positively correlated CTRP compounds)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical lollipop for top 5 MBDS-low-sensitive CTRP compounds (spautin-1, BRD4132, oligomycin A, ML203, BRD9876)"
+          frame_grid_separator: "identical to 8A"
+          stroke_and_outliers: "identical to 8A"
+          legend_alignment: "identical to 8A"
+          palette_eyedropper: {match_8A: true}
+          typography_callouts: "Exact frozen top 5 pos compounds"
+          typography_optical_scale: "identical to 8A"
+          spatial_proportion_anchors: "gtable-locked 96pt panel width identical to 8A"
+          multi_tile_frame_parity: "paired_lollipop_A_C"
+          legend_4d_parity: "identical to 8A"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 8A"
+      D:
+        x_in: 7.89
+        y_in: 0.08
+        width_in: 2.73
+        height_in: 2.90
+        script: src/panels/fig08/fig08_D.R
+        pdf: runs/panels/fig08/fig08_D.pdf
+        data_files: [data_small/fig08_ctrp_top10_auc.tsv, data_small/fig08_ctrp_mbds_corr.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_boxplot (MBDS-high vs MBDS-low estimated AUC, locked width with 8B)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical estimated AUC boxplot for top 5 positive CTRP drugs"
+          frame_grid_separator: "identical to 8B"
+          stroke_and_outliers: "identical to 8B"
+          legend_alignment: "identical to 8B"
+          palette_eyedropper: {match_8B: true}
+          typography_callouts: "Exact frozen top 5 pos drugs"
+          typography_optical_scale: "identical to 8B"
+          spatial_proportion_anchors: "gtable-locked 148pt panel width identical to 8B"
+          multi_tile_frame_parity: "paired_auc_box_B_D"
+          legend_4d_parity: "identical to 8B"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 8B"
+      E:
+        x_in: 0.08
+        y_in: 3.04
+        width_in: 1.74
+        height_in: 2.98
+        script: src/panels/fig08/fig08_E.R
+        pdf: runs/panels/fig08/fig08_E.pdf
+        data_files: [01_analysis/cadd/fig8efghi_target_screen.tsv]
+        native_pkg: ggforce + ggplot2
+        native_fn: ggforce::geom_circle (2-step druggable target Venn diagram)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Vertical 2-circle Venn diagram (top orange 'Pos cor (MBDS, expr): 171', bottom violet 'Neg cor (MBDS, CERES): 48', honest strict overlap '0' with CACNB1 directional disclosure in notes)"
+          frame_grid_separator: "frameless white canvas, thick black circle outlines (lwd=1.0)"
+          stroke_and_outliers: "orange top (#F3B36A), lavender bottom (#B5B2F0), white lens"
+          legend_alignment: "none (direct top/bottom/inside labels)"
+          palette_eyedropper: {top: "#F3B36A", bot: "#B5B2F0"}
+          typography_callouts: "Headers 'HCC tumor samples' / 'HCC cell lines'; exact DGIdb counts 171 / 48 / 0"
+          typography_optical_scale: "headers 8.2pt, inside labels 7.4pt bold"
+          spatial_proportion_anchors: "centered vertical 2-circle Venn"
+          multi_tile_frame_parity: "row2_height_2.98in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "circle radius=0.82"
+      F:
+        x_in: 1.88
+        y_in: 3.04
+        width_in: 2.11
+        height_in: 2.98
+        script: src/panels/fig08/fig08_F.R
+        pdf: runs/panels/fig08/fig08_F.pdf
+        data_files: [01_analysis/cadd/fig8efghi_target_screen.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_point (TCGA-LIHC druggable gene correlation volcano highlighting CACNB1)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Correlation volcano (-log10 p vs Pearson r across DGIdb druggable genes in TCGA-LIHC n=371) with dashed r=0.5 cutoff, orange hits, and large red-orange CACNB1 callout"
+          frame_grid_separator: "closed black frame (lwd=0.72) + dashed vertical r=0.5 line"
+          stroke_and_outliers: "grey background dots, translucent orange hits (r>0.5), bold #F26419 CACNB1 dot"
+          legend_alignment: "none (arrow callout to CACNB1)"
+          palette_eyedropper: {bg: "#D0D0D0", hit: "#F7A459", cacnb1: "#F26419"}
+          typography_callouts: "Axes 'Correlation coefficient' / '-log10 p-value'; bold 'CACNB1' arrow callout"
+          typography_optical_scale: "axes 8.6pt, ticks 7.8pt, callout 8.2pt bold"
+          spatial_proportion_anchors: "gtable-locked frame identical to 8H"
+          multi_tile_frame_parity: "paired_volcano_F_H"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "CACNB1 dot size=3.4, bg size=1.0"
+      G:
+        x_in: 4.05
+        y_in: 3.04
+        width_in: 2.17
+        height_in: 2.98
+        script: src/panels/fig08/fig08_G.R
+        pdf: runs/panels/fig08/fig08_G.pdf
+        data_files: [data_small/fig08g_cacnb1_mbds_points.tsv, data_small/fig08g_cacnb1_mbds_ols.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_point + precomputed OLS line & 95% CI ribbon (zero on-the-fly lm)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "CACNB1 expression vs MBDS scatter (n=371 TCGA-LIHC) with precomputed orange OLS line + 95% CI ribbon and frozen r=0.620, p=8.99e-41"
+          frame_grid_separator: "open classic L-axes (lwd=0.72)"
+          stroke_and_outliers: "vivid orange scatter dots (#F26419, size=1.35) + crisp OLS line"
+          legend_alignment: "none (bottom-right frozen r & p)"
+          palette_eyedropper: {dot: "#F26419", ribbon: "#F7A459"}
+          typography_callouts: "Axes 'MBDS score' / 'Expression of CACNB1'; 'r = 0.620\\np = 8.99e-41'"
+          typography_optical_scale: "axes 8.6pt, ticks 7.8pt, stats 8.0pt"
+          spatial_proportion_anchors: "gtable-locked frame matched with 8I"
+          multi_tile_frame_parity: "paired_scatter_G_I"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "dot size=1.35 (~3.3pt)"
+      H:
+        x_in: 6.28
+        y_in: 3.04
+        width_in: 2.11
+        height_in: 2.98
+        script: src/panels/fig08/fig08_H.R
+        pdf: runs/panels/fig08/fig08_H.pdf
+        data_files: [01_analysis/cadd/fig8efghi_target_screen.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_point (DepMap 22 HCC druggable gene CERES correlation volcano highlighting CACNB1)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Correlation volcano (-log10 p vs Pearson r across DGIdb druggable genes in 22 DepMap HCC cell lines) with dashed r=-0.5 cutoff, lavender hits, and blue CACNB1 callout"
+          frame_grid_separator: "closed black frame (lwd=0.72) + dashed vertical r=-0.5 line"
+          stroke_and_outliers: "grey background dots, lavender hits (r<-0.5), bold blue #2B45E6 CACNB1 dot"
+          legend_alignment: "none (arrow callout to CACNB1)"
+          palette_eyedropper: {bg: "#D0D0D0", hit: "#B5B2F0", cacnb1: "#2B45E6"}
+          typography_callouts: "Axes 'Correlation coefficient' / '-log10 p-value'; bold 'CACNB1' arrow callout"
+          typography_optical_scale: "identical to 8F"
+          spatial_proportion_anchors: "gtable-locked frame identical to 8F"
+          multi_tile_frame_parity: "paired_volcano_F_H"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 8F"
+      I:
+        x_in: 8.45
+        y_in: 3.04
+        width_in: 2.17
+        height_in: 2.98
+        script: src/panels/fig08/fig08_I.R
+        pdf: runs/panels/fig08/fig08_I.pdf
+        data_files: [01_analysis/cadd/depmap/depmap_21q1_hcc_celllines.tsv, data_small/fig08i_ceres_mbds_ols.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_point + precomputed OLS line & 95% CI ribbon (zero on-the-fly lm)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "CACNB1 CERES score vs MBDS scatter (n=22 HCC cell lines) with dashed red CERES=0 reference, precomputed blue OLS line + 95% CI ribbon, and honest frozen r=-0.371, p=0.089"
+          frame_grid_separator: "open classic L-axes (lwd=0.72) + dashed red horizontal y=0 line"
+          stroke_and_outliers: "vivid blue dots (#2B45E6, size=1.85) + crisp blue OLS line"
+          legend_alignment: "none (bottom-left frozen r & p)"
+          palette_eyedropper: {dot: "#2B45E6", ribbon: "#B5B2F0", zero_line: "#E3342F"}
+          typography_callouts: "Axes 'MBDS score' / 'CERES of CACNB1'; 'r = −0.371\\np = 0.089'"
+          typography_optical_scale: "identical to 8G"
+          spatial_proportion_anchors: "gtable-locked frame matched with 8G"
+          multi_tile_frame_parity: "paired_scatter_G_I"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "dot size=1.85 (~4.4pt matching orig 22-cell scatter)"
+      J:
+        x_in: 0.00
+        y_in: 6.10
+        width_in: 10.70
+        height_in: 8.30
+        script: src/panels/fig08/fig08_J.py
+        pdf: runs/panels/fig08/fig08_J.pdf
+        data_files: [01_analysis/cadd/figures/fig08j/fig08j_composite.pdf, 01_analysis/cadd/figures/fig08j/fig08j_handoff_manifest.json]
+        native_pkg: PyMuPDF + PyMOL + ProLIF
+        native_fn: exact [1,0,0,1] pure-translation imposition of DrugDesign-Lead fig08j_composite.pdf with 14.4pt top letter corridor
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "5x2 column-major 10-drug CACNB1 docking composite (3D PyMOL global + pocket zoom + 2D ProLIF/RDKit vector interaction diagram + bottom legend) embedded at strict [1,0,0,1] unit matrix"
+          frame_grid_separator: "outer dashed border inside 10.70x8.10in composite shifted down 14.4pt so letter J has pure white clearance"
+          stroke_and_outliers: "lossless vector pass-through of bd3cd6d3adc35488"
+          legend_alignment: "bottom horizontal 3-item interaction legend"
+          palette_eyedropper: {preserved_verbatim: true}
+          typography_callouts: "10 drugs with (R)/(S) enantiomers and Vina scores (-6.25 to -4.58 kcal/mol)"
+          typography_optical_scale: "preserved verbatim at 1.000000"
+          spatial_proportion_anchors: "10.70x8.10in composite at [1,0,0,1] pure translation"
+          multi_tile_frame_parity: "10_identical_5.10x1.48in_drug_cards"
+          legend_4d_parity: "bottom horizontal legend"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "strict 1.000000 scale"
+
+  fig09:
+    title: "Dual-track 77 survival ML benchmarks, training-locked GBM survival stratification, and clinical C-index comparison"
+    orig_source_image: review/orig_pages/fig09_orig_400dpi.png
+    canvas_width_in: 10.5
+    canvas_height_in: 10.88
+    optical_scale_factor: 1.458
+    panels:
+      A:
+        x_in: 0.06
+        y_in: 0.08
+        width_in: 4.66
+        height_in: 10.72
+        script: src/panels/fig09/fig09_A.R
+        pdf: runs/panels/fig09/fig09_A.pdf
+        data_files: [data_small/fig09_77ml_cindex_matrix.tsv]
+        native_pkg: ComplexHeatmap
+        native_fn: ComplexHeatmap::Heatmap + anno_barplot (Track A 77 models across 3 cohorts + right external mean C-index bars, GBM highlighted)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "77-model x 3-cohort (GSE14520, TCGA-LIHC, LIRI-JP) C-index heatmap with white-bordered numeric cells, top cohort color strips, right steel-blue external-mean barplot, and crimson dashed highlight around Track A CV5-selected GBM"
+          frame_grid_separator: "3 separate black-framed cohort columns (1mm split gap), thin white cell borders"
+          stroke_and_outliers: "teal-to-amber C-index color ramp; steel-blue right horizontal bars with white 3-decimal labels"
+          legend_alignment: "right vertical stack matching 400-DPI original: C-index continuous colorbar [0.50, 0.95] ON TOP, Cohort 3-swatch legend BELOW"
+          palette_eyedropper: {low: "#20B2AA", mid: "#F7F7F0", high: "#E6A23C", bar: "#4A89BD", GSE14520: "#A8D88A", TCGA_LIHC: "#7FC3E8", LIRI_JP: "#F4A59F"}
+          typography_callouts: "77 left model names; 3-decimal cell values; dashed crimson highlight on Track A CV5-selected GBM"
+          typography_optical_scale: "model names 5.0pt, cell values 4.4pt, legends 7.4pt title / 6.6pt labels"
+          spatial_proportion_anchors: "locked cell dimensions 9.10mm x 3.26mm (aspect 2.791 vs 400-DPI orig 2.795)"
+          multi_tile_frame_parity: "left_full_height_anchor_10.72in"
+          legend_4d_parity: "right stacked C-index colorbar (24mm x 3.8mm, domain [0.50, 0.95], zero saturation) on top + Cohort 3-swatch key (3.6mm) below"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "explicit locked ComplexHeatmap cell_w=9.10mm x cell_h=3.26mm (aspect 2.791 vs orig 2.795)"
+      B:
+        x_in: 4.78
+        y_in: 0.08
+        width_in: 5.64
+        height_in: 2.66
+        script: src/panels/fig09/fig09_B.R
+        pdf: runs/panels/fig09/fig09_B.pdf
+        data_files: [data_small/objects/fig09_survfit_list.rds, data_small/fig09_survival_risk_scores.tsv, data_small/fig09_cox_ph_epv_diagnostics.tsv]
+        native_pkg: survminer
+        native_fn: survminer::ggsurvplot(sf_locked) + Track A training-locked cutpoint scatter
+        native_object_rds: data_small/objects/fig09_survfit_list.rds
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Framed horizontal card ('GSE14520 (training cohort)'): left risk-score rank scatter with vertical dashed locked cutpoint (-0.037) + right native survminer KM curve & risk table"
+          frame_grid_separator: "crisp outer black card rectangle + open classic L-axes inside"
+          stroke_and_outliers: "red RS-low (#E31A1C) vs navy RS-high (#1F4E9E) points/curves with '+' censor ticks"
+          legend_alignment: "transparent inside KM legend placed in pure whitespace (bottom-right for 9B/9D, top-right for 9C; zero curve overlap); middle Risk score legend"
+          palette_eyedropper: {RS_low: "#E31A1C", RS_high: "#1F4E9E"}
+          typography_callouts: "Header 'GSE14520 (training cohort)'; bottom-left 'Log-rank p = 1.30e-20'"
+          typography_optical_scale: "header 9.0pt bold, axes 7.4pt, ticks 6.6pt, risk table 6.0pt"
+          spatial_proportion_anchors: "gtable-locked identical left (108x102pt), KM (146x94pt), risk table (146x22pt) across 9B/C/D"
+          multi_tile_frame_parity: "identical_survival_triad_B_C_D"
+          legend_4d_parity: "compact inside KM legend + risk score dot key"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "curve lwd=0.85, dot size=1.05"
+      C:
+        x_in: 4.78
+        y_in: 2.78
+        width_in: 5.64
+        height_in: 2.66
+        script: src/panels/fig09/fig09_C.R
+        pdf: runs/panels/fig09/fig09_C.pdf
+        data_files: [data_small/objects/fig09_survfit_list.rds, data_small/fig09_survival_risk_scores.tsv, data_small/fig09_cox_ph_epv_diagnostics.tsv]
+        native_pkg: survminer
+        native_fn: survminer::ggsurvplot(sf_locked) + Track A training-locked cutpoint scatter
+        native_object_rds: data_small/objects/fig09_survfit_list.rds
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical framed survival card for TCGA-LIHC (testing 1, locked cp=-0.037, p=4.69e-04)"
+          frame_grid_separator: "identical to 9B"
+          stroke_and_outliers: "identical to 9B"
+          legend_alignment: "identical to 9B (RS-low n=220, RS-high n=145)"
+          palette_eyedropper: {match_9B: true}
+          typography_callouts: "Header 'TCGA-LIHC (testing 1)'; 'Log-rank p = 4.69e-04'"
+          typography_optical_scale: "identical to 9B"
+          spatial_proportion_anchors: "identical to 9B (0.00% drift)"
+          multi_tile_frame_parity: "identical_survival_triad_B_C_D"
+          legend_4d_parity: "identical to 9B"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 9B"
+      D:
+        x_in: 4.78
+        y_in: 5.48
+        width_in: 5.64
+        height_in: 2.66
+        script: src/panels/fig09/fig09_D.R
+        pdf: runs/panels/fig09/fig09_D.pdf
+        data_files: [data_small/objects/fig09_survfit_list.rds, data_small/fig09_survival_risk_scores.tsv, data_small/fig09_cox_ph_epv_diagnostics.tsv]
+        native_pkg: survminer
+        native_fn: survminer::ggsurvplot(sf_locked) + Track A training-locked cutpoint scatter
+        native_object_rds: data_small/objects/fig09_survfit_list.rds
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Identical framed survival card for LIRI-JP (testing 2, locked cp=-0.037, p=3.62e-02)"
+          frame_grid_separator: "identical to 9B"
+          stroke_and_outliers: "identical to 9B"
+          legend_alignment: "identical to 9B (RS-low n=144, RS-high n=59)"
+          palette_eyedropper: {match_9B: true}
+          typography_callouts: "Header 'LIRI-JP (testing 2)'; 'Log-rank p = 0.036'"
+          typography_optical_scale: "identical to 9B"
+          spatial_proportion_anchors: "identical to 9B (0.00% drift)"
+          multi_tile_frame_parity: "identical_survival_triad_B_C_D"
+          legend_4d_parity: "identical to 9B"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "identical to 9B"
+      E:
+        x_in: 4.78
+        y_in: 8.18
+        width_in: 5.64
+        height_in: 2.62
+        script: src/panels/fig09/fig09_E.R
+        pdf: runs/panels/fig09/fig09_E.pdf
+        data_files: [data_small/fig09_clinical_cindex_compare.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_col + geom_errorbar (Track A clinical C-index +/- SE across TCGA-LIHC & LIRI-JP)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Framed dual barplot comparing Track A GBM vs clinical features in TCGA-LIHC (5 bars) and LIRI-JP (6 bars) with SE error bars and 3-decimal labels"
+          frame_grid_separator: "crisp outer black card frame + open classic L-axes inside each cohort"
+          stroke_and_outliers: "crimson-to-blush ranked gradient bars + crisp black SE errorbars"
+          legend_alignment: "none (45-deg rotated feature x-labels)"
+          palette_eyedropper: {top: "#99000D", low: "#FDE0DD"}
+          typography_callouts: "Headers 'TCGA-LIHC' & 'LIRI-JP'; exact frozen 3-decimal C-index labels above errorbars"
+          typography_optical_scale: "headers 8.6pt bold, axes 7.8pt, values 6.8pt, x-labels 7.0pt"
+          spatial_proportion_anchors: "equal-height side-by-side cohort barplots inside card matching 9B-D width"
+          multi_tile_frame_parity: "matched_right_col_width_5.64in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "bar width=0.62, errorbar lwd=0.55"
+
+  fig10:
+    title: "500-tree Random Forest hallmark ranking and pan-cancer (32 solid tumors, n = 9,676) MBDS vs EMT correlation"
+    orig_source_image: review/orig_pages/fig10_orig_400dpi.png
+    canvas_width_in: 10.5
+    canvas_height_in: 13.82
+    optical_scale_factor: 1.458
+    panels:
+      A:
+        x_in: 0.08
+        y_in: 0.08
+        width_in: 3.16
+        height_in: 3.68
+        script: src/panels/fig10/fig10_A.R
+        pdf: runs/panels/fig10/fig10_A.pdf
+        data_files: [data_small/fig10_rf500_oob_error.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_line (500-tree RF OOB MSE convergence)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Closed-box line curve of 500-tree random forest OOB MSE (0.0407 -> 0.01955)"
+          frame_grid_separator: "closed black frame (lwd=0.80)"
+          stroke_and_outliers: "vivid magenta-purple curve (#961496, lwd=1.65)"
+          legend_alignment: "none"
+          palette_eyedropper: {line: "#961496"}
+          typography_callouts: "Axes 'Number of trees' / 'Error rate'; vertical rotated y-tick labels matching orig 10A"
+          typography_optical_scale: "axes 10.4pt, ticks 8.8pt"
+          spatial_proportion_anchors: "row 1 left box matching 10B/10C height"
+          multi_tile_frame_parity: "row1_height_3.68in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "line lwd=1.65"
+      B:
+        x_in: 3.30
+        y_in: 0.08
+        width_in: 2.48
+        height_in: 3.68
+        script: src/panels/fig10/fig10_B.R
+        pdf: runs/panels/fig10/fig10_B.pdf
+        data_files: [data_small/fig10_rf500_hallmark_importance.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_col (10 ranked cancer hallmarks horizontal bar chart with arrowed axes)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Horizontal ranked bar chart of 10 cancer hallmarks (%IncMSE, OXPHO top to Inflammation bottom) with arrowed L-axes and inline bar labels"
+          frame_grid_separator: "open arrowed black L-axes"
+          stroke_and_outliers: "magenta-purple top-to-bottom gradient bars (#8C0F8C -> #E3CBE3)"
+          legend_alignment: "none (inline hallmark names)"
+          palette_eyedropper: {top: "#8C0F8C", bottom: "#E3CBE3"}
+          typography_callouts: "y-title 'Cancer hallmark ranking'; x-title 'Importance'; white bold text on top dark bars, black on lower bars"
+          typography_optical_scale: "axes 10.2pt, bar labels 8.4pt, x-ticks 8.6pt"
+          spatial_proportion_anchors: "matched height to 10A/10C"
+          multi_tile_frame_parity: "row1_height_3.68in"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "bar width=0.84"
+      C:
+        x_in: 5.84
+        y_in: 0.08
+        width_in: 4.58
+        height_in: 3.68
+        script: src/panels/fig10/fig10_C.R
+        pdf: runs/panels/fig10/fig10_C.pdf
+        data_files: [data_small/fig10_pancancer_32cancers_mbds_emt.tsv, data_small/fig10c_pancancer_ols.tsv, data_small/fig10c_pancancer_marginal_density.tsv]
+        native_pkg: ggplot2
+        native_fn: geom_point (all 9,676 tumors) + pre-frozen OLS ribbon/line + pre-frozen marginal density polygons + 2-col 32-cancer legend
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "Pan-cancer scatter (all 9,676 unique primary solid tumors across 32 TCGA cancers, LAML excluded) with pre-frozen blue OLS line & 95% CI, pre-frozen top/right marginal density strips, top-left R=0.42 & p<1e-300, and right 2-col 32-cancer legend"
+          frame_grid_separator: "closed black square scatter box (lwd=0.80) + subtle marginal density strips"
+          stroke_and_outliers: "all 9,676 translucent cancer-colored dots (size=0.42, alpha=0.45) + vivid blue OLS line (#246BF5)"
+          legend_alignment: "right 2-column x 16-row 32-cancer dot legend"
+          palette_eyedropper: {ols: "#246BF5", cancers_32: "PAL_TCGA32"}
+          typography_callouts: "Top-left italic 'R = 0.42, p < 1e-300' (honest underflow disclosure); axes 'MBDS' / 'EMT'"
+          typography_optical_scale: "axes 9.8pt, ticks 8.4pt, stat 8.0pt italic, legend 7.0pt with 8.8pt (~4.3% box width) dots"
+          spatial_proportion_anchors: "left scatter + marginals 64%, right 2-col legend 36%"
+          multi_tile_frame_parity: "row1_height_3.68in"
+          legend_4d_parity: "right 2x16 32-cancer dot key (dot diameter ~4.3% of scatter box width matching orig 4.2-4.4%)"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "dot size=0.42 across all 9,676 points; legend dot ~4.3% box width; OLS lwd=1.15"
+      D:
+        x_in: 0.08
+        y_in: 3.84
+        width_in: 10.34
+        height_in: 9.90
+        script: src/panels/fig10/fig10_D.R
+        pdf: runs/panels/fig10/fig10_D.pdf
+        data_files: [data_small/fig10_pancancer_32cancers_mbds_emt.tsv, data_small/fig10_pancancer_32cancers_corr.tsv, data_small/fig10d_32cancers_ols_lines.tsv]
+        native_pkg: ggplot2
+        native_fn: facet_wrap(4x8, axes='all_x', axis.labels='margins') 32-cancer scatter + pre-frozen OLS endpoints (zero lm/geom_smooth/mean/sd)
+        native_object_rds: null
+        native_level: L1
+        anatomy_12d:
+          geometry_topology: "4-row x 8-column facet grid of all 32 TCGA solid tumors (ACC..UVM), each with white black-bordered cancer title strip, bottom x-axis & ticks on all 32 facets, translucent cancer-colored scatter, pre-frozen blue OLS segment, and italic R & p annotation"
+          frame_grid_separator: "white boxed facet headers (lwd=0.80) + bottom x-axis lines & ticks on all 32 facets + left y-axes on col 1"
+          stroke_and_outliers: "translucent colored dots (size=2.45, ~7.6% facet width matching orig 7.8%) + vivid blue OLS trend segment (#246BF5, lwd=1.25)"
+          legend_alignment: "none (each facet titled by TCGA code)"
+          palette_eyedropper: {ols: "#246BF5", cancers_32: "PAL_TCGA32"}
+          typography_callouts: "Shared y-axis 'EMT', shared x-axis 'MBDS'; exact frozen R & p per cancer"
+          typography_optical_scale: "strip titles 13.8pt (~13% ink height/facet width matching orig 13.5%), stat 8.4pt italic, axes 11.2pt, ticks 8.2pt"
+          spatial_proportion_anchors: "uniform 4x8 facet grid across 10.34 x 9.90 in"
+          multi_tile_frame_parity: "uniform_4x8_facet_grid"
+          legend_4d_parity: "none"
+          surface_and_background_layers: "pure white"
+          primitive_geometry_scale: "dot size=2.45 (~7.6% facet width), strip text 13.8pt (~13% ink/facet_w), OLS lwd=1.25"

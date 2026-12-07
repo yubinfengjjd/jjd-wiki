@@ -155,6 +155,10 @@
 
 ## 组合流程
 
+### draft
+
+- [[methods/paper-2025-sun-hcc-cacnb1-workflow|HCC-CACNB1 代谢障碍分型与靶向重定位复刻流程]] — 文献《Identification of CACNB1 protein as an a》纯生信方法拆解与复刻组合流程（已剔除湿实验，含正文-附加材料映射与双份代码存档）。
+
 ### ready
 
 - [[methods/paper-2026-cai-brca-stromal-workflow|乳腺癌单细胞与空转基质图谱复刻流程]] — 文献《Integration of single-cell and spatial t》纯生信方法拆解与复刻组合流程（已剔除湿实验，含正文-附加材料映射与双份代码存档）。
