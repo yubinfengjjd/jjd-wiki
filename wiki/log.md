@@ -1754,3 +1754,5 @@
 ## [2026-12-06 10:03 UTC] acceptance check methods/drug-sensitivity-repositioning.md
 
 ## [2026-12-06 10:53 UTC] ready 3: protein-ligand-docking, admet-druglikeness-filter, depmap-ceres-target-screen
+
+## [2026-12-07 01:18 UTC] verify docking-3d-2d-panel

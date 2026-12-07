@@ -14,6 +14,9 @@ picks:
   note: Step 3：RDKit 理化 ADMET、Lipinski Ro5/QED 与 PAINS/Brenk 假阳性卫生筛查
 - id: methods/protein-ligand-docking
   note: Step 4：RDKit/Meeko 三维配体准备、确定性 AutoDock Vina 对接、原地 RMSD 红对接与 ProLIF 2.2.3 真氢键解析
+- id: templates/docking-3d-2d-panel
+  note: Step 5（gold 模板）：PyMOL 三维口袋特写 + ProLIF/RDKit 矢量二维互作多药组合图（铁律 7A 图面纯净，待 T4 终审转
+    ready）
 tags:
 - computational-drug-design
 - network-pharmacology
@@ -101,6 +104,7 @@ steps:
   interface: docking-affinity-poses
   templates:
   - methods/protein-ligand-docking
+  - templates/docking-3d-2d-panel
   next_steps: []
   preconditions:
   - 严禁使用二维平面配体（经去中心 SVD 校验拦截，含沿 Z 轴平移构象）直接对接；必须经 ETKDGv3 + MMFF94/UFF 最小化并核验手性守恒
@@ -126,6 +130,7 @@ steps:
 | [[methods/depmap-ceres-target-screen|DepMap CERES 依赖性与临床表达联合靶点筛选]] | L2 | ready · 可用 | Step 2：临床表达相关性与 DepMap CERES 依赖性联合可成药靶点筛选 |
 | [[methods/admet-druglikeness-filter|小分子 ADMET 药物相似性与结构警示过滤]] | L2 | ready · 可用 | Step 3：RDKit 理化 ADMET、Lipinski Ro5/QED 与 PAINS/Brenk 假阳性卫生筛查 |
 | [[methods/protein-ligand-docking|RDKit/Meeko 三维配体准备与确定性 Vina 分子对接]] | L2 | ready · 可用 | Step 4：RDKit/Meeko 三维配体准备、确定性 AutoDock Vina 对接、原地 RMSD 红对接与 ProLIF 2.2.3 真氢键解析 |
+| [[templates/docking-3d-2d-panel|分子对接三维口袋与二维互作组合图]] | L2 | draft | Step 5（gold 模板）：PyMOL 三维口袋特写 + ProLIF/RDKit 矢量二维互作多药组合图（铁律 7A 图面纯净，待 T4 终审转 ready） |
 <!-- facts:end -->
 
 ## 算力路由与 Phase 2 扩展边界

@@ -82,7 +82,7 @@ columns:
 
 - 产出方法：[[methods/protein-ligand-docking|RDKit/Meeko 三维配体准备与确定性 Vina 分子对接]]
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/docking-3d-2d-panel|分子对接三维口袋与二维互作组合图]]
 <!-- facts:end -->
 
 ## 含义
