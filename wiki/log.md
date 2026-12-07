@@ -1778,3 +1778,5 @@
 ## [2026-12-07 06:47 UTC] ready docking-3d-2d-panel
 
 ## [2026-12-07 06:53 UTC] publish paper workflow paper-2025-sun-hcc-cacnb1-workflow from 2025-sun-hcc-cacnb1
+
+## [2026-12-07 07:25 UTC] Stage 8 pre-ready: manifests v2, panel receipts, notes and gallery for 2025-sun-hcc-cacnb1

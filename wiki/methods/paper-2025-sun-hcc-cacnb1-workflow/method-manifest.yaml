@@ -1,0 +1,177 @@
+schema_version: 2
+paper_id: 2025-sun-hcc-cacnb1
+workflow_id: paper-2025-sun-hcc-cacnb1-workflow
+steps:
+- step_id: 00_download_datasets-1
+  title: 公开多队列组学数据断点拉取与哈希清单归档
+  script_path: code/00_download_datasets.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 论文专属公开数据源（GEO/TCGA/HCCDB18/cBioPortal/CTRP2 OSF/E-MEXP-3291）下载与完整性校验工具脚本。
+- step_id: 01_nafld_mbc_mbds_gmm-1
+  title: NAFLD 多队列 ComBat 批次整合与 limma 差异表达
+  script_path: code/01_nafld_mbc_mbds_gmm.R
+  method_disposition: reuse_impl
+  method_id: bulk-expression-preprocessing
+  implementation_id: limma-batch-correct
+  disposition_note: 复用 bulk-expression-preprocessing/limma-batch-correct 口径执行跨队列 ComBat 去批次与差异分析。
+- step_id: 01_nafld_mbc_mbds_gmm-2
+  title: 114 代谢通路、28 免疫细胞与 16 基因 MBDS ssGSEA 打分
+  script_path: code/01_nafld_mbc_mbds_gmm.R
+  method_disposition: reuse_impl
+  method_id: gene-set-scoring
+  implementation_id: ssgsea-bulk-scoring
+  disposition_note: 复用 gene-set-scoring/ssgsea-bulk-scoring 计算 114 代谢通路、28 免疫细胞及 16 基因 MBDS 活性评分（含 Fig 2K 非 NAFLD 剔除与 Kiel
+    去重口径）。
+- step_id: 01_nafld_mbc_mbds_gmm-3
+  title: MBC1/MBC2 GSEA 通路富集与 aPEAR 语义聚类
+  script_path: code/01_nafld_mbc_mbds_gmm.R
+  method_disposition: reuse_impl
+  method_id: gene-set-enrichment
+  implementation_id: clusterprofiler-gseavis
+  disposition_note: 复用 gene-set-enrichment/clusterprofiler-gseavis 口径开展 MSigDB GSEA 富集并衔接 aPEAR 网络聚类。
+- step_id: 01_nafld_mbc_mbds_gmm-4
+  title: 65,535 基因组合 GMM 诊断建模与 10 折嵌套交叉验证
+  script_path: code/01_nafld_mbc_mbds_gmm.R
+  method_disposition: reuse_impl
+  method_id: binary-ml-benchmark
+  implementation_id: nested-cv-ml-benchmark
+  disposition_note: 复用 binary-ml-benchmark/nested-cv-ml-benchmark 零泄漏嵌套交叉验证框架评估 GMM 诊断模型及外部队列经验 ROC。
+- step_id: 04_scrna_gm_cellchat_monocle-1
+  title: GSE136103 肝硬化单细胞 Harmony 跨供体批次整合
+  script_path: code/04_scrna_gm_cellchat_monocle.R
+  method_disposition: reuse_impl
+  method_id: batch-integration
+  implementation_id: harmony-seurat
+  disposition_note: 复用 batch-integration/harmony-seurat 执行 GSE136103 肝硬化供体单细胞整合与亚群聚类。
+- step_id: 04_scrna_gm_cellchat_monocle-2
+  title: 上皮-间质 CellChat 配受体通讯推断
+  script_path: code/04_scrna_gm_cellchat_monocle.R
+  method_disposition: reuse_impl
+  method_id: cell-cell-communication
+  implementation_id: cellchat-seurat-inference
+  disposition_note: 复用 cell-cell-communication/cellchat-seurat-inference 推断 TGFb/ANNEXIN/PARs 细胞通讯网络。
+- step_id: 04_scrna_gm_cellchat_monocle-3
+  title: HSC 至 MFB Monocle2 DDRTree 拟时序与 Mfuzz 动态模式
+  script_path: code/04_scrna_gm_cellchat_monocle.R
+  method_disposition: reuse_impl
+  method_id: trajectory-inference
+  implementation_id: monocle2-ddrtree-trajectory
+  disposition_note: 复用 trajectory-inference/monocle2-ddrtree-trajectory 拟合间质亚群拟时序并导出原生 LOESS 95% CI（df=290.37）。
+- step_id: 06_tcga_wgcna_multiomics-1
+  title: TCGA-LIHC WGCNA 共表达模块识别与 MM-GS 相关性分析
+  script_path: code/06_tcga_wgcna_multiomics.R
+  method_disposition: reuse_impl
+  method_id: coexpression-ppi-network
+  implementation_id: spearman-coexpr-hub
+  disposition_note: 复用 coexpression-ppi-network/spearman-coexpr-hub 共表达枢纽筛选口径，识别 MBDS 相关模块并冻结 ME 树与 2D KDE/OLS。
+- step_id: 06_tcga_wgcna_multiomics-2
+  title: WGCNA 核心模块 GO/BP 功能过表征富集
+  script_path: code/06_tcga_wgcna_multiomics.R
+  method_disposition: reuse_impl
+  method_id: gene-set-enrichment
+  implementation_id: clusterprofiler-kegg-ora
+  disposition_note: 复用 gene-set-enrichment/clusterprofiler-kegg-ora 口径对 turquoise/yellow 模块基因开展 GO/BP 富集并留存原生 enrichResult
+    RDS。
+- step_id: 06_tcga_wgcna_multiomics-3
+  title: TCGA-LIHC 突变特征、5 Mb CNV 代理、450K 甲基化及 CIBERSORT/Thorsson 免疫景观
+  script_path: code/06_tcga_wgcna_multiomics.R
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 组合 maftools/sigminer 突变签名、5 Mb SNP6 CNV 代理、Illumina 450K 组内独立甲基化相关、CIBERSORT 22 细胞网络及 Thorsson 12 免疫性状（按三层边界法则不混映射至异构方法分枝）。
+- step_id: 08a_tcga_mbds_ctrp_handoff-1
+  title: TCGA-LIHC Bulk 队列原生 pRRophetic CTRP v2.0 药敏预测与亚组关联
+  script_path: code/08a_tcga_mbds_ctrp_handoff.R
+  method_disposition: method_impl
+  method_id: drug-sensitivity-repositioning
+  implementation_id: ctrp-prrophetic-bulk-drug
+  disposition_note: Stage 7 Phase 1 新增原生 Bulk 药敏实现分枝 drug-sensitivity-repositioning/ctrp-prrophetic-bulk-drug（原生 pRRophetic::calcPhenotype
+    EB + powerTransform，全家族 BH FDR）。
+- step_id: 09_survival_77ml_dualtrack-1
+  title: 77 种机器学习生存基准与 Track A 训练集锁定截断 KM 外部验证
+  script_path: code/09_survival_77ml_dualtrack.R
+  method_disposition: reuse_impl
+  method_id: survival-prognosis-analysis
+  implementation_id: cox-km-fixed-cutpoint
+  disposition_note: 复用 survival-prognosis-analysis/cox-km-fixed-cutpoint 零泄漏口径，在 TCGA-LIHC 锁定 StepCox[both]+RSF 模型与截断值并验证
+    LIRI-JP 与 GSE14520。
+- step_id: 09_survival_77ml_dualtrack-2
+  title: Cox 比例风险 Schoenfeld 残差与 EPV 诊断门禁
+  script_path: code/09_survival_77ml_dualtrack.R
+  method_disposition: reuse_impl
+  method_id: survival-prognosis-analysis
+  implementation_id: coxph-final-zph-rmst-tt-gate
+  disposition_note: 复用 survival-prognosis-analysis/coxph-final-zph-rmst-tt-gate 核查多队列 Cox PH 假设与事件/自由度比 EPV。
+- step_id: 10_pancancer_32cancers_emt_rf-1
+  title: TCGA 32 实体瘤泛癌 MBDS/Hallmark ssGSEA、500 树随机森林与分癌种 EMT 关联
+  script_path: code/10_pancancer_32cancers_emt_rf.R
+  method_disposition: reuse_impl
+  method_id: gene-set-scoring
+  implementation_id: ssgsea-bulk-scoring
+  disposition_note: 复用 gene-set-scoring/ssgsea-bulk-scoring 计算 9,676 例去重原发实体瘤 MBDS 与 Hallmark EMT 活性，并冻结泛癌及 32 癌种 OLS 端点与边际密度。
+- step_id: 99_t2_readiness_audit-1
+  title: T2-Panel-Readiness 108 项面板数据契约与 SHA-256 自动化门禁
+  script_path: code/99_t2_readiness_audit.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 课题级 Stage 5 数据契约存在性、列名与哈希自动审计工具。
+- step_id: cadd_check_env-1
+  title: CADD 独立 Python 环境依赖探针（RDKit/Meeko/Vina/ProLIF/PyMOL）
+  script_path: code/cadd/check_cadd_env.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 独立 cadd-python 虚拟环境版本探针与清单生成脚本。
+- step_id: cadd_fetch_depmap-1
+  title: DepMap 21Q1 HCC 细胞系表达与 CERES 依赖性矩阵下载清洗
+  script_path: code/cadd/fetch_depmap_fast.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: DepMap 21Q1 公开数据拉取与 HCC 22 株细胞系对齐脚本。
+- step_id: cadd_fig8_target_screen-1
+  title: TCGA-LIHC 临床表达与 DepMap CERES 依赖性联合可成药靶点筛查（锁定 CACNB1）
+  script_path: code/cadd/run_fig8_target_screen.py
+  method_disposition: method_impl
+  method_id: depmap-ceres-target-screen
+  implementation_id: depmap-ceres-target-screen
+  disposition_note: Stage 7 Phase 1 新增独立方法 depmap-ceres-target-screen/depmap-ceres-target-screen，联合临床正相关与 CERES 负相关锁定 CACNB1。
+- step_id: cadd_prepare_receptor-1
+  title: CACNB1（PDB 7VFS chain C）受体加氢质子化准备与红对接 RMSD 质控
+  script_path: code/cadd/prepare_receptor_and_control.py
+  method_disposition: method_impl
+  method_id: protein-ligand-docking
+  implementation_id: autodock-vina-meeko
+  disposition_note: Stage 7 Phase 1 新增独立方法 protein-ligand-docking/autodock-vina-meeko 的受体准备与口袋定义质控步骤。
+- step_id: cadd_10drug_admet-1
+  title: 10 种 CACNB1 候选靶向药 RDKit ADMET/Lipinski/PAINS 结构卫生筛查
+  script_path: code/cadd/run_10drug_docking_pipeline.py
+  method_disposition: method_impl
+  method_id: admet-druglikeness-filter
+  implementation_id: rdkit-admet-pains-screen
+  disposition_note: Stage 7 Phase 1 新增独立方法 admet-druglikeness-filter/rdkit-admet-pains-screen，批量评估理化性质、Lipinski/Veber 规则与
+    PAINS 警报。
+- step_id: cadd_10drug_docking-2
+  title: 10 种候选靶向药确定性 AutoDock Vina 对接与 ProLIF 真实分子互作剖析
+  script_path: code/cadd/run_10drug_docking_pipeline.py
+  method_disposition: method_impl
+  method_id: protein-ligand-docking
+  implementation_id: autodock-vina-meeko
+  disposition_note: Stage 7 Phase 1 新增独立方法 protein-ligand-docking/autodock-vina-meeko，执行 10 药（含对映体核验）确定性 Vina 对接与 ProLIF 氢键/疏水/盐桥剖析。
+- step_id: cadd_render_fig08j-1
+  title: Fig 8J 10 药 PyMOL 3D 口袋与 ProLIF 2D 互作原子面板渲染
+  script_path: code/cadd/render_fig08j_panels.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: Fig 8J 专用 3D/2D 原子面板渲染驱动（对应独立可视化模板 templates/docking-3d-2d-panel）。
+- step_id: cadd_render_pymol_preview-1
+  title: CACNB1 受体口袋与结合位点 PyMOL 预览渲染
+  script_path: code/cadd/render_pymol_preview.py
+  method_disposition: paper_specific_only
+  method_id: null
+  implementation_id: null
+  disposition_note: 对接口袋几何与配体构象质检预览辅助脚本。

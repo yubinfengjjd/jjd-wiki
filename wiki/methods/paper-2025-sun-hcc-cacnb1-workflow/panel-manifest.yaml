@@ -1,0 +1,1756 @@
+schema_version: 2
+paper_id: 2025-sun-hcc-cacnb1
+workflow_id: paper-2025-sun-hcc-cacnb1-workflow
+doi: 10.1016/j.ijbiomac.2025.142315
+gallery_entry: 2025-sun-hcc-cacnb1
+notes_archive: notes/README.md
+panels:
+- panel_key: fig01/A
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1A 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig01/B
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1B 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig01/C
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1C 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig01/D
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1D 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig01/E
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1E 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig01/F
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1F 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig01/G
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1G 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig01/H
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1H 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig01/I
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1I 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig01/J
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_J.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1J 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig01/K
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_K.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1K 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig01/L
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1L
+  panel_letter: L
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_L.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1L 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig01/M
+  figure: Fig. 1
+  figure_slug: fig01
+  panel: 1M
+  panel_letter: M
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - bulk-expression-preprocessing
+  - gene-set-scoring
+  - molecular-subtyping-clustering
+  script_path: code/panels/fig01/fig01_M.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig01_notes.md
+  description: Fig. 1M 复刻面板：NAFLD 多队列 ComBat 整合、共识聚类 MBC1/MBC2、114 代谢通路与 28 免疫细胞 ssGSEA、纤维化及 Notch/ECM 关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 1 代谢分型定制面板，保留于工作流 code/panels/，不跨刊强行复用既有模板。
+- panel_key: fig02/A
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2A
+  panel_letter: A
+  evidence_tier: excluded_schematic
+  template_id: null
+  methods: []
+  script_path: null
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2A MBDS 构建与验证流程示意图（非计算面板，按 Stage 3/Gate 1 剥离）。
+- panel_key: fig02/B
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2B 复刻面板：16 基因 MBDS 评分跨多 NAFLD/纤维化队列验证、ECM/炎症相关散点及 aPEAR 通路聚类网络
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig02/C
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2C 复刻面板：16 基因 MBDS 评分跨多 NAFLD/纤维化队列验证、ECM/炎症相关散点及 aPEAR 通路聚类网络
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig02/D
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2D 复刻面板：16 基因 MBDS 评分跨多 NAFLD/纤维化队列验证、ECM/炎症相关散点及 aPEAR 通路聚类网络
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig02/E
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2E 复刻面板：16 基因 MBDS 评分跨多 NAFLD/纤维化队列验证、ECM/炎症相关散点及 aPEAR 通路聚类网络
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig02/F
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2F 复刻面板：16 基因 MBDS 评分跨多 NAFLD/纤维化队列验证、ECM/炎症相关散点及 aPEAR 通路聚类网络
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig02/G
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2G 复刻面板：16 基因 MBDS 评分跨多 NAFLD/纤维化队列验证、ECM/炎症相关散点及 aPEAR 通路聚类网络
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig02/H
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2H 复刻面板：16 基因 MBDS 评分跨多 NAFLD/纤维化队列验证、ECM/炎症相关散点及 aPEAR 通路聚类网络
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig02/I
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2I 复刻面板：16 基因 MBDS 评分跨多 NAFLD/纤维化队列验证、ECM/炎症相关散点及 aPEAR 通路聚类网络
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig02/J
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_J.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2J 复刻面板：16 基因 MBDS 评分跨多 NAFLD/纤维化队列验证、ECM/炎症相关散点及 aPEAR 通路聚类网络
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig02/K
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_K.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2K 复刻面板：16 基因 MBDS 评分跨多 NAFLD/纤维化队列验证、ECM/炎症相关散点及 aPEAR 通路聚类网络
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig02/L
+  figure: Fig. 2
+  figure_slug: fig02
+  panel: 2L
+  panel_letter: L
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  - gene-set-enrichment
+  script_path: code/panels/fig02/fig02_L.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig02_notes.md
+  description: Fig. 2L 复刻面板：16 基因 MBDS 评分跨多 NAFLD/纤维化队列验证、ECM/炎症相关散点及 aPEAR 通路聚类网络
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 2 MBDS 跨队列验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig03/A
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig03/fig03_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3A 复刻面板：65,535 基因组合 GMM 模型选择、10 折嵌套交叉验证及多外部验证队列 ROC/AUC 森林比较
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig03/B
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig03/fig03_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3B 复刻面板：65,535 基因组合 GMM 模型选择、10 折嵌套交叉验证及多外部验证队列 ROC/AUC 森林比较
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig03/C
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig03/fig03_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3C 复刻面板：65,535 基因组合 GMM 模型选择、10 折嵌套交叉验证及多外部验证队列 ROC/AUC 森林比较
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig03/D
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig03/fig03_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3D 复刻面板：65,535 基因组合 GMM 模型选择、10 折嵌套交叉验证及多外部验证队列 ROC/AUC 森林比较
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig03/E
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig03/fig03_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3E 复刻面板：65,535 基因组合 GMM 模型选择、10 折嵌套交叉验证及多外部验证队列 ROC/AUC 森林比较
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig03/F
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig03/fig03_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3F 复刻面板：65,535 基因组合 GMM 模型选择、10 折嵌套交叉验证及多外部验证队列 ROC/AUC 森林比较
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig03/G
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig03/fig03_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3G 复刻面板：65,535 基因组合 GMM 模型选择、10 折嵌套交叉验证及多外部验证队列 ROC/AUC 森林比较
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig03/H
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig03/fig03_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3H 复刻面板：65,535 基因组合 GMM 模型选择、10 折嵌套交叉验证及多外部验证队列 ROC/AUC 森林比较
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig03/I
+  figure: Fig. 3
+  figure_slug: fig03
+  panel: 3I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - binary-ml-benchmark
+  script_path: code/panels/fig03/fig03_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig03_notes.md
+  description: Fig. 3I 复刻面板：65,535 基因组合 GMM 模型选择、10 折嵌套交叉验证及多外部验证队列 ROC/AUC 森林比较
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 3 GMM 诊断模型与外部验证定制面板，保留于工作流 code/panels/。
+- panel_key: fig04/A
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig04_notes.md
+  description: Fig. 4A 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+- panel_key: fig04/B
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig04_notes.md
+  description: Fig. 4B 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+- panel_key: fig04/C
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig04_notes.md
+  description: Fig. 4C 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+- panel_key: fig04/D
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig04_notes.md
+  description: Fig. 4D 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+- panel_key: fig04/E
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig04_notes.md
+  description: Fig. 4E 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+- panel_key: fig04/F
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig04_notes.md
+  description: Fig. 4F 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+- panel_key: fig04/G
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig04_notes.md
+  description: Fig. 4G 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+- panel_key: fig04/H
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig04_notes.md
+  description: Fig. 4H 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+- panel_key: fig04/I
+  figure: Fig. 4
+  figure_slug: fig04
+  panel: 4I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - batch-integration
+  - cell-cell-communication
+  script_path: code/panels/fig04/fig04_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig04_notes.md
+  description: Fig. 4I 复刻面板：GSE136103 肝硬化单细胞 UMAP 聚类、114 代谢通路随机森林特征排序与 CellChat 配受体通讯分析
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 4 单细胞代谢与 CellChat 定制面板，保留于工作流 code/panels/。
+- panel_key: fig05/A
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5A 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+- panel_key: fig05/B
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5B 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+- panel_key: fig05/C
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5C 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+- panel_key: fig05/D
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5D 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+- panel_key: fig05/E
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5E 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+- panel_key: fig05/F
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5F 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+- panel_key: fig05/G
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5G 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+- panel_key: fig05/H
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5H 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+- panel_key: fig05/I
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5I 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+- panel_key: fig05/J
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_J.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5J 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+- panel_key: fig05/K
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_K.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5K 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+- panel_key: fig05/L
+  figure: Fig. 5
+  figure_slug: fig05
+  panel: 5L
+  panel_letter: L
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - trajectory-inference
+  - gene-set-scoring
+  script_path: code/panels/fig05/fig05_L.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig05_notes.md
+  description: Fig. 5L 复刻面板：间质亚群 UMAP、Monocle2 DDRTree HSC→MFB 拟时序、Mfuzz 六模式动态曲线与 N-Glycan 代谢重构
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 5 拟时序与代谢轨迹定制面板，保留于工作流 code/panels/。
+- panel_key: fig06/A
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - gene-set-enrichment
+  script_path: code/panels/fig06/fig06_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6A 复刻面板：TCGA-LIHC WGCNA 模块聚类树与相关性热图、turquoise/yellow 模块 MM-GS 2D KDE/OLS 与 GO/BP 富集
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 6 WGCNA 模块与富集定制面板，保留于工作流 code/panels/。
+- panel_key: fig06/B
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - gene-set-enrichment
+  script_path: code/panels/fig06/fig06_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6B 复刻面板：TCGA-LIHC WGCNA 模块聚类树与相关性热图、turquoise/yellow 模块 MM-GS 2D KDE/OLS 与 GO/BP 富集
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 6 WGCNA 模块与富集定制面板，保留于工作流 code/panels/。
+- panel_key: fig06/C
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - gene-set-enrichment
+  script_path: code/panels/fig06/fig06_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6C 复刻面板：TCGA-LIHC WGCNA 模块聚类树与相关性热图、turquoise/yellow 模块 MM-GS 2D KDE/OLS 与 GO/BP 富集
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 6 WGCNA 模块与富集定制面板，保留于工作流 code/panels/。
+- panel_key: fig06/D
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - gene-set-enrichment
+  script_path: code/panels/fig06/fig06_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6D 复刻面板：TCGA-LIHC WGCNA 模块聚类树与相关性热图、turquoise/yellow 模块 MM-GS 2D KDE/OLS 与 GO/BP 富集
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 6 WGCNA 模块与富集定制面板，保留于工作流 code/panels/。
+- panel_key: fig06/E
+  figure: Fig. 6
+  figure_slug: fig06
+  panel: 6E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - gene-set-enrichment
+  script_path: code/panels/fig06/fig06_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig06_notes.md
+  description: Fig. 6E 复刻面板：TCGA-LIHC WGCNA 模块聚类树与相关性热图、turquoise/yellow 模块 MM-GS 2D KDE/OLS 与 GO/BP 富集
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 6 WGCNA 模块与富集定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/A
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7A 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/B
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7B 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/C
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7C 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/D
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7D 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/E
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7E 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/F
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7F 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/G
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7G 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/H
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7H 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/I
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7I
+  panel_letter: I
+  evidence_tier: proxy
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7I 5 Mb 分箱 SNP6 片段扩增/缺失代理景观（非分层 GISTIC2 G-score，已在 notes/fig07_notes.md 显式披露）
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/J
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_J.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7J 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/K
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7K
+  panel_letter: K
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_K.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7K 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/L
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7L
+  panel_letter: L
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_L.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7L 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/M
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7M
+  panel_letter: M
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_M.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7M 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/N
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7N
+  panel_letter: N
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_N.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7N 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/O
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7O
+  panel_letter: O
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_O.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7O 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/P
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7P
+  panel_letter: P
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_P.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7P 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig07/Q
+  figure: Fig. 7
+  figure_slug: fig07
+  panel: 7Q
+  panel_letter: Q
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - coexpression-ppi-network
+  - genomic-epigenomic-landscape
+  - immune-infiltration-tme
+  script_path: code/panels/fig07/fig07_Q.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig07_notes.md
+  description: Fig. 7Q 复刻面板：TCGA/MSK/INSERM 突变互斥、Sigminer 4 特征、5 Mb CNV 代理负载、CIBERSORT 22 免疫网络、51 免疫调节分子多组学热图及 Thorsson 12
+    免疫性状
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 7 多组学景观与免疫微环境定制面板，保留于工作流 code/panels/。
+- panel_key: fig08/A
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - drug-sensitivity-repositioning
+  - depmap-ceres-target-screen
+  script_path: code/panels/fig08/fig08_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig08_notes.md
+  description: Fig. 8A 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+- panel_key: fig08/B
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - drug-sensitivity-repositioning
+  - depmap-ceres-target-screen
+  script_path: code/panels/fig08/fig08_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig08_notes.md
+  description: Fig. 8B 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+- panel_key: fig08/C
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - drug-sensitivity-repositioning
+  - depmap-ceres-target-screen
+  script_path: code/panels/fig08/fig08_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig08_notes.md
+  description: Fig. 8C 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+- panel_key: fig08/D
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - drug-sensitivity-repositioning
+  - depmap-ceres-target-screen
+  script_path: code/panels/fig08/fig08_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig08_notes.md
+  description: Fig. 8D 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+- panel_key: fig08/E
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - drug-sensitivity-repositioning
+  - depmap-ceres-target-screen
+  script_path: code/panels/fig08/fig08_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig08_notes.md
+  description: Fig. 8E 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+- panel_key: fig08/F
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8F
+  panel_letter: F
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - drug-sensitivity-repositioning
+  - depmap-ceres-target-screen
+  script_path: code/panels/fig08/fig08_F.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig08_notes.md
+  description: Fig. 8F 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+- panel_key: fig08/G
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8G
+  panel_letter: G
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - drug-sensitivity-repositioning
+  - depmap-ceres-target-screen
+  script_path: code/panels/fig08/fig08_G.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig08_notes.md
+  description: Fig. 8G 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+- panel_key: fig08/H
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8H
+  panel_letter: H
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - drug-sensitivity-repositioning
+  - depmap-ceres-target-screen
+  script_path: code/panels/fig08/fig08_H.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig08_notes.md
+  description: Fig. 8H 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+- panel_key: fig08/I
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8I
+  panel_letter: I
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - drug-sensitivity-repositioning
+  - depmap-ceres-target-screen
+  script_path: code/panels/fig08/fig08_I.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig08_notes.md
+  description: Fig. 8I 复刻面板：TCGA-LIHC CTRP v2.0 pRRophetic 药敏预测、DepMap 21Q1 CERES 靶点筛查与 CACNB1 表达/依赖性关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 8 药敏预测与靶点筛查定制面板，保留于工作流 code/panels/。
+- panel_key: fig08/J
+  figure: Fig. 8
+  figure_slug: fig08
+  panel: 8J
+  panel_letter: J
+  evidence_tier: local_recompute
+  template_id: docking-3d-2d-panel
+  methods:
+  - protein-ligand-docking
+  - admet-druglikeness-filter
+  script_path: code/panels/fig08/fig08_J.py
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig08_notes.md
+  description: Fig. 8J 10 种候选靶向药与 CACNB1（PDB 7VFS chain C）AutoDock Vina 3D 构象及 ProLIF 2D 互作全景面板
+  curation_action: new_gold_template
+  template_disposition: paper_variant
+  disposition_note: 新建铁律 12 金标模板 docking-3d-2d-panel（IJBM 2025 PyMOL 3D 受体-配体口袋渲染 + ProLIF 2D 原子互作组合面板，已转 ready）。
+- panel_key: fig09/A
+  figure: Fig. 9
+  figure_slug: fig09
+  panel: 9A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig09/fig09_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig09_notes.md
+  description: Fig. 9A 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 9 多队列预后模型与生存曲线定制面板，保留于工作流 code/panels/。
+- panel_key: fig09/B
+  figure: Fig. 9
+  figure_slug: fig09
+  panel: 9B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig09/fig09_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig09_notes.md
+  description: Fig. 9B 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 9 多队列预后模型与生存曲线定制面板，保留于工作流 code/panels/。
+- panel_key: fig09/C
+  figure: Fig. 9
+  figure_slug: fig09
+  panel: 9C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig09/fig09_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig09_notes.md
+  description: Fig. 9C 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 9 多队列预后模型与生存曲线定制面板，保留于工作流 code/panels/。
+- panel_key: fig09/D
+  figure: Fig. 9
+  figure_slug: fig09
+  panel: 9D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig09/fig09_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig09_notes.md
+  description: Fig. 9D 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 9 多队列预后模型与生存曲线定制面板，保留于工作流 code/panels/。
+- panel_key: fig09/E
+  figure: Fig. 9
+  figure_slug: fig09
+  panel: 9E
+  panel_letter: E
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - survival-prognosis-analysis
+  script_path: code/panels/fig09/fig09_E.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig09_notes.md
+  description: Fig. 9E 复刻面板：77 种机器学习生存基准矩阵、Track A 锁定截断 KM 生存曲线（TCGA/LIRI-JP/GSE14520）及临床特征 C-index 对比
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 9 多队列预后模型与生存曲线定制面板，保留于工作流 code/panels/。
+- panel_key: fig10/A
+  figure: Fig. 10
+  figure_slug: fig10
+  panel: 10A
+  panel_letter: A
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig10/fig10_A.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig10_notes.md
+  description: Fig. 10A 复刻面板：TCGA 32 实体瘤泛癌（n=9,676）500 树随机森林 Hallmark 重要性、OOB 误差及 MBDS-EMT 汇总/分癌种关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 10 泛癌 MBDS-EMT 关联定制面板，保留于工作流 code/panels/。
+- panel_key: fig10/B
+  figure: Fig. 10
+  figure_slug: fig10
+  panel: 10B
+  panel_letter: B
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig10/fig10_B.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig10_notes.md
+  description: Fig. 10B 复刻面板：TCGA 32 实体瘤泛癌（n=9,676）500 树随机森林 Hallmark 重要性、OOB 误差及 MBDS-EMT 汇总/分癌种关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 10 泛癌 MBDS-EMT 关联定制面板，保留于工作流 code/panels/。
+- panel_key: fig10/C
+  figure: Fig. 10
+  figure_slug: fig10
+  panel: 10C
+  panel_letter: C
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig10/fig10_C.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig10_notes.md
+  description: Fig. 10C 复刻面板：TCGA 32 实体瘤泛癌（n=9,676）500 树随机森林 Hallmark 重要性、OOB 误差及 MBDS-EMT 汇总/分癌种关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 10 泛癌 MBDS-EMT 关联定制面板，保留于工作流 code/panels/。
+- panel_key: fig10/D
+  figure: Fig. 10
+  figure_slug: fig10
+  panel: 10D
+  panel_letter: D
+  evidence_tier: local_recompute
+  template_id: null
+  methods:
+  - gene-set-scoring
+  script_path: code/panels/fig10/fig10_D.R
+  input_tables:
+  - 01_analysis/panel_data_contract.yaml
+  notes_file: notes/fig10_notes.md
+  description: Fig. 10D 复刻面板：TCGA 32 实体瘤泛癌（n=9,676）500 树随机森林 Hallmark 重要性、OOB 误差及 MBDS-EMT 汇总/分癌种关联
+  curation_action: paper_specific_only
+  template_disposition: paper_specific_only
+  disposition_note: IJBM 2025 Fig. 10 泛癌 MBDS-EMT 关联定制面板，保留于工作流 code/panels/。
