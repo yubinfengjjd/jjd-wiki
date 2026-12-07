@@ -52,16 +52,22 @@
       "best_enantiomer": "R",
       "best_affinity_kcal_mol": -6.038,
       "vina_seed": 42,
-      "complex_pdb_rel": "complexes/gabapentin-enacarbil_top1_complex.pdb",
+      "complex_pdb": "complexes/gabapentin-enacarbil_top1_complex.pdb",
+      "complex_pdb_sha256_prefix": "74cea97fc024d622",
+      "ligand_sdf": "complexes/gabapentin-enacarbil_R_top1_ligand.sdf",
+      "ligand_sdf_sha256_prefix": "a83ac1affd103464",
+      "ligand_pose_rmsd_angstrom": 0.0,
       "n_true_hbonds_prolif": 2,
       "true_hbonds": [
         {
+          "chain": "D",
           "residue": "GLU391",
           "protein_atom_name": "O",
           "distance_angstrom": 3.0,
           "dha_angle_deg": 173.5
         },
         {
+          "chain": "D",
           "residue": "ASN392",
           "protein_atom_name": "ND2",
           "distance_angstrom": 3.02,
@@ -73,23 +79,33 @@
       "rendered_2d_nodes": [
         {
           "kind": "hbond",
-          "residue": "GLU391"
+          "chain": "D",
+          "residue": "GLU391",
+          "label": "Glu391"
         },
         {
           "kind": "hbond",
-          "residue": "ASN392"
+          "chain": "D",
+          "residue": "ASN392",
+          "label": "Asn392"
         },
         {
           "kind": "polar",
-          "residue": "GLN393"
+          "chain": "D",
+          "residue": "GLN393",
+          "label": "Gln393"
         },
         {
           "kind": "hydrophobic",
-          "residue": "ILE346"
+          "chain": "D",
+          "residue": "ILE346",
+          "label": "Ile346"
         },
         {
           "kind": "hydrophobic",
-          "residue": "LEU252"
+          "chain": "D",
+          "residue": "LEU252",
+          "label": "Leu252"
         }
       ]
     },
@@ -101,7 +117,11 @@
       "best_enantiomer": "S",
       "best_affinity_kcal_mol": -5.466,
       "vina_seed": 42,
-      "complex_pdb_rel": "complexes/amlodipine_top1_complex.pdb",
+      "complex_pdb": "complexes/amlodipine_top1_complex.pdb",
+      "complex_pdb_sha256_prefix": "c59f8f4dfa900386",
+      "ligand_sdf": "complexes/amlodipine_S_top1_ligand.sdf",
+      "ligand_sdf_sha256_prefix": "a09d86bc79bc9b38",
+      "ligand_pose_rmsd_angstrom": 0.0,
       "n_true_hbonds_prolif": 0,
       "true_hbonds": [],
       "n_polar_contacts": 2,
@@ -109,15 +129,21 @@
       "rendered_2d_nodes": [
         {
           "kind": "polar",
-          "residue": "ASN392"
+          "chain": "D",
+          "residue": "ASN392",
+          "label": "Asn392"
         },
         {
           "kind": "hydrophobic",
-          "residue": "LEU394"
+          "chain": "D",
+          "residue": "LEU394",
+          "label": "Leu394"
         },
         {
           "kind": "hydrophobic",
-          "residue": "MET248"
+          "chain": "D",
+          "residue": "MET248",
+          "label": "Met248"
         }
       ]
     }

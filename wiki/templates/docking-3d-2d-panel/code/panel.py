@@ -20,6 +20,8 @@ Design & scientific integrity contracts:
 """
 from __future__ import annotations
 
+from collections import Counter
+import hashlib
 import json
 import math
 import os
@@ -49,7 +51,8 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 from rdkit import Chem
-from rdkit.Chem import rdDepictor, rdDetermineBonds
+from rdkit.Chem import rdDepictor
+from scipy.optimize import linear_sum_assignment
 
 REQUIRED_INTERFACE_COLUMNS = (
     "receptor_id",
@@ -200,6 +203,9 @@ for i, hb in enumerate(true_hbonds):
         lig_model.atom,
         key=lambda a: (a.coord[0]-lcoord[0])**2 + (a.coord[1]-lcoord[1])**2 + (a.coord[2]-lcoord[2])**2,
     )
+    best_dist_sq = (best_la.coord[0]-lcoord[0])**2 + (best_la.coord[1]-lcoord[1])**2 + (best_la.coord[2]-lcoord[2])**2
+    if best_dist_sq > 0.35 ** 2:
+        raise RuntimeError(f"3D ligand atom mismatch in PyMOL (dist={math.sqrt(best_dist_sq):.3f} A > 0.35 A)")
     r_m = cmd.get_model(f"{sel_r} and name {ratom}")
     if r_m.atom:
         rc = r_m.atom[0].coord
@@ -231,13 +237,15 @@ zm_view = cmd.get_view()
 zm_fov = float(cmd.get("field_of_view"))
 
 zm_lig_2d = [project_3d_to_2d(a.coord, zm_view, zm_fov, zm_w, zm_h) for a in lig_model.atom]
+show_chain_prefix = bool(cfg.get("show_chain_prefix", False))
 zm_res_labels = []
 for chain, resi, resn, sel_r in hb_resis:
     m_r = cmd.get_model(f"{sel_r} and not elem H")
     if m_r.atom:
         rc = [sum(a.coord[k] for a in m_r.atom)/len(m_r.atom) for k in range(3)]
+        lbl_txt = f"{chain}:{resn.capitalize()}{resi}" if (show_chain_prefix and chain) else f"{resn.capitalize()}{resi}"
         zm_res_labels.append({
-            "text": f"{resn.capitalize()}{resi}",
+            "text": lbl_txt,
             "anchor_2d": project_3d_to_2d(rc, zm_view, zm_fov, zm_w, zm_h),
         })
 zm_hb_labels = [
@@ -303,6 +311,18 @@ def validate_style(style: dict[str, Any]) -> dict[str, Any]:
     return merged
 
 
+def _portable_asset_ref(resolved: Path, data_dir: Path) -> tuple[str, str]:
+    """Return (portable_rel_or_basename, sha256_prefix_16) strictly free of drive-letter paths."""
+    sha16 = hashlib.sha256(resolved.read_bytes()).hexdigest()[:16]
+    try:
+        rel = resolved.resolve().relative_to(data_dir.resolve()).as_posix()
+        if ":" not in rel and not rel.startswith("/"):
+            return rel, sha16
+    except ValueError:
+        pass
+    return resolved.name, sha16
+
+
 def _resolve_relative_asset(raw_path: Any, data_dir: Path, field_name: str, *, required: bool) -> Path | None:
     if raw_path is None or (isinstance(raw_path, float) and math.isnan(raw_path)):
         if required:
@@ -316,7 +336,7 @@ def _resolve_relative_asset(raw_path: Any, data_dir: Path, field_name: str, *, r
     p = Path(text)
     resolved = p if p.is_absolute() else (data_dir / p)
     if not resolved.is_file():
-        raise FileNotFoundError(f"{field_name} file not found: {text}")
+        raise FileNotFoundError(f"{field_name} file not found: {p.name}")
     return resolved.resolve()
 
 
@@ -333,6 +353,12 @@ def validate_and_normalize_table(
         raise ValueError(f"Missing required docking-affinity-poses columns: {', '.join(missing_cols)}")
     if "complex_pdb_path" not in df.columns:
         raise ValueError("Missing complex_pdb_path column required to render 3D/2D complex views")
+    lig_col = "ligand_sdf_path" if "ligand_sdf_path" in df.columns else ("ligand_mol2_path" if "ligand_mol2_path" in df.columns else None)
+    if lig_col is None:
+        raise ValueError(
+            "Missing bond-order ligand structure column (ligand_sdf_path or ligand_mol2_path); "
+            "silent PDB bond-guessing fallback is forbidden"
+        )
 
     records: list[dict[str, Any]] = []
     seen_drugs: set[str] = set()
@@ -355,11 +381,9 @@ def validate_and_normalize_table(
             raise ValueError(f"Row {row_idx} ({drug_name}): n_hbonds cannot be negative")
 
         complex_pdb = _resolve_relative_asset(row["complex_pdb_path"], data_dir, "complex_pdb_path", required=True)
-        ligand_sdf = (
-            _resolve_relative_asset(row["ligand_sdf_path"], data_dir, "ligand_sdf_path", required=False)
-            if "ligand_sdf_path" in df.columns
-            else None
-        )
+        ligand_sdf = _resolve_relative_asset(row[lig_col], data_dir, lig_col, required=True)
+        cplx_portable, cplx_sha16 = _portable_asset_ref(complex_pdb, data_dir)
+        lig_portable, lig_sha16 = _portable_asset_ref(ligand_sdf, data_dir)
 
         disp_raw = row["display_name"] if "display_name" in df.columns else None
         if disp_raw is not None and not (isinstance(disp_raw, float) and math.isnan(disp_raw)) and str(disp_raw).strip():
@@ -383,8 +407,11 @@ def validate_and_normalize_table(
             "vina_seed": vina_seed,
             "declared_n_hbonds": n_hb_decl,
             "complex_pdb": complex_pdb,
-            "complex_pdb_rel": str(row["complex_pdb_path"]).strip().replace("\\", "/"),
+            "complex_pdb_portable": cplx_portable,
+            "complex_pdb_sha256_prefix": cplx_sha16,
             "ligand_sdf": ligand_sdf,
+            "ligand_sdf_portable": lig_portable,
+            "ligand_sdf_sha256_prefix": lig_sha16,
         })
 
     sort_order = style["sort_order"]
@@ -441,26 +468,105 @@ def _load_protein_rdkit(prot_block: str, name: str) -> Chem.Mol:
     return rd_prot
 
 
-def _load_ligand_rdkit(lig_block: str, ligand_sdf: Path | None, name: str) -> Chem.Mol:
-    if ligand_sdf is not None:
-        suppl = Chem.SDMolSupplier(str(ligand_sdf), removeHs=False)
+def _parse_pdb_heavy_atoms(lig_block: str) -> list[tuple[str, np.ndarray]]:
+    """Extract (element_symbol, xyz) for all heavy HETATM atoms in the complex PDB ligand block."""
+    atoms: list[tuple[str, np.ndarray]] = []
+    for line in lig_block.splitlines():
+        if not line.startswith("HETATM"):
+            continue
+        elem = line[76:78].strip() if len(line) >= 78 else ""
+        if not elem:
+            aname = line[12:16].strip()
+            elem = "".join(ch for ch in aname if ch.isalpha())[:2]
+        elem = elem[:1].upper() + elem[1:].lower() if elem else ""
+        if elem in ("H", "D", "Hd", ""):
+            continue
+        xyz = np.asarray(
+            [float(line[30:38]), float(line[38:46]), float(line[46:54])],
+            dtype=float,
+        )
+        atoms.append((elem, xyz))
+    return atoms
+
+
+def _validate_pdb_ligand_consistency(
+    lig_block: str,
+    rd_lig: Chem.Mol,
+    pdb_name: str,
+    lig_name: str,
+    *,
+    max_pair_dist_a: float = 0.35,
+    max_rmsd_a: float = 0.20,
+) -> float:
+    """Strictly verify 3D PDB ligand pose <-> bond-order SDF/MOL2 heavy-atom count, formula, and in-place RMSD.
+
+    Blocks any cross-drug mismatch (e.g., attaching Amlodipine SDF to Gabapentin-enacarbil PDB)
+    or unaligned conformer before ProLIF/PyMOL rendering.
+    """
+    pdb_heavy = _parse_pdb_heavy_atoms(lig_block)
+    if rd_lig.GetNumConformers() == 0:
+        raise ValueError(f"Bond-order ligand {lig_name} has no 3D conformer matching {pdb_name}")
+    conf = rd_lig.GetConformer()
+    sdf_heavy: list[tuple[str, np.ndarray]] = []
+    for atom in rd_lig.GetAtoms():
+        if atom.GetAtomicNum() <= 1:
+            continue
+        pos = conf.GetAtomPosition(atom.GetIdx())
+        sdf_heavy.append((atom.GetSymbol(), np.asarray([pos.x, pos.y, pos.z], dtype=float)))
+
+    if len(pdb_heavy) != len(sdf_heavy):
+        raise ValueError(
+            f"3D/2D ligand heavy-atom count mismatch between {pdb_name} ({len(pdb_heavy)}) "
+            f"and {lig_name} ({len(sdf_heavy)}); refusing to render mismatched complex/ligand pair"
+        )
+    pdb_formula = Counter(e for e, _ in pdb_heavy)
+    sdf_formula = Counter(e for e, _ in sdf_heavy)
+    if pdb_formula != sdf_formula:
+        raise ValueError(
+            f"3D/2D ligand elemental formula mismatch between {pdb_name} ({dict(sorted(pdb_formula.items()))}) "
+            f"and {lig_name} ({dict(sorted(sdf_formula.items()))}); refusing to render mismatched complex/ligand pair"
+        )
+
+    # Exact in-place per-element heavy-atom coordinate pairing (zero Kabsch alignment!)
+    sq_dists: list[float] = []
+    max_dist = 0.0
+    for elem in sorted(pdb_formula.keys()):
+        p_coords = np.asarray([xyz for e, xyz in pdb_heavy if e == elem], dtype=float)
+        s_coords = np.asarray([xyz for e, xyz in sdf_heavy if e == elem], dtype=float)
+        dmat = np.linalg.norm(p_coords[:, None, :] - s_coords[None, :, :], axis=2)
+        r_idx, c_idx = linear_sum_assignment(dmat)
+        paired = dmat[r_idx, c_idx]
+        if len(paired):
+            max_dist = max(max_dist, float(np.max(paired)))
+            sq_dists.extend((paired ** 2).tolist())
+
+    rmsd = float(math.sqrt(sum(sq_dists) / len(sq_dists))) if sq_dists else 0.0
+    if max_dist > max_pair_dist_a or rmsd > max_rmsd_a:
+        raise ValueError(
+            f"3D/2D ligand coordinate mismatch between {pdb_name} and {lig_name}: "
+            f"in-place heavy-atom RMSD={rmsd:.3f} A (max={max_dist:.3f} A) exceeds limits "
+            f"(rmsd<={max_rmsd_a:.2f} A, max<={max_pair_dist_a:.2f} A)"
+        )
+    return round(rmsd, 4)
+
+
+def _load_ligand_rdkit(ligand_file: Path | None) -> Chem.Mol:
+    """Load strictly validated bond-order-preserving ligand (SDF/MOL/MOL2); zero silent PDB bond-guessing."""
+    if ligand_file is None:
+        raise ValueError(
+            "Bond-order-preserving ligand structure (ligand_sdf_path or ligand_mol2_path) is required; "
+            "silent PDB bond-guessing fallback is forbidden"
+        )
+    suffix = ligand_file.suffix.lower()
+    if suffix in (".sdf", ".mol"):
+        suppl = Chem.SDMolSupplier(str(ligand_file), removeHs=False, sanitize=True)
         rd_lig = suppl[0] if len(suppl) > 0 else None
-        if rd_lig is None:
-            raise ValueError(f"Failed to parse ligand SDF: {ligand_sdf.name}")
+    elif suffix == ".mol2":
+        rd_lig = Chem.MolFromMol2File(str(ligand_file), removeHs=False, sanitize=True)
     else:
-        rd_lig = Chem.MolFromPDBBlock(lig_block, removeHs=False, sanitize=True)
-        if rd_lig is None:
-            rd_lig = Chem.MolFromPDBBlock(lig_block, removeHs=False, sanitize=False)
-            if rd_lig is None:
-                raise ValueError(f"Failed to parse ligand HETATM block from {name}")
-            try:
-                rdDetermineBonds.DetermineConnectivity(rd_lig)
-                Chem.SanitizeMol(rd_lig)
-            except Exception:
-                Chem.SanitizeMol(
-                    rd_lig,
-                    sanitizeOps=Chem.SanitizeFlags.SANITIZE_ALL ^ Chem.SanitizeFlags.SANITIZE_PROPERTIES,
-                )
+        raise ValueError(f"Unsupported bond-order ligand format '{suffix}' for {ligand_file.name}; expected .sdf, .mol, or .mol2")
+    if rd_lig is None:
+        raise ValueError(f"Failed to parse and sanitize bond-order ligand structure: {ligand_file.name}")
     if not any(a.GetAtomicNum() == 1 for a in rd_lig.GetAtoms()):
         rd_lig = Chem.AddHs(rd_lig, addCoords=True)
     return rd_lig
@@ -471,12 +577,13 @@ def extract_complex_interactions(
     ligand_sdf: Path | None,
     style: dict[str, Any],
 ) -> tuple[dict[str, Any], Chem.Mol, str]:
-    """Run live ProLIF 2.2.3 true H-bond, non-H-bond polar, and hydrophobic contact extraction."""
+    """Run strict PDB<->SDF consistency guard + live ProLIF 2.2.3 true H-bond, polar, and hydrophobic extraction."""
     import prolif as plf
 
     prot_block, lig_block, lig_resn = _split_complex_pdb(complex_pdb)
     rd_prot = _load_protein_rdkit(prot_block, complex_pdb.name)
-    rd_lig = _load_ligand_rdkit(lig_block, ligand_sdf, complex_pdb.name)
+    rd_lig = _load_ligand_rdkit(ligand_sdf)
+    pose_rmsd = _validate_pdb_ligand_consistency(lig_block, rd_lig, complex_pdb.name, ligand_sdf.name)
 
     # Map heavy-atom indices in H-bearing rd_lig -> indices in Chem.RemoveHs(rd_lig)
     heavy_idx_map: dict[int, int] = {}
@@ -496,9 +603,11 @@ def extract_complex_interactions(
     lig_mol = plf.Molecule.from_rdkit(rd_lig)
     fp = plf.Fingerprint(
         ["HBDonor", "HBAcceptor", "Hydrophobic"],
+        count=True,
         parameters={
             "HBDonor": {"distance": hb_dist, "DHA_angle": (hb_ang, 180)},
             "HBAcceptor": {"distance": hb_dist, "DHA_angle": (hb_ang, 180)},
+            "Hydrophobic": {"distance": hyd_dist},
         },
     )
     fp.run_from_iterable([lig_mol], prot_mol, n_jobs=1, progress=False)
@@ -508,13 +617,14 @@ def extract_complex_interactions(
     lig_conf = rd_lig.GetConformer()
 
     dedup_hb: dict[tuple[int, int], dict[str, Any]] = {}
-    hydro_by_res: dict[str, dict[str, Any]] = {}
+    hydro_by_res: dict[tuple[str, str, int], dict[str, Any]] = {}
 
     for (_, p_res), itypes in ifp.items():
         chain = str(p_res.chain or "").strip()
         resname = str(p_res.name).strip()
         resnum = int(p_res.number)
         res_code = f"{resname}{resnum}"
+        res_key = (chain, resname, resnum)
         for itype, meta_list in itypes.items():
             if itype in ("HBDonor", "HBAcceptor"):
                 for meta in meta_list:
@@ -547,12 +657,12 @@ def extract_complex_interactions(
             elif itype == "Hydrophobic":
                 best_d = 99.0
                 for meta in meta_list:
-                    d_val = float(meta.get("distance", 4.0))
+                    d_val = float(meta.get("distance", hyd_dist))
                     if d_val < best_d:
                         best_d = d_val
                 if best_d <= hyd_dist + 1e-6:
-                    if res_code not in hydro_by_res or best_d < hydro_by_res[res_code]["distance_angstrom"]:
-                        hydro_by_res[res_code] = {
+                    if res_key not in hydro_by_res or best_d < hydro_by_res[res_key]["distance_angstrom"]:
+                        hydro_by_res[res_key] = {
                             "residue": res_code,
                             "resname": resname,
                             "resnum": resnum,
@@ -599,18 +709,19 @@ def extract_complex_interactions(
 
     true_hbonds = sorted(
         dedup_hb.values(),
-        key=lambda x: (x["distance_angstrom"], x["resnum"], x["residue"], x["protein_atom_name"], x["ligand_atom_index"]),
+        key=lambda x: (x["distance_angstrom"], x["chain"], x["resnum"], x["residue"], x["protein_atom_name"], x["ligand_atom_index"]),
     )
     polar_contacts = sorted(
         polar_list,
-        key=lambda x: (x["distance_angstrom"], x["resnum"], x["residue"], x["protein_atom_name"], x["ligand_atom_index"]),
+        key=lambda x: (x["distance_angstrom"], x["chain"], x["resnum"], x["residue"], x["protein_atom_name"], x["ligand_atom_index"]),
     )
     hydrophobic_contacts = sorted(
         hydro_by_res.values(),
-        key=lambda x: (x["distance_angstrom"], x["resnum"], x["residue"]),
+        key=lambda x: (x["distance_angstrom"], x["chain"], x["resnum"], x["residue"]),
     )
 
     inter = {
+        "ligand_pose_rmsd_angstrom": pose_rmsd,
         "true_hbonds": true_hbonds,
         "polar_contacts": polar_contacts,
         "hydrophobic_contacts": hydrophobic_contacts,
@@ -618,9 +729,37 @@ def extract_complex_interactions(
     return inter, mol_2d, lig_resn
 
 
-def fmt_res_pretty(res_code: str) -> str:
-    """Convert 'GLU391' -> 'Glu391' matching LigPlot+ publication convention."""
-    return f"{res_code[:3].capitalize()}{res_code[3:]}"
+def _residue_identity(item: dict[str, Any]) -> tuple[str, str, int]:
+    """Return canonical chain-aware residue key (chain_id, RESNAME, resnum)."""
+    chain = str(item.get("chain") or "").strip()
+    if "resname" in item and "resnum" in item:
+        return chain, str(item["resname"]).strip().upper(), int(item["resnum"])
+    raw = str(item["residue"]).strip()
+    if ":" in raw:
+        c_part, raw = raw.split(":", 1)
+        if not chain:
+            chain = c_part.strip()
+    m = re.match(r"^([A-Za-z]+)(-?\d+)$", raw)
+    if m:
+        return chain, m.group(1).upper(), int(m.group(2))
+    return chain, raw.upper(), 0
+
+
+def _has_multi_chain_interactions(inter: dict[str, Any]) -> bool:
+    chains: set[str] = set()
+    for bucket in ("true_hbonds", "polar_contacts", "hydrophobic_contacts"):
+        for item in inter.get(bucket, []):
+            ch = _residue_identity(item)[0]
+            if ch:
+                chains.add(ch)
+    return len(chains) > 1
+
+
+def fmt_res_pretty(res_code: str, chain: str = "", *, show_chain: bool = False) -> str:
+    """Convert ('GLU391', chain='C') -> 'Glu391' (single chain) or 'C:Glu391' (multi-chain)."""
+    clean = res_code.split(":", 1)[-1]
+    pretty = f"{clean[:3].capitalize()}{clean[3:]}"
+    return f"{chain}:{pretty}" if (show_chain and chain) else pretty
 
 
 def select_2d_interaction_nodes(
@@ -628,22 +767,27 @@ def select_2d_interaction_nodes(
     pts_2d: np.ndarray,
     max_2d_residues: int = 8,
 ) -> list[dict[str, Any]]:
-    """Deterministically select & deduplicate 2D peripheral residue nodes.
+    """Deterministically select & deduplicate 2D peripheral residue nodes by (chain, resname, resnum).
 
-    Priority per unique residue:
+    Priority per unique (chain, resname, resnum):
       1. ProLIF true chemical H-bond (highest priority; never downgraded)
       2. Shortest-distance non-H-bond polar contact
       3. Shortest-distance ProLIF hydrophobic contact
+    On multi-chain complexes, explicit chain prefixes (e.g., C:Asn392, D:Asn392) are shown so
+    same-number residues on distinct chains are never collapsed or confused.
     Capped at `max_2d_residues` so print-scale typography remains overlap-free.
     """
     nodes: list[dict[str, Any]] = []
-    used_res: set[str] = set()
+    used_keys: set[tuple[str, str, int]] = set()
     n_atoms = len(pts_2d)
+    show_chain = _has_multi_chain_interactions(inter)
 
     for hb in inter.get("true_hbonds", []):
-        r = str(hb["residue"])
-        if r in used_res:
+        rkey = _residue_identity(hb)
+        if rkey in used_keys:
             continue
+        chain, resname, resnum = rkey
+        res_code = f"{resname}{resnum}"
         l_idx = int(hb.get("ligand_atom_index", 0))
         if l_idx < 0 or l_idx >= n_atoms:
             l_idx = 0
@@ -651,22 +795,25 @@ def select_2d_interaction_nodes(
         pref_ang = math.atan2(ax_pt[1], ax_pt[0]) if math.hypot(ax_pt[0], ax_pt[1]) > 0.05 else 0.4
         nodes.append({
             "kind": "hbond",
-            "residue": r,
-            "label": fmt_res_pretty(r),
+            "chain": chain,
+            "residue": f"{chain}:{res_code}" if (show_chain and chain) else res_code,
+            "label": fmt_res_pretty(res_code, chain, show_chain=show_chain),
             "dist": f"{float(hb['distance_angstrom']):.2f} \u00c5",
             "lig_pt": ax_pt,
             "pref_ang": pref_ang,
         })
-        used_res.add(r)
+        used_keys.add(rkey)
 
-    pol_best: dict[str, dict[str, Any]] = {}
+    pol_best: dict[tuple[str, str, int], dict[str, Any]] = {}
     for p in inter.get("polar_contacts", []):
-        r = str(p["residue"])
-        if r in used_res:
+        rkey = _residue_identity(p)
+        if rkey in used_keys:
             continue
-        if r not in pol_best or float(p["distance_angstrom"]) < float(pol_best[r]["distance_angstrom"]):
-            pol_best[r] = p
-    for r, p in sorted(pol_best.items(), key=lambda kv: (float(kv[1]["distance_angstrom"]), kv[0])):
+        if rkey not in pol_best or float(p["distance_angstrom"]) < float(pol_best[rkey]["distance_angstrom"]):
+            pol_best[rkey] = p
+    for rkey, p in sorted(pol_best.items(), key=lambda kv: (float(kv[1]["distance_angstrom"]), kv[0])):
+        chain, resname, resnum = rkey
+        res_code = f"{resname}{resnum}"
         l_idx = int(p.get("ligand_atom_index", 0))
         if l_idx < 0 or l_idx >= n_atoms:
             l_idx = 0
@@ -674,29 +821,33 @@ def select_2d_interaction_nodes(
         pref_ang = math.atan2(ax_pt[1], ax_pt[0]) if math.hypot(ax_pt[0], ax_pt[1]) > 0.05 else 1.2
         nodes.append({
             "kind": "polar",
-            "residue": r,
-            "label": fmt_res_pretty(r),
+            "chain": chain,
+            "residue": f"{chain}:{res_code}" if (show_chain and chain) else res_code,
+            "label": fmt_res_pretty(res_code, chain, show_chain=show_chain),
             "lig_pt": ax_pt,
             "pref_ang": pref_ang,
         })
-        used_res.add(r)
+        used_keys.add(rkey)
 
     hyd_sorted = sorted(
         inter.get("hydrophobic_contacts", []),
-        key=lambda h: (float(h.get("distance_angstrom", 4.0)), str(h["residue"])),
+        key=lambda h: (float(h.get("distance_angstrom", 4.0)), _residue_identity(h)),
     )
     for h in hyd_sorted:
-        r = str(h["residue"])
-        if r in used_res:
+        rkey = _residue_identity(h)
+        if rkey in used_keys:
             continue
+        chain, resname, resnum = rkey
+        res_code = f"{resname}{resnum}"
         nodes.append({
             "kind": "hydrophobic",
-            "residue": r,
-            "label": fmt_res_pretty(r),
+            "chain": chain,
+            "residue": f"{chain}:{res_code}" if (show_chain and chain) else res_code,
+            "label": fmt_res_pretty(res_code, chain, show_chain=show_chain),
             "lig_pt": np.array([0.0, 0.0]),
             "pref_ang": None,
         })
-        used_res.add(r)
+        used_keys.add(rkey)
 
     return nodes[: int(max_2d_residues)]
 
@@ -942,7 +1093,7 @@ def _draw_2d_prolif_panel(ax, mol_2d: Chem.Mol, inter: dict[str, Any], style: di
                 bbox=dict(boxstyle="round,pad=0.05", facecolor="white", edgecolor="none", alpha=0.84),
             )
 
-    return [{"kind": n["kind"], "residue": n["residue"]} for n in nodes]
+    return [{"kind": n["kind"], "chain": n.get("chain", ""), "residue": n["residue"], "label": n["label"]} for n in nodes]
 
 
 def _render_pymol_views(
@@ -977,6 +1128,7 @@ def _render_pymol_views(
             "zm_h": zm_h,
             "dpi": dpi_val,
             "ligand_resn": lig_resn,
+            "show_chain_prefix": _has_multi_chain_interactions(inter),
             "true_hbonds": inter["true_hbonds"],
             "helix_color": style["helix_color"],
             "sheet_color": style["sheet_color"],
@@ -1274,10 +1426,15 @@ def draw(
                 "best_enantiomer": rec["best_enantiomer"] or "unspecified_or_single",
                 "best_affinity_kcal_mol": rec["best_affinity_kcal_mol"],
                 "vina_seed": rec["vina_seed"],
-                "complex_pdb_rel": rec["complex_pdb_rel"],
+                "complex_pdb": rec["complex_pdb_portable"],
+                "complex_pdb_sha256_prefix": rec["complex_pdb_sha256_prefix"],
+                "ligand_sdf": rec["ligand_sdf_portable"],
+                "ligand_sdf_sha256_prefix": rec["ligand_sdf_sha256_prefix"],
+                "ligand_pose_rmsd_angstrom": inter["ligand_pose_rmsd_angstrom"],
                 "n_true_hbonds_prolif": len(inter["true_hbonds"]),
                 "true_hbonds": [
                     {
+                        "chain": hb["chain"],
                         "residue": hb["residue"],
                         "protein_atom_name": hb["protein_atom_name"],
                         "distance_angstrom": hb["distance_angstrom"],

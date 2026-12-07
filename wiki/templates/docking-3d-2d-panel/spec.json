@@ -5,7 +5,7 @@
   "tables": {
     "docking_poses": {
       "interface": "docking-affinity-poses",
-      "description": "分子对接亲和能、ProLIF 残基级真氢键/极性/疏水互作与 Top-1 复合物 PDB 路径汇总表（可选附加 ligand_sdf_path、display_name、best_enantiomer 列）",
+      "description": "分子对接亲和能、ProLIF 残基级真氢键/极性/疏水互作、Top-1 复合物 PDB（complex_pdb_path）与匹配键级配体 SDF/MOL2（ligand_sdf_path/ligand_mol2_path，必需）汇总表；可选 display_name、best_enantiomer 列",
       "required": true
     }
   },

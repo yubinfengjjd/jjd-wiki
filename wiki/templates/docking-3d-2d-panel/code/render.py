@@ -101,6 +101,12 @@ def main() -> int:
         )
     plt.close(fig)
 
+    # Normalize trailing spaces emitted by Matplotlib SVG path serializer so git diff --check stays exit 0
+    svg_path = args.out / "figure.svg"
+    svg_raw = svg_path.read_text(encoding="utf-8")
+    svg_clean = "\n".join(line.rstrip(" \t") for line in svg_raw.splitlines()) + "\n"
+    svg_path.write_text(svg_clean, encoding="utf-8", newline="\n")
+
     (args.out / "params_used.json").write_text(
         json.dumps(params_used, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",

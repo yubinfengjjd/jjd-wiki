@@ -4,6 +4,7 @@
   "id": "docking-3d-2d-panel",
   "entry": "code/render.py",
   "language": "python",
+  "python_env": "cadd-python",
   "runtime_mode": "standalone",
   "files": [
     "code/__init__.py",
@@ -25,6 +26,7 @@
       "matplotlib",
       "pymupdf",
       "numpy",
+      "scipy",
       "pandas",
       "pillow"
     ]

@@ -260,25 +260,157 @@ def test_9_cross_process_determinism(tmp: Path) -> None:
     assert float(np.mean(np.abs(im1 - im2))) == 0.0
 
 
+def test_10_missing_bond_order_ligand_rejected(tmp: Path) -> None:
+    """Case 10 (BLOCKER #1a): Dropping or emptying ligand_sdf_path fails loudly (zero silent PDB bond guessing)."""
+    d_drop = _copy_example(tmp / "c10_drop")
+    df = pd.read_csv(d_drop / "docking-affinity-poses.csv").drop(columns=["ligand_sdf_path"])
+    df.to_csv(d_drop / "docking-affinity-poses.csv", index=False)
+    r_drop = _run_render(d_drop, tmp / "c10_drop_out", {"dpi": 150})
+    assert r_drop.returncode != 0, "Missing ligand_sdf_path column MUST raise ValueError"
+    assert "ligand_sdf_path" in (r_drop.stderr + r_drop.stdout)
+
+    d_empty = _copy_example(tmp / "c10_empty")
+    df2 = pd.read_csv(d_empty / "docking-affinity-poses.csv")
+    df2.loc[0, "ligand_sdf_path"] = ""
+    df2.to_csv(d_empty / "docking-affinity-poses.csv", index=False)
+    r_empty = _run_render(d_empty, tmp / "c10_empty_out", {"dpi": 150})
+    assert r_empty.returncode != 0, "Empty ligand_sdf_path value MUST raise ValueError"
+
+
+def test_11_cross_drug_and_shifted_sdf_mismatch_blocked(tmp: Path) -> None:
+    """Case 11 (BLOCKER #1b): Cross-drug SDF/PDB mismatch (Amlodipine SDF on Gabapentin-enacarbil PDB)
+    and same-molecule shifted conformer (+1.5 A) are both hard-blocked with ValueError."""
+    # 11a: Cross-drug mismatch
+    d_swap = _copy_example(tmp / "c11_swap")
+    df = pd.read_csv(d_swap / "docking-affinity-poses.csv").head(1).copy()
+    df.loc[0, "ligand_sdf_path"] = "complexes/amlodipine_S_top1_ligand.sdf"
+    df.to_csv(d_swap / "docking-affinity-poses.csv", index=False)
+    r_swap = _run_render(d_swap, tmp / "c11_swap_out", {"dpi": 150})
+    assert r_swap.returncode != 0, "Cross-drug SDF/PDB mismatch MUST be blocked before rendering"
+    assert "mismatch" in (r_swap.stderr + r_swap.stdout).lower()
+
+    # 11b: Same-molecule +1.5 A shifted SDF coordinate mismatch
+    from rdkit import Chem
+
+    d_shift = _copy_example(tmp / "c11_shift")
+    sdf_p = d_shift / "complexes" / "gabapentin-enacarbil_R_top1_ligand.sdf"
+    mol = Chem.SDMolSupplier(str(sdf_p), removeHs=False)[0]
+    conf = mol.GetConformer()
+    for i in range(mol.GetNumAtoms()):
+        pos = conf.GetAtomPosition(i)
+        conf.SetAtomPosition(i, (pos.x + 1.5, pos.y, pos.z))
+    shifted_sdf = d_shift / "complexes" / "shifted.sdf"
+    w = Chem.SDWriter(str(shifted_sdf))
+    w.write(mol)
+    w.close()
+
+    df_s = pd.read_csv(d_shift / "docking-affinity-poses.csv").head(1).copy()
+    df_s.loc[0, "ligand_sdf_path"] = "complexes/shifted.sdf"
+    df_s.to_csv(d_shift / "docking-affinity-poses.csv", index=False)
+    r_shift = _run_render(d_shift, tmp / "c11_shift_out", {"dpi": 150})
+    assert r_shift.returncode != 0, "Shifted same-molecule SDF (+1.5 A) MUST be blocked by in-place RMSD guard"
+    assert "rmsd" in (r_shift.stderr + r_shift.stdout).lower()
+
+
+def test_12_absolute_input_paths_sanitized_in_receipt(tmp: Path) -> None:
+    """Case 12 (BLOCKER #3): Absolute drive-letter paths in input CSV never leak into params_used.json."""
+    d_abs = _copy_example(tmp / "c12_abs")
+    ext_dir = tmp / "c12_external_assets"
+    shutil.copytree(EXAMPLE_DIR / "complexes", ext_dir)
+
+    df = pd.read_csv(d_abs / "docking-affinity-poses.csv").head(1).copy()
+    df.loc[0, "complex_pdb_path"] = str((ext_dir / "gabapentin-enacarbil_top1_complex.pdb").resolve())
+    df.loc[0, "ligand_sdf_path"] = str((ext_dir / "gabapentin-enacarbil_R_top1_ligand.sdf").resolve())
+    df.to_csv(d_abs / "docking-affinity-poses.csv", index=False)
+
+    out_abs = tmp / "c12_abs_out"
+    res = _run_render(d_abs, out_abs, {"dpi": 150})
+    assert res.returncode == 0, f"Absolute path input render failed: {res.stderr}"
+
+    receipt_txt = (out_abs / "params_used.json").read_text(encoding="utf-8")
+    pat = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:[/\\]")
+    assert not pat.findall(receipt_txt), f"Drive-letter path leaked into params_used.json: {pat.findall(receipt_txt)}"
+    payload = json.loads(receipt_txt)
+    rec = payload["complexes"][0]
+    assert rec["complex_pdb"] == "gabapentin-enacarbil_top1_complex.pdb"
+    assert rec["ligand_sdf"] == "gabapentin-enacarbil_R_top1_ligand.sdf"
+    assert len(rec["complex_pdb_sha256_prefix"]) == 16
+    assert len(rec["ligand_sdf_sha256_prefix"]) == 16
+    assert rec["ligand_pose_rmsd_angstrom"] <= 0.01
+
+
+def test_13_multichain_same_resnum_preservation_and_labels() -> None:
+    """Case 13 (MAJOR #1): Multi-chain same-resnum residues (C:Asn392 H-bond vs D:Asn392 polar)
+    are preserved distinctly with explicit chain prefixes and obey priority + cap."""
+    multi_inter = {
+        "true_hbonds": [
+            {"chain": "C", "resname": "ASN", "resnum": 392, "residue": "ASN392", "ligand_atom_index": 0, "distance_angstrom": 2.95},
+        ],
+        "polar_contacts": [
+            {"chain": "C", "resname": "ASN", "resnum": 392, "residue": "ASN392", "ligand_atom_index": 0, "distance_angstrom": 3.10},  # same chain C -> suppressed by C H-bond
+            {"chain": "D", "resname": "ASN", "resnum": 392, "residue": "ASN392", "ligand_atom_index": 1, "distance_angstrom": 3.05},  # chain D -> MUST be preserved!
+        ],
+        "hydrophobic_contacts": [
+            {"chain": "C", "resname": "LEU", "resnum": 252, "residue": "LEU252", "distance_angstrom": 3.70},
+            {"chain": "D", "resname": "LEU", "resnum": 252, "residue": "LEU252", "distance_angstrom": 3.85},
+            {"chain": "D", "resname": "ASN", "resnum": 392, "residue": "ASN392", "distance_angstrom": 3.90},  # chain D -> suppressed by D polar
+            {"chain": "C", "resname": "ILE", "resnum": 346, "residue": "ILE346", "distance_angstrom": 4.10},
+        ],
+    }
+    pts = np.array([[0.1, 0.2], [-0.2, 0.1]], dtype=float)
+    nodes = docking_panel.select_2d_interaction_nodes(multi_inter, pts, max_2d_residues=4)
+    assert len(nodes) == 4, f"Expected cap=4, got {len(nodes)}"
+    by_label = {n["label"]: n["kind"] for n in nodes}
+    assert by_label["C:Asn392"] == "hbond", f"Missing or misclassified C:Asn392: {by_label}"
+    assert by_label["D:Asn392"] == "polar", f"D:Asn392 was swallowed by C:Asn392! Got {by_label}"
+    assert by_label["C:Leu252"] == "hydrophobic"
+    assert by_label["D:Leu252"] == "hydrophobic"
+    assert "C:Ile346" not in by_label, "5th residue should be trimmed cleanly by cap=4"
+
+
+def test_14_native_prolif_hydrophobic_distance_passthrough() -> None:
+    """Case 14 (MAJOR #2): Raising hydrophobic_max_dist_a from 4.5 A to 5.5 A passes through natively
+    to ProLIF Hydrophobic and detects real 4.5-5.5 A hydrophobic contacts."""
+    spec_style = json.loads((TPL_DIR / "spec.json").read_text(encoding="utf-8"))["style"]
+    pdb_p = EXAMPLE_DIR / "complexes" / "gabapentin-enacarbil_top1_complex.pdb"
+    sdf_p = EXAMPLE_DIR / "complexes" / "gabapentin-enacarbil_R_top1_ligand.sdf"
+
+    s45 = dict(spec_style, hydrophobic_max_dist_a=4.5)
+    s55 = dict(spec_style, hydrophobic_max_dist_a=5.5)
+    inter45, _, _ = docking_panel.extract_complex_interactions(pdb_p, sdf_p, s45)
+    inter55, _, _ = docking_panel.extract_complex_interactions(pdb_p, sdf_p, s55)
+
+    res45 = {h["residue"] for h in inter45["hydrophobic_contacts"]}
+    res55 = {h["residue"] for h in inter55["hydrophobic_contacts"]}
+    shell_45_55 = [h for h in inter55["hydrophobic_contacts"] if 4.5 < h["distance_angstrom"] <= 5.5]
+    assert len(res55) > len(res45), f"Expected more hydrophobic contacts at 5.5 A than 4.5 A ({len(res55)} vs {len(res45)})"
+    assert len(shell_45_55) >= 1, f"Expected real 4.5-5.5 A hydrophobic contacts detected natively by ProLIF; got {inter55['hydrophobic_contacts']}"
+
+
 def main() -> int:
     tests = [
-        ("1_row_column_permutation_invariance", test_1_row_column_permutation_invariance),
-        ("2_missing_required_col_and_foreign_extra_col", test_2_missing_required_col_and_foreign_extra_col),
-        ("3_zero_true_hbond_honesty", test_3_zero_true_hbond_honesty),
-        ("4_same_residue_priority_dedup_and_cap", test_4_same_residue_priority_dedup_and_cap),
-        ("5_single_and_odd_even_grid_boundaries", test_5_single_and_odd_even_grid_boundaries),
-        ("6_missing_complex_file_hard_error", test_6_missing_complex_file_hard_error),
-        ("7_style_override_and_invalid_param_rejection", test_7_style_override_and_invalid_param_rejection),
-        ("8_zero_drive_letter_leaks_and_canvas_purity", test_8_zero_drive_letter_leaks_and_canvas_purity),
-        ("9_cross_process_determinism", test_9_cross_process_determinism),
+        ("1_row_column_permutation_invariance", test_1_row_column_permutation_invariance, True),
+        ("2_missing_required_col_and_foreign_extra_col", test_2_missing_required_col_and_foreign_extra_col, True),
+        ("3_zero_true_hbond_honesty", test_3_zero_true_hbond_honesty, True),
+        ("4_same_residue_priority_dedup_and_cap", test_4_same_residue_priority_dedup_and_cap, False),
+        ("5_single_and_odd_even_grid_boundaries", test_5_single_and_odd_even_grid_boundaries, True),
+        ("6_missing_complex_file_hard_error", test_6_missing_complex_file_hard_error, True),
+        ("7_style_override_and_invalid_param_rejection", test_7_style_override_and_invalid_param_rejection, True),
+        ("8_zero_drive_letter_leaks_and_canvas_purity", test_8_zero_drive_letter_leaks_and_canvas_purity, True),
+        ("9_cross_process_determinism", test_9_cross_process_determinism, True),
+        ("10_missing_bond_order_ligand_rejected", test_10_missing_bond_order_ligand_rejected, True),
+        ("11_cross_drug_and_shifted_sdf_mismatch_blocked", test_11_cross_drug_and_shifted_sdf_mismatch_blocked, True),
+        ("12_absolute_input_paths_sanitized_in_receipt", test_12_absolute_input_paths_sanitized_in_receipt, True),
+        ("13_multichain_same_resnum_preservation_and_labels", test_13_multichain_same_resnum_preservation_and_labels, False),
+        ("14_native_prolif_hydrophobic_distance_passthrough", test_14_native_prolif_hydrophobic_distance_passthrough, False),
     ]
     with tempfile.TemporaryDirectory(prefix="test_docking_3d2d_") as tmp_str:
         tmp = Path(tmp_str)
-        for name, fn in tests:
-            if name == "4_same_residue_priority_dedup_and_cap":
-                fn()
-            else:
+        for name, fn, needs_tmp in tests:
+            if needs_tmp:
                 fn(tmp)
+            else:
+                fn()
             print(f"PASS  {name}", flush=True)
     print(f"ALL_TESTS_PASSED ({len(tests)}/{len(tests)})", flush=True)
     return 0
