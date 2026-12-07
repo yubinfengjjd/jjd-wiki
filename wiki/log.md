@@ -1784,3 +1784,5 @@
 ## [2026-12-07 07:36 UTC] Stage 8 Gate 4 R2: align 5 scientific facts in method-manifest, notes README and workflow page
 
 ## [2026-12-07 07:41 UTC] Stage 8 Gate 4 final wording: Track A 77/77 in Fig 9A and 9B train vs 9C-D external
+
+## [2026-12-07 07:45 UTC] ready paper-2025-sun-hcc-cacnb1-workflow

@@ -155,12 +155,9 @@
 
 ## 组合流程
 
-### draft
-
-- [[methods/paper-2025-sun-hcc-cacnb1-workflow|HCC-CACNB1 代谢障碍分型与靶向重定位复刻流程]] — 文献《Identification of CACNB1 protein as an actionable therapeutic target for hepatocellular carcinoma via metabolic dysfunction analysis in liver diseases》全量生信与计算药物重定位复刻组合流程（Fig. 1–10 共 95 个计算面板 + 1 个剥离示意图 Fig. 2A；已剔除湿实验，含双份源码存档与 4 项 Phase 1 药敏/CADD 落地方法）。
-
 ### ready
 
+- [[methods/paper-2025-sun-hcc-cacnb1-workflow|HCC-CACNB1 代谢障碍分型与靶向重定位复刻流程]] — 文献《Identification of CACNB1 protein as an actionable therapeutic target for hepatocellular carcinoma via metabolic dysfunction analysis in liver diseases》全量生信与计算药物重定位复刻组合流程（Fig. 1–10 共 95 个计算面板 + 1 个剥离示意图 Fig. 2A；已剔除湿实验，含双份源码存档与 4 项 Phase 1 药敏/CADD 落地方法）。
 - [[methods/paper-2026-cai-brca-stromal-workflow|乳腺癌单细胞与空转基质图谱复刻流程]] — 文献《Integration of single-cell and spatial t》纯生信方法拆解与复刻组合流程（已剔除湿实验，含正文-附加材料映射与双份代码存档）。
 - [[methods/asthma-lactylation-workflow|乳酸化与代谢研究分析流程]] — 保留来源步骤、参数与分组差异的研究流程；共同分析引用现有家族，所有来源分支未重跑。
 - [[methods/uc-ptm-workflow|修饰分型与模型分析流程]] — 保留来源步骤、参数与分组差异的研究流程；共同分析引用现有家族，所有来源分支未重跑。

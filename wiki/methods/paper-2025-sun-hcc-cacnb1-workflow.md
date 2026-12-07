@@ -2,7 +2,7 @@
 type: method
 id: paper-2025-sun-hcc-cacnb1-workflow
 title: HCC-CACNB1 代谢障碍分型与靶向重定位复刻流程
-status: draft
+status: ready
 method_kind: workflow
 tags:
 - single-cell
