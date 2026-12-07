@@ -110,8 +110,8 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]] | L2 | ready · 可用 | 细胞类型 UMAP（L2） |
-| [[templates/seurat-faceted-multibox-dotplot|分面独立多框标志基因气泡点图（Seurat风格+谱系色条）]] | L2 | ready · 可用 | 细胞类型 × 基因气泡点图（L2） |
+| [[templates/scrna-celltype-umap|单细胞细胞类型 UMAP（铁律7金标版）]] | L2 | ready | 细胞类型 UMAP（L2） |
+| [[templates/seurat-faceted-multibox-dotplot|分面独立多框标志基因气泡点图（Seurat风格+谱系色条）]] | L2 | ready | 细胞类型 × 基因气泡点图（L2） |
 <!-- facts:end -->
 
 ## 注意

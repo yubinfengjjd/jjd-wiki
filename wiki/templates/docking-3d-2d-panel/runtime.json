@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "docking-3d-2d-panel",
+  "entry": "code/render.py",
+  "language": "python",
+  "python_env": "cadd-python",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/__init__.py",
+    "code/panel.py",
+    "code/render.py"
+  ],
+  "resources": [],
+  "tools": [
+    {
+      "name": "cadd-python",
+      "notes": "Isolated Python 3.11 CADD environment containing pymol-open-source, rdkit, prolif, and PyMuPDF; run headless with QT_QPA_PLATFORM=offscreen and single-core BLAS threads."
+    }
+  ],
+  "required_packages": {
+    "Python": [
+      "rdkit",
+      "pymol-open-source",
+      "prolif",
+      "matplotlib",
+      "pymupdf",
+      "numpy",
+      "scipy",
+      "pandas",
+      "pillow"
+    ]
+  },
+  "optional_packages": {
+    "Python": {}
+  },
+  "source": {
+    "package": "2025-sun-hcc-cacnb1-fig08j",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": [
+      "2025-sun-hcc-cacnb1 src/cadd/render_fig08j_panels.py"
+    ],
+    "modifications": [
+      "generalized from 10-drug Sun 2025 Fig 8J to arbitrary 1-N protein-ligand complexes with 1-col/2-col adaptive grid",
+      "live ProLIF 2.2.3 true H-bond vs polar-contact vs hydrophobic extraction directly from complex PDB and optional ligand SDF",
+      "Iron Law 7A pure-canvas renderer exporting native PNG, PDF, SVG, and params_used.json with zero hardcoded machine paths"
+    ]
+  }
+}

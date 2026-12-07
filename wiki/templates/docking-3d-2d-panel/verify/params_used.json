@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "template_id": "docking-3d-2d-panel",
+  "craft_tier": "gold",
+  "grid": {
+    "n_rows": 1,
+    "n_cols": 2,
+    "n_complexes": 2
+  },
+  "canvas_in": {
+    "width_in": 10.867,
+    "height_in": 2.02,
+    "dpi": 300
+  },
+  "style_effective": {
+    "n_cols": null,
+    "card_width_in": 5.1,
+    "card_height_in": 1.48,
+    "dpi": 300,
+    "font_family": "DejaVu Sans",
+    "helix_color": "#00CCD9",
+    "sheet_color": "#C705B8",
+    "loop_color": "#CC8F8F",
+    "ligand_color": "#CC0F14",
+    "hbond_3d_color": "#D97706",
+    "hbond_2d_color": "#15803D",
+    "polar_2d_color": "#2563EB",
+    "hydrophobic_2d_color": "#C82333",
+    "cartoon_transparency": 0.78,
+    "overview_turn_y": 8.0,
+    "overview_turn_x": -8.0,
+    "overview_zoom_buffer": 0.4,
+    "overview_cyan_fill_ratio": 0.72,
+    "max_2d_residues": 8,
+    "show_score_badge": true,
+    "show_outer_frame": true,
+    "show_legend_strip": true,
+    "sort_order": "input",
+    "hbond_max_dist_a": 3.5,
+    "hbond_min_angle_deg": 130.0,
+    "polar_max_dist_a": 3.5,
+    "hydrophobic_max_dist_a": 4.5,
+    "export_atomic_panels": false,
+    "title": ""
+  },
+  "complexes": [
+    {
+      "grid_row": 1,
+      "grid_col": 1,
+      "drug_name": "gabapentin-enacarbil",
+      "display_name": "Gabapentin-enacarbil",
+      "best_enantiomer": "R",
+      "best_affinity_kcal_mol": -6.038,
+      "vina_seed": 42,
+      "complex_pdb": "complexes/gabapentin-enacarbil_top1_complex.pdb",
+      "complex_pdb_sha256_prefix": "74cea97fc024d622",
+      "ligand_sdf": "complexes/gabapentin-enacarbil_R_top1_ligand.sdf",
+      "ligand_sdf_sha256_prefix": "a83ac1affd103464",
+      "ligand_pose_rmsd_angstrom": 0.0,
+      "n_true_hbonds_prolif": 2,
+      "true_hbonds": [
+        {
+          "chain": "D",
+          "residue": "GLU391",
+          "protein_atom_name": "O",
+          "distance_angstrom": 3.0,
+          "dha_angle_deg": 173.5
+        },
+        {
+          "chain": "D",
+          "residue": "ASN392",
+          "protein_atom_name": "ND2",
+          "distance_angstrom": 3.02,
+          "dha_angle_deg": 141.0
+        }
+      ],
+      "n_polar_contacts": 4,
+      "n_hydrophobic_contacts": 2,
+      "rendered_2d_nodes": [
+        {
+          "kind": "hbond",
+          "chain": "D",
+          "residue": "GLU391",
+          "label": "Glu391"
+        },
+        {
+          "kind": "hbond",
+          "chain": "D",
+          "residue": "ASN392",
+          "label": "Asn392"
+        },
+        {
+          "kind": "polar",
+          "chain": "D",
+          "residue": "GLN393",
+          "label": "Gln393"
+        },
+        {
+          "kind": "hydrophobic",
+          "chain": "D",
+          "residue": "ILE346",
+          "label": "Ile346"
+        },
+        {
+          "kind": "hydrophobic",
+          "chain": "D",
+          "residue": "LEU252",
+          "label": "Leu252"
+        }
+      ]
+    },
+    {
+      "grid_row": 1,
+      "grid_col": 2,
+      "drug_name": "amlodipine",
+      "display_name": "Amlodipine",
+      "best_enantiomer": "S",
+      "best_affinity_kcal_mol": -5.466,
+      "vina_seed": 42,
+      "complex_pdb": "complexes/amlodipine_top1_complex.pdb",
+      "complex_pdb_sha256_prefix": "c59f8f4dfa900386",
+      "ligand_sdf": "complexes/amlodipine_S_top1_ligand.sdf",
+      "ligand_sdf_sha256_prefix": "a09d86bc79bc9b38",
+      "ligand_pose_rmsd_angstrom": 0.0,
+      "n_true_hbonds_prolif": 0,
+      "true_hbonds": [],
+      "n_polar_contacts": 2,
+      "n_hydrophobic_contacts": 2,
+      "rendered_2d_nodes": [
+        {
+          "kind": "polar",
+          "chain": "D",
+          "residue": "ASN392",
+          "label": "Asn392"
+        },
+        {
+          "kind": "hydrophobic",
+          "chain": "D",
+          "residue": "LEU394",
+          "label": "Leu394"
+        },
+        {
+          "kind": "hydrophobic",
+          "chain": "D",
+          "residue": "MET248",
+          "label": "Met248"
+        }
+      ]
+    }
+  ]
+}

@@ -196,7 +196,10 @@ steps:
   next_steps: []
   preconditions:
   - 必须以独立受试者/样本唯一键将 pathway-score-table（entity_id）与 clinical-continuous-outcome-table（sample_id，含连续临床结局及已声明协变量列）精确联接并完成患者级去重（严禁按行序拼接，缺失任一已声明协变量列立即报错拦截）。
-  - 调用 multivar-lm-hc3-clinical-forest 执行连续结局线性模型时严禁套用二分类 EPV 规则（epv_applied=false），保留完整 OLS/HC3 双口径结果 results，并通过显式同口径参数 forest_inference = "HC3" | "OLS"（默认 "HC3"）成套映射输出满足 linear-regression-forest-table 契约的 forest_table（label/beta/lower/upper/p_value/fdr/n/null_value），直连 templates/multivar-lm-adjusted-forest（已完成端到端实跑验通）；本分支独立于 model-prediction-shap。
+  - 调用 multivar-lm-hc3-clinical-forest 执行连续结局线性模型时严禁套用二分类 EPV 规则（epv_applied=false），保留完整
+    OLS/HC3 双口径结果 results，并通过显式同口径参数 forest_inference = "HC3" | "OLS"（默认 "HC3"）成套映射输出满足
+    linear-regression-forest-table 契约的 forest_table（label/beta/lower/upper/p_value/fdr/n/null_value），直连
+    templates/multivar-lm-adjusted-forest（已完成端到端实跑验通）；本分支独立于 model-prediction-shap。
 - id: scbulk-step-4d-risk-gene-glm-epv
   step: 4
   title: 批量单因素二项式 Logistic GLM 风险基因筛查（精确 EPV 与分离门禁）
@@ -215,8 +218,12 @@ steps:
   - methods/binary-ml-benchmark
   next_steps: []
   preconditions:
-  - 必须以唯一 sample_id 键精确对齐 Bulk 表达矩阵与病例/对照表（bulk-expression-case-control-table）并按 candidate-biomarker-list 筛取候选基因；原始二元结局 outcome01 严格限定为精确 {0, 1}（非二元或小数如 0.2/1.8 直接报错拒绝）。
-  - 调用 binomial-glm-epv-separation-screen 按实际拟合 model.frame 精确计算 epv_fitted = min(n_ctrl, n_case) / df_predictors，强制分流 zero_variance、complete_separation 与 quasi_complete_separation 特征并禁止其进入显著风险基因集合，输出逐基因效应表 gene-risk-glm-screen-table（不误用逐样本 binary-ml-predictions，亦独立于 model-prediction-shap）。
+  - 必须以唯一 sample_id 键精确对齐 Bulk 表达矩阵与病例/对照表（bulk-expression-case-control-table）并按 candidate-biomarker-list
+    筛取候选基因；原始二元结局 outcome01 严格限定为精确 {0, 1}（非二元或小数如 0.2/1.8 直接报错拒绝）。
+  - 调用 binomial-glm-epv-separation-screen 按实际拟合 model.frame 精确计算 epv_fitted = min(n_ctrl,
+    n_case) / df_predictors，强制分流 zero_variance、complete_separation 与 quasi_complete_separation
+    特征并禁止其进入显著风险基因集合，输出逐基因效应表 gene-risk-glm-screen-table（不误用逐样本 binary-ml-predictions，亦独立于
+    model-prediction-shap）。
 ---
 # 单细胞 × Bulk 多组学联合决策树（Playbook）
 
@@ -234,7 +241,7 @@ steps:
 | [[methods/differential-expression|差异表达分析]] | L2 | ready · 可用 | Step 2：提取关键亚群特异 Marker 与拟时序分支基因 |
 | [[methods/gene-set-scoring|基因集与通路签名打分]] | L2 | ready · 可用 | Step 4A：ssGSEA / 反卷积将单细胞亚群丰度投射至 Bulk 队列 |
 | [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] | L2 | ready · 可用 | Step 4B：联合核心基因构建临床诊断/预后机器学习模型 |
-| [[templates/km-paired-topbox-survminer|双栏顶框分层KM生存曲线]] | L2 | ready · 可用 | Step 5：投射亚群评分/风险得分的 KM 生存分层（L2） |
+| [[templates/km-paired-topbox-survminer|双栏顶框分层KM生存曲线]] | L2 | ready | Step 5：投射亚群评分/风险得分的 KM 生存分层（L2） |
 <!-- facts:end -->
 
 ## 步进决策树（走一步看一步）

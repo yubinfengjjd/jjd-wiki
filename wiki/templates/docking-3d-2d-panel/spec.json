@@ -1,0 +1,147 @@
+{
+  "entry": "code/render.py",
+  "panel": "code/panel.py",
+  "language": "python",
+  "tables": {
+    "docking_poses": {
+      "interface": "docking-affinity-poses",
+      "description": "分子对接亲和能、ProLIF 残基级真氢键/极性/疏水互作、Top-1 复合物 PDB（complex_pdb_path）与匹配键级配体 SDF/MOL2（ligand_sdf_path/ligand_mol2_path，必需）汇总表；可选 display_name、best_enantiomer 列",
+      "required": true
+    }
+  },
+  "style": {
+    "n_cols": null,
+    "card_width_in": 5.1,
+    "card_height_in": 1.48,
+    "dpi": 300,
+    "font_family": "DejaVu Sans",
+    "helix_color": "#00CCD9",
+    "sheet_color": "#C705B8",
+    "loop_color": "#CC8F8F",
+    "ligand_color": "#CC0F14",
+    "hbond_3d_color": "#D97706",
+    "hbond_2d_color": "#15803D",
+    "polar_2d_color": "#2563EB",
+    "hydrophobic_2d_color": "#C82333",
+    "cartoon_transparency": 0.78,
+    "overview_turn_y": 8.0,
+    "overview_turn_x": -8.0,
+    "overview_zoom_buffer": 0.4,
+    "overview_cyan_fill_ratio": 0.72,
+    "max_2d_residues": 8,
+    "show_score_badge": true,
+    "show_outer_frame": true,
+    "show_legend_strip": true,
+    "sort_order": "input",
+    "hbond_max_dist_a": 3.5,
+    "hbond_min_angle_deg": 130.0,
+    "polar_max_dist_a": 3.5,
+    "hydrophobic_max_dist_a": 4.5,
+    "export_atomic_panels": false,
+    "title": ""
+  },
+  "parameters": {
+    "n_cols": {
+      "type": "select",
+      "label": "网格列数（自动/1列/2列）",
+      "default": null,
+      "choices": [
+        null,
+        1,
+        2
+      ],
+      "description": "默认 N=1 自动 1 列、N>=2 自动 2 列；可显式指定 1 或 2 列"
+    },
+    "card_width_in": {
+      "type": "number",
+      "label": "单药卡片宽度 (inch)",
+      "default": 5.1,
+      "min": 4.0,
+      "max": 8.0,
+      "step": 0.1
+    },
+    "card_height_in": {
+      "type": "number",
+      "label": "单药卡片高度 (inch)",
+      "default": 1.48,
+      "min": 1.2,
+      "max": 3.0,
+      "step": 0.04
+    },
+    "dpi": {
+      "type": "number",
+      "label": "光栅导出 DPI",
+      "default": 300,
+      "min": 150,
+      "max": 600,
+      "step": 50
+    },
+    "helix_color": {
+      "type": "string",
+      "label": "3D 蛋白 α-螺旋配色",
+      "default": "#00CCD9"
+    },
+    "sheet_color": {
+      "type": "string",
+      "label": "3D 蛋白 β-折叠配色",
+      "default": "#C705B8"
+    },
+    "loop_color": {
+      "type": "string",
+      "label": "3D 蛋白环区配色",
+      "default": "#CC8F8F"
+    },
+    "ligand_color": {
+      "type": "string",
+      "label": "3D 配体棍棒配色",
+      "default": "#CC0F14"
+    },
+    "overview_cyan_fill_ratio": {
+      "type": "number",
+      "label": "左侧 3D 受体概览水平占比",
+      "default": 0.72,
+      "min": 0.5,
+      "max": 0.85,
+      "step": 0.02
+    },
+    "max_2d_residues": {
+      "type": "number",
+      "label": "2D 外围残基标记上限",
+      "default": 8,
+      "min": 3,
+      "max": 12,
+      "step": 1
+    },
+    "sort_order": {
+      "type": "select",
+      "label": "多药排序方式",
+      "default": "input",
+      "choices": [
+        "input",
+        "affinity",
+        "alphabetical"
+      ],
+      "description": "input 保持输入行顺序；affinity 按结合分升序；alphabetical 按药物名字母序"
+    },
+    "show_score_badge": {
+      "type": "boolean",
+      "label": "在 3D 口袋特写框显示 Vina 评分标",
+      "default": true
+    },
+    "show_outer_frame": {
+      "type": "boolean",
+      "label": "显示外层虚线边框",
+      "default": true
+    },
+    "show_legend_strip": {
+      "type": "boolean",
+      "label": "显示底部 2D 互作图例条",
+      "default": true
+    },
+    "export_atomic_panels": {
+      "type": "boolean",
+      "label": "同时导出逐药原子级单卡 PDF/PNG",
+      "default": false
+    }
+  }
+}

@@ -3,3 +3,7 @@
 *.png binary
 *.pdf binary
 *.rds binary
+# 固定列宽化学结构格式保留原字节，不做行尾空白误判
+*.pdb -whitespace
+*.sdf -whitespace
+*.mol2 -whitespace

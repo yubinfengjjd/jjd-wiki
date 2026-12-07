@@ -30,6 +30,7 @@
 
 ### draft
 
+- [[templates/docking-3d-2d-panel|分子对接三维口袋与二维互作组合图]]
 
 ### ready
 
@@ -301,6 +302,7 @@
 - [[chart-types/violin|violin]]
 - [[chart-types/volcano|volcano]]
 - [[chart-types/waterfall|waterfall]]
+- [[chart-types/docking-interaction|分子对接三维口袋与二维互作图]]
 
 ## 版式
 
