@@ -1,0 +1,138 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "spatial_comm": {
+      "interface": "spatial-perturbation-comm-table",
+      "description": "空间微环境反事实扰动与邻域细胞间通讯重塑表（spot_or_cell_id, perturbation, source_cell_type, target_cell_type, spatial_x, spatial_y, feature_or_lr, baseline_score, perturbed_score, delta_score, [p_adj, method_id]）",
+      "required": true
+    }
+  },
+  "style": {
+    "width_in": 13.4,
+    "height_in": 4.55,
+    "dpi": 300,
+    "feature": "",
+    "perturbation": "",
+    "flip_y": false,
+    "fdr_threshold": 0.05,
+    "max_pairs": 10,
+    "max_features": 8,
+    "spot_size": 0,
+    "show_niche_boundaries": true,
+    "show_niche_labels": true,
+    "base_low_color": "#FFFDF4",
+    "base_mid_color": "#FDBB84",
+    "base_high_color": "#993404",
+    "div_low_color": "#2166AC",
+    "div_mid_color": "#F7F7F7",
+    "div_high_color": "#B2182B",
+    "sig_ring_color": "#111111",
+    "ns_ring_color": "#5A626A",
+    "niche_boundary_color": "#2B2D42",
+    "font_family": "sans",
+    "base_size": 10.2,
+    "title": "",
+    "panel_a_title": "Baseline",
+    "panel_b_title": "\u0394Score",
+    "panel_c_title": "Cell-Cell Remodeling Matrix"
+  },
+  "parameters": {
+    "width_in": {
+      "type": "number",
+      "label": "画布宽度 (inch)",
+      "default": 13.4,
+      "min": 9.0,
+      "max": 20.0,
+      "step": 0.2
+    },
+    "height_in": {
+      "type": "number",
+      "label": "画布高度 (inch)",
+      "default": 4.55,
+      "min": 3.4,
+      "max": 10.0,
+      "step": 0.2
+    },
+    "dpi": {
+      "type": "number",
+      "label": "光栅导出 DPI",
+      "default": 300,
+      "min": 150,
+      "max": 600,
+      "step": 50
+    },
+    "feature": {
+      "type": "string",
+      "label": "左联聚焦配受体或响应特征（留空自动选最大 |ΔScore|）",
+      "default": ""
+    },
+    "perturbation": {
+      "type": "string",
+      "label": "聚焦空间扰动条件（留空取字典序首项）",
+      "default": ""
+    },
+    "flip_y": {
+      "type": "boolean",
+      "label": "显式翻转 Y 轴组织朝向（默认不静默翻转）",
+      "default": false
+    },
+    "fdr_threshold": {
+      "type": "number",
+      "label": "显著性高亮 FDR 阈值（读取上游 p_adj）",
+      "default": 0.05,
+      "min": 0.0001,
+      "max": 0.5,
+      "step": 0.01
+    },
+    "max_pairs": {
+      "type": "number",
+      "label": "右联最多展示的细胞通讯对数量",
+      "default": 10,
+      "min": 1,
+      "max": 24,
+      "step": 1
+    },
+    "max_features": {
+      "type": "number",
+      "label": "右联最多展示的配受体/特征数量",
+      "default": 8,
+      "min": 1,
+      "max": 16,
+      "step": 1
+    },
+    "spot_size": {
+      "type": "number",
+      "label": "空间 Spot 点径（0 表示按点密度自适应）",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "step": 0.2
+    },
+    "show_niche_boundaries": {
+      "type": "boolean",
+      "label": "空间切片叠加微环境生态位边界线",
+      "default": true
+    },
+    "show_niche_labels": {
+      "type": "boolean",
+      "label": "Panel A 叠加微环境生态位标签",
+      "default": true
+    },
+    "div_low_color": {
+      "type": "string",
+      "label": "ΔScore 负向削弱配色",
+      "default": "#2166AC"
+    },
+    "div_mid_color": {
+      "type": "string",
+      "label": "ΔScore 零点中性配色",
+      "default": "#F7F7F7"
+    },
+    "div_high_color": {
+      "type": "string",
+      "label": "ΔScore 正向增强配色",
+      "default": "#B2182B"
+    }
+  }
+}

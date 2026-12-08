@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "spatial-perturbation-comm-dualslice",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ggplot2",
+      "ggrepel",
+      "patchwork",
+      "dplyr",
+      "readr",
+      "jsonlite",
+      "scales",
+      "grid"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "svglite": "vector SVG device when installed; otherwise grDevices::svg"
+    }
+  },
+  "source": {
+    "package": "virtual-cell-wave2-gold-skeleton",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": [
+      "Nature Biotechnology / Celcomen dual-slice spatial counterfactual hotspot (Baseline + zero-centered ΔScore) coupled with directed cell-cell x L-R communication remodeling matrix"
+    ],
+    "modifications": [
+      "Iron Law 8A equal-box dual spatial slices with safe aspect adaptation and explicit flip_y tissue orientation guard",
+      "Deterministic nearest-neighbor perpendicular-bisector niche boundaries, zero-count-safe ggplot2 4.0 legends, zero inline hypothesis tests, zero hardcoded machine paths"
+    ]
+  }
+}
