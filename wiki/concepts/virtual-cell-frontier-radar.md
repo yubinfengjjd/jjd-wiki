@@ -32,7 +32,7 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 ---
 # 虚拟细胞前沿方法全景雷达与算力选型指南（2026）
 
-> **科学诚实与零空壳声明**：本页区分三类真实状态——① **Wave 1（已实测）**：在 `big-ram` 隔离环境中安装真实原生包并完成真实代码验证、8 项负面反例自测矩阵与 `params_used` 收据留痕；② **Wave 2 / Wave 3（`big-ram` 排期实测）**：经硬件与依赖勘察确认具备在 `big-ram`（256 GB RAM + RTX 3080 Ti 12 GB + Windows/WSL2 Ubuntu CUDA 12.6）跑通潜力的开源方法，尚未产出收据前绝不虚标 `ready`；③ **待实测（超显存 / 闭源 / 纯数据集 / API / 仅基准框架）**：超出 12 GB 显存、无公开权重或属于数据集/云 API 的前沿进展，诚实记载其原理、适用前提与硬件门槛，严禁手搓玩具脚本冒充原模型。
+> **科学诚实与零空壳声明**：本页区分三类真实状态——① **Wave 1 / Wave 2（已实测）**：在 `big-ram` 隔离环境中安装真实原生包并完成真实代码验证、8 项负面反例自测矩阵与 `params_used` 收据留痕（其中 Wave 1 已 `ready`，Wave 2 保持 `draft` 待 `Reviewer-QA` 终审签发）；② **Wave 3（`big-ram` 排期实测）**：经硬件与依赖勘察确认具备在 `big-ram`（256 GB RAM + RTX 3080 Ti 12 GB + Windows/WSL2 Ubuntu CUDA 12.6）跑通潜力的开源方法，尚未产出收据前绝不虚标 `ready`；③ **待实测（超显存 / 闭源 / 纯数据集 / API / 仅基准框架）**：超出 12 GB 显存、无公开权重或属于数据集/云 API 的前沿进展，诚实记载其原理、适用前提与硬件门槛，严禁手搓玩具脚本冒充原模型。
 
 ---
 
@@ -55,8 +55,8 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 | 1. 野生型网络虚拟敲除（零扰动数据） | 仅有野生型 scRNA-seq，预测敲除靶基因后受重塑的下游基因排序与子网 | `virtual-ko-gene-rank-table` | **骨架 1**：虚拟敲除显著基因排名棒棒糖 + 受扰动 GRN 子网 / 通路富集组合图 | `scTenifoldKnk`（R）、`GenKI`（PyG） |
 | 2. 调控网络流场与分化命运偏移 | 虚拟敲除关键 TF 后，细胞在发育流形上的转移方向是阻滞、逆转还是改道？ | `perturbation-vector-field-table` | **骨架 2**：二维扰动流场流线图 + 发育梯度内积（Perturbation Score）与命运概率偏移图 | `CellOracle`（CPU/GRN）、`RegVelo`（ODE+GRN） |
 | 3. 单/组合扰动转录组响应与 GI 协同 | 给定部分 Perturb-seq / 药物扰动数据，外推未见基因、双基因组合协同（GI）或新细胞背景下的表达变化 | `perturbation-response-profile-table` | **骨架 3**：预测 vs 实测 Δ 表达散点/基因热图 + 双基因遗传互作（GI）协同/拮抗象限图 | `GEARS`（PyG） |
-| 4. 跨模态翻译与顺式调控解码 | 从染色质开放（ATAC）或 DNA 序列预测转录组，或 RNA→蛋白单细胞跨模态映射 | `cross-modal-translation-table` | **骨架 4**：跨模态特征预测相关性分布 + 顺式元件/靶点扰动效应轨图 | Wave 2/3（`GET Foundation`、`scTranslator`） |
-| 5. 空间微环境反事实扰动与通讯重塑 | 在组织切片上敲除特定配体或耗竭某类微环境细胞后，邻域空间表达与通讯如何重塑？ | `spatial-perturbation-comm-table` | **骨架 5**：空间切片基线 vs 反事实扰动 Δ 热点对照图 + 细胞间通讯重塑网络 | Wave 2/3（`Celcomen`、`Nicheformer`、`PULSAR`） |
+| 4. 跨模态翻译与顺式调控解码 | 从染色质开放（ATAC）或 DNA 序列预测转录组，或 RNA→蛋白单细胞跨模态映射 | `cross-modal-translation-table` | **骨架 4**：跨模态特征预测相关性分布 + 顺式元件/靶点扰动效应轨图 | Wave 3（`GET Foundation`、`scTranslator`） |
+| 5. 空间微环境反事实扰动与通讯重塑 | 在组织切片上敲除特定配体或耗竭某类微环境细胞后，邻域空间表达与通讯如何重塑？ | `spatial-perturbation-comm-table` | **骨架 5**：空间切片基线 vs 反事实扰动 Δ 热点对照图 + 细胞间通讯重塑网络 | Wave 2 已实测（`Celcomen`）；Wave 3 排期（`Nicheformer`、`PULSAR`） |
 | 6. 细胞形态学图像虚拟扰动 | 预测小分子或基因敲除后的高内涵显微形态变化（Cell Painting） | `morphology-perturbation-table` | **骨架 6**：形态学特征偏移雷达/哑铃图 + 生成分布保真度（FID/余弦相似度）对比图 | Wave 3（`IMPA`、`GENESIS`） |
 | 7. 严苛去偏移基准评测与基线防线 | 复杂虚拟细胞模型是否真正跑赢均值/线性基线？是否被系统性非特异扰动偏移误导？ | `perturbation-benchmark-score-table` | **骨架 7**：`Systema` 去偏移前后对比哑铃图 + 多模型 × 6 指标基准热图/排名条图（强制标出均值与线性基线红线） | `perturbation-benchmark-eval`（`Systema` + `cell-eval` + `scPerturBench` + 线性基线） |
 
@@ -75,7 +75,7 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 | 5 | **GenKI** | Yang et al., *Nucleic Acids Research* 2023 (`cailab-tamu/GenKI`) | 基于野生型 scRNA-seq 共表达/调控图训练变分图自编码器（VGAE），虚拟移除靶基因节点边后比较 WT vs KO 潜空间高斯分布 KL/L2 偏移与经验零分布检验 | **仅需野生型 scRNA-seq 矩阵**（无需扰动训练数据） | `virtual-ko-gene-rank-table` | GPU CUDA + PyG（`big-ram` RTX 3080 Ti 12 GB 可跑） | **Wave 1 实测入库** |
 | 6 | **perturbation-benchmark-eval** | `Systema` (*Nat Biotechnol* 2025) + `cell-eval-aligned` PDS/DE-F1 重实现 + `scPerturBench` | 双坐标系评估（`ctrl_mean` vs `Systema` 全扰动质心 `perturbation centroid`）+ 6 维指标（Pearson Δ、Top20 DE MSE/方向一致率、E-distance/MMD、PDS 辨别度、DE F1）+ 强制 `ctrl_mean`/留一法 `pert_mean`/`linear_additive` 基线红线 | 观测与预测扰动表达矩阵（多扰动 + 对照组） | `perturbation-benchmark-score-table` | CPU / GPU 均可（纯数值向量化 + 分布核计算） | **Wave 1 实测入库** |
 
-### B. Wave 2 / Wave 3 候选清单（16 项：`big-ram` 勘察可行性分级，后续滚动实测）
+### B. Wave 2 已实测（#7–#14）与 Wave 3 排期清单（#15–#22，共 16 项）
 
 | # | 方法名 | 科学范式 | 核心原理 | `big-ram` 可跑性分级 | 关键依赖与风险提示 | 对应接口 | 当前状态 |
 |---|---|---|---|---|---|---|---|

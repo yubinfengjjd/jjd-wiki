@@ -3,7 +3,7 @@
   "implementation": "perturbnet-scvi-cinn-chemical",
   "method_id": "perturbnet-cinn-perturbation",
   "state": "passed",
-  "verified_at": "2026-12-08T10:23:51.619777+00:00",
+  "verified_at": "2026-12-08T11:02:36.371768+00:00",
   "scope": "Native PerturbNet 0.0.3 (ConditionalFlatCouplingFlow cINN + NLL + scVI + RDKit, PyTorch CUDA) chemical perturbation prediction with 8-item negative counterexample matrix.",
   "command": "<PYTHON> -X utf8 example/verify_perturbnet-scvi-cinn-chemical.py --code code --example example --out <TMP_OUT>",
   "driver_sha256": "ee8ca770b8b40781702290c14d1976a9484097e2f82c8487e17c0389e5e477b7",
@@ -29,7 +29,7 @@
     "runner": "<PYTHON>"
   },
   "files": {
-    "code/perturbnet_scvi_cinn_chemical.py": "80c1f25d7bc7c6d5a5c20ec9b0d30c1df77cf702ba939ef98467285dcbde2e3b"
+    "code/perturbnet_scvi_cinn_chemical.py": "8e0644f5ead879400f96e05529a6d7e81da11167734568ca74f47f2e5db43f69"
   },
   "output_sha256": {
     "checks.json": "c413ce7c31741b25b044d5689bf7bb135cb86e5557de840fcd437939abeb28c1",

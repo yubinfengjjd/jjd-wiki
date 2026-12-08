@@ -3,7 +3,7 @@
   "implementation": "state-tx-transformer-perturbation",
   "method_id": "state-transition-perturbation",
   "state": "passed",
-  "verified_at": "2026-12-08T10:26:29.623758+00:00",
+  "verified_at": "2026-12-08T11:03:37.787716+00:00",
   "scope": "Native Arc Institute STATE (arc-state 0.11.3, StateTransitionPerturbationModel + Energy OT loss, PyTorch CUDA) cell-set perturbation prediction with 8-item negative counterexample matrix.",
   "command": "<PYTHON> -X utf8 example/verify_state-tx-transformer-perturbation.py --code code --example example --out <TMP_OUT>",
   "driver_sha256": "71ffc7c1087aac570ff25066ab18160cf55093c0a0a8e5d982e8533f35af9a97",
@@ -29,7 +29,7 @@
     "runner": "<PYTHON>"
   },
   "files": {
-    "code/state_tx_transformer_perturbation.py": "fe591e037f319ea853f26974c10ffa059e866f7dfc63c12b9a352086870431ae"
+    "code/state_tx_transformer_perturbation.py": "007f19cf5e82faedb158b09f79208161c29ba01f0ca79bf3a9a611c62ebbd3ff"
   },
   "output_sha256": {
     "checks.json": "091eb7942dcf09571eb41554fa205ee8f24975dd7cd66c398705a7e628386ec6",

@@ -1832,3 +1832,5 @@
 ## [2026-12-08 10:39 UTC] acceptance check methods/celcomen-spatial-counterfactual
 
 ## [2026-12-08 10:39 UTC] acceptance check methods/state-transition-perturbation
+
+## [2026-12-08 11:04 UTC] acceptance check methods/perturbnet-cinn-perturbation

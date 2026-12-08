@@ -213,6 +213,7 @@ def run_state_tx_transformer_perturbation(
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
+    if dev.type == "cuda" and torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats(dev)
 
     loss_mod = SamplesLoss(loss="energy", blur=float(energy_blur))

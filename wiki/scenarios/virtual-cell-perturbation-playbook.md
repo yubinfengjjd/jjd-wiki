@@ -207,14 +207,14 @@ steps:
 | 野生型虚拟敲除排序 | [[interfaces/virtual-ko-gene-rank-table|虚拟敲除扰动基因排序表]] | 显著受扰动基因棒棒糖/火山排序图 + 局部调控子网 |
 | TF / 动力学扰动流场 | [[interfaces/perturbation-vector-field-table|扰动流场与细胞命运偏移表]] | 2D 扰动流线矢量场 + 发育梯度内积热图与命运转移条图 |
 | 单/组合扰动表达响应 | [[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]] | 预测 vs 观测 Δ 表达散点/热图 + GI 遗传互作协同象限图 |
-| 跨模态翻译（Wave 2/3） | [[interfaces/cross-modal-translation-table|跨模态虚拟细胞映射与翻译表]] | 跨模态特征相关分布 + 顺式元件虚拟敲除效应轨图 |
-| 空间反事实扰动（Wave 2/3） | [[interfaces/spatial-perturbation-comm-table|空间微环境扰动与细胞通讯重塑表]] | 组织切片 Δ 表达空间热点对照 + 邻域通讯重塑网络 |
+| 跨模态翻译（Wave 3） | [[interfaces/cross-modal-translation-table|跨模态虚拟细胞映射与翻译表]] | 跨模态特征相关分布 + 顺式元件虚拟敲除效应轨图 |
+| 空间反事实扰动（Wave 2 `Celcomen` 已实测；Wave 3 排期扩展） | [[interfaces/spatial-perturbation-comm-table|空间微环境扰动与细胞通讯重塑表]] | 组织切片 Δ 表达空间热点对照 + 邻域通讯重塑网络 |
 | 细胞形态虚拟扰动（Wave 3） | [[interfaces/morphology-perturbation-table|细胞形态学虚拟扰动表]] | Cell Painting 形态偏移哑铃/雷达图 + FID 保真度对比 |
 | 去偏移基准评测防线 | [[interfaces/perturbation-benchmark-score-table|虚拟细胞扰动模型基准评测表]] | Systema 去偏移前后哑铃图 + 6 指标基准热图（含基线红线） |
 
 ## 算力路由与防死机红线
 
-- **远程算力主力（`big-ram`：`DESKTOP-TVGMF53`，26C/52T、256 GB RAM、RTX 3080 Ti 12 GB VRAM、Windows + WSL2 Ubuntu CUDA 12.6）**：所有虚拟细胞建模、GRN 张量去噪、PyTorch/PyG/ODE 训练与基准批跑一律在 `big-ram` 隔离环境执行（`R-lib-vc` / `vc-python` / `vc-celloracle`），严禁在仅 15.75 GB 内存的本机硬跑！
+- **远程算力主力（`big-ram`：`DESKTOP-TVGMF53`，26C/52T、256 GB RAM、RTX 3080 Ti 12 GB VRAM、Windows + WSL2 Ubuntu CUDA 12.6）**：所有虚拟细胞建模、GRN 张量去噪、PyTorch/PyG/ODE/JAX Flow/Diffusion 训练与基准批跑一律在 `big-ram` 隔离环境执行（Wave 1：Windows `R-lib-vc` / `vc-python`、WSL2 `vc-envs/regvelo` / `vc-envs/celloracle-mb`；Wave 2：Windows `vc-w2-torch`、WSL2 `vc-envs/scgen` / `vc-envs/cellflow` / `vc-envs/state`），严禁在仅 15.75 GB 内存的本机硬跑！
 - **超 12 GB 显存 / 闭源 / API 前沿模型**（`Tahoe-x1 3B`、`scPRINT-2`、`C2S-Scale 27B`、`AlphaGenome` 等）：诚实归档于全景前沿雷达并标注 `待实测`，必要时通过 `google-colab-cli`（A100/H100）或外部算力集群开展，严禁手搓简化脚本冒充原模型。
 
 ## 科学红线摘要

@@ -1,9 +1,8 @@
-"""Conditional invertible flow chemical perturbation prediction via native PerturbNet (cINN + scVI + ChemicalVAE, PyTorch CUDA).
+"""Conditional invertible flow chemical perturbation prediction via native PerturbNet (RDKit Morgan fingerprints + scVI + cINN, PyTorch CUDA).
 
-Combines native `scvi.model.SCVI` cellular latent representation and decoder with native
-PerturbNet (`perturbnet.chemicalvae.chemicalVAE.ChemicalVAE`,
-`perturbnet.net2net.modules.flow.flatflow.ConditionalFlatCouplingFlow`, and
-`perturbnet.net2net.modules.flow.loss.NLL`) to map SMILES chemical representations into
+Combines RDKit Morgan fingerprints and native `scvi.model.SCVI` cellular latent representation
+and decoder with native PerturbNet (`perturbnet.net2net.modules.flow.flatflow.ConditionalFlatCouplingFlow`
+and `perturbnet.net2net.modules.flow.loss.NLL`) to map SMILES chemical representations into
 single-cell expression distributions for unseen compounds.
 Outputs standard `perturbation-response-profile-table` TSV/CSV + `params_used.json` receipt.
 """
