@@ -16,7 +16,6 @@ import numpy as np
 import pandas as pd
 import scanpy as sc
 import scipy.sparse as sp
-from scipy.stats import chi2
 import torch
 
 from GenKI.dataLoader import DataLoader as GenKIDataLoader
@@ -228,24 +227,15 @@ def run_genki_wt_vgae_ko(
     std_d = float(np.std(raw_dist))
     z_score = (raw_dist - float(np.mean(raw_dist))) / std_d if std_d > 1e-12 else np.zeros_like(raw_dist)
 
-    # Empirical permutation p-value combined with variance-scaled chi-squared (df=1) on FC
-    p_chi2 = np.clip(chi2.sf(fc, df=1), 0.0, 1.0)
-    if null_mat.ndim == 2 and null_mat.shape[1] == len(genes):
-        null_mean = np.mean(null_mat, axis=0)
-        null_std = np.std(null_mat, axis=0)
-        # Empirical exceedance p-value across pooled null (Phipson & Smyth +1 smoothing)
-        pooled_null = null_mat.ravel()
-        p_emp = np.array(
-            [(float(np.sum(pooled_null >= d)) + 1.0) / (float(pooled_null.size) + 1.0) for d in raw_dist],
-            dtype=np.float64,
-        )
-        # Use native chi-squared on normalized distance squared for high-resolution ranking while logging empirical null stats
-        p_val = p_chi2
-    else:
-        null_mean = np.zeros_like(raw_dist)
-        null_std = np.zeros_like(raw_dist)
-        p_emp = p_chi2
-        p_val = p_chi2
+    # Native GenKI empirical permutation p-value across pooled null (Phipson & Smyth +1 smoothing)
+    if null_mat.ndim != 2 or null_mat.shape[1] != len(genes) or null_mat.shape[0] < 1:
+        raise ValueError(f"GenKI permutation null shape mismatch: got {null_mat.shape}, expected (*, {len(genes)})")
+    null_mean = np.mean(null_mat, axis=0)
+    pooled_null = null_mat.ravel()
+    p_val = np.array(
+        [(float(np.sum(pooled_null >= d)) + 1.0) / (float(pooled_null.size) + 1.0) for d in raw_dist],
+        dtype=np.float64,
+    )
 
     p_adj = _bh_fdr(p_val)
 
@@ -296,6 +286,7 @@ def run_genki_wt_vgae_ko(
         "n_wt_edges": int(wt_data.edge_index.shape[1]),
         "n_ko_edges": int(ko_data.edge_index.shape[1]),
         "empirical_null_mean_median": float(np.median(null_mean)),
+        "p_value_method": "pooled_empirical_permutation_phipson_smyth",
         "p_adjust": "Benjamini-Hochberg FDR across all ranked genes",
         "python_version": sys.version.splitlines()[0],
         "torch_version": torch.__version__,

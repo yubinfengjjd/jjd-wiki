@@ -113,7 +113,7 @@ next_steps:
 1. 校验 `spliced`/`unspliced` 非负性、非 NaN 且互不相同（拦截复制假层），按字典序规范排序细胞与基因消除顺序依赖。
 2. 经 `scvelo.pp.moments` 计算一阶平滑矩，将对齐后的先验调控骨架注入 `adata.uns["skeleton"]` 与 `adata.var["TF"]`。
 3. 调用原生 `regvelo.REGVELOVI` 在 CUDA 上拟合剪接-调控耦合 ODE（生产默认 `max_epochs=1500, lr=0.01, lam=1.0, n_samples=30, batch_size=256`）并导出野生型速度场与潜时间。
-4. 调用原生 `regvelo.tl.in_silico_block_simulation` 将目标 `ko_tf` 调控权重置为 `effects`（默认 `0.0`），计算敲除后二维嵌入速度场与野生型之差 `(delta_1, delta_2)`、参考拟时序梯度内积 `inner_product` 与潜时间偏移 `fate_prob_delta`，写出标准 `perturbation-vector-field-table` 与 `params_used.json`。
+4. 调用原生 `regvelo.tl.in_silico_block_simulation` 将目标 `ko_tf` 调控权重置为 `effects`（默认 `0.0`），计算敲除后二维嵌入速度场与野生型之差 `(delta_1, delta_2)`、参考拟时序梯度内积 `inner_product` 与潜时间偏移 `fate_prob_delta`（`params_used.fate_metric = "latent_time_shift_ko_minus_wt"`；缺失 `latent_time_velovi` 或 `latent_time_regvelo` 层时直接报错拒绝静默回退），写出标准 `perturbation-vector-field-table` 与 `params_used.json`。
 
 ## 代码
 

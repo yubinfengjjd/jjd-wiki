@@ -70,7 +70,7 @@ def main() -> None:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(Path(args.code)))
-    from regvelo_splicing_grn_ko import OUTPUT_COLUMNS, run_regvelo_splicing_grn_ko
+    from regvelo_splicing_grn_ko import OUTPUT_COLUMNS, _extract_latent_time_shift, run_regvelo_splicing_grn_ko
 
     adata, grn_df, regs = _make_spliced_trajectory(2026)
 
@@ -189,6 +189,28 @@ def main() -> None:
     )
     assert res_sp["table"]["delta_1"].apply(math.isfinite).all()
 
+    # Test 9: Explicit fate_metric contract + fail-fast when latent_time_velovi or latent_time_regvelo is missing
+    assert res["params"]["fate_metric"] == "latent_time_shift_ko_minus_wt"
+    ad_no_wt_lt = ad.AnnData(X=np.ones((4, 3), dtype=np.float32))
+    ad_with_ko_lt = ad.AnnData(X=np.ones((4, 3), dtype=np.float32))
+    ad_with_ko_lt.layers["latent_time_regvelo"] = np.ones((4, 3), dtype=np.float32)
+    raised_no_wt_lt = False
+    try:
+        _extract_latent_time_shift(ad_no_wt_lt, ad_with_ko_lt)
+    except ValueError:
+        raised_no_wt_lt = True
+    assert raised_no_wt_lt, "Missing latent_time_velovi must raise ValueError"
+
+    ad_with_wt_lt = ad.AnnData(X=np.ones((4, 3), dtype=np.float32))
+    ad_with_wt_lt.layers["latent_time_velovi"] = np.ones((4, 3), dtype=np.float32)
+    ad_no_ko_lt = ad.AnnData(X=np.ones((4, 3), dtype=np.float32))
+    raised_no_ko_lt = False
+    try:
+        _extract_latent_time_shift(ad_with_wt_lt, ad_no_ko_lt)
+    except ValueError:
+        raised_no_ko_lt = True
+    assert raised_no_ko_lt, "Missing latent_time_regvelo must raise ValueError"
+
     shutil.rmtree(tmp, ignore_errors=True)
 
     payload = {
@@ -204,6 +226,7 @@ def main() -> None:
             "counterexample_6_exact_domain_guards=PASS",
             "counterexample_7_production_defaults_preserved=PASS",
             "counterexample_8_sparse_prior_grn_precision=PASS",
+            "counterexample_9_fate_metric_and_missing_latent_time_failfast=PASS",
         ],
         "environment": {
             "python_version": sys.version.splitlines()[0],

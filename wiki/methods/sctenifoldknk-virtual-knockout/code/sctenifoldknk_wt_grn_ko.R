@@ -115,13 +115,25 @@ run_sctenifoldknk_wt_grn_ko <- function(
 
   n_genes_input <- nrow(mat)
   n_cells_input <- ncol(mat)
-  nc_n_cells_eff <- min(as.integer(nc_n_cells), as.integer(n_cells_input))
+  mat_work <- if (isTRUE(qc)) {
+    scTenifoldNet::scQC(
+      mat,
+      minLibSize = as.integer(qc_min_lib_size),
+      removeOutlierCells = isTRUE(qc_remove_outlier_cells),
+      minPCT = as.numeric(qc_min_pct),
+      maxMTratio = as.numeric(qc_max_mt_ratio)
+    )
+  } else {
+    mat
+  }
+  n_cells_effective <- ncol(mat_work)
+  nc_n_cells_eff <- min(as.integer(nc_n_cells), as.integer(n_cells_effective))
 
   set.seed(as.integer(seed))
   knk_res <- scTenifoldKnk::scTenifoldKnk(
-    countMatrix = mat,
+    countMatrix = mat_work,
     gKO = ko_gene,
-    qc = isTRUE(qc),
+    qc = FALSE,
     qc_minLibSize = as.integer(qc_min_lib_size),
     qc_removeOutlierCells = isTRUE(qc_remove_outlier_cells),
     qc_minPCT = as.numeric(qc_min_pct),
@@ -182,14 +194,19 @@ run_sctenifoldknk_wt_grn_ko <- function(
     cell_type = as.character(cell_type),
     qc = isTRUE(qc),
     qc_min_lib_size = as.integer(qc_min_lib_size),
+    qc_remove_outlier_cells = isTRUE(qc_remove_outlier_cells),
     qc_min_pct = as.numeric(qc_min_pct),
     qc_max_mt_ratio = as.numeric(qc_max_mt_ratio),
     nc_n_net = as.integer(nc_n_net),
     nc_n_cells_requested = as.integer(nc_n_cells),
     nc_n_cells_effective = as.integer(nc_n_cells_eff),
     nc_n_comp = as.integer(nc_n_comp),
+    nc_scale_scores = isTRUE(nc_scale_scores),
+    nc_symmetric = isTRUE(nc_symmetric),
     nc_q = as.numeric(nc_q),
     td_k = as.integer(td_k),
+    td_max_iter = as.integer(td_max_iter),
+    td_max_error = as.numeric(td_max_error),
     ma_n_dim = as.integer(ma_n_dim),
     dr_empirical_null = isTRUE(dr_empirical_null),
     dr_direction = isTRUE(dr_direction),
@@ -198,7 +215,7 @@ run_sctenifoldknk_wt_grn_ko <- function(
     n_genes_input = as.integer(n_genes_input),
     n_genes_effective = as.integer(nrow(out_tbl)),
     n_cells_input = as.integer(n_cells_input),
-    n_cells_effective = as.integer(ncol(mat)),
+    n_cells_effective = as.integer(n_cells_effective),
     p_adjust = "Benjamini-Hochberg FDR (scTenifoldKnk native p.adj)",
     r_version = R.version.string,
     sctenifoldknk_version = as.character(utils::packageVersion("scTenifoldKnk")),

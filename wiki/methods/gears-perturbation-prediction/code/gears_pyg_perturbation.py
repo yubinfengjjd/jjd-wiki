@@ -186,6 +186,16 @@ def _build_local_coexpress_graph(X_dense: np.ndarray, threshold: float = 0.25, t
     return edge_idx, edge_w
 
 
+def _select_training_matrix(X_all: np.ndarray, conditions: pd.Series, train_conds: set[str]) -> np.ndarray:
+    """Select training cells for local co-expression graph; fail fast if zero cells match."""
+    tr_mask = conditions.isin(train_conds).to_numpy()
+    if not tr_mask.any():
+        raise ValueError(
+            "Zero training cells matched split['train'] when building local co-expression graph; refusing silent fallback to all cells"
+        )
+    return X_all[tr_mask]
+
+
 def _format_pert_key(genes: Sequence[str]) -> str:
     clean = [str(g).strip() for g in genes if str(g).strip() and str(g).strip().lower() != "ctrl"]
     if len(clean) == 1:
@@ -316,9 +326,8 @@ def run_gears_pyg_perturbation(
         }
         if use_local_graphs:
             # Build co-expression strictly on training cells (zero test-set leakage!)
-            train_conds = set(pd_obj.set2conditions.get("train", ["ctrl"]))
-            tr_mask = adata.obs["condition"].isin(train_conds).to_numpy()
-            X_tr = X_all[tr_mask] if tr_mask.any() else X_all
+            train_conds = set(pd_obj.set2conditions.get("train", []))
+            X_tr = _select_training_matrix(X_all, adata.obs["condition"], train_conds)
             e_idx, e_w = _build_local_coexpress_graph(X_tr, threshold=min(float(coexpress_threshold), 0.25))
             init_kwargs["G_go"] = e_idx
             init_kwargs["G_go_weight"] = e_w
@@ -450,4 +459,4 @@ def run_gears_pyg_perturbation(
     }
 
 
-__all__ = ["run_gears_pyg_perturbation", "OUTPUT_COLUMNS", "BOUNDARY_NOTE"]
+__all__ = ["run_gears_pyg_perturbation", "_select_training_matrix", "OUTPUT_COLUMNS", "BOUNDARY_NOTE"]

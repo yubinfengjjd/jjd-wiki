@@ -3,12 +3,12 @@
   "implementation": "regvelo-splicing-grn-ko",
   "method_id": "regvelo-grn-knockout",
   "state": "passed",
-  "verified_at": "2026-12-08T01:11:41+00:00",
+  "verified_at": "2026-12-08T08:12:53+00:00",
   "scope": "Native RegVelo 1.0.0 (PyTorch CUDA + scVelo) coupled splicing-kinetics and GRN in silico TF knockout with 8-item negative counterexample matrix.",
   "command": "<PYTHON> -X utf8 example/verify_regvelo-splicing-grn-ko.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "29c8fd0b27628b0064cc5fa4e2fc2f753b9c00fe097e0cf5aeff2f965da89ba7",
+  "driver_sha256": "351aa62e41726073f0cb84d91d12e575d805093f0f7dd30289aab015c1581d8b",
   "checks": [
-    "n_cells=50_ko_tf=G00_delta_norm_mean=0.012076",
+    "n_cells=50_ko_tf=G00_delta_norm_mean=0.007371",
     "cuda=True_accelerator=gpu_regvelo_version=1.0.0",
     "counterexample_1_shuffle_invariance=PASS",
     "counterexample_2_dual_entry_symmetry=PASS",
@@ -17,7 +17,8 @@
     "counterexample_5_non_colliding_column_names=PASS",
     "counterexample_6_exact_domain_guards=PASS",
     "counterexample_7_production_defaults_preserved=PASS",
-    "counterexample_8_sparse_prior_grn_precision=PASS"
+    "counterexample_8_sparse_prior_grn_precision=PASS",
+    "counterexample_9_fate_metric_and_missing_latent_time_failfast=PASS"
   ],
   "environment": {
     "cuda_available": true,
@@ -28,13 +29,13 @@
     "runner": "<PYTHON>"
   },
   "files": {
-    "code/regvelo_splicing_grn_ko.py": "1ac2c2e8fc5a8453a0497f4b44531cca9fa489c95dece40005d39934bd48c645"
+    "code/regvelo_splicing_grn_ko.py": "6e441d3e825aacf6134c55b7aeea6eed91938c8752d073f128dec302e8afac86"
   },
   "output_sha256": {
-    "checks.json": "8500f48b19b0afa19816816f0f6edd10df309cf317386136642a9dd82a0e06d5",
-    "params_used.json": "931ecb0d256128876bc98b951ec851b6c7d9b071659c6db87a3015588e58ec1f",
-    "perturbation_vector_field.csv": "98a97cf1b44dd9bc7a2d3abf7f363373d8e984012395f694d8133b1e27b1f894",
-    "perturbation_vector_field.tsv": "9ef560be10f87d1d4cbd02b28dfaaae8f28c052a048299e099be5ccda8f061fd"
+    "checks.json": "9ac00be8f4a6903d1b2a82d86ed82d1b6b3bdc8a3caff7e5f8793c6e1db134f2",
+    "params_used.json": "ac7e06bd7541fbf9dc9d9663f1f1a373734c7a00b767659424c70c4d3d77ba63",
+    "perturbation_vector_field.csv": "cbc5924d640701c894790bc962edd4915c78a4de048fe2ba388261ad0092f155",
+    "perturbation_vector_field.tsv": "685e15956cae780aa0552b277e19c2f81f995d3d39246fc4cb3aca2376a35754"
   },
   "params_used_verified": true,
   "params_used_source": "params_used.json",
@@ -43,11 +44,11 @@
     "batch_size_effective",
     "batch_size_requested",
     "boundary_note",
-    "cellrank_version",
     "cuda_available",
     "effects",
     "estimator",
     "estimator_scope",
+    "fate_metric",
     "ko_tf",
     "lam",
     "lam2",

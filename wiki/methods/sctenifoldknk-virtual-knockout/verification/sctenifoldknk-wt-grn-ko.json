@@ -3,7 +3,7 @@
   "implementation": "sctenifoldknk-wt-grn-ko",
   "method_id": "sctenifoldknk-virtual-knockout",
   "state": "passed",
-  "verified_at": "2026-12-08T00:11:08+00:00",
+  "verified_at": "2026-12-08T08:12:52+00:00",
   "scope": "Native R 4.5.0 scTenifoldKnk 2.0.0 wild-type GRN virtual knockout verification with planted regulatory module and 8-item negative counterexample matrix.",
   "command": "<RSCRIPT> --vanilla example/verify_sctenifoldknk-wt-grn-ko.R --code code --example example --out <TMP_OUT>",
   "driver_sha256": "47e6b7146512e4420abdc222c847c96037f82b08b137086c90a7b0c61a2995c2",
@@ -27,11 +27,11 @@
     "platform": "Windows"
   },
   "files": {
-    "code/sctenifoldknk_wt_grn_ko.R": "b3c3a8df09220b8d4a3f5be98bda2421ee0a9f5d097110ece581a456f881fe29"
+    "code/sctenifoldknk_wt_grn_ko.R": "37c6858ce54a629241ffddd6d4bf763e2061a9821dc8ebd82a75e2948bec0ad4"
   },
   "output_sha256": {
     "checks.json": "ba7a1a4369180e755b350e46bf338543b7d5f4e45c2a0e895a9c5bf4444560af",
-    "params_used.json": "452c505f3693de430691abb713976ae4e06ea19e277e06b52abc7f7fca32f6a7",
+    "params_used.json": "5a9896dbfe492557bb75ed9097895ce7c5a053218ff256beb588f4e95b1b89ce",
     "virtual_ko_gene_rank.csv": "aa79e186870eef9ac6686b49c49f7e9c40a6f863a3af2d82600e6acd63eb52f6",
     "virtual_ko_gene_rank.tsv": "289ddad5cdbfd1261e3ff15a658ee4d085aebda03757c4f5fffce4c348cbca8e"
   },
@@ -57,16 +57,21 @@
     "nc_n_comp",
     "nc_n_net",
     "nc_q",
+    "nc_scale_scores",
+    "nc_symmetric",
     "p_adjust",
     "qc",
     "qc_max_mt_ratio",
     "qc_min_lib_size",
     "qc_min_pct",
+    "qc_remove_outlier_cells",
     "r_version",
     "sctenifoldknk_version",
     "sctenifoldnet_version",
     "seed",
-    "td_k"
+    "td_k",
+    "td_max_error",
+    "td_max_iter"
   ],
   "has_version_field": true,
   "has_estimator_field": true,

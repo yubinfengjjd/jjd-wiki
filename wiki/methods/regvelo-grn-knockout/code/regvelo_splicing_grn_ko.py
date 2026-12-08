@@ -63,6 +63,26 @@ def _to_dense(mat: Any) -> np.ndarray:
     return np.asarray(arr, dtype=np.float32)
 
 
+def _extract_latent_time_shift(
+    adata_wt: ad.AnnData,
+    adata_ko: ad.AnnData,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Extract WT/KO mean latent time and delta = KO - WT; fail fast if required layers are missing."""
+    if "latent_time_velovi" not in adata_wt.layers:
+        raise ValueError(
+            "RegVelo WT output missing required layer 'latent_time_velovi'; refusing silent zero fallback"
+        )
+    if "latent_time_regvelo" not in adata_ko.layers:
+        raise ValueError(
+            "RegVelo KO output missing required layer 'latent_time_regvelo'; refusing silent wt fallback"
+        )
+    wt_lt = np.mean(_to_dense(adata_wt.layers["latent_time_velovi"]), axis=1).astype(np.float64)
+    ko_lt = np.mean(_to_dense(adata_ko.layers["latent_time_regvelo"]), axis=1).astype(np.float64)
+    if not (np.isfinite(wt_lt).all() and np.isfinite(ko_lt).all()):
+        raise ValueError("RegVelo latent_time layers contain NaN or Inf")
+    return wt_lt, ko_lt, ko_lt - wt_lt
+
+
 def _estimate_pseudotime_gradient(embed: np.ndarray, pseudotime: np.ndarray, k: int = 10) -> np.ndarray:
     """Estimate smooth local developmental gradient vector (gx, gy) on 2D embedding via kNN regression."""
     n = embed.shape[0]
@@ -240,11 +260,10 @@ def run_regvelo_splicing_grn_ko(
     scv.tl.velocity_graph(adata, vkey="velocity", xkey="Ms", n_jobs=1, show_progress_bar=False)
     scv.tl.velocity_embedding(adata, basis=basis_name, vkey="velocity")
     v_wt_2d = np.nan_to_num(np.asarray(adata.obsm[f"velocity_{basis_name}"], dtype=np.float64)[:, :2], nan=0.0)
-    wt_lt = (
-        np.mean(_to_dense(adata.layers["latent_time_velovi"]), axis=1).astype(np.float64)
-        if "latent_time_velovi" in adata.layers
-        else np.zeros(adata.n_obs, dtype=np.float64)
-    )
+    if "latent_time_velovi" not in adata.layers:
+        raise ValueError(
+            "RegVelo WT output missing required layer 'latent_time_velovi'; refusing silent zero fallback"
+        )
 
     # Save freshly trained model to local temp dir & execute native in_silico_block_simulation
     prev_env = os.environ.get("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD")
@@ -272,12 +291,7 @@ def run_regvelo_splicing_grn_ko(
 
     # Perturbation vector field = KO velocity minus WT velocity in identical 2D embedding space
     delta_2d = v_ko_2d - v_wt_2d
-    ko_lt = (
-        np.mean(_to_dense(adata_ko.layers["latent_time_regvelo"]), axis=1).astype(np.float64)
-        if "latent_time_regvelo" in adata_ko.layers
-        else wt_lt
-    )
-    fate_delta = ko_lt - wt_lt
+    wt_lt, _ko_lt, fate_delta = _extract_latent_time_shift(adata, adata_ko)
 
     # Reference pseudotime and inner product (Perturbation Score)
     if pseudotime_col and pseudotime_col in adata.obs.columns:
@@ -345,8 +359,8 @@ def run_regvelo_splicing_grn_ko(
         "python_version": sys.version.splitlines()[0],
         "torch_version": torch.__version__,
         "regvelo_version": _pkg_version("regvelo"),
+        "fate_metric": "latent_time_shift_ko_minus_wt",
         "scvelo_version": scv.__version__,
-        "cellrank_version": _pkg_version("cellrank"),
         "boundary_note": BOUNDARY_NOTE,
     }
     params_path = out_path / "params_used.json"
@@ -361,4 +375,4 @@ def run_regvelo_splicing_grn_ko(
     }
 
 
-__all__ = ["run_regvelo_splicing_grn_ko", "OUTPUT_COLUMNS", "BOUNDARY_NOTE"]
+__all__ = ["run_regvelo_splicing_grn_ko", "_extract_latent_time_shift", "OUTPUT_COLUMNS", "BOUNDARY_NOTE"]

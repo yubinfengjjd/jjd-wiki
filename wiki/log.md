@@ -1794,3 +1794,11 @@
 ## [2026-12-08 07:46 UTC] acceptance check regvelo-grn-knockout
 
 ## [2026-12-08 07:46 UTC] acceptance check gears-perturbation-prediction
+
+## [2026-12-08 08:13 UTC] acceptance check regvelo-grn-knockout
+
+## [2026-12-08 08:13 UTC] acceptance check genki-vgae-knockout
+
+## [2026-12-08 08:13 UTC] acceptance check sctenifoldknk-virtual-knockout
+
+## [2026-12-08 08:13 UTC] acceptance check gears-perturbation-prediction

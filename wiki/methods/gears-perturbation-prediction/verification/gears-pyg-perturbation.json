@@ -3,10 +3,10 @@
   "implementation": "gears-pyg-perturbation",
   "method_id": "gears-perturbation-prediction",
   "state": "passed",
-  "verified_at": "2026-12-08T00:47:17+00:00",
+  "verified_at": "2026-12-08T08:12:52+00:00",
   "scope": "Native GEARS (cell-gears 0.1.2, PyTorch/PyG CUDA) single and combinatorial perturbation prediction with GI synergy and 8-item negative counterexample matrix.",
   "command": "<PYTHON> -X utf8 example/verify_gears-pyg-perturbation.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "b449f717efaf21e6e606798192dbb844c3ec431c8c305f00cf66a0d4fd2cdd64",
+  "driver_sha256": "ed898cf7ad2b2291b783604422e1981c58f812f81942627fca8e665c3402778d",
   "checks": [
     "n_rows=72_queries=3_combo_gi_finite=true",
     "cuda=True_device=cuda",
@@ -18,7 +18,8 @@
     "counterexample_5_non_colliding_column_names=PASS",
     "counterexample_6_exact_gi_additive_deviation_identity=PASS",
     "counterexample_7_production_defaults_preserved=PASS",
-    "counterexample_8_explicit_zero_gene_precision=PASS"
+    "counterexample_8_explicit_zero_gene_precision=PASS",
+    "counterexample_9_zero_matching_train_cells_rejected=PASS"
   ],
   "environment": {
     "cuda_available": true,
@@ -29,13 +30,13 @@
     "platform": "Windows"
   },
   "files": {
-    "code/gears_pyg_perturbation.py": "fc986037d51d3f8448c19941ad6d3503ac3eeca48d7a7a81f0ba3a481b5b8351"
+    "code/gears_pyg_perturbation.py": "549c58370ba743dbebee5b7cfec7349cc7d0bbcd23278c09210baf4848131044"
   },
   "output_sha256": {
-    "checks.json": "e110838ad45e119335084a3ebcd45778e570d291efcdaf2f4f53888736eb036e",
+    "checks.json": "3d5c4e73dcccdcf95a1d652e38f720247dbd56b64deecbdf93b52302309ca733",
     "params_used.json": "5d8269bd04973b8965407442f7a77b490f4193d6e9929a1338f58b898dfc9fdd",
-    "perturbation_response_profile.csv": "3edf9c33d66eacf420e113a60e69f1c90354cec19dfab7c5213037f37027f572",
-    "perturbation_response_profile.tsv": "279bd8ec8117568b9cb26977df57c4039ae4193491acfb83545c6c3037635f5b"
+    "perturbation_response_profile.csv": "d2f4abc5e62a4638dfb13782d6ed299fdfbc4ed136f59c9a26dae08756560615",
+    "perturbation_response_profile.tsv": "eb0f6e2655f0892b1e043aef593af7f508521d919f86f26ac3ecfae6069869ef"
   },
   "params_used_verified": true,
   "params_used_source": "params_used.json",

@@ -64,7 +64,7 @@ def main() -> None:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(Path(args.code)))
-    from gears_pyg_perturbation import OUTPUT_COLUMNS, run_gears_pyg_perturbation
+    from gears_pyg_perturbation import OUTPUT_COLUMNS, _select_training_matrix, run_gears_pyg_perturbation
 
     adata = _make_perturb_adata(2026)
     split_cfg = {
@@ -187,6 +187,14 @@ def main() -> None:
     )
     assert res_z["table"]["pred_mean"].apply(math.isfinite).all()
 
+    # Test 9: Zero matching training cells must fail fast (refusing silent fallback to X_all)
+    raised_empty_tr = False
+    try:
+        _select_training_matrix(np.ones((4, 3), dtype=np.float64), pd.Series(["A", "A", "B", "B"]), {"NONEXISTENT"})
+    except ValueError:
+        raised_empty_tr = True
+    assert raised_empty_tr, "Zero matching training cells must raise ValueError"
+
     shutil.rmtree(tmp, ignore_errors=True)
 
     payload = {
@@ -203,6 +211,7 @@ def main() -> None:
             "counterexample_6_exact_gi_additive_deviation_identity=PASS",
             "counterexample_7_production_defaults_preserved=PASS",
             "counterexample_8_explicit_zero_gene_precision=PASS",
+            "counterexample_9_zero_matching_train_cells_rejected=PASS",
         ],
         "environment": {
             "python_version": sys.version.splitlines()[0],

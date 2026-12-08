@@ -3,12 +3,12 @@
   "implementation": "genki-wt-vgae-ko",
   "method_id": "genki-vgae-knockout",
   "state": "passed",
-  "verified_at": "2026-12-08T00:47:17+00:00",
+  "verified_at": "2026-12-08T08:12:52+00:00",
   "scope": "Native GenKI (PyTorch/PyG CUDA) wild-type VGAE virtual knockout verification with planted GRN module and 8-item negative counterexample matrix.",
   "command": "<PYTHON> -X utf8 example/verify_genki-wt-vgae-ko.py --code code --example example --out <TMP_OUT>",
   "driver_sha256": "e1a06984adf7946ed5e780b70e54e941f9c7dae0d59583275625686398b740d2",
   "checks": [
-    "top1_gene=GENE00_distance=3.276723_padj=1.490e-05",
+    "top1_gene=GENE00_distance=3.276723_padj=2.988e-01",
     "wt_edges=188_ko_edges=168_cuda=True",
     "torch_version=2.6.0+cu124_pyg_version=2.8.1",
     "counterexample_1_shuffle_invariance=PASS",
@@ -29,13 +29,13 @@
     "platform": "Windows"
   },
   "files": {
-    "code/genki_wt_vgae_ko.py": "ee5fd0e978462dbaeb076ad41d090d5bff3faf82be5db1e476adf80185ccab1e"
+    "code/genki_wt_vgae_ko.py": "dadf59a1851f19692633579d12ac04e67e1e80276b89de68b5931f992143e43a"
   },
   "output_sha256": {
-    "checks.json": "6ec9e536d9d85e0ba8241382a739ca028b680d70d1c83129c993dc11d864155a",
-    "params_used.json": "622844d4f5b64e315fa0a9d39e4d7185a9779adbb36509c2b488baa3327c4ceb",
-    "virtual_ko_gene_rank.csv": "90239bcc48fdbf75a33e87b52eb54348ca089cebbd49bef8f6cf6356db998f7d",
-    "virtual_ko_gene_rank.tsv": "d8765b2ee169afbb7799aab57dba71fd64aaf9dc736eb628c2346487d550d516"
+    "checks.json": "39d1335ee123ac2c8b3f7521abae2787c6b424a3156ea3214ed3455389c81468",
+    "params_used.json": "b04cf1eb0397cdb138d0660b07bbc0cc0c453fc1b400269372f5c99e048be863",
+    "virtual_ko_gene_rank.csv": "0b7c37c8a3dece0a55123380a0b991820768b7bd2b477980dc1ebdd5d9bca5b1",
+    "virtual_ko_gene_rank.tsv": "dc7cd299b7092ea2729777a33cbec8b3e959de919872d31df714e7c109dbe749"
   },
   "params_used_verified": true,
   "params_used_source": "params_used.json",
@@ -64,6 +64,7 @@
     "n_wt_edges",
     "out_channels",
     "p_adjust",
+    "p_value_method",
     "python_version",
     "scanpy_version",
     "seed",
