@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "virtual-ko-gene-rank-lollipop",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ggplot2",
+      "ggrepel",
+      "patchwork",
+      "dplyr",
+      "readr",
+      "jsonlite",
+      "scales",
+      "grid"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "svglite": "vector SVG device when installed; otherwise grDevices::svg"
+    }
+  },
+  "source": {
+    "package": "virtual-cell-wave1-gold-skeleton",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": [
+      "Patterns (scTenifoldKnk) / NAR (GenKI) dual-panel virtual-KO rank lollipop & FDR summary"
+    ],
+    "modifications": [
+      "parameterized standalone Iron Law 3-8 gold renderer strictly bound to virtual-ko-gene-rank-table",
+      "zero inline statistical recomputation, zero hardcoded machine paths, full skeleton-skin decoupling"
+    ]
+  }
+}

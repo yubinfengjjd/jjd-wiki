@@ -1,0 +1,139 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "ko_gene_rank": {
+      "interface": "virtual-ko-gene-rank-table",
+      "description": "野生型网络虚拟敲除下游受扰动基因排序表（perturbation_gene, gene, distance, z_score, [fc], p_value, p_adj, rank, [cell_type, method_id]）",
+      "required": true
+    }
+  },
+  "style": {
+    "width_in": 10.6,
+    "height_in": 4.9,
+    "dpi": 300,
+    "rank_metric": "z_score",
+    "fdr_threshold": 0.05,
+    "top_k_label": 10,
+    "top_k_bar": 15,
+    "target_color": "#B2182B",
+    "sig_low_color": "#3B82C4",
+    "sig_high_color": "#D95F02",
+    "ns_color": "#B8C2CC",
+    "bar_low_color": "#6BAED6",
+    "bar_mid_color": "#2171B5",
+    "bar_high_color": "#08306B",
+    "font_family": "sans",
+    "base_size": 10.5,
+    "frame_style": "box",
+    "legend_position": "top",
+    "show_fc_badge": true,
+    "title": "",
+    "panel_a_title": "Virtual KO Perturbation Rank",
+    "panel_b_title": "Top Perturbed Genes"
+  },
+  "parameters": {
+    "width_in": {
+      "type": "number",
+      "label": "画布宽度 (inch)",
+      "default": 10.6,
+      "min": 7.0,
+      "max": 16.0,
+      "step": 0.2
+    },
+    "height_in": {
+      "type": "number",
+      "label": "画布高度 (inch)",
+      "default": 4.9,
+      "min": 3.5,
+      "max": 10.0,
+      "step": 0.2
+    },
+    "dpi": {
+      "type": "number",
+      "label": "光栅导出 DPI",
+      "default": 300,
+      "min": 150,
+      "max": 600,
+      "step": 50
+    },
+    "rank_metric": {
+      "type": "select",
+      "label": "左图排序效应指标",
+      "default": "z_score",
+      "choices": [
+        "z_score",
+        "distance"
+      ],
+      "description": "z_score 显示标准化扰动 Z 分数；distance 显示潜空间/流形对齐距离"
+    },
+    "fdr_threshold": {
+      "type": "number",
+      "label": "BH FDR 显著性阈值",
+      "default": 0.05,
+      "min": 0.0001,
+      "max": 0.25,
+      "step": 0.01
+    },
+    "top_k_label": {
+      "type": "number",
+      "label": "左图盒式标注基因数",
+      "default": 10,
+      "min": 1,
+      "max": 25,
+      "step": 1
+    },
+    "top_k_bar": {
+      "type": "number",
+      "label": "右图条形图展示基因数",
+      "default": 15,
+      "min": 3,
+      "max": 35,
+      "step": 1
+    },
+    "target_color": {
+      "type": "string",
+      "label": "靶基因高亮配色",
+      "default": "#B2182B"
+    },
+    "sig_low_color": {
+      "type": "string",
+      "label": "显著下游基因低端色",
+      "default": "#3B82C4"
+    },
+    "sig_high_color": {
+      "type": "string",
+      "label": "显著下游基因高端色",
+      "default": "#D95F02"
+    },
+    "ns_color": {
+      "type": "string",
+      "label": "非显著基因配色",
+      "default": "#B8C2CC"
+    },
+    "frame_style": {
+      "type": "select",
+      "label": "坐标轴框线风格",
+      "default": "box",
+      "choices": [
+        "box",
+        "classic"
+      ]
+    },
+    "legend_position": {
+      "type": "select",
+      "label": "图例方位",
+      "default": "top",
+      "choices": [
+        "top",
+        "bottom",
+        "none"
+      ]
+    },
+    "show_fc_badge": {
+      "type": "boolean",
+      "label": "右图显示 Z 分数/倍比数值标签",
+      "default": true
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "perturbation-benchmark-systema-heatmap",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ComplexHeatmap",
+      "circlize",
+      "dplyr",
+      "readr",
+      "jsonlite",
+      "grid"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "svglite": "vector SVG device when installed; otherwise grDevices::svg"
+    }
+  },
+  "source": {
+    "package": "virtual-cell-wave1-gold-skeleton",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": [
+      "Nat Biotechnol (Systema) / Nat Methods (scPerturBench) native ComplexHeatmap benchmark ranking with baseline threshold line"
+    ],
+    "modifications": [
+      "native ComplexHeatmap with explicit cell physical width/height (Iron Law 12), reference_frame column splits, body-centered colorbar (Iron Law 6/8B)",
+      "native decorate_annotation dashed crimson baseline red line exposing models beating vs failing simple baselines",
+      "zero inline hypothesis testing, zero hardcoded machine paths, full skeleton-skin decoupling"
+    ]
+  }
+}

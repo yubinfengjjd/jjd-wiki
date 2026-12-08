@@ -1,0 +1,138 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "vector_field": {
+      "interface": "perturbation-vector-field-table",
+      "description": "单细胞二维嵌入坐标、虚拟扰动状态转移向量与内积命运偏移评分表（cell_id, perturbation, cell_type, embed_1, embed_2, delta_1, delta_2, [pseudotime, inner_product, fate_prob_delta, method_id]）",
+      "required": true
+    }
+  },
+  "style": {
+    "width_in": 12.6,
+    "height_in": 4.5,
+    "dpi": 300,
+    "score_col": "inner_product",
+    "grid_n": 14,
+    "arrow_scale": 0.92,
+    "arrow_color": "#111111",
+    "point_size": 1.55,
+    "bg_alpha": 0.32,
+    "div_low_color": "#2166AC",
+    "div_mid_color": "#F7F7F7",
+    "div_high_color": "#B2182B",
+    "cluster_palette": [
+      "#3B7EA1",
+      "#E69F00",
+      "#009E73",
+      "#D55E00",
+      "#CC79A7",
+      "#56B4E9",
+      "#7F7F7F",
+      "#8C564B"
+    ],
+    "embed_label": "UMAP",
+    "font_family": "sans",
+    "base_size": 10.2,
+    "show_cluster_labels": true,
+    "legend_position": "bottom",
+    "title": "",
+    "panel_a_title": "Reference Developmental Flow",
+    "panel_b_title": "In Silico KO Vector Field",
+    "panel_c_title": "Perturbation Score (PS)"
+  },
+  "parameters": {
+    "width_in": {
+      "type": "number",
+      "label": "画布宽度 (inch)",
+      "default": 12.6,
+      "min": 8.5,
+      "max": 18.0,
+      "step": 0.2
+    },
+    "height_in": {
+      "type": "number",
+      "label": "画布高度 (inch)",
+      "default": 4.5,
+      "min": 3.2,
+      "max": 9.0,
+      "step": 0.2
+    },
+    "dpi": {
+      "type": "number",
+      "label": "光栅导出 DPI",
+      "default": 300,
+      "min": 150,
+      "max": 600,
+      "step": 50
+    },
+    "score_col": {
+      "type": "select",
+      "label": "Panel C 命运偏移标量列",
+      "default": "inner_product",
+      "choices": [
+        "inner_product",
+        "fate_prob_delta"
+      ],
+      "description": "inner_product 为 CellOracle/RegVelo 内积扰动分；fate_prob_delta 为终末吸收概率差"
+    },
+    "grid_n": {
+      "type": "number",
+      "label": "流场平滑规则网格密度",
+      "default": 14,
+      "min": 6,
+      "max": 28,
+      "step": 1
+    },
+    "arrow_scale": {
+      "type": "number",
+      "label": "流场箭头相对步长倍率",
+      "default": 0.92,
+      "min": 0.3,
+      "max": 2.0,
+      "step": 0.05
+    },
+    "point_size": {
+      "type": "number",
+      "label": "单细胞散点直径",
+      "default": 1.55,
+      "min": 0.6,
+      "max": 4.0,
+      "step": 0.1
+    },
+    "div_low_color": {
+      "type": "string",
+      "label": "负值（阻滞分化）配色",
+      "default": "#2166AC"
+    },
+    "div_mid_color": {
+      "type": "string",
+      "label": "零点（0.0 中性）配色",
+      "default": "#F7F7F7"
+    },
+    "div_high_color": {
+      "type": "string",
+      "label": "正值（促进分化）配色",
+      "default": "#B2182B"
+    },
+    "embed_label": {
+      "type": "string",
+      "label": "低维嵌入轴名（UMAP / FA2）",
+      "default": "UMAP"
+    },
+    "show_cluster_labels": {
+      "type": "boolean",
+      "label": "Panel A 显示细胞群质心标签",
+      "default": true
+    },
+    "legend_position": {
+      "type": "select",
+      "label": "图例与色条方位",
+      "default": "bottom",
+      "choices": [
+        "bottom",
+        "top"
+      ]
+    }
+  }
+}

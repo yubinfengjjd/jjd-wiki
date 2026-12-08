@@ -1,0 +1,123 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "response_profile": {
+      "interface": "perturbation-response-profile-table",
+      "description": "单基因与双基因组合扰动转录组响应预测与真实观测对照表（perturbation, perturbation_type, gene, pred_mean, ctrl_mean, delta_pred, [obs_mean, delta_obs, pred_std, gi_synergy_score, cell_type, method_id]）",
+      "required": true
+    }
+  },
+  "style": {
+    "width_in": 11.0,
+    "height_in": 4.9,
+    "dpi": 300,
+    "focus_perturbation": "",
+    "top_k_label": 10,
+    "top_k_gi_label": 10,
+    "gi_threshold": 0.22,
+    "epistasis_add_tol": 0.18,
+    "show_errorbars": true,
+    "up_color": "#B2182B",
+    "down_color": "#2166AC",
+    "discordant_color": "#7F8C8D",
+    "synergy_color": "#B2182B",
+    "buffering_color": "#2166AC",
+    "epistasis_color": "#7B3294",
+    "additive_color": "#B8C2CC",
+    "font_family": "sans",
+    "base_size": 10.5,
+    "frame_style": "box",
+    "legend_position": "top",
+    "title": "",
+    "panel_a_title": "Predicted vs. Observed \u0394Expression",
+    "panel_b_title": "Genetic Interaction (GI) Landscape"
+  },
+  "parameters": {
+    "width_in": {
+      "type": "number",
+      "label": "画布宽度 (inch)",
+      "default": 11.0,
+      "min": 7.5,
+      "max": 16.0,
+      "step": 0.2
+    },
+    "height_in": {
+      "type": "number",
+      "label": "画布高度 (inch)",
+      "default": 4.9,
+      "min": 3.5,
+      "max": 10.0,
+      "step": 0.2
+    },
+    "dpi": {
+      "type": "number",
+      "label": "光栅导出 DPI",
+      "default": 300,
+      "min": 150,
+      "max": 600,
+      "step": 50
+    },
+    "focus_perturbation": {
+      "type": "string",
+      "label": "聚焦扰动名称（空则自动选主双基因组合或首个扰动）",
+      "default": ""
+    },
+    "top_k_label": {
+      "type": "number",
+      "label": "左图盒式标注基因数",
+      "default": 10,
+      "min": 1,
+      "max": 25,
+      "step": 1
+    },
+    "top_k_gi_label": {
+      "type": "number",
+      "label": "右图 GI 高亮标注基因数",
+      "default": 10,
+      "min": 1,
+      "max": 25,
+      "step": 1
+    },
+    "gi_threshold": {
+      "type": "number",
+      "label": "非加性 GI 显著偏移阈值",
+      "default": 0.22,
+      "min": 0.02,
+      "max": 2.0,
+      "step": 0.02
+    },
+    "epistasis_add_tol": {
+      "type": "number",
+      "label": "上位性（Epistasis）加性基线容差",
+      "default": 0.18,
+      "min": 0.02,
+      "max": 1.0,
+      "step": 0.02
+    },
+    "show_errorbars": {
+      "type": "boolean",
+      "label": "显示预测不确定度误差棒 (pred_std)",
+      "default": true
+    },
+    "frame_style": {
+      "type": "select",
+      "label": "坐标轴框线风格",
+      "default": "box",
+      "choices": [
+        "box",
+        "classic"
+      ]
+    },
+    "legend_position": {
+      "type": "select",
+      "label": "图例方位",
+      "default": "top",
+      "choices": [
+        "top",
+        "bottom",
+        "none"
+      ]
+    }
+  }
+}

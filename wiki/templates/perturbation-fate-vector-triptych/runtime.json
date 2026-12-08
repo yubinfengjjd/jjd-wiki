@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "perturbation-fate-vector-triptych",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ggplot2",
+      "ggrepel",
+      "tidydr",
+      "patchwork",
+      "dplyr",
+      "readr",
+      "jsonlite",
+      "scales",
+      "grid"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "svglite": "vector SVG device when installed; otherwise grDevices::svg"
+    }
+  },
+  "source": {
+    "package": "virtual-cell-wave1-gold-skeleton",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": [
+      "Nature (CellOracle) / Cell (RegVelo) equal-box 3-panel developmental flow, KO vector field & zero-centered PS triptych"
+    ],
+    "modifications": [
+      "native tidydr::theme_dr corner L-axes, Iron Law 8A equal-box geometry, Iron Law 8B centered zero-anchored diverging colorbar",
+      "zero inline hypothesis tests, zero hardcoded machine paths, full skeleton-skin decoupling"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "perturbation-response-gi-panel",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ggplot2",
+      "ggrepel",
+      "patchwork",
+      "dplyr",
+      "readr",
+      "jsonlite",
+      "scales",
+      "grid"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "svglite": "vector SVG device when installed; otherwise grDevices::svg"
+    }
+  },
+  "source": {
+    "package": "virtual-cell-wave1-gold-skeleton",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "functions": [
+      "Nat Biotechnol (GEARS) / Cell (STATE) dual-panel delta-expression validation & combinatorial GI quadrant"
+    ],
+    "modifications": [
+      "parameterized standalone Iron Law 3-8 gold renderer strictly bound to perturbation-response-profile-table",
+      "graceful support for unseen-extrapolation (missing delta_obs) and single-gene tables (missing gi_synergy_score)",
+      "zero inline hypothesis testing, zero hardcoded machine paths, full skeleton-skin decoupling"
+    ]
+  }
+}
