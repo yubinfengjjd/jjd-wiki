@@ -1824,3 +1824,5 @@
 ## [2026-12-08 10:38 UTC] acceptance check methods/scgen-perturbation-extrapolation
 
 ## [2026-12-08 10:38 UTC] acceptance check methods/perturbnet-cinn-perturbation
+
+## [2026-12-08 10:38 UTC] acceptance check methods/cellflow-ot-perturbation
