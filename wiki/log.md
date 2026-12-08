@@ -1838,3 +1838,5 @@
 ## [2026-12-08 11:04 UTC] acceptance check methods/state-transition-perturbation
 
 ## [2026-12-08 11:05 UTC] verify perturbation-fate-vector-triptych
+
+## [2026-12-08 11:05 UTC] acceptance check templates/perturbation-fate-vector-triptych
