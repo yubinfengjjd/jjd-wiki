@@ -1820,3 +1820,5 @@
 ## [2026-12-08 10:38 UTC] acceptance check methods/squidiff-diffusion-trajectory
 
 ## [2026-12-08 10:38 UTC] acceptance check methods/dbdiffusion-cfg-perturbation
+
+## [2026-12-08 10:38 UTC] acceptance check methods/scgen-perturbation-extrapolation
