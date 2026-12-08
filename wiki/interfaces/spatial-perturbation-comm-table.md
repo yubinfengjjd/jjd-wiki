@@ -70,7 +70,7 @@ columns:
 | p_adj | float | 可选 | 空间邻域置换检验或多重校正显著性 FDR |
 | method_id | str | 可选 | 产出该表的虚拟细胞方法或实现分支标识 |
 
-- 产出方法：无
+- 产出方法：[[methods/celcomen-spatial-counterfactual|空间微环境因果图神经网络反事实扰动（Celcomen）]]
 - 读取方法：无
 - 使用的模板：无
 <!-- facts:end -->

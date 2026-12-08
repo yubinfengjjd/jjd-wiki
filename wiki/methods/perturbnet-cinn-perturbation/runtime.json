@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "perturbnet-cinn-perturbation",
+  "implementations": [
+    {
+      "id": "perturbnet-scvi-cinn-chemical",
+      "entry": "code/perturbnet_scvi_cinn_chemical.py",
+      "entry_function": "run_perturbnet_scvi_cinn_chemical",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/perturbnet_scvi_cinn_chemical.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "PerturbNet",
+          "scvi-tools",
+          "torch",
+          "rdkit",
+          "anndata",
+          "scipy",
+          "pandas",
+          "numpy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "PerturbNet",
+        "license": "GPL-3.0",
+        "functions": [
+          "perturbnet_scvi_cinn_chemical.py:run_perturbnet_scvi_cinn_chemical"
+        ]
+      }
+    }
+  ]
+}

@@ -66,7 +66,7 @@ columns:
 | fate_prob_delta | float | 可选 | 扰动后细胞命运/动力学偏移标量：允许 CellRank 终末命运吸收概率变化（cellrank_absorption_prob_delta）或 RegVelo 潜时间偏移（latent_time_shift_ko_minus_wt），须在 params_used.fate_metric 中显式声明 |
 | method_id | str | 可选 | 产出该表的虚拟细胞方法或实现分支标识 |
 
-- 产出方法：[[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] · [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]]
+- 产出方法：[[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] · [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]] · [[methods/squidiff-diffusion-trajectory|条件扩散潜空间单细胞轨迹插值与流场偏移（Squidiff）]]
 - 读取方法：无
 - 使用的模板：[[templates/perturbation-fate-vector-triptych|虚拟扰动发育流场与内积命运偏移三联图]]
 <!-- facts:end -->

@@ -44,7 +44,7 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 | GPU / 驱动 / CUDA | **NVIDIA GeForce RTX 3080 Ti（12,288 MiB VRAM**，空闲 11,141 MiB）；Driver 560.94；**CUDA 12.6** | 足以流畅运行中小规模 PyTorch/PyG/ODE/Flow/Diffusion 虚拟细胞训练与 10M–100M 级基础模型微调/推理（FP16/BF16）；**硬天花板为 12 GB VRAM**（>= 1B–27B 模型全参/推理受限） |
 | 磁盘空间 | 数据盘空闲 **648.5 GB**；系统盘空闲 **261.7 GB** | 足以存放隔离 Conda/R 环境与中小规模权重；亿级细胞全量原始语料（如 Tahoe-100M 全集）需按需切片 |
 | 双系统能力 | 原生 Windows + **R 4.5.0（含 Rtools 4.5）** + Conda/uv；同时 **WSL2 Ubuntu 2 运行中且已直通 RTX 3080 Ti CUDA** | 既支持原生 Windows R/Python 隔离环境，又为依赖 Unix 工具链（如 `velocyto`/`gimmemotifs`/Linux `scvi-tools`）的开源包提供同机 WSL2 GPU 实装通道 |
-| 隔离虚拟环境策略 | Windows `R-lib-vc`（R 4.5.0 `scTenifoldKnk 2.0.0`）、Windows `vc-python`（Python 3.10 + `torch 2.6.0+cu124` + `cell-gears 0.1.2` + `GenKI 0.0.1.dev0`；另装有 `cell-eval 0.6.8` 参考包，`perturbation-benchmark-eval` 当前采用独立无外部依赖的 `cell-eval-aligned` PDS/DE-F1 重实现）、WSL2 `vc-envs/regvelo`（`regvelo 1.0.0` + `scvelo 0.3.4` CUDA）、WSL2 `vc-envs/celloracle-mb`（`celloracle 0.20.0` + `velocyto 0.17.17` + `gimmemotifs 0.17.2`） | 绝不污染既有 `R-lib`、旧版 R 4.3.1 或其他 Conda 环境；严禁降级回 15.75 GB 本机硬跑 |
+| 隔离虚拟环境策略 | Wave 1：Windows `R-lib-vc`（`scTenifoldKnk 2.0.0`）、`vc-python`（`cell-gears 0.1.2` + `GenKI`）、WSL2 `vc-envs/regvelo`（`regvelo 1.0.0` CUDA）、`vc-envs/celloracle-mb`（`celloracle 0.20.0`）；Wave 2：Windows `vc-w2-torch`（`torch 2.6.0+cu124` + `PyG 2.8.1` + `RDKit 2026.9.2` + `celcomen 0.0.2` + `Squidiff 1.0.8` + `PRnet` + `dbDiffusion`）、WSL2 `vc-envs/scgen`（`scgen 2.1.1` + `PerturbNet 0.0.3` + `scvi-tools 1.1.2` CUDA）、WSL2 `vc-envs/cellflow`（`cellflow-tools 0.0.11.dev0` + `jax 0.12.1 [cuda:0]` + `ott-jax 0.6.0`）、WSL2 `vc-envs/state`（`arc-state 0.11.3` + `torch 2.9.1+cu126` + `geomloss 0.3.1` CUDA） | 绝不污染既有 `R-lib`、旧版 R 4.3.1 或 Wave 1 已验证环境；严禁降级回 15.75 GB 本机硬跑 |
 
 ---
 
@@ -79,14 +79,14 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 
 | # | 方法名 | 科学范式 | 核心原理 | `big-ram` 可跑性分级 | 关键依赖与风险提示 | 对应接口 | 当前状态 |
 |---|---|---|---|---|---|---|---|
-| 7 | **scGen** | 单/跨细胞扰动外推 | VAE 潜空间向量算术（`z_pred = z_ctrl + δ_pert`）跨细胞类型预测扰动响应 | **Tier A（高可行，Wave 2 首批）** | Python + PyTorch / `scvi-tools`，显存 `< 4 GB` | `perturbation-response-profile-table` | `Wave 2 排期（待实测）` |
-| 8 | **PerturbNet** | 化学/遗传条件生成 | cINN 可逆神经网络耦合化学结构/序列编码器与 scVI 细胞潜空间，预测未见药物与突变分布 | **Tier A（高可行，Wave 2）** | PyTorch + `scvi-tools` + RDKit，显存 `4–8 GB` | `perturbation-response-profile-table` | `Wave 2 排期（待实测）` |
-| 9 | **PRnet** | 化学扰动响应预测 | 编码器-扰动适配-解码器网络，融合分子指纹与细胞上下文预测未见化合物转录组响应 | **Tier A（高可行，Wave 2）** | PyTorch + RDKit，显存 `4–6 GB` | `perturbation-response-profile-table` | `Wave 2 排期（待实测）` |
-| 10 | **STATE（10M 推理版）** | 基础模型扰动转移（Arc Institute） | State Transition + State Embedding 架构，在细胞集层面用 Transformer 建模跨细胞系扰动分布转移 | **Tier B（中可行，Wave 2，需校验 10M 权重与显存）** | PyTorch + HuggingFace 权重下载；仅限 10M 轻量版，大图/全训需 `>12 GB` | `perturbation-response-profile-table` | `Wave 2 排期（待实测）` |
-| 11 | **CellFlow** | 流匹配扰动分布生成 | Flow Matching（最优传输流）将对照细胞分布连续映射至单/组合及跨模态扰动分布 | **Tier B（中可行，Wave 2，WSL2/JAX 优先）** | 依赖 `jax` / `ott-jax`；Windows JAX GPU 支持弱，**优先走 `big-ram` WSL2 Ubuntu CUDA** | `perturbation-vector-field-table` / `perturbation-response-profile-table` | `Wave 2 排期（待实测）` |
-| 12 | **Squidiff** | 单细胞扩散轨迹插值 | 条件扩散模型（Diffusion）在潜空间连续插值分化与药物/环境刺激轨迹 | **Tier A（高可行，Wave 2）** | PyTorch + `scanpy`，显存 `4–8 GB` | `perturbation-vector-field-table` | `Wave 2 排期（待实测）` |
-| 13 | **dbDiffusion** | 扩散桥细胞状态转换 | Diffusion Bridge 直接学习源态与目标扰动态之间的随机桥转换 | **Tier B（中可行，Wave 2）** | PyTorch，需核验官方仓库依赖与训练稳定性 | `perturbation-response-profile-table` | `Wave 2 排期（待实测）` |
-| 14 | **Celcomen** | 空间微环境因果扰动 | 空间因果图神经网络分离细胞内调控与细胞间旁分泌效应，执行空间反事实扰动 | **Tier B（中可行，Wave 2）** | PyTorch + PyG + `squidpy`，显存 `4–8 GB` | `spatial-perturbation-comm-table` | `Wave 2 排期（待实测）` |
+| 7 | **scGen** | 单/跨细胞扰动外推 | VAE 潜空间向量算术（`z_pred = z_ctrl + δ_pert`）跨细胞类型预测扰动响应（`theislab/scgen`） | **Wave 2 实测通过（WSL2 CUDA，`scgen 2.1.1` + `scvi-tools 1.1.2`）** | 严格留出目标细胞类型防泄漏；WSL2 `vc-envs/scgen` 隔离环境 | `perturbation-response-profile-table` | **Wave 2 实测入库**（`methods/scgen-perturbation-extrapolation`） |
+| 8 | **PerturbNet** | 化学/遗传条件生成 | cINN 可逆神经网络（`ConditionalFlatCouplingFlow` + `NLL`）耦合 RDKit 化学结构指纹与 `scVI` 潜空间生成未见药物响应分布（`welch-lab/PerturbNet`） | **Wave 2 实测通过（WSL2 CUDA，`PerturbNet 0.0.3` + `scvi-tools 1.1.2` + `RDKit`）** | 使用现代 PyTorch `scvi-tools` + 原生 cINN 栈（绕开上游废弃的 Py3.7/TF 1.15 `data_vae`） | `perturbation-response-profile-table` | **Wave 2 实测入库**（`methods/perturbnet-cinn-perturbation`） |
+| 9 | **PRnet** | 化学扰动响应预测 | 编码器-扰动适配-解码器网络（PGM），融合 RDKit Morgan FCFP4 剂量加权指纹与配对对照细胞上下文预测未见化合物响应（`Perturbation-Response-Prediction/PRnet`） | **Wave 2 实测通过（Windows CUDA，`torch 2.6.0+cu124` + `RDKit 2026.9.2`）** | 需提供 `PRNET_REPO_DIR` 或 `repo_dir`；高斯 NLL 输出均值与方差 | `perturbation-response-profile-table` | **Wave 2 实测入库**（`methods/prnet-chemical-perturbation`） |
+| 10 | **STATE（Arc Institute ST / 轻量版）** | 基础模型扰动转移（Arc Institute） | `StateTransitionPerturbationModel` 双向细胞集 Transformer + `geomloss` 能量距离分布 OT 损失（`ArcInstitute/state`） | **Wave 2 实测通过（WSL2 CUDA，`arc-state 0.11.3` + `torch 2.9.1+cu126`，验证峰值显存 `33.33 MB`）** | HF 非门控检查点核验：`ST-HVG-Replogle` 471 MB、`SE-100M` 869 MB、`ST-HVG-Tahoe` 1.07 GB 均适配 12 GB VRAM；`SE-600M` 全训需 >12 GB | `perturbation-response-profile-table` | **Wave 2 实测入库**（`methods/state-transition-perturbation`） |
+| 11 | **CellFlow** | 流匹配扰动分布生成 | 最优传输流匹配（OTFM / `ott-jax`）在训练集 PCA 空间将对照分布连续传输至未见扰动分布（`theislab/CellFlow`） | **Wave 2 实测通过（WSL2 CUDA 12.6，`cellflow-tools 0.0.11.dev0` + `jax 0.12.1 [cuda:0]` + `ott-jax 0.6.0`）** | 依赖 Python 3.12 + Linux/WSL2 `jax[cuda12]`；许可证 `PolyForm-Noncommercial-1.0.0` | `perturbation-response-profile-table` | **Wave 2 实测入库**（`methods/cellflow-ot-perturbation`） |
+| 12 | **Squidiff** | 单细胞扩散轨迹插值 | 语义编码器条件扩散模型与 DDIM 采样在潜空间连续插值分化与扰动轨迹并投影至二维流场（`siyuh/Squidiff`） | **Wave 2 实测通过（Windows CUDA，`Squidiff 1.0.8` + `torch 2.6.0+cu124`）** | 共享初始噪声下对比基线与 `z_mod` 生成流场偏移 | `perturbation-vector-field-table` | **Wave 2 实测入库**（`methods/squidiff-diffusion-trajectory`） |
+| 13 | **dbDiffusion** | 无分类器引导扩散与去偏 | 潜空间 VAE + 无分类器引导（CFG）高斯扩散 U-Net（`Cell_Unet_classifier_free`）+ 训练集预测赋能推理（PPI）去偏校正（`ergan-shang/dbDiffusion`，*PNAS*） | **Wave 2 实测通过（Windows CUDA，`torch 2.6.0+cu124` + `einops 0.8.2`）** | 需 `DBDIFFUSION_REPO_DIR` 或 `repo_dir`；PPI 偏差校正严格仅用训练集扰动防泄漏 | `perturbation-response-profile-table` | **Wave 2 实测入库**（`methods/dbdiffusion-cfg-perturbation`） |
+| 14 | **Celcomen** | 空间微环境因果扰动 | 因果空间图神经网络（`GCNConv` 细胞间 `g2g` + `Linear` 细胞内 `g2g_intra` + 平均场配分函数 MFT）与 `simcomen` 局部空间反事实敲除（`Teichlab/celcomen`） | **Wave 2 实测通过（Windows CUDA，`celcomen 0.0.2` + `PyG 2.8.1` + `torch 2.6.0+cu124`）** | 已产出 100-Spot 3 生态位 × 4 配受体对真实样例 `spatial-perturbation-comm-table.csv` 供骨架 5 联调 | `spatial-perturbation-comm-table` | **Wave 2 实测入库**（`methods/celcomen-spatial-counterfactual`） |
 | 15 | **scGPT** | 单细胞预训练基础模型 | 生成式预训练 Transformer，支持微调扰动预测与零样本基因嵌入 | **Tier B（中可行，Wave 3，WSL2 FlashAttn/SDPA）** | 原版依赖 `flash-attn`（仅 Linux）；`big-ram` WSL2 Ubuntu CUDA 或 PyTorch 2.x SDPA 适配 | `perturbation-response-profile-table` | `Wave 3 排期（待实测）` |
 | 16 | **GET Foundation** | 跨模态染色质→转录组 | General Expression Transformer，由全基因组染色质可及性与 TF motif 预测细胞类型特异表达及顺式元件敲除 | **Tier B（中可行，Wave 3）** | PyTorch + 预训练权重下载；12 GB 显存限推理与小批微调 | `cross-modal-translation-table` | `Wave 3 排期（待实测）` |
 | 17 | **scPRINT** | 大规模预训练去噪与 GRN | 50M 细胞预训练基础模型（中小参数 checkpoint），支持零样本去噪、细胞注释与 GRN 推断 | **Tier B（中可行，Wave 3，仅 small/medium 权重）** | PyTorch + `scdataloader`；large/v2 权重超 12 GB 显存 | `virtual-ko-gene-rank-table` | `Wave 3 排期（待实测）` |
@@ -118,10 +118,13 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 1. **我只有野生型 scRNA-seq，没有任何 Perturb-seq / 药物扰动实验数据**：
    - 要排受影响基因清单 → 选 **`scTenifoldKnk`**（R，纯矩阵 PCNet+张量去噪+流形对齐）或 **`GenKI`**（PyG，VGAE 潜空间敲除），产出 `virtual-ko-gene-rank-table`。
    - 要看敲除某 TF 后分化轨迹流向变化 → 选 **`CellOracle`**（常规 scRNA-seq + GRN 信号传播）或 **`RegVelo`**（有 `spliced`/`unspliced` 层时优先，耦合剪接动力学 ODE），产出 `perturbation-vector-field-table`。
-2. **我已有部分单基因或药物扰动 scRNA-seq，想外推未见基因、双基因组合协同（GI）或新细胞类型**：
+2. **我已有部分单基因或药物扰动 scRNA-seq，想外推未见基因、双基因组合协同（GI）、跨细胞类型或小分子药物**：
    - 单/双基因组合与 GI 协同 → 选 **`GEARS`**（Wave 1 已实测），产出 `perturbation-response-profile-table`。
-   - 跨细胞类型或小分子药物外推 → 排期 Wave 2 的 `scGen` / `PerturbNet` / `PRnet` / `STATE(10M)` / `CellFlow`。
-3. **无论用哪个预测模型，发表前必须过基准防线**：
+   - 跨细胞类型外推 / 细胞集分布转移 / 最优传输流匹配 / 去偏扩散 → 选 Wave 2 已实测入库的 **`scGen`** / **`STATE`** / **`CellFlow`** / **`dbDiffusion`**；连续潜空间扩散轨迹插值 → 选 **`Squidiff`**（`perturbation-vector-field-table`）。
+   - 小分子化合物与剂量梯度外推 → 选 Wave 2 已实测入库的 **`PRnet`**（SMILES FCFP4 + 剂量）或 **`PerturbNet`**（cINN + scVI 分布生成）。
+3. **我有空间转录组切片（Visium / Xenium），想做局部微环境反事实敲除与旁分泌通讯重塑**：
+   - 选 Wave 2 已实测入库的 **`Celcomen`**（因果空间 GNN + `simcomen`），产出 `spatial-perturbation-comm-table`。
+4. **无论用哪个预测模型，发表前必须过基准防线**：
    - 强制运行 **`perturbation-benchmark-eval`**，在 **`Systema` 去系统偏移坐标系**下把你的模型与 **`ctrl_mean` / `pert_mean` / `linear_additive`** 同台比拼 6 维指标，确认真正超越简单基线后再下科学结论！
 
 <!-- user:start -->

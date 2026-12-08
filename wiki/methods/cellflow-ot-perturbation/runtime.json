@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "cellflow-ot-perturbation",
+  "implementations": [
+    {
+      "id": "cellflow-otfm-jax-perturbation",
+      "entry": "code/cellflow_otfm_jax_perturbation.py",
+      "entry_function": "run_cellflow_otfm_jax_perturbation",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/cellflow_otfm_jax_perturbation.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "cellflow-tools",
+          "jax",
+          "ott-jax",
+          "anndata",
+          "scipy",
+          "scikit-learn",
+          "pandas",
+          "numpy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "cellflow-tools",
+        "license": "PolyForm-Noncommercial-1.0.0",
+        "functions": [
+          "cellflow_otfm_jax_perturbation.py:run_cellflow_otfm_jax_perturbation"
+        ]
+      }
+    }
+  ]
+}

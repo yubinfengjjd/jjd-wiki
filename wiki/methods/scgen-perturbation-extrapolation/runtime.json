@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "scgen-perturbation-extrapolation",
+  "implementations": [
+    {
+      "id": "scgen-vae-latent-arithmetic",
+      "entry": "code/scgen_vae_latent_arithmetic.py",
+      "entry_function": "run_scgen_vae_latent_arithmetic",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/scgen_vae_latent_arithmetic.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "scgen",
+          "scvi-tools",
+          "torch",
+          "anndata",
+          "scipy",
+          "pandas",
+          "numpy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "scgen",
+        "license": "GPL-3.0",
+        "functions": [
+          "scgen_vae_latent_arithmetic.py:run_scgen_vae_latent_arithmetic"
+        ]
+      }
+    }
+  ]
+}
