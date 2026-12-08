@@ -193,7 +193,7 @@ steps:
 | [[methods/perturbnet-cinn-perturbation|条件可逆神经网络化学扰动分布生成（PerturbNet）]] | note | draft | Wave 2 · cINN 条件可逆流耦合 scVI 化学扰动分布生成（PerturbNet） |
 | [[methods/prnet-chemical-perturbation|分子指纹与细胞上下文化学扰动响应预测（PRnet）]] | note | draft | Wave 2 · RDKit FCFP4 剂量指纹化学扰动响应预测（PRnet） |
 | [[methods/squidiff-diffusion-trajectory|条件扩散潜空间单细胞轨迹插值与流场偏移（Squidiff）]] | note | draft | Wave 2 · 语义编码器 DDIM 条件扩散单细胞轨迹插值流场（Squidiff） |
-| [[methods/state-transition-perturbation|细胞集 Transformer 扰动状态转移预测（Arc Institute STATE）]] | note | draft | Wave 2 · Arc Institute STATE 双向细胞集 Transformer 与能量 OT 扰动转移（arc-state） |
+| [[methods/state-transition-perturbation|细胞集 Transformer 扰动状态转移预测（STATE）]] | note | draft | Wave 2 · Arc Institute STATE 双向细胞集 Transformer 与能量 OT 扰动转移（arc-state） |
 | [[methods/cellflow-ot-perturbation|最优传输流匹配单细胞扰动分布生成（CellFlow）]] | note | draft | Wave 2 · Theis Lab CellFlow 最优传输流匹配扰动分布生成（JAX CUDA + OTT-JAX） |
 | [[methods/dbdiffusion-cfg-perturbation|无分类器引导潜空间扩散与预测赋能去偏扰动预测（dbDiffusion）]] | note | draft | Wave 2 · 无分类器引导潜空间扩散与训练集 PPI 去偏扰动预测（dbDiffusion） |
 | [[methods/celcomen-spatial-counterfactual|空间微环境因果图神经网络反事实扰动（Celcomen）]] | note | draft | Wave 2 · 空间微环境因果图神经网络与 simcomen 局部反事实敲除（Celcomen） |

@@ -4,7 +4,6 @@ id: celcomen-spatial-counterfactual
 title: 空间微环境因果图神经网络反事实扰动（Celcomen）
 status: draft
 tags:
-- spatial
 - single-cell
 - machine-learning
 data_domains:
@@ -24,7 +23,7 @@ cite:
 favorite: false
 method_kind: analysis
 purposes:
-- 空间微环境反事实扰动与通讯重塑
+- 虚拟基因敲除与扰动预测
 summary: 调用原生 celcomen 0.0.2（PyTorch Geometric CUDA）因果空间图神经网络（GCNConv 细胞间基因互作 + Linear
   细胞内调控与平均场配分函数 MFT），并通过 simcomen 模拟局部空间基因敲除反事实响应及邻域配受体通讯重塑与空间置换 BH-FDR，输出标准 spatial-perturbation-comm-table。
 data_contract:
@@ -69,8 +68,8 @@ next_steps: []
 - 来源：依据文献 / 官方文档编写
 - 许可证：GPL-3.0
 - 引用：Megas S, et al. Celcomen: causal graph neural networks for spatial transcriptomics and tissue counterfactuals (Teichlab/celcomen), 2024–2026.
-- 标签：spatial、single-cell、machine-learning
-- 分析用途：空间微环境反事实扰动与通讯重塑
+- 标签：single-cell、machine-learning
+- 分析用途：虚拟基因敲除与扰动预测
 - 输入接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
 - 输出接口：[[interfaces/spatial-perturbation-comm-table|空间微环境扰动与细胞通讯重塑表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无

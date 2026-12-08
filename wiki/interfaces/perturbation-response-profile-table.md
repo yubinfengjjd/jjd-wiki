@@ -70,7 +70,7 @@ columns:
 | cell_type | str | 可选 | 细胞类型或细胞系上下文 |
 | method_id | str | 可选 | 产出该表的虚拟细胞方法或实现分支标识 |
 
-- 产出方法：[[methods/cellflow-ot-perturbation|最优传输流匹配单细胞扰动分布生成（CellFlow）]] · [[methods/dbdiffusion-cfg-perturbation|无分类器引导潜空间扩散与预测赋能去偏扰动预测（dbDiffusion）]] · [[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]] · [[methods/perturbnet-cinn-perturbation|条件可逆神经网络化学扰动分布生成（PerturbNet）]] · [[methods/prnet-chemical-perturbation|分子指纹与细胞上下文化学扰动响应预测（PRnet）]] · [[methods/scgen-perturbation-extrapolation|变分自编码器潜空间向量算术跨细胞类型扰动预测（scGen）]] · [[methods/state-transition-perturbation|细胞集 Transformer 扰动状态转移预测（Arc Institute STATE）]]
+- 产出方法：[[methods/cellflow-ot-perturbation|最优传输流匹配单细胞扰动分布生成（CellFlow）]] · [[methods/dbdiffusion-cfg-perturbation|无分类器引导潜空间扩散与预测赋能去偏扰动预测（dbDiffusion）]] · [[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]] · [[methods/perturbnet-cinn-perturbation|条件可逆神经网络化学扰动分布生成（PerturbNet）]] · [[methods/prnet-chemical-perturbation|分子指纹与细胞上下文化学扰动响应预测（PRnet）]] · [[methods/scgen-perturbation-extrapolation|变分自编码器潜空间向量算术跨细胞类型扰动预测（scGen）]] · [[methods/state-transition-perturbation|细胞集 Transformer 扰动状态转移预测（STATE）]]
 - 读取方法：[[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]]
 - 使用的模板：[[templates/perturbation-response-gi-panel|单与组合扰动表达预测校验与遗传互作象限双联图]]
 <!-- facts:end -->

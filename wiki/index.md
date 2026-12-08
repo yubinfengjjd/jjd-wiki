@@ -134,7 +134,7 @@
 - [[methods/perturbnet-cinn-perturbation|条件可逆神经网络化学扰动分布生成（PerturbNet）]] — 联合原生 PerturbNet 0.0.3 条件可逆流网络（ConditionalFlatCouplingFlow cINN + NLL）与 scvi-tools 单细胞计数 VAE 及 RDKit 分子指纹编码，在 CUDA 上将未见小分子结构映射为单细胞表达分布，输出标准 perturbation-response-profile-table。
 - [[methods/squidiff-diffusion-trajectory|条件扩散潜空间单细胞轨迹插值与流场偏移（Squidiff）]] — 调用原生 Squidiff 1.0.8（PyTorch CUDA）语义编码器条件扩散模型与 DDIM 采样，在语义潜空间沿起点至目标态方向连续插值生成反事实状态并投影至共享二维参考流形，输出标准 perturbation-vector-field-table。
 - [[methods/celcomen-spatial-counterfactual|空间微环境因果图神经网络反事实扰动（Celcomen）]] — 调用原生 celcomen 0.0.2（PyTorch Geometric CUDA）因果空间图神经网络（GCNConv 细胞间基因互作 + Linear 细胞内调控与平均场配分函数 MFT），并通过 simcomen 模拟局部空间基因敲除反事实响应及邻域配受体通讯重塑与空间置换 BH-FDR，输出标准 spatial-perturbation-comm-table。
-- [[methods/state-transition-perturbation|细胞集 Transformer 扰动状态转移预测（Arc Institute STATE）]] — 调用官方 Arc Institute arc-state 0.11.3 原生状态转移细胞集 Transformer（StateTransitionPerturbationModel）与 geomloss 能量距离（Energy OT）分布损失，在 RTX 3080 Ti 12 GB CUDA 上对基线细胞集执行集合级扰动分布转移预测，输出标准 perturbation-response-profile-table。
+- [[methods/state-transition-perturbation|细胞集 Transformer 扰动状态转移预测（STATE）]] — 调用官方 Arc Institute arc-state 0.11.3 原生状态转移细胞集 Transformer（StateTransitionPerturbationModel）与 geomloss 能量距离（Energy OT）分布损失，在 RTX 3080 Ti 12 GB CUDA 上对基线细胞集执行集合级扰动分布转移预测，输出标准 perturbation-response-profile-table。
 
 ### ready
 
