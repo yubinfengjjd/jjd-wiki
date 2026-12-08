@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-08T08:51:36.471503+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/perturbation-fate-vector-triptych/spec.json": "38ecbc00ffd8ef5bd8a9fb93fb98f849319df5c4705b82b624f46a14c5e6c4d6",
+    "templates/perturbation-fate-vector-triptych/runtime.json": "56ddd9a00e0d043682c5efff59bef330d9930ffb59ef13a4286db603a7b906e7",
+    "templates/perturbation-fate-vector-triptych/code/render.R": "e656992e45e0ffd8134ee74859cda87a8176a3879406c497d83acd46e0d99e66",
+    "interfaces/perturbation-vector-field-table#columns": "2a3880e291e5db67e59a0187068bc03311670055ece06216e225531d0d43eacd",
+    "templates/perturbation-fate-vector-triptych/example/perturbation-vector-field-table.csv": "b43dd71b515a555510b95a954316fe72691321af927d45e3b2bf9397ce130023"
+  },
+  "outputs": {
+    "png": "271b9655356f86b597523f0f76e24d73044d7f7dedb900a0f2af2ce70b548c81",
+    "pdf": "dacf7a7e9928aca3cfdfa1d170c57a9e81711b132ee6e3806c3581b3bb810438",
+    "svg": "0f0476f2d3788c748311abd509aad2101cae299f7babc93088e4eaf8b3debcdf"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
