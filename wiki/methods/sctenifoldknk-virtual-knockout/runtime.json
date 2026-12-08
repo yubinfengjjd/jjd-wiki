@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "sctenifoldknk-virtual-knockout",
+  "implementations": [
+    {
+      "id": "sctenifoldknk-wt-grn-ko",
+      "entry": "code/sctenifoldknk_wt_grn_ko.R",
+      "entry_function": "run_sctenifoldknk_wt_grn_ko",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/sctenifoldknk_wt_grn_ko.R"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "R": [
+          "scTenifoldKnk",
+          "scTenifoldNet",
+          "Matrix",
+          "jsonlite"
+        ]
+      },
+      "optional_packages": {
+        "R": {}
+      },
+      "source": {
+        "package": "scTenifoldKnk",
+        "license": "GPL-2",
+        "functions": [
+          "sctenifoldknk_wt_grn_ko.R:run_sctenifoldknk_wt_grn_ko"
+        ]
+      }
+    }
+  ]
+}

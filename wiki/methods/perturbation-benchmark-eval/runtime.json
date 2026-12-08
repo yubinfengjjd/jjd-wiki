@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "perturbation-benchmark-eval",
+  "implementations": [
+    {
+      "id": "systema-celleval-perturbation-bench",
+      "entry": "code/systema_celleval_bench.py",
+      "entry_function": "run_perturbation_benchmark_eval",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/systema_celleval_bench.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "numpy",
+          "pandas",
+          "scipy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {
+          "cell-eval": "Optional Arc Institute cell-eval reference CLI/library version tagging"
+        }
+      },
+      "source": {
+        "package": "Systema + cell-eval + scPerturBench",
+        "license": "MIT",
+        "functions": [
+          "systema_celleval_bench.py:run_perturbation_benchmark_eval"
+        ]
+      }
+    }
+  ]
+}

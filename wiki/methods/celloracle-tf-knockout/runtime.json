@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "celloracle-tf-knockout",
+  "implementations": [
+    {
+      "id": "celloracle-tf-ko-field",
+      "entry": "code/celloracle_tf_ko_field.py",
+      "entry_function": "run_celloracle_tf_ko_field",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/celloracle_tf_ko_field.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "celloracle",
+          "anndata",
+          "scanpy",
+          "scipy",
+          "scikit-learn",
+          "pandas",
+          "numpy",
+          "velocyto"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "celloracle",
+        "license": "Apache-2.0",
+        "functions": [
+          "celloracle_tf_ko_field.py:run_celloracle_tf_ko_field"
+        ]
+      }
+    }
+  ]
+}

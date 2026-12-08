@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "gears-perturbation-prediction",
+  "implementations": [
+    {
+      "id": "gears-pyg-perturbation",
+      "entry": "code/gears_pyg_perturbation.py",
+      "entry_function": "run_gears_pyg_perturbation",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/gears_pyg_perturbation.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "cell-gears",
+          "torch",
+          "torch-geometric",
+          "anndata",
+          "scipy",
+          "pandas",
+          "numpy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "cell-gears",
+        "license": "MIT",
+        "functions": [
+          "gears_pyg_perturbation.py:run_gears_pyg_perturbation"
+        ]
+      }
+    }
+  ]
+}

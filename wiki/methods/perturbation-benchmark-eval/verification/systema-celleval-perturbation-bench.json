@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "implementation": "systema-celleval-perturbation-bench",
+  "method_id": "perturbation-benchmark-eval",
+  "state": "passed",
+  "verified_at": "2026-12-08T00:25:50+00:00",
+  "scope": "Systema + cell-eval + scPerturBench perturbation benchmark verification with mandatory ctrl_mean/pert_mean/linear_additive baselines and 8-item negative counterexample matrix.",
+  "command": "<PYTHON> -X utf8 example/verify_systema-celleval-perturbation-bench.py --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "02f792b5e277d00ee4fea23a699164185657037e616e4619b7f2ebda6e7a52de",
+  "checks": [
+    "systema_trap_parrot_ctrl_r=0.9121_vs_systema_r=0.0457",
+    "specific_model_systema_r=0.9879_pds=1.0000_edist=0.2952",
+    "mandatory_baselines_present=ctrl_mean,pert_mean,linear_additive",
+    "n_metrics=11_all_finite_in_domain=true",
+    "counterexample_1_shuffle_invariance=PASS",
+    "counterexample_2_dual_entry_symmetry=PASS",
+    "counterexample_3_foreign_zero_hit_and_missing_ctrl_rejected=PASS",
+    "counterexample_4_duplicate_cell_and_reserved_name_rejected=PASS",
+    "counterexample_5_non_colliding_column_names=PASS",
+    "counterexample_6_exact_metric_domains_and_systema_trap=PASS",
+    "counterexample_7_production_defaults_preserved=PASS",
+    "counterexample_8_explicit_zero_1gene_17digit_precision=PASS"
+  ],
+  "environment": {
+    "python_version": "3.10.22 | packaged by Anaconda, Inc. | (main, Oct 29 2026, 20:28:38) [MSC v.1942 64 bit (AMD64)]",
+    "runtime": "Python",
+    "runner": "<PYTHON>",
+    "platform": "Windows"
+  },
+  "files": {
+    "code/systema_celleval_bench.py": "e5333d2b356f27d4d32efbaa69ef1a542ad5a5610f03280c406d9cffee613afc"
+  },
+  "output_sha256": {
+    "checks.json": "c715bf112a1f5da1f3cf55c5b1b21e2f727bdff6a626c9a4360ab1ccf828bfd8",
+    "params_used.json": "c40148233ee42546169a8eaf27f5d1ca878f320fcbaf56add002a880a33d6448",
+    "perturbation_benchmark_scores.csv": "f052d8c35e25fba2cb0e00c301808f7ee4ba2480e88dd836782ceb8699ed2d7a",
+    "perturbation_benchmark_scores.tsv": "44b1c69eb11bf40be8e331921d2769fe01b854aad5e42b00851b4d1d1ecd6481"
+  },
+  "params_used_verified": true,
+  "params_used_source": "params_used.json",
+  "params_used_keys": [
+    "boundary_note",
+    "cell_eval_version",
+    "ctrl_label",
+    "dataset_id",
+    "estimator",
+    "estimator_scope",
+    "evaluated_models",
+    "include_baselines",
+    "mmd_gammas",
+    "n_cells_observed_input",
+    "n_ctrl_cells_effective",
+    "n_genes_effective",
+    "n_genes_observed_input",
+    "n_models_evaluated",
+    "n_perturbations_effective",
+    "n_perturbations_input",
+    "numpy_version",
+    "pandas_version",
+    "python_version",
+    "ridge_alpha",
+    "scipy_version",
+    "seed",
+    "split_regime",
+    "top_k_de_effective",
+    "top_k_de_requested"
+  ],
+  "has_version_field": true,
+  "has_estimator_field": true,
+  "params_used_has_abs_path": false
+}

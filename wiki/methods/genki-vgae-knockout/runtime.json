@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "genki-vgae-knockout",
+  "implementations": [
+    {
+      "id": "genki-wt-vgae-ko",
+      "entry": "code/genki_wt_vgae_ko.py",
+      "entry_function": "run_genki_wt_vgae_ko",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/genki_wt_vgae_ko.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "GenKI",
+          "torch",
+          "torch-geometric",
+          "scanpy",
+          "anndata",
+          "scipy",
+          "pandas",
+          "numpy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "GenKI",
+        "license": "MIT",
+        "functions": [
+          "genki_wt_vgae_ko.py:run_genki_wt_vgae_ko"
+        ]
+      }
+    }
+  ]
+}

@@ -16,6 +16,7 @@
 - [[scenarios/correlation|相关性分析]] — 变量两两相关、基因与免疫浸润/通路的相关，以及相关结果的热图、连线、散点展示。
 - [[scenarios/composition-flow|组成与流向]] — 分类变量的构成比例、层级之间的流向与分型对应关系。
 - [[scenarios/group-comparison|组间比较]] — 两组或多组连续指标的分布与差异展示：箱线、小提琴、密度、均值柱。
+- [[scenarios/virtual-cell-perturbation-playbook|虚拟细胞与计算机内扰动预测全链路决策树（Virtual Cell Playbook）]] — 虚拟细胞（Virtual Cell）端到端研究与选型决策树：按数据前提分流野生型零扰动虚拟敲除（scTenifoldKnk/GenKI）、TF 调控流场与剪接动力学命运偏移（CellOracle/RegVelo）、单与组合扰动转录组外推（GEARS）及去系统偏移强制基线基准评测（Systema+cell-eval），并链接 32 项前沿方法全景选型雷达与 7 大标准接口。
 - [[scenarios/drug-discovery-cadd-playbook|计算药物设计与结构药理全链路决策树（CADD Phase 1 Playbook）]] — 计算药物设计与结构药理（Phase 1）端到端决策树：串联药敏重定位、临床表达∩DepMap CERES 可成药靶点发现、RDKit ADMET/PAINS 卫生过滤到确定性 AutoDock Vina 对接、原地对称 RMSD 红对接对照与 ProLIF 真氢键解析，并明确本机 cadd-python 与 Phase 2 算力/科学边界。
 - [[scenarios/dimension-reduction-single-cell|降维与单细胞]] — 样本或细胞的降维展示、单细胞注释与 marker、细胞通讯和轨迹。
 
@@ -120,6 +121,15 @@
 
 ## 分析家族
 
+### draft
+
+- [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]] — 调用原生 RegVelo 1.0.0（PyTorch CUDA + scVelo）将剪接动力学（spliced/unspliced）神经常微分方程与先验 TF-target 调控矩阵耦合，执行计算机内 TF 调控权重清零模拟（in_silico_block_simulation）并投影至二维扰动速度场与潜时间偏移，输出标准 perturbation-vector-field-table。
+- [[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]] — 调用原生 cell-gears（PyTorch Geometric CUDA）双图神经网络（基因共表达图 + Gene Ontology 生物学知识图），基于 Perturb-seq 单细胞扰动数据预测未见单基因与双基因组合扰动表达谱及相对加性模型的遗传互作（GI）协同分数，输出标准 perturbation-response-profile-table。
+- [[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]] — 在经典 ctrl_mean 与 Systema 去系统偏移（留一扰动均值）双坐标系下，用 6 维指标（Pearson Δ、Top20 DE MSE/方向一致率、Energy Distance/RBF-MMD、PDS 辨别度、DE F1）评测虚拟细胞扰动预测模型，并强制同表运行 ctrl_mean、pert_mean 与 linear_additive 简单基线计算净提升 baseline_delta。
+- [[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] — 调用原生 CellOracle 0.20.0 在单细胞转录组与基础 TF-target 调控网络上拟合细胞群特异 Ridge/Bagging GRN，执行多步线性信号传播（simulate_shift）并将转移概率投影至二维分化流场及拟时序梯度内积（Perturbation Score），输出标准 perturbation-vector-field-table。
+- [[methods/sctenifoldknk-virtual-knockout|野生型单细胞调控网络虚拟敲除（scTenifoldKnk）]] — 仅基于野生型单细胞计数矩阵，调用原生 R 包 scTenifoldKnk 2.0.0 构建多子采样主成分回归网络（PCNet）、CANDECOMP/PARAFAC 张量去噪、虚拟清零靶基因调控边并执行拉普拉斯流形对齐与卡方检验，输出标准 virtual-ko-gene-rank-table。
+- [[methods/genki-vgae-knockout|野生型变分图自编码器虚拟敲除（GenKI）]] — 仅基于野生型 scRNA-seq 数据，调用原生 GenKI 在 pcNet 调控图上训练 PyTorch Geometric 变分图自编码器（VGAE），虚拟移除靶基因节点调控边并比较 WT vs KO 潜空间高斯分布 KL 散度与置换零分布，输出标准 virtual-ko-gene-rank-table。
+
 ### ready
 
 - [[methods/bulk-expression-preprocessing|Bulk 转录组表达定量、探针重注释与批次校正]] — 完成 Bulk RNA-seq 原始 Counts 向 TPM/FPKM 的标化换算、芯片探针向 Gene Symbol/lncRNA 的重注释、子集表达矩阵提取与多队列 limma/ComBat 批次效应校正；已内置原生 R `limma::removeBatchEffect` 可执行实现并在真实 TCGA-PAAD 队列验证。
@@ -205,6 +215,7 @@
 - [[interfaces/render-group-heatmap|分组热图长表]]
 - [[interfaces/render-grouped-values|分组细胞级数值表]]
 - [[interfaces/slice-group-stats|切片与分面预计算统计注记表]]
+- [[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]]
 - [[interfaces/cnv-chromosome-matrix|单细胞全染色体拷贝数变异（CNV）窗口矩阵长表]]
 - [[interfaces/scrna-raw-integer-counts|单细胞参考整数基因计数]]
 - [[interfaces/protein-structure-pocket|受体结构清洗与对接口袋参数表]]
@@ -222,13 +233,16 @@
 - [[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
 - [[interfaces/highlight-gene-sets|待标注基因与所属基因集]]
 - [[interfaces/clinical-continuous-outcome-table|患者级连续临床结局与协变量表]]
+- [[interfaces/perturbation-vector-field-table|扰动流场与细胞命运偏移表]]
 - [[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - [[interfaces/bulk-expression-case-control-table|样本键对齐 Bulk 表达矩阵与二元病例对照表]]
 - [[interfaces/render-feature-heatmap|特征×细胞表达矩阵长表]]
 - [[interfaces/render-correlation-heatmap|相似度矩阵长表]]
+- [[interfaces/spatial-perturbation-comm-table|空间微环境扰动与细胞通讯重塑表]]
 - [[interfaces/spatial-nn-distance-table|空间转录组/蛋白组最近邻距离明细表]]
 - [[interfaces/spatial-ternary-table|空间转录组三元组成表]]
 - [[interfaces/cell-proportion-stats|细胞亚群比例与 Ro/e 偏好统计表]]
+- [[interfaces/morphology-perturbation-table|细胞形态学虚拟扰动表]]
 - [[interfaces/rna-velocity-embedding-table|细胞潜空间坐标与RNA速率向量表]]
 - [[interfaces/render-dotplot-long|细胞类型 × 基因点图表]]
 - [[interfaces/celltype-gene-expression|细胞类型×基因平均表达表]]
@@ -240,6 +254,9 @@
 - [[interfaces/render-cell-membership|细胞级集合成员表]]
 - [[interfaces/cellchat-lr-table|细胞通讯配受体互作表]]
 - [[interfaces/group-feature-matrix|聚合分组×特征数值矩阵长表]]
+- [[interfaces/virtual-ko-gene-rank-table|虚拟敲除扰动基因排序表]]
+- [[interfaces/perturbation-benchmark-score-table|虚拟细胞扰动模型基准评测表]]
+- [[interfaces/cross-modal-translation-table|跨模态虚拟细胞映射与翻译表]]
 - [[interfaces/gene-risk-glm-screen-table|逐基因二项式 GLM 风险筛查与 EPV/分离审计表]]
 - [[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
 - [[interfaces/render-scatter-rgb|配对数值散点的预设颜色表]]

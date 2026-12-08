@@ -1,0 +1,128 @@
+---
+type: concept
+id: virtual-cell-frontier-radar
+title: 虚拟细胞前沿方法全景雷达与算力选型指南（2026）
+data_domains:
+- virtual-cell
+- single-cell
+tags:
+- single-cell
+- machine-learning
+- multi-omics
+keywords:
+- virtual cell
+- perturbation prediction
+- in silico knockout
+- scTenifoldKnk
+- CellOracle
+- RegVelo
+- GEARS
+- GenKI
+- Systema
+- cell-eval
+- scPerturBench
+- STATE
+- PerturbNet
+- CellFlow
+- Squidiff
+- scGPT
+- Tahoe-100M
+- AlphaGenome
+summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预测领域 32 项主流与前沿方法/框架/数据集，按 6 大科学范式、7 套标准中间表接口与 7 套顶刊可视化骨架建立全景选型矩阵，并基于 big-ram（RTX 3080 Ti 12 GB + 256 GB RAM + Windows/WSL2）真实硬件勘察给出诚实可跑性分级。
+---
+# 虚拟细胞前沿方法全景雷达与算力选型指南（2026）
+
+> **科学诚实与零空壳声明**：本页区分三类真实状态——① **Wave 1（已实测）**：在 `big-ram` 隔离环境中安装真实原生包并完成真实代码验证、8 项负面反例自测矩阵与 `params_used` 收据留痕；② **Wave 2 / Wave 3（`big-ram` 排期实测）**：经硬件与依赖勘察确认具备在 `big-ram`（256 GB RAM + RTX 3080 Ti 12 GB + Windows/WSL2 Ubuntu CUDA 12.6）跑通潜力的开源方法，尚未产出收据前绝不虚标 `ready`；③ **待实测（超显存 / 闭源 / 纯数据集 / API / 仅基准框架）**：超出 12 GB 显存、无公开权重或属于数据集/云 API 的前沿进展，诚实记载其原理、适用前提与硬件门槛，严禁手搓玩具脚本冒充原模型。
+
+---
+
+## 一、`big-ram` 算力节点实测基线（2026-12-08）
+
+| 硬件 / 环境维度 | 实测指标（`DESKTOP-TVGMF53`） | 虚拟细胞任务适配意义 |
+|---|---|---|
+| CPU / 内存 | Intel Xeon Platinum 8171M（26C / 52T）；**254.67 GB DDR4 RAM**（空闲 **224.94 GB**） | 轻松承载全基因组 GRN 构建、大矩阵张量去噪、多核 CPU 信号传播（`scTenifoldKnk` / `CellOracle`）与多模态数据预处理 |
+| GPU / 驱动 / CUDA | **NVIDIA GeForce RTX 3080 Ti（12,288 MiB VRAM**，空闲 11,141 MiB）；Driver 560.94；**CUDA 12.6** | 足以流畅运行中小规模 PyTorch/PyG/ODE/Flow/Diffusion 虚拟细胞训练与 10M–100M 级基础模型微调/推理（FP16/BF16）；**硬天花板为 12 GB VRAM**（>= 1B–27B 模型全参/推理受限） |
+| 磁盘空间 | 数据盘空闲 **648.5 GB**；系统盘空闲 **261.7 GB** | 足以存放隔离 Conda/R 环境与中小规模权重；亿级细胞全量原始语料（如 Tahoe-100M 全集）需按需切片 |
+| 双系统能力 | 原生 Windows + **R 4.5.0（含 Rtools 4.5）** + Conda/uv；同时 **WSL2 Ubuntu 2 运行中且已直通 RTX 3080 Ti CUDA** | 既支持原生 Windows R/Python 隔离环境，又为依赖 Unix 工具链（如 `velocyto`/`gimmemotifs`/Linux `scvi-tools`）的开源包提供同机 WSL2 GPU 实装通道 |
+| 隔离虚拟环境策略 | Windows `R-lib-vc`（R 4.5.0 `scTenifoldKnk 2.0.0`）、Windows `vc-python`（Python 3.10 + `torch 2.6.0+cu124` + `cell-gears 0.1.2` + `GenKI 0.0.1.dev0` + `cell-eval 0.6.8`）、WSL2 `vc-envs/regvelo`（`regvelo 1.0.0` + `scvelo 0.3.4` + `cellrank 2.0.7` CUDA）、WSL2 `vc-envs/celloracle-mb`（`celloracle 0.20.0` + `velocyto 0.17.17` + `gimmemotifs 0.17.2`） | 绝不污染既有 `R-lib`、旧版 R 4.3.1 或其他 Conda 环境；严禁降级回 15.75 GB 本机硬跑 |
+
+---
+
+## 二、虚拟细胞 6 大范式 × 7 大标准接口 × 7 套可视化骨架映射
+
+| 范式维度 | 核心科学问题 | 标准中间表接口（`wiki/interfaces/`） | 对应顶刊可视化骨架（供 `Viz-Director` 配套） | Wave 1 首批核心方法 |
+|---|---|---|---|---|
+| 1. 野生型网络虚拟敲除（零扰动数据） | 仅有野生型 scRNA-seq，预测敲除靶基因后受重塑的下游基因排序与子网 | `virtual-ko-gene-rank-table` | **骨架 1**：虚拟敲除显著基因排名棒棒糖 + 受扰动 GRN 子网 / 通路富集组合图 | `scTenifoldKnk`（R）、`GenKI`（PyG） |
+| 2. 调控网络流场与分化命运偏移 | 虚拟敲除关键 TF 后，细胞在发育流形上的转移方向是阻滞、逆转还是改道？ | `perturbation-vector-field-table` | **骨架 2**：二维扰动流场流线图 + 发育梯度内积（Perturbation Score）与命运概率偏移图 | `CellOracle`（CPU/GRN）、`RegVelo`（ODE+GRN） |
+| 3. 单/组合扰动转录组响应与 GI 协同 | 给定部分 Perturb-seq / 药物扰动数据，外推未见基因、双基因组合协同（GI）或新细胞背景下的表达变化 | `perturbation-response-profile-table` | **骨架 3**：预测 vs 实测 Δ 表达散点/基因热图 + 双基因遗传互作（GI）协同/拮抗象限图 | `GEARS`（PyG） |
+| 4. 跨模态翻译与顺式调控解码 | 从染色质开放（ATAC）或 DNA 序列预测转录组，或 RNA→蛋白单细胞跨模态映射 | `cross-modal-translation-table` | **骨架 4**：跨模态特征预测相关性分布 + 顺式元件/靶点扰动效应轨图 | Wave 2/3（`GET Foundation`、`scTranslator`） |
+| 5. 空间微环境反事实扰动与通讯重塑 | 在组织切片上敲除特定配体或耗竭某类微环境细胞后，邻域空间表达与通讯如何重塑？ | `spatial-perturbation-comm-table` | **骨架 5**：空间切片基线 vs 反事实扰动 Δ 热点对照图 + 细胞间通讯重塑网络 | Wave 2/3（`Celcomen`、`Nicheformer`、`PULSAR`） |
+| 6. 细胞形态学图像虚拟扰动 | 预测小分子或基因敲除后的高内涵显微形态变化（Cell Painting） | `morphology-perturbation-table` | **骨架 6**：形态学特征偏移雷达/哑铃图 + 生成分布保真度（FID/余弦相似度）对比图 | Wave 3（`IMPA`、`GENESIS`） |
+| 7. 严苛去偏移基准评测与基线防线 | 复杂虚拟细胞模型是否真正跑赢均值/线性基线？是否被系统性非特异扰动偏移误导？ | `perturbation-benchmark-score-table` | **骨架 7**：`Systema` 去偏移前后对比哑铃图 + 多模型 × 6 指标基准热图/排名条图（强制标出均值与线性基线红线） | `perturbation-benchmark-eval`（`Systema` + `cell-eval` + `scPerturBench` + 线性基线） |
+
+---
+
+## 三、全量 32 项前沿方法全景选型雷达表（2026-04 20 讲 + 2026-05..12 前沿更新）
+
+### A. Wave 1 首批核心（6 项：`big-ram` 优先全量实跑入库）
+
+| # | 方法名 | 发表 / 来源 | 核心原理与算法骨架 | 输入数据前提 | 输出标准接口 | 硬件 / OS 门槛 | 当前状态 |
+|---|---|---|---|---|---|---|---|
+| 1 | **scTenifoldKnk** | Osorio et al., *Patterns* 2022 (`cailab-tamu/scTenifoldKnk`) | 野生型单细胞 PCNet 主成分回归构网 → CANDECOMP/PARAFAC 张量去噪 → 虚拟清零靶基因出边 → 拉普拉斯流形对齐 + Box-Cox χ² 检验 | **仅需野生型 scRNA-seq 计数矩阵**（零扰动训练数据） | `virtual-ko-gene-rank-table` | CPU + R 4.5.0（`big-ram` 原生 R 隔离库 `R-lib-vc`） | **Wave 1 实测入库** |
+| 2 | **CellOracle** | Kamimoto et al., *Nature* 2023 (`morris-lab/CellOracle`) | 基础 GRN（先验/ATAC motif）结合单细胞表达拟合细胞群特异 Ridge/Bagging GRN → TF 置零线性信号多步传播 → 转移概率矩阵投影至 2D 流场与发育梯度内积 | scRNA-seq + 2D 嵌入 + 细胞群注释 + 基础 GRN（或 scATAC-seq） | `perturbation-vector-field-table` | CPU（256 GB RAM 轻松胜任）；Windows/WSL2 隔离环境 | **Wave 1 实测入库** |
+| 3 | **RegVelo** | Wang / Theis lab, *Cell* 2026 (`theislab/regvelo`) | 剪接动力学（spliced/unspliced）ODE 与先验 TF-target GRN 耦合（VAE + Neural ODE）→ 虚拟清零调控权重预测细胞速度场与 CellRank 终末命运概率偏移 | 含 `spliced`/`unspliced` layers 的 AnnData + 先验 GRN 矩阵 | `perturbation-vector-field-table` | GPU CUDA（`big-ram` RTX 3080 Ti 12 GB 可跑） | **Wave 1 实测入库** |
+| 4 | **GEARS** | Roohani et al., *Nat Biotechnol* 2024 (`snap-stanford/GEARS`) | 基因共表达图 + Gene Ontology (GO) 生物学知识双图 GNN，跨基因与跨扰动消息传递，外推未见单基因及双基因组合扰动表达与遗传互作（GI）协同 | Perturb-seq 单/组合扰动 AnnData（含 `ctrl` 与 `condition` 列） | `perturbation-response-profile-table` | GPU CUDA + PyTorch Geometric（`big-ram` RTX 3080 Ti 12 GB 可跑） | **Wave 1 实测入库** |
+| 5 | **GenKI** | Yang et al., *Nucleic Acids Research* 2023 (`cailab-tamu/GenKI`) | 基于野生型 scRNA-seq 共表达/调控图训练变分图自编码器（VGAE），虚拟移除靶基因节点边后比较 WT vs KO 潜空间高斯分布 KL/L2 偏移与经验零分布检验 | **仅需野生型 scRNA-seq 矩阵**（无需扰动训练数据） | `virtual-ko-gene-rank-table` | GPU CUDA + PyG（`big-ram` RTX 3080 Ti 12 GB 可跑） | **Wave 1 实测入库** |
+| 6 | **perturbation-benchmark-eval** | `Systema` (*Nat Biotechnol* 2025) + `cell-eval` (Arc 2025) + `scPerturBench` | 双坐标系评估（`ctrl_mean` vs `Systema` 去系统偏移 `pert_mean`）+ 6 维指标（Pearson Δ、Top20 DE MSE/方向一致率、E-distance/MMD、PDS 辨别度、DE F1）+ 强制 `ctrl_mean`/`pert_mean`/`linear_additive` 基线红线 | 观测与预测扰动表达矩阵（多扰动 + 对照组） | `perturbation-benchmark-score-table` | CPU / GPU 均可（纯数值向量化 + 分布核计算） | **Wave 1 实测入库** |
+
+### B. Wave 2 / Wave 3 候选清单（16 项：`big-ram` 勘察可行性分级，后续滚动实测）
+
+| # | 方法名 | 科学范式 | 核心原理 | `big-ram` 可跑性分级 | 关键依赖与风险提示 | 对应接口 | 当前状态 |
+|---|---|---|---|---|---|---|---|
+| 7 | **scGen** | 单/跨细胞扰动外推 | VAE 潜空间向量算术（`z_pred = z_ctrl + δ_pert`）跨细胞类型预测扰动响应 | **Tier A（高可行，Wave 2 首批）** | Python + PyTorch / `scvi-tools`，显存 `< 4 GB` | `perturbation-response-profile-table` | `Wave 2 排期（待实测）` |
+| 8 | **PerturbNet** | 化学/遗传条件生成 | cINN 可逆神经网络耦合化学结构/序列编码器与 scVI 细胞潜空间，预测未见药物与突变分布 | **Tier A（高可行，Wave 2）** | PyTorch + `scvi-tools` + RDKit，显存 `4–8 GB` | `perturbation-response-profile-table` | `Wave 2 排期（待实测）` |
+| 9 | **PRnet** | 化学扰动响应预测 | 编码器-扰动适配-解码器网络，融合分子指纹与细胞上下文预测未见化合物转录组响应 | **Tier A（高可行，Wave 2）** | PyTorch + RDKit，显存 `4–6 GB` | `perturbation-response-profile-table` | `Wave 2 排期（待实测）` |
+| 10 | **STATE（10M 推理版）** | 基础模型扰动转移（Arc Institute） | State Transition + State Embedding 架构，在细胞集层面用 Transformer 建模跨细胞系扰动分布转移 | **Tier B（中可行，Wave 2，需校验 10M 权重与显存）** | PyTorch + HuggingFace 权重下载；仅限 10M 轻量版，大图/全训需 `>12 GB` | `perturbation-response-profile-table` | `Wave 2 排期（待实测）` |
+| 11 | **CellFlow** | 流匹配扰动分布生成 | Flow Matching（最优传输流）将对照细胞分布连续映射至单/组合及跨模态扰动分布 | **Tier B（中可行，Wave 2，WSL2/JAX 优先）** | 依赖 `jax` / `ott-jax`；Windows JAX GPU 支持弱，**优先走 `big-ram` WSL2 Ubuntu CUDA** | `perturbation-vector-field-table` / `perturbation-response-profile-table` | `Wave 2 排期（待实测）` |
+| 12 | **Squidiff** | 单细胞扩散轨迹插值 | 条件扩散模型（Diffusion）在潜空间连续插值分化与药物/环境刺激轨迹 | **Tier A（高可行，Wave 2）** | PyTorch + `scanpy`，显存 `4–8 GB` | `perturbation-vector-field-table` | `Wave 2 排期（待实测）` |
+| 13 | **dbDiffusion** | 扩散桥细胞状态转换 | Diffusion Bridge 直接学习源态与目标扰动态之间的随机桥转换 | **Tier B（中可行，Wave 2）** | PyTorch，需核验官方仓库依赖与训练稳定性 | `perturbation-response-profile-table` | `Wave 2 排期（待实测）` |
+| 14 | **Celcomen** | 空间微环境因果扰动 | 空间因果图神经网络分离细胞内调控与细胞间旁分泌效应，执行空间反事实扰动 | **Tier B（中可行，Wave 2）** | PyTorch + PyG + `squidpy`，显存 `4–8 GB` | `spatial-perturbation-comm-table` | `Wave 2 排期（待实测）` |
+| 15 | **scGPT** | 单细胞预训练基础模型 | 生成式预训练 Transformer，支持微调扰动预测与零样本基因嵌入 | **Tier B（中可行，Wave 3，WSL2 FlashAttn/SDPA）** | 原版依赖 `flash-attn`（仅 Linux）；`big-ram` WSL2 Ubuntu CUDA 或 PyTorch 2.x SDPA 适配 | `perturbation-response-profile-table` | `Wave 3 排期（待实测）` |
+| 16 | **GET Foundation** | 跨模态染色质→转录组 | General Expression Transformer，由全基因组染色质可及性与 TF motif 预测细胞类型特异表达及顺式元件敲除 | **Tier B（中可行，Wave 3）** | PyTorch + 预训练权重下载；12 GB 显存限推理与小批微调 | `cross-modal-translation-table` | `Wave 3 排期（待实测）` |
+| 17 | **scPRINT** | 大规模预训练去噪与 GRN | 50M 细胞预训练基础模型（中小参数 checkpoint），支持零样本去噪、细胞注释与 GRN 推断 | **Tier B（中可行，Wave 3，仅 small/medium 权重）** | PyTorch + `scdataloader`；large/v2 权重超 12 GB 显存 | `virtual-ko-gene-rank-table` | `Wave 3 排期（待实测）` |
+| 18 | **scTranslator** | 跨模态 RNA→蛋白翻译 | 预训练 Transformer 将单细胞转录组翻译为表面蛋白丰度 | **Tier B（中可行，Wave 3）** | PyTorch + 预训练权重，显存 `6–10 GB` | `cross-modal-translation-table` | `Wave 3 排期（待实测）` |
+| 19 | **Nicheformer** | 空间转录组基础模型 | 在千万级解离+空间细胞上预训练的 Transformer，编码组织微环境上下文 | **Tier B（中可行，Wave 3，仅推理/小批微调）** | PyTorch + HuggingFace 权重，12 GB 显存需小 `batch_size` + FP16 | `spatial-perturbation-comm-table` | `Wave 3 排期（待实测）` |
+| 20 | **PULSAR** | 多细胞微环境基础模型 | 多尺度细胞-组织表征学习，捕捉微环境交互与空间状态变化 | **Tier C（需先核验开源代码与权重完整性，Wave 3）** | 视官方 checkpoint 显存占用决定落 `big-ram` 或转 `待实测` | `spatial-perturbation-comm-table` | `Wave 3 排期（待实测）` |
+| 21 | **IMPA** | 细胞形态学图像扰动 | StyleGAN/扩散风格转换预测 Cell Painting 显微图像在化学/遗传扰动下的形态变化 | **Tier B（中可行，Wave 3，小分辨率推理）** | PyTorch + torchvision + 图像权重，显存 `6–10 GB` | `morphology-perturbation-table` | `Wave 3 排期（待实测）` |
+| 22 | **GENESIS** | 多模态/生成式虚拟细胞 | 多模态细胞状态生成与表型虚拟推演 | **Tier C（需先核验公开实现与显存门槛，Wave 3）** | 若超 12 GB 显存或未开源则转入下方 `待实测` | `morphology-perturbation-table` | `Wave 3 排期（待实测）` |
+
+### C. 超显存 / 闭源 / 纯数据集 / API / 评测基准框架（10 项：诚实登记 `待实测`，绝不造假空壳）
+
+| # | 名称 | 类型 | 核心原理与定位 | 适用前提与输出 | 不可在 `big-ram` 直接全量实跑的原因 / 硬件门槛 | 诚实状态 |
+|---|---|---|---|---|---|---|
+| 23 | **Tahoe-100M** | 超大规模单细胞药物扰动数据集 | 1 亿单细胞 × 50 癌细胞系 × 1,100+ 小分子药物（多剂量）Plate-based scRNA-seq 语料（Vevo / Arc） | 药物扰动基础模型预训练与跨细胞系泛化评测真值源 | **纯数据资产**（全量 TB 级存储/带宽），非独立推理算法；可按需切片作为评测数据 | `待实测（纯数据集）` |
+| 24 | **Tahoe-x1 (3B)** | 30 亿参数扰动基础模型 | 基于 Tahoe-100M 预训练的 3B 参数虚拟细胞模型，支持药物响应与表型表征 | 超大规模跨细胞系药物扰动推理 | **超出 12 GB 显存**（FP16 仅权重即 ~6 GB，激活与 KV cache 需 `>= 24–80 GB` A100/H100 或量化云端部署） | `待实测（需 >12GB 显存 / A100）` |
+| 25 | **scPRINT-2** | 3.5 亿细胞二代预训练大模型 | 扩展至 3.5 亿跨物种/多组织细胞的二代基因调控与扰动基础模型 | 大规模零样本调控网络与扰动推理 | **超出 12 GB 显存**且大模型权重与长上下文推理需多卡或 `>= 40–80 GB` 显存 | `待实测（需 >12GB 显存 / 集群）` |
+| 26 | **C2S-Scale (27B)** | 270 亿参数 Cell2Sentence LLM | 将单细胞表达谱转译为排序基因句子（Cell Sentences），在 27B 大语言模型上统一执行细胞生成、注释与扰动问答 | 自然语言-单细胞联合推演与跨任务泛化 | **严重超出 12 GB 显存**（27B 需多张 A100/H100 80 GB 集群或 4-bit `>= 20 GB` VRAM） | `待实测（需 >24–80GB 集群）` |
+| 27 | **AlphaGenome (450M / API)** | 1 Mb DNA 序列多模态调控模型（DeepMind） | 百万碱基级序列到多模态基因组轨（RNA/剪接/染色质/接触图）端到端预测与变异效应打分 | 非编码变异与顺式调控元件虚拟突变效应评估 | **API / 受限权重服务**（需 DeepMind API 密钥或云端 TPU/高显存节点，非本地离线开源包） | `待实测（API / 受限访问）` |
+| 28 | **Stack** | 闭源/企业级虚拟细胞平台 | 工业级多模态细胞状态叠加建模与虚拟筛选管线 | 企业闭源管线参考 | **闭源 / 无公开可复现本地代码与权重** | `待实测（闭源）` |
+| 29 | **CellularAI** | 闭源商业虚拟细胞平台 | 商业化 AI 虚拟细胞研发平台 | 商业合作参考 | **闭源 / 商业平台** | `待实测（闭源）` |
+| 30 | **VCBench** | 虚拟细胞统一评测基准框架 | 聚焦虚拟细胞跨任务泛化能力评测的数据集与排行榜规范 | 基准方案设计与指标对齐参考（核心去偏移评测已在 `perturbation-benchmark-eval` 落地） | **基准规范/排行榜体系**（需配合大规模托管基准数据集运行） | `待实测（基准框架）` |
+| 31 | **SubcellPert** | 亚细胞级蛋白/形态扰动前沿模型 | 面向亚细胞定位与显微形态的细粒度扰动建模 | 亚细胞影像扰动研究 | **需高显存图像骨干与大规模亚细胞标注库**，暂待公开稳定包与显存评估 | `待实测（前沿/高显存）` |
+| 32 | **CellCompass** | 大规模细胞状态导航/扰动框架 | 面向跨组织多模态细胞状态导航的前沿框架 | 跨组织状态映射参考 | **开源包稳定性与硬件门槛待核验** | `待实测（待公开稳定包）` |
+
+---
+
+## 四、选型速查决策流（先问数据，再选范式）
+
+1. **我只有野生型 scRNA-seq，没有任何 Perturb-seq / 药物扰动实验数据**：
+   - 要排受影响基因清单 → 选 **`scTenifoldKnk`**（R，纯矩阵 PCNet+张量去噪+流形对齐）或 **`GenKI`**（PyG，VGAE 潜空间敲除），产出 `virtual-ko-gene-rank-table`。
+   - 要看敲除某 TF 后分化轨迹流向变化 → 选 **`CellOracle`**（常规 scRNA-seq + GRN 信号传播）或 **`RegVelo`**（有 `spliced`/`unspliced` 层时优先，耦合剪接动力学 ODE），产出 `perturbation-vector-field-table`。
+2. **我已有部分单基因或药物扰动 scRNA-seq，想外推未见基因、双基因组合协同（GI）或新细胞类型**：
+   - 单/双基因组合与 GI 协同 → 选 **`GEARS`**（Wave 1 已实测），产出 `perturbation-response-profile-table`。
+   - 跨细胞类型或小分子药物外推 → 排期 Wave 2 的 `scGen` / `PerturbNet` / `PRnet` / `STATE(10M)` / `CellFlow`。
+3. **无论用哪个预测模型，发表前必须过基准防线**：
+   - 强制运行 **`perturbation-benchmark-eval`**，在 **`Systema` 去系统偏移坐标系**下把你的模型与 **`ctrl_mean` / `pert_mean` / `linear_additive`** 同台比拼 6 维指标，确认真正超越简单基线后再下科学结论！
+
+<!-- user:start -->
+<!-- user:end -->

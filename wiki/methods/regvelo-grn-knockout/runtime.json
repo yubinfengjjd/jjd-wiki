@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "regvelo-grn-knockout",
+  "implementations": [
+    {
+      "id": "regvelo-splicing-grn-ko",
+      "entry": "code/regvelo_splicing_grn_ko.py",
+      "entry_function": "run_regvelo_splicing_grn_ko",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/regvelo_splicing_grn_ko.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "regvelo",
+          "scvelo",
+          "cellrank",
+          "torch",
+          "scanpy",
+          "anndata",
+          "scipy",
+          "pandas",
+          "numpy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "regvelo",
+        "license": "BSD-3-Clause",
+        "functions": [
+          "regvelo_splicing_grn_ko.py:run_regvelo_splicing_grn_ko"
+        ]
+      }
+    }
+  ]
+}
