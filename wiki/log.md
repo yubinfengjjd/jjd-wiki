@@ -1822,3 +1822,5 @@
 ## [2026-12-08 10:38 UTC] acceptance check methods/dbdiffusion-cfg-perturbation
 
 ## [2026-12-08 10:38 UTC] acceptance check methods/scgen-perturbation-extrapolation
+
+## [2026-12-08 10:38 UTC] acceptance check methods/perturbnet-cinn-perturbation
