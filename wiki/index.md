@@ -31,6 +31,10 @@
 
 ### draft
 
+- [[templates/perturbation-response-gi-panel|单与组合扰动表达预测校验与遗传互作象限双联图]]
+- [[templates/perturbation-fate-vector-triptych|虚拟扰动发育流场与内积命运偏移三联图]]
+- [[templates/perturbation-benchmark-systema-heatmap|虚拟细胞扰动模型去偏移综合评测热图与基线红线图]]
+- [[templates/virtual-ko-gene-rank-lollipop|野生型虚拟敲除受扰动基因排序棒棒糖与FDR双联图]]
 
 ### ready
 

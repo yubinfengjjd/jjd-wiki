@@ -62,7 +62,7 @@ columns:
 
 - 产出方法：[[methods/genki-vgae-knockout|野生型变分图自编码器虚拟敲除（GenKI）]] · [[methods/sctenifoldknk-virtual-knockout|野生型单细胞调控网络虚拟敲除（scTenifoldKnk）]]
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/virtual-ko-gene-rank-lollipop|野生型虚拟敲除受扰动基因排序棒棒糖与FDR双联图]]
 <!-- facts:end -->
 
 ## 含义

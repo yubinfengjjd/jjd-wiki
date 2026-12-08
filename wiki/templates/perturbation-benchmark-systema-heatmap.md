@@ -39,7 +39,6 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]]
 - 语言：r
-- 数据域：virtual-cell
 - 标签：single-cell、machine-learning、diagnostic-roc
 - 图型：[[chart-types/heatmap]]
 - 输入接口：[[interfaces/perturbation-benchmark-score-table|虚拟细胞扰动模型基准评测表]]

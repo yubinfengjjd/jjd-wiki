@@ -72,7 +72,7 @@ columns:
 
 - 产出方法：[[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]]
 - 读取方法：[[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]]
-- 使用的模板：无
+- 使用的模板：[[templates/perturbation-response-gi-panel|单与组合扰动表达预测校验与遗传互作象限双联图]]
 <!-- facts:end -->
 
 ## 含义

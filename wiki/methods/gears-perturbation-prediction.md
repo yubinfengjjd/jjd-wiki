@@ -78,7 +78,7 @@ next_steps:
 - 分析用途：虚拟基因敲除与扰动预测
 - 输入接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
 - 输出接口：[[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：暂无
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/perturbation-response-gi-panel|单与组合扰动表达预测校验与遗传互作象限双联图]]（draft）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]]（draft）
 - 代码模板：[methods/gears-perturbation-prediction/code/gears_pyg_perturbation.py](/files/wiki/methods/gears-perturbation-prediction/code/gears_pyg_perturbation.py)
 - 下一步分析导航（Step N → Step N+1）：

@@ -69,7 +69,7 @@ columns:
 
 - 产出方法：[[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]]
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/perturbation-benchmark-systema-heatmap|虚拟细胞扰动模型去偏移综合评测热图与基线红线图]]
 <!-- facts:end -->
 
 ## 含义

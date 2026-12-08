@@ -29,9 +29,9 @@ favorite: false
 method_kind: analysis
 purposes:
 - 虚拟细胞基准评测与反污染审计
-summary: 在经典 ctrl_mean 与 Systema 去系统偏移（全扰动质心 perturbation centroid）双坐标系下，用 6 维指标（Pearson Δ、Top20 DE MSE/方向一致率、Energy
-  Distance/RBF-MMD、cell-eval-aligned PDS/DE-F1 重实现）评测虚拟细胞扰动预测模型，并强制同表运行 ctrl_mean、留一法（leave-one-out）pert_mean 与 linear_additive
-  简单基线计算净提升 baseline_delta。
+summary: 在经典 ctrl_mean 与 Systema 去系统偏移（全扰动质心 perturbation centroid）双坐标系下，用 6 维指标（Pearson
+  Δ、Top20 DE MSE/方向一致率、Energy Distance/RBF-MMD、cell-eval-aligned PDS/DE-F1 重实现）评测虚拟细胞扰动预测模型，并强制同表运行
+  ctrl_mean、留一法（leave-one-out）pert_mean 与 linear_additive 简单基线计算净提升 baseline_delta。
 data_contract:
   input: 观测单细胞/伪批量扰动表达表（含 ctrl 对照与多条扰动）及待测模型预测表映射（DataFrame 或 CSV/TSV 路径）。
   output: perturbation-benchmark-score-table 标准格式 TSV/CSV（含逐扰动与 ALL_MACRO_MEAN 汇总、双坐标系指标及相对最强简单基线的
@@ -73,7 +73,7 @@ next_steps: []
 - 分析用途：虚拟细胞基准评测与反污染审计
 - 输入接口：[[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]]
 - 输出接口：[[interfaces/perturbation-benchmark-score-table|虚拟细胞扰动模型基准评测表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：暂无
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/perturbation-benchmark-systema-heatmap|虚拟细胞扰动模型去偏移综合评测热图与基线红线图]]（draft）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/perturbation-benchmark-eval/code/systema_celleval_bench.py](/files/wiki/methods/perturbation-benchmark-eval/code/systema_celleval_bench.py)
 

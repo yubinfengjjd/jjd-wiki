@@ -38,7 +38,6 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]]
 - 语言：r
-- 数据域：virtual-cell
 - 标签：single-cell、machine-learning
 - 图型：[[chart-types/scatter]]
 - 输入接口：[[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]]

@@ -72,7 +72,7 @@ next_steps:
 - 分析用途：虚拟基因敲除与扰动预测
 - 输入接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
 - 输出接口：[[interfaces/virtual-ko-gene-rank-table|虚拟敲除扰动基因排序表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：暂无
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/virtual-ko-gene-rank-lollipop|野生型虚拟敲除受扰动基因排序棒棒糖与FDR双联图]]（draft）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/sctenifoldknk-virtual-knockout/code/sctenifoldknk_wt_grn_ko.R](/files/wiki/methods/sctenifoldknk-virtual-knockout/code/sctenifoldknk_wt_grn_ko.R)
 - 下一步分析导航（Step N → Step N+1）：

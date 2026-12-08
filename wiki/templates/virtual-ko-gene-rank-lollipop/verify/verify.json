@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-08T08:51:17.943076+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/virtual-ko-gene-rank-lollipop/spec.json": "03f1465f185f4083ad62a66f2d7c6e5a137bb31e52010425a785122f6a4b4746",
+    "templates/virtual-ko-gene-rank-lollipop/runtime.json": "7c933cf71adf133498991663370b753aac0049a151ed91fc3410a4879e58b064",
+    "templates/virtual-ko-gene-rank-lollipop/code/render.R": "2a44919829dd8a7ca09d36dae2f97b778097b0b0d152cc6ada3914a46e421bd8",
+    "interfaces/virtual-ko-gene-rank-table#columns": "4b3f77445a3f887eda0104cc085fee8d81912d8f49523ba1584ba57489bbe2e5",
+    "templates/virtual-ko-gene-rank-lollipop/example/virtual-ko-gene-rank-table.csv": "b2fc093b7550fa3ffed9ee79250ab771b561f401ba53891dc9ed86c873af0a95"
+  },
+  "outputs": {
+    "png": "5809254abebf4aa14e4f5d79aaa142b699fcbc87a7e6be721bded303fea1640c",
+    "pdf": "fd864f006272b3aca2c31b11b0ba96c171470ff2daed7edf570c2c572f8f4f97",
+    "svg": "0aa938428cb88b29b29826be64f9ab331df76c749975ad60cdbb71cd88be12bc"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

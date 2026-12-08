@@ -1802,3 +1802,5 @@
 ## [2026-12-08 08:13 UTC] acceptance check sctenifoldknk-virtual-knockout
 
 ## [2026-12-08 08:13 UTC] acceptance check gears-perturbation-prediction
+
+## [2026-12-08 08:51 UTC] verify virtual-ko-gene-rank-lollipop

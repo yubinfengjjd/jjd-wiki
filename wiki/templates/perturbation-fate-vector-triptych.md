@@ -38,7 +38,6 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] · [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]]
 - 语言：r
-- 数据域：virtual-cell
 - 标签：single-cell
 - 图型：[[chart-types/umap]]
 - 输入接口：[[interfaces/perturbation-vector-field-table|扰动流场与细胞命运偏移表]]

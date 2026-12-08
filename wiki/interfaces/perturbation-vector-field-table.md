@@ -68,7 +68,7 @@ columns:
 
 - 产出方法：[[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] · [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]]
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/perturbation-fate-vector-triptych|虚拟扰动发育流场与内积命运偏移三联图]]
 <!-- facts:end -->
 
 ## 含义

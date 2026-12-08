@@ -39,11 +39,10 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/sctenifoldknk-virtual-knockout|野生型单细胞调控网络虚拟敲除（scTenifoldKnk）]] · [[methods/genki-vgae-knockout|野生型变分图自编码器虚拟敲除（GenKI）]]
 - 语言：r
-- 数据域：virtual-cell
 - 标签：single-cell、machine-learning
 - 图型：[[chart-types/lollipop]]
 - 输入接口：[[interfaces/virtual-ko-gene-rank-table|虚拟敲除扰动基因排序表]]
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/sctenifoldknk-virtual-knockout|野生型单细胞调控网络虚拟敲除（scTenifoldKnk）]]（draft） · [[methods/genki-vgae-knockout|野生型变分图自编码器虚拟敲除（GenKI）]]（draft）
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/genki-vgae-knockout|野生型变分图自编码器虚拟敲除（GenKI）]]（draft） · [[methods/sctenifoldknk-virtual-knockout|野生型单细胞调控网络虚拟敲除（scTenifoldKnk）]]（draft）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。
