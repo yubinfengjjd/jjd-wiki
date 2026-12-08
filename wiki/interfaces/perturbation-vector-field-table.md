@@ -41,7 +41,8 @@ columns:
     required: false
   fate_prob_delta:
     type: float
-    description: 扰动后细胞通向目标终末命运的吸收概率变化量（RegVelo/CellRank 动力学口径）
+    description: 扰动后细胞命运/动力学偏移标量：允许 CellRank 终末命运吸收概率变化（cellrank_absorption_prob_delta）或
+      RegVelo 潜时间偏移（latent_time_shift_ko_minus_wt），须在 params_used.fate_metric 中显式声明
     required: false
   method_id:
     type: str
@@ -62,7 +63,7 @@ columns:
 | delta_2 | float | 必需 | 虚拟扰动诱导的二维流场位移向量 Y 分量（δy） |
 | pseudotime | float | 可选 | 野生型参考拟时序值（用于与扰动流场做内积评估分化阻滞或加速） |
 | inner_product | float | 可选 | 扰动流场与参考发育梯度内积（Perturbation Score：正值示促进分化，负值示阻滞或逆转） |
-| fate_prob_delta | float | 可选 | 扰动后细胞通向目标终末命运的吸收概率变化量（RegVelo/CellRank 动力学口径） |
+| fate_prob_delta | float | 可选 | 扰动后细胞命运/动力学偏移标量：允许 CellRank 终末命运吸收概率变化（cellrank_absorption_prob_delta）或 RegVelo 潜时间偏移（latent_time_shift_ko_minus_wt），须在 params_used.fate_metric 中显式声明 |
 | method_id | str | 可选 | 产出该表的虚拟细胞方法或实现分支标识 |
 
 - 产出方法：[[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] · [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]]

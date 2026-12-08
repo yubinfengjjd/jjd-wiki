@@ -1,21 +1,21 @@
-"""Systema + cell-eval + scPerturBench perturbation benchmark with mandatory simple baselines.
+"""Systema + cell-eval-aligned + scPerturBench perturbation benchmark with mandatory simple baselines.
 
 Evaluates single-cell / pseudobulk perturbation prediction models under BOTH:
   1. Classical control-centered reference frame (`ctrl_mean`: delta = x_p - mu_ctrl)
   2. Systema (Nature Biotechnology 2025) systematic-bias-corrected reference frame
-     (`systema_pert_mean`: delta_sys = x_p - mu_pert_loo, removing non-specific shared shift)
+     (`systema_pert_mean`: delta_sys = x_p - mu_pert_centroid, removing non-specific shared shift)
 
-Mandatory simple baselines (`ctrl_mean`, `pert_mean` / `dataset_mean`, `linear_additive`)
+Mandatory simple baselines (`ctrl_mean`, leave-one-out `pert_mean` / `dataset_mean`, `linear_additive`)
 are ALWAYS computed on the exact same observed split so no complex model can claim success
 without demonstrably beating trivial predictors.
 
-Six benchmark metric families (`cell-eval` + `scPerturBench` aligned):
+Six benchmark metric families (`cell-eval`-aligned PDS/DE-F1 reimplementation + `scPerturBench` metrics):
   - Mean shift correlation: `pearson_delta_ctrl`, `pearson_delta_systema`,
     `pearson_delta_ctrl_top20_de`, `pearson_delta_systema_top20_de`
   - Error magnitude: `mse_all`, `mse_top20_de`
   - Direction concordance: `direction_acc_top20`
   - Distribution fidelity: `edistance` (Energy distance), `mmd_rbf` (multi-bandwidth RBF MMD)
-  - Perturbation discrimination: `pds_discrimination` (cell-eval PDS rank score)
+  - Perturbation discrimination: `pds_discrimination` (cell-eval-aligned PDS rank score)
   - Differential expression recovery: `de_f1_overlap` (top-K DE F1 against ground-truth DE genes)
 """
 from __future__ import annotations
@@ -355,7 +355,7 @@ def run_perturbation_benchmark_eval(
         all_categories["linear_additive"] = "baseline_linear"
         lin_preds = _build_linear_additive_baseline(obs_means, ctrl_mean, eval_perts, ridge_alpha=float(ridge_alpha))
         all_model_mats["ctrl_mean"] = {p: np.repeat(ctrl_mean[None, :], obs_mats[p].shape[0], axis=0) for p in eval_perts}
-        all_model_mats["pert_mean"] = {p: np.repeat(pert_centroid[None, :], obs_mats[p].shape[0], axis=0) for p in eval_perts}
+        all_model_mats["pert_mean"] = {p: np.repeat(loo_pert_ref[p][None, :], obs_mats[p].shape[0], axis=0) for p in eval_perts}
         all_model_mats["linear_additive"] = {p: np.repeat(lin_preds[p][None, :], obs_mats[p].shape[0], axis=0) for p in eval_perts}
 
     for m_name, m_df in parsed_models.items():
@@ -462,7 +462,7 @@ def run_perturbation_benchmark_eval(
     )
 
     params: dict[str, Any] = {
-        "estimator": "Systema leave-one-out systematic-bias-corrected reference frame + cell-eval PDS/DE-F1 + scPerturBench E-distance/RBF-MMD + mandatory ctrl_mean/pert_mean/linear_additive baselines",
+        "estimator": "Systema perturbation-centroid systematic-bias-corrected reference frame + cell-eval-aligned PDS/DE-F1 reimplementation + scPerturBench E-distance/RBF-MMD + mandatory ctrl_mean, leave-one-out pert_mean, and linear_additive baselines",
         "estimator_scope": "Post-hoc quantitative benchmarking of perturbation expression prediction models against mandatory simple baselines; does not validate biological causality outside the evaluated split_regime",
         "dataset_id": str(dataset_id),
         "split_regime": str(split_regime),

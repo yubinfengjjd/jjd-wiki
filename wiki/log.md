@@ -1788,3 +1788,9 @@
 ## [2026-12-07 07:45 UTC] ready paper-2025-sun-hcc-cacnb1-workflow
 
 ## [2026-12-07 19:51 UTC] Item #299 Track B R2: align Sun 2025 skeleton contracts (19/95 across 9 ready templates) and refresh workflow facts
+
+## [2026-12-08 07:46 UTC] acceptance check perturbation-benchmark-eval
+
+## [2026-12-08 07:46 UTC] acceptance check regvelo-grn-knockout
+
+## [2026-12-08 07:46 UTC] acceptance check gears-perturbation-prediction

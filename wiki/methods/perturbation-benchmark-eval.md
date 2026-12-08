@@ -29,8 +29,8 @@ favorite: false
 method_kind: analysis
 purposes:
 - 虚拟细胞基准评测与反污染审计
-summary: 在经典 ctrl_mean 与 Systema 去系统偏移（留一扰动均值）双坐标系下，用 6 维指标（Pearson Δ、Top20 DE MSE/方向一致率、Energy
-  Distance/RBF-MMD、PDS 辨别度、DE F1）评测虚拟细胞扰动预测模型，并强制同表运行 ctrl_mean、pert_mean 与 linear_additive
+summary: 在经典 ctrl_mean 与 Systema 去系统偏移（全扰动质心 perturbation centroid）双坐标系下，用 6 维指标（Pearson Δ、Top20 DE MSE/方向一致率、Energy
+  Distance/RBF-MMD、cell-eval-aligned PDS/DE-F1 重实现）评测虚拟细胞扰动预测模型，并强制同表运行 ctrl_mean、留一法（leave-one-out）pert_mean 与 linear_additive
   简单基线计算净提升 baseline_delta。
 data_contract:
   input: 观测单细胞/伪批量扰动表达表（含 ctrl 对照与多条扰动）及待测模型预测表映射（DataFrame 或 CSV/TSV 路径）。
@@ -49,7 +49,7 @@ keywords:
 - baseline comparison
 implementations:
 - id: systema-celleval-perturbation-bench
-  title: Systema 去系统偏移 + cell-eval/scPerturBench 6 维基准与强制基线对照
+  title: Systema 去系统偏移 + cell-eval-aligned PDS/DE-F1 / scPerturBench 6 维基准与强制基线对照
   impl_tier: default
   language: Python
   modality: Perturb-seq / single-cell perturbation
@@ -83,7 +83,7 @@ next_steps: []
 
 ## 用途
 
-对任意虚拟细胞扰动转录组预测模型（如 `GEARS`、`STATE`、`PerturbNet`、`scGen`、`scGPT` 等）执行发表前严苛基准评测：同步输出经典 `ctrl_mean` 坐标系与 `Systema`（*Nat Biotechnol* 2025）去系统偏移坐标系下的 6 维指标，并强制同台运行 `ctrl_mean`、`pert_mean`（留一扰动均值）与 `linear_additive` 简单基线，防止因共享非特异应激偏移导致传统 `Pearson r` 虚高而误判模型有效。
+对任意虚拟细胞扰动转录组预测模型（如 `GEARS`、`STATE`、`PerturbNet`、`scGen`、`scGPT` 等）执行发表前严苛基准评测：同步输出经典 `ctrl_mean` 坐标系与 `Systema`（*Nat Biotechnol* 2025）去系统偏移全扰动质心（`perturbation centroid`）坐标系下的 6 维指标（含 `cell-eval-aligned PDS/DE-F1 reimplementation` 与 `scPerturBench` 分布距离），并强制同台运行 `ctrl_mean`、留一法（`leave-one-out`）`pert_mean` 与 `linear_additive` 简单基线，防止因共享非特异应激偏移导致传统 `Pearson r` 虚高而误判模型有效。
 
 ## 适用
 
@@ -104,9 +104,9 @@ next_steps: []
 
 1. 校验观测表与所有待测模型预测表的数值合法性、唯一 `cell_id` 与共同基因交集，强制按规范基因排序消除列顺序依赖。
 2. 仅依据观测扰动细胞 vs 观测对照细胞计算 Welch t 检验，无泄漏锁定每条扰动的真实 Top-K 差异表达（DE）基因索引。
-3. 为每条扰动计算留一扰动均值参考坐标系 `systema_pert_mean`（排除当前被测扰动防止信息泄漏），剥离共享非特异扰动偏移。
-4. 自动在完全相同的留出划分上生成三大强制简单基线：`ctrl_mean`、`pert_mean` 与 `linear_additive`（双基因 `A+B` 自动构造加性 `ctrl + ΔA + ΔB`，单基因采用闭式 L2 Ridge 收缩）。
-5. 逐模型逐扰动及全局宏平均（`ALL_MACRO_MEAN`）计算 11 项细粒度指标（覆盖 `cell-eval` PDS、DE F1、`scPerturBench` E-distance/RBF-MMD 与 `Systema` Pearson Δ），并按 `higher_is_better` 统一方向输出相对最强简单基线的净提升 `baseline_delta`。
+3. 基于全部被测扰动计算全扰动质心参考坐标系 `systema_pert_mean`（`perturbation centroid`，与 *Nat Biotechnol* 2025 Systema 原文一致，用于剥离共享非特异扰动偏移）；同时为 `pert_mean` 简单基线严格按留一法（`leave-one-out`）计算参考预测均值，排除当前被测扰动真值以彻底杜绝测试集泄漏。
+4. 自动在完全相同的留出划分上生成三大强制简单基线：`ctrl_mean`、留一法 `pert_mean` 与 `linear_additive`（双基因 `A+B` 自动构造加性 `ctrl + ΔA + ΔB`，单基因采用闭式 L2 Ridge 收缩）。
+5. 逐模型逐扰动及全局宏平均（`ALL_MACRO_MEAN`）计算 11 项细粒度指标（覆盖 `cell-eval-aligned PDS/DE-F1 reimplementation`、`scPerturBench` E-distance/RBF-MMD 与 `Systema` Pearson Δ），并按 `higher_is_better` 统一方向输出相对最强简单基线的净提升 `baseline_delta`。
 
 ## 代码
 

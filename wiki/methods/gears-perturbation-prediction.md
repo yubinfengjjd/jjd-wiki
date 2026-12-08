@@ -116,7 +116,7 @@ next_steps:
 
 ## 代码
 
-入口为 `code/gears_pyg_perturbation.py:run_gears_pyg_perturbation`。内置零侵入 `_SeriesIndexableCSR` 兼容层，使原生 `cell-gears 0.1.2` 在 `scipy >= 1.14` 与 `pandas >= 2.2` 下无需修改第三方库即可无缝运行。
+入口为 `code/gears_pyg_perturbation.py:run_gears_pyg_perturbation`。内置零侵入 `_SeriesIndexableCSR` 兼容层，使原生 `cell-gears 0.1.2` 在 `scipy >= 1.14` 与 `pandas >= 2.2` 下无需修改第三方库即可无缝运行。注意：当前入库离线合成验证运行于 `use_local_graphs=True`（严格仅基于训练集细胞构建局部共表达图，无测试集泄漏）；生产默认 `use_local_graphs=False`（原生 Gene Ontology + 共表达双图路径）需外网下载或预置本地 GO 图缓存文件。
 
 ## 输出
 
@@ -125,7 +125,7 @@ next_steps:
 ## 参数
 
 - `epochs` / `hidden_size` / `batch_size`：生产默认 `20` / `64` / `32`。
-- `use_local_graphs`：生产默认 `False`（使用官方 GO + 共表达图）；离线或合成基因集验证时可显式置 `True` 以在训练集细胞上无泄漏构建局部共表达图。
+- `use_local_graphs`：生产默认 `False`（原生 GO + 共表达双图路径，需外网或预置 GO 图缓存）；当前入库离线合成验证运行于 `True`（仅在训练集细胞上无泄漏构建局部共表达图）。
 - `seed`：随机种子，默认 `42`。
 
 ## 上一步 / 下一步

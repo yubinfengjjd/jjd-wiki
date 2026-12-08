@@ -17,7 +17,8 @@ picks:
 - id: methods/gears-perturbation-prediction
   note: Wave 1 · 单基因与双基因组合扰动表达外推与 GI 协同预测（GEARS）
 - id: methods/perturbation-benchmark-eval
-  note: Wave 1 · 强制去系统偏移基准防线（Systema + cell-eval + scPerturBench + 线性/均值基线）
+  note: Wave 1 · 强制去系统偏移基准防线（Systema 全扰动质心 + cell-eval-aligned PDS/DE-F1 + scPerturBench
+    + 留一法均值/线性基线）
 tags:
 - single-cell
 - machine-learning
@@ -124,8 +125,9 @@ steps:
   - methods/perturbation-benchmark-eval
   next_steps: []
   preconditions:
-  - 必须同时报告经典 ctrl_mean 坐标系与 Systema 去系统偏移（pert_mean）坐标系指标，严禁只报偏高的传统 Pearson r(delta_ctrl)
-  - 必须同表给出 ctrl_mean、pert_mean（dataset_mean）与 linear_additive 简单基线及净提升 baseline_delta，跑不赢简单基线不得宣称复杂模型有效
+  - 必须同时报告经典 ctrl_mean 坐标系与 Systema 去系统偏移（全扰动质心 perturbation centroid）坐标系指标，严禁只报偏高的传统
+    Pearson r(delta_ctrl)
+  - 必须同表给出 ctrl_mean、留一法（leave-one-out）pert_mean 与 linear_additive 简单基线及净提升 baseline_delta，跑不赢简单基线不得宣称复杂模型有效
   - Top-20 DE 基因集必须仅从真实观测差异表达定义（或明确锁定评估基因集），禁止按模型自身预测排序挑选评估子集
 ---
 # 虚拟细胞与计算机内扰动预测全链路决策树（Virtual Cell Playbook）
@@ -147,7 +149,7 @@ steps:
 | [[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] | note | draft | Wave 1 · 转录因子虚拟敲除信号传播与二维分化流场偏移（CellOracle） |
 | [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]] | note | draft | Wave 1 · 剪接动力学 ODE 与先验 GRN 联合虚拟敲除及命运偏移（RegVelo） |
 | [[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]] | note | draft | Wave 1 · 单基因与双基因组合扰动表达外推与 GI 协同预测（GEARS） |
-| [[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]] | note | draft | Wave 1 · 强制去系统偏移基准防线（Systema + cell-eval + scPerturBench + 线性/均值基线） |
+| [[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]] | note | draft | Wave 1 · 强制去系统偏移基准防线（Systema 全扰动质心 + cell-eval-aligned PDS/DE-F1 + scPerturBench + 留一法均值/线性基线） |
 <!-- facts:end -->
 
 ## 7 大标准中间表接口与可视化骨架对接

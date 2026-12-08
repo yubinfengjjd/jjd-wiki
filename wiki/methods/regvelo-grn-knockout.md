@@ -53,7 +53,6 @@ implementations:
   dependencies:
   - regvelo
   - scvelo
-  - cellrank
   - torch
   - scanpy
   - anndata

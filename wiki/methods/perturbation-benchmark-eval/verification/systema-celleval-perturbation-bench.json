@@ -3,14 +3,14 @@
   "implementation": "systema-celleval-perturbation-bench",
   "method_id": "perturbation-benchmark-eval",
   "state": "passed",
-  "verified_at": "2026-12-08T00:25:50+00:00",
-  "scope": "Systema + cell-eval + scPerturBench perturbation benchmark verification with mandatory ctrl_mean/pert_mean/linear_additive baselines and 8-item negative counterexample matrix.",
+  "verified_at": "2026-12-08T07:43:14+00:00",
+  "scope": "Systema perturbation-centroid + cell-eval-aligned PDS/DE-F1 reimplementation + scPerturBench perturbation benchmark verification with mandatory ctrl_mean, leave-one-out pert_mean, and linear_additive baselines and 9-item negative counterexample matrix.",
   "command": "<PYTHON> -X utf8 example/verify_systema-celleval-perturbation-bench.py --code code --example example --out <TMP_OUT>",
-  "driver_sha256": "02f792b5e277d00ee4fea23a699164185657037e616e4619b7f2ebda6e7a52de",
+  "driver_sha256": "36aefcf871062851471b2f280b479f4cf05c992bdc20007954a149f5c67aba31",
   "checks": [
     "systema_trap_parrot_ctrl_r=0.9121_vs_systema_r=0.0457",
     "specific_model_systema_r=0.9879_pds=1.0000_edist=0.2952",
-    "mandatory_baselines_present=ctrl_mean,pert_mean,linear_additive",
+    "mandatory_baselines_present=ctrl_mean,pert_mean(LOO),linear_additive",
     "n_metrics=11_all_finite_in_domain=true",
     "counterexample_1_shuffle_invariance=PASS",
     "counterexample_2_dual_entry_symmetry=PASS",
@@ -19,22 +19,23 @@
     "counterexample_5_non_colliding_column_names=PASS",
     "counterexample_6_exact_metric_domains_and_systema_trap=PASS",
     "counterexample_7_production_defaults_preserved=PASS",
-    "counterexample_8_explicit_zero_1gene_17digit_precision=PASS"
+    "counterexample_8_explicit_zero_1gene_17digit_precision=PASS",
+    "counterexample_9_pert_mean_loo_no_leakage_mse_A=100.0_mse_B=100.0=PASS"
   ],
   "environment": {
-    "python_version": "3.10.22 | packaged by Anaconda, Inc. | (main, Oct 29 2026, 20:28:38) [MSC v.1942 64 bit (AMD64)]",
+    "python_version": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
     "runtime": "Python",
     "runner": "<PYTHON>",
     "platform": "Windows"
   },
   "files": {
-    "code/systema_celleval_bench.py": "e5333d2b356f27d4d32efbaa69ef1a542ad5a5610f03280c406d9cffee613afc"
+    "code/systema_celleval_bench.py": "ae6e95269755b123b4fbb4caef00d5e8fc173769a4c68e8dca6e39633ce4ea42"
   },
   "output_sha256": {
-    "checks.json": "c715bf112a1f5da1f3cf55c5b1b21e2f727bdff6a626c9a4360ab1ccf828bfd8",
-    "params_used.json": "c40148233ee42546169a8eaf27f5d1ca878f320fcbaf56add002a880a33d6448",
-    "perturbation_benchmark_scores.csv": "f052d8c35e25fba2cb0e00c301808f7ee4ba2480e88dd836782ceb8699ed2d7a",
-    "perturbation_benchmark_scores.tsv": "44b1c69eb11bf40be8e331921d2769fe01b854aad5e42b00851b4d1d1ecd6481"
+    "checks.json": "fd446c53caf9c63daf6c5f336dc3bb86b616dcac28b04eeafc9bbb3cf43d5898",
+    "params_used.json": "86d849398c807a9dbb6006d55500ba09fb632aa28d1108a02bd5b1120cca94e3",
+    "perturbation_benchmark_scores.csv": "632b80871791aaea0231e8165e382174f9689772b747d9509326f3493258d6db",
+    "perturbation_benchmark_scores.tsv": "5817af462f812cb61cbc52416da555f0871f12c8263d99ea7aa9817884cda5d6"
   },
   "params_used_verified": true,
   "params_used_source": "params_used.json",

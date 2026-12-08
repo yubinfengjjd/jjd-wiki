@@ -262,17 +262,56 @@ def main() -> None:
     )
     assert t8_mse == 0.0
 
+    # Counterexample Test 9: Strict leave-one-out pert_mean baseline (zero test-set leakage on 2-pert toy A=(10,0), B=(0,10))
+    toy_obs = pd.DataFrame(
+        {
+            "cell_id": ["c1", "c2", "a1", "a2", "b1", "b2"],
+            "perturbation": ["ctrl", "ctrl", "A+ctrl", "A+ctrl", "B+ctrl", "B+ctrl"],
+            "G0": [0.0, 0.0, 10.0, 10.0, 0.0, 0.0],
+            "G1": [0.0, 0.0, 0.0, 0.0, 10.0, 10.0],
+        }
+    )
+    toy_pred = pd.DataFrame(
+        {
+            "cell_id": ["pa1", "pa2", "pb1", "pb2"],
+            "perturbation": ["A+ctrl", "A+ctrl", "B+ctrl", "B+ctrl"],
+            "G0": [10.0, 10.0, 0.0, 0.0],
+            "G1": [0.0, 0.0, 10.0, 10.0],
+        }
+    )
+    res_t9 = run_perturbation_benchmark_eval(toy_obs, {"oracle_toy": toy_pred}, tmp_work / "t9_loo", top_k_de=2)
+    t9_df = res_t9["scores"]
+    mse_pm_a = float(
+        t9_df.loc[
+            (t9_df["model_name"] == "pert_mean")
+            & (t9_df["perturbation"] == "A+ctrl")
+            & (t9_df["metric_name"] == "mse_all"),
+            "metric_value",
+        ].iloc[0]
+    )
+    mse_pm_b = float(
+        t9_df.loc[
+            (t9_df["model_name"] == "pert_mean")
+            & (t9_df["perturbation"] == "B+ctrl")
+            & (t9_df["metric_name"] == "mse_all"),
+            "metric_value",
+        ].iloc[0]
+    )
+    assert math.isclose(mse_pm_a, 100.0, rel_tol=0.0, abs_tol=1e-10), f"LOO pert_mean leakage on A: expected 100.0, got {mse_pm_a}"
+    assert math.isclose(mse_pm_b, 100.0, rel_tol=0.0, abs_tol=1e-10), f"LOO pert_mean leakage on B: expected 100.0, got {mse_pm_b}"
+
     shutil.rmtree(tmp_work, ignore_errors=True)
 
     payload = {
         "scope": (
-            "Systema + cell-eval + scPerturBench perturbation benchmark verification with mandatory "
-            "ctrl_mean/pert_mean/linear_additive baselines and 8-item negative counterexample matrix."
+            "Systema perturbation-centroid + cell-eval-aligned PDS/DE-F1 reimplementation + scPerturBench "
+            "perturbation benchmark verification with mandatory ctrl_mean, leave-one-out pert_mean, and "
+            "linear_additive baselines and 9-item negative counterexample matrix."
         ),
         "checks": [
             f"systema_trap_parrot_ctrl_r={parrot_ctrl_r:.4f}_vs_systema_r={parrot_sys_r:.4f}",
             f"specific_model_systema_r={good_sys_r:.4f}_pds={good_pds:.4f}_edist={good_edist:.4f}",
-            "mandatory_baselines_present=ctrl_mean,pert_mean,linear_additive",
+            "mandatory_baselines_present=ctrl_mean,pert_mean(LOO),linear_additive",
             f"n_metrics={len(METRIC_SPECS)}_all_finite_in_domain=true",
             "counterexample_1_shuffle_invariance=PASS",
             "counterexample_2_dual_entry_symmetry=PASS",
@@ -282,6 +321,7 @@ def main() -> None:
             "counterexample_6_exact_metric_domains_and_systema_trap=PASS",
             "counterexample_7_production_defaults_preserved=PASS",
             "counterexample_8_explicit_zero_1gene_17digit_precision=PASS",
+            f"counterexample_9_pert_mean_loo_no_leakage_mse_A={mse_pm_a:.1f}_mse_B={mse_pm_b:.1f}=PASS",
         ],
         "environment": {"python_version": sys.version.splitlines()[0]},
     }
