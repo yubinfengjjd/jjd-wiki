@@ -2,7 +2,7 @@
 type: template
 id: perturbation-fate-vector-triptych
 title: 虚拟扰动发育流场与内积命运偏移三联图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/celloracle-tf-knockout
@@ -41,7 +41,7 @@ favorite: false
 - 标签：single-cell
 - 图型：[[chart-types/umap]]
 - 输入接口：[[interfaces/perturbation-vector-field-table|扰动流场与细胞命运偏移表]]
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]]（draft） · [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]]（draft）
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]]（ready） · [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]]（ready）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。
@@ -65,7 +65,7 @@ favorite: false
 
 ## 数据要求
 
-### vector_field（perturbation-vector-field-table.csv）：单细胞二维嵌入坐标、虚拟扰动状态转移向量与内积命运偏移评分表 [[interfaces/perturbation-vector-field-table|扰动流场与细胞命运偏移表]]
+### vector_field（perturbation-vector-field-table.csv）：单细胞二维嵌入坐标、虚拟扰动状态转移向量与内积命运偏移评分表（cell_id, perturbation, cell_type, embed_1, embed_2, delta_1, delta_2, [pseudotime, inner_product, fate_prob_delta, method_id]） [[interfaces/perturbation-vector-field-table|扰动流场与细胞命运偏移表]]
 
 | 列 | 类型 | 必需 | 含义 |
 |---|---|---|---|
@@ -76,17 +76,17 @@ favorite: false
 | embed_2 | float | 必需 | 二维低维嵌入第二坐标（如 UMAP_2 或 ForceAtlas2_2） |
 | delta_1 | float | 必需 | 虚拟扰动诱导的二维流场位移向量 X 分量（δx） |
 | delta_2 | float | 必需 | 虚拟扰动诱导的二维流场位移向量 Y 分量（δy） |
-| pseudotime | float | 可选 | 野生型参考拟时序值（用于重建 Panel A 发育流场参考箭头） |
-| inner_product | float | 可选 | 扰动流场与参考发育梯度内积（Perturbation Score，零点居中） |
-| fate_prob_delta | float | 可选 | 扰动后细胞通向目标终末命运的吸收概率变化量（RegVelo/CellRank 口径） |
-| method_id | str | 可选 | 产出该表的虚拟细胞方法分支标识 |
+| pseudotime | float | 可选 | 野生型参考拟时序值（用于与扰动流场做内积评估分化阻滞或加速） |
+| inner_product | float | 可选 | 扰动流场与参考发育梯度内积（Perturbation Score：正值示促进分化，负值示阻滞或逆转） |
+| fate_prob_delta | float | 可选 | 扰动后细胞命运/动力学偏移标量：允许 CellRank 终末命运吸收概率变化（cellrank_absorption_prob_delta）或 RegVelo 潜时间偏移（latent_time_shift_ko_minus_wt），须在 params_used.fate_metric 中显式声明 |
+| method_id | str | 可选 | 产出该表的虚拟细胞方法或实现分支标识 |
 
 ### 可覆盖的 style
 
 - `width_in`：`12.6`
 - `height_in`：`4.5`
 - `dpi`：`300`
-- `score_col`：`"inner_product"`（可选 `"fate_prob_delta"`）
+- `score_col`：`"inner_product"`
 - `grid_n`：`14`
 - `arrow_scale`：`0.92`
 - `arrow_color`：`"#111111"`
@@ -95,12 +95,12 @@ favorite: false
 - `div_low_color`：`"#2166AC"`
 - `div_mid_color`：`"#F7F7F7"`
 - `div_high_color`：`"#B2182B"`
-- `cluster_palette`：色盲安全 8 色向量
+- `cluster_palette`：`["#3B7EA1", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#7F7F7F", "#8C564B"]`
 - `embed_label`：`"UMAP"`
 - `font_family`：`"sans"`
 - `base_size`：`10.2`
 - `show_cluster_labels`：`true`
-- `legend_position`：`"bottom"`（可选 `"top"`）
+- `legend_position`：`"bottom"`
 - `title`：`""`
 - `panel_a_title`：`"Reference Developmental Flow"`
 - `panel_b_title`：`"In Silico KO Vector Field"`

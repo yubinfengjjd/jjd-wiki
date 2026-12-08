@@ -2,7 +2,7 @@
 type: method
 id: celloracle-tf-knockout
 title: 转录因子虚拟敲除信号传播流场（CellOracle）
-status: draft
+status: ready
 tags:
 - single-cell
 data_domains:
@@ -77,7 +77,7 @@ next_steps:
 - 分析用途：调控网络、动力学与跨模态虚拟细胞
 - 输入接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
 - 输出接口：[[interfaces/perturbation-vector-field-table|扰动流场与细胞命运偏移表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/perturbation-fate-vector-triptych|虚拟扰动发育流场与内积命运偏移三联图]]（draft）
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/perturbation-fate-vector-triptych|虚拟扰动发育流场与内积命运偏移三联图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/celloracle-tf-knockout/code/celloracle_tf_ko_field.py](/files/wiki/methods/celloracle-tf-knockout/code/celloracle_tf_ko_field.py)
 - 下一步分析导航（Step N → Step N+1）：

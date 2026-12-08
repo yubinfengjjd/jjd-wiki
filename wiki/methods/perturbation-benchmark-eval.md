@@ -2,7 +2,7 @@
 type: method
 id: perturbation-benchmark-eval
 title: 虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）
-status: draft
+status: ready
 tags:
 - single-cell
 - machine-learning
@@ -73,7 +73,7 @@ next_steps: []
 - 分析用途：虚拟细胞基准评测与反污染审计
 - 输入接口：[[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]]
 - 输出接口：[[interfaces/perturbation-benchmark-score-table|虚拟细胞扰动模型基准评测表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/perturbation-benchmark-systema-heatmap|虚拟细胞扰动模型去偏移综合评测热图与基线红线图]]（draft）
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/perturbation-benchmark-systema-heatmap|虚拟细胞扰动模型去偏移综合评测热图与基线红线图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/perturbation-benchmark-eval/code/systema_celleval_bench.py](/files/wiki/methods/perturbation-benchmark-eval/code/systema_celleval_bench.py)
 

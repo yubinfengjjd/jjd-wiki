@@ -144,12 +144,12 @@ steps:
 <!-- facts:start -->
 | 条目 | 级别 | 状态 | 说明 |
 |---|---|---|---|
-| [[methods/sctenifoldknk-virtual-knockout|野生型单细胞调控网络虚拟敲除（scTenifoldKnk）]] | note | draft | Wave 1 · 野生型零扰动数据虚拟敲除（R 4.5.0 原生 PCNet + 张量去噪 + 流形对齐） |
-| [[methods/genki-vgae-knockout|野生型变分图自编码器虚拟敲除（GenKI）]] | note | draft | Wave 1 · 野生型零扰动数据变分图自编码器虚拟敲除（PyTorch/PyG VGAE） |
-| [[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] | note | draft | Wave 1 · 转录因子虚拟敲除信号传播与二维分化流场偏移（CellOracle） |
-| [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]] | note | draft | Wave 1 · 剪接动力学 ODE 与先验 GRN 联合虚拟敲除及命运偏移（RegVelo） |
-| [[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]] | note | draft | Wave 1 · 单基因与双基因组合扰动表达外推与 GI 协同预测（GEARS） |
-| [[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]] | note | draft | Wave 1 · 强制去系统偏移基准防线（Systema 全扰动质心 + cell-eval-aligned PDS/DE-F1 + scPerturBench + 留一法均值/线性基线） |
+| [[methods/sctenifoldknk-virtual-knockout|野生型单细胞调控网络虚拟敲除（scTenifoldKnk）]] | L2 | ready · 可用 | Wave 1 · 野生型零扰动数据虚拟敲除（R 4.5.0 原生 PCNet + 张量去噪 + 流形对齐） |
+| [[methods/genki-vgae-knockout|野生型变分图自编码器虚拟敲除（GenKI）]] | L2 | ready · 可用 | Wave 1 · 野生型零扰动数据变分图自编码器虚拟敲除（PyTorch/PyG VGAE） |
+| [[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] | L2 | ready · 可用 | Wave 1 · 转录因子虚拟敲除信号传播与二维分化流场偏移（CellOracle） |
+| [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]] | L2 | ready · 可用 | Wave 1 · 剪接动力学 ODE 与先验 GRN 联合虚拟敲除及命运偏移（RegVelo） |
+| [[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]] | L2 | ready · 可用 | Wave 1 · 单基因与双基因组合扰动表达外推与 GI 协同预测（GEARS） |
+| [[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]] | L2 | ready · 可用 | Wave 1 · 强制去系统偏移基准防线（Systema 全扰动质心 + cell-eval-aligned PDS/DE-F1 + scPerturBench + 留一法均值/线性基线） |
 <!-- facts:end -->
 
 ## 7 大标准中间表接口与可视化骨架对接

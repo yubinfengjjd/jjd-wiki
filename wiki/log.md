@@ -1810,3 +1810,5 @@
 ## [2026-12-08 08:51 UTC] verify perturbation-response-gi-panel
 
 ## [2026-12-08 08:51 UTC] verify perturbation-benchmark-systema-heatmap
+
+## [2026-12-08 08:52 UTC] ready 10: sctenifoldknk-virtual-knockout, celloracle-tf-knockout, regvelo-grn-knockout, gears-perturbation-prediction, genki-vgae-knockout, perturbation-benchmark-eval, virtual-ko-gene-rank-lollipop, perturbation-fate-vector-triptych, perturbation-response-gi-panel, perturbation-benchmark-systema-he

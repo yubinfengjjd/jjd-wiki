@@ -31,10 +31,6 @@
 
 ### draft
 
-- [[templates/perturbation-response-gi-panel|单与组合扰动表达预测校验与遗传互作象限双联图]]
-- [[templates/perturbation-fate-vector-triptych|虚拟扰动发育流场与内积命运偏移三联图]]
-- [[templates/perturbation-benchmark-systema-heatmap|虚拟细胞扰动模型去偏移综合评测热图与基线红线图]]
-- [[templates/virtual-ko-gene-rank-lollipop|野生型虚拟敲除受扰动基因排序棒棒糖与FDR双联图]]
 
 ### ready
 
@@ -65,6 +61,7 @@
 - [[templates/seurat-faceted-multibox-dotplot|分面独立多框标志基因气泡点图（Seurat风格+谱系色条）]]
 - [[templates/ml-decile-calibration-curve|十分位校准曲线+左上框图例]]
 - [[templates/split-half-violin-raincloud-box|半小提琴嵌白箱线雨云对比图]]
+- [[templates/perturbation-response-gi-panel|单与组合扰动表达预测校验与遗传互作象限双联图]]
 - [[templates/ml-single-roc-bootstrap-ci|单模型pROC+Bootstrap置信带]]
 - [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]
 - [[templates/infercnv-chromosome-heatmap|单细胞全染色体拷贝数变异（inferCNV）分裂热图]]
@@ -112,9 +109,12 @@
 - [[templates/cellchat-zero-collision-circle|细胞通讯零碰撞定向圆环网络图（计数与权重双模式）]]
 - [[templates/seurat-classic-openaxis-dotplot|经典开放 L 轴 Seurat 标志基因气泡点图]]
 - [[templates/classic-grouped-boxplot-outliers-bh|经典开放轴留离群点与预计算 BH 星号分组箱线图]]
+- [[templates/perturbation-fate-vector-triptych|虚拟扰动发育流场与内积命运偏移三联图]]
+- [[templates/perturbation-benchmark-systema-heatmap|虚拟细胞扰动模型去偏移综合评测热图与基线红线图]]
 - [[templates/beeswarm-median-iqr-brackets|蜂群散点+中位IQR与P括号]]
 - [[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]
 - [[templates/cellchat-dual-cohort-highlight-bubble|跨双队列配受体通讯概率对比气泡图（支持双色标高亮）]]
+- [[templates/virtual-ko-gene-rank-lollipop|野生型虚拟敲除受扰动基因排序棒棒糖与FDR双联图]]
 - [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]
 - [[templates/roe-centered-colorbar-heatmap|顶居中色条 Ro/e 与有符号 Z-score 富集矩阵热图]]
 - [[templates/ml-prob-threshold-boxplot|预测概率空心箱线+冻结阈值]]
@@ -125,15 +125,6 @@
 
 ## 分析家族
 
-### draft
-
-- [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]] — 调用原生 RegVelo 1.0.0（PyTorch CUDA + scVelo）将剪接动力学（spliced/unspliced）神经常微分方程与先验 TF-target 调控矩阵耦合，执行计算机内 TF 调控权重清零模拟（in_silico_block_simulation）并投影至二维扰动速度场与潜时间偏移，输出标准 perturbation-vector-field-table。
-- [[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]] — 调用原生 cell-gears（PyTorch Geometric CUDA）双图神经网络（基因共表达图 + Gene Ontology 生物学知识图），基于 Perturb-seq 单细胞扰动数据预测未见单基因与双基因组合扰动表达谱及相对加性模型的遗传互作（GI）协同分数，输出标准 perturbation-response-profile-table。
-- [[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]] — 在经典 ctrl_mean 与 Systema 去系统偏移（全扰动质心 perturbation centroid）双坐标系下，用 6 维指标（Pearson Δ、Top20 DE MSE/方向一致率、Energy Distance/RBF-MMD、cell-eval-aligned PDS/DE-F1 重实现）评测虚拟细胞扰动预测模型，并强制同表运行 ctrl_mean、留一法（leave-one-out）pert_mean 与 linear_additive 简单基线计算净提升 baseline_delta。
-- [[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] — 调用原生 CellOracle 0.20.0 在单细胞转录组与基础 TF-target 调控网络上拟合细胞群特异 Ridge/Bagging GRN，执行多步线性信号传播（simulate_shift）并将转移概率投影至二维分化流场及拟时序梯度内积（Perturbation Score），输出标准 perturbation-vector-field-table。
-- [[methods/sctenifoldknk-virtual-knockout|野生型单细胞调控网络虚拟敲除（scTenifoldKnk）]] — 仅基于野生型单细胞计数矩阵，调用原生 R 包 scTenifoldKnk 2.0.0 构建多子采样主成分回归网络（PCNet）、CANDECOMP/PARAFAC 张量去噪、虚拟清零靶基因调控边并执行拉普拉斯流形对齐与卡方检验，输出标准 virtual-ko-gene-rank-table。
-- [[methods/genki-vgae-knockout|野生型变分图自编码器虚拟敲除（GenKI）]] — 仅基于野生型 scRNA-seq 数据，调用原生 GenKI 在 pcNet 调控图上训练 PyTorch Geometric 变分图自编码器（VGAE），虚拟移除靶基因节点调控边并比较 WT vs KO 潜空间高斯分布 KL 散度与置换零分布，输出标准 virtual-ko-gene-rank-table。
-
 ### ready
 
 - [[methods/bulk-expression-preprocessing|Bulk 转录组表达定量、探针重注释与批次校正]] — 完成 Bulk RNA-seq 原始 Counts 向 TPM/FPKM 的标化换算、芯片探针向 Gene Symbol/lncRNA 的重注释、子集表达矩阵提取与多队列 limma/ComBat 批次效应校正；已内置原生 R `limma::removeBatchEffect` 可执行实现并在真实 TCGA-PAAD 队列验证。
@@ -142,6 +133,8 @@
 - [[methods/rna-velocity|RNA 速度与细胞速率向量场分析]] — 推断单细胞转录动态方向与细胞速率向量场：支持基于 spliced/unspliced 剪接动力学的 scVelo，以及无需内含子计数的 VECTOR（PCA 分位数极化 + UMAP 网格方向流场）和 scTour（PyTorch VAE + Neural ODE 潜空间细胞速率向量场），后者两套原生实现已在真实 PDAC 切片实跑验证。
 - [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] — 面向临床二分类结局（如淋巴结转移 pN1 vs pN0）执行患者级零交集分层划分、折内独立标准化与向量化 Rao 稳定性特征筛选、多算法组合嵌套交叉验证选型、固定方向 pROC 评估（levels=c(0,1), direction="<" 杜绝 AUC 翻转）及折外冻结 Youden 阈值泛化验证（含患者级 Bootstrap 95% CI）。
 - [[methods/coexpression-ppi-network|共表达网络（WGCNA）与分子互作网络分析]] — 基于标准化表达谱构建基因共表达网络（Spearman/WGCNA）识别核心枢纽基因 1-hop 邻域与性状关联模块，并结合 STRING/PPI 证据挖掘候选生物标志物集合；已封装 Spearman 共表达网络与 Hub 模块打分 Python 实现。
+- [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]] — 调用原生 RegVelo 1.0.0（PyTorch CUDA + scVelo）将剪接动力学（spliced/unspliced）神经常微分方程与先验 TF-target 调控矩阵耦合，执行计算机内 TF 调控权重清零模拟（in_silico_block_simulation）并投影至二维扰动速度场与潜时间偏移，输出标准 perturbation-vector-field-table。
+- [[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]] — 调用原生 cell-gears（PyTorch Geometric CUDA）双图神经网络（基因共表达图 + Gene Ontology 生物学知识图），基于 Perturb-seq 单细胞扰动数据预测未见单基因与双基因组合扰动表达谱及相对加性模型的遗传互作（GI）协同分数，输出标准 perturbation-response-profile-table。
 - [[methods/batch-integration|单细胞批次整合]] — 在保留生物学差异的前提下对齐多样本/跨数据集技术批次，内置 Seurat 锚点整合、SCP Harmony 封装与原生 R harmony::RunHarmony 独立可执行实现（3 套已验证 R 实现）。
 - [[methods/cell-clustering|单细胞聚类分析]] — 在低维嵌入上构建邻居图并划分 cluster；cluster 是分析单位，不是细胞类型。
 - [[methods/cell-quality-control|单细胞质量控制]] — 按显式阈值计算逐细胞 UMI、基因数与线粒体/核糖体比例以标记 Pass/Fail（SCP RunCellQC），并内置原生 R ROGUE 转录组熵模型定量单细胞聚簇纯度与亚群异质性（2 套已验证 R 实现）。
@@ -164,7 +157,11 @@
 - [[methods/cell-cell-communication|细胞通讯与配受体网络分析]] — 基于已注释单细胞或空间转录组推断细胞亚群间配体-受体互作概率、信号通路层级强度及发送/接收角色；已封装原生 R CellChat 2.2 通讯网络与 Python CellPhoneDB 风格置换检验互作推断（3 套已验证 R/Python 实现）。
 - [[methods/immune-infiltration-tme|肿瘤微环境与免疫浸润评估]] — 基于 Bulk 转录组表达谱结合单细胞参考图谱（BayesPrism 贝叶斯 in silico 反卷积）及 CIBERSORT/ssGSEA/ESTIMATE 等策略定量肿瘤微环境细胞浸润丰度，并关联分子分型与临床预后；已内置原生 R BayesPrism 可执行实现并在真实 TCGA-PAAD 队列验证。
 - [[methods/drug-sensitivity-repositioning|药物敏感性预测、CMap 重定位与靶点关联分析]] — 基于体外细胞系药敏特征库（GDSC/CTRP/PRISM）、Bulk 队列 pRRophetic 岭回归药敏预测、单细胞药敏重定位模拟（beyondcell PSc）及 DepMap CRISPR 基因依赖性验证预测细胞亚群与分子分型的治疗脆弱性；已内置原生 R beyondcell 单细胞与 pRRophetic Bulk CTRP 两条可执行实现。
+- [[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]] — 在经典 ctrl_mean 与 Systema 去系统偏移（全扰动质心 perturbation centroid）双坐标系下，用 6 维指标（Pearson Δ、Top20 DE MSE/方向一致率、Energy Distance/RBF-MMD、cell-eval-aligned PDS/DE-F1 重实现）评测虚拟细胞扰动预测模型，并强制同表运行 ctrl_mean、留一法（leave-one-out）pert_mean 与 linear_additive 简单基线计算净提升 baseline_delta。
 - [[methods/molecular-subtyping-clustering|表达谱无监督聚类、分子分型与降维排序]] — 面向 Bulk 转录组、单细胞与多组学矩阵执行无监督分层聚类、共识聚类（ConsensusClusterPlus / MOVICS 等分子分型）、多供体 GeneNMF 瘤内共识元程序分解（含 SVD 矩阵秩预检与 UCell 活性评分）以及 PCA/PCoA/PERMANOVA(Adonis) 群落与亚型方差解释分析。
+- [[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] — 调用原生 CellOracle 0.20.0 在单细胞转录组与基础 TF-target 调控网络上拟合细胞群特异 Ridge/Bagging GRN，执行多步线性信号传播（simulate_shift）并将转移概率投影至二维分化流场及拟时序梯度内积（Perturbation Score），输出标准 perturbation-vector-field-table。
+- [[methods/sctenifoldknk-virtual-knockout|野生型单细胞调控网络虚拟敲除（scTenifoldKnk）]] — 仅基于野生型单细胞计数矩阵，调用原生 R 包 scTenifoldKnk 2.0.0 构建多子采样主成分回归网络（PCNet）、CANDECOMP/PARAFAC 张量去噪、虚拟清零靶基因调控边并执行拉普拉斯流形对齐与卡方检验，输出标准 virtual-ko-gene-rank-table。
+- [[methods/genki-vgae-knockout|野生型变分图自编码器虚拟敲除（GenKI）]] — 仅基于野生型 scRNA-seq 数据，调用原生 GenKI 在 pcNet 调控图上训练 PyTorch Geometric 变分图自编码器（VGAE），虚拟移除靶基因节点调控边并比较 WT vs KO 潜空间高斯分布 KL 散度与置换零分布，输出标准 virtual-ko-gene-rank-table。
 - [[methods/set-intersection-and-group-stats|集合交集与通用组间统计分析]] — 提供多集合交集定量（Venn / UpSet）、多变量两两相关性与距离检验、组间分布假设检验（Wilcoxon / Kruskal-Wallis / PERMANOVA）及探索性降维排序（PCA / PCoA）的通用分析规范与模板桥接。
 
 ## 组合流程

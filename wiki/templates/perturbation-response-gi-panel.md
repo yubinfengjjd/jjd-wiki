@@ -2,7 +2,7 @@
 type: template
 id: perturbation-response-gi-panel
 title: 单与组合扰动表达预测校验与遗传互作象限双联图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/gears-perturbation-prediction
@@ -41,7 +41,7 @@ favorite: false
 - 标签：single-cell、machine-learning
 - 图型：[[chart-types/scatter]]
 - 输入接口：[[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]]
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]]（draft）
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]]（ready）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。
@@ -64,29 +64,29 @@ favorite: false
 
 ## 数据要求
 
-### response_profile（perturbation-response-profile-table.csv）：单基因与双基因组合扰动转录组响应预测与真实观测对照表 [[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]]
+### response_profile（perturbation-response-profile-table.csv）：单基因与双基因组合扰动转录组响应预测与真实观测对照表（perturbation, perturbation_type, gene, pred_mean, ctrl_mean, delta_pred, [obs_mean, delta_obs, pred_std, gi_synergy_score, cell_type, method_id]） [[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]]
 
 | 列 | 类型 | 必需 | 含义 |
 |---|---|---|---|
-| perturbation | str | 必需 | 扰动条件标识（单基因如 GENE1+ctrl 或双基因组合 GENE1+GENE2） |
+| perturbation | str | 必需 | 扰动条件标识（单基因如 GENE1+ctrl、双基因组合如 GENE1+GENE2 或药物+浓度） |
 | perturbation_type | str | 必需 | 扰动类型（single_ko、double_ko、crispri、crispra、drug 或 cytokine） |
 | gene | str | 必需 | 预测表达变化的响应基因符号 |
-| pred_mean | float | 必需 | 扰动后模型预测表达均值 |
+| pred_mean | float | 必需 | 扰动后模型预测的表达均值（与输入归一化尺度一致，如 log1p CP10K） |
 | ctrl_mean | float | 必需 | 未扰动对照细胞群体表达均值 |
-| delta_pred | float | 必需 | 模型预测相对对照表达变化量（pred_mean − ctrl_mean） |
-| obs_mean | float | 可选 | 留出测试集真实观测表达均值 |
-| delta_obs | float | 可选 | 留出测试集真实观测表达变化量（obs_mean − ctrl_mean） |
-| pred_std | float | 可选 | 模型预测不确定度或集成标准差 |
-| gi_synergy_score | float | 可选 | 双基因组合扰动相对加性模型的遗传互作（GI）非线性偏移分数 |
+| delta_pred | float | 必需 | 模型预测相对对照表达变化量（pred_mean - ctrl_mean） |
+| obs_mean | float | 可选 | 留出测试集真实观测表达均值（纯未见扰动外推无真值时可缺省） |
+| delta_obs | float | 可选 | 留出测试集真实观测表达变化量（obs_mean - ctrl_mean） |
+| pred_std | float | 可选 | 模型预测不确定度或跨细胞/集成标准差 |
+| gi_synergy_score | float | 可选 | 双基因组合扰动的遗传互作（GI）非线性协同/拮抗偏移分数（相对加性模型） |
 | cell_type | str | 可选 | 细胞类型或细胞系上下文 |
-| method_id | str | 可选 | 产出该表的虚拟细胞方法分支标识 |
+| method_id | str | 可选 | 产出该表的虚拟细胞方法或实现分支标识 |
 
 ### 可覆盖的 style
 
 - `width_in`：`11.0`
 - `height_in`：`4.9`
 - `dpi`：`300`
-- `focus_perturbation`：`""`（留空自动选主双基因组合）
+- `focus_perturbation`：`""`
 - `top_k_label`：`10`
 - `top_k_gi_label`：`10`
 - `gi_threshold`：`0.22`

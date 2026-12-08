@@ -2,7 +2,7 @@
 type: template
 id: perturbation-benchmark-systema-heatmap
 title: 虚拟细胞扰动模型去偏移综合评测热图与基线红线图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/perturbation-benchmark-eval
@@ -42,7 +42,7 @@ favorite: false
 - 标签：single-cell、machine-learning、diagnostic-roc
 - 图型：[[chart-types/heatmap]]
 - 输入接口：[[interfaces/perturbation-benchmark-score-table|虚拟细胞扰动模型基准评测表]]
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]]（draft）
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]]（ready）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。
@@ -67,26 +67,26 @@ favorite: false
 
 ## 数据要求
 
-### benchmark_scores（perturbation-benchmark-score-table.csv）：虚拟细胞扰动模型多指标多坐标系基准评测汇总表 [[interfaces/perturbation-benchmark-score-table|虚拟细胞扰动模型基准评测表]]
+### benchmark_scores（perturbation-benchmark-score-table.csv）：虚拟细胞扰动模型多指标多坐标系基准评测汇总表（model_name, model_category, dataset_id, split_regime, perturbation, metric_name, reference_frame, metric_value, [baseline_delta], higher_is_better, n_genes_eval） [[interfaces/perturbation-benchmark-score-table|虚拟细胞扰动模型基准评测表]]
 
 | 列 | 类型 | 必需 | 含义 |
 |---|---|---|---|
-| model_name | str | 必需 | 被评测虚拟细胞模型或强制简单基线名称 |
+| model_name | str | 必需 | 被评测虚拟细胞模型或强制简单基线名称（含 ctrl_mean、dataset_mean、linear_additive） |
 | model_category | str | 必需 | 模型归类（baseline_null、baseline_linear、grn_mechanistic、gnn_perturbation、foundation_model 或 generative_flow） |
 | dataset_id | str | 必需 | 评测数据集或交叉验证折标识 |
-| split_regime | str | 必需 | 泛化测试划分情景 |
+| split_regime | str | 必需 | 泛化测试划分情景（seen_cell_unseen_pert、unseen_cell_seen_pert、unseen_combo 或 in_distribution） |
 | perturbation | str | 必需 | 单条扰动标识或全局宏平均汇总标识（ALL_MACRO_MEAN） |
-| metric_name | str | 必需 | 评测指标名称 |
-| reference_frame | str | 必需 | 评估参考坐标系（systema_pert_mean、ctrl_mean、distribution 或 raw_expression） |
+| metric_name | str | 必需 | 评测指标名称（如 pearson_delta_ctrl、pearson_delta_systema、mse_top20_de、direction_acc_top20、edistance、mmd_rbf、pds_discrimination、de_f1_overlap） |
+| reference_frame | str | 必需 | 评估参考坐标系（ctrl_mean、systema_pert_mean、raw_expression 或 distribution） |
 | metric_value | float | 必需 | 该模型在指定情景与指标上的实测数值 |
-| baseline_delta | float | 可选 | 相对同情景强制简单基线的净提升量 |
-| higher_is_better | str | 必需 | 指标方向标识（true 表示越大越好，false 表示越小越好） |
-| n_genes_eval | int | 必需 | 参与该指标计算的有效评估基因数 |
+| baseline_delta | float | 可选 | 相对同情景强制简单基线的净提升量（按 higher_is_better 折算为正优负劣） |
+| higher_is_better | str | 必需 | 指标方向标识（true 表示越大越好，如 Pearson/PDS/F1；false 表示越小越好，如 MSE/E-distance/MMD） |
+| n_genes_eval | int | 必需 | 参与该指标计算的有效评估基因数（如全基因或 Top-20 差异基因） |
 
 ### 可覆盖的 style
 
-- `width_in`：`null`（留空按格宽与标签长度自适应计算）
-- `height_in`：`null`（留空按模型数与列名自适应计算）
+- `width_in`：`null`
+- `height_in`：`null`
 - `dpi`：`300`
 - `cell_w_mm`：`13.5`
 - `cell_h_mm`：`9.2`
@@ -99,7 +99,7 @@ favorite: false
 - `bar_model_color`：`"#2C6B9E"`
 - `bar_baseline_color`：`"#8C96A0"`
 - `bar_beat_color`：`"#1B7837"`
-- `category_palette`：各类别十六进制配色对象
+- `category_palette`：`{"gnn_perturbation": "#1B7837", "generative_flow": "#762A83", "grn_mechanistic": "#2166AC", "foundation_model": "#D95F02", "baseline_linear": "#636363", "baseline_null": "#BDBDBD"}`
 - `show_cell_values`：`true`
 - `sort_by_composite`：`true`
 - `font_family`：`"sans"`
