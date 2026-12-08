@@ -141,7 +141,40 @@ def main() -> int:
             assert fn_ban not in src, f"Forbidden inline stat test '{fn_ban}' found in render.R"
         print("PASS  6_zero_path_leaks_and_no_inline_tests")
 
-    print("ALL_TESTS_PASSED (6/6)")
+        # 7. Zero-sample category legend completeness (all legend dot glyphs present even with 0 rows in subset)
+        d7 = tmp / "d_zero_cat"
+        d7.mkdir()
+        n7 = 16
+        # Panel A: strictly positive obs & pred (0 Down-concordant, 0 Discordant)
+        # Panel B: only Additive and Synergy (0 Buffering, 0 Epistasis)
+        d_obs7 = np.linspace(0.25, 1.60, n7)
+        d_pred7 = np.linspace(0.22, 1.55, n7)
+        gi7 = np.array([0.02] * 10 + [0.35, 0.42, 0.48, 0.52, 0.58, 0.62])
+        pd.DataFrame({
+            "perturbation": ["G00+G01"] * n7,
+            "perturbation_type": ["double_ko"] * n7,
+            "gene": [f"G{i:02d}" for i in range(n7)],
+            "pred_mean": 1.2 + d_pred7,
+            "ctrl_mean": [1.2] * n7,
+            "delta_pred": d_pred7,
+            "obs_mean": 1.2 + d_obs7,
+            "delta_obs": d_obs7,
+            "gi_synergy_score": gi7,
+            "cell_type": ["K562"] * n7,
+        }).to_csv(d7 / CSV_NAME, index=False)
+        o7 = tmp / "out_zero_cat"
+        r7, _ = _run(d7, o7, {"dpi": 150})
+        assert r7.returncode == 0, f"Zero-category legend render failed: {r7.stderr}"
+        p7 = json.loads((o7 / "params_used.json").read_text(encoding="utf-8"))
+        assert p7["gi_regime_counts"].get("Buffering", 0) == 0
+        assert p7["gi_regime_counts"].get("Epistasis", 0) == 0
+        svg7 = (o7 / "figure.svg").read_text(encoding="utf-8").lower()
+        # Every zero-count legend category hex fill MUST still be rendered on SVG circle glyphs!
+        for hex_col in ("#b2182b", "#2166ac", "#7f8c8d", "#7b3294", "#b8c2cc"):
+            assert hex_col in svg7, f"Missing zero-count legend dot color {hex_col} in figure.svg!"
+        print("PASS  7_zero_sample_category_legend_dots_intact")
+
+    print("ALL_TESTS_PASSED (7/7)")
     return 0
 
 

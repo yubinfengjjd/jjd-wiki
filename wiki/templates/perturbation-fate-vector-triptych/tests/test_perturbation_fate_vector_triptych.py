@@ -141,7 +141,38 @@ def main() -> int:
             assert fn_ban not in src, f"Forbidden inline stat test '{fn_ban}' found in render.R"
         print("PASS  5_zero_path_leaks_and_no_inline_tests")
 
-    print("ALL_TESTS_PASSED (5/5)")
+        # 6. Non-isotropic aspect (< 0.35) arrow bounds + partial-NA pseudotime alignment regression
+        d6 = tmp / "d_non_iso"
+        d6.mkdir()
+        rng6 = np.random.default_rng(108)
+        n6 = 70
+        x6 = np.linspace(0.05, 5.10, n6) + rng6.normal(0, 0.08, n6)
+        y6 = np.linspace(0.0, 1.15, n6) * 0.4 + rng6.normal(0.3, 0.22, n6)
+        pt6 = np.linspace(0.0, 1.0, n6)
+        pt6[[3, 17, 42]] = np.nan  # partial NA pseudotime must not recycle vectors
+        pd.DataFrame({
+            "cell_id": [f"CELL{i:02d}" for i in range(n6)],
+            "perturbation": ["TF_FLAT_KO"] * n6,
+            "cell_type": ["Prog" if i < 35 else "Diff" for i in range(n6)],
+            "embed_1": x6,
+            "embed_2": y6,
+            "delta_1": rng6.uniform(-1.1, 1.0, n6),
+            "delta_2": rng6.uniform(-0.85, 0.85, n6),
+            "pseudotime": pt6,
+            "inner_product": np.nan,
+            "fate_prob_delta": np.nan,
+        }).to_csv(d6 / CSV_NAME, index=False)
+        o6 = tmp / "out_non_iso"
+        r6, _ = _run(d6, o6, {"dpi": 150})
+        assert r6.returncode == 0, f"Non-isotropic render failed: {r6.stderr}"
+        p6 = json.loads((o6 / "params_used.json").read_text(encoding="utf-8"))
+        assert p6["use_fixed_aspect"] is False and p6["aspect_ratio"] < 0.35
+        assert p6["arrows_within_bounds"] is True, "Non-isotropic arrows escaped (x_lim, y_lim)!"
+        assert p6["n_dev_arrows"] > 0 and p6["n_ko_arrows"] > 0
+        assert p6["active_score_column"] == "computed_dev_alignment"
+        print("PASS  6_non_isotropic_aspect_arrows_within_bounds_and_partial_na_pt")
+
+    print("ALL_TESTS_PASSED (6/6)")
     return 0
 
 

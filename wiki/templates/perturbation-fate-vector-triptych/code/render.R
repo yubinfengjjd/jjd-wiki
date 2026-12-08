@@ -53,16 +53,15 @@ recycle_pal <- function(pal, n) {
 }
 
 # Deterministic Gaussian-kernel grid smoother for vector fields (pure geometric visualization)
-smooth_vector_grid <- function(x, y, vx, vy, x_lim, y_lim, grid_n = 14L, arrow_scale = 0.92) {
+smooth_vector_grid <- function(x, y, vx, vy, x_lim, y_lim, grid_n = 14L, arrow_scale = 0.92, use_fixed_aspect = TRUE) {
   x_span <- max(diff(x_lim), 1e-6)
   y_span <- max(diff(y_lim), 1e-6)
-  gx <- seq(x_lim[1L] + 0.04 * x_span, x_lim[2L] - 0.04 * x_span, length.out = grid_n)
-  gy <- seq(y_lim[1L] + 0.04 * y_span, y_lim[2L] - 0.04 * y_span, length.out = grid_n)
+  gx <- seq(x_lim[1L] + 0.06 * x_span, x_lim[2L] - 0.06 * x_span, length.out = grid_n)
+  gy <- seq(y_lim[1L] + 0.08 * y_span, y_lim[2L] - 0.06 * y_span, length.out = grid_n)
   step_x <- if (grid_n > 1L) diff(gx)[1L] else x_span * 0.1
   step_y <- if (grid_n > 1L) diff(gy)[1L] else y_span * 0.1
   sigma_x <- step_x * 0.72
   sigma_y <- step_y * 0.72
-  step_len <- sqrt(step_x^2 + step_y^2)
 
   grid_df <- expand.grid(gx = gx, gy = gy)
   n_g <- nrow(grid_df)
@@ -100,21 +99,76 @@ smooth_vector_grid <- function(x, y, vx, vy, x_lim, y_lim, grid_n = 14L, arrow_s
   mvy <- out_vy[keep]
   mmag <- mag[keep]
 
-  # Scale robustly so 90th-percentile arrow length equals arrow_scale * grid step
-  ref_mag <- as.numeric(stats::quantile(mmag, probs = 0.90, names = FALSE, na.rm = TRUE))
-  if (!is.finite(ref_mag) || ref_mag <= 1e-12) ref_mag <- max(mmag)
-  target_len <- step_len * arrow_scale
-  cap_len <- step_len * arrow_scale * 1.25
+  if (isTRUE(use_fixed_aspect)) {
+    # Isotropic scaling when coord_fixed(ratio = 1) holds
+    step_len <- sqrt(step_x^2 + step_y^2)
+    ref_mag <- as.numeric(stats::quantile(mmag, probs = 0.90, names = FALSE, na.rm = TRUE))
+    if (!is.finite(ref_mag) || ref_mag <= 1e-12) ref_mag <- max(mmag)
+    target_len <- step_len * arrow_scale
+    cap_len <- step_len * arrow_scale * 1.18
 
-  scaled_x <- mvx / ref_mag * target_len
-  scaled_y <- mvy / ref_mag * target_len
-  scaled_len <- sqrt(scaled_x^2 + scaled_y^2)
-  shrink <- ifelse(scaled_len > cap_len, cap_len / scaled_len, 1.0)
-  scaled_x <- scaled_x * shrink
-  scaled_y <- scaled_y * shrink
+    scaled_x <- mvx / ref_mag * target_len
+    scaled_y <- mvy / ref_mag * target_len
+    scaled_len <- sqrt(scaled_x^2 + scaled_y^2)
+    shrink <- ifelse(scaled_len > cap_len, cap_len / scaled_len, 1.0)
+    scaled_x <- scaled_x * shrink
+    scaled_y <- scaled_y * shrink
+    rel_mag <- mmag / ref_mag
+  } else {
+    # Visual-normalized coordinate scaling for non-isotropic embeddings (aspect < 0.45 or > 2.2)
+    # Preserves true screen-space vector angles while capping per-axis lengths to grid step_x / step_y
+    uvx <- mvx / x_span
+    uvy <- mvy / y_span
+    umag <- sqrt(uvx^2 + uvy^2)
+    ref_u <- as.numeric(stats::quantile(umag, probs = 0.90, names = FALSE, na.rm = TRUE))
+    if (!is.finite(ref_u) || ref_u <= 1e-12) ref_u <- max(umag)
+    u_step <- sqrt((step_x / x_span)^2 + (step_y / y_span)^2)
+    u_target <- u_step * arrow_scale * 0.88
+    u_cap <- u_step * arrow_scale * 1.08
 
-  # Filter tiny visual dust arrows (< 12% of ref magnitude)
-  vis <- (mmag / ref_mag) >= 0.12
+    ux_s <- uvx / ref_u * u_target
+    uy_s <- uvy / ref_u * u_target
+    ulen <- sqrt(ux_s^2 + uy_s^2)
+    shrink <- ifelse(ulen > u_cap, u_cap / ulen, 1.0)
+    scaled_x <- ux_s * shrink * x_span
+    scaled_y <- uy_s * shrink * y_span
+    rel_mag <- umag / ref_u
+  }
+
+  # Strict boundary clamping: guarantee EVERY arrow endpoint stays inside safe plot area
+  # and never clips canvas borders or penetrates bottom-left tidydr L-axis corridor
+  safe_x_lo <- x_lim[1L] + 0.025 * x_span
+  safe_x_hi <- x_lim[2L] - 0.025 * x_span
+  safe_y_lo <- y_lim[1L] + 0.045 * y_span
+  safe_y_hi <- y_lim[2L] - 0.025 * y_span
+  l_axis_x_hi <- x_lim[1L] + 0.24 * x_span
+  l_axis_y_hi <- y_lim[1L] + 0.24 * y_span
+
+  for (i in seq_along(scaled_x)) {
+    sx <- res$gx[i]
+    sy <- res$gy[i]
+    dx <- scaled_x[i]
+    dy <- scaled_y[i]
+    t_max <- 1.0
+    if (dx < 0 && (sx + dx) < safe_x_lo) t_max <- min(t_max, max(0.0, (safe_x_lo - sx) / dx))
+    if (dx > 0 && (sx + dx) > safe_x_hi) t_max <- min(t_max, max(0.0, (safe_x_hi - sx) / dx))
+    if (dy < 0 && (sy + dy) < safe_y_lo) t_max <- min(t_max, max(0.0, (safe_y_lo - sy) / dy))
+    if (dy > 0 && (sy + dy) > safe_y_hi) t_max <- min(t_max, max(0.0, (safe_y_hi - sy) / dy))
+    # Prevent penetration into bottom-left tidydr L-axis corner box
+    ex <- sx + dx * t_max
+    ey <- sy + dy * t_max
+    if (ex < l_axis_x_hi && ey < l_axis_y_hi && !(sx < l_axis_x_hi && sy < l_axis_y_hi)) {
+      tx <- if (dx < 0 && sx >= l_axis_x_hi) max(0.0, (l_axis_x_hi - sx) / dx) else 1.0
+      ty <- if (dy < 0 && sy >= l_axis_y_hi) max(0.0, (l_axis_y_hi - sy) / dy) else 1.0
+      t_max <- min(t_max, max(tx, ty) * 0.95)
+    }
+    scaled_x[i] <- dx * t_max
+    scaled_y[i] <- dy * t_max
+  }
+
+  # Filter tiny visual dust arrows (< 12% of ref magnitude) and near-zero clamped stubs
+  final_u <- sqrt((scaled_x / x_span)^2 + (scaled_y / y_span)^2)
+  vis <- (rel_mag >= 0.12) & (final_u >= 0.008)
   data.frame(
     x    = res$gx[vis],
     y    = res$gy[vis],
@@ -227,8 +281,8 @@ if (any(!is.finite(df$embed_1)) || any(!is.finite(df$embed_2)) ||
   stop("Non-finite values detected in required numeric columns (embed_1, embed_2, delta_1, delta_2).")
 }
 
-# Separate optional WT/Control rows from primary KO perturbation rows
-perts <- unique(df$perturbation[nzchar(df$perturbation)])
+# Separate optional WT/Control rows from primary KO perturbation rows (sorted for permutation invariance)
+perts <- sort(unique(df$perturbation[nzchar(df$perturbation)]))
 ctrl_perts <- perts[tolower(perts) %in% c("wt", "control", "ctrl", "wildtype")]
 ko_perts <- setdiff(perts, ctrl_perts)
 focus_pert <- if (length(ko_perts) > 0L) ko_perts[1L] else perts[1L]
@@ -255,13 +309,15 @@ ct_cols <- setNames(recycle_pal(style$cluster_palette, n_clusters), levels(df_ko
 # Adaptive grid density for small cell counts
 eff_grid_n <- min(grid_n, max(6L, as.integer(round(sqrt(nrow(df_ko)) * 0.85))))
 
-# Shared equal-box bounds across ALL 3 panels (Iron Law 8A)
+# Shared equal-box bounds across ALL 3 panels (Iron Law 8A), leaving clean corridor for tidydr L-axes
 x_rng <- range(df_ko$embed_1, finite = TRUE)
 y_rng <- range(df_ko$embed_2, finite = TRUE)
 x_span <- max(diff(x_rng), 1e-4)
 y_span <- max(diff(y_rng), 1e-4)
-x_lim <- x_rng + c(-0.08, 0.08) * x_span
-y_lim <- y_rng + c(-0.08, 0.08) * y_span
+aspect_ratio <- y_span / x_span
+use_fixed_aspect <- (aspect_ratio >= 0.45 && aspect_ratio <= 2.2)
+x_lim <- x_rng + c(if (use_fixed_aspect) -0.09 else -0.14, 0.08) * x_span
+y_lim <- y_rng + c(if (use_fixed_aspect) -0.10 else -0.22, 0.10) * y_span
 
 # Developmental reference vectors for Panel A
 dev_mode <- "none"
@@ -269,19 +325,22 @@ arrows_dev <- data.frame(x = numeric(0), y = numeric(0), xend = numeric(0), yend
 if (!is.null(df_wt) && nrow(df_wt) >= 5L) {
   dev_mode <- "explicit_wt_vectors"
   arrows_dev <- smooth_vector_grid(df_wt$embed_1, df_wt$embed_2, df_wt$delta_1, df_wt$delta_2,
-                                   x_lim, y_lim, grid_n = eff_grid_n, arrow_scale = arrow_scale)
+                                   x_lim, y_lim, grid_n = eff_grid_n, arrow_scale = arrow_scale,
+                                   use_fixed_aspect = use_fixed_aspect)
 } else if (sum(is.finite(df_ko$pseudotime)) >= 5L && diff(range(df_ko$pseudotime, na.rm = TRUE)) > 1e-9) {
   dev_mode <- "pseudotime_spatial_gradient"
   ok_pt <- is.finite(df_ko$pseudotime)
   gvec <- pseudotime_gradient_vectors(df_ko$embed_1[ok_pt], df_ko$embed_2[ok_pt], df_ko$pseudotime[ok_pt],
                                       k_nn = min(18L, max(5L, as.integer(nrow(df_ko) * 0.08))))
   arrows_dev <- smooth_vector_grid(df_ko$embed_1[ok_pt], df_ko$embed_2[ok_pt], gvec$vx, gvec$vy,
-                                   x_lim, y_lim, grid_n = eff_grid_n, arrow_scale = arrow_scale)
+                                   x_lim, y_lim, grid_n = eff_grid_n, arrow_scale = arrow_scale,
+                                   use_fixed_aspect = use_fixed_aspect)
 }
 
 # KO perturbation vectors for Panel B
 arrows_ko <- smooth_vector_grid(df_ko$embed_1, df_ko$embed_2, df_ko$delta_1, df_ko$delta_2,
-                                x_lim, y_lim, grid_n = eff_grid_n, arrow_scale = arrow_scale)
+                                x_lim, y_lim, grid_n = eff_grid_n, arrow_scale = arrow_scale,
+                                use_fixed_aspect = use_fixed_aspect)
 
 # Score column for Panel C (strict zero-centered diverging scale)
 active_score_col <- score_col
@@ -294,7 +353,9 @@ if (all(!is.finite(df_ko[[active_score_col]]))) {
     if (dev_mode == "pseudotime_spatial_gradient") {
       active_score_col <- "computed_dev_alignment"
       g_norm <- sqrt(gvec$vx^2 + gvec$vy^2) + 1e-9
-      df_ko$computed_dev_alignment <- (df_ko$delta_1 * (gvec$vx / g_norm) + df_ko$delta_2 * (gvec$vy / g_norm))
+      df_ko$computed_dev_alignment <- NA_real_
+      df_ko$computed_dev_alignment[ok_pt] <- (df_ko$delta_1[ok_pt] * (gvec$vx / g_norm) +
+                                              df_ko$delta_2[ok_pt] * (gvec$vy / g_norm))
     } else {
       active_score_col <- "vector_magnitude_signed"
       df_ko$vector_magnitude_signed <- df_ko$delta_1
@@ -337,8 +398,6 @@ dr_theme <- function() {
     )
 }
 
-aspect_ratio <- y_span / x_span
-use_fixed_aspect <- (aspect_ratio >= 0.45 && aspect_ratio <= 2.2)
 coord_layer <- if (use_fixed_aspect) {
   ggplot2::coord_fixed(ratio = 1, xlim = x_lim, ylim = y_lim, clip = "on")
 } else {
@@ -541,6 +600,14 @@ if (requireNamespace("svglite", quietly = TRUE)) {
   grDevices::dev.off()
 }
 
+all_arrows <- dplyr::bind_rows(arrows_dev, arrows_ko)
+arrows_within_bounds <- if (nrow(all_arrows) > 0L) {
+  all(all_arrows$xend >= x_lim[1L] & all_arrows$xend <= x_lim[2L] &
+      all_arrows$yend >= y_lim[1L] & all_arrows$yend <= y_lim[2L])
+} else {
+  TRUE
+}
+
 params_used <- list(
   template_id = "perturbation-fate-vector-triptych",
   interface = "perturbation-vector-field-table",
@@ -553,6 +620,9 @@ params_used <- list(
   developmental_flow_mode = dev_mode,
   n_dev_arrows = nrow(arrows_dev),
   n_ko_arrows = nrow(arrows_ko),
+  arrows_within_bounds = arrows_within_bounds,
+  aspect_ratio = round(aspect_ratio, 5),
+  use_fixed_aspect = use_fixed_aspect,
   effective_grid_n = eff_grid_n,
   active_score_column = active_score_col,
   score_symmetric_limit = round(vmax, 6),

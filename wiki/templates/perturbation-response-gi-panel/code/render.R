@@ -247,7 +247,8 @@ if (has_obs) {
   p_a <- p_a +
     ggplot2::geom_point(
       ggplot2::aes(fill = conc_group),
-      shape = 21, colour = "#1A1A1A", stroke = 0.42, size = pt_sz_a, alpha = 0.92
+      shape = 21, colour = "#1A1A1A", stroke = 0.42, size = pt_sz_a, alpha = 0.92,
+      show.legend = TRUE
     ) +
     ggrepel::geom_label_repel(
       data = lbl_a,
@@ -282,7 +283,9 @@ if (has_obs) {
         "Discordant"      = as.character(style$discordant_color)
       ),
       name = NULL, drop = FALSE,
-      guide = ggplot2::guide_legend(override.aes = list(size = 2.9, stroke = 0.42))
+      guide = ggplot2::guide_legend(
+        override.aes = list(shape = 21, size = 2.9, colour = "#1A1A1A", stroke = 0.42, alpha = 0.95)
+      )
     ) +
     ggplot2::scale_x_continuous(
       limits = ax_lim, labels = function(v) fmt_minus(format(round(v, 2), trim = TRUE)),
@@ -397,8 +400,20 @@ if (nrow(df_gi_src) >= 3L) {
   )
 
   # Subtle shaded additive band so non-additive GI hits stand out clearly
+  # Order rows so Additive renders underneath and non-Additive hits render crisply on top,
+  # using a single unified legend-bearing geom_point(show.legend = TRUE) so zero-count categories
+  # ALWAYS display their colored dot glyph in ggplot2 3.5+/4.0!
+  df_b_ord <- df_b %>%
+    dplyr::mutate(
+      is_hit = (gi_regime != "Additive"),
+      pt_sz_row = ifelse(is_hit, pt_sz_b * 1.08, pt_sz_b * 0.88),
+      pt_alpha_row = ifelse(is_hit, 0.95, 0.78),
+      pt_stroke_row = ifelse(is_hit, 0.48, 0.30)
+    ) %>%
+    dplyr::arrange(is_hit, gene)
+
   set.seed(42L)
-  p_b <- ggplot2::ggplot(df_b, ggplot2::aes(x = delta_add, y = gi_synergy_score)) +
+  p_b <- ggplot2::ggplot(df_b_ord, ggplot2::aes(x = delta_add, y = gi_synergy_score)) +
     ggplot2::annotate(
       "rect", xmin = -Inf, xmax = Inf, ymin = -gi_thr, ymax = gi_thr,
       fill = "#F2F4F7", alpha = 0.72
@@ -407,14 +422,13 @@ if (nrow(df_gi_src) >= 3L) {
     ggplot2::geom_vline(xintercept = 0, colour = "#8C96A0", linetype = "dotted", linewidth = 0.45) +
     ggplot2::geom_hline(yintercept = c(-gi_thr, gi_thr), colour = "#444444", linetype = "dashed", linewidth = 0.48) +
     ggplot2::geom_point(
-      data = df_b %>% dplyr::filter(gi_regime == "Additive"),
       ggplot2::aes(fill = gi_regime),
-      shape = 21, colour = "#555555", stroke = 0.30, size = pt_sz_b * 0.88, alpha = 0.78
-    ) +
-    ggplot2::geom_point(
-      data = df_b %>% dplyr::filter(gi_regime != "Additive"),
-      ggplot2::aes(fill = gi_regime),
-      shape = 21, colour = "#111111", stroke = 0.48, size = pt_sz_b * 1.08, alpha = 0.95
+      shape = 21,
+      colour = ifelse(df_b_ord$is_hit, "#111111", "#555555"),
+      stroke = df_b_ord$pt_stroke_row,
+      size   = df_b_ord$pt_sz_row,
+      alpha  = df_b_ord$pt_alpha_row,
+      show.legend = TRUE
     ) +
     ggrepel::geom_label_repel(
       data = lbl_b,
@@ -453,7 +467,9 @@ if (nrow(df_gi_src) >= 3L) {
     ) +
     ggplot2::scale_fill_manual(
       values = gi_cols, name = NULL, drop = FALSE,
-      guide = ggplot2::guide_legend(override.aes = list(size = 2.9, stroke = 0.42))
+      guide = ggplot2::guide_legend(
+        override.aes = list(shape = 21, size = 2.9, colour = "#1A1A1A", stroke = 0.42, alpha = 0.95)
+      )
     ) +
     ggplot2::scale_colour_manual(values = gi_cols, guide = "none") +
     ggplot2::scale_x_continuous(

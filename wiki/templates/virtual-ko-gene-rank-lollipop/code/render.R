@@ -130,8 +130,8 @@ if (any(!is.finite(df$distance)) || any(!is.finite(df$z_score)) || any(!is.finit
   stop("Non-finite values detected in required numeric columns (distance, z_score, p_adj, rank).")
 }
 
-# Deterministic ordering: primarily by rank, tie-break by descending z_score then gene symbol
-ko_targets <- unique(df$perturbation_gene[nzchar(df$perturbation_gene)])
+# Deterministic ordering: sorted target list + rank tie-break by descending z_score then gene symbol
+ko_targets <- sort(unique(df$perturbation_gene[nzchar(df$perturbation_gene)]))
 primary_target <- ko_targets[1L]
 df <- df %>%
   dplyr::filter(perturbation_gene == primary_target) %>%
@@ -434,9 +434,19 @@ p_b <- ggplot2::ggplot(bar_df, ggplot2::aes(x = neg_log10fdr, y = gene_disp)) +
   )
 
 if (show_fc_badge) {
+  # Avoid collision between non-significant bar Z-score labels and the dashed FDR line at fdr_line_x
+  bar_df <- bar_df %>%
+    dplyr::mutate(
+      badge_x = ifelse(
+        neg_log10fdr < fdr_line_x & (neg_log10fdr + x_max_b * 0.24 >= fdr_line_x),
+        fdr_line_x + x_max_b * 0.025,
+        neg_log10fdr + x_max_b * 0.02
+      )
+    )
   p_b <- p_b +
     ggplot2::geom_text(
-      ggplot2::aes(x = neg_log10fdr + x_max_b * 0.02, label = val_badge),
+      data = bar_df,
+      ggplot2::aes(x = badge_x, y = gene_disp, label = val_badge),
       hjust = 0, size = max(2.2, min(base_size * 0.25, 3.0 - max(0, k_bar - 18) * 0.04)),
       colour = "#222222", family = font_family
     )
