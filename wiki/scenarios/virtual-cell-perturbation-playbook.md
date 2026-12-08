@@ -2,7 +2,7 @@
 type: scenario
 id: virtual-cell-perturbation-playbook
 title: 虚拟细胞与计算机内扰动预测全链路决策树（Virtual Cell Playbook）
-status: draft
+status: ready
 data_domains:
 - virtual-cell
 picks:
