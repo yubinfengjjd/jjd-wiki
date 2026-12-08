@@ -1816,3 +1816,5 @@
 ## [2026-12-08 08:53 UTC] chore(item303): mark virtual-cell-perturbation-playbook ready and refresh Wave 1 catalog/index
 
 ## [2026-12-08 10:38 UTC] acceptance check methods/prnet-chemical-perturbation
+
+## [2026-12-08 10:38 UTC] acceptance check methods/squidiff-diffusion-trajectory
