@@ -1,0 +1,48 @@
+{
+  "template_id": "perturbation-response-gi-panel",
+  "interface": "perturbation-response-profile-table",
+  "input_file": "perturbation-response-profile-table.csv",
+  "focus_perturbation": "CEBPA+KLF1",
+  "cell_type": "K562",
+  "method_id": "gears-pyg-perturbation",
+  "n_genes": 48,
+  "panel_a_mode": "pred_vs_obs_scatter",
+  "panel_b_mode": "gi_quadrant",
+  "additive_baseline_source": "sum_of_constituent_single_ko",
+  "descriptive_metrics": {
+    "pearson_r": 0.9717,
+    "rmse": 0.1656,
+    "direction_concordance_pct": 93.75
+  },
+  "gi_regime_counts": {
+    "Synergy": 10,
+    "Buffering": 10,
+    "Epistasis": 6,
+    "Additive": 22
+  },
+  "style_effective": {
+    "width_in": 11,
+    "height_in": 4.9,
+    "dpi": 300,
+    "focus_perturbation": "",
+    "top_k_label": 10,
+    "top_k_gi_label": 10,
+    "gi_threshold": 0.22,
+    "epistasis_add_tol": 0.18,
+    "show_errorbars": true,
+    "up_color": "#B2182B",
+    "down_color": "#2166AC",
+    "discordant_color": "#7F8C8D",
+    "synergy_color": "#B2182B",
+    "buffering_color": "#2166AC",
+    "epistasis_color": "#7B3294",
+    "additive_color": "#B8C2CC",
+    "font_family": "sans",
+    "base_size": 10.5,
+    "frame_style": "box",
+    "legend_position": "top",
+    "title": "",
+    "panel_a_title": "Predicted vs. Observed ΔExpression",
+    "panel_b_title": "Genetic Interaction (GI) Landscape"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-08T08:51:42.662836+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/perturbation-response-gi-panel/spec.json": "24ea4b6ed173003ffce522b5df401803794b1cbbc20872b270bdd5eeeb88cbb1",
+    "templates/perturbation-response-gi-panel/runtime.json": "4ff51d2a4e97262e109a2afd950a5ae1b61e1c63aef4fdeb8bd2001c21ca837c",
+    "templates/perturbation-response-gi-panel/code/render.R": "149abcad1d19672e83690acd5f3efa191b482c2c92b56dcaaeb539abcdc588c8",
+    "interfaces/perturbation-response-profile-table#columns": "eb94ae697c6dde30eb5ca86e6153d1a459fdb764c65c0830b7be84e90ce21baf",
+    "templates/perturbation-response-gi-panel/example/perturbation-response-profile-table.csv": "2ffcc3682abcf399c00cf1eb5d73e001ceb0747169fa28ff72afaed85cc556e4"
+  },
+  "outputs": {
+    "png": "399ffd09a3ff8ed762cf81b9c0fd179b81dab139e9afd4e6e0dfb5559e7e6a78",
+    "pdf": "a2b34b0317f85e1b5a49e9138c12ceeec112568190321f4881eb1ddbd28a9455",
+    "svg": "e3ec8864227a18eff749c9a978001884a7984bdd16df4537f074be41bbd2fbcc"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
