@@ -1808,3 +1808,5 @@
 ## [2026-12-08 08:51 UTC] verify perturbation-fate-vector-triptych
 
 ## [2026-12-08 08:51 UTC] verify perturbation-response-gi-panel
+
+## [2026-12-08 08:51 UTC] verify perturbation-benchmark-systema-heatmap

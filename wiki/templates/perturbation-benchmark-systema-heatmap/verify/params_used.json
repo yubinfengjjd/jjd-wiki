@@ -1,0 +1,62 @@
+{
+  "template_id": "perturbation-benchmark-systema-heatmap",
+  "interface": "perturbation-benchmark-score-table",
+  "input_file": "perturbation-benchmark-score-table.csv",
+  "aggregation_mode": "filtered_ALL_MACRO_MEAN",
+  "n_models": 7,
+  "n_metrics": 9,
+  "reference_frames": ["systema_pert_mean", "ctrl_mean", "distribution", "raw_expression"],
+  "ranked_models": ["GEARS_GNN", "STATE_Flow", "CellOracle_GRN", "Linear_Additive", "scGPT_ZeroShot", "Pert_Mean", "Ctrl_Mean"],
+  "composite_scores": {
+    "GEARS_GNN": 1,
+    "STATE_Flow": 0.9704,
+    "CellOracle_GRN": 0.8821,
+    "Linear_Additive": 0.7295,
+    "scGPT_ZeroShot": 0.5749,
+    "Pert_Mean": 0.5604,
+    "Ctrl_Mean": 0.0059
+  },
+  "strongest_simple_baseline": "Linear_Additive",
+  "baseline_composite_threshold": 0.7295,
+  "models_beating_simple_baseline": [
+    "GEARS_GNN",
+    "STATE_Flow",
+    "CellOracle_GRN"
+  ],
+  "canvas_in": {
+    "width_in": 8.705,
+    "height_in": 5.813
+  },
+  "style_effective": {
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300,
+    "cell_w_mm": 13.5,
+    "cell_h_mm": 9.2,
+    "perturbation_filter": "ALL_MACRO_MEAN",
+    "baseline_categories": [
+      "baseline_null",
+      "baseline_linear"
+    ],
+    "baseline_line_color": "#B2182B",
+    "hm_low_color": "#F5F8FB",
+    "hm_mid_color": "#6BAED6",
+    "hm_high_color": "#084594",
+    "bar_model_color": "#2C6B9E",
+    "bar_baseline_color": "#8C96A0",
+    "bar_beat_color": "#1B7837",
+    "category_palette": {
+      "gnn_perturbation": "#1B7837",
+      "generative_flow": "#762A83",
+      "grn_mechanistic": "#2166AC",
+      "foundation_model": "#D95F02",
+      "baseline_linear": "#636363",
+      "baseline_null": "#BDBDBD"
+    },
+    "show_cell_values": true,
+    "sort_by_composite": true,
+    "font_family": "sans",
+    "base_size": 9.6,
+    "title": ""
+  }
+}

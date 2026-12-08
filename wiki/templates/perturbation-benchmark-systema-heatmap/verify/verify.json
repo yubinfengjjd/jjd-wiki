@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-08T08:51:49.477188+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/perturbation-benchmark-systema-heatmap/spec.json": "5d849a201fed8448b4db8efd56952ed174d09272ac1ba7facab0271c6afde194",
+    "templates/perturbation-benchmark-systema-heatmap/runtime.json": "6dce4da0161b34ef27966c546f85da4dec59c013f99fabea82f5554408aa3af0",
+    "templates/perturbation-benchmark-systema-heatmap/code/render.R": "042c0bfee55a5735fc541e3f4e1d56fb5d83292e34ab410258cea3187cb51ad2",
+    "interfaces/perturbation-benchmark-score-table#columns": "159b23560c04186c61c3df4449661af5fce0ee4a1f4c10cc24e71c12eefb1b0a",
+    "templates/perturbation-benchmark-systema-heatmap/example/perturbation-benchmark-score-table.csv": "7203ac4ab58dbc6162215d4c4f5558b44f3f12ea9bb3ae3e23874d36d2ba1071"
+  },
+  "outputs": {
+    "png": "f08a26cdfa16b8be44c30a5e7ac8f94d4b6517e99a31229cd1ac1f75c558c68c",
+    "pdf": "29a08e47844f57c41fd1849b9fff00c440455e8c76392714336223af0e2bff4e",
+    "svg": "ae01e008d3fc6dd373f3ff9c3e3f46afa8a311d4dadea9b2c46ccb60d720646c"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}
