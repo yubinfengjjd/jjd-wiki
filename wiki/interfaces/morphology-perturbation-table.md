@@ -67,7 +67,7 @@ columns:
 
 ## 含义
 
-一行代表特定荧光显微样本（`sample_id`）在化学或遗传虚拟扰动（`perturbation`）相对于同板对照（`control_group`）下，某一量化形态特征（`feature_name`）的基线、预测与可选观测值，并可附带分布级图像生成保真度（`fid_or_distance`）与表型方向一致性（`cosine_similarity`）。该接口面向 `IMPA`（Cell Painting 图像到图像扰动翻译）与 `GENESIS` 等多模态形态虚拟细胞方法。使用时必须声明板间批次标准化方式（如按板内 DMSO 均值/标准差做 MAD-robust Z-score），严禁将跨实验批次的原始像素强度直接拼接比较。
+一行代表特定荧光显微样本（`sample_id`）在化学或遗传虚拟扰动（`perturbation`）相对于同板对照（`control_group`）下，某一量化形态特征（`feature_name`）的基线、预测与可选观测值，并可附带分布级图像生成保真度（`fid_or_distance`）与表型方向一致性（`cosine_similarity`）。`IMPA` 的图像输出须经统一特征提取并匹配同板对照，才能整理为本表。公开附件的表头尚不足以确认逐项配对。`GENESIS` 原形态候选来源未确认，Conci 等的同名研究预测单细胞转录响应分布，暂不绑定本接口（见 [[concepts/virtual-cell-frontier-radar|选型目录]] 第 22 项）。使用时必须声明板间批次标准化方式（如按板内 DMSO 均值/标准差做 MAD-robust Z-score），严禁将跨实验批次的原始像素强度直接拼接比较。
 
 <!-- user:start -->
 <!-- user:end -->
