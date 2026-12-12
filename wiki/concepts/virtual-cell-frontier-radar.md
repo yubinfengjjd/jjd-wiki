@@ -94,7 +94,7 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 | 19 | **Nicheformer** | 空间转录组基础模型 | 在解离与空间细胞语料上预训练的 Transformer，输出细胞/niche 表征与空间上下文信息；不直接输出扰动后空间表达或配受体通讯变化 | **Tier C（接口不匹配且依赖未闭合，本轮未实测）** | 代码 BSD-3-Clause、HF 权重 MIT 但需 `trust_remote_code` 安全审查；`pyensembl==2.3.13`、Merlin、`dask-cuda`、固定 `numpy==1.26.4/pandas==1.5.3` 等依赖在现有环境未闭合 | `spatial-perturbation-comm-table`（不直连；需另配扰动/通讯测量头） | `待实测（接口不匹配/依赖未闭合）` |
 | 20 | **PULSAR** | 外周免疫多尺度基础模型 | 基因→细胞→供体层级表征学习，面向 PBMC/外周免疫表型；其扰动模块是 PBMC/细胞因子语境，不是空间微环境反事实通讯模型 | **Tier C（Python/依赖/接口均未闭合，本轮未实测）** | 代码与 HF 权重 MIT；`pyproject` 要求 Python `>=3.13`、`torch>=2.8`、`transformers>=4.57`、`scanpy>=1.11.4`、`datasets/duckdb`，现有 `big-ram` 环境为 Python 3.10/3.12 且依赖组合不完整 | `spatial-perturbation-comm-table`（不直连；PBMC 表征需另行定义空间任务） | `待实测（Python/依赖/接口不匹配）` |
 | 21 | **IMPA** | 细胞形态学图像扰动 | 自编码器 + GAN 风格迁移预测 Cell Painting 图像在化学/遗传扰动下的形态变化；科学评估必须基于真实图像批、匹配对照、统一特征提取与分布级指标 | **Tier C（许可链、旧依赖与真实图像输入未闭合，本轮未实测）** | GitHub 无机器可检测许可证；Zenodo 代码快照与数据/权重记录为 CC-BY-4.0，但需逐项区分；`torch==2.1.0`、PL 2.1、`sacred`、`POT`、Hydra 等旧栈在现有环境未闭合 | `morphology-perturbation-table`（仅真实图像、匹配对照与分布指标齐备后候选） | `待实测（许可链/依赖/真实图像输入未闭合）` |
-| 22 | **GENESIS** | 单细胞 RNA 扰动分布生成（候选身份待澄清） | 当前核验到的 GENESIS 是单细胞 RNA 扰动分布/能量评分模型，并非形态学图像模型；原“多模态/形态学虚拟细胞”归类不成立 | **Tier C（权重门控且候选身份需澄清，本轮未实测）** | 代码 MIT；HF 权重 gated auto，Tahoe/PBMC 分别为 CC-BY-4.0/CC-BY-NC-4.0 混合许可，不能在无登录/未授权条件下获取；精确栈含 `torch==2.7.1+cu128`、`scdataset` 等，现有环境未闭合 | `morphology-perturbation-table`（不适用；若澄清后应为扰动响应/基准接口） | `待实测（门控权重/候选身份待澄清）` |
+| 22 | **GENESIS** | 原形态候选来源未确认 | 旧条目未注明论文或项目。另查到 Conci 等（2026 预印本）的同名模型，预测单细胞转录响应分布，现有证据不支持将其用于形态图 | **Tier C（原候选身份待澄清，本轮未实测）** | 仅就同名模型而言，代码 MIT。HF 权重 gated auto，Tahoe/PBMC 分别为 CC-BY-4.0/CC-BY-NC-4.0 混合许可，不能在无登录/未授权条件下获取。精确栈含 `torch==2.7.1+cu128`、`scdataset` 等，现有环境未闭合 | 暂不绑定接口 | `待实测（原候选来源未确认，同名模型权重受限）` |
 
 #### Wave 3 官方来源与运行条件（2026-12-13）
 
@@ -111,7 +111,7 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 | 19 | `theislab/nicheformer` @ `485cadbc5caa15119adfd54228f8a8af835fcabc`；*Nature Methods* 2025，DOI `10.1038/s41592-025-02814-z`；HF `theislab/Nicheformer` @ `0ba4ba162f9ad3d6c8b713761954c31be2fa69ed` | 代码 BSD-3-Clause；HF 权重 MIT；自定义 remote code 执行前必须人工审查 | 输出不是扰动/通讯 Δ；`pyensembl`、Merlin、`dask-cuda`、固定 numpy/pandas 组合未闭合 |
 | 20 | `snap-stanford/PULSAR` @ `7a806fe96221b9d0874661530e94e714879b6b43`；bioRxiv DOI `10.1101/2025.11.24.685470`；HF `KuanP/PULSAR-pbmc`/`aligned` | 代码与 HF 权重 MIT；预印本 CC BY-NC-ND | `requires-python>=3.13` 与现有 Python 3.10/3.12 冲突；模型面向 PBMC 供体表征，不是空间通讯扰动接口 |
 | 21 | `theislab/IMPA` @ `13eb82f582268b43ffe5173e75c3ba8b3f42c8d8`；*Nature Communications* 2025，DOI `10.1038/s41467-024-55707-8`；Zenodo `14060881`/`14618599` | GitHub 无机器可检测许可证；Zenodo 记录为 CC-BY-4.0，代码、数据、权重边界需逐项确认 | 需要真实 Cell Painting 图像批、匹配对照与统一形态特征/FID；模拟 `morph.csv` 只能做版式联调，不能证明 IMPA 推理 |
-| 22 | `rickconci/GENESIS` @ `27b29d1876e5b492d5495510d007d4ba077bce26`；bioRxiv DOI `10.64898/2026.10.30.763081`；HF `RConci/GENESIS` | 代码 MIT；HF 权重 gated auto 且 Tahoe/PBMC 许可不同（CC-BY-4.0 / CC-BY-NC-4.0），本轮未请求访问 | 核验到的模型任务是单细胞 RNA 扰动分布生成/能量评分，不是形态学图像模型；接口归类必须先澄清 |
+| 22 | 同名研究 [Conci 等，2026 年预印本](https://pubmed.ncbi.nlm.nih.gov/42990453/)，`rickconci/GENESIS` @ `27b29d1876e5b492d5495510d007d4ba077bce26`，bioRxiv DOI `10.64898/2026.10.30.763081`，HF `RConci/GENESIS` | 代码 MIT。HF 权重 gated auto 且 Tahoe/PBMC 许可不同（CC-BY-4.0 / CC-BY-NC-4.0），本轮未请求访问 | 该研究预测单细胞转录响应分布。现有记录无法确认旧版形态候选指向该研究，暂不绑定形态接口 |
 
 ### C. 超显存 / 闭源 / 纯数据集 / API / 评测基准框架（10 项：诚实登记 `待实测`，绝不造假空壳）
 
