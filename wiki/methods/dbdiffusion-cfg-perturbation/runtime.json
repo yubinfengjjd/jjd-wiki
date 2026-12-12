@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "dbdiffusion-cfg-perturbation",
+  "implementations": [
+    {
+      "id": "dbdiffusion-vae-cfg-debiasing",
+      "entry": "code/dbdiffusion_vae_cfg_debiasing.py",
+      "entry_function": "run_dbdiffusion_vae_cfg_debiasing",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/dbdiffusion_vae_cfg_debiasing.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "torch",
+          "einops",
+          "anndata",
+          "scipy",
+          "pandas",
+          "numpy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "dbDiffusion",
+        "license": "NOASSERTION",
+        "functions": [
+          "dbdiffusion_vae_cfg_debiasing.py:run_dbdiffusion_vae_cfg_debiasing"
+        ]
+      }
+    }
+  ]
+}

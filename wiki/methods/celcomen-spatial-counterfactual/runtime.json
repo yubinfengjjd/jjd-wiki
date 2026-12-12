@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "celcomen-spatial-counterfactual",
+  "implementations": [
+    {
+      "id": "celcomen-causal-spatial-gnn",
+      "entry": "code/celcomen_causal_spatial_gnn.py",
+      "entry_function": "run_celcomen_causal_spatial_gnn",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/celcomen_causal_spatial_gnn.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "celcomen",
+          "torch",
+          "torch-geometric",
+          "anndata",
+          "scipy",
+          "scikit-learn",
+          "pandas",
+          "numpy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "celcomen",
+        "license": "GPL-3.0",
+        "functions": [
+          "celcomen_causal_spatial_gnn.py:run_celcomen_causal_spatial_gnn"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "prnet-chemical-perturbation",
+  "implementations": [
+    {
+      "id": "prnet-smiles-dose-response",
+      "entry": "code/prnet_smiles_dose_response.py",
+      "entry_function": "run_prnet_smiles_dose_response",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/prnet_smiles_dose_response.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "torch",
+          "rdkit",
+          "anndata",
+          "scipy",
+          "pandas",
+          "numpy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "PRnet",
+        "license": "Apache-2.0",
+        "functions": [
+          "prnet_smiles_dose_response.py:run_prnet_smiles_dose_response"
+        ]
+      }
+    }
+  ]
+}

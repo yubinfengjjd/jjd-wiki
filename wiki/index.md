@@ -125,6 +125,17 @@
 
 ## 分析家族
 
+### draft
+
+- [[methods/prnet-chemical-perturbation|分子指纹与细胞上下文化学扰动响应预测（PRnet）]] — 调用官方 Perturbation-Response-Prediction/PRnet 原生扰动生成网络（PGM + RDKit Morgan FCFP4 剂量加权指纹编码），在配对对照细胞上下文中以高斯负对数似然训练并预测未见小分子与剂量组合的转录组响应，输出标准 perturbation-response-profile-table。
+- [[methods/scgen-perturbation-extrapolation|变分自编码器潜空间向量算术跨细胞类型扰动预测（scGen）]] — 调用原生 scgen 2.1.1（scvi-tools + PyTorch CUDA）训练变分自编码器，严格留出目标细胞类型受扰动细胞防止泄漏，在潜空间执行跨细胞类型向量算术（z_pred = z_ctrl + delta_pert）外推未见细胞类型的刺激响应表达谱，输出标准 perturbation-response-profile-table。
+- [[methods/dbdiffusion-cfg-perturbation|无分类器引导潜空间扩散与预测赋能去偏扰动预测（dbDiffusion）]] — 调用官方 ergan-shang/dbDiffusion 原生潜空间 VAE 与无分类器引导扩散 U-Net（Cell_Unet_classifier_free + SpacedDiffusion），结合严格仅限训练集的预测赋能推理（PPI）去偏校正器外推未见扰动单细胞表达谱，输出标准 perturbation-response-profile-table。
+- [[methods/cellflow-ot-perturbation|最优传输流匹配单细胞扰动分布生成（CellFlow）]] — 在 WSL2 Ubuntu CUDA 12.6 上调用原生 Theis Lab cellflow-tools（JAX 0.12.1 + OTT-JAX 0.6.0）最优传输流匹配模型（CellFlow solver='otfm'），在严格仅限训练集拟合的 PCA 空间将对照分布连续传输至未见扰动分布并反投影回基因空间，输出标准 perturbation-response-profile-table。
+- [[methods/perturbnet-cinn-perturbation|条件可逆神经网络化学扰动分布生成（PerturbNet）]] — 联合原生 PerturbNet 0.0.3 条件可逆流网络（ConditionalFlatCouplingFlow cINN + NLL）与 scvi-tools 单细胞计数 VAE 及 RDKit 分子指纹编码，在 CUDA 上将未见小分子结构映射为单细胞表达分布，输出标准 perturbation-response-profile-table。
+- [[methods/squidiff-diffusion-trajectory|条件扩散潜空间单细胞轨迹插值与流场偏移（Squidiff）]] — 调用原生 Squidiff 1.0.8（PyTorch CUDA）语义编码器条件扩散模型与 DDIM 采样，在语义潜空间沿起点至目标态方向连续插值生成反事实状态并投影至共享二维参考流形，输出标准 perturbation-vector-field-table。
+- [[methods/celcomen-spatial-counterfactual|空间微环境因果图神经网络反事实扰动（Celcomen）]] — 调用原生 celcomen 0.0.2（PyTorch Geometric CUDA）因果空间图神经网络（GCNConv 细胞间基因互作 + Linear 细胞内调控与平均场配分函数 MFT），并通过 simcomen 模拟局部空间基因敲除反事实响应及邻域配受体通讯重塑与空间置换 BH-FDR，输出标准 spatial-perturbation-comm-table。
+- [[methods/state-transition-perturbation|细胞集 Transformer 扰动状态转移预测（STATE）]] — 调用官方 Arc Institute arc-state 0.11.3 原生状态转移细胞集 Transformer（StateTransitionPerturbationModel）与 geomloss 能量距离（Energy OT）分布损失，在 RTX 3080 Ti 12 GB CUDA 上对基线细胞集执行集合级扰动分布转移预测，输出标准 perturbation-response-profile-table。
+
 ### ready
 
 - [[methods/bulk-expression-preprocessing|Bulk 转录组表达定量、探针重注释与批次校正]] — 完成 Bulk RNA-seq 原始 Counts 向 TPM/FPKM 的标化换算、芯片探针向 Gene Symbol/lncRNA 的重注释、子集表达矩阵提取与多队列 limma/ComBat 批次效应校正；已内置原生 R `limma::removeBatchEffect` 可执行实现并在真实 TCGA-PAAD 队列验证。

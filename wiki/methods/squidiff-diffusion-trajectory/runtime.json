@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "squidiff-diffusion-trajectory",
+  "implementations": [
+    {
+      "id": "squidiff-ddim-latent-trajectory",
+      "entry": "code/squidiff_ddim_latent_trajectory.py",
+      "entry_function": "run_squidiff_ddim_latent_trajectory",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/squidiff_ddim_latent_trajectory.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "Squidiff",
+          "torch",
+          "anndata",
+          "scipy",
+          "scikit-learn",
+          "pandas",
+          "numpy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "Squidiff",
+        "license": "MIT",
+        "functions": [
+          "squidiff_ddim_latent_trajectory.py:run_squidiff_ddim_latent_trajectory"
+        ]
+      }
+    }
+  ]
+}

@@ -41,7 +41,7 @@ favorite: false
 - 标签：single-cell
 - 图型：[[chart-types/umap]]
 - 输入接口：[[interfaces/perturbation-vector-field-table|扰动流场与细胞命运偏移表]]
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]]（ready） · [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]]（ready）
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]]（ready） · [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]]（ready） · [[methods/squidiff-diffusion-trajectory|条件扩散潜空间单细胞轨迹插值与流场偏移（Squidiff）]]（draft）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。

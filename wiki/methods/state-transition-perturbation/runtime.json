@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "method",
+  "id": "state-transition-perturbation",
+  "implementations": [
+    {
+      "id": "state-tx-transformer-perturbation",
+      "entry": "code/state_tx_transformer_perturbation.py",
+      "entry_function": "run_state_tx_transformer_perturbation",
+      "language": "Python",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/state_tx_transformer_perturbation.py"
+      ],
+      "resources": [],
+      "tools": [],
+      "required_packages": {
+        "Python": [
+          "arc-state",
+          "geomloss",
+          "torch",
+          "anndata",
+          "scipy",
+          "pandas",
+          "numpy"
+        ]
+      },
+      "optional_packages": {
+        "Python": {}
+      },
+      "source": {
+        "package": "arc-state",
+        "license": "NOASSERTION",
+        "functions": [
+          "state_tx_transformer_perturbation.py:run_state_tx_transformer_perturbation"
+        ]
+      }
+    }
+  ]
+}

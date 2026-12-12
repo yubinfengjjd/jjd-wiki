@@ -16,6 +16,22 @@ picks:
   note: Wave 1 · 剪接动力学 ODE 与先验 GRN 联合虚拟敲除及命运偏移（RegVelo）
 - id: methods/gears-perturbation-prediction
   note: Wave 1 · 单基因与双基因组合扰动表达外推与 GI 协同预测（GEARS）
+- id: methods/scgen-perturbation-extrapolation
+  note: Wave 2 · VAE 潜空间向量算术跨细胞类型扰动外推（scGen）
+- id: methods/perturbnet-cinn-perturbation
+  note: Wave 2 · cINN 条件可逆流耦合 scVI 化学扰动分布生成（PerturbNet）
+- id: methods/prnet-chemical-perturbation
+  note: Wave 2 · RDKit FCFP4 剂量指纹化学扰动响应预测（PRnet）
+- id: methods/squidiff-diffusion-trajectory
+  note: Wave 2 · 语义编码器 DDIM 条件扩散单细胞轨迹插值流场（Squidiff）
+- id: methods/state-transition-perturbation
+  note: Wave 2 · Arc Institute STATE 双向细胞集 Transformer 与能量 OT 扰动转移（arc-state）
+- id: methods/cellflow-ot-perturbation
+  note: Wave 2 · Theis Lab CellFlow 最优传输流匹配扰动分布生成（JAX CUDA + OTT-JAX）
+- id: methods/dbdiffusion-cfg-perturbation
+  note: Wave 2 · 无分类器引导潜空间扩散与训练集 PPI 去偏扰动预测（dbDiffusion）
+- id: methods/celcomen-spatial-counterfactual
+  note: Wave 2 · 空间微环境因果图神经网络与 simcomen 局部反事实敲除（Celcomen）
 - id: methods/perturbation-benchmark-eval
   note: Wave 1 · 强制去系统偏移基准防线（Systema 全扰动质心 + cell-eval-aligned PDS/DE-F1 + scPerturBench
     + 留一法均值/线性基线）
@@ -89,6 +105,7 @@ steps:
   interface: perturbation-vector-field-table
   templates:
   - methods/regvelo-grn-knockout
+  - methods/squidiff-diffusion-trajectory
   next_steps:
   - vc-step-4-combinatorial-perturbation
   preconditions:
@@ -96,9 +113,10 @@ steps:
   - 先验 GRN 矩阵基因符号须与 AnnData var_names 严格对齐并披露交集覆盖率
 - id: vc-step-4-combinatorial-perturbation
   step: 4
-  title: 单基因与双基因组合扰动转录组外推及 GI 协同预测
+  title: 单基因、组合与化学扰动转录组外推（GEARS / scGen / PerturbNet / PRnet / STATE / CellFlow /
+    dbDiffusion）
   method_id: gears-perturbation-prediction
-  when: 已有部分单基因或组合 Perturb-seq 扰动数据，需外推未见单基因、双基因组合表达变化及非加性遗传互作（GI）协同效应时
+  when: 已有部分单基因、组合或小分子扰动数据，需外推未见基因、双基因 GI 协同、跨细胞类型响应或新化合物/剂量转录组分布时
   inputs:
   - scrna-annotated-cells
   outputs:
@@ -106,13 +124,35 @@ steps:
   interface: perturbation-response-profile-table
   templates:
   - methods/gears-perturbation-prediction
+  - methods/scgen-perturbation-extrapolation
+  - methods/perturbnet-cinn-perturbation
+  - methods/prnet-chemical-perturbation
+  - methods/state-transition-perturbation
+  - methods/cellflow-ot-perturbation
+  - methods/dbdiffusion-cfg-perturbation
   next_steps:
   - vc-step-5-benchmark-eval
   preconditions:
   - 训练/验证/测试划分必须按未见扰动或未见细胞背景严格防泄漏切分，禁止同一扰动的细胞跨 train/test 泄漏
   - 输出 pred_mean、ctrl_mean 与 delta_pred 必须保持同一归一化表达尺度（如 log1p CP10K），并同步产出留出真值用于下一步基准核验
-- id: vc-step-5-benchmark-eval
+- id: vc-step-4b-spatial-counterfactual
   step: 5
+  title: 空间微环境因果图神经网络反事实敲除与旁分泌通讯重塑（Celcomen）
+  method_id: celcomen-spatial-counterfactual
+  when: 具备带二维空间坐标的 Visium/Xenium 空间转录组切片，需模拟局部生态位基因敲除对邻域细胞通讯与表达的重塑效应时
+  inputs:
+  - scrna-annotated-cells
+  outputs:
+  - spatial-perturbation-comm-table
+  interface: spatial-perturbation-comm-table
+  templates:
+  - methods/celcomen-spatial-counterfactual
+  next_steps: []
+  preconditions:
+  - 必须提供真实二维组织空间坐标 obsm['spatial']，绘图前须按组织朝向校验律核对坐标轴方向
+  - 反事实能量松弛与空间邻域置换 BH-FDR 反映模型化微环境耦合效应，不等同于体内湿实验直接干预 fold change
+- id: vc-step-5-benchmark-eval
+  step: 6
   title: 去系统偏移基准评测与强制简单基线对照（发表前必过门禁）
   method_id: perturbation-benchmark-eval
   when: 任何虚拟细胞扰动预测模型（GEARS/STATE/PerturbNet/scGPT 等）在宣称有效或投稿前，检验其是否超越均值/线性基线并剔除系统性非特异扰动偏移时
@@ -149,6 +189,14 @@ steps:
 | [[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] | L2 | ready · 可用 | Wave 1 · 转录因子虚拟敲除信号传播与二维分化流场偏移（CellOracle） |
 | [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]] | L2 | ready · 可用 | Wave 1 · 剪接动力学 ODE 与先验 GRN 联合虚拟敲除及命运偏移（RegVelo） |
 | [[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]] | L2 | ready · 可用 | Wave 1 · 单基因与双基因组合扰动表达外推与 GI 协同预测（GEARS） |
+| [[methods/scgen-perturbation-extrapolation|变分自编码器潜空间向量算术跨细胞类型扰动预测（scGen）]] | note | draft | Wave 2 · VAE 潜空间向量算术跨细胞类型扰动外推（scGen） |
+| [[methods/perturbnet-cinn-perturbation|条件可逆神经网络化学扰动分布生成（PerturbNet）]] | note | draft | Wave 2 · cINN 条件可逆流耦合 scVI 化学扰动分布生成（PerturbNet） |
+| [[methods/prnet-chemical-perturbation|分子指纹与细胞上下文化学扰动响应预测（PRnet）]] | note | draft | Wave 2 · RDKit FCFP4 剂量指纹化学扰动响应预测（PRnet） |
+| [[methods/squidiff-diffusion-trajectory|条件扩散潜空间单细胞轨迹插值与流场偏移（Squidiff）]] | note | draft | Wave 2 · 语义编码器 DDIM 条件扩散单细胞轨迹插值流场（Squidiff） |
+| [[methods/state-transition-perturbation|细胞集 Transformer 扰动状态转移预测（STATE）]] | note | draft | Wave 2 · Arc Institute STATE 双向细胞集 Transformer 与能量 OT 扰动转移（arc-state） |
+| [[methods/cellflow-ot-perturbation|最优传输流匹配单细胞扰动分布生成（CellFlow）]] | note | draft | Wave 2 · Theis Lab CellFlow 最优传输流匹配扰动分布生成（JAX CUDA + OTT-JAX） |
+| [[methods/dbdiffusion-cfg-perturbation|无分类器引导潜空间扩散与预测赋能去偏扰动预测（dbDiffusion）]] | note | draft | Wave 2 · 无分类器引导潜空间扩散与训练集 PPI 去偏扰动预测（dbDiffusion） |
+| [[methods/celcomen-spatial-counterfactual|空间微环境因果图神经网络反事实扰动（Celcomen）]] | note | draft | Wave 2 · 空间微环境因果图神经网络与 simcomen 局部反事实敲除（Celcomen） |
 | [[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]] | L2 | ready · 可用 | Wave 1 · 强制去系统偏移基准防线（Systema 全扰动质心 + cell-eval-aligned PDS/DE-F1 + scPerturBench + 留一法均值/线性基线） |
 <!-- facts:end -->
 
@@ -159,14 +207,14 @@ steps:
 | 野生型虚拟敲除排序 | [[interfaces/virtual-ko-gene-rank-table|虚拟敲除扰动基因排序表]] | 显著受扰动基因棒棒糖/火山排序图 + 局部调控子网 |
 | TF / 动力学扰动流场 | [[interfaces/perturbation-vector-field-table|扰动流场与细胞命运偏移表]] | 2D 扰动流线矢量场 + 发育梯度内积热图与命运转移条图 |
 | 单/组合扰动表达响应 | [[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]] | 预测 vs 观测 Δ 表达散点/热图 + GI 遗传互作协同象限图 |
-| 跨模态翻译（Wave 2/3） | [[interfaces/cross-modal-translation-table|跨模态虚拟细胞映射与翻译表]] | 跨模态特征相关分布 + 顺式元件虚拟敲除效应轨图 |
-| 空间反事实扰动（Wave 2/3） | [[interfaces/spatial-perturbation-comm-table|空间微环境扰动与细胞通讯重塑表]] | 组织切片 Δ 表达空间热点对照 + 邻域通讯重塑网络 |
+| 跨模态翻译（Wave 3） | [[interfaces/cross-modal-translation-table|跨模态虚拟细胞映射与翻译表]] | 跨模态特征相关分布 + 顺式元件虚拟敲除效应轨图 |
+| 空间反事实扰动（Wave 2 `Celcomen` 已实测；Wave 3 排期扩展） | [[interfaces/spatial-perturbation-comm-table|空间微环境扰动与细胞通讯重塑表]] | 组织切片 Δ 表达空间热点对照 + 邻域通讯重塑网络 |
 | 细胞形态虚拟扰动（Wave 3） | [[interfaces/morphology-perturbation-table|细胞形态学虚拟扰动表]] | Cell Painting 形态偏移哑铃/雷达图 + FID 保真度对比 |
 | 去偏移基准评测防线 | [[interfaces/perturbation-benchmark-score-table|虚拟细胞扰动模型基准评测表]] | Systema 去偏移前后哑铃图 + 6 指标基准热图（含基线红线） |
 
 ## 算力路由与防死机红线
 
-- **远程算力主力（`big-ram`：`DESKTOP-TVGMF53`，26C/52T、256 GB RAM、RTX 3080 Ti 12 GB VRAM、Windows + WSL2 Ubuntu CUDA 12.6）**：所有虚拟细胞建模、GRN 张量去噪、PyTorch/PyG/ODE 训练与基准批跑一律在 `big-ram` 隔离环境执行（`R-lib-vc` / `vc-python` / `vc-celloracle`），严禁在仅 15.75 GB 内存的本机硬跑！
+- **远程算力主力（`big-ram`：`DESKTOP-TVGMF53`，26C/52T、256 GB RAM、RTX 3080 Ti 12 GB VRAM、Windows + WSL2 Ubuntu CUDA 12.6）**：所有虚拟细胞建模、GRN 张量去噪、PyTorch/PyG/ODE/JAX Flow/Diffusion 训练与基准批跑一律在 `big-ram` 隔离环境执行（Wave 1：Windows `R-lib-vc` / `vc-python`、WSL2 `vc-envs/regvelo` / `vc-envs/celloracle-mb`；Wave 2：Windows `vc-w2-torch`、WSL2 `vc-envs/scgen` / `vc-envs/cellflow` / `vc-envs/state`），严禁在仅 15.75 GB 内存的本机硬跑！
 - **超 12 GB 显存 / 闭源 / API 前沿模型**（`Tahoe-x1 3B`、`scPRINT-2`、`C2S-Scale 27B`、`AlphaGenome` 等）：诚实归档于全景前沿雷达并标注 `待实测`，必要时通过 `google-colab-cli`（A100/H100）或外部算力集群开展，严禁手搓简化脚本冒充原模型。
 
 ## 科学红线摘要
