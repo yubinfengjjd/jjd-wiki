@@ -112,10 +112,33 @@ def test_2_extreme_non_isotropic_slice_and_flip_y() -> None:
         r2, _ = _run(d2, o2, {"dpi": 150}, extra_args=["--flip_y", "true", "--feature", "TGFB1_TGFBR1"])
         assert r2.returncode == 0, f"Extreme aspect render failed: {r2.stderr}"
         p2 = json.loads((o2 / "params_used.json").read_text(encoding="utf-8"))
-        assert p2["use_fixed_aspect"] is False and p2["aspect_ratio"] < 0.2
+        assert p2["use_fixed_aspect"] is True and p2["aspect_ratio"] < 0.2
         assert p2["flip_y"] is True
         assert p2["focus_feature"] == "TGFB1_TGFBR1"
-        assert (o2 / "figure.png").stat().st_size > 10_000
+        # Verify physical units from the two rendered panel backgrounds, not just JSON.
+        def check_frames(out, params):
+            with Image.open(out / "figure.png") as im:
+                bg = np.all(np.asarray(im.convert("RGB")) == [250, 251, 253], axis=2)
+            xs = np.flatnonzero(bg.sum(axis=0) > 0.1 * bg.shape[0])
+            boxes = np.split(xs, np.flatnonzero(np.diff(xs) > 1) + 1)
+            assert len(boxes) == 2
+            scales = []
+            for box in boxes:
+                ys = np.flatnonzero(bg[:, box].sum(axis=1) > 0.1 * len(box))
+                scales.extend([np.ptp(box) / np.ptp(params["equal_box_xlim"]),
+                               np.ptp(ys) / np.ptp(params["equal_box_ylim"])])
+            assert max(scales) / min(scales) < 1.015, scales
+
+        check_frames(o2, p2)
+        df = pd.read_csv(d2 / CSV_NAME)
+        df[["spatial_x", "spatial_y"]] = df[["spatial_y", "spatial_x"]]
+        df.to_csv(d2 / CSV_NAME, index=False)
+        tall = tmp / "tall"
+        result, _ = _run(d2, tall, {"dpi": 150})
+        assert result.returncode == 0, result.stderr
+        params = json.loads((tall / "params_used.json").read_text(encoding="utf-8"))
+        assert params["use_fixed_aspect"] and not params["flip_y"]
+        check_frames(tall, params)
 
 
 def test_3_missing_optional_columns_padj_and_method_id() -> None:

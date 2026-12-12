@@ -5,7 +5,7 @@
 #             spatial_x, spatial_y, feature_or_lr, baseline_score, perturbed_score, delta_score
 #   Optional: p_adj, method_id
 # Left dual-slice (Panels A & B): Equal-box spatial Baseline vs zero-centered ΔScore with
-#   explicit flip_y guard, adaptive coord_fixed/cartesian safety, deterministic kNN niche boundaries,
+#   explicit flip_y guard, fixed units with adaptive margins, deterministic kNN niche boundaries,
 #   and zero-count-safe FDR ring highlight.
 # Right summary (Panel C): Directed source -> target x feature_or_lr remodeling bubble matrix
 #   (pure grouping aggregation, zero inline hypothesis tests).
@@ -229,7 +229,7 @@ if (!file.exists(csv_path)) {
   stop(sprintf("Required input table not found: %s", basename(csv_path)))
 }
 
-df_raw <- as.data.frame(readr::read_csv(csv_path, show_col_types = FALSE, progress = FALSE))
+df_raw <- as.data.frame(readr::read_csv(csv_path, num_threads = 1L, show_col_types = FALSE, progress = FALSE))
 req_cols <- c(
   "spot_or_cell_id", "perturbation", "source_cell_type", "target_cell_type",
   "spatial_x", "spatial_y", "feature_or_lr",
@@ -347,23 +347,23 @@ raw_y_span <- diff(y_rng)
 x_span <- if (raw_x_span > 1e-9) raw_x_span else 2.0
 y_span <- if (raw_y_span > 1e-9) raw_y_span else 2.0
 aspect_ratio <- y_span / x_span
-use_fixed_aspect <- (raw_x_span > 1e-9 && raw_y_span > 1e-9 && aspect_ratio >= 0.45 && aspect_ratio <= 2.2)
-
-pad_x <- 0.08 * x_span
-pad_y <- 0.08 * y_span
-x_lim <- c(x_rng[1L] - pad_x, x_rng[2L] + pad_x)
-y_lim <- c(y_rng[1L] - pad_y, y_rng[2L] + pad_y)
-y_lim_coord <- if (flip_y) rev(y_lim) else y_lim
-
-coord_spatial <- if (use_fixed_aspect) {
-  ggplot2::coord_fixed(ratio = 1, xlim = x_lim, ylim = y_lim_coord, expand = FALSE, clip = "on")
-} else {
-  ggplot2::coord_cartesian(xlim = x_lim, ylim = y_lim_coord, expand = FALSE, clip = "on")
-}
+use_fixed_aspect <- TRUE
+# Widen the viewport, never the tissue. Keep edge markers inside both frames.
+long_span <- max(raw_x_span, raw_y_span)
+if (long_span == 0) long_span <- 2
+strip <- min(raw_x_span, raw_y_span) < 0.45 * long_span
+pad_x <- max(0.08 * x_span, (0.80 * long_span - raw_x_span) / 2)
+pad_y <- max(0.08 * y_span, (0.80 * long_span - raw_y_span) / 2)
+x_lim <- x_rng + c(-pad_x, pad_x)
+y_lim <- y_rng + c(-pad_y, pad_y)
+coord_spatial <- ggplot2::coord_fixed(ratio = 1, xlim = x_lim, ylim = y_lim,
+                                      expand = FALSE, clip = "on")
 
 # Adaptive spot diameter scaled cleanly to spot density (Iron Law 12 primitive_geometry_scale)
 spot_sz <- if (spot_size_cfg > 0) {
   spot_size_cfg
+} else if (strip && n_spots > 36L) {
+  min(2.0, 20 / sqrt(n_spots))
 } else if (n_spots <= 36L) {
   6.2
 } else if (n_spots <= 150L) {
@@ -386,6 +386,15 @@ niche_anchors <- if (show_labels && n_niches >= 2L && n_niches <= 8L) {
   compute_niche_anchors(df_slice)
 } else {
   data.frame(niche_label = character(0), ax = numeric(0), ay = numeric(0))
+}
+
+# Place labels in the extra margin instead of covering a narrow strip.
+if (strip && nrow(niche_anchors)) {
+  if (raw_x_span >= raw_y_span) {
+    niche_anchors$ay <- y_rng[2] + pad_y * 0.55
+  } else {
+    niche_anchors$ax <- mean(x_rng) + 0.24 * long_span
+  }
 }
 
 # Safe scale limits (guard against constant baseline or all-zero delta_score!)
