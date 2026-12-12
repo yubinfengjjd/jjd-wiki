@@ -32,7 +32,7 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 ---
 # 虚拟细胞前沿方法全景雷达与算力选型指南（2026）
 
-> **科学诚实与零空壳声明**：本页区分三类真实状态——① **Wave 1 / Wave 2（已实测）**：在 `big-ram` 隔离环境中安装真实原生包并完成真实代码验证、8 项负面反例自测矩阵与 `params_used` 收据留痕（其中 Wave 1 已 `ready`，Wave 2 保持 `draft` 待 `Reviewer-QA` 终审签发）；② **Wave 3（`big-ram` 排期实测）**：经硬件与依赖勘察确认具备在 `big-ram`（256 GB RAM + RTX 3080 Ti 12 GB + Windows/WSL2 Ubuntu CUDA 12.6）跑通潜力的开源方法，尚未产出收据前绝不虚标 `ready`；③ **待实测（超显存 / 闭源 / 纯数据集 / API / 仅基准框架）**：超出 12 GB 显存、无公开权重或属于数据集/云 API 的前沿进展，诚实记载其原理、适用前提与硬件门槛，严禁手搓玩具脚本冒充原模型。
+> **科学诚实与零空壳声明**：本页区分三类真实状态——① **Wave 1 / Wave 2（已实测）**：在 `big-ram` 隔离环境中安装真实原生包并完成真实代码验证、8 项负面反例自测矩阵与 `params_used` 收据留痕（其中 Wave 1 已 `ready`，Wave 2 保持 `draft` 待 `Reviewer-QA` 终审签发）；② **Wave 3（`big-ram` 候选排期）**：已做官方来源、许可、依赖与接口初筛的开源候选方法；2026-12-08 复核后，#15–#22 均未完成官方权重/许可/依赖/接口闭环，均不得视为已具备跑通能力，未产出收据前绝不虚标 `ready`；③ **待实测（超显存 / 闭源 / 纯数据集 / API / 仅基准框架）**：超出 12 GB 显存、无公开权重或属于数据集/云 API 的前沿进展，诚实记载其原理、适用前提与硬件门槛，严禁手搓玩具脚本冒充原模型。
 
 ---
 
@@ -87,14 +87,29 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 | 12 | **Squidiff** | 单细胞扩散轨迹插值 | 语义编码器条件扩散模型与 DDIM 采样在潜空间连续插值分化与扰动轨迹并投影至二维流场（`siyuh/Squidiff`） | **Wave 2 实测通过（Windows CUDA，`Squidiff 1.0.8` + `torch 2.6.0+cu124`）** | 共享初始噪声下对比基线与 `z_mod` 生成流场偏移 | `perturbation-vector-field-table` | **Wave 2 实测入库**（`methods/squidiff-diffusion-trajectory`） |
 | 13 | **dbDiffusion** | 无分类器引导扩散与去偏 | 潜空间 VAE + 无分类器引导（CFG）高斯扩散 U-Net（`Cell_Unet_classifier_free`）+ 训练集预测赋能推理（PPI）去偏校正（`ergan-shang/dbDiffusion`，*PNAS*） | **Wave 2 实测通过（Windows CUDA，`torch 2.6.0+cu124` + `einops 0.8.2`）** | 需 `DBDIFFUSION_REPO_DIR` 或 `repo_dir`；PPI 偏差校正严格仅用训练集扰动防泄漏 | `perturbation-response-profile-table` | **Wave 2 实测入库**（`methods/dbdiffusion-cfg-perturbation`） |
 | 14 | **Celcomen** | 空间微环境因果扰动 | 因果空间图神经网络（`GCNConv` 细胞间 `g2g` + `Linear` 细胞内 `g2g_intra` + 平均场配分函数 MFT）与 `simcomen` 局部空间反事实敲除（`Teichlab/celcomen`） | **Wave 2 实测通过（Windows CUDA，`celcomen 0.0.2` + `PyG 2.8.1` + `torch 2.6.0+cu124`）** | 已产出 100-Spot 3 生态位 × 4 配受体对真实样例 `spatial-perturbation-comm-table.csv` 供骨架 5 联调 | `spatial-perturbation-comm-table` | **Wave 2 实测入库**（`methods/celcomen-spatial-counterfactual`） |
-| 15 | **scGPT** | 单细胞预训练基础模型 | 生成式预训练 Transformer，支持微调扰动预测与零样本基因嵌入 | **Tier B（中可行，Wave 3，WSL2 FlashAttn/SDPA）** | 原版依赖 `flash-attn`（仅 Linux）；`big-ram` WSL2 Ubuntu CUDA 或 PyTorch 2.x SDPA 适配 | `perturbation-response-profile-table` | `Wave 3 排期（待实测）` |
-| 16 | **GET Foundation** | 跨模态染色质→转录组 | General Expression Transformer，由全基因组染色质可及性与 TF motif 预测细胞类型特异表达及顺式元件敲除 | **Tier B（中可行，Wave 3）** | PyTorch + 预训练权重下载；12 GB 显存限推理与小批微调 | `cross-modal-translation-table` | `Wave 3 排期（待实测）` |
-| 17 | **scPRINT** | 大规模预训练去噪与 GRN | 50M 细胞预训练基础模型（中小参数 checkpoint），支持零样本去噪、细胞注释与 GRN 推断 | **Tier B（中可行，Wave 3，仅 small/medium 权重）** | PyTorch + `scdataloader`；large/v2 权重超 12 GB 显存 | `virtual-ko-gene-rank-table` | `Wave 3 排期（待实测）` |
-| 18 | **scTranslator** | 跨模态 RNA→蛋白翻译 | 预训练 Transformer 将单细胞转录组翻译为表面蛋白丰度 | **Tier B（中可行，Wave 3）** | PyTorch + 预训练权重，显存 `6–10 GB` | `cross-modal-translation-table` | `Wave 3 排期（待实测）` |
-| 19 | **Nicheformer** | 空间转录组基础模型 | 在千万级解离+空间细胞上预训练的 Transformer，编码组织微环境上下文 | **Tier B（中可行，Wave 3，仅推理/小批微调）** | PyTorch + HuggingFace 权重，12 GB 显存需小 `batch_size` + FP16 | `spatial-perturbation-comm-table` | `Wave 3 排期（待实测）` |
-| 20 | **PULSAR** | 多细胞微环境基础模型 | 多尺度细胞-组织表征学习，捕捉微环境交互与空间状态变化 | **Tier C（需先核验开源代码与权重完整性，Wave 3）** | 视官方 checkpoint 显存占用决定落 `big-ram` 或转 `待实测` | `spatial-perturbation-comm-table` | `Wave 3 排期（待实测）` |
-| 21 | **IMPA** | 细胞形态学图像扰动 | StyleGAN/扩散风格转换预测 Cell Painting 显微图像在化学/遗传扰动下的形态变化 | **Tier B（中可行，Wave 3，小分辨率推理）** | PyTorch + torchvision + 图像权重，显存 `6–10 GB` | `morphology-perturbation-table` | `Wave 3 排期（待实测）` |
-| 22 | **GENESIS** | 多模态/生成式虚拟细胞 | 多模态细胞状态生成与表型虚拟推演 | **Tier C（需先核验公开实现与显存门槛，Wave 3）** | 若超 12 GB 显存或未开源则转入下方 `待实测` | `morphology-perturbation-table` | `Wave 3 排期（待实测）` |
+| 15 | **scGPT** | 单细胞预训练基础模型 | 生成式预训练 Transformer；官方原生能力是表达重建、细胞/基因嵌入与下游微调，预训练嵌入本身不能被解释为扰动响应 | **Tier C（本轮未实测，许可链与依赖环境未闭合）** | 代码 MIT；HF whole-human 权重无独立 license 元数据；现有 `big-ram` 环境缺 `cell-gears`/`scib`/`orbax` 等精确依赖，`flash-attn` 仅为可选加速 | `perturbation-response-profile-table`（仅扰动微调后候选；表征本身不直连） | `待实测（权重许可/依赖未闭合）` |
+| 16 | **GET Foundation** | 跨模态染色质→转录组 | General Expression Transformer，由染色质可及性/序列调控上下文预测细胞类型特异表达，并可做顺式调控元件扰动分析；不是 RNA→蛋白翻译器 | **Tier C（访问与许可阻塞，本轮未实测）** | 代码声明 CC BY-NC 4.0；教程数据 CC-BY-4.0 不能外推为权重授权；权重/演示桶为 Requester-Pays 且匿名访问 403，另有公开 checkpoint 请求 issue 未关闭 | `cross-modal-translation-table`（ATAC/调控序列→RNA 候选） | `待实测（checkpoint 访问/许可/依赖阻塞）` |
+| 17 | **scPRINT** | 大规模预训练去噪与 GRN | 50M 细胞预训练基础模型；官方原生任务是表达去噪、细胞嵌入/标签预测与基因网络推断，网络边或注意力权重不等于基因敲除效应排序 | **Tier C（接口不匹配且依赖未闭合，本轮未实测）** | 论文链接的 canonical 实现为 `cantinilab/scPRINT`，其 `LICENSE` 文件为 GPL-3.0 但 `pyproject` 又声明 MIT（许可元数据冲突）；HF 权重为 Apache-2.0；`torch==2.2.0`、`lamindb`、`scDataLoader`、`GRnnData`、`BenGRN` 等精确栈在现有环境中缺失 | `virtual-ko-gene-rank-table`（不可直连；需先重定义 GRN 边→KO 效应指标） | `待实测（接口不匹配/依赖未闭合）` |
+| 18 | **scTranslator** | 跨模态 RNA→蛋白翻译 | 预训练生成式 Transformer 将单细胞转录组翻译为蛋白丰度，理论上最接近配对 RNA→protein 跨模态接口 | **Tier C（许可与旧依赖阻塞，本轮未实测）** | GitHub 无机器可检测许可证，license issue 仍开放；README 指向 Google Drive 权重但未澄清再分发/使用条款；要求 Python 3.8 + PyTorch 1.12 + `local-attention` 旧栈，现有环境未闭合 | `cross-modal-translation-table` | `待实测（许可/旧依赖未闭合）` |
+| 19 | **Nicheformer** | 空间转录组基础模型 | 在解离与空间细胞语料上预训练的 Transformer，输出细胞/niche 表征与空间上下文信息；不直接输出扰动后空间表达或配受体通讯变化 | **Tier C（接口不匹配且依赖未闭合，本轮未实测）** | 代码 BSD-3-Clause、HF 权重 MIT 但需 `trust_remote_code` 安全审查；`pyensembl==2.3.13`、Merlin、`dask-cuda`、固定 `numpy==1.26.4/pandas==1.5.3` 等依赖在现有环境未闭合 | `spatial-perturbation-comm-table`（不直连；需另配扰动/通讯测量头） | `待实测（接口不匹配/依赖未闭合）` |
+| 20 | **PULSAR** | 外周免疫多尺度基础模型 | 基因→细胞→供体层级表征学习，面向 PBMC/外周免疫表型；其扰动模块是 PBMC/细胞因子语境，不是空间微环境反事实通讯模型 | **Tier C（Python/依赖/接口均未闭合，本轮未实测）** | 代码与 HF 权重 MIT；`pyproject` 要求 Python `>=3.13`、`torch>=2.8`、`transformers>=4.57`、`scanpy>=1.11.4`、`datasets/duckdb`，现有 `big-ram` 环境为 Python 3.10/3.12 且依赖组合不完整 | `spatial-perturbation-comm-table`（不直连；PBMC 表征需另行定义空间任务） | `待实测（Python/依赖/接口不匹配）` |
+| 21 | **IMPA** | 细胞形态学图像扰动 | 自编码器 + GAN 风格迁移预测 Cell Painting 图像在化学/遗传扰动下的形态变化；科学评估必须基于真实图像批、匹配对照、统一特征提取与分布级指标 | **Tier C（许可链、旧依赖与真实图像输入未闭合，本轮未实测）** | GitHub 无机器可检测许可证；Zenodo 代码快照与数据/权重记录为 CC-BY-4.0，但需逐项区分；`torch==2.1.0`、PL 2.1、`sacred`、`POT`、Hydra 等旧栈在现有环境未闭合 | `morphology-perturbation-table`（仅真实图像、匹配对照与分布指标齐备后候选） | `待实测（许可链/依赖/真实图像输入未闭合）` |
+| 22 | **GENESIS** | 单细胞 RNA 扰动分布生成（候选身份待澄清） | 当前核验到的 GENESIS 是单细胞 RNA 扰动分布/能量评分模型，并非形态学图像模型；原“多模态/形态学虚拟细胞”归类不成立 | **Tier C（权重门控且候选身份需澄清，本轮未实测）** | 代码 MIT；HF 权重 gated auto，Tahoe/PBMC 分别为 CC-BY-4.0/CC-BY-NC-4.0 混合许可，不能在无登录/未授权条件下获取；精确栈含 `torch==2.7.1+cu128`、`scdataset` 等，现有环境未闭合 | `morphology-perturbation-table`（不适用；若澄清后应为扰动响应/基准接口） | `待实测（门控权重/候选身份待澄清）` |
+
+#### Wave 3 官方来源匿名核验补记（2026-12-08）
+
+本轮只做匿名公开元数据、官方仓库/论文/权重页、许可证文本与现有 `big-ram` 环境清单核对；未登录、未申请门控权重、未安装新包、未把模拟表当作模型推理。**结论：#15–#22 没有任何一项达到“可执行原生验证”的门槛**，因此不创建空方法页、不伪造收据、不标 `ready`。
+
+| # | 官方来源与版本核验 | 许可/访问核验 | 本轮接口与依赖结论 |
+|---|---|---|---|
+| 15 | `bowang-lab/scGPT` @ `cebd6fae655b9c585a4807daa3ac31bb764f06b4`；*Nature Methods* 2024，DOI `10.1038/s41592-024-02201-0`；HF `wanglab/scGPT-human` @ `a24c237737a40f3720f75abb555489e9fe753be6` | 代码 MIT；HF 权重页无 license metadata，不能将代码许可自动外推为权重许可 | 现有环境缺 `cell-gears`/`scib`/`orbax`/匹配 `scvi-tools` 栈；零样本嵌入不等于扰动预测 |
+| 16 | `GET-Foundation/get_model` @ `fb05735325350d83c104b5020e50b8ae8ebf13cb`；*Nature* 2025，DOI `10.1038/s41586-024-08391-z` | 代码声明 CC BY-NC 4.0；Zenodo 教程数据为 CC-BY-4.0，但不证明权重授权；S3 Requester-Pays 匿名 403 | Git 依赖 `gcell/minlora/pyranges` 与 tutorial 系统工具未闭合；checkpoint 不可匿名核验 |
+| 17 | 论文 DOI `10.1038/s41467-025-58699-1` 指向 `cantinilab/scPRINT` @ `e7c60766cbff58bb7280a1c8fe4b7461b1af1911`；`ONERAI/scPRINT` 是旧 fork | `LICENSE` 文件为 GPL-3.0 但 `pyproject` 声明 MIT，代码许可元数据冲突；HF `jkobject/scPRINT` 权重 Apache-2.0，代码/权重许可须分开记录 | `torch==2.2.0`、`lamindb`、`scDataLoader`、`GRnnData`、`BenGRN` 等未在现有环境闭合；GRN 边不是 KO 排序 |
+| 18 | `TencentAILabHealthcare/scTranslator` @ `c2187015a6f1856d13bed0cf47c2451b99483988`；*Nature Biomedical Engineering*，DOI `10.1038/s41551-025-01528-z` | GitHub 无机器可检测许可证；license issue 开放；Google Drive 权重使用/再分发条款不清 | 理论接口最贴近 RNA→protein paired translation，但 Python 3.8/Torch 1.12/`local-attention` 旧栈未闭合 |
+| 19 | `theislab/nicheformer` @ `485cadbc5caa15119adfd54228f8a8af835fcabc`；*Nature Methods* 2025，DOI `10.1038/s41592-025-02814-z`；HF `theislab/Nicheformer` @ `0ba4ba162f9ad3d6c8b713761954c31be2fa69ed` | 代码 BSD-3-Clause；HF 权重 MIT；自定义 remote code 执行前必须人工审查 | 输出不是扰动/通讯 Δ；`pyensembl`、Merlin、`dask-cuda`、固定 numpy/pandas 组合未闭合 |
+| 20 | `snap-stanford/PULSAR` @ `7a806fe96221b9d0874661530e94e714879b6b43`；bioRxiv DOI `10.1101/2025.11.24.685470`；HF `KuanP/PULSAR-pbmc`/`aligned` | 代码与 HF 权重 MIT；预印本 CC BY-NC-ND | `requires-python>=3.13` 与现有 Python 3.10/3.12 冲突；模型面向 PBMC 供体表征，不是空间通讯扰动接口 |
+| 21 | `theislab/IMPA` @ `13eb82f582268b43ffe5173e75c3ba8b3f42c8d8`；*Nature Communications* 2025，DOI `10.1038/s41467-024-55707-8`；Zenodo `14060881`/`14618599` | GitHub 无机器可检测许可证；Zenodo 记录为 CC-BY-4.0，代码、数据、权重边界需逐项确认 | 需要真实 Cell Painting 图像批、匹配对照与统一形态特征/FID；模拟 `morph.csv` 只能做版式联调，不能证明 IMPA 推理 |
+| 22 | `rickconci/GENESIS` @ `27b29d1876e5b492d5495510d007d4ba077bce26`；bioRxiv DOI `10.64898/2026.10.30.763081`；HF `RConci/GENESIS` | 代码 MIT；HF 权重 gated auto 且 Tahoe/PBMC 许可不同（CC-BY-4.0 / CC-BY-NC-4.0），本轮未请求访问 | 核验到的模型任务是单细胞 RNA 扰动分布生成/能量评分，不是形态学图像模型；接口归类必须先澄清 |
 
 ### C. 超显存 / 闭源 / 纯数据集 / API / 评测基准框架（10 项：诚实登记 `待实测`，绝不造假空壳）
 
