@@ -52,7 +52,7 @@ def test_missing_and_endpoints(tmp_path, values):
 def frames(rgb):
     bg = (rgb[:, :, 0] == 250) & (rgb[:, :, 1] == 251) & (rgb[:, :, 2] == 253)
     xs = np.flatnonzero(bg.sum(axis=0) > 0.08 * len(bg))
-    groups = np.split(xs, np.flatnonzero(np.diff(xs) > 1) + 1)
+    groups = np.split(xs, np.flatnonzero(np.diff(xs) > 0.01 * rgb.shape[1]) + 1)
     assert len(groups) == 2
     for xs in groups:
         ys = np.flatnonzero(bg[:, xs].sum(axis=1) > 0.08 * len(xs))
@@ -119,6 +119,23 @@ def audit(name, out):
         assert len(rings) == p["n_sig_spots"] == spots.p_adj.lt(.05).sum()
         groups = df.groupby(["source_cell_type", "target_cell_type", "feature_or_lr"]).p_adj
         assert len(stars) == p["n_sig_pairs"] == groups.min().lt(.05).sum()
+        # Match every ring and star to its actual position, including the 1/12 cell.
+        bx, by = centers(boxes[1], spots, p)
+        for a in rings:
+            b = a["rect"]
+            distance = np.hypot(bx - (b.x0+b.x1)/2, by - (b.y0+b.y1)/2)
+            assert distance.min() < .1 and spots.p_adj.iloc[distance.argmin()] < .05
+        matrix = max((a["rect"] for a in paths if a["type"] == "s" and a["rect"].height > 80 and a["rect"].width > 120),
+                     key=lambda rect: rect.x0)
+        assert matrix.width > 120
+        pairs, features = p["pairs_displayed"], p["features_displayed"]
+        for (src, tgt, feat), minimum in groups.min().items():
+            ix = features.index(feat)
+            iy = pairs.index(f"{src} -> {tgt}")
+            cx = matrix.x0 + (ix+.62)*matrix.width/(len(features)+.24)
+            cy = matrix.y0 + (iy+.62)*matrix.height/(len(pairs)+.24)
+            marked = any(abs((w[0]+w[2])/2-cx) < 1 and abs((w[1]+w[3])/2-cy) < 4 for w in stars)
+            assert marked == (minimum < .05), (src, tgt, feat, minimum)
         if name == "demo":
             cell = groups.get_group(("CAF_Stroma", "Tumor_Core", "CXCL12_CXCR4"))
             assert (cell.lt(.05).sum(), len(cell), len(rings), len(stars)) == (1, 12, 41, 8)

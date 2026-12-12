@@ -120,7 +120,8 @@ def test_2_extreme_non_isotropic_slice_and_flip_y() -> None:
             with Image.open(out / "figure.png") as im:
                 bg = np.all(np.asarray(im.convert("RGB")) == [250, 251, 253], axis=2)
             xs = np.flatnonzero(bg.sum(axis=0) > 0.1 * bg.shape[0])
-            boxes = np.split(xs, np.flatnonzero(np.diff(xs) > 1) + 1)
+            # Dense point columns interrupt the background by a few pixels at 150 dpi.
+            boxes = np.split(xs, np.flatnonzero(np.diff(xs) > 0.01 * bg.shape[1]) + 1)
             assert len(boxes) == 2
             scales = []
             for box in boxes:

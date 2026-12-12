@@ -53,9 +53,15 @@ favorite: false
 ## 适用
 
 适用于 `Celcomen`（因果空间图神经网络反事实扰动）及其他空间微环境虚拟扰动模型输出的标准 `spatial-perturbation-comm-table` 的**三联空间—通讯重塑全景图**：
-- **Panel A（基线空间活性切片）**：呈现聚焦配受体对或响应特征（默认自动选择平均 `|delta_score|` 最大项，亦支持 `--feature` 或 `--style` 指定）在组织切片上的野生型基线强度（`baseline_score`，暖琥珀色阶），叠加基于最近邻垂直平分线计算的空间生态位虚线轮廓与无碰撞生态位标识。
+- **Panel A（基线空间活性切片）**：呈现聚焦配受体对或响应特征（默认自动选择平均 `|delta_score|` 最大项，亦支持 `--feature` 或 `--style` 指定）在组织切片上的野生型基线强度（`baseline_score`，暖琥珀色阶），叠加基于最近邻垂直平分线计算的空间生态位虚线轮廓。生态位标签根据当前输出设备的实测字框，按固定顺序避开所有点、已放标签和面板边缘。没有足够空间时隐藏标签，保留全部点和边界。
 - **Panel B（反事实扰动净重塑切片）**：与 Panel A 共享完全一致的等框等比空间视口（铁律 8A；全程锁定 `coord_fixed(ratio = 1)`，狭长切片扩展短轴视野，保持两轴单位长度一致，并遵循显式 `--flip_y` 组织朝向守卫默认不静默翻转），以零点严格居中 `0.0` 的对称蓝-白-红发散色标（`#2166AC` → `#F7F7F7` → `#B2182B`）渲染 `delta_score = perturbed_score − baseline_score`；当输入含可选列 `p_adj` 时，以高对比黑环高亮 `p_adj < fdr_threshold` 的显著重塑位点，缺失或全非显著时优雅降级且图例不漏点。
-- **Panel C（细胞间通讯重塑气泡矩阵）**：按 `source_cell_type → target_cell_type × feature_or_lr` 纯分组聚合展示平均 `delta_score`（零中心发散填色）、效应幅度 `|Mean Δ|`（气泡面积）与上游显著性标记（`*` 与深色描边，绝不在 R 模板内重算假设检验），并以浅暖色纵带视觉锚定左联聚焦配受体列。
+- **Panel C（细胞间通讯重塑气泡矩阵）**：按 `source_cell_type → target_cell_type × feature_or_lr` 纯分组聚合展示平均 `delta_score`（零中心发散填色）、效应幅度 `|Mean Δ|`（气泡面积）与上游阈值标记，并以浅暖色纵带视觉锚定左联聚焦配受体列。
+
+### 星号与计数
+
+Panel C 的星号和深色描边表示该细胞对 × 特征格内至少一处上游 `p_adj < fdr_threshold`。模板没有检验格内均值，星号不代表平均变化显著。`params_used.json` 的 `n_sig_pairs` 统计当前展示的达标格数，同一细胞对的多个特征可分别计数。`n_sig_spots` 仅计 Panel B 聚焦特征的达标位置。
+
+合成演示中，CAF_Stroma → Tumor_Core × CXCL12_CXCR4 仅 1/12 个位置达标，该格显示一颗星。全图有 41 个环和 8 颗星。另行验证的 Celcomen 模拟组织实跑样例有 400 行，环和星均为 0。
 
 ## 不适用
 
@@ -83,7 +89,7 @@ favorite: false
 | baseline_score | float | 必需 | 扰动前野生型空间表达或局部通讯强度基线值 |
 | perturbed_score | float | 必需 | 虚拟空间扰动后预测表达或局部通讯强度值 |
 | delta_score | float | 必需 | 空间扰动净重塑量（perturbed_score - baseline_score） |
-| p_adj | float | 可选 | 空间邻域置换检验或多重校正显著性 FDR |
+| p_adj | float | 可选 | 上游校正值。空白或 NA 可缺失，其余值须为 [0,1] 内的有限数值，筛选和聚合前逐行校验 |
 | method_id | str | 可选 | 产出该表的虚拟细胞方法或实现分支标识 |
 
 ### 可覆盖的 style

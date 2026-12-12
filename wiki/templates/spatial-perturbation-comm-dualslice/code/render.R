@@ -12,7 +12,6 @@
 
 suppressPackageStartupMessages({
   library(ggplot2)
-  library(ggrepel)
   library(patchwork)
   library(dplyr)
   library(readr)
@@ -229,7 +228,7 @@ if (!file.exists(csv_path)) {
   stop(sprintf("Required input table not found: %s", basename(csv_path)))
 }
 
-df_raw <- as.data.frame(readr::read_csv(csv_path, num_threads = 1L, show_col_types = FALSE, progress = FALSE))
+df_raw <- as.data.frame(readr::read_csv(csv_path, num_threads = 1L, col_types = cols(.default = col_character()), show_col_types = FALSE, progress = FALSE))
 req_cols <- c(
   "spot_or_cell_id", "perturbation", "source_cell_type", "target_cell_type",
   "spatial_x", "spatial_y", "feature_or_lr",
@@ -241,6 +240,17 @@ if (length(missing_cols) > 0L) {
                paste(missing_cols, collapse = ", ")))
 }
 if (nrow(df_raw) < 1L) stop("Input table is empty (0 rows).")
+
+# Validate raw tokens before any sorting, selection or aggregation.
+if ("p_adj" %in% names(df_raw)) {
+  token <- trimws(df_raw$p_adj)
+  missing <- is.na(token) | token == ""
+  value <- suppressWarnings(as.numeric(token))
+  decimal <- grepl("^[+-]?([0-9]+[.]?[0-9]*|[.][0-9]+)([Ee][+-]?[0-9]+)?$", token)
+  bad <- which(!missing & (!decimal | !is.finite(value) | value < 0 | value > 1))
+  if (length(bad)) stop(sprintf("Invalid p_adj at data row %d: expected a finite number in [0,1].", bad[1L]))
+  df_raw$p_adj <- replace(value, missing, NA_real_)
+}
 
 df <- df_raw %>%
   dplyr::mutate(
@@ -254,7 +264,7 @@ df <- df_raw %>%
     baseline_score   = suppressWarnings(as.numeric(baseline_score)),
     perturbed_score  = suppressWarnings(as.numeric(perturbed_score)),
     delta_score      = suppressWarnings(as.numeric(delta_score)),
-    p_adj            = if ("p_adj" %in% colnames(df_raw)) suppressWarnings(as.numeric(p_adj)) else NA_real_,
+    p_adj            = if ("p_adj" %in% colnames(df_raw)) p_adj else NA_real_,
     method_id        = if ("method_id" %in% colnames(df_raw)) trimws(as.character(method_id)) else NA_character_
   )
 
@@ -471,29 +481,31 @@ if (nrow(niche_segs) > 0L) {
     )
 }
 
-if (nrow(niche_anchors) > 0L) {
-  set.seed(42L)
-  p_a <- p_a +
-    ggrepel::geom_label_repel(
-      data = niche_anchors,
-      ggplot2::aes(x = ax, y = ay, label = niche_label),
-      fill = scales::alpha("white", 0.86),
-      colour = "#111111",
-      label.size = 0.28,
-      label.padding = grid::unit(0.14, "lines"),
-      fontface = "bold",
-      size = base_size * 0.24,
-      family = font_family,
-      box.padding = 0.18,
-      point.padding = 0.05,
-      min.segment.length = 0.2,
-      segment.colour = "#444444",
-      segment.size = 0.28,
-      max.overlaps = 20L,
-      seed = 42L,
-      inherit.aes = FALSE
-    )
+# Measure in the active panel viewport on every device. Reserve every spot first.
+drawDetails.nicheLabels <- function(x, recording = TRUE) {
+  W <- convertWidth(unit(1, "npc"), "mm", TRUE)
+  H <- convertHeight(unit(1, "npc"), "mm", TRUE)
+  xx <- function(z) W * (z - x_lim[1]) / diff(x_lim)
+  yy <- function(z) H * (if (flip_y) y_lim[2] - z else z - y_lim[1]) / diff(y_lim)
+  radius <- spot_sz / 2 + 0.65
+  occupied <- cbind(xx(df_slice$spatial_x), yy(df_slice$spatial_y), radius, radius)
+  for (i in seq_len(nrow(niche_anchors))) {
+    a <- niche_anchors[i, ]
+    g <- textGrob(a$niche_label, gp = gpar(fontfamily = font_family, fontface = "bold", fontsize = base_size * (if (strip && raw_y_span > raw_x_span) .59 else .70)))
+    w <- convertWidth(grobWidth(g), "mm", TRUE) / 2 + .9
+    h <- convertHeight(grobHeight(g), "mm", TRUE) / 2 + .9
+    if (2*w >= W || 2*h >= H) next
+    px <- pmin(W-w, pmax(w, xx(a$ax) + c(0,0,0,1,-1)*(w+radius+.1)))
+    py <- pmin(H-h, pmax(h, yy(a$ay) + c(0,1,-1,0,0)*(h+radius+.1)))
+    for (j in seq_along(px)) {
+      if (any(abs(occupied[,1]-px[j]) < occupied[,3]+w & abs(occupied[,2]-py[j]) < occupied[,4]+h)) next
+      grid.draw(editGrob(g, x=unit(px[j], "mm"), y=unit(py[j], "mm")))
+      occupied <- rbind(occupied, c(px[j], py[j], w, h))
+      break
+    }
+  }
 }
+if (nrow(niche_anchors)) p_a <- p_a + ggplot2::annotation_custom(grid::grob(cl = "nicheLabels"))
 
 p_a <- p_a +
   ggplot2::scale_fill_gradientn(
@@ -743,7 +755,10 @@ if (has_padj) {
         c(as.character(style$sig_ring_color), as.character(style$ns_ring_color)),
         c(sig_lbl, ns_lbl)
       ),
-      guide = "none",
+      name = NULL, breaks = sig_lbl,
+      labels = sprintf("At least one spot with upstream p_adj < %s\nper cell pair \u00d7 feature (not a test of the mean)", format(fdr_thr, trim = TRUE)),
+      guide = ggplot2::guide_legend(position = "top", order = 3L,
+        override.aes = list(shape = 8, size = 2.5, stroke = .7, colour = "#111111")),
       drop = FALSE
     )
 } else {
