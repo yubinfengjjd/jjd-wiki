@@ -32,7 +32,7 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 ---
 # 虚拟细胞前沿方法全景雷达与算力选型指南（2026）
 
-> **科学诚实与零空壳声明**：本页区分三类真实状态——① **Wave 1 / Wave 2（已实测）**：在 `big-ram` 隔离环境中安装真实原生包并完成真实代码验证、8 项负面反例自测矩阵与 `params_used` 收据留痕（其中 Wave 1 已 `ready`，Wave 2 保持 `draft` 待 `Reviewer-QA` 终审签发）；② **Wave 3（`big-ram` 候选排期）**：已做官方来源、许可、依赖与接口初筛的开源候选方法；2026-12-08 复核后，#15–#22 均未完成官方权重/许可/依赖/接口闭环，均不得视为已具备跑通能力，未产出收据前绝不虚标 `ready`；③ **待实测（超显存 / 闭源 / 纯数据集 / API / 仅基准框架）**：超出 12 GB 显存、无公开权重或属于数据集/云 API 的前沿进展，诚实记载其原理、适用前提与硬件门槛，严禁手搓玩具脚本冒充原模型。
+> **核验范围（2026-12-13）**　Wave 1 和 Wave 2 共 14 项已实测并标为 `ready`，状态仅涵盖对应实现的验证范围。Wave 3 第 15–22 项已核对公开来源和八个现有环境，原生推理与训练均未运行。其余条目按可访问性、硬件和任务类型列出限制。
 
 ---
 
@@ -56,8 +56,8 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 | 2. 调控网络流场与分化命运偏移 | 虚拟敲除关键 TF 后，细胞在发育流形上的转移方向是阻滞、逆转还是改道？ | `perturbation-vector-field-table` | **骨架 2**：二维扰动流场流线图 + 发育梯度内积（Perturbation Score）与命运概率偏移图 | `CellOracle`（CPU/GRN）、`RegVelo`（ODE+GRN） |
 | 3. 单/组合扰动转录组响应与 GI 协同 | 给定部分 Perturb-seq / 药物扰动数据，外推未见基因、双基因组合协同（GI）或新细胞背景下的表达变化 | `perturbation-response-profile-table` | **骨架 3**：预测 vs 实测 Δ 表达散点/基因热图 + 双基因遗传互作（GI）协同/拮抗象限图 | `GEARS`（PyG） |
 | 4. 跨模态翻译与顺式调控解码 | 从染色质开放（ATAC）或 DNA 序列预测转录组，或 RNA→蛋白单细胞跨模态映射 | `cross-modal-translation-table` | **骨架 4**：跨模态特征预测相关性分布 + 顺式元件/靶点扰动效应轨图 | Wave 3（`GET Foundation`、`scTranslator`） |
-| 5. 空间微环境反事实扰动与通讯重塑 | 在组织切片上敲除特定配体或耗竭某类微环境细胞后，邻域空间表达与通讯如何重塑？ | `spatial-perturbation-comm-table` | **骨架 5**：空间切片基线 vs 反事实扰动 Δ 热点对照图 + 细胞间通讯重塑网络 | Wave 2 已实测（`Celcomen`）；Wave 3 排期（`Nicheformer`、`PULSAR`） |
-| 6. 细胞形态学图像虚拟扰动 | 预测小分子或基因敲除后的高内涵显微形态变化（Cell Painting） | `morphology-perturbation-table` | **骨架 6**：形态学特征偏移雷达/哑铃图 + 生成分布保真度（FID/余弦相似度）对比图 | Wave 3（`IMPA`、`GENESIS`） |
+| 5. 空间微环境反事实扰动与通讯重塑 | 在组织切片上敲除特定配体或耗竭某类微环境细胞后，邻域空间表达与通讯如何重塑？ | `spatial-perturbation-comm-table` | **骨架 5**：空间切片基线 vs 反事实扰动 Δ 热点对照图 + 细胞间通讯重塑网络 | Wave 2 已实测（`Celcomen`）；`Nicheformer` 与 `PULSAR` 的表征不能直接提供通讯变化量 |
+| 6. 细胞形态学图像虚拟扰动 | 预测小分子或基因敲除后的高内涵显微形态变化（Cell Painting） | `morphology-perturbation-table` | **骨架 6**：形态学特征偏移雷达/哑铃图 + 生成分布保真度（FID/余弦相似度）对比图 | Wave 3 候选 `IMPA`，需配对图像及特征提取。第 22 项所查同名模型不适用 |
 | 7. 严苛去偏移基准评测与基线防线 | 复杂虚拟细胞模型是否真正跑赢均值/线性基线？是否被系统性非特异扰动偏移误导？ | `perturbation-benchmark-score-table` | **骨架 7**：`Systema` 去偏移前后对比哑铃图 + 多模型 × 6 指标基准热图/排名条图（强制标出均值与线性基线红线） | `perturbation-benchmark-eval`（`Systema` + `cell-eval` + `scPerturBench` + 线性基线） |
 
 ---
@@ -89,20 +89,22 @@ summary: 收录 2026 年虚拟细胞（Virtual Cell）与计算机内扰动预�
 | 14 | **Celcomen** | 空间微环境因果扰动 | 因果空间图神经网络（`GCNConv` 细胞间 `g2g` + `Linear` 细胞内 `g2g_intra` + 平均场配分函数 MFT）与 `simcomen` 局部空间反事实敲除（`Teichlab/celcomen`） | **Wave 2 实测通过（Windows CUDA，`celcomen 0.0.2` + `PyG 2.8.1` + `torch 2.6.0+cu124`）** | 已产出 100-Spot 3 生态位 × 4 配受体对真实样例 `spatial-perturbation-comm-table.csv` 供骨架 5 联调 | `spatial-perturbation-comm-table` | **Wave 2 实测入库**（`methods/celcomen-spatial-counterfactual`） |
 | 15 | **scGPT** | 单细胞预训练基础模型 | 生成式预训练 Transformer；官方原生能力是表达重建、细胞/基因嵌入与下游微调，预训练嵌入本身不能被解释为扰动响应 | **Tier C（本轮未实测，许可链与依赖环境未闭合）** | 代码 MIT；HF whole-human 权重无独立 license 元数据；现有 `big-ram` 环境缺 `cell-gears`/`scib`/`orbax` 等精确依赖，`flash-attn` 仅为可选加速 | `perturbation-response-profile-table`（仅扰动微调后候选；表征本身不直连） | `待实测（权重许可/依赖未闭合）` |
 | 16 | **GET Foundation** | 跨模态染色质→转录组 | General Expression Transformer，由染色质可及性/序列调控上下文预测细胞类型特异表达，并可做顺式调控元件扰动分析；不是 RNA→蛋白翻译器 | **Tier C（访问与许可阻塞，本轮未实测）** | 代码声明 CC BY-NC 4.0；教程数据 CC-BY-4.0 不能外推为权重授权；权重/演示桶为 Requester-Pays 且匿名访问 403，另有公开 checkpoint 请求 issue 未关闭 | `cross-modal-translation-table`（ATAC/调控序列→RNA 候选） | `待实测（checkpoint 访问/许可/依赖阻塞）` |
-| 17 | **scPRINT** | 大规模预训练去噪与 GRN | 50M 细胞预训练基础模型；官方原生任务是表达去噪、细胞嵌入/标签预测与基因网络推断，网络边或注意力权重不等于基因敲除效应排序 | **Tier C（接口不匹配且依赖未闭合，本轮未实测）** | 论文链接的 canonical 实现为 `cantinilab/scPRINT`，其 `LICENSE` 文件为 GPL-3.0 但 `pyproject` 又声明 MIT（许可元数据冲突）；HF 权重为 Apache-2.0；`torch==2.2.0`、`lamindb`、`scDataLoader`、`GRnnData`、`BenGRN` 等精确栈在现有环境中缺失 | `virtual-ko-gene-rank-table`（不可直连；需先重定义 GRN 边→KO 效应指标） | `待实测（接口不匹配/依赖未闭合）` |
+| 17 | **scPRINT** | 大规模预训练去噪与 GRN | 50M 细胞预训练基础模型；官方原生任务是表达去噪、细胞嵌入/标签预测与基因网络推断，网络边或注意力权重不等于基因敲除效应排序 | **Tier C（接口不匹配且依赖未闭合，本轮未实测）** | 论文链接的实现为 `cantinilab/scPRINT`，其 `LICENSE` 文件为 GPL-3.0 但 `pyproject` 又声明 MIT（许可元数据冲突）；HF 权重为 Apache-2.0；`torch==2.2.0`、`lamindb`、`scDataLoader`、`GRnnData`、`BenGRN` 等精确栈在现有环境中缺失 | `virtual-ko-gene-rank-table`（不可直连；需独立的敲除效应估计和验证） | `待实测（接口不匹配/依赖未闭合）` |
 | 18 | **scTranslator** | 跨模态 RNA→蛋白翻译 | 预训练生成式 Transformer 将单细胞转录组翻译为蛋白丰度，理论上最接近配对 RNA→protein 跨模态接口 | **Tier C（许可与旧依赖阻塞，本轮未实测）** | GitHub 无机器可检测许可证，license issue 仍开放；README 指向 Google Drive 权重但未澄清再分发/使用条款；要求 Python 3.8 + PyTorch 1.12 + `local-attention` 旧栈，现有环境未闭合 | `cross-modal-translation-table` | `待实测（许可/旧依赖未闭合）` |
 | 19 | **Nicheformer** | 空间转录组基础模型 | 在解离与空间细胞语料上预训练的 Transformer，输出细胞/niche 表征与空间上下文信息；不直接输出扰动后空间表达或配受体通讯变化 | **Tier C（接口不匹配且依赖未闭合，本轮未实测）** | 代码 BSD-3-Clause、HF 权重 MIT 但需 `trust_remote_code` 安全审查；`pyensembl==2.3.13`、Merlin、`dask-cuda`、固定 `numpy==1.26.4/pandas==1.5.3` 等依赖在现有环境未闭合 | `spatial-perturbation-comm-table`（不直连；需另配扰动/通讯测量头） | `待实测（接口不匹配/依赖未闭合）` |
 | 20 | **PULSAR** | 外周免疫多尺度基础模型 | 基因→细胞→供体层级表征学习，面向 PBMC/外周免疫表型；其扰动模块是 PBMC/细胞因子语境，不是空间微环境反事实通讯模型 | **Tier C（Python/依赖/接口均未闭合，本轮未实测）** | 代码与 HF 权重 MIT；`pyproject` 要求 Python `>=3.13`、`torch>=2.8`、`transformers>=4.57`、`scanpy>=1.11.4`、`datasets/duckdb`，现有 `big-ram` 环境为 Python 3.10/3.12 且依赖组合不完整 | `spatial-perturbation-comm-table`（不直连；PBMC 表征需另行定义空间任务） | `待实测（Python/依赖/接口不匹配）` |
 | 21 | **IMPA** | 细胞形态学图像扰动 | 自编码器 + GAN 风格迁移预测 Cell Painting 图像在化学/遗传扰动下的形态变化；科学评估必须基于真实图像批、匹配对照、统一特征提取与分布级指标 | **Tier C（许可链、旧依赖与真实图像输入未闭合，本轮未实测）** | GitHub 无机器可检测许可证；Zenodo 代码快照与数据/权重记录为 CC-BY-4.0，但需逐项区分；`torch==2.1.0`、PL 2.1、`sacred`、`POT`、Hydra 等旧栈在现有环境未闭合 | `morphology-perturbation-table`（仅真实图像、匹配对照与分布指标齐备后候选） | `待实测（许可链/依赖/真实图像输入未闭合）` |
 | 22 | **GENESIS** | 单细胞 RNA 扰动分布生成（候选身份待澄清） | 当前核验到的 GENESIS 是单细胞 RNA 扰动分布/能量评分模型，并非形态学图像模型；原“多模态/形态学虚拟细胞”归类不成立 | **Tier C（权重门控且候选身份需澄清，本轮未实测）** | 代码 MIT；HF 权重 gated auto，Tahoe/PBMC 分别为 CC-BY-4.0/CC-BY-NC-4.0 混合许可，不能在无登录/未授权条件下获取；精确栈含 `torch==2.7.1+cu128`、`scdataset` 等，现有环境未闭合 | `morphology-perturbation-table`（不适用；若澄清后应为扰动响应/基准接口） | `待实测（门控权重/候选身份待澄清）` |
 
-#### Wave 3 官方来源匿名核验补记（2026-12-08）
+#### Wave 3 官方来源与运行条件（2026-12-13）
 
-本轮只做匿名公开元数据、官方仓库/论文/权重页、许可证文本与现有 `big-ram` 环境清单核对；未登录、未申请门控权重、未安装新包、未把模拟表当作模型推理。**结论：#15–#22 没有任何一项达到“可执行原生验证”的门槛**，因此不创建空方法页、不伪造收据、不标 `ready`。
+本轮核对公开资料与八个现有环境，未安装新包、登录或申请受控权重。未找到满足完整官方依赖组合的环境。精简推理路径及显存峰值均待验证，不能据此断定 12 GB GPU 无法运行。两份模拟表只用于检查列结构和排版。
+
+**图型与硬件依据**　以下均为候选用途，未测最低显存。第 15 项官方支持 CPU 或 GPU，可画嵌入投影。第 16 项需核实 PyTorch 环境和匹配的表达观测，可画跨模态散点图。第 17 项可核查 CPU 路径，输出适合网络图。第 18 项官方展示 CPU 与 16 GB GPU 示例，可画配对蛋白相关分布，示例配置不能视作最低要求。第 19、20 项分别适合空间表征图和供体投影图，需另测批大小与内存。第 21 项适合配对形态特征哑铃图，显存与图像尺寸和批量有关。第 22 项同名候选的官方推理需要 CUDA，可画 RNA 表达分布。
 
 | # | 官方来源与版本核验 | 许可/访问核验 | 本轮接口与依赖结论 |
 |---|---|---|---|
-| 15 | `bowang-lab/scGPT` @ `cebd6fae655b9c585a4807daa3ac31bb764f06b4`；*Nature Methods* 2024，DOI `10.1038/s41592-024-02201-0`；HF `wanglab/scGPT-human` @ `a24c237737a40f3720f75abb555489e9fe753be6` | 代码 MIT；HF 权重页无 license metadata，不能将代码许可自动外推为权重许可 | 现有环境缺 `cell-gears`/`scib`/`orbax`/匹配 `scvi-tools` 栈；零样本嵌入不等于扰动预测 |
+| 15 | `bowang-lab/scGPT` @ `cebd6fae655b9c585a4807daa3ac31bb764f06b4`；*Nature Methods* 2024，DOI `10.1038/s41592-024-02201-0`；HF `wanglab/scGPT-human` @ `a24c237737a40f3720f75abb555489e9fe753be6` | 代码 MIT；HF 权重页无 license metadata，不能将代码许可自动外推为权重许可 | 未找到满足版本要求的 `cell-gears`、`scib`、`orbax` 和 `scvi-tools` 组合；零样本嵌入不等于扰动预测 |
 | 16 | `GET-Foundation/get_model` @ `fb05735325350d83c104b5020e50b8ae8ebf13cb`；*Nature* 2025，DOI `10.1038/s41586-024-08391-z` | 代码声明 CC BY-NC 4.0；Zenodo 教程数据为 CC-BY-4.0，但不证明权重授权；S3 Requester-Pays 匿名 403 | Git 依赖 `gcell/minlora/pyranges` 与 tutorial 系统工具未闭合；checkpoint 不可匿名核验 |
 | 17 | 论文 DOI `10.1038/s41467-025-58699-1` 指向 `cantinilab/scPRINT` @ `e7c60766cbff58bb7280a1c8fe4b7461b1af1911`；`ONERAI/scPRINT` 是旧 fork | `LICENSE` 文件为 GPL-3.0 但 `pyproject` 声明 MIT，代码许可元数据冲突；HF `jkobject/scPRINT` 权重 Apache-2.0，代码/权重许可须分开记录 | `torch==2.2.0`、`lamindb`、`scDataLoader`、`GRnnData`、`BenGRN` 等未在现有环境闭合；GRN 边不是 KO 排序 |
 | 18 | `TencentAILabHealthcare/scTranslator` @ `c2187015a6f1856d13bed0cf47c2451b99483988`；*Nature Biomedical Engineering*，DOI `10.1038/s41551-025-01528-z` | GitHub 无机器可检测许可证；license issue 开放；Google Drive 权重使用/再分发条款不清 | 理论接口最贴近 RNA→protein paired translation，但 Python 3.8/Torch 1.12/`local-attention` 旧栈未闭合 |
