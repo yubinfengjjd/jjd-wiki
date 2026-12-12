@@ -72,7 +72,7 @@ columns:
 
 - 产出方法：[[methods/celcomen-spatial-counterfactual|空间微环境因果图神经网络反事实扰动（Celcomen）]]
 - 读取方法：无
-- 使用的模板：无
+- 使用的模板：[[templates/spatial-perturbation-comm-dualslice|空间反事实扰动双切片热点与细胞间通讯重塑三联图]]
 <!-- facts:end -->
 
 ## 含义

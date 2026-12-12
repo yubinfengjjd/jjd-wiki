@@ -1840,3 +1840,5 @@
 ## [2026-12-08 11:05 UTC] verify perturbation-fate-vector-triptych
 
 ## [2026-12-08 11:05 UTC] acceptance check templates/perturbation-fate-vector-triptych
+
+## [2026-12-12 15:18 UTC] verify spatial-perturbation-comm-dualslice

@@ -40,7 +40,6 @@ favorite: false
 <!-- facts:start -->
 - 来源：[[methods/celcomen-spatial-counterfactual|空间微环境因果图神经网络反事实扰动（Celcomen）]]
 - 语言：r
-- 数据域：virtual-cell
 - 标签：single-cell、machine-learning
 - 图型：[[chart-types/spatial-map]]
 - 输入接口：[[interfaces/spatial-perturbation-comm-table|空间微环境扰动与细胞通讯重塑表]]

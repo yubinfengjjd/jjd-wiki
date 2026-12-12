@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-12T15:18:35.396621+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/spatial-perturbation-comm-dualslice/spec.json": "b57fd40bbdd5ceb980e77607a5c8e9d344b5ffd77759f4395460c739c56a12b4",
+    "templates/spatial-perturbation-comm-dualslice/runtime.json": "fc13c4a251336ccaeddbebbd0d1e1a6a8b09db1cdd206d16a730abf1c1047ba0",
+    "templates/spatial-perturbation-comm-dualslice/code/render.R": "2b2e1ac50e55be824bab1dce84fe2b8ab799bec75d0c6bc282b9674fb39c4f2c",
+    "interfaces/spatial-perturbation-comm-table#columns": "4a1965a86af609a4d4f66f638e6c14d063154a5ddfd872401abb3833cb2c719e",
+    "templates/spatial-perturbation-comm-dualslice/example/spatial-perturbation-comm-table.csv": "660eaea2dcbbb0bb35c8eb13a5acb3f1785f8f67ffc29e510ba31c35af8e767d"
+  },
+  "outputs": {
+    "png": "3ae2217f79d30e641bc624a0b25d6b89650a0c51bafe88b9a7b3c51bcd508c6d",
+    "pdf": "1c611d4a32ec1759b1da5a228de8734ab3777a1160ebeed68520e05193756caf",
+    "svg": "7e7ed35e651b471d211541ef712367f321029fd8fcac44e15b348de78b292cdd"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

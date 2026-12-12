@@ -31,6 +31,7 @@
 
 ### draft
 
+- [[templates/spatial-perturbation-comm-dualslice|空间反事实扰动双切片热点与细胞间通讯重塑三联图]]
 
 ### ready
 
