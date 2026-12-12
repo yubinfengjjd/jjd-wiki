@@ -2,7 +2,7 @@
 type: method
 id: perturbnet-cinn-perturbation
 title: 条件可逆神经网络化学扰动分布生成（PerturbNet）
-status: draft
+status: ready
 tags:
 - single-cell
 - machine-learning

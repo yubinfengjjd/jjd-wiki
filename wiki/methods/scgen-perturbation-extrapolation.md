@@ -2,7 +2,7 @@
 type: method
 id: scgen-perturbation-extrapolation
 title: 变分自编码器潜空间向量算术跨细胞类型扰动预测（scGen）
-status: draft
+status: ready
 tags:
 - single-cell
 - machine-learning

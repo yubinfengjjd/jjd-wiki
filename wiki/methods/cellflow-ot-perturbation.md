@@ -2,7 +2,7 @@
 type: method
 id: cellflow-ot-perturbation
 title: 最优传输流匹配单细胞扰动分布生成（CellFlow）
-status: draft
+status: ready
 tags:
 - single-cell
 - machine-learning

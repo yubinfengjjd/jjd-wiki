@@ -41,7 +41,7 @@ favorite: false
 - 标签：single-cell、machine-learning
 - 图型：[[chart-types/scatter]]
 - 输入接口：[[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]]
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/cellflow-ot-perturbation|最优传输流匹配单细胞扰动分布生成（CellFlow）]]（draft） · [[methods/dbdiffusion-cfg-perturbation|无分类器引导潜空间扩散与预测赋能去偏扰动预测（dbDiffusion）]]（draft） · [[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]]（ready） · [[methods/perturbnet-cinn-perturbation|条件可逆神经网络化学扰动分布生成（PerturbNet）]]（draft） · [[methods/prnet-chemical-perturbation|分子指纹与细胞上下文化学扰动响应预测（PRnet）]]（draft） · [[methods/scgen-perturbation-extrapolation|变分自编码器潜空间向量算术跨细胞类型扰动预测（scGen）]]（draft） · [[methods/state-transition-perturbation|细胞集 Transformer 扰动状态转移预测（STATE）]]（draft）
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/cellflow-ot-perturbation|最优传输流匹配单细胞扰动分布生成（CellFlow）]]（ready） · [[methods/dbdiffusion-cfg-perturbation|无分类器引导潜空间扩散与预测赋能去偏扰动预测（dbDiffusion）]]（ready） · [[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]]（ready） · [[methods/perturbnet-cinn-perturbation|条件可逆神经网络化学扰动分布生成（PerturbNet）]]（ready） · [[methods/prnet-chemical-perturbation|分子指纹与细胞上下文化学扰动响应预测（PRnet）]]（ready） · [[methods/scgen-perturbation-extrapolation|变分自编码器潜空间向量算术跨细胞类型扰动预测（scGen）]]（ready） · [[methods/state-transition-perturbation|细胞集 Transformer 扰动状态转移预测（STATE）]]（ready）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。

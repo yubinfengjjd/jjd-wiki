@@ -2,7 +2,7 @@
 type: method
 id: dbdiffusion-cfg-perturbation
 title: 无分类器引导潜空间扩散与预测赋能去偏扰动预测（dbDiffusion）
-status: draft
+status: ready
 tags:
 - single-cell
 - machine-learning

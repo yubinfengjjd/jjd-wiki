@@ -2,7 +2,7 @@
 type: method
 id: state-transition-perturbation
 title: 细胞集 Transformer 扰动状态转移预测（STATE）
-status: draft
+status: ready
 tags:
 - single-cell
 - machine-learning

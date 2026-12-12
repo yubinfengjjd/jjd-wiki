@@ -2,7 +2,7 @@
 type: method
 id: prnet-chemical-perturbation
 title: 分子指纹与细胞上下文化学扰动响应预测（PRnet）
-status: draft
+status: ready
 tags:
 - single-cell
 - machine-learning

@@ -2,7 +2,7 @@
 type: template
 id: spatial-perturbation-comm-dualslice
 title: 空间反事实扰动双切片热点与细胞间通讯重塑三联图
-status: draft
+status: ready
 layouts: []
 sources:
 - methods/celcomen-spatial-counterfactual
@@ -43,7 +43,7 @@ favorite: false
 - 标签：single-cell、machine-learning
 - 图型：[[chart-types/spatial-map]]
 - 输入接口：[[interfaces/spatial-perturbation-comm-table|空间微环境扰动与细胞通讯重塑表]]
-- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/celcomen-spatial-counterfactual|空间微环境因果图神经网络反事实扰动（Celcomen）]]（draft）
+- 接口结构匹配的分析方法（仅结构候选，未核实语义）：[[methods/celcomen-spatial-counterfactual|空间微环境因果图神经网络反事实扰动（Celcomen）]]（ready）
 
 - 方法配图关系（语义审查）：
   - 暂无已记录关系；接口或标签相同不代表语义已核实。
@@ -88,7 +88,7 @@ Panel C 的星号和深色描边表示该细胞对 × 特征格内至少一处�
 | baseline_score | float | 必需 | 扰动前野生型空间表达或局部通讯强度基线值 |
 | perturbed_score | float | 必需 | 虚拟空间扰动后预测表达或局部通讯强度值 |
 | delta_score | float | 必需 | 空间扰动净重塑量（perturbed_score - baseline_score） |
-| p_adj | float | 可选 | 上游校正值。空白或 NA 可缺失，其余值须为 [0,1] 内的有限数值，筛选和聚合前逐行校验 |
+| p_adj | float | 可选 | 空间邻域置换检验或多重校正显著性 FDR |
 | method_id | str | 可选 | 产出该表的虚拟细胞方法或实现分支标识 |
 
 ### 可覆盖的 style
@@ -96,13 +96,13 @@ Panel C 的星号和深色描边表示该细胞对 × 特征格内至少一处�
 - `width_in`：`13.4`
 - `height_in`：`4.55`
 - `dpi`：`300`
-- `feature`：`""`（留空自动选最大 `mean(|delta_score|)`；亦支持 CLI `--feature`）
+- `feature`：`""`
 - `perturbation`：`""`
-- `flip_y`：`false`（亦支持 CLI `--flip_y` 显式开关）
+- `flip_y`：`false`
 - `fdr_threshold`：`0.05`
 - `max_pairs`：`10`
 - `max_features`：`8`
-- `spot_size`：`0`（0 表示按 Spot 密度自适应）
+- `spot_size`：`0`
 - `show_niche_boundaries`：`true`
 - `show_niche_labels`：`true`
 - `base_low_color`：`"#FFFDF4"`
@@ -117,9 +117,9 @@ Panel C 的星号和深色描边表示该细胞对 × 特征格内至少一处�
 - `font_family`：`"sans"`
 - `base_size`：`10.2`
 - `title`：`""`
-- `panel_a_title`：`Baseline`
-- `panel_b_title`：`ΔScore`
-- `panel_c_title`：`Cell-Cell Remodeling Matrix`
+- `panel_a_title`：`"Baseline"`
+- `panel_b_title`：`"ΔScore"`
+- `panel_c_title`：`"Cell-Cell Remodeling Matrix"`
 
 ## 使用记录
 

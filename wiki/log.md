@@ -1842,3 +1842,5 @@
 ## [2026-12-08 11:05 UTC] acceptance check templates/perturbation-fate-vector-triptych
 
 ## [2026-12-12 15:18 UTC] verify spatial-perturbation-comm-dualslice
+
+## [2026-12-12 15:19 UTC] ready 9: celcomen-spatial-counterfactual, cellflow-ot-perturbation, dbdiffusion-cfg-perturbation, perturbnet-cinn-perturbation, prnet-chemical-perturbation, scgen-perturbation-extrapolation, squidiff-diffusion-trajectory, state-transition-perturbation, spatial-perturbation-comm-dualslice

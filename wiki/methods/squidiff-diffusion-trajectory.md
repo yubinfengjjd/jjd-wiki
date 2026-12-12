@@ -2,7 +2,7 @@
 type: method
 id: squidiff-diffusion-trajectory
 title: 条件扩散潜空间单细胞轨迹插值与流场偏移（Squidiff）
-status: draft
+status: ready
 tags:
 - single-cell
 - machine-learning

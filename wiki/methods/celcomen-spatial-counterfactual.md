@@ -2,7 +2,7 @@
 type: method
 id: celcomen-spatial-counterfactual
 title: 空间微环境因果图神经网络反事实扰动（Celcomen）
-status: draft
+status: ready
 tags:
 - single-cell
 - machine-learning
@@ -72,7 +72,7 @@ next_steps: []
 - 分析用途：虚拟基因敲除与扰动预测
 - 输入接口：[[interfaces/scrna-annotated-cells|已注释单细胞元数据与降维表]]
 - 输出接口：[[interfaces/spatial-perturbation-comm-table|空间微环境扰动与细胞通讯重塑表]]
-- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/spatial-perturbation-comm-dualslice|空间反事实扰动双切片热点与细胞间通讯重塑三联图]]（draft）
+- 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/spatial-perturbation-comm-dualslice|空间反事实扰动双切片热点与细胞间通讯重塑三联图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
 - 代码模板：[methods/celcomen-spatial-counterfactual/code/celcomen_causal_spatial_gnn.py](/files/wiki/methods/celcomen-spatial-counterfactual/code/celcomen_causal_spatial_gnn.py)
 
