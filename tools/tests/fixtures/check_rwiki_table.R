@@ -35,6 +35,11 @@ stopifnot(is.character(df$sample_id), identical(df$sample_id, c("01", "1")))
 stopifnot(length(unique(df$sample_id)) == 2L)
 stopifnot(is.numeric(df$prob), is.numeric(df$score))
 
+stopifnot(is.numeric(rwiki_read_table(ok_csv, "prob")$prob))
+expect_error(function() rwiki_read_table(ok_csv, "absent"), "absent")
+extra <- write_csv(c("id,p", "01,1,0.2"))
+expect_error(function() rwiki_read_table(extra, c("id", "p"), "id"), "field|column")
+
 dup_csv <- write_csv(c("id,id,prob", "01,1,0.2"))
 expect_error(
   function() rwiki_read_table(dup_csv, required_cols = "id"),
@@ -55,6 +60,9 @@ expect_error(function() rwiki_check_prob(c(0.5, Inf), "prob"), "finite")
 expect_error(function() rwiki_check_prob(c(0.5, -0.1), "prob"), "0.*1|range")
 expect_error(function() rwiki_check_prob(c(0.5, NA), "prob"), "missing|NA")
 expect_error(function() rwiki_check_prob(c("0.2", "bad"), "prob"), "invalid numeric")
+stopifnot(is.na(rwiki_check_prob(NA, "prob", allow_na = TRUE)))
+expect_error(function() rwiki_check_prob(NaN, "prob", TRUE), "finite")
+expect_error(function() rwiki_check_prob("unknown", "prob", TRUE), "invalid numeric")
 prob_na <- rwiki_check_prob(c(0.5, NA), "prob", allow_na = TRUE)
 stopifnot(length(prob_na) == 2L, is.na(prob_na[2L]))
 
@@ -92,6 +100,10 @@ square_ok <- data.frame(
   stringsAsFactors = FALSE
 )
 stopifnot(isTRUE(rwiki_check_symmetric_pairs(square_ok, "row", "column", "value")))
+
+square_ok$second <- c(0, 1, 2, 0)
+expect_error(function() rwiki_check_symmetric_pairs(
+  square_ok, "row", "column", c("value", "second")), "conflict in second")
 
 square_upper_only <- data.frame(
   row = c("A", "A", "B"),
