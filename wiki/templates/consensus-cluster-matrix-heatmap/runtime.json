@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "consensus-cluster-matrix-heatmap",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "pheatmap",
+      "grid",
+      "jsonlite"
+    ]
+  },
+  "optional_packages": {
+    "R": {}
+  },
+  "source": {
+    "package": "item360-native-renderer",
+    "version": "1.0.0",
+    "license": "LicenseRef-Wiki-Original",
+    "functions": [
+      "ConsensusClusterPlus consensus matrix visualization via native pheatmap with a single top annotation bar"
+    ],
+    "modifications": [
+      "parameterized standalone renderer bound to the standard render-correlation-heatmap interface",
+      "reads only upstream precomputed consensus probabilities and ordering; no inline statistical testing or consensus clustering",
+      "strict pre-device validation rejects duplicate CSV headers, invalid or tied ordering, mismatched symmetric ordering and non-contiguous groups",
+      "adaptive canvas sizing measures the rendered pheatmap layout and rejects explicitly undersized canvases before opening output devices"
+    ],
+    "note": "Original renderer. Example attribution and GDC open-data terms are documented on the template page; local Entity identifiers are table-local and cannot be cross-linked across tables."
+  }
+}

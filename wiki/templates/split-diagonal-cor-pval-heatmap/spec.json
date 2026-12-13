@@ -1,0 +1,27 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "input": {
+      "interface": "correlation-pvalue-matrix",
+      "required": true,
+      "description": "固定文件 correlation-pvalue-matrix.csv。每行是一对行与列特征。row、column 唯一配对并构成完整笛卡尔积，correlation ∈ [−1,1]；p_value 必需且 ∈ [0,1]，可选 p_adj 的非空值也须 ∈ [0,1]。可选 row_order、column_order 为各轴内一对一正整数。p_col 选择显式提供的概率列，p_transform 默认 raw。"
+    }
+  },
+  "style": {
+    "width_in": 6.6,
+    "height_in": 4.4,
+    "dpi": 300,
+    "p_col": "p_value",
+    "p_transform": "raw",
+    "p_max": 0.5,
+    "p_cap": 6,
+    "cor_label": "Correlation",
+    "show_values": true,
+    "title": "",
+    "x_lab": "Column",
+    "y_lab": "Row",
+    "line_width": 0.55,
+    "cell_aspect": 2.22
+  }
+}

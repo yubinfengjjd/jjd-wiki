@@ -1,0 +1,27 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "ordination_scatter": {
+      "interface": "ordination-scatter-table",
+      "description": "上游预计算的二维降维坐标、分组、方差解释率与可选面板级统计摘要",
+      "required": true
+    }
+  },
+  "style": {
+    "palette": ["#B2182B", "#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7", "#CC6666", "#9999CC", "#66CC99", "#999999", "#ADD1E5"],
+    "shapes": [16, 17, 15, 18, 3, 4, 8, 7, 9, 10],
+    "ellipse_level": 0.95,
+    "ellipse_linetype": "solid",
+    "show_centroids": false,
+    "legend_position": "inside",
+    "legend_wrap_width": 18,
+    "stat_title": null,
+    "x_lab": null,
+    "y_lab": null,
+    "width_in": 6.2,
+    "height_in": 6.0,
+    "dpi": 300
+  },
+  "parameters": {}
+}

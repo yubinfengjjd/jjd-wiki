@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T08:06:57.883799+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/multiset-ellipse-venn/spec.json": "87a6141602295bb5b569b8ab259989381cfcd490d796bce1ae1d1213a5021956",
+    "templates/multiset-ellipse-venn/runtime.json": "313f11eeddd4e601578174301e3c2475a04824b4f049d399dc960adfc9b01103",
+    "templates/multiset-ellipse-venn/code/render.R": "42f7be7e2227dd5ed5c9335955234ce1f154a76ecaac03e514096914d3ed853b",
+    "interfaces/render-cell-membership#columns": "22f36309fd557d5a39453c667a0dec4e1fb4df61a690e110dbf29dfac60bdf85",
+    "templates/multiset-ellipse-venn/example/render-cell-membership.csv": "e938fd423c32b02ae6627d398a6492730a4058b22997f9255484845b3a21f68f"
+  },
+  "outputs": {
+    "png": "faefcc052f696c059c513c25075b1ae5c5e55e3fa10a916436e4a110bad7ae5a",
+    "pdf": "e4345cff0ceb8fcbc572129b1296cf0ba59c17a34c08e27d4e821679e7d46e34",
+    "svg": "64901f0872749dee41eb03b6e5527a6a35244d5db691c4023c07c8ad6fd5c6da"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

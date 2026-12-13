@@ -40,7 +40,8 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：[[templates/corrplot-hclust-box-leader-matrix|全对称 corrplot 层次聚类黑框与右侧引线相关矩阵图]]
+- 使用的模板：[[templates/consensus-cluster-matrix-heatmap|共识聚类矩阵分块热图]] · [[templates/corrplot-hclust-box-leader-matrix|全对称 corrplot 层次聚类黑框与右侧引线相关矩阵图]]
+- 经模板关联的方法（经读取该接口的模板；不是 direct，按方法页准备数据）：[[methods/molecular-subtyping-clustering|表达谱无监督聚类、分子分型与降维排序]]（adaptable）
 <!-- facts:end -->
 
 ## 含义

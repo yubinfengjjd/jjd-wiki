@@ -68,7 +68,46 @@ keywords:
 - heatmap
 - 分子分型
 - 共识聚类
-figure_relations: []
+figure_relations:
+- figure: templates/consensus-cluster-matrix-heatmap
+  compatibility: adaptable
+  reason: 可将本方法对应的上游结果整理为模板所需预计算表。
+  prerequisites:
+  - 完整对称共识矩阵，共识指数位于 [0,1]。
+  adaptation: 将共识矩阵按已定实体顺序展开，保留双轴分组。
+  evidence:
+  - interfaces/render-correlation-heatmap.md
+  - templates/consensus-cluster-matrix-heatmap/spec.json
+  verification:
+    state: not_run
+    scope: 核对模板输入语义；原课题分析到出图的联调未执行。
+    evidence: []
+- figure: templates/consensus-cdf-curve
+  compatibility: adaptable
+  reason: 可将本方法对应的上游结果整理为模板所需预计算表。
+  prerequisites:
+  - 各 K 使用同一共识度量与取点网格。
+  adaptation: 导出各候选 K 的上游经验 CDF 网格。
+  evidence:
+  - interfaces/consensus-cdf-table.md
+  - templates/consensus-cdf-curve/spec.json
+  verification:
+    state: not_run
+    scope: 核对模板输入语义；原课题分析到出图的联调未执行。
+    evidence: []
+- figure: templates/pcoa-ellipse-marginal-box
+  compatibility: adaptable
+  reason: 可将本方法对应的上游结果整理为模板所需预计算表。
+  prerequisites:
+  - 按实际分析单位供表；聚类自分组仅描述分布，独立、有效的上游检验才可附摘要。
+  adaptation: 导出二维坐标、分组和适用的排序轴说明。
+  evidence:
+  - interfaces/ordination-scatter-table.md
+  - templates/pcoa-ellipse-marginal-box/spec.json
+  verification:
+    state: not_run
+    scope: 核对模板输入语义；原课题分析到出图的联调未执行。
+    evidence: []
 next_steps:
 - direction: 方向 1：检验分子亚型之间的临床生存预后差异
   when: 基于共识聚类确定稳健分子亚型后，比较不同亚型的生存曲线与预后风险比时
@@ -112,7 +151,15 @@ next_steps:
   - **方向 3：识别各分子亚型的特异性标记基因与差异通路**（触发条件：通过一对多差异分析与功能富集解释各分型的分子生物学特征时；中间表：deg-result-table；分析模版：methods/differential-expression、methods/gene-set-enrichment；可视化模版：templates/libra-deltapct-volcano）
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[templates/consensus-cluster-matrix-heatmap|共识聚类矩阵分块热图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：核对模板输入语义；原课题分析到出图的联调未执行。
+    - 依据：可将本方法对应的上游结果整理为模板所需预计算表。；前提：完整对称共识矩阵，共识指数位于 [0,1]。；适配：将共识矩阵按已定实体顺序展开，保留双轴分组。
+    - 关系证据：interfaces/render-correlation-heatmap.md；templates/consensus-cluster-matrix-heatmap/spec.json；运行证据：无
+  - [[templates/consensus-cdf-curve|共识聚类经验CDF曲线图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：核对模板输入语义；原课题分析到出图的联调未执行。
+    - 依据：可将本方法对应的上游结果整理为模板所需预计算表。；前提：各 K 使用同一共识度量与取点网格。；适配：导出各候选 K 的上游经验 CDF 网格。
+    - 关系证据：interfaces/consensus-cdf-table.md；templates/consensus-cdf-curve/spec.json；运行证据：无
+  - [[templates/pcoa-ellipse-marginal-box|降维排序分布椭圆与边际箱线图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：核对模板输入语义；原课题分析到出图的联调未执行。
+    - 依据：可将本方法对应的上游结果整理为模板所需预计算表。；前提：按实际分析单位供表；聚类自分组仅描述分布，独立、有效的上游检验才可附摘要。；适配：导出二维坐标、分组和适用的排序轴说明。
+    - 关系证据：interfaces/ordination-scatter-table.md；templates/pcoa-ellipse-marginal-box/spec.json；运行证据：无
 <!-- facts:end -->
 
 ## 用途

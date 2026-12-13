@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T11:20:30.792410+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/density-gradient-ridgeline/spec.json": "72910ba832110d45d4ceab70ba84904c74bd4ad87999d2c8290d534e88fd4932",
+    "templates/density-gradient-ridgeline/runtime.json": "f6025b19dd66f79fcbd523e8c5daae25ddcdba1ff8a8f339758039fd97c26650",
+    "templates/density-gradient-ridgeline/code/render.R": "65a71fcec4c0a3e10c08276fdda76a1f674bbfd8bdebb3cd884c9e202435aabe",
+    "interfaces/render-grouped-values#columns": "a6c4f9415f7187efd79577cc42833d9ec5302dce9a62cc09aa4a67a54d073fe3",
+    "templates/density-gradient-ridgeline/example/render-grouped-values.csv": "eb3d4a46a4d7db4c4c52268e6f955b7a08d3442250d73a3e87c0db01ec68049d",
+    "templates/density-gradient-ridgeline/example/style.json": "0c64260fd12dcfb7486df7036bc7a982eaea251414939b34e7c89befcb690752"
+  },
+  "outputs": {
+    "png": "73a8281f6a448188df6164aff10f568051078fc68e6f8b9a1082abb7f6c94967",
+    "pdf": "c5bd06ed66464cf196fd258df93121fb817c1b96295c8608145119b56a15cd1a",
+    "svg": "369ab198b8c4bde624eeb679944d9e73d8853bdb3d4a21b772b03821fdf69a4b"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

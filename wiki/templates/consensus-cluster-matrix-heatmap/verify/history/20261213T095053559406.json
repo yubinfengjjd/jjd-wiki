@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T08:05:01.192116+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/consensus-cluster-matrix-heatmap/spec.json": "d4ec693558d5a286afe158dc23f43cc0f9e5ef6cb2ea9349e1b3472edbbb5680",
+    "templates/consensus-cluster-matrix-heatmap/runtime.json": "c446d3e4cd600714b8d80faef139fbec5aa12f97f14783e499d5da7ed18b800d",
+    "templates/consensus-cluster-matrix-heatmap/code/render.R": "518063fbe89965dbb8b6e5d7acea61cc2ee19d3399c530cbcf6e3fe479551dc9",
+    "interfaces/render-correlation-heatmap#columns": "228316fc60f708597b47329ca36a4e4507aa2340d882bb6fdce755d6dbe0626d",
+    "templates/consensus-cluster-matrix-heatmap/example/render-correlation-heatmap.csv": "c5795afac89d6c655a71e4befa26ee67cc0327dd6a2b1b84a9b5787cb3365518"
+  },
+  "outputs": {
+    "png": "e1057f28aad7ceabc982e00ab002d2a8648cf3988a0ce5af8afd81959e82e6fe",
+    "pdf": "16f4a881e25b2dd8fef2197550e412a69749ec5570e23a028320ed4cc14b729a",
+    "svg": "0c698b138d9b4fab7b3d149952ca262a00e117b8bf8910273c031cf8e10cf4c5"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

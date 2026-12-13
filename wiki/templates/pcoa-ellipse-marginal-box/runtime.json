@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "pcoa-ellipse-marginal-box",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ggplot2",
+      "patchwork",
+      "scales",
+      "jsonlite",
+      "svglite"
+    ]
+  },
+  "optional_packages": {
+    "R": {}
+  },
+  "source": {
+    "package": "item360-native-renderer",
+    "version": "1.0.0",
+    "license": "LicenseRef-Wiki-Original",
+    "functions": [
+      "precomputed ordination scatter visualization with hollow distribution ellipses and marginal boxplots"
+    ],
+    "modifications": [
+      "parameterized standalone renderer bound to the standard ordination-scatter-table interface",
+      "reads only upstream precomputed ordination coordinates, variance explained and optional group statistics; no inline ordination or hypothesis testing",
+      "strict pre-device validation rejects duplicate CSV headers, non-finite or out-of-range panel metadata, and conflicting panel-level statistics"
+    ],
+    "note": "Original renderer. Example attribution and GDC open-data terms are documented on the template page; local Entity identifiers are table-local and cannot be cross-linked across tables."
+  }
+}

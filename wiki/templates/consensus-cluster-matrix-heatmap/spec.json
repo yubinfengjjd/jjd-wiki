@@ -1,0 +1,24 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "consensus_matrix": {
+      "interface": "render-correlation-heatmap",
+      "description": "上游预计算的方阵共识相似度矩阵长表；模板不重算相似度、不重新聚类",
+      "required": true
+    }
+  },
+  "style": {
+    "heatmap_palette": ["#FFFFFF", "#0072B2"],
+    "group_palette": ["#FF6F61", "#92A8D1", "#88B04B", "#EFC050", "#955251", "#45B8AC", "#5B5EA6", "#DD4124"],
+    "annotation_title": "Subtype",
+    "border_color": null,
+    "show_gaps": true,
+    "show_sample_names": null,
+    "title": null,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

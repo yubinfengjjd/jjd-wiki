@@ -1874,3 +1874,9 @@
 ## [2026-12-13 08:22 UTC] Item 365 FigureYa162 notched-box-violin-jitter local curation
 
 ## [2026-12-13 08:34 UTC] ready notched-box-violin-jitter
+
+## [2026-12-13 12:40 UTC] acceptance check methods/molecular-subtyping-clustering
+
+## [2026-12-13 12:40 UTC] acceptance check methods/set-intersection-and-group-stats
+
+## [2026-12-13 12:42 UTC] Item 360 e2880 six asthma visualization drafts and adaptable method links

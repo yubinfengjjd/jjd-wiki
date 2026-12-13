@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T09:50:58.928701+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/consensus-cdf-curve/spec.json": "c2b9c6675d115fe72107b86f935c10f29ac4f09dd0054d2c3eca470f208a7329",
+    "templates/consensus-cdf-curve/runtime.json": "c3e53dd5e47e78d4b788c11e2b5c4201c3a5a412819550fefaa9b0e427236742",
+    "templates/consensus-cdf-curve/code/render.R": "fba847f530f1105e628d484c31cb44683a8b89044fa05af8ed5b53af6fdb8844",
+    "interfaces/consensus-cdf-table#columns": "641853c6e8deb320e1ba685397af7b801be516861105f269f2ecea88aa4a53f5",
+    "templates/consensus-cdf-curve/example/consensus-cdf-table.csv": "da01b8712a880899d414cf9275cd5184a14f99d761b2bc8024c47ad3971cb213"
+  },
+  "outputs": {
+    "png": "a042b47c6b6ea8f7c0f1963b695900541cf99fffebd92830abd5b60c9f18223f",
+    "pdf": "c5569756771cb62ce9fc63a688f7cda221b19912ccf3020fd390ea63fbf9c9d3",
+    "svg": "5f3b69a896dff600f33aeca5aae5d580f8106fd1721967d27331ccec11aa15bb"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

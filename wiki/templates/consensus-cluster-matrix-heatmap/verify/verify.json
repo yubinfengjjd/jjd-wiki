@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T09:50:54.246160+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/consensus-cluster-matrix-heatmap/spec.json": "4e3449887674838fabe80239d5069682a85db9c5a537e3d8b2ea3c2430d1ce7b",
+    "templates/consensus-cluster-matrix-heatmap/runtime.json": "723bb3ae65bbd70a01e653a4cad7e29c3ccf7ac549d4aca84f77ae7ff7dcb409",
+    "templates/consensus-cluster-matrix-heatmap/code/render.R": "0553d1e0304e23080e03436dd8912a8854d5c0de7465638833b76713a7da6c7f",
+    "interfaces/render-correlation-heatmap#columns": "228316fc60f708597b47329ca36a4e4507aa2340d882bb6fdce755d6dbe0626d",
+    "templates/consensus-cluster-matrix-heatmap/example/render-correlation-heatmap.csv": "c5795afac89d6c655a71e4befa26ee67cc0327dd6a2b1b84a9b5787cb3365518"
+  },
+  "outputs": {
+    "png": "2f335ae4de0157cadf183d56665ab45021f6e4328739fc779f20e588cb3a9423",
+    "pdf": "80db0ac66200de6f967be8545fe25c279d994b45ad00742887cbd422d7fcb149",
+    "svg": "0f72c1a0de6dd6f4b3dbf7fad559b428be831d8da8ed3ccfe792793e7cd7df1f"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

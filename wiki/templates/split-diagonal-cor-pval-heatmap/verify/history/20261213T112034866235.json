@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T08:09:52.013776+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/split-diagonal-cor-pval-heatmap/spec.json": "bdbe7d0c637bfc16f6328103c0f1c1564ee2522d1eca05d60b03c1be99249d2b",
+    "templates/split-diagonal-cor-pval-heatmap/runtime.json": "fdba7e4dd62e1558c948dd82d8597083c6d209606ac055bc02efbf19bf23d684",
+    "templates/split-diagonal-cor-pval-heatmap/code/render.R": "fb1239c5152988c31e811e2de586695e2aa1dcc2886ebf2777f8ef67de365374",
+    "interfaces/correlation-pvalue-matrix#columns": "2216d43aa0e367b73151f1f437aaa85381635772dd6d451ac03a224343d074c8",
+    "templates/split-diagonal-cor-pval-heatmap/example/correlation-pvalue-matrix.csv": "a2d6857acb8ee291a03c34335c5bb9b791928515f4b861950dced49277866e23"
+  },
+  "outputs": {
+    "png": "b7c3ba2cca02722c26bb8c9dc494aa8fc2c54b28263664bf62f114c00035a99a",
+    "pdf": "e5fabf84c78e6d6394cd9a80a3b93db8c1860403d19ef0d4e7ce6ac3be469677",
+    "svg": "fa4601ad1de75997094c8db71d80d4bf00b298886470c0de10cf533ad73cd88c"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

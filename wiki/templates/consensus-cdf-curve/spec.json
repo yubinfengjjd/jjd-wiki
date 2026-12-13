@@ -1,0 +1,27 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "consensus_cdf": {
+      "interface": "consensus-cdf-table",
+      "description": "上游预计算的不同 K 共识指数经验 CDF 长表；模板不重算 CDF 或 delta area",
+      "required": true
+    }
+  },
+  "style": {
+    "palette": ["#E41A1C", "#4DAF4A", "#377EB8", "#984EA3", "#FF7F00", "#A65628", "#F781BF", "#4D4D4D"],
+    "line_type_redundant": false,
+    "linewidth": 2.0,
+    "highlight_k": null,
+    "highlight_linewidth": 3.0,
+    "show_delta_area": false,
+    "legend_position": "inside",
+    "title": "consensus CDF",
+    "x_lab": "consensus index",
+    "y_lab": "CDF",
+    "width_in": 6.0,
+    "height_in": 5.0,
+    "dpi": 300
+  },
+  "parameters": {}
+}

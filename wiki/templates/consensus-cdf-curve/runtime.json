@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "consensus-cdf-curve",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "jsonlite"
+    ]
+  },
+  "optional_packages": {
+    "R": {}
+  },
+  "source": {
+    "package": "item360-native-renderer",
+    "version": "1.0.0",
+    "license": "LicenseRef-Wiki-Original",
+    "functions": [
+      "ConsensusClusterPlus empirical CDF curve visualization in native Base R graphics"
+    ],
+    "modifications": [
+      "parameterized standalone renderer bound to the standard consensus-cdf-table interface",
+      "reads only upstream precomputed CDF and optional delta-area values; no inline statistical testing, consensus clustering, CDF recomputation or delta-area recomputation",
+      "strict pre-device validation rejects duplicate CSV headers, non-integer k values, duplicate x-grid points, non-monotonic CDF curves and conflicting delta_area values"
+    ],
+    "note": "Original renderer using only Base R graphics plus jsonlite. Example attribution and GDC open-data terms are documented on the template page."
+  }
+}

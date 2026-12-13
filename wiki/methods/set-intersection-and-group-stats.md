@@ -72,6 +72,45 @@ figure_relations:
     state: not_run
     scope: 2026-12-13 核对方法输出语义与接口及模板 spec.json 契约；模板已用真实两组/四组示例与同源预计算统计通过回放，尚未执行方法→绘图端到端课题联调。
     evidence: []
+- figure: templates/multiset-ellipse-venn
+  compatibility: adaptable
+  reason: 可显示少量集合的精确互斥交集计数。
+  prerequisites:
+  - 实体全集明确并导出完整二值成员关系。
+  adaptation: 按接口导出 render-cell-membership.csv。
+  evidence:
+  - interfaces/render-cell-membership.md
+  - templates/multiset-ellipse-venn/spec.json
+  verification:
+    state: not_run
+    scope: 核对上游数据契约；原课题分析到出图未联调。
+    evidence: []
+- figure: templates/density-gradient-ridgeline
+  compatibility: adaptable
+  reason: 可对照分组连续值的核密度形态和中位数。
+  prerequisites:
+  - 每组至少三个观测且非恒定，所有组使用同一单位与指标。
+  adaptation: 按接口导出 render-grouped-values.csv。
+  evidence:
+  - interfaces/render-grouped-values.md
+  - templates/density-gradient-ridgeline/spec.json
+  verification:
+    state: not_run
+    scope: 核对上游数据契约；原课题分析到出图未联调。
+    evidence: []
+- figure: templates/split-diagonal-cor-pval-heatmap
+  compatibility: adaptable
+  reason: 可在同格查看配对相关系数与同一检验的上游概率。
+  prerequisites:
+  - 有完整配对表并明确相关方法、配对单位与 P 值校正范围。
+  adaptation: 按接口导出 correlation-pvalue-matrix.csv。
+  evidence:
+  - interfaces/correlation-pvalue-matrix.md
+  - templates/split-diagonal-cor-pval-heatmap/spec.json
+  verification:
+    state: not_run
+    scope: 核对上游数据契约；原课题分析到出图未联调。
+    evidence: []
 next_steps:
 - direction: 方向 1：交集核心基因的功能富集（ORA / GO / KEGG）
   when: 从多集合交集（如 DEG ∩ WGCNA ∩ 单细胞 Marker）提取核心候选基因列表后，解析其功能通路富集时
@@ -121,6 +160,15 @@ next_steps:
   - [[templates/notched-box-violin-jitter|凹口箱线小提琴与黑框抖动散点对比图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-13 核对方法输出语义与接口及模板 spec.json 契约；模板已用真实两组/四组示例与同源预计算统计通过回放，尚未执行方法→绘图端到端课题联调。
     - 依据：本方法覆盖的 2 组或多组连续变量分布比较与非参检验（Wilcoxon / Kruskal-Wallis）可将逐观测值导出为 group-continuous-values、将上游检验结果导出为可选 slice-group-stats，由本模板同图展示全小提琴、凹口箱线、固定抖动散点与预计算 P 值/括号，不引入新统计。；前提：明确独立观测单位与原尺度量纲，各组具备非恒定观测（默认 n >= 3）；如附统计标注，slice-group-stats 必须由同一批观测在上游计算并携带匹配组名与样本量。；适配：经 rwiki render --bindings 将分组列与连续值列映射为 (group, value)，并将上游 Wilcoxon / Kruskal-Wallis 结果整理为可选 slice-group-stats.csv（无统计表时省略标注并披露）。
     - 关系证据：methods/set-intersection-and-group-stats.md#输出；templates/notched-box-violin-jitter/spec.json；interfaces/group-continuous-values.md；interfaces/slice-group-stats.md；运行证据：无
+  - [[templates/multiset-ellipse-venn|多集合交集维恩图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：核对上游数据契约；原课题分析到出图未联调。
+    - 依据：可显示少量集合的精确互斥交集计数。；前提：实体全集明确并导出完整二值成员关系。；适配：按接口导出 render-cell-membership.csv。
+    - 关系证据：interfaces/render-cell-membership.md；templates/multiset-ellipse-venn/spec.json；运行证据：无
+  - [[templates/density-gradient-ridgeline|多组连续梯度山脊图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：核对上游数据契约；原课题分析到出图未联调。
+    - 依据：可对照分组连续值的核密度形态和中位数。；前提：每组至少三个观测且非恒定，所有组使用同一单位与指标。；适配：按接口导出 render-grouped-values.csv。
+    - 关系证据：interfaces/render-grouped-values.md；templates/density-gradient-ridgeline/spec.json；运行证据：无
+  - [[templates/split-diagonal-cor-pval-heatmap|相关系数与检验概率分格热图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：核对上游数据契约；原课题分析到出图未联调。
+    - 依据：可在同格查看配对相关系数与同一检验的上游概率。；前提：有完整配对表并明确相关方法、配对单位与 P 值校正范围。；适配：按接口导出 correlation-pvalue-matrix.csv。
+    - 关系证据：interfaces/correlation-pvalue-matrix.md；templates/split-diagonal-cor-pval-heatmap/spec.json；运行证据：无
 <!-- facts:end -->
 
 ## 用途

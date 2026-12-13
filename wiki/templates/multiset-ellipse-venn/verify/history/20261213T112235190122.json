@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T11:20:06.390704+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/multiset-ellipse-venn/spec.json": "88c9d4b7a33a7de4df13fb6c8cbb9f157b50c2e87e14f2bf6429b2145aebb6c6",
+    "templates/multiset-ellipse-venn/runtime.json": "313f11eeddd4e601578174301e3c2475a04824b4f049d399dc960adfc9b01103",
+    "templates/multiset-ellipse-venn/code/render.R": "b0b375e3dccb877e779316c0d5052c6415916e535d5e59ccdd27d9e031be7cca",
+    "interfaces/render-cell-membership#columns": "22f36309fd557d5a39453c667a0dec4e1fb4df61a690e110dbf29dfac60bdf85",
+    "templates/multiset-ellipse-venn/example/render-cell-membership.csv": "e938fd423c32b02ae6627d398a6492730a4058b22997f9255484845b3a21f68f"
+  },
+  "outputs": {
+    "png": "7c7319aef5aeef8dff3f16e4b2f2b089991d88070873d455449c5028eb8b9084",
+    "pdf": "c0873a55af28de2483ad9d249b6b352dd46bd984b40487e59fda343bc7157af7",
+    "svg": "99a55d20654b6d1b5bd8c27bd1f36dc700da5d0f0aec2eb23679ba61c3f590fe"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

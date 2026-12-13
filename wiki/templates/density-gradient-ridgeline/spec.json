@@ -1,0 +1,24 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "input": {
+      "interface": "render-grouped-values",
+      "required": true,
+      "description": "固定文件 render-grouped-values.csv。每行一个观测，value 必须是非空有限数值。显式用 group_col 指定分组列 group 或 celltype；分组标签按字符读取，order_by 默认 input，显式可选 median 或 alpha。"
+    }
+  },
+  "style": {
+    "width_in": 6.6,
+    "height_in": 5.2,
+    "dpi": 300,
+    "group_col": "group",
+    "value_label": "Value",
+    "y_label": null,
+    "legend_title": "density",
+    "order_by": "input",
+    "ridge_scale": 1.0,
+    "ridge_linewidth": 0.85,
+    "show_median": false
+  }
+}

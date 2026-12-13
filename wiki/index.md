@@ -31,6 +31,12 @@
 
 ### draft
 
+- [[templates/consensus-cluster-matrix-heatmap|共识聚类矩阵分块热图]]
+- [[templates/consensus-cdf-curve|共识聚类经验CDF曲线图]]
+- [[templates/density-gradient-ridgeline|多组连续梯度山脊图]]
+- [[templates/multiset-ellipse-venn|多集合交集维恩图]]
+- [[templates/split-diagonal-cor-pval-heatmap|相关系数与检验概率分格热图]]
+- [[templates/pcoa-ellipse-marginal-box|降维排序分布椭圆与边际箱线图]]
 
 ### ready
 
@@ -222,6 +228,7 @@
 - [[interfaces/model-prediction-shap|临床模型预测风险与 SHAP 贡献表]]
 - [[interfaces/binary-ml-predictions|二分类机器学习逐样本预测与预计算评估曲线表]]
 - [[interfaces/subgroup-effect-table|亚组效应量汇总表]]
+- [[interfaces/consensus-cdf-table|共识聚类CDF曲线表]]
 - [[interfaces/docking-affinity-poses|分子对接亲和能与构象互作汇总表]]
 - [[interfaces/render-category-points|分组数值与显式抖动表]]
 - [[interfaces/render-group-heatmap|分组热图长表]]
@@ -249,8 +256,10 @@
 - [[interfaces/perturbation-vector-field-table|扰动流场与细胞命运偏移表]]
 - [[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - [[interfaces/bulk-expression-case-control-table|样本键对齐 Bulk 表达矩阵与二元病例对照表]]
+- [[interfaces/ordination-scatter-table|样本降维排序坐标与全局检验表]]
 - [[interfaces/render-feature-heatmap|特征×细胞表达矩阵长表]]
 - [[interfaces/render-correlation-heatmap|相似度矩阵长表]]
+- [[interfaces/correlation-pvalue-matrix|相关系数与检验概率长表]]
 - [[interfaces/spatial-perturbation-comm-table|空间微环境扰动与细胞通讯重塑表]]
 - [[interfaces/spatial-nn-distance-table|空间转录组/蛋白组最近邻距离明细表]]
 - [[interfaces/spatial-ternary-table|空间转录组三元组成表]]

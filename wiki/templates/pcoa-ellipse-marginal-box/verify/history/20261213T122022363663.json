@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T09:50:49.051001+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/pcoa-ellipse-marginal-box/spec.json": "496ecce9ace75c03324260b300ca47bbd84fb73834943c3d242383c6197580d9",
+    "templates/pcoa-ellipse-marginal-box/runtime.json": "8190b84d9f6db04ecdd5218ab5de38eed2115d3c9c44cb6095b3cda3745fe580",
+    "templates/pcoa-ellipse-marginal-box/code/render.R": "67569ceaa82a3fa850676b3aed0a89e51a73be2aada7b4571e14029227e2ee2c",
+    "interfaces/ordination-scatter-table#columns": "7db3854b5950c5d7fcc388da049a455fc16166eb0f438bea61c429932a931441",
+    "templates/pcoa-ellipse-marginal-box/example/ordination-scatter-table.csv": "54d2da3e3d84193700093c840d0049840be2c28b7701795957d10712785741a5"
+  },
+  "outputs": {
+    "png": "59ba3a87556a50a8a79e787fb5299946dbad1f1dc37353eb29e368fdf9f9ea2c",
+    "pdf": "ce25fd537483b527d34ef5aa891be67bb1bf651930a4620134a87a15616c98df",
+    "svg": "abb6113b754118b069bb594ea276b5a965aea7e3fc9713df4f4c0da85bccbc03"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T08:05:12.244385+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/consensus-cdf-curve/spec.json": "2a814959313c32e9b1c27ba6b88043e7495d15a72c37842e98158d0946753d7d",
+    "templates/consensus-cdf-curve/runtime.json": "bebcc464551c5093eab3b939ade42c6faa9190cf7e39bd591e004445c16398d2",
+    "templates/consensus-cdf-curve/code/render.R": "8d1f5ef3b51327eecff4825a0916b6c5ce850c5dde5e1898383d17455af0c185",
+    "interfaces/consensus-cdf-table#columns": "641853c6e8deb320e1ba685397af7b801be516861105f269f2ecea88aa4a53f5",
+    "templates/consensus-cdf-curve/example/consensus-cdf-table.csv": "da01b8712a880899d414cf9275cd5184a14f99d761b2bc8024c47ad3971cb213"
+  },
+  "outputs": {
+    "png": "1c5640c2bdec9fa5a0601acee29a2df7aee38a8f70bb4f59404677e319a25b82",
+    "pdf": "11cff2964984805d87eef71a72c2ae69299dda2aa08e5fb86996d81bfd225a4d",
+    "svg": "cf014bf737a96eb6deaac23bf95aca4c65025841e2ee10d33e65a201ea5517a2"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 13:17:27) [MSC v.1929 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "input": {
+      "interface": "render-cell-membership",
+      "required": true,
+      "description": "固定文件 render-cell-membership.csv。每行是一条实体与集合配对，必需列 cell、set、member。提供完整笛卡尔积，每个实体在每集合只有一行，member 为 0 或 1。渲染器按输入首次出现顺序使用 2–4 个集合。"
+    }
+  },
+  "style": {
+    "width_in": 6.2,
+    "height_in": 5.4,
+    "dpi": 300,
+    "set_palette": ["#E64B35", "#0099B4", "#0099B4", "#F39B7F"],
+    "set_alphas": [0.48, 0.48, 0.424, 0.48],
+    "layer_order": [4, 1, 3, 2],
+    "edge_linewidth": 1.15,
+    "font_family": "serif",
+    "count_size": 4.4,
+    "set_size": 4.5,
+    "label_wrap_width": 16
+  }
+}

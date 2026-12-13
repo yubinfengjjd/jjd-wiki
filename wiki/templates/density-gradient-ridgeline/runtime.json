@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "density-gradient-ridgeline",
+  "language": "r",
+  "entry": "code/render.R",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "jsonlite",
+      "ggplot2",
+      "ggridges",
+      "RColorBrewer",
+      "scales"
+    ]
+  },
+  "optional_packages": {
+    "R": {}
+  },
+  "source": {
+    "package": "item360-native-renderer",
+    "license": "LicenseRef-Wiki-Original",
+    "note": "Original renderer. The example table adapts UCI Iris under CC BY 4.0."
+  }
+}
