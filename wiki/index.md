@@ -31,7 +31,6 @@
 
 ### draft
 
-- [[templates/notched-box-violin-jitter|凹口箱线小提琴与黑框抖动散点对比图]] — 直接复用 FigureYa162boxViolin 原生 ggplot2 组合层适配的单图模板：同图保留全小提琴（黑轮廓 0.8、填色 alpha 0.4）、凹口箱线与中位线（notch=TRUE、alpha 0.7）、固定种子黑框抖动散点（shape=21）及可选分离式预计算 P 值文字/多组比较括号，兼容 2 组金蓝与多组原配色，零内联统计检验并防旧统计沿用。
 
 ### ready
 
@@ -57,6 +56,7 @@
 - [[templates/corrplot-hclust-box-leader-matrix|全对称 corrplot 层次聚类黑框与右侧引线相关矩阵图]]
 - [[templates/circlize-quarterarc-multitrack-roe|共尺多轨90度circlize富集环图]]
 - [[templates/coexpr-module-enrich-bars|共表达模块功能富集分面条图]]
+- [[templates/notched-box-violin-jitter|凹口箱线小提琴与黑框抖动散点对比图]] — 直接复用 FigureYa162boxViolin 原生 ggplot2 组合层适配的单图模板：同图保留全小提琴（黑轮廓 0.8、填色 alpha 0.4）、凹口箱线与中位线（notch=TRUE、alpha 0.7）、固定种子黑框抖动散点（shape=21）及可选分离式预计算 P 值文字/多组比较括号，兼容 2 组金蓝与多组原配色，零内联统计检验并防旧统计沿用。
 - [[templates/docking-3d-2d-panel|分子对接三维口袋与二维互作组合图]]
 - [[templates/grouped-spearman-lm-scatter|分组Spearman回归散点图]]
 - [[templates/seurat-faceted-multibox-dotplot|分面独立多框标志基因气泡点图（Seurat风格+谱系色条）]]

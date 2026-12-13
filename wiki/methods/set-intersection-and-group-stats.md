@@ -118,7 +118,7 @@ next_steps:
   - **方向 3：交集标志物的临床生存分层与亚组效应验证**（触发条件：检验交集候选基因或分组变量在独立随访队列中的生存分层与预后风险比时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
 
 - 方法配图关系（语义审查）：
-  - [[templates/notched-box-violin-jitter|凹口箱线小提琴与黑框抖动散点对比图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-13 核对方法输出语义与接口及模板 spec.json 契约；模板已用真实两组/四组示例与同源预计算统计通过回放，尚未执行方法→绘图端到端课题联调。
+  - [[templates/notched-box-violin-jitter|凹口箱线小提琴与黑框抖动散点对比图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-13 核对方法输出语义与接口及模板 spec.json 契约；模板已用真实两组/四组示例与同源预计算统计通过回放，尚未执行方法→绘图端到端课题联调。
     - 依据：本方法覆盖的 2 组或多组连续变量分布比较与非参检验（Wilcoxon / Kruskal-Wallis）可将逐观测值导出为 group-continuous-values、将上游检验结果导出为可选 slice-group-stats，由本模板同图展示全小提琴、凹口箱线、固定抖动散点与预计算 P 值/括号，不引入新统计。；前提：明确独立观测单位与原尺度量纲，各组具备非恒定观测（默认 n >= 3）；如附统计标注，slice-group-stats 必须由同一批观测在上游计算并携带匹配组名与样本量。；适配：经 rwiki render --bindings 将分组列与连续值列映射为 (group, value)，并将上游 Wilcoxon / Kruskal-Wallis 结果整理为可选 slice-group-stats.csv（无统计表时省略标注并披露）。
     - 关系证据：methods/set-intersection-and-group-stats.md#输出；templates/notched-box-violin-jitter/spec.json；interfaces/group-continuous-values.md；interfaces/slice-group-stats.md；运行证据：无
 <!-- facts:end -->

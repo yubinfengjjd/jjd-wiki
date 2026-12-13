@@ -137,7 +137,7 @@ implementations:
   - **方向 2：探索候选药物靶点在共表达/PPI 网络中的拓扑位置**（触发条件：进一步分析敏感药物对应靶蛋白在核心互作模块或信号通路中的协同调控角色时；中间表：highlight-gene-sets；分析模版：methods/coexpression-ppi-network、methods/gene-set-enrichment；可视化模版：无）
 
 - 方法配图关系（语义审查）：
-  - [[templates/notched-box-violin-jitter|凹口箱线小提琴与黑框抖动散点对比图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-13 核对逐样本药敏语义与模板接口契约，并已用两组 est.ic50 真实示例与同源预计算 Wilcoxon 统计通过回放；尚未执行方法→绘图端到端课题联调。
+  - [[templates/notched-box-violin-jitter|凹口箱线小提琴与黑框抖动散点对比图]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-13 核对逐样本药敏语义与模板接口契约，并已用两组 est.ic50 真实示例与同源预计算 Wilcoxon 统计通过回放；尚未执行方法→绘图端到端课题联调。
     - 依据：按分组比较逐样本预测药敏指标（如 pRRophetic/oncoPredict 预测 IC50/AUC，对应上游两组示例 est.ic50 × DNAmAge）时，可将逐样本值映射为 group-continuous-values 并可选附上游预计算 slice-group-stats，由本模板同图展示小提琴、凹口箱线、逐样本黑框散点与 P 值标注；模板不重算预测值或检验，不接受聚合摘要表 subgroup-effect-table。；前提：须导出逐样本原尺度预测药敏值（非聚合效应量摘要），在 style.ylab / style.unit 注明指标口径，不把体外细胞系回归预测等同于临床给药有效率。；适配：将逐样本预测表的分组列与单药物敏感性列经 rwiki render --bindings 映射为 (group, value)，可选附同源预计算 slice-group-stats.csv。
     - 关系证据：methods/drug-sensitivity-repositioning.md#输出；templates/notched-box-violin-jitter/spec.json；interfaces/group-continuous-values.md；interfaces/slice-group-stats.md；运行证据：无
 <!-- facts:end -->

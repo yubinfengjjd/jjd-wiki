@@ -2,7 +2,7 @@
 type: template
 id: notched-box-violin-jitter
 title: 凹口箱线小提琴与黑框抖动散点对比图
-status: draft
+status: ready
 layouts: []
 sources:
 - sources/figureya
@@ -92,26 +92,75 @@ favorite: false
 
 ## 数据要求
 
-### observations（group-continuous-values.csv）：单因素分组连续观测数值长表（group, value；可选 sample_id） [[interfaces/group-continuous-values|单因素分组连续观测数值表]]
+### observations（group-continuous-values.csv）：单因素分组连续观测数值长表（group, value；可选 sample_id），兼容 2 组与多组，支持经 rwiki render --bindings 或 style.group_col/style.value_col 显式映射 [[interfaces/group-continuous-values|单因素分组连续观测数值表]]
 
 | 列 | 类型 | 必需 | 含义 |
 |---|---|---|---|
-| group | str | 必需 | 离散分组标签（2 组或多组比较的 x 轴类别；不允许缺失或空字符串） |
-| value | float | 必需 | 单个观测的连续数值（原尺度有限浮点数；采样单位与量纲由课题在 `ylab`/`unit` 显式说明，模板不做换算或统计检验） |
+| group | str | 必需 | 离散分组标签（2组或多组比较的 x 轴类别；不允许缺失或空字符串） |
+| value | float | 必需 | 单个观测的连续数值（原尺度有限浮点数；采样单位与量纲由课题在 ylab/unit 显式说明，模板不做换算或统计检验） |
 | sample_id | str | 可选 | 可选独立样本或观测唯一标识（便于去重与溯源审计，不参与核密度计算） |
 
-### stat_notes（slice-group-stats.csv）（可选表）：上游预计算统计注记表（2 组顶部 P 值文本，或多组成对比较括号与全局检验文本；零内联检验） [[interfaces/slice-group-stats|切片与分面预计算统计注记表]]
+### stat_notes（slice-group-stats.csv）（可选表）：仅自动使用与原始观测文件一同匹配原始字节的示例统计。换表请显式绑定 stat_notes，或在未用 bindings 时以 style.stats_file 选择同源预计算表。绘图只校验组名及可选的 n_a/n_b，统计来源和检验口径由使用者确认。省略注记时在 render-summary.json 披露。 [[interfaces/slice-group-stats|切片与分面预计算统计注记表]]
 
 | 列 | 类型 | 必需 | 含义 |
 |---|---|---|---|
-| slice_id | str | 必需 | 切片或全局标识（单图可填 `Global`） |
-| feature | str | 必需 | 所检验指标名称（如 `est.ic50` 或 `Enrichscore`） |
-| group_a | str | 必需 | 比较组 A（全局检验行填 `All` / `Global` / `Omnibus`） |
-| group_b | str | 必需 | 比较组 B（全局检验行填 `All`） |
-| p_value | float | 必需 | 上游预计算 P 值（`[0, 1]` 有限浮点数） |
-| stat_label | str | 可选 | 可选预格式化文本（如 `"P = 0.001"`、`"0.0015"`、`"Kruskal-Wallis, p = 0.00019"`） |
-| n_a | int | 可选 | 比较组 A（或全局总）样本数，提供时与当前实绘观测核对 |
-| n_b | int | 可选 | 比较组 B 样本数；提供时强制与当前观测核对防旧值沿用 |
+| slice_id | str | 必需 | 切片或分面唯一标识（与空间表 slice_id 或分组表 celltype 一一对应） |
+| feature | str | 必需 | 所检验的基因、通路或指标名称 |
+| group_a | str | 必需 | 比较组 A 名称 |
+| group_b | str | 必需 | 比较组 B 名称（单组全局检验可填 All） |
+| p_value | float | 必需 | 上游预计算原始或校正检验 P 值（绘图模板严禁重算） |
+| stat_label | str | 可选 | 可选预格式化展示文本（如 "P < 2.2e-16" 或 "Global KW P = 1.2e-05"） |
+| n_a | int | 可选 | 可选比较组 A 样本/Spot 数 |
+| n_b | int | 可选 | 可选比较组 B 样本/Spot 数 |
+
+### 可覆盖的 style
+
+- `title`：`""`
+- `xlab`：`""`
+- `ylab`：`null`
+- `unit`：`""`
+- `input_file`：`"group-continuous-values.csv"`
+- `stats_file`：`null`
+- `group_col`：`"group"`
+- `value_col`：`"value"`
+- `group_levels`：`null`
+- `group_order`：`"alphabetical"`
+- `palette`：`"auto"`
+- `palette_two_group`：`["#EABF00", "#2874C5"]`
+- `palette_multi_group`：`["#5bc0eb", "#8693ab", "#FF7FBF", "#F2042C"]`
+- `outline_color`：`"#000000"`
+- `violin_linewidth`：`0.8`
+- `violin_alpha`：`0.4`
+- `box_notch`：`true`
+- `box_linewidth`：`0.8`
+- `box_alpha`：`0.7`
+- `point_size`：`2.0`
+- `point_alpha`：`1.0`
+- `jitter_seed`：`42`
+- `show_stats`：`true`
+- `stat_display`：`"auto"`
+- `stat_slice_id`：`null`
+- `stat_feature`：`null`
+- `stat_text_y`：`null`
+- `stat_text_size`：`6.0`
+- `bracket_text_size`：`3.88`
+- `omnibus_y`：`null`
+- `panel_border`：`false`
+- `x_text_angle`：`null`
+- `axis_title_size`：`null`
+- `axis_text_size`：`10`
+- `x_text_size`：`null`
+- `title_size`：`13`
+- `font_family`：`"sans"`
+- `na_action`：`"error"`
+- `min_group_n`：`3`
+- `width_in`：`null`
+- `height_in`：`null`
+- `max_width_in`：`null`
+- `max_height_in`：`null`
+- `dpi`：`300`
+
+## 示例与换表说明
 
 > 默认示例取自真实上游 `FigureYa162boxViolin/easy_input.csv`（252 行，`DNAmAge-ACC` n=148，`DNAmAge-DCC` n=104）与同源本地 R 4.5.0 核验的双侧 Wilcoxon 秩和检验结果（`p = 0.00119680284150167` → `P = 0.001`）；多组真实示例 `easy_input_multi.csv`（193 行，4 组）与同源 6 对 Wilcoxon + 全局 Kruskal-Wallis（`p = 0.000192381945287666` → `0.00019`）亦已通过 `rwiki render --bindings` 原生回放核验。
 
