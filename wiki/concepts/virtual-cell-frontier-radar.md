@@ -41,7 +41,7 @@ summary: 虚拟细胞目录覆盖 32 项，其中 14 项有已验收实现。按
 | 硬件 / 环境维度 | 实测指标（`DESKTOP-TVGMF53`） | 虚拟细胞任务适配意义 |
 |---|---|---|
 | CPU / 内存 | Intel Xeon Platinum 8171M（26C / 52T）；**254.67 GB DDR4 RAM**（空闲 **224.94 GB**） | 轻松承载全基因组 GRN 构建、大矩阵张量去噪、多核 CPU 信号传播（`scTenifoldKnk` / `CellOracle`）与多模态数据预处理 |
-| GPU / 驱动 / CUDA | **NVIDIA GeForce RTX 3080 Ti（12,288 MiB VRAM**，空闲 11,141 MiB）；Driver 560.94；**CUDA 12.6** | 足以流畅运行中小规模 PyTorch/PyG/ODE/Flow/Diffusion 虚拟细胞训练与 10M–100M 级基础模型微调/推理（FP16/BF16）；**硬天花板为 12 GB VRAM**（>= 1B–27B 模型全参/推理受限） |
+| GPU / 驱动 / CUDA | **NVIDIA GeForce RTX 3080 Ti（12,288 MiB VRAM**，空闲 11,141 MiB）；Driver 560.94；**CUDA 12.6** | 实测单卡显存容量为 12,288 MiB（核查时空闲 11,141 MiB）；已承载 Wave 1–2 的 GPU 验收实现，其余条目的实际显存峰值与可运行性取决于模型规格、批大小、精度及具体执行路径，均须以实测为准，不按参数量推断 |
 | 磁盘空间 | 数据盘空闲 **648.5 GB**；系统盘空闲 **261.7 GB** | 足以存放隔离 Conda/R 环境与中小规模权重；亿级细胞全量原始语料（如 Tahoe-100M 全集）需按需切片 |
 | 双系统能力 | 原生 Windows + **R 4.5.0（含 Rtools 4.5）** + Conda/uv；同时 **WSL2 Ubuntu 2 运行中且已直通 RTX 3080 Ti CUDA** | 既支持原生 Windows R/Python 隔离环境，又为依赖 Unix 工具链（如 `velocyto`/`gimmemotifs`/Linux `scvi-tools`）的开源包提供同机 WSL2 GPU 实装通道 |
 | 隔离虚拟环境策略 | Wave 1：Windows `R-lib-vc`（`scTenifoldKnk 2.0.0`）、`vc-python`（`cell-gears 0.1.2` + `GenKI`）、WSL2 `vc-envs/regvelo`（`regvelo 1.0.0` CUDA）、`vc-envs/celloracle-mb`（`celloracle 0.20.0`）；Wave 2：Windows `vc-w2-torch`（`torch 2.6.0+cu124` + `PyG 2.8.1` + `RDKit 2026.9.2` + `celcomen 0.0.2` + `Squidiff 1.0.8` + `PRnet` + `dbDiffusion`）、WSL2 `vc-envs/scgen`（`scgen 2.1.1` + `PerturbNet 0.0.3` + `scvi-tools 1.1.2` CUDA）、WSL2 `vc-envs/cellflow`（`cellflow-tools 0.0.11.dev0` + `jax 0.12.1 [cuda:0]` + `ott-jax 0.6.0`）、WSL2 `vc-envs/state`（`arc-state 0.11.3` + `torch 2.9.1+cu126` + `geomloss 0.3.1` CUDA） | 绝不污染既有 `R-lib`、旧版 R 4.3.1 或 Wave 1 已验证环境；严禁降级回 15.75 GB 本机硬跑 |
@@ -124,7 +124,7 @@ summary: 虚拟细胞目录覆盖 32 项，其中 14 项有已验收实现。按
 | 25 | [scPRINT-2](https://cantinilab.github.io/scPRINT-2/) | 单细胞基础模型 | 表达去噪、细胞表征及基因网络推断 | 推断网络图 | 网络边不代表敲除效应，第 17 项的核验结论不能沿用 | 待实测 |
 | 26 | [C2S-Scale（27B）](https://github.com/vandijklab/cell2sentence) | 转录组与文本语言模型 | 以排序基因序列描述细胞，生成细胞簇摘要 | 细胞簇与文字摘要对照表 | 文字摘要缺少定量表达值，不能直接绘制预测与观测散点图 | 待实测 |
 | 27 | [AlphaGenome](https://github.com/google-deepmind/alphagenome_research) | 基因组序列模型 | 预测基因组区间的调控信号 | 按坐标对齐的信号轨道图 | [API](https://github.com/google-deepmind/alphagenome) 与研究版权重的访问条件须分别核对，区间信号不能替代单细胞配对测量 | 访问待核，待实测 |
-| 28 | [Stack（Arc）](https://pubmed.ncbi.nlm.nih.gov/41542582/) | 单细胞上下文模型 | 结合输入细胞集合的信息表示单个细胞 | 按上下文分组的细胞表征投影 | 上下文由输入细胞集合决定，不一定对应组织中的空间邻域 | 待实测 |
+| 28 | [Stack（Arc，预印本）](https://pubmed.ncbi.nlm.nih.gov/41542582/) | 单细胞上下文模型 | 结合输入细胞集合的信息表示单个细胞 | 按上下文分组的细胞表征投影 | 上下文由输入细胞集合决定，不一定对应组织中的空间邻域 | 待实测 |
 | 29 | [CellularAI（Illumina）](https://github.com/Illumina/CellularAI) | 转录响应预测算法 | 估计未见细胞类型的转录组响应 | 有匹配观测时可画预测与观测变化量散点图 | 依赖预计算训练汇总表和目标背景对照，公开代码本身不能证明输入齐备 | 待实测 |
 | 30 | [VCBench（Applied Scientific）](https://github.com/AppliedScientific/VCBench) | 单细胞基础模型评测框架 | 分任务比较模型与基线 | 按任务和指标分列的评分表 | 各任务指标不同，库内去偏移评测的验收不覆盖该框架 | 待实测 |
 | 31 | [SubcellPert（预印本）](https://doi.org/10.64898/2026.10.11.758305) | 亚细胞空间响应评测基准 | 评估单个 RNA 分子的空间分布预测 | 分子位置分布图或空间误差对照表 | 仅有基因计数无法还原分子位置，不适用 Cell Painting 形态接口 | 待实测 |

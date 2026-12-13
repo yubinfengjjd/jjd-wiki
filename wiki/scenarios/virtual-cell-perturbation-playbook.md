@@ -172,7 +172,7 @@ steps:
 ---
 # 虚拟细胞与计算机内扰动预测全链路决策树（Virtual Cell Playbook）
 
-> 全景 32 项前沿方法（含 Wave 2/3 排期与超显存/闭源/数据集 `待实测` 明细）请先查阅：[[concepts/virtual-cell-frontier-radar|虚拟细胞前沿方法全景雷达与算力选型指南（2026）]]。
+> 32 项选型目录（含第 1–14 项已验收实现、第 15–22 项来源与环境核验，以及第 23–32 项数据集、模型与评测框架的适用限制与本地核验状态）请先查阅：[[concepts/virtual-cell-frontier-radar|虚拟细胞前沿方法全景雷达与算力选型指南（2026）]]。
 
 ## 什么时候用
 
@@ -215,7 +215,7 @@ steps:
 ## 算力路由与防死机红线
 
 - **远程算力主力（`big-ram`：`DESKTOP-TVGMF53`，26C/52T、256 GB RAM、RTX 3080 Ti 12 GB VRAM、Windows + WSL2 Ubuntu CUDA 12.6）**：所有虚拟细胞建模、GRN 张量去噪、PyTorch/PyG/ODE/JAX Flow/Diffusion 训练与基准批跑一律在 `big-ram` 隔离环境执行（Wave 1：Windows `R-lib-vc` / `vc-python`、WSL2 `vc-envs/regvelo` / `vc-envs/celloracle-mb`；Wave 2：Windows `vc-w2-torch`、WSL2 `vc-envs/scgen` / `vc-envs/cellflow` / `vc-envs/state`），严禁在仅 15.75 GB 内存的本机硬跑！
-- **超 12 GB 显存 / 闭源 / API 前沿模型**（`Tahoe-x1 3B`、`scPRINT-2`、`C2S-Scale 27B`、`AlphaGenome` 等）：诚实归档于全景前沿雷达并标注 `待实测`，必要时通过 `google-colab-cli`（A100/H100）或外部算力集群开展，严禁手搓简化脚本冒充原模型。
+- **其余未实测目录条目**（如 `Tahoe-x1`、`scPRINT-2`、`C2S-Scale`、`AlphaGenome` 等，具体版本规格、许可与访问条件以 [[concepts/virtual-cell-frontier-radar|32 项选型目录]] 为准）：在选型页记录本地核验状态，须区分官方推荐或示例配置与实际设备实测（`big-ram` 实测单卡 12 GB VRAM，上述条目尚未在本机或 `big-ram` 测得显存峰值，不能宣称均超 12 GB 或硬件不可运行）。后续若经实测或官方配置核验确需更高显存或特定访问环境，再按需经 `google-colab-cli` 或外部算力开展，严禁手搓简化脚本冒充原模型。
 
 ## 科学红线摘要
 
