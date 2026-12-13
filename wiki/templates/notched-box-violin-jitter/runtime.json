@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "notched-box-violin-jitter",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ggplot2",
+      "readr",
+      "jsonlite",
+      "grid"
+    ]
+  },
+  "optional_packages": {
+    "R": {
+      "svglite": "optional vector SVG device when installed; otherwise base grDevices::svg"
+    }
+  },
+  "source": {
+    "package": "ying-ge/FigureYa (FigureYa162boxViolin)",
+    "version": "commit-8d7a02c7d004",
+    "commit": "8d7a02c7d00467c45471139b63620571afebbeba",
+    "license": "CC-BY-NC-SA-4.0",
+    "functions": [
+      "FigureYa162boxViolin/FigureYa162boxViolin.Rmd (git blob b7dc4adfcbb1859788791a856d66566864546f1f): geom_violin + geom_boxplot(notch=TRUE) + geom_point(shape=21, position_jitterdodge) + classic axes + 2-group/multi-group palettes"
+    ],
+    "modifications": [
+      "directly adapted upstream ggplot2 box-violin-jitter composition into a unified 2-group and multi-group standalone Wiki template with fixed jitter seed (default 42) for reproducible replay",
+      "decoupled statistical testing from plotting: removed inline tests and dependency installation. P-value text and comparison brackets use a pinned example pair or explicitly selected precomputed annotations, with group-name and sample-count checks",
+      "added explicit group/value mapping, configurable title/labels/unit, adaptive sizing, and fail-closed checks for missing values, tiny-n/constant groups, and insufficient palettes"
+    ]
+  }
+}

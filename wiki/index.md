@@ -31,6 +31,7 @@
 
 ### draft
 
+- [[templates/notched-box-violin-jitter|凹口箱线小提琴与黑框抖动散点对比图]] — 直接复用 FigureYa162boxViolin 原生 ggplot2 组合层适配的单图模板：同图保留全小提琴（黑轮廓 0.8、填色 alpha 0.4）、凹口箱线与中位线（notch=TRUE、alpha 0.7）、固定种子黑框抖动散点（shape=21）及可选分离式预计算 P 值文字/多组比较括号，兼容 2 组金蓝与多组原配色，零内联统计检验并防旧统计沿用。
 
 ### ready
 
@@ -204,6 +205,7 @@
 
 ## 来源
 
+- [[sources/figureya|FigureYa 生物医学可视化开源仓库（FigureYa162boxViolin 单目录摘录）]] — 上游开源仓库 ying-ge/FigureYa 在固定提交 8d7a02c7d004 的最小来源登记；本次仅单目录按需核验 FigureYa162boxViolin 的原生 ggplot2 凹口箱线+小提琴+黑框抖动散点绘图代码、双组金蓝/多组原配色、classic 轴、两份 PDF 与两份示例 CSV，未整库抓取且未执行上游装包脚本。
 - [[sources/ks-wechat|单细胞与顶刊多轨可视化代码库 (KS-account-codes)]] — 收录自开源可视化仓库 (KS-account-codes) 的单细胞及生信多轨环形可视化代码与复现模版。
 
 ## 接口
@@ -226,6 +228,7 @@
 - [[interfaces/render-grouped-values|分组细胞级数值表]]
 - [[interfaces/slice-group-stats|切片与分面预计算统计注记表]]
 - [[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]]
+- [[interfaces/group-continuous-values|单因素分组连续观测数值表]]
 - [[interfaces/cnv-chromosome-matrix|单细胞全染色体拷贝数变异（CNV）窗口矩阵长表]]
 - [[interfaces/scrna-raw-integer-counts|单细胞参考整数基因计数]]
 - [[interfaces/protein-structure-pocket|受体结构清洗与对接口袋参数表]]

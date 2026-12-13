@@ -52,7 +52,8 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：[[templates/split-half-violin-raincloud-box|半小提琴嵌白箱线雨云对比图]] · [[templates/visium-compact-card-paired-box|Visium空间卡片配对窄竖箱线图]]
+- 使用的模板：[[templates/notched-box-violin-jitter|凹口箱线小提琴与黑框抖动散点对比图]] · [[templates/split-half-violin-raincloud-box|半小提琴嵌白箱线雨云对比图]] · [[templates/visium-compact-card-paired-box|Visium空间卡片配对窄竖箱线图]]
+- 经模板关联的方法（经读取该接口的模板；不是 direct，按方法页准备数据）：[[methods/drug-sensitivity-repositioning|药物敏感性预测、CMap 重定位与靶点关联分析]]（adaptable） · [[methods/gene-set-scoring|基因集与通路签名打分]]（adaptable） · [[methods/set-intersection-and-group-stats|集合交集与通用组间统计分析]]（adaptable）
 <!-- facts:end -->
 
 ## 含义

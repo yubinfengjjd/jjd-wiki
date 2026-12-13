@@ -20,6 +20,11 @@ render_bridges:
   extractor_note: 将完整的 row × column 相似度/相关性矩阵展平为长表（row, column, similarity, row_group,
     column_group, row_order, column_order），明确度量为 Pearson/Spearman/Cosine，供相关性聚类热图绘制。
   unit: 行实体 × 列实体
+- interface: group-continuous-values
+  from_output: 同一独立观测单位下的单因素 2 组或多组连续变量观测表
+  extractor_note: 显式提取分组列 group 与原尺度连续值列 value（可选 sample_id）为长表，配合可选预计算统计表 slice-group-stats
+    供箱线小提琴散点图展示；假设检验在上游统计层完成，模板不做内联检验。
+  unit: 独立观测 × 连续变量
 source:
   kind: written
 license: none
@@ -49,7 +54,24 @@ keywords:
 - set intersection
 - 集合交集
 - 组间统计
-figure_relations: []
+figure_relations:
+- figure: templates/notched-box-violin-jitter
+  compatibility: adaptable
+  reason: 本方法覆盖的 2 组或多组连续变量分布比较与非参检验（Wilcoxon / Kruskal-Wallis）可将逐观测值导出为 group-continuous-values、将上游检验结果导出为可选
+    slice-group-stats，由本模板同图展示全小提琴、凹口箱线、固定抖动散点与预计算 P 值/括号，不引入新统计。
+  prerequisites:
+  - 明确独立观测单位与原尺度量纲，各组具备非恒定观测（默认 n >= 3）；如附统计标注，slice-group-stats 必须由同一批观测在上游计算并携带匹配组名与样本量。
+  adaptation: 经 rwiki render --bindings 将分组列与连续值列映射为 (group, value)，并将上游 Wilcoxon
+    / Kruskal-Wallis 结果整理为可选 slice-group-stats.csv（无统计表时省略标注并披露）。
+  evidence:
+  - methods/set-intersection-and-group-stats.md#输出
+  - templates/notched-box-violin-jitter/spec.json
+  - interfaces/group-continuous-values.md
+  - interfaces/slice-group-stats.md
+  verification:
+    state: not_run
+    scope: 2026-12-13 核对方法输出语义与接口及模板 spec.json 契约；模板已用真实两组/四组示例与同源预计算统计通过回放，尚未执行方法→绘图端到端课题联调。
+    evidence: []
 next_steps:
 - direction: 方向 1：交集核心基因的功能富集（ORA / GO / KEGG）
   when: 从多集合交集（如 DEG ∩ WGCNA ∩ 单细胞 Marker）提取核心候选基因列表后，解析其功能通路富集时
@@ -96,7 +118,9 @@ next_steps:
   - **方向 3：交集标志物的临床生存分层与亚组效应验证**（触发条件：检验交集候选基因或分组变量在独立随访队列中的生存分层与预后风险比时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[templates/notched-box-violin-jitter|凹口箱线小提琴与黑框抖动散点对比图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-13 核对方法输出语义与接口及模板 spec.json 契约；模板已用真实两组/四组示例与同源预计算统计通过回放，尚未执行方法→绘图端到端课题联调。
+    - 依据：本方法覆盖的 2 组或多组连续变量分布比较与非参检验（Wilcoxon / Kruskal-Wallis）可将逐观测值导出为 group-continuous-values、将上游检验结果导出为可选 slice-group-stats，由本模板同图展示全小提琴、凹口箱线、固定抖动散点与预计算 P 值/括号，不引入新统计。；前提：明确独立观测单位与原尺度量纲，各组具备非恒定观测（默认 n >= 3）；如附统计标注，slice-group-stats 必须由同一批观测在上游计算并携带匹配组名与样本量。；适配：经 rwiki render --bindings 将分组列与连续值列映射为 (group, value)，并将上游 Wilcoxon / Kruskal-Wallis 结果整理为可选 slice-group-stats.csv（无统计表时省略标注并披露）。
+    - 关系证据：methods/set-intersection-and-group-stats.md#输出；templates/notched-box-violin-jitter/spec.json；interfaces/group-continuous-values.md；interfaces/slice-group-stats.md；运行证据：无
 <!-- facts:end -->
 
 ## 用途
@@ -136,7 +160,7 @@ next_steps:
 
 ## 知识关联检查
 
-已核对多集合交集模板 [[templates/irgsea-activated-upset]] 与 [[templates/concentric-funnel-ml-upset]]，均消费 `render-cell-membership` 标准 0/1 成员长表，不虚构超几何检验。
+已核对多集合交集模板 [[templates/irgsea-activated-upset]] 与 [[templates/concentric-funnel-ml-upset]]，均消费 `render-cell-membership` 标准 0/1 成员长表，不虚构超几何检验。2026-12-13：补充核对 [[templates/notched-box-violin-jitter]] 与接口 [[interfaces/group-continuous-values]] + 可选 [[interfaces/slice-group-stats]]，建立 `adaptable` 语义配图关系（统计与绘制分离，上游计算 Wilcoxon/Kruskal-Wallis，模板零内联检验）。
 
 ## 使用记录
 

@@ -1,0 +1,71 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "observations": {
+      "interface": "group-continuous-values",
+      "description": "单因素分组连续观测数值长表（group, value；可选 sample_id），兼容 2 组与多组，支持经 rwiki render --bindings 或 style.group_col/style.value_col 显式映射",
+      "required": true
+    },
+    "stat_notes": {
+      "interface": "slice-group-stats",
+      "description": "仅自动使用与原始观测文件一同匹配原始字节的示例统计。换表请显式绑定 stat_notes，或在未用 bindings 时以 style.stats_file 选择同源预计算表。绘图只校验组名及可选的 n_a/n_b，统计来源和检验口径由使用者确认。省略注记时在 render-summary.json 披露。",
+      "required": false
+    }
+  },
+  "style": {
+    "title": "",
+    "xlab": "",
+    "ylab": null,
+    "unit": "",
+    "input_file": "group-continuous-values.csv",
+    "stats_file": null,
+    "group_col": "group",
+    "value_col": "value",
+    "group_levels": null,
+    "group_order": "alphabetical",
+    "palette": "auto",
+    "palette_two_group": [
+      "#EABF00",
+      "#2874C5"
+    ],
+    "palette_multi_group": [
+      "#5bc0eb",
+      "#8693ab",
+      "#FF7FBF",
+      "#F2042C"
+    ],
+    "outline_color": "#000000",
+    "violin_linewidth": 0.8,
+    "violin_alpha": 0.4,
+    "box_notch": true,
+    "box_linewidth": 0.8,
+    "box_alpha": 0.7,
+    "point_size": 2.0,
+    "point_alpha": 1.0,
+    "jitter_seed": 42,
+    "show_stats": true,
+    "stat_display": "auto",
+    "stat_slice_id": null,
+    "stat_feature": null,
+    "stat_text_y": null,
+    "stat_text_size": 6.0,
+    "bracket_text_size": 3.88,
+    "omnibus_y": null,
+    "panel_border": false,
+    "x_text_angle": null,
+    "axis_title_size": null,
+    "axis_text_size": 10,
+    "x_text_size": null,
+    "title_size": 13,
+    "font_family": "sans",
+    "na_action": "error",
+    "min_group_n": 3,
+    "width_in": null,
+    "height_in": null,
+    "max_width_in": null,
+    "max_height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

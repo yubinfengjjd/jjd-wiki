@@ -59,7 +59,25 @@ keywords:
 - CRISPR
 - in silico
 - 治疗靶点
-figure_relations: []
+figure_relations:
+- figure: templates/notched-box-violin-jitter
+  compatibility: adaptable
+  reason: 按分组比较逐样本预测药敏指标（如 pRRophetic/oncoPredict 预测 IC50/AUC，对应上游两组示例 est.ic50 ×
+    DNAmAge）时，可将逐样本值映射为 group-continuous-values 并可选附上游预计算 slice-group-stats，由本模板同图展示小提琴、凹口箱线、逐样本黑框散点与
+    P 值标注；模板不重算预测值或检验，不接受聚合摘要表 subgroup-effect-table。
+  prerequisites:
+  - 须导出逐样本原尺度预测药敏值（非聚合效应量摘要），在 style.ylab / style.unit 注明指标口径，不把体外细胞系回归预测等同于临床给药有效率。
+  adaptation: 将逐样本预测表的分组列与单药物敏感性列经 rwiki render --bindings 映射为 (group, value)，可选附同源预计算
+    slice-group-stats.csv。
+  evidence:
+  - methods/drug-sensitivity-repositioning.md#输出
+  - templates/notched-box-violin-jitter/spec.json
+  - interfaces/group-continuous-values.md
+  - interfaces/slice-group-stats.md
+  verification:
+    state: not_run
+    scope: 2026-12-13 核对逐样本药敏语义与模板接口契约，并已用两组 est.ic50 真实示例与同源预计算 Wilcoxon 统计通过回放；尚未执行方法→绘图端到端课题联调。
+    evidence: []
 next_steps:
 - direction: 方向 1：联合高风险亚组生存特征筛选获益人群
   when: 验证候选药物敏感组或目标基因抑制表型与患者临床预后的关系时
@@ -119,7 +137,9 @@ implementations:
   - **方向 2：探索候选药物靶点在共表达/PPI 网络中的拓扑位置**（触发条件：进一步分析敏感药物对应靶蛋白在核心互作模块或信号通路中的协同调控角色时；中间表：highlight-gene-sets；分析模版：methods/coexpression-ppi-network、methods/gene-set-enrichment；可视化模版：无）
 
 - 方法配图关系（语义审查）：
-  - 暂无已记录关系；接口或标签相同不代表语义已核实。
+  - [[templates/notched-box-violin-jitter|凹口箱线小提琴与黑框抖动散点对比图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-13 核对逐样本药敏语义与模板接口契约，并已用两组 est.ic50 真实示例与同源预计算 Wilcoxon 统计通过回放；尚未执行方法→绘图端到端课题联调。
+    - 依据：按分组比较逐样本预测药敏指标（如 pRRophetic/oncoPredict 预测 IC50/AUC，对应上游两组示例 est.ic50 × DNAmAge）时，可将逐样本值映射为 group-continuous-values 并可选附上游预计算 slice-group-stats，由本模板同图展示小提琴、凹口箱线、逐样本黑框散点与 P 值标注；模板不重算预测值或检验，不接受聚合摘要表 subgroup-effect-table。；前提：须导出逐样本原尺度预测药敏值（非聚合效应量摘要），在 style.ylab / style.unit 注明指标口径，不把体外细胞系回归预测等同于临床给药有效率。；适配：将逐样本预测表的分组列与单药物敏感性列经 rwiki render --bindings 映射为 (group, value)，可选附同源预计算 slice-group-stats.csv。
+    - 关系证据：methods/drug-sensitivity-repositioning.md#输出；templates/notched-box-violin-jitter/spec.json；interfaces/group-continuous-values.md；interfaces/slice-group-stats.md；运行证据：无
 <!-- facts:end -->
 
 ## 用途
@@ -170,7 +190,7 @@ implementations:
 
 ## 知识关联检查
 
-已核对输入接口 [[interfaces/bulk-de-table]]、[[interfaces/candidate-biomarker-list]] 与输出接口 [[interfaces/subgroup-effect-table]] 的命名一致；同时明确区分细胞系回归预测值与真实临床药效证据边界。
+已核对输入接口 [[interfaces/bulk-de-table]]、[[interfaces/candidate-biomarker-list]] 与输出接口 [[interfaces/subgroup-effect-table]] 的命名一致；同时明确区分细胞系回归预测值与真实临床药效证据边界。2026-12-13：补充核对 [[templates/notched-box-violin-jitter]]（消费 [[interfaces/group-continuous-values]] 与可选 [[interfaces/slice-group-stats]]），建立 `adaptable` 关系用于逐样本预测药敏分布与预计算 P 值展示（须由逐样本表映射，不能直接消费 `subgroup-effect-table` 摘要）。
 
 ## 使用记录
 

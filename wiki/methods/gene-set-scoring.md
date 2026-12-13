@@ -162,6 +162,23 @@ figure_relations:
     state: not_run
     scope: 2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     evidence: []
+- figure: templates/notched-box-violin-jitter
+  compatibility: adaptable
+  reason: 单一通路/基因集在 2 组或多组中的逐观测富集得分分布（对应上游多组示例 Enrichscore × TGFBcluster）可同图展示小提琴密度、凹口箱线、黑框抖动观测与可选预计算多组比较括号及
+    Kruskal-Wallis 注记；模板不重算打分或检验。
+  prerequisites:
+  - 同一打分算法与尺度下的单指标逐观测分数；明确细胞级或样本级采样单位，不把细胞级检验当独立样本推断。
+  adaptation: 从 pathway-score-table 筛选单一通路，经 rwiki render --bindings 映射为 group-continuous-values，可选附上游预计算
+    slice-group-stats.csv。
+  evidence:
+  - methods/gene-set-scoring.md#输出
+  - templates/notched-box-violin-jitter/spec.json
+  - interfaces/group-continuous-values.md
+  - interfaces/slice-group-stats.md
+  verification:
+    state: not_run
+    scope: 2026-12-13 核对方法输出与模板接口契约，并已用上游多组富集得分真实 CSV + 同源预计算统计通过 bindings 回放测试；尚未执行完整方法→绘图课题联调。
+    evidence: []
 next_steps:
 - direction: 方向 1：按高/低活性得分分组深挖差异与轨迹
   when: 识别出高活性细胞亚群（如 High-Lactylation 亚群）后，比较高低分组差异或拟时序动态时
@@ -234,6 +251,9 @@ render_bridges:
   - [[templates/scrna-feature-umap-grid|标志基因表达 UMAP 网格（铁律7金标版）]]（ready）：需要适配（adaptable）；调用验证：not_run；范围：2026-11-19 仅核对方法输出语义与模板 spec.json 契约；未运行真实课题分析→出图端到端联调。
     - 依据：多条基因集打分结果可按特征展开为单细胞 UMAP 网格（default 主推连续分布画风）；模板不重算打分。；前提：同一细胞集与同源 UMAP 坐标；各特征得分尺度与截取上限说明。；适配：导出 render-umap-feature-long.csv（cell_id, umap_1, umap_2, group, feature, value）。
     - 关系证据：methods/gene-set-scoring.md#输出；templates/scrna-feature-umap-grid/spec.json；运行证据：无
+  - [[templates/notched-box-violin-jitter|凹口箱线小提琴与黑框抖动散点对比图]]（draft）：需要适配（adaptable）；调用验证：not_run；范围：2026-12-13 核对方法输出与模板接口契约，并已用上游多组富集得分真实 CSV + 同源预计算统计通过 bindings 回放测试；尚未执行完整方法→绘图课题联调。
+    - 依据：单一通路/基因集在 2 组或多组中的逐观测富集得分分布（对应上游多组示例 Enrichscore × TGFBcluster）可同图展示小提琴密度、凹口箱线、黑框抖动观测与可选预计算多组比较括号及 Kruskal-Wallis 注记；模板不重算打分或检验。；前提：同一打分算法与尺度下的单指标逐观测分数；明确细胞级或样本级采样单位，不把细胞级检验当独立样本推断。；适配：从 pathway-score-table 筛选单一通路，经 rwiki render --bindings 映射为 group-continuous-values，可选附上游预计算 slice-group-stats.csv。
+    - 关系证据：methods/gene-set-scoring.md#输出；templates/notched-box-violin-jitter/spec.json；interfaces/group-continuous-values.md；interfaces/slice-group-stats.md；运行证据：无
 <!-- facts:end -->
 
 ## 用途
@@ -294,7 +314,7 @@ AUCell、UCell 分支未运行（本机缺包）；原始课题的五种分数�
 
 ## 知识关联检查
 
-2026-10-23 检查了分组小提琴模板。签名分数可按 celltype/group 展示分布，关系为 adaptable；模板不重算分数或检验。没有 direct：模板不读 Seurat metadata，需先导出 `render-grouped-values`。细胞级 p 值不能当样本级推断，图注需说明。
+2026-10-23 检查了分组小提琴模板。签名分数可按 celltype/group 展示分布，关系为 adaptable；模板不重算分数或检验。没有 direct：模板不读 Seurat metadata，需先导出 `render-grouped-values`。细胞级 p 值不能当样本级推断，图注需说明。2026-12-13：补充核对 [[templates/notched-box-violin-jitter]]（消费 [[interfaces/group-continuous-values]] 与可选 [[interfaces/slice-group-stats]]），建立 `adaptable` 关系用于单指标多组富集得分的小提琴+凹口箱线+抖动散点及预计算多组括号展示，零内联检验。
 
 
 ### scop 候选来源（未运行）

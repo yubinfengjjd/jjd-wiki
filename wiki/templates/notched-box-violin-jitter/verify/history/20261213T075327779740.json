@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T07:27:52.827963+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/notched-box-violin-jitter/spec.json": "42356a30bf309096ef2db08018d06ec86d406da207da70848834334c4173846a",
+    "templates/notched-box-violin-jitter/runtime.json": "19b36794f6578b9b6a2fb30dbe9682ca5799fdf671eaeb2d9bf6aaa8a8452d69",
+    "templates/notched-box-violin-jitter/code/render.R": "1fb36da117a426a0ef0e6c7d8a859ecb3093103a6632031d2c8160adb6629531",
+    "interfaces/group-continuous-values#columns": "97b1622de8794b041f6d288e44574c2de2e99c655a86f8ad83737ce01fe9f1e2",
+    "interfaces/slice-group-stats#columns": "fc16ba6a2da54b92ec738a16f6ab20545fffa6ec0746dd1caeb9fb68f379e824",
+    "templates/notched-box-violin-jitter/example/group-continuous-values.csv": "6fcb67941696bf25398b729e8845f50389eea8ea319a486ad259e898e667e118",
+    "templates/notched-box-violin-jitter/example/slice-group-stats.csv": "910d2563fd72163198b5ade018ae948e374dbd3572c0a1b4393535371b784643"
+  },
+  "outputs": {
+    "png": "dd2360d9a8b42e3f2c530fbd1655543932c6ac3bae0526dcc5496f32fabf275e",
+    "pdf": "086904736c483bba07d1b108cb18552c4a85c1cef248a6a44d0c77d8c09dd7aa",
+    "svg": "7cf54f11e8e6cb361f46327575458a5ed36afbf632adaa57c0240dd6e75d2a6a"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

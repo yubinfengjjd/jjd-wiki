@@ -1,0 +1,93 @@
+{
+  "template_id": "notched-box-violin-jitter",
+  "input_file": "group-continuous-values.csv",
+  "stats_status": "applied_precomputed",
+  "stats_source": "bundled_example",
+  "column_mapping": {
+    "group": "group",
+    "value": "value"
+  },
+  "n_rows_input": 252,
+  "n_rows_plotted": 252,
+  "n_groups": 2,
+  "group_order": ["DNAmAge-ACC", "DNAmAge-DCC"],
+  "layers_verified": {
+    "violin": true,
+    "notched_boxplot": true,
+    "jittered_points_n": 252,
+    "jitter_seed": 42,
+    "stat_annotations_n": 1
+  },
+  "palette_mode": "auto_two_group_jco_gold_blue",
+  "palette_used": {
+    "DNAmAge-ACC": "#EABF00",
+    "DNAmAge-DCC": "#2874C5"
+  },
+  "dropped_na_by_group": {},
+  "groups": [
+    {
+      "group": "DNAmAge-ACC",
+      "n": 148,
+      "n_unique": 148,
+      "min": -3.85015,
+      "q1": -3.276573,
+      "median": -3.003611,
+      "q3": -2.702475,
+      "max": -1.262597,
+      "mean": -2.989609,
+      "sd": 0.421703,
+      "kde_points": 515,
+      "kde_max_density": 0.928481,
+      "fill_color": "#EABF00"
+    },
+    {
+      "group": "DNAmAge-DCC",
+      "n": 104,
+      "n_unique": 104,
+      "min": -3.847267,
+      "q1": -3.191172,
+      "median": -2.859128,
+      "q3": -2.271289,
+      "max": -0.958975,
+      "mean": -2.713265,
+      "sd": 0.602523,
+      "kde_points": 515,
+      "kde_max_density": 0.68568,
+      "fill_color": "#2874C5"
+    }
+  ],
+  "stat_annotations": [
+    {
+      "kind": "two_group_text",
+      "group_a": "DNAmAge-ACC",
+      "group_b": "DNAmAge-DCC",
+      "p_value": 0.001197,
+      "label": "P = 0.001",
+      "x": 1.5,
+      "y": -1.002343
+    }
+  ],
+  "params_used": {
+    "title": "",
+    "xlab": "",
+    "ylab": "Estimated IC50 for Paclitaxel",
+    "unit": "",
+    "violin_linewidth": 0.8,
+    "violin_alpha": 0.4,
+    "box_notch": true,
+    "box_linewidth": 0.8,
+    "box_alpha": 0.7,
+    "point_size": 2,
+    "point_alpha": 1,
+    "jitter_seed": 42,
+    "x_text_angle": 0,
+    "axis_title_size": 12,
+    "axis_text_size": 10,
+    "x_text_size": 10,
+    "width_in": 4.5,
+    "height_in": 4,
+    "dpi": 300,
+    "svg_device": "svglite"
+  },
+  "disclosures": []
+}
