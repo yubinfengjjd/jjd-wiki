@@ -103,6 +103,42 @@
           "binomial_glm_epv_separation_screen.R:run_binomial_glm_epv_separation_screen"
         ]
       }
+    },
+    {
+      "id": "gmm-lr-subset-benchmark",
+      "entry": "code/gmm_lr_subset_benchmark.R",
+      "entry_function": "run_gmm_lr_subset_benchmark",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/gmm_lr_subset_benchmark.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "mclust",
+          "pROC",
+          "stats",
+          "utils"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt"
+        }
+      },
+      "source": {
+        "package": "2026-asthma-lactylation-scrna hardened variant (mclust + pROC)",
+        "license": "LicenseRef-Project-Unresolved",
+        "dependency_licenses": {
+          "mclust": "GPL (>= 2)",
+          "pROC": "GPL (>= 3)"
+        },
+        "fixture_provenance": "Public NCBI GEO GSE63142 (Modena et al., PMID 25338189, n=60 evenly spaced slice) and GSE43696 (Voraphani et al., PMID 24518246, n=40 evenly spaced slice), 6 genes; non-independent engineering replay ONLY because public cohorts have documented subject overlap (Lee et al., PMID 39700523) and 15 suspected shared-filename pairs in this slice (r=0.9522-0.9612); original data rights remain with GEO submitters.",
+        "functions": [
+          "gmm_lr_subset_benchmark.R:run_gmm_lr_subset_benchmark"
+        ]
+      }
     }
   ]
 }

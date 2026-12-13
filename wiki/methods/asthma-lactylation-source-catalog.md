@@ -76,11 +76,11 @@ data_contract:
 | 3.单细胞注释 | marker 注释与表达展示 | 与 UC 的注释问题同家族，保留细胞标签和 marker 差别 |
 | 4.乳酸化评分 | 四组基因集合、五种分数求和、DotPlotScores | 是转录表达签名；不代表乳酸化蛋白的直接测定 |
 | 5.hdWGCNA | metacell 参数扫描、网络模块、ModuleExprScore(UCell) | metacell 不是独立患者；bulk WGCNA 不直接互换 |
-| 6.一致性聚类 | ConsensusClusterPlus 样本亚型 | 与 UC 同类流程、不同签名/队列，不新建同义算法 |
+| 6.一致性聚类 | 单细胞 `Mono/Mac` 的 114 代谢通路 ssGSEA（行标准化、$K=2$ 生成 `MBC1`/`MBC2`）+ 全局 min-max/`sd > 0.01` Bray-Curtis PCoA/同源 PERMANOVA | 非 Bulk 队列；新加固通用变体见 [[methods/molecular-subtyping-clustering]] 的 `consensus-cluster-pcoa-permanova`（非原脚本等价回放，自生成簇禁有效 P 值） |
 | 6.2.Degs与cor | 差异与相关筛选 | 与差异家族关联；筛选与后续模型切分边界须复核 |
 | 7.转录组数据下载 | GEO/bulk 整理与批次处理 | 与单细胞输入的计数/单位区别保留 |
 | 8.百种机器学习 | MLdata、refer.ML、模型训练、ROC 与混淆矩阵 | 同字节 refer.ML 合并来源；refer2 编码未可靠解码，不修原版 |
-| 9.GMM与LR | 模型性能 GMM 分组→LR；模型比对 | 与 UC 同类模型组合流程；不新建细胞聚类方法 |
+| 9.GMM与LR | 11 基因穷举 2,047 个 Logistic 回归（5 折 CV，无联合 ComBat 但先跨队列取基因交集）→ `(model_index, auc)` GMM 固定取第 6 簇选 8 基因 `LMBD` → 历史跨队列探索性比较与 SHAP/LIME | 来源队列 `GSE63142`/`GSE43696` 存在受试者重叠（PMID 39700523），仅作历史跨数据集探索性比较；新加固单层 CV 探索变体见 [[methods/binary-ml-benchmark]] 的 `gmm-lr-subset-benchmark`（仅验输入键互斥，未核供体独立，不估计泛化性能） |
 | 10.MBDs评分 | MBDs/LMBDs 的 ssGSEA 与关联展示 | 名称和配置依来源保留，不当作通用通路/终点定义 |
 | 11.深度学习 / 11.ROC | DNN notebook 与预处理；独立 ROC 脚本 | notebook 含输出仅做文件哈希登记，未执行、不复制数据输出 |
 | 12.箱式图 | 表达值与组间展示 | 统计检验参数属于分析层；不为箱图新建家族 |
@@ -118,6 +118,25 @@ data_contract:
 ## 资料确认记录（2026-11-02）
 
 作者在对话中明确授权 agent 代处理当前“待你确认”队列。本轮核对笔记用途、输入边界、知识关联和现有收据后，经正式批量确认入口记录资料审阅。ready 仅表示本技术/流程资料已确认；不会把未运行、缺依赖、未覆盖参数或其他版本变成已验证，也不代表整个课题或科学有效性验收。正文此前带日期的 draft/来源归档说明为当时历史记录，当前资料状态以前置信息和本次验收记录为准。
+
+## 2026-12-13 全量来源核准、版本差异与规范入库映射
+
+2026-12-13 对原目录文件清单（共 3,625 个文件）中**登记范围内的 159/159 份研究代码（154 个唯一 SHA-256）完成逐字节 SHA-256 核对，全部一致、未发现新增同口径代码**（该核对仅限定于 159 份登记代码范围，不扩展为全目录 3,625 文件字节证明），确认来源身份一致。原 `local-omics-analysis-guide` / `local-omics-visualization-guide` 已归档，当前科学复用请直接转向对应规范分析家族与课题走线实录卡 [[projects/2026-asthma-lactylation-scrna]]。
+
+### 关键分支差异（主目录 `active` vs 归档整理副本 `organized-copy`，仅按脚本与相符产物分述，不推断作者终版或时间先后）
+
+- **`5.hdWGCNA/hdwgcna.R` vs `hdwgcna_mono_mac_network.R`**：主目录脚本含 `k = 10, 25, 50` metacell 稀疏度诊断扫描（匹配 `k_sweep_diagnostic.pdf`）；整理副本无该扫描段。
+- **`8.百种机器学习/14.MLdata/1.R` vs `3个/2.R`**：`1.R`（对应 `build_train_test_mldata_combat.R`）对训练+测试合并执行 `ComBat`，其输出的训练/测试文件与 `15.ML` 输入哈希一致；`3个/2.R`（对应 `build_train_test_mldata_no_combat_quiet_labels.R`）停用联合 `ComBat`，但不能据此推断历史基准产物已重算。
+- **`14.细胞通讯/1.R` vs `cellchat_retinoic_acid_high_low_analysis.R`**：主目录脚本在 `Retinoic_Acid_Metabolism` 高/低划组之外另含 `RA_high` 子集内按 `RCC2` 中位数拆 `RCC2_high_AEC` vs `RCC2_low_AEC` 与 `netAnalysis_signalingRole_*`（匹配目录内 `RCC2_high/low_AEC_to_Merged_bubble.pdf`）；整理副本仅含前半段 `Retinoic_Acid_Metabolism` 划组。
+- **`16.细胞轨迹/1.R` vs `trajectory_aec_monocle2_analysis.R`**：主目录脚本对 `high_AEC` 运行 `SCP::RunMonocle2`（`npcs=30, dims=1:20`）并比较 **State 1 vs State 2**；整理副本对全部 `AEC` 运行（`npcs=50, dims=1:30`）并比较 **State 1 vs State 5**（另附 `epithelial_pseudotime_monocle2_analysis.R`）；磁盘历史表 `pathway_diff_state1_vs_state.csv` 列名写作 `Avg_State4` 且脚本注释/轴标冲突，无法仅据表头绑定运行版本。
+- **`17.RCC2基因功能探究/1.R`、`2.R` vs `rcc2_expression_group_comparison.R`**：主目录 `1.R` 对象为 `AA` `Mono/Mac`（`RCC2 > 0`），`2.R` 对象为 `AEC`（`RCC2high/low AEC`）；整理副本 `rcc2_expression_group_comparison.R` 对象为 `Mono/Mac`。
+- **其余角色界定**：`organized-copy` 另含 2 份表格/打包辅助脚本（`make_ml_summary_tables.py`、`make_github_release_snapshot.py`）；`historical` 91 份（含 `废弃/` 与 `16.细胞轨迹/废弃/` 及外部导入代码）与所有投稿文档、私有实验代谢组数据表、湿实验图像、编排图件均严格排除，不入 Wiki/Git。
+
+### 规范家族去重与新增可复用实现（与历史脚本分述）
+
+- **复用既有已验证规范家族**：[[methods/cell-quality-control]]、[[methods/batch-integration]]、[[methods/cell-clustering]]、[[methods/cell-type-annotation]]、[[methods/gene-set-scoring]]（`aucell-scrna-scoring`/`ssgsea-bulk-scoring`/`irgsea-multi-method-rra`）、[[methods/differential-expression]]、[[methods/gene-set-enrichment]]、[[methods/bulk-expression-preprocessing]]、[[methods/shap-explanation]]、[[methods/cell-cell-communication]]、[[methods/trajectory-inference]]、[[methods/dynamic-feature-analysis]]。
+- **本次增量沉淀的新加固实现（非历史脚本等价复现，仅作非独立工程回放与方法规范验证）**：[[methods/molecular-subtyping-clustering]] 的 `consensus-cluster-pcoa-permanova`（自生成簇禁用循环 P 值，仅报 PAC、PCoA 排序与描述性距离 $R^2$）；[[methods/binary-ml-benchmark]] 的 `gmm-lr-subset-benchmark`（单层 CV 探索性选优，取消误导性 CI，双报全量与折内 EPV，仅验证输入键互斥与计算流程，未核供体独立，不估计泛化性能）。
+- **缺包/受限未验证缺口（不造空壳）**：`hdWGCNA`（理论与 metacell 边界已补入 [[methods/coexpression-ppi-network]]，本库 R 4.5.0 未装包）、`MetaboAnalystR`/`FELLA`（未装包且源数据为私有实验代谢组）、R 端 `kernelshap`/`shapviz`/`lime`（未装包，Python 端见 [[methods/shap-explanation]]）、`DL-asthma.ipynb` PyTorch 深度学习分支（按原创存量整合约束未重训）。
 
 <!-- user:start -->
 <!-- user:end -->

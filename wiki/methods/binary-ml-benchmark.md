@@ -19,6 +19,9 @@ cite:
 - 'Sun J, et al. AI-driven multi-omics identifies SPP1+ tumor-associated macrophages
   as a therapeutic target and predicts lymph node metastasis in papillary thyroid
   cancer. npj Precision Oncology, 2026;10:452. DOI: 10.1038/s41698-026-01774-7.'
+- 'Scrucca L, Fop M, Murphy TB, Raftery AE. mclust 5: Clustering, Classification and
+  Density Estimation Using Gaussian Finite Mixture Models. The R Journal, 2016;8(1):289-317.
+  PMID: 27818791.'
 favorite: false
 method_kind: analysis
 purposes:
@@ -74,6 +77,19 @@ implementations:
   dependencies:
   - stats
   verification: verification/binomial-glm-epv-separation-screen.json
+- id: gmm-lr-subset-benchmark
+  title: 穷举子集二项式 Logistic 回归单层 CV 探索性选优与原生 mclust GMM 聚类（输入键互斥回放，不估计泛化性能）
+  impl_tier: variant
+  language: R
+  modality: Bulk RNA-seq / Microarray
+  source_paper: 2026-asthma-lactylation-scrna
+  entrypoint: code/gmm_lr_subset_benchmark.R:run_gmm_lr_subset_benchmark
+  dependencies:
+  - mclust
+  - pROC
+  - stats
+  - utils
+  verification: verification/gmm-lr-subset-benchmark.json
 keywords:
 - machine learning
 - binary classification
@@ -111,14 +127,14 @@ next_steps:
 <!-- facts:start -->
 - 来源：依据文献 / 官方文档编写
 - 许可证：CC-BY-NC-ND-4.0
-- 引用：Sun J, et al. AI-driven multi-omics identifies SPP1+ tumor-associated macrophages as a therapeutic target and predicts lymph node metastasis in papillary thyroid cancer. npj Precision Oncology, 2026;10:452. DOI: 10.1038/s41698-026-01774-7.
+- 引用：Sun J, et al. AI-driven multi-omics identifies SPP1+ tumor-associated macrophages as a therapeutic target and predicts lymph node metastasis in papillary thyroid cancer. npj Precision Oncology, 2026;10:452. DOI: 10.1038/s41698-026-01774-7.；Scrucca L, Fop M, Murphy TB, Raftery AE. mclust 5: Clustering, Classification and Density Estimation Using Gaussian Finite Mixture Models. The R Journal, 2016;8(1):289-317. PMID: 27818791.
 - 标签：机器学习、实验统计
 - 分析用途：模型评价
 - 输入接口：未声明
 - 输出接口：未声明
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/binary-ml-benchmark/code/binomial_glm_epv_separation_screen.R](/files/wiki/methods/binary-ml-benchmark/code/binomial_glm_epv_separation_screen.R) · [methods/binary-ml-benchmark/code/lodo_infold_signature_benchmark.R](/files/wiki/methods/binary-ml-benchmark/code/lodo_infold_signature_benchmark.R) · [methods/binary-ml-benchmark/code/nested_cv_ml_benchmark.R](/files/wiki/methods/binary-ml-benchmark/code/nested_cv_ml_benchmark.R)
+- 代码模板：[methods/binary-ml-benchmark/code/binomial_glm_epv_separation_screen.R](/files/wiki/methods/binary-ml-benchmark/code/binomial_glm_epv_separation_screen.R) · [methods/binary-ml-benchmark/code/gmm_lr_subset_benchmark.R](/files/wiki/methods/binary-ml-benchmark/code/gmm_lr_subset_benchmark.R) · [methods/binary-ml-benchmark/code/lodo_infold_signature_benchmark.R](/files/wiki/methods/binary-ml-benchmark/code/lodo_infold_signature_benchmark.R) · [methods/binary-ml-benchmark/code/nested_cv_ml_benchmark.R](/files/wiki/methods/binary-ml-benchmark/code/nested_cv_ml_benchmark.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：最优分类模型的 SHAP 可解释性归因**（触发条件：经嵌套交叉验证与冻结泛化锁定最优二分类模型后，量化各关键标志基因对个体转移概率的边际贡献时；中间表：model-prediction-shap；分析模版：methods/shap-explanation；可视化模版：templates/shap-beeswarm、templates/shap-importance-bar）
   - **方向 2：预测风险分层与队列预后生存验证**（触发条件：将冻结模型输出的二分类风险概率投射至临床随访队列评估 OS/PFI 预后价值时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
@@ -159,7 +175,12 @@ next_steps:
 
 ## 输出
 
-返回列表含 `benchmark`（各算法 nested OOF / train / test 固定方向 AUROC）、`frozen_eval`（最优模型冻结阈值、测试集 AUROC + Bootstrap 95% CI、Sens/Spec/Acc 及零患者交集核验）与 `test_preds`（逐样本预测概率与二分类预测）。
+本家族 4 套实现各自返回独立结构化列表（仅 `nested-cv-ml-benchmark` 返回 `benchmark`/`frozen_eval`/`test_preds`，不混写各实现契约）：
+
+- `nested-cv-ml-benchmark`（来源 Sun et al., PMID 43064763，许可 `CC-BY-NC-ND-4.0`）：返回 `benchmark`、`frozen_eval` 与 `test_preds`。
+- `lodo-infold-signature-benchmark`（来源 `2026-wang-arthritis-cnbp`，许可 `CC-BY-4.0`）：返回折外 LODO 汇总与 `params_used`。
+- `binomial-glm-epv-separation-screen`（来源 `2026-wang-arthritis-cnbp`，许可 `CC-BY-4.0`）：返回逐基因风险筛查表（对接 [[interfaces/gene-risk-glm-screen-table]]）与 `params_used`。
+- `gmm-lr-subset-benchmark`（来源本地哮喘原创项目改写 `LicenseRef-Project-Unresolved`，不套用 Sun et al. 署名或许可；依赖 `mclust` GPL >=2 [Scrucca et al., PMID 27818791] 与 `pROC` GPL >=3）：返回 `model_table`（含 `oof_selection_auc`、`epv_full`、`epv_in_fold_min`、`gmm_cluster`）、`selected_model`、`eval_summary`（`train_oof_selection`、`train_apparent` 及可选 `secondary_key_disjoint_replay`，全部 `auc_ci_low`/`auc_ci_high` 留 `NA`）、`secondary_predictions`（默认 `NULL`）与全精度 `params_used`；**不直接返回** `benchmark`/`frozen_eval`/`test_preds`，对接标准接口前须显式适配。
 
 ## 知识关联检查
 
@@ -169,6 +190,7 @@ next_steps:
 
 - `lodo-infold-signature-benchmark`（`2026-wang-arthritis-cnbp`）：折内零泄漏 Leave-One-Dataset-Out 单细胞特征签名验证，严格在每个训练折内重算 `Seurat::FindMarkers` 与可选非髓系排斥基因集，强断言 `donor_overlap == 0`，结合 `AUCell` 折外打分与 `PRROC` 顺序无关并列安全 AUPRC，并通过 `label_mode` 显式区分 `in_atlas_signature_replay` 与 `independent_external_label`。
 - `binomial-glm-epv-separation-screen`（`2026-wang-arthritis-cnbp`）：批量单因素二项式 Logistic GLM 风险基因筛查，基于实际拟合 `model.frame` 计算精确 `epv_fitted = min(n_ctrl, n_case) / df_predictors`，严格识别并分流 `zero_variance`、`complete_separation`、`quasi_complete_separation` 与 `numerical_instability`，禁止分离或常数特征进入显著风险基因集合。
+- `gmm-lr-subset-benchmark`（`2026-asthma-lactylation-scrna`，原创改写许可 `LicenseRef-Project-Unresolved`，不继承 Sun et al. 署名/许可）：受哮喘乳酸化原创课题（`9.GMM与LR/GMM-LR.R`）启发但**非原脚本等价复现**，面向候选基因数受控（默认硬上限 `max_features = 12`）的探索性子集排名：单层折内标准化分层 $K$ 折 CV + 锁定 `pROC::roc(levels=c(0,1), direction="<")` + 双报全量 `epv_full` 与折内最小 `epv_in_fold_min` + 原生 `mclust::Mclust` 对 `oof_selection_auc`（默认 `auc_1d`）聚类动态取最高均值簇简约模型。**严格边界**：① OOF 分数仅用于探索性选优，取消误导性 bootstrap CI，估计无偏泛化性能须将选子集、GMM 与阈值完整置入外层嵌套 CV；② 双表强制拒绝重名/空名/首尾空白列与 ID、在字符转换前拒绝非有限数字（`NaN`/`Inf`/`-Inf`/`NA`）及非一维 ID、`id_col`/`label_col`/`feature_cols` 严格互斥，并明确 `input_id_disjoint_only = TRUE`、`donor_independence_verified = FALSE`（输入键互斥不等于供体互斥，外部标签反转不改变预测）；③ 示例夹具（`GSE63142` 60 例 + `GSE43696` 40 例）已知公开队列存在受试者重叠（Lee et al., PMID 39700523）且切片含 15 对疑似共文件名高相关样本（`r = 0.9522–0.9612`），仅作非独立工程回放，不作独立外部验证或泛化背书。
 
 <!-- user:start -->
 <!-- user:end -->

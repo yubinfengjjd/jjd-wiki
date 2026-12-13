@@ -46,6 +46,18 @@ implementations:
   - Matrix
   - UCell
   verification: verification/genenmf-intratumoral-mp.json
+- id: consensus-cluster-pcoa-permanova
+  title: 原生 ConsensusClusterPlus 共识聚类、PAC 稳定性、PCoA 排序与描述性距离 R²（仅描述性，不含推断 PERMANOVA）
+  impl_tier: variant
+  language: R
+  modality: Bulk RNA-seq / scRNA-seq
+  source_paper: 2026-asthma-lactylation-scrna
+  entrypoint: code/consensus_cluster_pcoa_permanova.R:run_consensus_cluster_pcoa_permanova
+  dependencies:
+  - ConsensusClusterPlus
+  - vegan
+  - stats
+  verification: verification/consensus-cluster-pcoa-permanova.json
 keywords:
 - ConsensusClusterPlus
 - molecular subtyping
@@ -93,7 +105,7 @@ next_steps:
 - 输出接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]] · [[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]（ready） · [[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]（ready） · [[templates/outlier-free-classic-grouped-boxplot|无外框去离群点经典轴多特征分组箱线图（纯画布）]]（ready） · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready） · [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R](/files/wiki/methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R)
+- 代码模板：[methods/molecular-subtyping-clustering/code/consensus_cluster_pcoa_permanova.R](/files/wiki/methods/molecular-subtyping-clustering/code/consensus_cluster_pcoa_permanova.R) · [methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R](/files/wiki/methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：检验分子亚型之间的临床生存预后差异**（触发条件：基于共识聚类确定稳健分子亚型后，比较不同亚型的生存曲线与预后风险比时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
   - **方向 2：对比不同分子亚型间的肿瘤微环境与免疫浸润特征**（触发条件：刻画各分子亚型在免疫细胞丰度、免疫检查点与免疫分型上的异质性时；中间表：pathway-score-table；分析模版：methods/immune-infiltration-tme；可视化模版：无）
@@ -117,6 +129,7 @@ next_steps:
 - **样本仅来自未去批次的多队列直接聚类**：聚类结果往往主要反映测序中心/平台而非生物学亚型。
 - **使用测试集内部拟合的聚类质心泄露到模型性能评价**。
 - **未检验聚类稳定性（PAC / 轮廓系数）仅凭视觉热图主观定分型**。
+- **对同一特征矩阵自生成的聚类标签再用同源距离矩阵运行普通置换 PERMANOVA（双用/选择后循环检验）**：在 R1 的 6×30 独立正态噪声实验（种子 49–55，99 次置换）中 7/7 均产出假阳性 `P = 0.01`；自生成簇仅可报告 PAC、PCoA 排序与描述性距离 $R^2$，严禁输出有效 P 值。本家族 `consensus-cluster-pcoa-permanova` 变体严格限定为纯描述性实现，不提供外部分组推断性 PERMANOVA 入口。
 
 ## 输入
 
@@ -130,11 +143,17 @@ next_steps:
 
 ## 代码
 
-本锚点页当前尚未封装独立可运行的本库 R/Python 分析模块。请参考下方的 FigureYa L1 参考源码配方（如 、）查看共识聚类与降维排序实现。
+本目录已封装两套独立可运行的原生 R 分析实现（均已通过 `rwiki verify-method --require-params-used --check-determinism` 校验并附 SHA256 收据，依赖声明见 `runtime.json`）：
+
+- `genenmf-intratumoral-mp`（`default`, R, scRNA-seq）：`code/genenmf_intratumoral_mp.R:run_genenmf_intratumoral_mp`，在多供体单细胞非负对数矩阵上执行 SVD 矩阵秩预检、逐供体 NMF 与共识元程序分解及 `UCell` 活性打分。
+- `consensus-cluster-pcoa-permanova`（`variant`, R, Bulk RNA-seq / scRNA-seq）：`code/consensus_cluster_pcoa_permanova.R:run_consensus_cluster_pcoa_permanova`，受哮喘乳酸化原创课题（`6.一致性聚类/consensus.R`）启发但**非原单细胞脚本等价回放**（原脚本在 `Mono/Mac` 单细胞 114 代谢通路 ssGSEA 行标准化矩阵取 $K=2$，并在 Bray-Curtis 排序前另做全矩阵 min-max 与 `sd > 0.01` 过滤；本新实现接收通用特征矩阵、显式指定 `max_k`/`k_select`、计算 `2..max_k` PAC、使用未缩放非负矩阵算 Bray 或缩放矩阵算 Euclidean 排序）。核心护栏：① **纯描述性、无推断 PERMANOVA**：自生成簇严格禁止循环置换显著性检验（`p_value = NA`、`f_stat = NA`、`valid_p_value = FALSE`、`inferential_permanova_supported = FALSE`），仅报分型、PAC、PCoA 坐标与描述性距离 $R^2$；② **已撤去可选 `external_groups` / `permanova_perms` 推断入口**：不调用 `vegan::adonis2`、不接受外部分组推断参数且不输出 `external_permanova` 表，`analysis_unit = "cell"` 显式标记 `pseudoreplication_warning = TRUE` 警示单细胞伪重复；③ 拒绝 `km` 配非 `euclidean` 距离静默改写、拒绝 `NA`/空/首尾空白/重名实体名与非整型/非逻辑参数，空 PDF 设备隔离杜绝 `Rplots.pdf` 泄漏。注：头部引用的 Wilkerson & Hayes (2010) 与 Anderson (2001) 仅支持底层共识聚类与距离方差分解方法，不背书具体课题结果；原创封装许可与依赖包许可（`ConsensusClusterPlus` GPL-2、`vegan` GPL-2）及公开 `GSE63142` 工程切片来源在 `runtime.json` 分别登记。
 
 ## 输出
 
-输出 [[interfaces/subgroup-effect-table|亚型分组效应表]] 与 [[interfaces/pathway-score-table|排序/签名得分表]]，串联生存、免疫微环境与亚型差异分析。
+本家族各实现的实际返回表与标准接口适配边界如下（不假称所有分支直接输出完整标准接口）：
+
+- `genenmf-intratumoral-mp`：返回 `preflight_ranks`、`metaprogram_genes`、`ucell_scores` 与 `params_used`；导出逐细胞元程序得分时需按 [[interfaces/pathway-score-table]] 补齐 `group`/`pathway` 列映射。
+- `consensus-cluster-pcoa-permanova`：返回 `assignments`（`entity_id, subtype, consensus_cluster, pcoa_dim1, pcoa_dim2`）、`pac_summary`、`pcoa_variance`、`descriptive_separation`（含 `descriptive_r2` 与强制 `p_value = NA`）、`consensus_matrix` 与 `params_used`（无 `external_permanova` 表）；**不直接产出** [[interfaces/subgroup-effect-table]] 或 [[interfaces/pathway-score-table]]，需在下游结合随访/效应模型或通路打分表显式适配。
 
 ## 参数
 

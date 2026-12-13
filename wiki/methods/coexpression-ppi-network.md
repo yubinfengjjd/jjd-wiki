@@ -22,6 +22,9 @@ cite:
   BMC Bioinformatics, 2008.'
 - 'Szklarczyk D, et al. The STRING database in 2023: protein-protein association networks
   and functional enrichment analyses. Nucleic Acids Research, 2023.'
+- 'Morabito S, Reese F, Rahimzadeh N, Miyoshi E, Swarup V. hdWGCNA identifies co-expression
+  networks in high-dimensional transcriptomics data. Cell Reports Methods, 2023;3(6):100498.
+  PMID: 37426759.'
 favorite: false
 method_kind: analysis
 purposes:
@@ -84,7 +87,7 @@ next_steps:
 <!-- facts:start -->
 - 来源：依据文献 / 官方文档编写
 - 许可证：仅供个人研究参考
-- 引用：Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics, 2008.；Szklarczyk D, et al. The STRING database in 2023: protein-protein association networks and functional enrichment analyses. Nucleic Acids Research, 2023.
+- 引用：Langfelder P, Horvath S. WGCNA: an R package for weighted correlation network analysis. BMC Bioinformatics, 2008.；Szklarczyk D, et al. The STRING database in 2023: protein-protein association networks and functional enrichment analyses. Nucleic Acids Research, 2023.；Morabito S, Reese F, Rahimzadeh N, Miyoshi E, Swarup V. hdWGCNA identifies co-expression networks in high-dimensional transcriptomics data. Cell Reports Methods, 2023;3(6):100498. PMID: 37426759.
 - 标签：transcriptomics、network-pharmacology
 - 分析用途：降维与聚类、细胞通讯与微环境
 - 输入接口：未声明
@@ -108,12 +111,14 @@ next_steps:
 ## 适用
 
 - 拥有足够独立样本量（WGCNA 通常要求 >= 15 例样本）的标准化表达矩阵与数值型/二分类临床性状矩阵。
+- 单细胞转录组如需在特定谱系内探索基因共表达模块，可通过 `hdWGCNA` 在同谱系、同样本内构建 k-NN metacell 后拟合加权共表达网络（须显式做 `k` 稀疏度敏感性扫描并限定为探索性模块发现）。
 - 从差异表达、多组学筛选结果出发结合 STRING 互作证据评分筛选核心模块与互作关系图谱。
 
 ## 不适用
 
 - **极小样本运行无尺度网络**：样本量过少导致相关系数极度不稳定，软阈值强行拟合伪无尺度拓扑。
 - **把表达共线或数据库共现等同于直接物理结合或因果调控**。
+- **把单细胞 `hdWGCNA` metacell 当作独立患者样本或直接与 Bulk WGCNA 互换**：同一供体/样品内聚合成的 metacell 仍存在共享细胞邻域与供体相关性，模块–表型（`ModuleTraitCorrelation`）相关显著性仅作探索性筛选依据，严禁宣称独立患者级统计推断；且须先核验 `k` 参数对稀疏度与 metacell 数量的影响（如 `k = 10, 25, 50` 诊断曲线）及 `SetDatExpr` 目标细胞群命名一致性（防止模块前缀与实际细胞群不一致引发歧义）。
 - **未经过多组交叉验证仅凭单队列度值（Degree）宣称临床金标准标志物**。
 
 ## 输入
@@ -131,6 +136,7 @@ next_steps:
 本目录已封装独立可运行的 Python 实现（已通过 `verify-method` 实跑 Nirmal 2022 真实 PickSeq mrSEQ 表达切片并附 SHA256 收据，依赖声明见 `runtime.json`）：
 
 - `spearman-coexpr-hub`（`default`, Python, Bulk / mrSEQ）：`code/spearman_coexpr_hub.py:run_spearman_coexpr_hub`，计算全基因 Spearman 秩相关矩阵，按 `|r| >= r_threshold` 构建无向共表达边集、提取指定 Hub 基因（如 `S100B`）1-hop 邻域并计算逐样本模块均值与 Z-score。
+- **单细胞 `hdWGCNA` 依赖缺口（2026-12-13 核对，不造空壳）**：哮喘乳酸化原创课题（[[projects/2026-asthma-lactylation-scrna]]、`5.hdWGCNA/hdwgcna.R`）使用了 `hdWGCNA`（`SetupForWGCNA`、`MetacellsByGroups` + `k` 扫描、`SetDatExpr`、`TestSoftPowers`、`ConstructNetwork`、`ModuleEigengenes`、`ModuleConnectivity`、`ModuleExprScore(UCell)`）。因当前 Wiki R 4.5.0 环境未安装 `hdWGCNA` 包（仅装 `WGCNA 1.74`），按规范保留理论与边界记录、不以 Bulk `WGCNA` 静默平替也不创建未验证空壳实现。
 
 WGCNA 与 STRING/PPI 网络扩展流程亦可参考 FigureYa L1 源码配方（、）。
 

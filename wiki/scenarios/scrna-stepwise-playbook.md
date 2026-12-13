@@ -163,6 +163,8 @@ steps:
     非目标谱系排斥审计避免串扰。
   - 转录因子活性推断（VIPER/decoupleR）开算前须核查目标 TF 在置信度分层中的覆盖度，必要时由 DoRothEA A–C 扩展至 DoRothEA
     A–E 或 CollecTRI 并显式记录库版本。
+  - 糖酵解/乳酸代谢/PTM 等基因集打分仅代表转录组代理信号而非蛋白修饰或代谢通量实测；不同算法原始量纲不可直接无标准化 rowSums 冒充通用共识分，单细胞
+    hdWGCNA metacell 与单细胞共识聚类亦不得替代独立供体级统计推断。
 - id: branch-4-trajectory
   step: 4
   title: 分支 4：关键亚群拟时序轨迹与 RNA 速率
@@ -299,7 +301,7 @@ steps:
 
 - **肿瘤基质 × 空转专题子树**：
 - **空间蛋白组 × mROI 免疫编辑专题子树**：
-- **课题走线实录卡**： [[projects/2026-asthma-lactylation-scrna|哮喘气道上皮与巨噬细胞乳酸化单细胞挖掘]]
+- **课题走线实录卡**： [[projects/2026-asthma-lactylation-scrna|哮喘单细胞与 Bulk 多队列乳酸代谢相关基因集、共识分型与机器学习诊断挖掘]]
 
 ## 注意
 

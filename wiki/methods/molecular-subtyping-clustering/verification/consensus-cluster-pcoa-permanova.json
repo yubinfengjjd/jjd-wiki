@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "implementation": "consensus-cluster-pcoa-permanova",
+  "method_id": "molecular-subtyping-clustering",
+  "state": "passed",
+  "verified_at": "2026-12-13T07:24:59+00:00",
+  "scope": "Non-reproduction engineering replay on public GEO GSE63142 asthma bulk slice (24 lactylation-intersection genes x 36 samples; explicit max_k=3L/reps=30L, prod defaults=6L/1000L); strictly descriptive-only ConsensusClusterPlus + PAC + PCoA + descriptive distance R^2 with circular PERMANOVA p-values suppressed (7/7 i.i.d. N(0,1) noise runs NA), optional external_groups/permanova_perms inference path removed, zero Rplots.pdf leak, km+pearson/NA-name/whitespace/non-int/non-bool guards, and key-shuffle invariance.",
+  "command": "<RSCRIPT> --vanilla example/verify_consensus-cluster-pcoa-permanova.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "87cb679d46f819c0fe49f4f99abefb78090ce30f2e4008c7050d40c2b3ece8ab",
+  "checks": [
+    "entities=36, features=24, k_select=2",
+    "pac_k2=0.6048, descriptive_r2=0.1289, self_cluster_p_value=NA",
+    "inferential_permanova_supported=false, external_groups_and_perms_args_rejected=true",
+    "null_noise_7_of_7_p_suppressed=true",
+    "rplots_pdf_leaked=false",
+    "key_shuffle_invariant=true",
+    "km_pearson_na_ws_type_guards_rejected=true",
+    "params_used_with_versions_complete=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "executable": "Rscript",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/consensus_cluster_pcoa_permanova.R": "ea10976aef41b19b8b9101232cd1158ceb5c5b96031cd93ad04e1c7a7398a652"
+  },
+  "output_sha256": {
+    "checks.json": "bda6bb353476dc3e243dcd9b323bcda568276f67918364c810377de22a283da0",
+    "consensus_assignments.csv": "ab7199a1caada38ed2dbee71679f3414a943870d025658b89631258f7ef18e23",
+    "consensus_pac_summary.csv": "d40aaadec8d15da3b28002c9574199d8ec828a2055ab726e641c6ca5b6340bab",
+    "descriptive_separation.csv": "f2921dc2ee1bfbbe4abbde7c0ad4e15050a3649ed88f5e0b6ce51fb7f39bac20",
+    "params_used.json": "889ffefb7cf060c0e7e369b38a1f06aae017b1831ee1c9132d50a3eb3e831dec",
+    "pcoa_variance.csv": "e7f0cf90011c9779981136e8e307111641c7d82302e595e64ff8d351fbf05b07"
+  },
+  "params_used_verified": true,
+  "params_used_source": "params_used.json",
+  "params_used_keys": [
+    "analysis_unit",
+    "cluster_alg",
+    "consensusclusterplus_version",
+    "distance_effective",
+    "distance_requested",
+    "estimator",
+    "inferential_permanova_supported",
+    "k_select",
+    "max_k",
+    "min_feature_sd",
+    "n_entities_effective",
+    "n_entities_input",
+    "n_features_effective",
+    "n_features_input",
+    "p_feature",
+    "p_item",
+    "pac_high",
+    "pac_low",
+    "pcoa_distance",
+    "pseudoreplication_warning",
+    "r_version",
+    "reps",
+    "scale_rows",
+    "seed",
+    "self_cluster_p_value_suppressed",
+    "vegan_version",
+    "version"
+  ],
+  "has_version_field": true,
+  "has_estimator_field": true,
+  "params_used_has_abs_path": false
+}

@@ -51,7 +51,7 @@ data_contract:
 
 ## 用途
 
-单细胞标准流程→注释→乳酸相关表达签名→hdWGCNA/相关筛选；bulk 签名与一致性分型→模型训练/比较→GMM-LR/MBDs；单细胞多代谢签名→CellChat→Monocle2/动态表达→RCC2 功能探索。 这是来源工作流索引，不代表所有步骤都按编号串行运行或属于一个已验收课题方案。
+单细胞标准流程（`GSE193816`）→ 7 类细胞注释 → 4 套乳酸/糖酵解/HIF-1 转录代理 5 算法打分（各通路内原分求和，`Scoreing` 跨通路合成未闭合）→ `Mono/Mac` `hdWGCNA` 与单细胞 114 代谢通路 `ConsensusClusterPlus`（`MBC1`/`MBC2`）→ 四集合交集（32 基因）；公开 GEO Bulk 矩阵（`GSE63142`/`GSE43696` 及 4 套跨队列探索矩阵；来源存在受试者重叠，非独立验证）→ 85 组历史 ML 与 2,047 模型 `GMM-LR` 选出 8 基因 `LMBD`（SHAP/LIME 解释）→ `LMBDs` 评分与 114 通路随机森林 → `Retinoic_Acid_Metabolism`/`RCC2` 分层 CellChat → `high_AEC`/`AEC` Monocle2 拟时序与 `RCC2` 功能关联探索。这是来源工作流索引，完整证据对账、未闭合断点、纠偏与当前回放边界见 [[projects/2026-asthma-lactylation-scrna]]。
 
 ## 适用
 
@@ -78,11 +78,11 @@ bulk：基因×样本表达、探针/基因映射、队列/批次/表型、独�
 | 3.单细胞注释 | marker 注释与表达展示 | 与 UC 的注释问题同家族，保留细胞标签和 marker 差别 |
 | 4.乳酸化评分 | 四组基因集合、五种分数求和、DotPlotScores | 是转录表达签名；不代表乳酸化蛋白的直接测定 |
 | 5.hdWGCNA | metacell 参数扫描、网络模块、ModuleExprScore(UCell) | metacell 不是独立患者；bulk WGCNA 不直接互换 |
-| 6.一致性聚类 | ConsensusClusterPlus 样本亚型 | 与 UC 同类流程、不同签名/队列，不新建同义算法 |
+| 6.一致性聚类 | 单细胞 `Mono/Mac` 的 114 代谢通路 ssGSEA（行标准化、$K=2$ 划分 `MBC1`/`MBC2`）+ 全局 min-max/`sd > 0.01` PCoA/同源 PERMANOVA | 非 Bulk 队列；新加固通用变体见 [[methods/molecular-subtyping-clustering]]（`consensus-cluster-pcoa-permanova`，非原脚本等价回放，自生成簇禁用循环 P 值） |
 | 6.2.Degs与cor | 差异与相关筛选 | 与差异家族关联；筛选与后续模型切分边界须复核 |
 | 7.转录组数据下载 | GEO/bulk 整理与批次处理 | 与单细胞输入的计数/单位区别保留 |
 | 8.百种机器学习 | MLdata、refer.ML、模型训练、ROC 与混淆矩阵 | 同字节 refer.ML 合并来源；refer2 编码未可靠解码，不修原版 |
-| 9.GMM与LR | 模型性能 GMM 分组→LR；模型比对 | 与 UC 同类模型组合流程；不新建细胞聚类方法 |
+| 9.GMM与LR | 11 基因穷举 2,047 个 Logistic 回归（5 折 CV，无联合 ComBat 但先跨队列取基因交集）→ `mclust` 二维固定取第 6 簇选 8 基因 `LMBD` → 历史跨队列探索性比较与 SHAP/LIME | `GSE63142`/`GSE43696` 存在受试者重叠（PMID 39700523），仅作历史跨数据集探索性比较；新加固单层 CV 探索变体见 [[methods/binary-ml-benchmark]]（`gmm-lr-subset-benchmark`，仅验输入键互斥，未核供体独立，不估计泛化性能） |
 | 10.MBDs评分 | MBDs/LMBDs 的 ssGSEA 与关联展示 | 名称和配置依来源保留，不当作通用通路/终点定义 |
 | 11.深度学习 / 11.ROC | DNN notebook 与预处理；独立 ROC 脚本 | notebook 含输出仅做文件哈希登记，未执行、不复制数据输出 |
 | 12.箱式图 | 表达值与组间展示 | 统计检验参数属于分析层；不为箱图新建家族 |
@@ -107,7 +107,13 @@ bulk：基因×样本表达、探针/基因映射、队列/批次/表型、独�
 
 ## 知识关联检查
 
-共用 [[methods/gene-set-scoring]]、[[methods/gene-set-enrichment]]、[[methods/differential-expression]]、[[methods/trajectory-inference]] 等已有家族。WGCNA/hdWGCNA、ConsensusClusterPlus、CellChat、虚拟敲除暂存技术选择知识，未批量新建未使用的 L2 家族。
+共用 [[methods/cell-quality-control]]、[[methods/batch-integration]]、[[methods/cell-clustering]]、[[methods/cell-type-annotation]]、[[methods/gene-set-scoring]]、[[methods/coexpression-ppi-network]]、[[methods/molecular-subtyping-clustering]]、[[methods/differential-expression]]、[[methods/gene-set-enrichment]]、[[methods/bulk-expression-preprocessing]]、[[methods/binary-ml-benchmark]]、[[methods/shap-explanation]]、[[methods/cell-cell-communication]]、[[methods/trajectory-inference]] 与 [[methods/dynamic-feature-analysis]] 等规范家族。2026-12-13 已新增两项与历史脚本分述的加固变体：[[methods/molecular-subtyping-clustering]] 的 `consensus-cluster-pcoa-permanova`（自生成簇禁用循环 P 值，仅报 PAC、排序与描述性距离 $R^2$）与 [[methods/binary-ml-benchmark]] 的 `gmm-lr-subset-benchmark`（单层 CV 探索性选优、取消误导 CI、仅验输入键互斥不估计泛化性能）；`hdWGCNA` 仅补齐方法理论与 metacell 边界（本库未装包，不造空壳）；私有实验代谢组学与湿实验严格排除在 Wiki 之外。
+
+## 2026-12-13 走线核准与纠偏记录
+
+1. **修正模块 6 对象与自生成簇检验边界**：`6.一致性聚类/consensus.R` 实际在单细胞 `Mono/Mac` 上对 114 条代谢通路 ssGSEA 做共识聚类生成 `MBC1`/`MBC2`；对同一矩阵自生成簇再做同源距离 PERMANOVA 仅作描述性分离，不构成有效统计显著性。
+2. **明确单细胞下游谱系分流与脚本冲突**：经 `LMBDs` + 114 通路随机森林（存在 `%IncMSE` 排序 vs `IncNodePurity` 轴标冲突）后，`14.细胞通讯`、`16.细胞轨迹` 与 `17.RCC2/2.R` 分别出现 `AEC`/`high_AEC` 与 `Mono/Mac` 分支；`16.细胞轨迹/1.R` 实比 `high_AEC` State 1 vs State 2、整理版比全 `AEC` State 1 vs State 5，与历史表头 `Avg_State4` 冲突。
+3. **跨队列重叠与未闭合断点留痕**：`GSE63142` 与 `GSE43696` 存在公开受试者重叠证据（PMID 39700523），`GSE64913` 含重复采样、`GSE67940` 存在样本类型描述冲突、`bulk.R` 存在 `GSE67940`/`GSE46171` 命名冲突；同时留痕 `Scoreing` 跨通路构造未闭合、RF 13 基因→GMM-LR 11 基因无追溯规则、`14.MLdata/1.R` 联合 ComBat 与 `3个/2.R` 未证重算、`15.ML/1.R` 测试集自缩放与未锁 ROC 方向、`LMBDs.R` `PTMDs = PTMD_up` 代码与注释差异，完整账本见 [[projects/2026-asthma-lactylation-scrna]]。
 
 ## 使用记录
 

@@ -22,7 +22,7 @@
 
 ## 课题
 
-- [[projects/2026-asthma-lactylation-scrna|哮喘气道上皮与巨噬细胞乳酸化单细胞挖掘]] — 哮喘气道单细胞数据集的乳酸化基因集多算法打分、巨噬细胞高活亚群筛选、拟时序轨迹与细胞通讯验证记录。
+- [[projects/2026-asthma-lactylation-scrna|哮喘单细胞与 Bulk 多队列乳酸代谢相关基因集、共识分型与机器学习诊断挖掘]] — 历史原创课题（来源键 asthma-lactylation）的只读证据核准与增量走线实录：基于公开单细胞 GSE193816 与多套公开 GEO 哮喘 Bulk 队列（GSE63142、GSE43696 及 4 套跨队列探索矩阵；来源存在已知受试者重叠），对账乳酸化转录代理打分、Mono/Mac hdWGCNA、单细胞代谢共识分型（MBC1/MBC2）、历史多算法 ML/GMM-LR 8 基因 LMBDs 签名、114 通路随机森林、CellChat 与气道上皮（AEC）Monocle2 拟时序及 RCC2 功能关联探索产物，诚实纠偏旧卡主张并严格区分历史产物、非独立工程回放与当前 Wiki 新加固实现。
 - [[projects/2026-uc-ptm-multiomics|溃疡性结肠炎 20 种翻译后修饰（PTM）多组学挖掘]] — 溃疡性结肠炎（UC）单细胞与 Bulk 队列联合的 20 种 PTM 修饰基因集筛选、101 种机器学习诊断建模与 SHAP 可解释性记录。
 - [[projects/2026-sun-ptc-spp1-tam|甲状腺乳头状癌 SPP1+ TAM 多组学机制与 111 组合机器学习转移预测（Sun et al., 2026）]] — Sun et al. (npj Precision Oncology, 2026;10:452, DOI 10.1038/s41698-026-01774-7, PMID 43064763, PMC13788201) 甲状腺乳头状癌 SPP1+ TAM 多组学机制与 111 组合防泄漏机器学习淋巴结转移预测全流程复刻实录：覆盖 12/12 主附图（92 原子 Panel，12 份铁律 7 伴随披露）、18 份分析脚本（27 唯一 1:1 步骤）、37 套铁律 7 gold 绘图模板（含 9 项 promote-default 与 2 项跨槽迁移）、5 份最小标准接口与 7 个本篇衍生 verified 方法实现。
 - [[projects/_template|课题步进记录卡模板]] — 新建科研课题的极简 3 行式步进追踪卡模板，记录每一步所用模版、观察现象与触发的下一步决策方向。

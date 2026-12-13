@@ -38,6 +38,7 @@ steps:
   - theme-step-2-score
   preconditions:
   - 必须先核对物种基因符号规范（人全大写 vs 鼠首字母大写）与表达矩阵实际检出率，剔除检出率极低的无效主题基因
+  - 须明确区分转录组基因集代理打分（如糖酵解/HIF-1/乳酸代谢 GMT）与蛋白翻译后修饰（PTM）或代谢通量直接实测，严禁将基因集得分表述为蛋白修饰水平实测
 - id: theme-step-2-score
   step: 2
   title: 多算法基因集活性打分与交叉印证
@@ -68,12 +69,15 @@ steps:
   interface: deg-result-table
   templates:
   - methods/differential-expression
+  - methods/coexpression-ppi-network
+  - methods/molecular-subtyping-clustering
   - templates/cellchat-circos-multi
   - methods/trajectory-inference
   next_steps:
   - theme-step-4-bulk-subtyping
   preconditions:
   - 按中位数/四分位数划分 High vs Low 亚群后须核查供体分布，防止单一供体主导高活组造成伪重复差异
+  - 若在靶亚群内执行单细胞代谢共识分型（`consensus-cluster-pcoa-permanova`）须显式传 `analysis_unit="cell"`（该参数专属该共识聚类函数），自生成簇严禁输出有效 PERMANOVA P 值，仅报 PAC、排序与描述性 R²；单细胞 `hdWGCNA` metacell 同样不得冒充独立患者级统计推断
 - id: theme-step-4-bulk-subtyping
   step: 4
   title: Bulk 队列主题分子分型与临床预后闭环
@@ -85,12 +89,14 @@ steps:
   - model-prediction-shap
   interface: model-prediction-shap
   templates:
+  - methods/molecular-subtyping-clustering
   - methods/binary-ml-benchmark
   - templates/km-paired-topbox-survminer
   - methods/immune-infiltration-tme
   next_steps: []
   preconditions:
-  - Bulk 共识分型与下游风险模型训练必须严格锁定训练集与外部验证集边界，防止折外信息泄漏
+  - Bulk 共识分型与下游风险模型训练必须严格锁定训练集与外部验证集边界并先核实跨队列供体互斥，防止折外信息泄漏（严禁在训练/外部验证划分前合并执行 ComBat，输入键互斥不等于供体互斥）
+  - 候选标志基因数 <= 12 时可选用 `gmm-lr-subset-benchmark` 做单层 CV 探索性子集排名（锁定 `pROC direction="<"` + 双报全量/折内 EPV + 原生 `mclust` GMM 动态选簇；OOF 仅作选优且不输出泛化 CI，估计无偏泛化性能须置入外层嵌套 CV 并核验独立供体）
 ---
 # 特定修饰与主题基因集挖掘决策树（Playbook）
 
@@ -121,6 +127,7 @@ steps:
 ## 注意
 
 - `AUCell`、`UCell` 与 `ssGSEA` 的原始得分量纲完全不同，绘图对比多算法时需先各自做 Z-score 标准化或统一用 RRA 综合排名，不可混在同一个未经归一化的纵轴直接取均值。
+- **实操课题走线**：[[projects/2026-asthma-lactylation-scrna|哮喘单细胞与 Bulk 多队列乳酸代谢相关基因集、共识分型与机器学习诊断挖掘]]（历史跨数据集探索性比较，来源存在受试者重叠；新变体 `consensus-cluster-pcoa-permanova` 与 `gmm-lr-subset-benchmark` 仅作非独立工程回放与规范验证，不估计泛化性能）。
 
 <!-- user:start -->
 <!-- user:end -->

@@ -32,6 +32,41 @@
           "genenmf_intratumoral_mp.R:run_genenmf_intratumoral_mp"
         ]
       }
+    },
+    {
+      "id": "consensus-cluster-pcoa-permanova",
+      "entry": "code/consensus_cluster_pcoa_permanova.R",
+      "entry_function": "run_consensus_cluster_pcoa_permanova",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/consensus_cluster_pcoa_permanova.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "ConsensusClusterPlus",
+          "vegan",
+          "stats"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt"
+        }
+      },
+      "source": {
+        "package": "2026-asthma-lactylation-scrna hardened variant (ConsensusClusterPlus + vegan)",
+        "license": "LicenseRef-Project-Unresolved",
+        "dependency_licenses": {
+          "ConsensusClusterPlus": "GPL-2",
+          "vegan": "GPL-2"
+        },
+        "fixture_provenance": "Public NCBI GEO GSE63142 (Modena et al., PMID 25338189) 24-gene x 36-sample engineering slice (18 control + 18 asthma, evenly spaced); non-reproduction engineering fixture only; original data rights remain with GEO submitters.",
+        "functions": [
+          "consensus_cluster_pcoa_permanova.R:run_consensus_cluster_pcoa_permanova"
+        ]
+      }
     }
   ]
 }

@@ -1844,3 +1844,29 @@
 ## [2026-12-12 15:18 UTC] verify spatial-perturbation-comm-dualslice
 
 ## [2026-12-12 15:19 UTC] ready 9: celcomen-spatial-counterfactual, cellflow-ot-perturbation, dbdiffusion-cfg-perturbation, perturbnet-cinn-perturbation, prnet-chemical-perturbation, scgen-perturbation-extrapolation, squidiff-diffusion-trajectory, state-transition-perturbation, spatial-perturbation-comm-dualslice
+
+## [2026-12-13 06:50 UTC] acceptance check molecular-subtyping-clustering
+
+## [2026-12-13 06:50 UTC] acceptance check binary-ml-benchmark
+
+## [2026-12-13 06:50 UTC] acceptance check coexpression-ppi-network
+
+## [2026-12-13 06:50 UTC] acceptance check asthma-lactylation-source-catalog
+
+## [2026-12-13 06:50 UTC] acceptance check asthma-lactylation-workflow
+
+## [2026-12-13 07:13 UTC] acceptance check molecular-subtyping-clustering
+
+## [2026-12-13 07:13 UTC] acceptance check binary-ml-benchmark
+
+## [2026-12-13 07:14 UTC] acceptance check coexpression-ppi-network
+
+## [2026-12-13 07:14 UTC] acceptance check asthma-lactylation-source-catalog
+
+## [2026-12-13 07:14 UTC] acceptance check asthma-lactylation-workflow
+
+## [2026-12-13 07:26 UTC] acceptance check methods/molecular-subtyping-clustering
+
+## [2026-12-13 07:26 UTC] acceptance check methods/binary-ml-benchmark
+
+## [2026-12-13 07:47 UTC] Item 360 asthma project local curation

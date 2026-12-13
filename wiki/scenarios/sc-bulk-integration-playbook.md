@@ -106,13 +106,16 @@ steps:
   interface: model-prediction-shap
   templates:
   - methods/gene-set-scoring
+  - methods/molecular-subtyping-clustering
   - methods/immune-infiltration-tme
   - methods/binary-ml-benchmark
   - methods/shap-explanation
   next_steps:
   - scbulk-step-5-validate
   preconditions:
-  - 基于交集基因构建临床预测模型必须执行折内防泄漏嵌套交叉验证（预处理/筛特征/调参全在训练折内），外部队列仅作最终锁定评估
+  - 基于交集基因构建临床预测模型必须执行折内防泄漏嵌套交叉验证（预处理/筛特征/调参全在训练折内）并先核实跨队列供体独立性（严禁跨训练与外部验证队列联合执行 ComBat，输入键互斥不等于供体互斥）；小规模候选基因集（<=
+    12）选用 binary-ml-benchmark 的 gmm-lr-subset-benchmark 仅限单层 CV 探索性排名与输入键互斥回放，不估计泛化性能（需泛化估计时须将选子集、GMM
+    与阈值整体放入外层嵌套 CV）
 - id: scbulk-step-5-validate
   step: 5
   title: 外部临床队列生存验证与微环境关联
@@ -196,7 +199,10 @@ steps:
   next_steps: []
   preconditions:
   - 必须以独立受试者/样本唯一键将 pathway-score-table（entity_id）与 clinical-continuous-outcome-table（sample_id，含连续临床结局及已声明协变量列）精确联接并完成患者级去重（严禁按行序拼接，缺失任一已声明协变量列立即报错拦截）。
-  - 调用 multivar-lm-hc3-clinical-forest 执行连续结局线性模型时严禁套用二分类 EPV 规则（epv_applied=false），保留完整 OLS/HC3 双口径结果 results，并通过显式同口径参数 forest_inference = "HC3" | "OLS"（默认 "HC3"）成套映射输出满足 linear-regression-forest-table 契约的 forest_table（label/beta/lower/upper/p_value/fdr/n/null_value），直连 templates/multivar-lm-adjusted-forest（已完成端到端实跑验通）；本分支独立于 model-prediction-shap。
+  - 调用 multivar-lm-hc3-clinical-forest 执行连续结局线性模型时严禁套用二分类 EPV 规则（epv_applied=false），保留完整
+    OLS/HC3 双口径结果 results，并通过显式同口径参数 forest_inference = "HC3" | "OLS"（默认 "HC3"）成套映射输出满足
+    linear-regression-forest-table 契约的 forest_table（label/beta/lower/upper/p_value/fdr/n/null_value），直连
+    templates/multivar-lm-adjusted-forest（已完成端到端实跑验通）；本分支独立于 model-prediction-shap。
 - id: scbulk-step-4d-risk-gene-glm-epv
   step: 4
   title: 批量单因素二项式 Logistic GLM 风险基因筛查（精确 EPV 与分离门禁）
@@ -215,8 +221,12 @@ steps:
   - methods/binary-ml-benchmark
   next_steps: []
   preconditions:
-  - 必须以唯一 sample_id 键精确对齐 Bulk 表达矩阵与病例/对照表（bulk-expression-case-control-table）并按 candidate-biomarker-list 筛取候选基因；原始二元结局 outcome01 严格限定为精确 {0, 1}（非二元或小数如 0.2/1.8 直接报错拒绝）。
-  - 调用 binomial-glm-epv-separation-screen 按实际拟合 model.frame 精确计算 epv_fitted = min(n_ctrl, n_case) / df_predictors，强制分流 zero_variance、complete_separation 与 quasi_complete_separation 特征并禁止其进入显著风险基因集合，输出逐基因效应表 gene-risk-glm-screen-table（不误用逐样本 binary-ml-predictions，亦独立于 model-prediction-shap）。
+  - 必须以唯一 sample_id 键精确对齐 Bulk 表达矩阵与病例/对照表（bulk-expression-case-control-table）并按 candidate-biomarker-list
+    筛取候选基因；原始二元结局 outcome01 严格限定为精确 {0, 1}（非二元或小数如 0.2/1.8 直接报错拒绝）。
+  - 调用 binomial-glm-epv-separation-screen 按实际拟合 model.frame 精确计算 epv_fitted = min(n_ctrl,
+    n_case) / df_predictors，强制分流 zero_variance、complete_separation 与 quasi_complete_separation
+    特征并禁止其进入显著风险基因集合，输出逐基因效应表 gene-risk-glm-screen-table（不误用逐样本 binary-ml-predictions，亦独立于
+    model-prediction-shap）。
 ---
 # 单细胞 × Bulk 多组学联合决策树（Playbook）
 
@@ -255,6 +265,7 @@ steps:
 ## 注意
 
 - 投射单细胞特征到 Bulk 时，尽量优先选取不受核糖体/管家基因干扰的细胞类型特异基因；避免把非特异性的通用细胞周期/应激基因直接当亚群丰度代理。
+- **实操课题走线**：[[projects/2026-asthma-lactylation-scrna|哮喘单细胞与 Bulk 多队列乳酸代谢相关基因集、共识分型与机器学习诊断挖掘]]（历史跨数据集探索性比较，来源存在受试者重叠；新变体仅验证输入键互斥与计算流程，未核供体独立，不估计泛化性能）。
 
 <!-- user:start -->
 <!-- user:end -->
