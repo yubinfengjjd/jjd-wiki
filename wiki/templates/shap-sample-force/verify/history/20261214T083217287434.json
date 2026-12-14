@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T08:26:27.639096+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/shap-sample-force/spec.json": "17294e96c55f5477e3ab63102f755d193165a896e6bf155d290693cca73dcff2",
+    "templates/shap-sample-force/runtime.json": "325a6bb626830c0b193265c11a7c0e293d385b2f3d7917af25bbf798730503ac",
+    "templates/shap-sample-force/code/render.R": "8b8062607f9ee85b8b5765cc78aaf4407ba55df77dfd568c13ae3c0268e85e4f",
+    "templates/shap-sample-force/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/shap-local-case-table#columns": "07dadd002c449433a33984925c89466009ea780eb802bf14045188ea89123327",
+    "templates/shap-sample-force/example/ATTRIBUTION.md": "0a669082e47fb00b4f9472cb38f0a3c2e31944776874f246bf337049255b8e21",
+    "templates/shap-sample-force/example/shap-local-case-table.csv": "c60ebaaa8e17d5a660ae5d5ec686ca0a28ce55c574fad50cdf1ca74e77ad82f8"
+  },
+  "outputs": {
+    "png": "e9cb90d9fd65496d86b0ed3fdf1c39a49e5811f08cd5c31f4e0dd2e67a96dd42",
+    "pdf": "773ad831ce9aaed0bf16d95e010bf42f886d1c59645b5ac67697af790f2a2a9f",
+    "svg": "2fc1aa08ea8da5c9754778afb519ab9a1bfd68752997487fd4842da21bb11fa3"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

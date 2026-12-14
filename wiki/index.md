@@ -31,11 +31,20 @@
 
 ### draft
 
+- [[templates/gmm-model-auc-cluster-scatter|GMM模型组合AUC聚类椭圆散点图]]
+- [[templates/lime-local-explanation-bars|LIME单样本双向局部权重条图]]
 - [[templates/oplsda-score-ellipse-plot|OPLS-DA 判别得分与置信椭圆图]]
+- [[templates/shap-sample-force|SHAP单样本对向特征推力图]]
+- [[templates/shap-sample-waterfall|SHAP单样本瀑布分解图]]
+- [[templates/shap-feature-dependence-scatter|SHAP特征依赖与交互着色散点图]]
+- [[templates/wgcna-soft-threshold-diagnostic|WGCNA软阈值双联诊断图]]
+- [[templates/hdwgcna-module-kme-hubs|hdWGCNA分模块kME与Hub基因网格图]]
 - [[templates/pathway-da-score-lollipop|代谢类别差异丰度得分棒棒糖图]]
 - [[templates/metabolomics-vip-volcano|代谢组 VIP 与显著性双阈值火山图]]
 - [[templates/consensus-cluster-matrix-heatmap|共识聚类矩阵分块热图]]
 - [[templates/consensus-cdf-curve|共识聚类经验CDF曲线图]]
+- [[templates/gmm-cluster-auc-rank-ribbon|单簇模型AUC逆序排名丝带与密度图]]
+- [[templates/scrna-qc-multi-violin|单细胞多指标QC小提琴联图]]
 - [[templates/ora-richfactor-dotplot|单队列通路富集因子气泡点图]]
 - [[templates/irgsea-rra-tile-heatmap|多方法 RRA 双向显著性矩形热图]]
 - [[templates/density-gradient-ridgeline|多组连续梯度山脊图]]
@@ -43,9 +52,12 @@
 - [[templates/metabolite-class-annotated-heatmap|差异代谢物大类分块与引线聚类热图]]
 - [[templates/pvalue-gradient-bubble-volcano|显著性渐变气泡差异火山图]]
 - [[templates/mfuzz-fuzzy-cluster-trends|模糊聚类时序表达趋势折线网格图]]
+- [[templates/dl-epoch-loss-accuracy-curves|深度学习损失与准确率双联学习曲线图]]
 - [[templates/split-diagonal-cor-pval-heatmap|相关系数与检验概率分格热图]]
 - [[templates/cellchat-signaling-role-heatmap|细胞通讯发出与接收信号角色双联热图]]
 - [[templates/pcoa-ellipse-marginal-box|降维排序分布椭圆与边际箱线图]]
+- [[templates/rf-oob-error-convergence|随机森林OOB与类别误差收敛曲线图]]
+- [[templates/rf-feature-importance-spectrum|高维特征重要性升序全谱条图]]
 
 ### ready
 
@@ -227,11 +239,18 @@
 
 - [[interfaces/bulk-raw-integer-counts|Bulk 原始整数基因计数]]
 - [[interfaces/bulk-cell-abundance-table|Bulk 逐样本细胞亚群丰度]]
+- [[interfaces/gmm-model-auc-cluster-table|GMM候选模型组合AUC聚类坐标表]]
+- [[interfaces/gmm-cluster-ellipses-table|GMM拟合簇均值与协方差椭圆参数表]]
 - [[interfaces/nmf-k-sensitivity-metrics|GeneNMF 元程序数量（nMP）多指标敏感性评估表]]
+- [[interfaces/lime-local-explanation-table|LIME单样本局部线性解释权重表]]
 - [[interfaces/shap-summary|SHAP 特征贡献汇总表]]
 - [[interfaces/shap-samples|SHAP 逐样本值表]]
+- [[interfaces/shap-local-case-table|SHAP单样本局部特征贡献分解表]]
+- [[interfaces/shap-dependence-long-table|SHAP逐样本实测特征值与贡献长表]]
 - [[interfaces/render-umap-groups|UMAP 坐标与分组表]]
 - [[interfaces/render-umap-feature-long|UMAP 坐标与特征长表]]
+- [[interfaces/wgcna-module-kme-table|WGCNA模块基因kME连通性与Hub排序表]]
+- [[interfaces/wgcna-softpower-table|WGCNA软阈值功率扫描诊断表]]
 - [[interfaces/bulk-de-table|bulk 差异表达结果表]]
 - [[interfaces/survival-time-event-group|个体随访生存表]]
 - [[interfaces/model-prediction-shap|临床模型预测风险与 SHAP 贡献表]]
@@ -247,8 +266,10 @@
 - [[interfaces/slice-group-stats|切片与分面预计算统计注记表]]
 - [[interfaces/perturbation-response-profile-table|单与组合扰动转录组响应预测表]]
 - [[interfaces/group-continuous-values|单因素分组连续观测数值表]]
+- [[interfaces/cluster-model-auc-rank-table|单簇候选模型AUC逆序排名表]]
 - [[interfaces/cnv-chromosome-matrix|单细胞全染色体拷贝数变异（CNV）窗口矩阵长表]]
 - [[interfaces/scrna-raw-integer-counts|单细胞参考整数基因计数]]
+- [[interfaces/scrna-qc-metrics-table|单细胞多指标质量控制元数据表]]
 - [[interfaces/protein-structure-pocket|受体结构清洗与对接口袋参数表]]
 - [[interfaces/regression-fold-metrics|回归模型逐折评估指标表]]
 - [[interfaces/regression-predictions|回归模型逐样本验证预测表]]
@@ -271,6 +292,7 @@
 - [[interfaces/ordination-scatter-table|样本降维排序坐标与全局检验表]]
 - [[interfaces/fuzzy-cluster-centers-table|模糊聚类各簇质心曲线汇总表]]
 - [[interfaces/fuzzy-cluster-trend-table|模糊聚类时序或状态标准化轨迹长表]]
+- [[interfaces/dl-epoch-metrics-table|深度学习训练与验证轮次指标表]]
 - [[interfaces/render-feature-heatmap|特征×细胞表达矩阵长表]]
 - [[interfaces/render-correlation-heatmap|相似度矩阵长表]]
 - [[interfaces/correlation-pvalue-matrix|相关系数与检验概率长表]]
@@ -297,9 +319,11 @@
 - [[interfaces/gene-risk-glm-screen-table|逐基因二项式 GLM 风险筛查与 EPV/分离审计表]]
 - [[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
 - [[interfaces/render-scatter-rgb|配对数值散点的预设颜色表]]
+- [[interfaces/rf-oob-error-curve-table|随机森林OOB与类别误差随树数收敛表]]
 - [[interfaces/render-group-summaries|预计算分组分布摘要表]]
 - [[interfaces/render-box-summaries|预计算分组箱线与均值表]]
 - [[interfaces/render-marginal-bars|预计算边缘分布条表]]
+- [[interfaces/feature-importance-rank-table|高维模型特征重要性排序表]]
 
 ## 图型
 

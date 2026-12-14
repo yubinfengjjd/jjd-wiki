@@ -1,0 +1,21 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "lime": {
+      "interface": "lime-local-explanation-table",
+      "description": "LIME 单样本局部线性代理权重表（row_id, model_type, label, model_r2, feature, feature_value, feature_weight, feature_desc；分类含 label_prob）",
+      "required": true
+    }
+  },
+  "style": {
+    "cases": null,
+    "max_cases": 2,
+    "ncol": 2,
+    "desc_wrap": 26,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

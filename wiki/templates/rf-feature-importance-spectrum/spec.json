@@ -1,0 +1,24 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "importance": {
+      "interface": "feature-importance-rank-table",
+      "description": "高维模型特征重要性表（feature, importance，可选 rank/metric；允许负值）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "Feature Importance Ranking\n(Random Forest)",
+    "metric_label": null,
+    "feature_wrap": 24,
+    "x_label_wrap": 12,
+    "max_x_labels": 20,
+    "annotation_x_fraction": 0.58,
+    "headroom": 0.34,
+    "width_in": 12.0,
+    "height_in": 6.7,
+    "dpi": 300
+  },
+  "parameters": {}
+}

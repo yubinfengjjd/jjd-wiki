@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "scrna-qc-multi-violin",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R",
+    "code/rwiki_table.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "jsonlite",
+      "ggplot2",
+      "patchwork"
+    ]
+  },
+  "optional_packages": {
+    "R": {}
+  },
+  "source": {
+    "package": "item385-asthma-wave2-renderer",
+    "version": "1.0.0",
+    "license": "LicenseRef-Wiki-Original",
+    "note": "Original standalone R renderer for GP-01 multi-metric scRNA-seq QC violin panels. Public example derived from 10x Genomics 3k PBMCs from a Healthy Donor (Cell Ranger 1.1.0, CC BY 4.0) via frozen Pack B v3."
+  }
+}

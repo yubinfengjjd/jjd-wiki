@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T03:41:33.112766+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/scrna-qc-multi-violin/spec.json": "023347bf13757466e8c1802586f3723202046b457f141e448f9b9c94e131dcd5",
+    "templates/scrna-qc-multi-violin/runtime.json": "b2c9709462b0595685f93612ca4d40ec4dbd4c46e20ce9856fcaae3f70d3b2f3",
+    "templates/scrna-qc-multi-violin/code/render.R": "2dab6b37866256cec4169605f366f5b1087f9cd757375c1d8834854025df54fb",
+    "templates/scrna-qc-multi-violin/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/scrna-qc-metrics-table#columns": "f7024ffeb022661f42ec5591d8012bd3640197681d89908c69f61c84dec201e5",
+    "templates/scrna-qc-multi-violin/example/scrna-qc-metrics-table.csv": "8d965b9168436b30676b35559c22d035af2d97b174363ff4850da062256d771c"
+  },
+  "outputs": {
+    "png": "ab339e985c66ece18b8632a82574218e8c430838619332eb83b0ef753f299cc1",
+    "pdf": "980c32ded763726acc3c5bf6278d8602eae7fdd8e7d21b88eaf86c00afb91c27",
+    "svg": "b7f99e3e9dd01672da75e77ca5a7b9ece6ac08933bbdf04de6eb23b3d70260e7"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "ranking": {
+      "interface": "cluster-model-auc-rank-table",
+      "description": "单个已选 GMM 簇内模型 AUC 逆序排名表（model_index, auc，可选 rank/is_peak/classification）",
+      "required": true
+    }
+  },
+  "style": {
+    "cluster_label": null,
+    "cluster_label_wrap": 28,
+    "smooth": false,
+    "smooth_span": 0.75,
+    "width_in": 6.8,
+    "height_in": 7.8,
+    "dpi": 300
+  },
+  "parameters": {}
+}

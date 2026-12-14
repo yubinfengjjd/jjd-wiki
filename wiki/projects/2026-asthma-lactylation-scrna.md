@@ -4,7 +4,30 @@ slug: 2026-asthma-lactylation-scrna
 title: 哮喘单细胞与 Bulk 多队列乳酸代谢相关基因集、共识分型与机器学习诊断挖掘
 playbook: scrna-stepwise-playbook
 status: active
-templates: []
+templates:
+- cellchat-signaling-role-heatmap
+- irgsea-rra-tile-heatmap
+- metabolite-class-annotated-heatmap
+- metabolomics-vip-volcano
+- mfuzz-fuzzy-cluster-trends
+- oplsda-score-ellipse-plot
+- ora-richfactor-dotplot
+- pathway-da-score-lollipop
+- pvalue-gradient-bubble-volcano
+- dl-epoch-loss-accuracy-curves
+- gmm-cluster-auc-rank-ribbon
+- gmm-model-auc-cluster-scatter
+- hdwgcna-module-kme-hubs
+- lime-local-explanation-bars
+- rf-feature-importance-spectrum
+- rf-oob-error-convergence
+- scrna-qc-multi-violin
+- shap-feature-dependence-scatter
+- shap-sample-force
+- shap-sample-waterfall
+- wgcna-soft-threshold-diagnostic
+- shap-importance-bar
+- shap-beeswarm
 methods:
 - cell-quality-control
 - batch-integration
@@ -28,12 +51,55 @@ summary: 历史原创课题（来源键 asthma-lactylation）的只读证据核�
 
 - **所属决策树**：[[scenarios/scrna-stepwise-playbook|单细胞转录组步进决策树]] · [[scenarios/geneset-theme-playbook|特定修饰与主题基因集挖掘决策树]] · [[scenarios/sc-bulk-integration-playbook|单细胞 × Bulk 多组学联合决策树]]
 - **课题来源账本与流程**：[[methods/asthma-lactylation-source-catalog|乳酸化研究脚本来源索引]]（登记范围内 159/159 份代码 / 154 唯一 SHA-256 核对一致）· [[methods/asthma-lactylation-workflow|乳酸化与代谢研究分析流程]]
-- **模板归属诚实声明**：**未见原课题主图使用本知识库 2026 年新建 5 套 L2 绘图模板的证据**（原目录脚本直接调用 `SCpubr`、`ggplot2`、`gghalves`、`pheatmap`、`ComplexHeatmap`、`CellChat`、`SCP`、`pROC`、`shapviz`、`lime` 等原生绘图），故 frontmatter `templates: []`（纠偏旧卡误列的 5 套模板）；目录内 `wiki-use/_project/reuse-verify-20261102*` 为后续技术适配验证单列，不作课题原图或科学回放证据。若后续复用同类图型，图形模板缺口由可视化岗位另行对接。
+- **模板归属诚实声明**：**未见原课题主图使用本知识库 2026 年新建 5 套 L2 绘图模板的证据**（原目录脚本直接调用 `SCpubr`、`ggplot2`、`gghalves`、`pheatmap`、`ComplexHeatmap`、`CellChat`、`SCP`、`pROC`、`shapviz`、`lime` 等原生绘图）。本卡的 `templates` 登记后续补齐与复用的资源，详见下文。原目录中的技术适配记录不证明原图使用了这些模板。
 - **隐私、权属与排除边界**：仅整合基于公开 GEO 队列与通用分析方法的非敏感科学走线；原目录中的投稿正文/返修稿/评审材料、本地私有实验代谢组原始数据与商业检测表、湿实验图像、编排成图源文件及历史废弃/第三方代码目录均已严格排除在 Wiki 与 Git 之外，不复制任何私有输入输出、逐人映射或个人绝对路径。
 - **公开队列与底层方法原始归属（仅说明原始队列/方法设计，不背书本项目结论）**：
   - 单细胞与 Bulk 公开队列：`GSE193816`（Alladina et al., PMID 37146132）、`GSE63142`（Modena et al., PMID 25338189）、`GSE43696`（Voraphani et al., PMID 24518246）、`GSE143303`（Sánchez-Ovando et al., PMID 34245071）、`GSE64913`（Singhania et al., PMID 28045928）、`GSE67472`（Christenson et al., PMID 25611785）、`GSE67940`（Li et al., PMID 26119467）。
   - 跨队列受试者重叠公开反证：Lee et al.（*Am J Respir Cell Mol Biol*, 2025;73(1):73, PMID 39700523）明载 `GSE63142` 与 `GSE43696` 存在受试者重叠，且 `GSE67472` 与 SARP 队列存在部分重叠；**本项目历史跨数据集比较及工程切片均不得宣称为“独立外部验证”或“零泄漏泛化证明”**。
   - 底层方法文献：`hdWGCNA`（Morabito et al., PMID 37426759）、`mclust`（Scrucca et al., PMID 27818791）、`ConsensusClusterPlus`（Wilkerson & Hayes, 2010）、`PERMANOVA`（Anderson, 2001）。
+
+## 2026-12-14 补齐的通用方法与绘图资源（Item 385）
+
+下列实现和模板供后续分析选用。公开示例的工程验证不代表原课题已重跑，也不改变历史结论或私有分支的排除范围。下文的缺包记录描述旧卡核准时的环境。
+
+### 新增方法实现
+
+- [[methods/coexpression-ppi-network|共表达网络]] 的 `hdwgcna-metacell-network` 用于构建 metacell 共表达网络。
+- [[methods/shap-explanation|模型解释]] 的 `kernelshap-shapviz-export` 导出 SHAP 矩阵和单样本解释表，`lime-local-explanation` 导出 LIME 局部权重。
+- [[methods/dynamic-feature-analysis|动态特征分析]] 的 `mfuzz-soft-clustering` 用于时序软聚类。
+- [[methods/molecular-subtyping-clustering|分型与聚类]] 的 `ropls-oplsda-ordination` 用于 OPLS-DA 排序。
+
+### 第一批新增模板（gold）
+
+- [[templates/cellchat-signaling-role-heatmap|细胞通讯发出与接收信号角色双联热图]]（`draft`）
+- [[templates/irgsea-rra-tile-heatmap|多方法 RRA 双向显著性矩形热图]]（`draft`）
+- [[templates/metabolite-class-annotated-heatmap|差异代谢物大类分块与引线聚类热图]]（`draft`）
+- [[templates/metabolomics-vip-volcano|代谢组 VIP 与显著性双阈值火山图]]（`draft`）
+- [[templates/mfuzz-fuzzy-cluster-trends|模糊聚类时序表达趋势折线网格图]]（`draft`）
+- [[templates/oplsda-score-ellipse-plot|OPLS-DA 判别得分与置信椭圆图]]（`draft`）
+- [[templates/ora-richfactor-dotplot|单队列通路富集因子气泡点图]]（`draft`）
+- [[templates/pathway-da-score-lollipop|代谢类别差异丰度得分棒棒糖图]]（`draft`）
+- [[templates/pvalue-gradient-bubble-volcano|显著性渐变气泡差异火山图]]（`draft`）
+
+### 第二批新增模板（gold）
+
+- [[templates/dl-epoch-loss-accuracy-curves|深度学习损失与准确率双联学习曲线图]]（`draft`）
+- [[templates/gmm-cluster-auc-rank-ribbon|单簇模型AUC逆序排名丝带与密度图]]（`draft`）
+- [[templates/gmm-model-auc-cluster-scatter|GMM模型组合AUC聚类椭圆散点图]]（`draft`）
+- [[templates/hdwgcna-module-kme-hubs|hdWGCNA分模块kME与Hub基因网格图]]（`draft`）
+- [[templates/lime-local-explanation-bars|LIME单样本双向局部权重条图]]（`draft`）
+- [[templates/rf-feature-importance-spectrum|高维特征重要性升序全谱条图]]（`draft`）
+- [[templates/rf-oob-error-convergence|随机森林OOB与类别误差收敛曲线图]]（`draft`）
+- [[templates/scrna-qc-multi-violin|单细胞多指标QC小提琴联图]]（`draft`）
+- [[templates/shap-feature-dependence-scatter|SHAP特征依赖与交互着色散点图]]（`draft`）
+- [[templates/shap-sample-force|SHAP单样本对向特征推力图]]（`draft`）
+- [[templates/shap-sample-waterfall|SHAP单样本瀑布分解图]]（`draft`）
+- [[templates/wgcna-soft-threshold-diagnostic|WGCNA软阈值双联诊断图]]（`draft`）
+
+### 复用的既有 SHAP 模板
+
+- [[templates/shap-importance-bar|SHAP 条形图（含环形 inset）]]（`ready`）
+- [[templates/shap-beeswarm|SHAP 蜂群图]]（`ready`）
 
 ## 2026-12-13 旧卡主张逐项核准与纠偏摘要
 
@@ -43,7 +109,7 @@ summary: 历史原创课题（来源键 asthma-lactylation）的只读证据核�
 | Step 1 宣称“发现哮喘组单核/巨噬细胞亚群比例升高” | `3.单细胞注释/annotation.R` 仅按 `orig.ident` 绘制堆叠比例图（`celltypebar.pdf`），未检出供体级 `AA vs ANA` 细胞比例统计检验代码或结果表 | 诚实降级为无供体级统计检验的描述性注释结果，删去无证据比例升高主张 |
 | Step 2 提及 AUCell/UCell/ssGSEA 多算法打分并建议合并前做 Z-score 标准化 | `4.乳酸化评分/lactylation.R` 实际对 **4 套糖酵解/HIF-1/乳酸代谢代理 GMT 基因集**用 **5 种算法**（`AddModuleScore`/`AUCell`/`ssGSEA`/`UCell`/`singscore`）在各通路内直接原始 `rowSums` 求和（无 Z-score）；脚本另 `source("./1.R")`（该文件不在目录内）并在后续直接读取 `Scoreing` 列，跨通路 `Scoreing` 构造未闭合；`AA vs ANA` 仅做细胞级 Wilcoxon | 明确区分**转录组基因集代理分数**与**蛋白乳酸化实测**；记明各通路内五法原分求和、跨通路 `Scoreing` 构造未核及细胞级伪重复边界 |
 | Step 3 宣称“按乳酸化打分中位数划分巨噬细胞 High vs Low，提取单核-巨噬谱系做拟时序与 CellChat” | `14.细胞通讯/1.R` 先按各细胞类型内 **`Retinoic_Acid_Metabolism` 中位数**划 `high_*/low_*`，再在 `RA_high` 子集按 **`RCC2` 中位数**拆 `RCC2_high_AEC` vs `RCC2_low_AEC`；`16.细胞轨迹/1.R` 虽残留一行旧注释，实际代码 `subset(oc, subset = celltype == "high_AEC")`（整理版为全 `AEC`）是对**气道上皮细胞（AEC）**运行 `SCP::RunMonocle2` | 纠正靶谱系与分组变量错误，按脚本与相符产物记录主目录与整理版分支（不推断作者终版或时间先后） |
-| frontmatter 列出 5 套 Wiki L2 模板 | 未见原图使用该 5 套新建 L2 模板的证据 | `templates` 清零为 `[]`，后续技术适配单列 |
+| frontmatter 列出 5 套 Wiki L2 模板 | 未见原图使用该 5 套新建 L2 模板的证据 | 核准当日已清空旧卡误列项，后续资源按用途另列 |
 
 ## 6 阶段历史探索走线实录（历史产物、非独立工程回放与新实现严格分述）
 
@@ -66,7 +132,7 @@ summary: 历史原创课题（来源键 asthma-lactylation）的只读证据核�
   - `5.hdWGCNA/hdwgcna.R`：在 `Mono/Mac` 亚群（`SetDatExpr(group_name = "Mono/Mac")`，尽管模块名前缀沿用 `Epi1..Epi5`）含 `k = 10, 25, 50` metacell 稀疏度诊断（`k_sweep_diagnostic.pdf`；整理版不含该段），选 `k = 25`、软阈值 `power = 5`、`signed` TOM，关联 `Scoreing` 与 `phenotype` 并导出 `Epi1` 模块 3,934 基因（`hdWGCNAgene.txt`）。
   - `6.一致性聚类/consensus.R`：**实际运行对象为单细胞 `Mono/Mac`（非 Bulk 队列）**——基于 `IOBR::signature_metabolism`（114 条代谢通路）ssGSEA + 行标准化，调用 `ConsensusClusterPlus(maxK=3, reps=1000, pItem=0.8, clusterAlg="pam", distance="euclidean")` 取 $K=2$ 划分 **`MBC1` vs `MBC2`**；PCoA 前另对原 `result` 做全局 min-max 归一化并过滤 `sd > 0.01`，随后在同源矩阵上跑 Bray-Curtis PCoA + `adonis2` PERMANOVA 及 KEGG `Th1_Th2_diff`/`NFKB`/`JAK_STAT` ssGSEA 比较。
   - `6.2.Degs与cor/cor.R`：在 `Mono/Mac` 内筛选与 `Scoreing` Spearman `|rho| > 0.2 & p < 0.05` 的基因（`hdWGCNA` 599 个、`MBC2 vs MBC1` DEG 662 个、`AA vs ANA` DEG 609 个），与 332 基因 `Lactylation.txt` 四集合交集与 32 基因清单（`8.百种机器学习/14.MLdata/intersectGenes.txt`）一致（`6.一致性聚类/intersectGenes.txt` 含 108 个）。
-- **【边界与新算法分述】**：① `hdWGCNA` metacell 与单细胞聚类均非独立患者单位；对同一矩阵自生成簇再做同源距离 PERMANOVA 属于选择后循环检验（即使 sample 级别亦仅作描述性分离，不产生有效 P 值）；② 本库 R 4.5.0 环境未安装 `hdWGCNA`（Morabito et al., PMID 37426759），仅补理论边界不造空壳；③ 新增实现的 `methods/molecular-subtyping-clustering` → **`consensus-cluster-pcoa-permanova`** 为通用加固变体（**非 `6.一致性聚类/consensus.R` 算法等价回放**），自生成簇严禁输出有效 P 值（`p_value = NA`，仅报 PAC、PCoA 排序与描述性距离 $R^2$），并在公开 `GSE63142` 24×36 Bulk 切片上完成非复现工程回放验证。
+- **【边界与新算法分述】**：① `hdWGCNA` metacell 与单细胞聚类均非独立患者单位；对同一矩阵自生成簇再做同源距离 PERMANOVA 属于选择后循环检验（即使 sample 级别亦仅作描述性分离，不产生有效 P 值）；② 旧卡核准时本库 R 4.5.0 环境未安装 `hdWGCNA`（Morabito et al., PMID 37426759），仅补理论边界不造空壳；③ 新增实现的 `methods/molecular-subtyping-clustering` → **`consensus-cluster-pcoa-permanova`** 为通用加固变体（**非 `6.一致性聚类/consensus.R` 算法等价回放**），自生成簇严禁输出有效 P 值（`p_value = NA`，仅报 PAC、PCoA 排序与描述性距离 $R^2$），并在公开 `GSE63142` 24×36 Bulk 切片上完成非复现工程回放验证。
 
 ### Stage 4：公开 GEO Bulk 矩阵、历史 ML 探索、GMM-LR 8 基因签名与可解释性（模块 7–9、11–12）
 
@@ -95,7 +161,7 @@ summary: 历史原创课题（来源键 asthma-lactylation）的只读证据核�
 
 ### Stage 6：受限私有分支与未验证缺口登记（代谢组学与湿实验）
 
-- **【去敏与边界】**：原目录含本地实验代谢组学分析脚本（`metabolism.R`）及 `RCC2` 湿实验图像目录。因涉及未公开私有实验数据与商业检测表，全部原始数据、样本编号与图像严格排除出 Wiki/Git；当前 Wiki R 4.5.0 环境未安装 `hdWGCNA`、`MetaboAnalystR`、`FELLA`、`kernelshap`、`shapviz`、`lime`，均按缺口列明，不造空壳实现。
+- **【去敏与边界】**：原目录含本地实验代谢组学分析脚本（`metabolism.R`）及 `RCC2` 湿实验图像目录。因涉及未公开私有实验数据与商业检测表，全部原始数据、样本编号与图像严格排除出 Wiki/Git；旧卡核准时 Wiki R 4.5.0 环境未安装 `hdWGCNA`、`MetaboAnalystR`、`FELLA`、`kernelshap`、`shapviz`、`lime`，均按缺口列明，不造空壳实现。
 
 ## 历史产物、非独立工程回放与新实现边界总览
 

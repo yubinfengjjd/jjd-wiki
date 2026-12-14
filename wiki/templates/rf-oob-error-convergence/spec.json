@@ -1,0 +1,21 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "errors": {
+      "interface": "rf-oob-error-curve-table",
+      "description": "随机森林 err.rate 宽表（tree, OOB 与每个类别一个 [0,1] 误差列）",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "Random Forest Error Convergence",
+    "legend_position": "auto",
+    "legend_label_wrap": 18,
+    "show_min_oob": false,
+    "width_in": null,
+    "height_in": 5.5,
+    "dpi": 300
+  },
+  "parameters": {}
+}

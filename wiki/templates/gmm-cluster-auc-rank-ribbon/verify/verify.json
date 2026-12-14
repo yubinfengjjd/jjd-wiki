@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T08:57:57.010480+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/gmm-cluster-auc-rank-ribbon/spec.json": "c023b51d5d7a2490ae234623f9a00a0987987585d82b992f0c8c750ae97f3487",
+    "templates/gmm-cluster-auc-rank-ribbon/runtime.json": "029350d6ad71b259afde76852165a5a229b20e7607ef8ee512f2e1932e8fc9c4",
+    "templates/gmm-cluster-auc-rank-ribbon/code/render.R": "b6174ef779d223c800a4188c123fedd03a4991da700ae748f5c95b20b92e1035",
+    "templates/gmm-cluster-auc-rank-ribbon/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/cluster-model-auc-rank-table#columns": "68cac8f198805cf773b428fba25a605410bd65a550cc5df03086d368d6bb79e1",
+    "templates/gmm-cluster-auc-rank-ribbon/example/ATTRIBUTION.md": "283c7bb5d8ca4acce4563392cc3ca371458f41c4bca2b57ce46f0432f03b8af8",
+    "templates/gmm-cluster-auc-rank-ribbon/example/cluster-model-auc-rank-table.csv": "82556c6db2ef06b143a476726541bcbc5c0cfc5058123005ae817e3f7af19057"
+  },
+  "outputs": {
+    "png": "b260d81c6b668e41464ee587cef22c539c7b205d4c4706de9e0d5addd403120a",
+    "pdf": "8ea9917ef00bd01e6d8d745c9eac9a85512a74104c8255091cc2bd9aec1cb7bb",
+    "svg": "f851058bb8bea4a7b72a377ddc84225f1d90d7d237fce1a993ab14a6f15ea1b5"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

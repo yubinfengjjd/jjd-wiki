@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T08:57:32.458704+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/wgcna-soft-threshold-diagnostic/spec.json": "614eb0e7f3a8c4fe85caeb8bd1515e8a05c0e9e00f25d9863fcf53c13173db43",
+    "templates/wgcna-soft-threshold-diagnostic/runtime.json": "07541dc152e30102621048c15198a22da04be3dd1a50b6936dd5a5644a58b09a",
+    "templates/wgcna-soft-threshold-diagnostic/code/render.R": "e4088a26c6e3f816a04e81d1c517810c0c764df94d48afcafcb11ec27e827828",
+    "templates/wgcna-soft-threshold-diagnostic/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/wgcna-softpower-table#columns": "3d906ad5c934253b3babe9a2aa86b1452c6345290e6e81091001b652bd1345dc",
+    "templates/wgcna-soft-threshold-diagnostic/example/ATTRIBUTION.md": "140b970ba910f4b63438a3747256070dd59e6bdc8a943c1963b10c15b9daa205",
+    "templates/wgcna-soft-threshold-diagnostic/example/wgcna-softpower-table.csv": "f52b8580c9d3497b81d25d29fff4afbf48b87d935b219069abe23ae3746f002b"
+  },
+  "outputs": {
+    "png": "6ab1e366f65ab8ffc2d563da982a1a7da32e9796e7dad2bc78047894cae5c535",
+    "pdf": "bc00c9f7e623e4a323274dc3b5201c0bb590cd84f6b029b04eab4b154f50c69a",
+    "svg": "1bdd1516b570f49bfa661b78bcc7ef4a027a7ac4189474d1be7f5c5ad3f4ae8b"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

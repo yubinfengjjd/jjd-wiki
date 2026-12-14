@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T03:43:27.063975+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/lime-local-explanation-bars/spec.json": "bc8762ba286c8689fbb9e765c399b11e7cdd8b118918f3f0dac680fb60dfdb9c",
+    "templates/lime-local-explanation-bars/runtime.json": "5da602755dc95c02e5caf9378ff0b24f24ba8c8c584020519e5dea0e87438fc8",
+    "templates/lime-local-explanation-bars/code/render.R": "99d6f6737e512b2c059d77077961c51b1dbdc65ef5066f0ffc744b2dfbc7a938",
+    "templates/lime-local-explanation-bars/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/lime-local-explanation-table#columns": "d0adc5185ae1689e4d2d0c2c97a424427f75b1bf259fc127ead6ba20d1130625",
+    "templates/lime-local-explanation-bars/example/lime-local-explanation-table.csv": "3fffd271db6eaf7c720854d34865a0e1c78cdb177bef50d815a0bc3185e0bde8"
+  },
+  "outputs": {
+    "png": "983ee93d1cb3720e267ec5d43b8e58d807f7718d5b03e967eb9f1006ae363412",
+    "pdf": "146ffd8c8a05da159881cc891892ad7fa6429335f42bf63bbf71371aa5e2707b",
+    "svg": "b8eb11b2d3ed2378d302078481382e2f406d6e631e7cce3412377eec0a9c2940"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T08:25:26.507889+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/gmm-model-auc-cluster-scatter/spec.json": "01cc6a8af731f318d6da61451719e4a4cdefe600c4f48e8cdab23bd145932e26",
+    "templates/gmm-model-auc-cluster-scatter/runtime.json": "be54eb24b9aebbb4285f40de5116afa9ff289560a8e4a0c4b40125065e6bb03b",
+    "templates/gmm-model-auc-cluster-scatter/code/render.R": "b4c4a42ec6eac1350cfd9e5da4665079ccbb9c938226f9a919f86c0698779a1c",
+    "templates/gmm-model-auc-cluster-scatter/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/gmm-model-auc-cluster-table#columns": "b46635ffb691ad30384879c0975f223673dfbcf1fbda7c202aa35d4791f911f6",
+    "interfaces/gmm-cluster-ellipses-table#columns": "bf7575b2694f0c132e97647db9b2091aedb3a96fe5200188fdf821b150a90d42",
+    "templates/gmm-model-auc-cluster-scatter/example/ATTRIBUTION.md": "f8968ec1e2754db762db935b528c5c9f846d5e78d9a303467ade59eb9bf42b1b",
+    "templates/gmm-model-auc-cluster-scatter/example/gmm-cluster-ellipses-table.csv": "336f0cdabb7a448232ddd5b72bb6b440173f3aa9e77435f130b9d55b6912a0a2",
+    "templates/gmm-model-auc-cluster-scatter/example/gmm-model-auc-cluster-table.csv": "c57a8c0cf8fe1d966112db57b9ca4dacd6ac782af9bdd26fa4f6f71ca9119b3a"
+  },
+  "outputs": {
+    "png": "afcefd6f85fb34d4279ca623eec3c0b6e7aa469dff0f68de744dead0d72a4d74",
+    "pdf": "9ec975497a0e7f28168fe906a1dc4bc47fcd578956bc15c30007ce63b756c44c",
+    "svg": "fd757942e66696845db3861166a54129c0ac60c49dc5959398f436c0f53857a3"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

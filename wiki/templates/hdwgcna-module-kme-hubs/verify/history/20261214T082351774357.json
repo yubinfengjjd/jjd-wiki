@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T03:46:06.425540+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/hdwgcna-module-kme-hubs/spec.json": "b026e785b50b4fd64db1d90ea2a084231ac8ec79eaa508119e1e62fbbf47559d",
+    "templates/hdwgcna-module-kme-hubs/runtime.json": "f15f5a50bf691f8f009e2dbb79c779ab3d679f937a6e4376b3c7480b65fa1e51",
+    "templates/hdwgcna-module-kme-hubs/code/render.R": "17aecd3cd537a235cb27feb37a30f9aa0756f73ad930a63fcda751373f93fc29",
+    "templates/hdwgcna-module-kme-hubs/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/wgcna-module-kme-table#columns": "695fc4279965327431fcab3fabf5644c92bcf810a70cb41c23d9354e9d87c3a6",
+    "templates/hdwgcna-module-kme-hubs/example/wgcna-module-kme-table.csv": "646b1394e4460c66291bb69d35f063b5669b5addf23d627592a1e23df931d187"
+  },
+  "outputs": {
+    "png": "75820baea3b16cc2f62f77a812f8d782776cc51bdaf161b00b5170ac9f64d5d2",
+    "pdf": "00562dbc5a5b93a8c190667cd1e95dcee26b2342dfc71048ff9bacf428066e20",
+    "svg": "c9b8703705ffff3c69995b631cd65a423ffffc2c380f39405cb8b79f69c7d66b"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T03:43:48.612421+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/shap-feature-dependence-scatter/spec.json": "ae17e08e4578440a2491d68ca147f1126040335fd183911c526e308443649bf0",
+    "templates/shap-feature-dependence-scatter/runtime.json": "4be54412520f22f761896816d16e8c0123ef32e915c3c32b3a445049b91188c4",
+    "templates/shap-feature-dependence-scatter/code/render.R": "fe36a4096aeb3af579f826b06fe9f91c84692a820f01dee9b83755c15ebed379",
+    "templates/shap-feature-dependence-scatter/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/shap-dependence-long-table#columns": "c0f3a87f24a30da00b2fb96348f9058f7fef820e1d68c6cc427c1bf48efd8116",
+    "templates/shap-feature-dependence-scatter/example/shap-dependence-long-table.csv": "32986b53b7d9f1749ea37f5936b5642ab55d6a1cdff00a6e5040ce037f3a6063"
+  },
+  "outputs": {
+    "png": "5718594bb24f40fac42d45a8971c83732b4f894ba6e3a3df7c5cbfddd6f2640a",
+    "pdf": "c9cb97057571b71757eb4a363b74b0753cd7cd2988314941c4dcd8b75ad3327b",
+    "svg": "f28485a5c6e243438f8e9a7c6d322eb534953da2d44cf6e659996fd75fa61eb7"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

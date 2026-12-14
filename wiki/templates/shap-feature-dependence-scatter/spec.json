@@ -1,0 +1,26 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "dependence": {
+      "interface": "shap-dependence-long-table",
+      "description": "SHAP 逐样本实测特征值与带符号贡献长表（row_id, feature, feature_value, shap_value）",
+      "required": true
+    }
+  },
+  "style": {
+    "feature": null,
+    "color_var": "auto",
+    "jitter_width": null,
+    "point_size": 1.5,
+    "point_alpha": 1.0,
+    "show_zero_line": false,
+    "title_wrap": 32,
+    "x_wrap": 34,
+    "color_wrap": 20,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

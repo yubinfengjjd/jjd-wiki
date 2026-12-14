@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T03:41:58.566185+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/rf-oob-error-convergence/spec.json": "6b9d73004739c387d4d92455fb8e2115c79997ecf58cd3fac0f8f3abfa0fc5a7",
+    "templates/rf-oob-error-convergence/runtime.json": "25681a1bdb2797f6dbd5b61bd231265c46f6a00813e96dc6d758334bf27ca5bb",
+    "templates/rf-oob-error-convergence/code/render.R": "24d7ff7b0976b02b92b6b0b09e92f6c59619a15e7fe8c9009a33a2667dcbb20a",
+    "templates/rf-oob-error-convergence/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/rf-oob-error-curve-table#columns": "4e42384c853c1f2638b08ad5d535686c833a3127905fcb36b3b602a7ba74a64c",
+    "templates/rf-oob-error-convergence/example/rf-oob-error-curve-table.csv": "e8130c137df6b302bd195ea4c3661837410a472f8cb7658c6fccaf5b842766be"
+  },
+  "outputs": {
+    "png": "fead9b2f2083c8b81d6f5109d47ef55a3d11d57ff7bd0aca74ce15fe5d03db0d",
+    "pdf": "31e2c01f7a3ccd688040af6cbc3167b68e8751f923cc2b07a045fbdadf8c889c",
+    "svg": "62cc3f04e365e1d510d822e1bae1e0dd71b3bcdab24e34631347a3513a855626"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

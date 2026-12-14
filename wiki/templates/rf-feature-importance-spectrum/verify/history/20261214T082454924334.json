@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T03:59:37.493992+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/rf-feature-importance-spectrum/spec.json": "04c64fa8b01b1c04fceb25136f5a1063310c7a8afcb57db69938d288944aec7e",
+    "templates/rf-feature-importance-spectrum/runtime.json": "a7b2b5872c4a24dc9a7e6588ac829a3f3abc21499d9934e5e8935c2931252c08",
+    "templates/rf-feature-importance-spectrum/code/render.R": "5a78ab14cf7c6b38a73010c5c0897cd96fc11674d9e1d0b9117b4ce5bd59eac2",
+    "templates/rf-feature-importance-spectrum/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/feature-importance-rank-table#columns": "c199833cf848be68217443a12f0206edd74d95a7572414a928440f1c586cd463",
+    "templates/rf-feature-importance-spectrum/example/feature-importance-rank-table.csv": "62f21064a5ca5eb32dc7394c51dc3ee73212d4c7a884f648d55166968f03ed57"
+  },
+  "outputs": {
+    "png": "a55ab5479c6761fb9078e343afb219caba593dea8ba994526e8aa689edfe3214",
+    "pdf": "0054c7feb91b943212bd00fb1a96457985e2e26a582cd53e76cd4217ac95aed4",
+    "svg": "3fb41aeb9e1ac60cfeb9bf8de169fb9cb1057ff812b3f2fda292b3e5c56bbbf9"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

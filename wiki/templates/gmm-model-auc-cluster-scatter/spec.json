@@ -1,0 +1,27 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "clusters": {
+      "interface": "gmm-model-auc-cluster-table",
+      "description": "上游 GMM 已完成的模型坐标聚类结果（model_index, auc, classification）",
+      "required": true
+    },
+    "ellipses": {
+      "interface": "gmm-cluster-ellipses-table",
+      "description": "可选上游冻结 GMM 拟合逆变换簇均值与协方差参数表（存在时绘制精确拟合椭圆，缺省时退化为簇内经验 1-SD 轮廓）",
+      "required": false
+    }
+  },
+  "style": {
+    "title": "GMM Clustering of Candidate Models",
+    "x_label": "Candidate model index (1:N)",
+    "y_label": "Pooled OOF AUC",
+    "legend_position": "auto",
+    "legend_label_wrap": 18,
+    "width_in": 7.0,
+    "height_in": 6.0,
+    "dpi": 300
+  },
+  "parameters": {}
+}

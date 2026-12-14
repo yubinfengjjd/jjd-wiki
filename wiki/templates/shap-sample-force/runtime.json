@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "shap-sample-force",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R",
+    "code/rwiki_table.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "jsonlite",
+      "ggplot2",
+      "shapviz"
+    ]
+  },
+  "optional_packages": {
+    "R": {}
+  },
+  "source": {
+    "package": "item385-asthma-wave2-renderer",
+    "version": "1.0.0",
+    "license": "LicenseRef-Wiki-Original",
+    "note": "Original standalone R renderer wrapping native shapviz::sv_force() for GP-18 single-sample opposing SHAP force arrows with strict additivity validation. Public example derived from UCI ML Repository Dataset 151 Sonar (CC BY 4.0) via frozen Pack B v3."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "qc": {
+      "interface": "scrna-qc-metrics-table",
+      "description": "单细胞 QC 元数据长表（group 与一个或多个数值 QC 指标列）",
+      "required": true
+    }
+  },
+  "style": {
+    "metrics": [
+      "nFeature_RNA",
+      "nCount_RNA",
+      "percent.mt"
+    ],
+    "group_levels": null,
+    "label_wrap": 16,
+    "show_points": false,
+    "point_size": 0.45,
+    "cutoffs": {},
+    "x_label": "Identity",
+    "width_in": 12.0,
+    "height_in": 5.8,
+    "dpi": 300
+  },
+  "parameters": {}
+}
