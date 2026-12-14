@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T20:25:18.115523+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/pvalue-gradient-bubble-volcano/spec.json": "a42421b15c3578a554b01a65a06e9da06cfa89562ae18b3f7974ebc180ebe8ac",
+    "templates/pvalue-gradient-bubble-volcano/runtime.json": "fb34a40a8cdbdae0542f4752101a82f85ee1ef6feb6fb5bb4b20cad19b0b73f3",
+    "templates/pvalue-gradient-bubble-volcano/code/render.R": "f59b5f94d1b611a2aaa6617ab4d397870fbfa9618a435af96ff0445ac8b4996f",
+    "templates/pvalue-gradient-bubble-volcano/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/deg-result-table#columns": "9ed7fc1854459b0950332ca020b29620b944260d17e391b27e20941c6c64eb21",
+    "templates/pvalue-gradient-bubble-volcano/example/deg-result-table.csv": "5b43f02d2c1962adba96378a051f1669010b5b9d3239f96992cbc8f634aaab64"
+  },
+  "outputs": {
+    "png": "e969897d64858e7a372a78e35d5fd8d8e1d980c83ac1a62959b1c041c695235f",
+    "pdf": "08d8b12df2a0f546358bb728cd0db43cbff8801b19dedb7a85062feffd5501ad",
+    "svg": "65309b98e3a891e6c155aa99515a95bb210e424f99e12902901474ccb3ef15df"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

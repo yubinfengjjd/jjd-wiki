@@ -62,7 +62,7 @@ columns:
 
 - 产出方法：无
 - 读取方法：无
-- 使用的模板：[[templates/pcoa-ellipse-marginal-box|降维排序分布椭圆与边际箱线图]]
+- 使用的模板：[[templates/oplsda-score-ellipse-plot|OPLS-DA 判别得分与置信椭圆图]] · [[templates/pcoa-ellipse-marginal-box|降维排序分布椭圆与边际箱线图]]
 - 经模板关联的方法（经读取该接口的模板；不是 direct，按方法页准备数据）：[[methods/molecular-subtyping-clustering|表达谱无监督聚类、分子分型与降维排序]]（adaptable）
 <!-- facts:end -->
 

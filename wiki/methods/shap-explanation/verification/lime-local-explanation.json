@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "implementation": "lime-local-explanation",
+  "method_id": "shap-explanation",
+  "state": "passed",
+  "verified_at": "2026-12-14T01:04:49+00:00",
+  "scope": "Real UCI 151 sonar public binary table (208 rows x 60 energy bands); row-disjoint stratified randomForest training and deterministic lime local linear weights for three held-out rows, with key/NA/order/label/permutation guards.",
+  "command": "<RSCRIPT> --vanilla example/verify_lime-local-explanation.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "44354e782367f0dae3244d578eccc3ea18ad60cba7343798090ff2ffb0441c58",
+  "checks": [
+    "train=144,test=64,overlap=0",
+    "explain_rows=3,local_weight_rows=18,n_features=6",
+    "model_r2_min=0.1553,label_prob_range=0.205-0.595",
+    "na_duplicate_keys_absent_label_order_low_permutation_rejected=true",
+    "sonar_002_single_and_sonar_002_026_pair_band60_0.0044_keyed=true",
+    "two_rows_one_NA_finite_numeric_guard=true",
+    "params_used_with_versions_complete=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "executable": "Rscript",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/lime_local_explanation.R": "fa384a348c9c64633bfd9ffeeb16e44af4c6a2e690eb57c1355d837ea9de373b"
+  },
+  "output_sha256": {
+    "checks.json": "b50db116b75a100da46f2c557b0e2729d6e5d0af44682e21a00194f0afb0b0fe",
+    "lime_local_weights.csv": "af0d11824507d89cc9188c130f987fafbe9b5c233e0221080797c349f7101f35",
+    "lime_sign_summary.csv": "838556f1532f35c431de8dbb891a695e422608bbf382606f8feba73f28fa1144",
+    "params_used.json": "1b1a3d2e22af9398acf609bf8bf1873498c859de2f60deba5b11f1dc07317347"
+  },
+  "params_used_verified": true,
+  "params_used_source": "params_used.json",
+  "params_used_keys": [
+    "bin_continuous",
+    "dist_fun",
+    "duplicate_row_ids_rejected",
+    "estimator",
+    "estimator_scope",
+    "feature_select",
+    "finite_numeric_guard",
+    "gower_pow",
+    "kernel_width",
+    "lime_version",
+    "model_class",
+    "model_class_labels",
+    "n_bins",
+    "n_explain",
+    "n_features_local",
+    "n_features_total",
+    "n_permutations",
+    "n_train",
+    "positive_label",
+    "quantile_bins",
+    "r_version",
+    "seed",
+    "use_density",
+    "wrapped_as_classifier"
+  ],
+  "has_version_field": true,
+  "has_estimator_field": true,
+  "params_used_has_abs_path": false
+}

@@ -1,0 +1,23 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "ordination_scatter": {
+      "interface": "ordination-scatter-table",
+      "description": "上游 OPLS-DA 已完成的 T score/Orthogonal T score 样本坐标表；模板只可视化，不拟合模型",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "Scores Plot",
+    "x_lab": null,
+    "y_lab": null,
+    "ellipse_level": 0.95,
+    "legend_position": "auto",
+    "show_sample_labels": "auto",
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

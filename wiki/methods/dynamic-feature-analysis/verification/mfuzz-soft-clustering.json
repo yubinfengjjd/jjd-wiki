@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "implementation": "mfuzz-soft-clustering",
+  "method_id": "dynamic-feature-analysis",
+  "state": "passed",
+  "verified_at": "2026-12-14T01:07:23+00:00",
+  "scope": "Real Mfuzz::yeast public cdc28 time-course interface subset (first 120 complete rows x 17 ordered timepoints); verified standardise+mfuzz fuzzy memberships, centers, cluster sizes, membership row-sum closure, and duplicate/NA/zero-variance/time-order guards.",
+  "command": "<RSCRIPT> --vanilla example/verify_mfuzz-soft-clustering.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "c662ce374d5ff56b101bd1bbb93cdf33ea5058a474b1cc8669c39a0ea962e85a",
+  "checks": [
+    "features=120,timepoints=17,centers=4",
+    "cluster_sizes=1:33|2:34|3:23|4:30",
+    "membership_row_sum_max_abs_error=2.220e-16",
+    "duplicate_na_zero_variance_time_order_invalid_centers_m_rejected=true",
+    "params_used_with_versions_complete=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "executable": "Rscript",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/mfuzz_soft_clustering.R": "7067dd3ab94e3b7b761ce01325770c292c136fd69a0e416bd25140fa83ae1f3d"
+  },
+  "output_sha256": {
+    "checks.json": "b28e0c2cded64d3d070f85c42c64d942c69ed2cbb8ade1990feada5c29e344ba",
+    "mfuzz_cluster_centers.csv": "bf8ed66a0e1a62152b1b6d3889436ba74b104f4f2d606dc69d733fa0c04ba338",
+    "mfuzz_cluster_sizes.csv": "0c0b2421ee1be132d662f5677edc9c87638456f6d0eef3afd67745c037cea29b",
+    "mfuzz_membership.csv": "fbb6fa626e88cb7fe483da0dbbdbe0b03b3f68b1a37396337ff210d250d96491",
+    "mfuzz_standardized_expression.csv": "0a1789dcaa6e5a3dc460388521ebcb4326aca5c3ac789fc046ef02feb283f6b2",
+    "params_used.json": "4bac45c24e00f8b4c1049d590d94a90e88721c79582f894631d3349cfa20a386"
+  },
+  "params_used_verified": true,
+  "params_used_source": "params_used.json",
+  "params_used_keys": [
+    "biobase_version",
+    "centers",
+    "duplicate_feature_ids_rejected",
+    "e1071_version",
+    "estimator",
+    "estimator_scope",
+    "finite_numeric_guard",
+    "m",
+    "m_estimated",
+    "membership_row_sum_max_abs_error",
+    "mfuzz_version",
+    "n_features",
+    "n_timepoints",
+    "r_version",
+    "seed",
+    "timepoint_max",
+    "timepoint_min",
+    "zero_variance_rows_rejected"
+  ],
+  "has_version_field": true,
+  "has_estimator_field": true,
+  "params_used_has_abs_path": false
+}

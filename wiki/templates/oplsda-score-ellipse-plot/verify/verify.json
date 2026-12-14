@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T00:59:39.203138+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/oplsda-score-ellipse-plot/spec.json": "2fb738cc75648b0cfdd48c288e04c3e6527c987c655620c2f4639d9d6731ae70",
+    "templates/oplsda-score-ellipse-plot/runtime.json": "b374c2b936a5467321a8bb0674731c79ce0880649999be0f39725d293be670af",
+    "templates/oplsda-score-ellipse-plot/code/render.R": "de13dcfcbd165613f97f412e1e178eb558497f6fb9759027ecf1c09314536541",
+    "templates/oplsda-score-ellipse-plot/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/ordination-scatter-table#columns": "7db3854b5950c5d7fcc388da049a455fc16166eb0f438bea61c429932a931441",
+    "templates/oplsda-score-ellipse-plot/example/ordination-scatter-table.csv": "ef77eec5d6a126eaad70540f254d85fa26e9324eb2c2f85fd6f3f4f5fb47ad61"
+  },
+  "outputs": {
+    "png": "78df7a965f48fc43ffa22eb5998fd28979f3f8f1012994fb9d3cbdf82508f029",
+    "pdf": "2ca1ab8a5201d7ecaea7d532dfcdfd57966205d2346daec4d65b9bf903fea3c7",
+    "svg": "4e7ee51d8d06422d36b124ae7e7fa6359dc54f7929901d4eeb27098408ba545d"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

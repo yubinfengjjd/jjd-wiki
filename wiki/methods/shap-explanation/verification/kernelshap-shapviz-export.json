@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "implementation": "kernelshap-shapviz-export",
+  "method_id": "shap-explanation",
+  "state": "passed",
+  "verified_at": "2026-12-14T01:04:24+00:00",
+  "scope": "Real UCI 151 sonar public binary table (208 rows x 60 energy bands); row-disjoint stratified randomForest training, training-only top-8 feature selection, exact kernelshap/shapviz export for 10 held-out rows, additivity reconstruction, and negative key/NA/order/output guards.",
+  "command": "<RSCRIPT> --vanilla example/verify_kernelshap-shapviz-export.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "31f18e9af835ea12115675c916ac6cfdd7b772d569458d4087da6fcb2cdb0fbd",
+  "checks": [
+    "train=144,test=64,overlap=0,train_class_counts=R=67|M=77",
+    "features_exact=8,explain_rows=10,reconstruction_max_abs_error=4.163e-17",
+    "waterfall_rows=8,force_rows=8",
+    "feature_order_na_duplicate_keys_oob_multioutput_rejected=true",
+    "sonar_002_single_and_sonar_002_026_pair_band60_0.0044_keyed=true",
+    "explicit_bg_X_requested=100,effective=144,additivity=true",
+    "params_used_with_versions_complete=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "executable": "Rscript",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/kernelshap_shapviz_export.R": "55bc40bb2ebab9744c6bad21944d46abeca81846f654b3dccfc1fe55dbe1823e"
+  },
+  "output_sha256": {
+    "checks.json": "c61109f6167f407fd0b361b9173ce4c0981f582286d1bc55837ad44e2acd36a6",
+    "params_used.json": "6d5deb48d8ca13fabc73997a92107776d69b1ffb66c0236bddfc608c17863cec",
+    "shap_force_row.csv": "a5085384ef32097d1e20057e078f6a4523b3ac1a390c82002b11184778da10c5",
+    "shap_matrix.csv": "217af02ef3ed331b2762b8c1725b947bb2bc6db6e9c6195d59d89312633b30ce",
+    "shap_summary.csv": "61299dc20516ff276d3acdc360c63594ada6529acc7eb7331505975795088d48",
+    "shap_waterfall_row.csv": "b0746c0bceac55ed9feab2a564afe60c575c1de5185c8169bf33c468b178a4e0"
+  },
+  "params_used_verified": true,
+  "params_used_source": "params_used.json",
+  "params_used_keys": [
+    "background_source",
+    "bg_n",
+    "bg_n_effective",
+    "bg_n_requested",
+    "duplicate_row_ids_rejected",
+    "estimator",
+    "estimator_scope",
+    "exact",
+    "finite_numeric_guard",
+    "hybrid_degree",
+    "kernelshap_version",
+    "local_row",
+    "m",
+    "m_exact",
+    "max_iter",
+    "n_background",
+    "n_background_effective",
+    "n_background_input",
+    "n_explain",
+    "n_features",
+    "output_additivity_checked",
+    "prop_exact",
+    "r_version",
+    "reconstruction_max_abs_error",
+    "seed",
+    "shapviz_version",
+    "tol",
+    "top_n"
+  ],
+  "has_version_field": true,
+  "has_estimator_field": true,
+  "params_used_has_abs_path": false
+}

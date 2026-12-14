@@ -30,6 +30,40 @@
           "spearman_coexpr_hub.py:run_spearman_coexpr_hub"
         ]
       }
+    },
+    {
+      "id": "hdwgcna-metacell-network",
+      "entry": "code/hdwgcna_metacell_network.R",
+      "entry_function": "run_hdwgcna_metacell_network",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/hdwgcna_metacell_network.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "hdWGCNA",
+          "WGCNA",
+          "Seurat",
+          "SeuratObject",
+          "Matrix",
+          "stats",
+          "utils"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt in verification driver"
+        }
+      },
+      "source": {
+        "package": "hdWGCNA",
+        "license": "GPL-3",
+        "functions": [
+          "hdwgcna_metacell_network.R:run_hdwgcna_metacell_network"
+        ]
+      }
     }
   ]
 }

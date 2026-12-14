@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "ora-richfactor-dotplot",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R",
+    "code/rwiki_table.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ggplot2",
+      "RColorBrewer",
+      "scales",
+      "jsonlite"
+    ]
+  },
+  "optional_packages": {
+    "R": {}
+  },
+  "source": {
+    "package": "item385-asthma-wave1-renderer",
+    "version": "1.0.0",
+    "license": "LicenseRef-Wiki-Original",
+    "note": "Public example uses CC BY 4.0 GO Biological Process enrichment derived offline from the Bioconductor airway public dataset; KEGG API output is explicitly excluded. Renderer is an original portable visualization implementation."
+  }
+}

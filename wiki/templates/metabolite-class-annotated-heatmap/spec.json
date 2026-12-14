@@ -1,0 +1,21 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "feature_matrix": {
+      "interface": "group-feature-matrix",
+      "description": "完整样本×差异特征预计算矩阵长表，含样本分组 lineage 与特征大类 feature_group",
+      "required": true
+    }
+  },
+  "style": {
+    "value_mode": "precomputed",
+    "highlight_features": [],
+    "labels_per_class": 2,
+    "label_width": 38,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

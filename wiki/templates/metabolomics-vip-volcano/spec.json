@@ -1,0 +1,27 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "vip_de": {
+      "interface": "metabolite-vip-de-table",
+      "description": "代谢物 VIP 与单变量差异汇总表；模型拟合和检验均由上游完成",
+      "required": true
+    }
+  },
+  "style": {
+    "title": null,
+    "p_col": "p_val",
+    "vip_cutoff": 1.0,
+    "p_cutoff": 0.05,
+    "fc_cutoff": 0.0,
+    "prefer_upstream_direction": false,
+    "top_n_up": 5,
+    "top_n_down": 5,
+    "label_width": 34,
+    "x_lab": "log2 fold-change",
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

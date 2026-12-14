@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "implementation": "ropls-oplsda-ordination",
+  "method_id": "molecular-subtyping-clustering",
+  "state": "passed",
+  "verified_at": "2026-12-14T01:07:15+00:00",
+  "scope": "Real ropls::sacurine public metabolomics matrix (183 samples x 109 metabolites); verified binary OPLS-DA predictive/orthogonal scores, VIP/loadings, model diagnostics, and duplicate/NA/zero-variance/multiclass/cross-validation guards. No private metabolomics data used.",
+  "command": "<RSCRIPT> --vanilla example/verify_ropls-oplsda-ordination.R --code code --example example --out <TMP_OUT>",
+  "driver_sha256": "f736d4cecb2af25e17ac6277d3dea6bbdaa8c27252677c50cd24c6db4798a8cb",
+  "checks": [
+    "samples=183,features=109,class_counts=F=83|M=100",
+    "vip_max=4.4362,r2y_cum=0.6620,q2_cum=0.5420",
+    "orthoI_zero_duplicate_na_zero_variance_multiclass_bad_crossval_rejected=true",
+    "params_used_with_versions_complete=true"
+  ],
+  "environment": {
+    "runtime": "R",
+    "runner": "<RSCRIPT>",
+    "platform": "Windows",
+    "executable": "Rscript",
+    "r_version": "R version 4.5.0 (2025-04-11 ucrt)"
+  },
+  "files": {
+    "code/ropls_oplsda_ordination.R": "8fd39bfd1e3455c4e72508270438647c813e19d82006403c8049e971ce06aa1c"
+  },
+  "output_sha256": {
+    "checks.json": "759aab983f6b5d6abfa8fcc32f10a256b760a119a5f86a95771215f2c2cf669c",
+    "oplsda_model_metrics.csv": "d8dc7f4098cf2e69d74302ca48850ee881f8f8bffb3d2a57d6b940334fd7b9f5",
+    "oplsda_scores.csv": "baebdb1ad8aea7baf3b5deb5b5f264692a65642796c9fef1a3e6b08b41d532a5",
+    "oplsda_summary_metrics.csv": "a5db5a7fcb0b7c88e1e1dc8bae0ab1dd5a5eda1b722216ea60c8de72aee64a2e",
+    "oplsda_variable_metrics.csv": "4bff07d16f951d17fc9cbb0f2a99382fb27a1a3564ad1ca81f9f29839c5d81c5",
+    "params_used.json": "3b85877912331da3eedc690405bafd5b8814b96c8eba9700018e76b3a4321461"
+  },
+  "params_used_verified": true,
+  "params_used_source": "params_used.json",
+  "params_used_keys": [
+    "class_counts",
+    "class_levels",
+    "crossvalI",
+    "duplicate_sample_ids_rejected",
+    "estimator",
+    "estimator_scope",
+    "finite_numeric_guard",
+    "n_features",
+    "n_samples",
+    "orthoI",
+    "permI",
+    "permutation_tests_disabled",
+    "predI",
+    "r_version",
+    "ropls_version",
+    "scaleC",
+    "seed",
+    "zero_variance_features_rejected"
+  ],
+  "has_version_field": true,
+  "has_estimator_field": true,
+  "params_used_has_abs_path": false
+}

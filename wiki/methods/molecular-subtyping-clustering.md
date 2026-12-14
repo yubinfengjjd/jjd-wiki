@@ -22,12 +22,17 @@ cite:
   assessments and item tracking. Bioinformatics, 2010.'
 - Anderson MJ. A new method for non-parametric multivariate analysis of variance (PERMANOVA/Adonis).
   Austral Ecology, 2001.
+- 'Thevenot EA, Roux A, Xu Y, Ezan E, Junot C. Analysis of the human adult urinary
+  metabolome variations with age, body mass index and gender by implementing a comprehensive
+  workflow for univariate and OPLS statistical analyses. Journal of Proteome Research,
+  2015;14:3322-3335. DOI: 10.1021/acs.jproteome.5b00354.'
 favorite: false
 method_kind: analysis
 purposes:
 - 降维与聚类
 summary: 面向 Bulk 转录组、单细胞与多组学矩阵执行无监督分层聚类、共识聚类（ConsensusClusterPlus / MOVICS 等分子分型）、多供体
-  GeneNMF 瘤内共识元程序分解（含 SVD 矩阵秩预检与 UCell 活性评分）以及 PCA/PCoA/PERMANOVA(Adonis) 群落与亚型方差解释分析。
+  GeneNMF 瘤内共识元程序分解（含 SVD 矩阵秩预检与 UCell 活性评分）、PCA/PCoA/描述性距离分解，以及严格区别于无监督分型的二分类 ropls
+  OPLS-DA 监督排序与 VIP 导出。
 data_contract:
   input: 标准化且经批次核查的样本×特征矩阵或单细胞非负对数表达矩阵（含 donor/patient_id 元信息）。
   output: subgroup-effect-table（样本/细胞分子亚型或元程序归属与预检矩阵秩）与 pathway-score-table（含元程序 UCell/PC1/签名得分）。
@@ -58,6 +63,17 @@ implementations:
   - vegan
   - stats
   verification: verification/consensus-cluster-pcoa-permanova.json
+- id: ropls-oplsda-ordination
+  title: ropls 二分类 OPLS-DA 监督排序、Score/VIP 与载荷导出
+  impl_tier: variant
+  language: R
+  modality: Bulk metabolomics / multi-omics
+  entrypoint: code/ropls_oplsda_ordination.R:run_ropls_oplsda_ordination
+  dependencies:
+  - ropls
+  - stats
+  - utils
+  verification: verification/ropls-oplsda-ordination.json
 keywords:
 - ConsensusClusterPlus
 - molecular subtyping
@@ -65,6 +81,8 @@ keywords:
 - PCoA
 - Adonis
 - PERMANOVA
+- OPLS-DA
+- ropls
 - heatmap
 - 分子分型
 - 共识聚类
@@ -137,14 +155,14 @@ next_steps:
 <!-- facts:start -->
 - 来源：依据文献 / 官方文档编写
 - 许可证：仅供个人研究参考
-- 引用：Wilkerson MD, Hayes DN. ConsensusClusterPlus: a class discovery tool with confidence assessments and item tracking. Bioinformatics, 2010.；Anderson MJ. A new method for non-parametric multivariate analysis of variance (PERMANOVA/Adonis). Austral Ecology, 2001.
+- 引用：Wilkerson MD, Hayes DN. ConsensusClusterPlus: a class discovery tool with confidence assessments and item tracking. Bioinformatics, 2010.；Anderson MJ. A new method for non-parametric multivariate analysis of variance (PERMANOVA/Adonis). Austral Ecology, 2001.；Thevenot EA, Roux A, Xu Y, Ezan E, Junot C. Analysis of the human adult urinary metabolome variations with age, body mass index and gender by implementing a comprehensive workflow for univariate and OPLS statistical analyses. Journal of Proteome Research, 2015;14:3322-3335. DOI: 10.1021/acs.jproteome.5b00354.
 - 标签：transcriptomics、multi-omics
 - 分析用途：降维与聚类
 - 输入接口：未声明
 - 输出接口：[[interfaces/subgroup-effect-table|亚组效应量汇总表]] · [[interfaces/pathway-score-table|通路富集与多算法基因集打分表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/aligned-table-arrow-forest|表图锁行截断箭头森林图]]（ready） · [[templates/irgsea-bidirectional-rra-bubble|双向多亚群通路富集气泡图（含左聚类树与未检叉号标记）]]（ready） · [[templates/outlier-free-classic-grouped-boxplot|无外框去离群点经典轴多特征分组箱线图（纯画布）]]（ready） · [[templates/scdist-perturbation-ci-forest|单细胞亚群扰动距离 95% 置信区间点须森林图（scDist风格）]]（ready） · [[templates/stacked-zero-gap-multi-method-violin|零间距多算法纵向堆叠纯色小提琴图（VlnPlot堆叠风格）]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/molecular-subtyping-clustering/code/consensus_cluster_pcoa_permanova.R](/files/wiki/methods/molecular-subtyping-clustering/code/consensus_cluster_pcoa_permanova.R) · [methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R](/files/wiki/methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R)
+- 代码模板：[methods/molecular-subtyping-clustering/code/consensus_cluster_pcoa_permanova.R](/files/wiki/methods/molecular-subtyping-clustering/code/consensus_cluster_pcoa_permanova.R) · [methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R](/files/wiki/methods/molecular-subtyping-clustering/code/genenmf_intratumoral_mp.R) · [methods/molecular-subtyping-clustering/code/ropls_oplsda_ordination.R](/files/wiki/methods/molecular-subtyping-clustering/code/ropls_oplsda_ordination.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：检验分子亚型之间的临床生存预后差异**（触发条件：基于共识聚类确定稳健分子亚型后，比较不同亚型的生存曲线与预后风险比时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
   - **方向 2：对比不同分子亚型间的肿瘤微环境与免疫浸润特征**（触发条件：刻画各分子亚型在免疫细胞丰度、免疫检查点与免疫分型上的异质性时；中间表：pathway-score-table；分析模版：methods/immune-infiltration-tme；可视化模版：无）
@@ -190,10 +208,11 @@ next_steps:
 
 ## 代码
 
-本目录已封装两套独立可运行的原生 R 分析实现（均已通过 `rwiki verify-method --require-params-used --check-determinism` 校验并附 SHA256 收据，依赖声明见 `runtime.json`）：
+本目录已封装三套独立可运行的原生 R 分析实现（均已通过 `rwiki verify-method --require-params-used --check-determinism` 校验并附 SHA256 收据，依赖声明见 `runtime.json`；其中 OPLS-DA 是监督排序分支，不与无监督分型混用）：
 
 - `genenmf-intratumoral-mp`（`default`, R, scRNA-seq）：`code/genenmf_intratumoral_mp.R:run_genenmf_intratumoral_mp`，在多供体单细胞非负对数矩阵上执行 SVD 矩阵秩预检、逐供体 NMF 与共识元程序分解及 `UCell` 活性打分。
 - `consensus-cluster-pcoa-permanova`（`variant`, R, Bulk RNA-seq / scRNA-seq）：`code/consensus_cluster_pcoa_permanova.R:run_consensus_cluster_pcoa_permanova`，受哮喘乳酸化原创课题（`6.一致性聚类/consensus.R`）启发但**非原单细胞脚本等价回放**（原脚本在 `Mono/Mac` 单细胞 114 代谢通路 ssGSEA 行标准化矩阵取 $K=2$，并在 Bray-Curtis 排序前另做全矩阵 min-max 与 `sd > 0.01` 过滤；本新实现接收通用特征矩阵、显式指定 `max_k`/`k_select`、计算 `2..max_k` PAC、使用未缩放非负矩阵算 Bray 或缩放矩阵算 Euclidean 排序）。核心护栏：① **纯描述性、无推断 PERMANOVA**：自生成簇严格禁止循环置换显著性检验（`p_value = NA`、`f_stat = NA`、`valid_p_value = FALSE`、`inferential_permanova_supported = FALSE`），仅报分型、PAC、PCoA 坐标与描述性距离 $R^2$；② **已撤去可选 `external_groups` / `permanova_perms` 推断入口**：不调用 `vegan::adonis2`、不接受外部分组推断参数且不输出 `external_permanova` 表，`analysis_unit = "cell"` 显式标记 `pseudoreplication_warning = TRUE` 警示单细胞伪重复；③ 拒绝 `km` 配非 `euclidean` 距离静默改写、拒绝 `NA`/空/首尾空白/重名实体名与非整型/非逻辑参数，空 PDF 设备隔离杜绝 `Rplots.pdf` 泄漏。注：头部引用的 Wilkerson & Hayes (2010) 与 Anderson (2001) 仅支持底层共识聚类与距离方差分解方法，不背书具体课题结果；原创封装许可与依赖包许可（`ConsensusClusterPlus` GPL-2、`vegan` GPL-2）及公开 `GSE63142` 工程切片来源在 `runtime.json` 分别登记。
+- `ropls-oplsda-ordination`（`variant`, R, Bulk metabolomics / multi-omics）：`code/ropls_oplsda_ordination.R:run_ropls_oplsda_ordination`，对二分类、完整且零方差已拒绝的样本×特征矩阵执行 ropls OPLS-DA，导出 predictive/orthogonal score、VIP、loading、系数与模型诊断。已通过 `verify-method` 在公开 `ropls::sacurine` 183×109 代谢组矩阵上校验确定性及重复样本键、NA、零方差、多分类和非法交叉验证折数护栏。OPLS-DA 是使用已知标签的监督排序/判别方法，不是无监督分子分型证据；验证只覆盖 `permI=0` 的描述性/预测性接口，不宣称置换显著性或独立外部队列性能。
 
 ## 输出
 
@@ -201,11 +220,14 @@ next_steps:
 
 - `genenmf-intratumoral-mp`：返回 `preflight_ranks`、`metaprogram_genes`、`ucell_scores` 与 `params_used`；导出逐细胞元程序得分时需按 [[interfaces/pathway-score-table]] 补齐 `group`/`pathway` 列映射。
 - `consensus-cluster-pcoa-permanova`：返回 `assignments`（`entity_id, subtype, consensus_cluster, pcoa_dim1, pcoa_dim2`）、`pac_summary`、`pcoa_variance`、`descriptive_separation`（含 `descriptive_r2` 与强制 `p_value = NA`）、`consensus_matrix` 与 `params_used`（无 `external_permanova` 表）；**不直接产出** [[interfaces/subgroup-effect-table]] 或 [[interfaces/pathway-score-table]]，需在下游结合随访/效应模型或通路打分表显式适配。
+- `ropls-oplsda-ordination`：返回 `scores`（`sample_id,group,T1,OrthoT1`）、`variable_metrics`（VIP、predictive/orthogonal loading、scaled coefficient）、`model_metrics`、`summary_metrics` 与 `params_used`；score/VIP 表可显式适配排序图或差异代谢物候选表，但不构成本页无监督亚型标签。
 
 ## 参数
 
 - `maxK`、`reps`、`pItem`、`clusterAlg`：共识聚类的候选簇数、重抽样次数及聚类算法。
 - `distance`：降维/热图/PERMANOVA 的距离度量（如 `euclidean`、`pearson`、`bray`）。
+- OPLS-DA 分支要求 `orthoI` 为 1 至 10 的整数。零正交成分会切换为 PLS-DA，本分支在拟合前拒绝。
+- OPLS-DA 分支必须显式给出 `group_col/sample_id_col/feature_cols/predI/orthoI/scaleC/crossvalI/permI/seed`；本实现默认 `permI=0` 并记录 `permutation_tests_disabled=TRUE`，需要正式置换检验时必须另设明确重跑范围。
 
 ## 上一步 / 下一步
 

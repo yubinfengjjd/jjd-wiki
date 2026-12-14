@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T20:50:43.290331+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/pathway-da-score-lollipop/spec.json": "4d69fb60117d0ee334776f2c4fd6a6a4d0d4e98004db8f5e979536453e070ace",
+    "templates/pathway-da-score-lollipop/runtime.json": "766ba490ad092ef0a1ea1b81a84d7fc799dcdb4110894ef199923a4aef240e14",
+    "templates/pathway-da-score-lollipop/code/render.R": "f32e811c3177cff58a36028bd2379c3feb10bc04a8e2337b8c32d31ed713e8bb",
+    "templates/pathway-da-score-lollipop/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/pathway-da-score-table#columns": "a2f72a2b0161f1da9f4a0092e533d689b55afa2fb40ae59635b81dfafbe9a278",
+    "templates/pathway-da-score-lollipop/example/pathway-da-score-table.csv": "8e915323f6c32ae549914edcdc2e9bcf0430aa2d8c28d5e2fabb52e3a65effc6"
+  },
+  "outputs": {
+    "png": "4e21ad1f2271a54f6e62028f6946c2030cc9314809a5aa9489c51449337232d2",
+    "pdf": "c96cb85cce2d2a603dd513e972c55c1522d24f544c844211d78265aa077ea359",
+    "svg": "e2cb161ab7b18bb937097e906aaccec7b16669b153d37cf0e66aaae46350977a"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

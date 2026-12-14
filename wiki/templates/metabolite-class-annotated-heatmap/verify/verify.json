@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T01:00:11.565633+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/metabolite-class-annotated-heatmap/spec.json": "2399baff6a99467aa080f8a8c8b1348595e920e055df8d7562cface54326e400",
+    "templates/metabolite-class-annotated-heatmap/runtime.json": "ced22ab4ecd7d6a3a0833ff71fb89b59fd7d9f4faa75e87dc6526860b6a40a62",
+    "templates/metabolite-class-annotated-heatmap/code/render.R": "87100e95a11cebaa7de70770d5186075478e9b0324f251bd37329d286071c92a",
+    "templates/metabolite-class-annotated-heatmap/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/group-feature-matrix#columns": "1bb35b1269f51417dc0287cb5e5f063715bd0b591bb33becb2c1c6c2056030de",
+    "templates/metabolite-class-annotated-heatmap/example/group-feature-matrix.csv": "6f176a1869811ba3f9510cc31ee11b0829a035c87310b7a7aa9c8c2f40951208"
+  },
+  "outputs": {
+    "png": "3a6e2507a160e6971bc282cad1b402dc590129f6f800c4d0f2612a1f2f1336c6",
+    "pdf": "c0654a1089b65fa0ae702e3905af801420186babd3b76752fe1cabeb0a49894d",
+    "svg": "97beab57558128bdb279939a5a41537930dcd2ea9381b4b1c29c20fbebe15a20"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

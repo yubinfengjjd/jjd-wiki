@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T01:11:18.858028+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/mfuzz-fuzzy-cluster-trends/spec.json": "2c08ad1ca7ad21fffb5a4fdb0b55dd95c5c10774980438d741c58bacf0999769",
+    "templates/mfuzz-fuzzy-cluster-trends/runtime.json": "36b569c139705a1adaeb89c18f8e86d2b4823cf7083bf07519ef3e0b1ac3df46",
+    "templates/mfuzz-fuzzy-cluster-trends/code/render.R": "a411b36d48528f8642f10d7ac64e559ff7755a728d11f498eaa72cebcc8ac12d",
+    "templates/mfuzz-fuzzy-cluster-trends/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/fuzzy-cluster-trend-table#columns": "8f7a8295d4a2a527375616859363026da3fd54fac8acdaccdd80e7b47234784c",
+    "interfaces/fuzzy-cluster-centers-table#columns": "5ebd5b769ca717f882464b4ae578c7a7af0c28c747c1c8c69b98ee6f33c5b1fe",
+    "templates/mfuzz-fuzzy-cluster-trends/example/fuzzy-cluster-centers-table.csv": "20cabb7e3d3f841de9e2fe3b4ce412040df2ae64bc1e3650f148580358ce49ae",
+    "templates/mfuzz-fuzzy-cluster-trends/example/fuzzy-cluster-trend-table.csv": "77640cc569e3151f1432af6b8135073bc5b98c94cffd23a81233e9cd4a6dceb2"
+  },
+  "outputs": {
+    "png": "72b8ea573038a4ff15d386c405f3a325dd9da603f481ce087c46603d15275c44",
+    "pdf": "93737a400f006dca6dc309d1fb8cb449d3086fb38fa4fb0fe0fb8d2f76f6a917",
+    "svg": "b3f6bf698fc95a2023d721ccf32a2c5ef594f7dc7ee4d8a16d6c7f3c582e83d9"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

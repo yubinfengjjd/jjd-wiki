@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T21:18:11.124702+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/metabolomics-vip-volcano/spec.json": "8e80c6689644cce48adef7c25aa8c8dcaac226390b1b21210fa0a2c1bbe6495e",
+    "templates/metabolomics-vip-volcano/runtime.json": "4dd51fef41a4ee4767d0c67e6f44fb1fde806188ed9300105d06851ebb3a4dda",
+    "templates/metabolomics-vip-volcano/code/render.R": "351ef3d6e797c22512b7bbd0b881b766d44ab70795275053940fbffdf41162a8",
+    "templates/metabolomics-vip-volcano/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/metabolite-vip-de-table#columns": "cc4090fe74377e33ea771bfa55b033531b4bbcd525d5f70cd068e23144ddca17",
+    "templates/metabolomics-vip-volcano/example/metabolite-vip-de-table.csv": "ed2498899bc4519a91ba02241e5fa7ce11a94df6582e3fa0a534bd0a39d9e152"
+  },
+  "outputs": {
+    "png": "fb9d662b4f4d345713e745fe79e2da3221221dd1d280d6535a35d5b4c0b4f135",
+    "pdf": "7a0ea9a06a9fe9e990f7b0b2fda1cf90999bc29cdaff4b44dd21ef2a8b1c5420",
+    "svg": "3e135d94a668a3c762352dd8d98fe7c20367cfff0ab7e868e296dac63a551de8"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

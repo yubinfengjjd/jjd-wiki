@@ -1,0 +1,18 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "rra_summary": {
+      "interface": "irgsea-rra-summary-table",
+      "description": "多方法 RRA 双向通路显著性汇总长表；显式区分 significant、nonsignificant 与 untested",
+      "required": true
+    }
+  },
+  "style": {
+    "top_n": 25,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

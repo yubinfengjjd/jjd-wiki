@@ -19,6 +19,37 @@
           "stats"
         ]
       }
+    },
+    {
+      "id": "mfuzz-soft-clustering",
+      "entry": "code/mfuzz_soft_clustering.R",
+      "entry_function": "run_mfuzz_soft_clustering",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/mfuzz_soft_clustering.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "Mfuzz",
+          "Biobase",
+          "stats",
+          "utils"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt in verification driver"
+        }
+      },
+      "source": {
+        "package": "Mfuzz",
+        "license": "GPL-2",
+        "functions": [
+          "mfuzz_soft_clustering.R:run_mfuzz_soft_clustering"
+        ]
+      }
     }
   ]
 }

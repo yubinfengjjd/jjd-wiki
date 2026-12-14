@@ -1,0 +1,21 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "ora_enrichment": {
+      "interface": "ora-enrichment-table",
+      "description": "单 cluster ORA 通路富集结果表，含 count、p_adjust、gene_ratio 与 bg_ratio；严格区分 enrichment_factor 与 rich_factor",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "x_metric": "enrichment_factor",
+    "wrap_width": 40,
+    "count_label": "Gene Count",
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

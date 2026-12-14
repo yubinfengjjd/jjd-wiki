@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "irgsea-rra-tile-heatmap",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R",
+    "code/rwiki_table.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ComplexHeatmap",
+      "jsonlite",
+      "grid"
+    ]
+  },
+  "optional_packages": {
+    "R": {}
+  },
+  "source": {
+    "package": "item385-asthma-wave1-renderer",
+    "version": "1.0.0",
+    "license": "LicenseRef-Wiki-Original",
+    "note": "Public example derives from frozen Pack A 10x Genomics pbmc3k aggregate irGSEA RRA output (10x dataset CC BY 4.0; MSigDB Hallmark CC BY 4.0). Renderer is an original portable visualization implementation."
+  }
+}

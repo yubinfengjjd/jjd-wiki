@@ -22,6 +22,8 @@ cite:
 - SHAP TreeExplainer official documentation. https://shap.readthedocs.io/en/latest/generated/shap.TreeExplainer.html
 - SHAP LinearExplainer official documentation. https://shap.readthedocs.io/en/latest/generated/shap.LinearExplainer.html
 - SHAP Explainer official documentation. https://shap.readthedocs.io/en/latest/generated/shap.Explainer.html
+- 'Ribeiro MT, Singh S, Guestrin C. "Why Should I Trust You?": Explaining the Predictions
+  of Any Classifier. KDD, 2016. DOI: 10.1145/2939672.2939778.'
 favorite: false
 figure_relations:
 - figure: templates/shap-importance-bar
@@ -79,10 +81,10 @@ keywords:
 method_kind: analysis
 purposes:
 - 模型解释
-summary: 对既定模型输出作 SHAP 归因，输出汇总表和逐样本贡献表；不训练、不划分数据。
+summary: 对既定模型输出作 SHAP 归因并输出汇总/逐样本贡献表；另提供 R LIME 局部线性解释分支，其系数不是 SHAP 值。各分支不训练、不划分数据。
 data_contract:
-  input: 已拟合模型、背景 DataFrame、解释样本 DataFrame；特征列同名同序、有限数值。
-  output: 样本×特征 SHAP 矩阵、summary 表（feature/shap/percent）、samples 长表；不产生训练或预测指标。
+  input: 已拟合模型、背景/训练 DataFrame、解释样本 DataFrame；特征列同名同序、有限数值，分类标签显式声明。
+  output: 样本×特征 SHAP 矩阵、summary/samples 表或 R 侧 waterfall/force 表；LIME 分支输出逐样本局部线性权重与符号汇总；均不产生训练或预测指标。
 implementations:
 - id: shap-explain-model
   title: SHAP 纯函数封装
@@ -95,6 +97,29 @@ implementations:
   - numpy
   - pandas
   verification: verification/shap-explain-model.json
+- id: kernelshap-shapviz-export
+  title: R kernelshap/shapviz 单输出 SHAP 矩阵、Waterfall 与 Force 表导出
+  impl_tier: variant
+  language: R
+  modality: Tabular / Multi-omics
+  entrypoint: code/kernelshap_shapviz_export.R:run_kernelshap_shapviz_export
+  dependencies:
+  - kernelshap
+  - shapviz
+  - stats
+  - utils
+  verification: verification/kernelshap-shapviz-export.json
+- id: lime-local-explanation
+  title: R LIME 数值表格单标签局部线性解释权重导出
+  impl_tier: variant
+  language: R
+  modality: Tabular / Multi-omics
+  entrypoint: code/lime_local_explanation.R:run_lime_local_explanation
+  dependencies:
+  - lime
+  - stats
+  - utils
+  verification: verification/lime-local-explanation.json
 next_steps:
 - direction: 方向 1：SHAP 蜂群图、重要度条形图与环形图渲染
   when: 已计算出训练集/验证集 SHAP 矩阵，准备输出论文级可解释性图表时
@@ -125,14 +150,14 @@ data_domains:
 <!-- facts:start -->
 - 来源：[[layouts/2026-08-17-shap-feature-mechanism__fig01-shap-a-f|双模型 SHAP 特征贡献组图]]
 - 许可证：仅供个人研究参考
-- 引用：Lundberg & Lee. A Unified Approach to Interpreting Model Predictions. NeurIPS, 2017.；Lundberg et al. From local explanations to global understanding with explainable AI for trees. Nature Machine Intelligence, 2020.；SHAP TreeExplainer official documentation. https://shap.readthedocs.io/en/latest/generated/shap.TreeExplainer.html；SHAP LinearExplainer official documentation. https://shap.readthedocs.io/en/latest/generated/shap.LinearExplainer.html；SHAP Explainer official documentation. https://shap.readthedocs.io/en/latest/generated/shap.Explainer.html
+- 引用：Lundberg & Lee. A Unified Approach to Interpreting Model Predictions. NeurIPS, 2017.；Lundberg et al. From local explanations to global understanding with explainable AI for trees. Nature Machine Intelligence, 2020.；SHAP TreeExplainer official documentation. https://shap.readthedocs.io/en/latest/generated/shap.TreeExplainer.html；SHAP LinearExplainer official documentation. https://shap.readthedocs.io/en/latest/generated/shap.LinearExplainer.html；SHAP Explainer official documentation. https://shap.readthedocs.io/en/latest/generated/shap.Explainer.html；Ribeiro MT, Singh S, Guestrin C. "Why Should I Trust You?": Explaining the Predictions of Any Classifier. KDD, 2016. DOI: 10.1145/2939672.2939778.
 - 标签：机器学习、模型解释与特征重要性
 - 分析用途：模型解释
 - 输入接口：[[interfaces/model-prediction-shap|临床模型预测风险与 SHAP 贡献表]]
 - 输出接口：[[interfaces/shap-summary|SHAP 特征贡献汇总表]] · [[interfaces/shap-samples|SHAP 逐样本值表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/shap-beeswarm|SHAP 蜂群图]]（ready） · [[templates/shap-importance-bar|SHAP 条形图（含环形 inset）]]（ready） · [[templates/shap-radial-bar|SHAP 环形贡献图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/shap-explanation/code/explain_model.py](/files/wiki/methods/shap-explanation/code/explain_model.py)
+- 代码模板：[methods/shap-explanation/code/explain_model.py](/files/wiki/methods/shap-explanation/code/explain_model.py) · [methods/shap-explanation/code/kernelshap_shapviz_export.R](/files/wiki/methods/shap-explanation/code/kernelshap_shapviz_export.R) · [methods/shap-explanation/code/lime_local_explanation.R](/files/wiki/methods/shap-explanation/code/lime_local_explanation.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：SHAP 蜂群图、重要度条形图与环形图渲染**（触发条件：已计算出训练集/验证集 SHAP 矩阵，准备输出论文级可解释性图表时；中间表：shap-samples；分析模版：methods/regression-resampling-evaluation；可视化模版：templates/shap-beeswarm、templates/shap-importance-bar、templates/shap-radial-bar）
   - **方向 2：临床预后 KM、Time-ROC、列线图与 DCA 净获益验证**（触发条件：需要将经 SHAP 筛选解释的核心模型在外部队列评估生存分层与临床效用时；中间表：model-prediction-shap；分析模版：methods/survival-prognosis-analysis、templates/km-paired-topbox-survminer、templates/ml-single-roc-bootstrap-ci、templates/rmda-dual-axis-dca；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
@@ -171,6 +196,14 @@ data_domains:
 | 原帖 XGBoost + SHAP 示例 | 画廊 `2026-08-17-shap-feature-mechanism/figures/fig01-shap-a-f` `original_code/` | 训练/预测/归因的组合脚本 | 画廊原字节留存溯源；Wiki 历史孤立脚本已退库 |
 | 纯函数 `explain_model` | 从旧归因分支提炼并固化为 `shap-explain-model`；`code/explain_model.py` | 已拟合模型 + background + samples；values/summary/samples/diagnostics/params_used | verified：解析线性模型、二分类类索引语义/越界拦截与树解释器均通过回归验证 |
 | 树/线性/通用解释器 | 同上 | 不同模型/输出 | 代码分支存在；真实模型/课题未运行 |
+### Sonar 公开验证示例
+
+Sejnowski, T. 与 Gorman, R.（1988），[Connectionist Bench (Sonar, Mines vs. Rocks)](https://doi.org/10.24432/C5T01Q)，UCI Machine Learning Repository，许可为 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+
+`example/sonar_uci151_features.csv` 按 `sonar.all-data` 原顺序保留全部 208 行，将原末列移到第二列并命名为 `label`，按原列序把 60 个数值字段命名为 `band_01` 至 `band_60`，数值未变。首列 `sample_id` 是新增的顺序键（`sonar_001` 至 `sonar_208`）。示例按行分层切分，缺少可验证独立性的采集组标识。
+
+两个 R 分支只在训练集或背景集中检查零方差。解释集可以只有一行，也可以包含子集内恒定的列，列名与顺序仍须匹配。显式提供 `bg_X` 时使用全部背景行，`bg_n_requested` 记录传入的采样数，`bg_n_effective` 和 `bg_n` 记录实际行数。
+
 ## 适用
 
 已明确研究任务、训练好的模型、特征处理、背景/解释样本及模型输出。`explain_model` 面向数值表格的回归/分类；真实课题先审查训练/验证边界、类别编码、缺失值与重复测量。标签名或模型名不能代替这些前提。
@@ -193,11 +226,15 @@ data_domains:
 
 ## 代码
 
-入口 `methods/shap-explanation/code/explain_model.py:explain_model`，依赖 numpy、pandas、shap。已通过 `example/verify_shap-explain-model.py` 在解析线性模型与决策树模型上验证闭式解数值一致性、百分比守恒、负向输入拦截，并输出向后兼容的 `diagnostics` 与标准 `params_used` 收据；历史未注册单文件脚本已清理。
+本目录现有三条已验证实现分支，覆盖 Python `shap`、R `kernelshap`/`shapviz` 与 R `lime` 的不同解释语义，不可互换：
+
+- `shap-explain-model`（`default`, Python）：`code/explain_model.py:explain_model`，依赖 numpy、pandas、shap；已在解析线性模型与决策树模型上验证闭式解数值一致性、百分比守恒、负向输入拦截，并输出向后兼容的 `diagnostics` 与标准 `params_used` 收据。
+- `kernelshap-shapviz-export`（`variant`, R）：`code/kernelshap_shapviz_export.R:run_kernelshap_shapviz_export`，对有限数值训练/解释矩阵执行单输出 kernelshap 精确或采样估计，校验加性重构误差，并经 shapviz 导出 SHAP 矩阵、mean(|SHAP|) 汇总、单个样本 waterfall 与 force 表。验证使用公开 UCI 151 sonar 真实表、行不重叠训练/测试切分与 exact 8 特征分支；特征列顺序、NA、重复样本键和模糊多输出预测函数均被拒绝。
+- `lime-local-explanation`（`variant`, R）：`code/lime_local_explanation.R:run_lime_local_explanation`，仅支持数值表格和单一显式标签，包装模型为 classifier 后导出逐样本局部线性权重、符号汇总、局部模型 R² 与标签概率。验证使用同一公开 sonar 切分并拒绝 NA、重复键、不存在标签、训练/解释列错位与过低置换数。
 
 ## 输出
 
-`values`：样本×特征 SHAP 矩阵；`summary`：feature、shap（平均绝对归因）、percent（筛选前总贡献占比）；`samples`：每行样本×特征的带符号 shap 和 feature_value（解释样本内各特征 min/max 缩放，常量=0）；`diagnostics`：解释器、任务、输出索引、样本/背景数、特征顺序、shap 版本等。TOP_N/MIN_MEAN_ABS_SHAP 筛选后不重新归一化 percent。
+`values`：样本×特征 SHAP 矩阵；`summary`：feature、shap（平均绝对归因）、percent（筛选前总贡献占比）；`samples`：每行样本×特征的带符号 shap 和 feature_value（解释样本内各特征 min/max 缩放，常量=0）；`diagnostics`：解释器、任务、输出索引、样本/背景数、特征顺序、shap 版本等。TOP_N/MIN_MEAN_ABS_SHAP 筛选后不重新归一化 percent。R `kernelshap` 分支返回 `shap_matrix`（`row_id` + 各特征 SHAP 列）、独立 `baseline/predictions/reconstruction_error` 字段、全局 summary、单样本 waterfall/force（两表内含 baseline/prediction）与 `params_used`；R `lime` 分支返回 `local_weights` 与 `sign_summary`，其权重是扰动近似局部线性系数，不是 SHAP 值。
 
 ## 使用记录
 
@@ -212,7 +249,7 @@ data_domains:
 
 ## 本机组学课题来源增量（2026-11-02）
 
-kernelshap/shapviz/LIME 和 Python 解释脚本的来源候选；LIME 另属解释策略，未运行真实模型联调。 来源清单见 [[methods/uc-ptm-source-catalog]]、[[methods/asthma-lactylation-source-catalog]]；具体实现与原始路径对照见 [[methods/local-omics-analysis-guide]]，图形调用见 [[methods/local-omics-visualization-guide]]。本段只补知识与来源，不更改现有实现、运行/独立性收据、状态或作者确认。
+kernelshap/shapviz/LIME 和 Python 解释脚本曾作为本机组学课题来源候选；2026-12-14 已新增并验证通用 R `kernelshap-shapviz-export` 与 `lime-local-explanation` 分支，但它们验证的是公开 sonar 表格接口和解释器行为，不是任何哮喘私有模型或课题出图联调。来源清单见 [[methods/uc-ptm-source-catalog]]、[[methods/asthma-lactylation-source-catalog]]；具体实现与原始路径对照见 [[methods/local-omics-analysis-guide]]，图形调用见 [[methods/local-omics-visualization-guide]]。
 
 <!-- user:start -->
 <!-- user:end -->

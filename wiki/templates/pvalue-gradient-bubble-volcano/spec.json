@@ -1,0 +1,23 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "deg_result": {
+      "interface": "deg-result-table",
+      "description": "单一比较、单一 cell_type 的差异表达结果表；log2FC 方向为 group_case 相对 group_ctrl，padj 为上游校正 P 值",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "padj_cut": 0.05,
+    "fc_cut": 1.0,
+    "top_n_up": 8,
+    "top_n_down": 8,
+    "y_cap": null,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

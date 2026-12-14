@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "template",
+  "id": "oplsda-score-ellipse-plot",
+  "entry": "code/render.R",
+  "language": "r",
+  "runtime_mode": "standalone",
+  "files": [
+    "code/render.R",
+    "code/rwiki_table.R"
+  ],
+  "resources": [],
+  "required_packages": {
+    "R": [
+      "ggplot2",
+      "ggrepel",
+      "scales",
+      "jsonlite"
+    ]
+  },
+  "optional_packages": {
+    "R": {}
+  },
+  "source": {
+    "package": "item385-asthma-wave1-renderer",
+    "version": "1.0.0",
+    "license": "LicenseRef-Wiki-Original",
+    "note": "Public example derives from frozen Pack A ropls::sacurine public metabolomics OPLS-DA coordinates (ropls package distribution CeCILL; Thevenot et al. attribution). Only precomputed scores and upstream model labels are rendered."
+  }
+}

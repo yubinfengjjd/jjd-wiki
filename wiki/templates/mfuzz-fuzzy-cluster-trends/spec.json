@@ -1,0 +1,28 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "fuzzy_trends": {
+      "interface": "fuzzy-cluster-trend-table",
+      "description": "上游模糊聚类完成后的标准化时序/状态轨迹长表，含每特征隶属度",
+      "required": true
+    },
+    "fuzzy_centers": {
+      "interface": "fuzzy-cluster-centers-table",
+      "description": "可选上游模糊聚类质心曲线与完整 cluster_size；缺失时以输入成员均值透明替代",
+      "required": false
+    }
+  },
+  "style": {
+    "title": "",
+    "x_lab": "Time / state",
+    "y_lab": "Standardized expression",
+    "ncol": null,
+    "center_linewidth": 1.25,
+    "center_point_size": null,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

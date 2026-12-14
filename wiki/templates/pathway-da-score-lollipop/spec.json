@@ -1,0 +1,24 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "da_scores": {
+      "interface": "pathway-da-score-table",
+      "description": "单队列代谢通路/大类差异丰度得分汇总表；方向计数与 DA 分数一致性由模板硬校验",
+      "required": true
+    }
+  },
+  "style": {
+    "title": "",
+    "subtitle": "",
+    "x_lab": "DA Score",
+    "p_col": "p_adjust",
+    "sort_by": "p",
+    "wrap_width": 34,
+    "segment_linewidth": 1.4,
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

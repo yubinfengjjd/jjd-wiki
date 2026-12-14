@@ -62,7 +62,7 @@ columns:
 
 - 产出方法：[[methods/gene-set-enrichment|基因集富集分析]]
 - 读取方法：无
-- 使用的模板：[[templates/kegg-ora-faceted-burgundy-bars|多亚群分面酒红水平 KEGG-ORA 富集条图]] · [[templates/kegg-ora-multicluster-dotmatrix|多亚群 KEGG-ORA 通路气泡矩阵图]]
+- 使用的模板：[[templates/kegg-ora-faceted-burgundy-bars|多亚群分面酒红水平 KEGG-ORA 富集条图]] · [[templates/kegg-ora-multicluster-dotmatrix|多亚群 KEGG-ORA 通路气泡矩阵图]] · [[templates/ora-richfactor-dotplot|单队列通路富集因子气泡点图]]
 <!-- facts:end -->
 
 ## 含义

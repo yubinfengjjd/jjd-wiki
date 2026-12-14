@@ -1,0 +1,17 @@
+{
+  "entry": "code/render.R",
+  "language": "r",
+  "tables": {
+    "signaling_roles": {
+      "interface": "cellchat-signaling-role-table",
+      "description": "细胞通讯通路×细胞亚群的 outgoing/incoming 网络中心性强度长表；联合键唯一且强度非负有限",
+      "required": true
+    }
+  },
+  "style": {
+    "width_in": null,
+    "height_in": null,
+    "dpi": 300
+  },
+  "parameters": {}
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T20:23:40.182636+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/irgsea-rra-tile-heatmap/spec.json": "3ef325dc7f9556acc935045bdfbaf8be6aab02837c7c0e34bcde708a623abf38",
+    "templates/irgsea-rra-tile-heatmap/runtime.json": "a5f1c5f662f35bf20da92ff3a8f30c1a6eea91c8f46c6849e9f91cb060ff1d44",
+    "templates/irgsea-rra-tile-heatmap/code/render.R": "acb6c7e3e32dc0571f477bef59531e3d1c00b74a977c74e86bb3a1ac167fab1b",
+    "templates/irgsea-rra-tile-heatmap/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/irgsea-rra-summary-table#columns": "59dd4ea27f9a4e5a32506a0e8d26991f5eb81b75963929154cd10a1e3033a9c2",
+    "templates/irgsea-rra-tile-heatmap/example/irgsea-rra-summary-table.csv": "cce0c0f94c4cd2297043173a363710b996fbe7e19b740eedb6ffa6fa120309c7"
+  },
+  "outputs": {
+    "png": "61870a18340b508330e9830747984817075a8a8ab7636ce53b8265bf296e0ed9",
+    "pdf": "ff1c41a686e4304621d19f5158c227ff806fe807122ac65b437ca65e042ed53c",
+    "svg": "20029e66d06ad78347822e4d99d3289318384b368a06671dfc9b652164ade6bd"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

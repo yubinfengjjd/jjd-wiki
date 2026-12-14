@@ -17,14 +17,20 @@ source:
 license: GPL-3
 cite:
 - 'SCP: https://github.com/zhanghao-njmu/scp (commit b9b0eb7a7bf2c2c4b2262e73e09d7ebd515c7da0)'
+- Futschik M, Carlisle B. Noise robust clustering of gene expression time-course data.
+  Journal of Bioinformatics and Computational Biology, 2005:965-988.
+- 'Kumar L, Futschik M. Mfuzz: a software package for soft clustering of microarray
+  data. Bioinformation, 2007:5-7.'
 favorite: false
 method_kind: analysis
 purposes:
 - 轨迹与动态分析
-summary: 沿 pseudotime 拟合每个特征的平滑趋势，输出变化显著性、解释度和峰/谷时间。
+summary: 沿 pseudotime 拟合每个特征的平滑趋势，输出变化显著性、解释度和峰/谷时间；另对显式有序时间/条件 profile 提供 Mfuzz 模糊
+  c-means 动态聚类与隶属度导出。
 data_contract:
-  input: Seurat 对象 + pseudotime/lineage 列 + 候选 features；pseudotime 必须来自轨迹推断。
-  output: 每 feature 的 GAM 表：features、exp_ncells、r.sq、dev.expl、peaktime、valleytime、pvalue、padjust。
+  input: Seurat 对象 + pseudotime/lineage 列 + 候选 features；pseudotime 必须来自轨迹推断。Mfuzz
+    分支则输入完整、有限、显式排序的 feature×time-course 数值矩阵。
+  output: GAM 分支输出每 feature 的平滑趋势、解释度和峰/谷时间；Mfuzz 分支输出标准化表达、簇中心、簇归属与全部隶属度。
 implementations:
 - id: mgcv-gam-pseudotime-smooth
   title: 原生 mgcv 拟时序动态平滑
@@ -37,12 +43,27 @@ implementations:
   - mgcv
   - stats
   verification: verification/mgcv-gam-pseudotime-smooth.json
+- id: mfuzz-soft-clustering
+  title: Mfuzz 标准化动态 profile 模糊 c-means 聚类与隶属度导出
+  impl_tier: variant
+  language: R
+  modality: Bulk time-course / multi-omics dynamics
+  entrypoint: code/mfuzz_soft_clustering.R:run_mfuzz_soft_clustering
+  dependencies:
+  - Mfuzz
+  - Biobase
+  - stats
+  - utils
+  verification: verification/mfuzz-soft-clustering.json
 keywords:
 - GAM
 - mgcv
 - pseudotime
 - dynamic features
 - RunDynamicFeatures
+- Mfuzz
+- fuzzy c-means
+- time-course clustering
 - SCP
 figure_relations:
 - figure: templates/scrna-feature-umap-grid
@@ -85,14 +106,14 @@ data_domains:
 <!-- facts:start -->
 - 来源：https://github.com/zhanghao-njmu/scp（b9b0eb7a7bf2c2c4b2262e73e09d7ebd515c7da0）
 - 许可证：GPL-3
-- 引用：SCP: https://github.com/zhanghao-njmu/scp (commit b9b0eb7a7bf2c2c4b2262e73e09d7ebd515c7da0)
+- 引用：SCP: https://github.com/zhanghao-njmu/scp (commit b9b0eb7a7bf2c2c4b2262e73e09d7ebd515c7da0)；Futschik M, Carlisle B. Noise robust clustering of gene expression time-course data. Journal of Bioinformatics and Computational Biology, 2005:965-988.；Kumar L, Futschik M. Mfuzz: a software package for soft clustering of microarray data. Bioinformation, 2007:5-7.
 - 标签：单细胞分析、转录组
 - 分析用途：轨迹与动态分析
 - 输入接口：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - 输出接口：[[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：[[templates/diffusionmap-loess-bifurcation-trajectory|DiffusionMap 单双联拟时序与分岔平滑轨迹图]]（ready） · [[templates/gam-pseudotime-gene-curves|GAM 拟时序多基因平滑预测曲线分面图]]（ready） · [[templates/monocle2-ddrtree-pseudotime-ridges|DDRTree 拟时序分支轨迹与亚群密度山脊组合图]]（ready） · [[templates/monocle3-umap-pseudotime|Monocle3 UMAP 连续 PiYG 拟时序映射图]]（ready）
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：[[methods/dynamic-feature-analysis|拟时序动态特征分析]]（ready）
-- 代码模板：[methods/dynamic-feature-analysis/code/mgcv_gam_pseudotime_smooth.R](/files/wiki/methods/dynamic-feature-analysis/code/mgcv_gam_pseudotime_smooth.R)
+- 代码模板：[methods/dynamic-feature-analysis/code/mfuzz_soft_clustering.R](/files/wiki/methods/dynamic-feature-analysis/code/mfuzz_soft_clustering.R) · [methods/dynamic-feature-analysis/code/mgcv_gam_pseudotime_smooth.R](/files/wiki/methods/dynamic-feature-analysis/code/mgcv_gam_pseudotime_smooth.R)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：动态表达基因簇的通路富集注释**（触发条件：对拟时序早/中/晚期波峰基因簇分别做 GO/KEGG 功能富集时；中间表：pathway-score-table；分析模版：methods/gene-set-enrichment；可视化模版：templates/seurat-faceted-multibox-dotplot）
   - **方向 2：核心动态驱动基因筛选与临床预后验证**（触发条件：提取沿疾病演化单调变化的关键基因作为候选标志物进入生存分析与机器学习建模时；中间表：candidate-biomarker-list；分析模版：methods/survival-prognosis-analysis、methods/shap-explanation；可视化模版：templates/borderless-violin-pointrange、templates/km-paired-topbox-survminer）
@@ -146,15 +167,13 @@ Seurat 对象、`lineages`（pseudotime 列名，可多个）、`features`、`sl
 
 ## 代码
 
-本目录是所选分支的最小调用闭包：复制 `code/`（以及 `runtime.json` 列出的资源）即可在课题环境运行，不再需要完整 `SCP-local`。`bundle` 参数仅为兼容旧调用而接受，函数不会读取；必要/可选依赖、复制清单和独立性证据见 `runtime.json` 与 `verification/*-portability.json`。
+`mgcv-gam-pseudotime-smooth`（`default`, R）：`code/mgcv_gam_pseudotime_smooth.R:run_mgcv_gam_pseudotime_smooth` 是独立原生 mgcv 分支，输入基因×细胞表达矩阵和按细胞命名的有限单谱系 pseudotime，逐基因拟合 `expr ~ s(pseudotime, bs = bs, k = k_basis)` 并返回网格预测曲线、置信区间、EDF/p 值与 `params_used`。当前收据只覆盖 Gaussian/REML、单谱系、显式 pseudotime 接口和命名键对齐；计数/负二项、多个 lineage、特征自动选择、真实轨迹不确定性传播均未覆盖。
 
-入口 `methods/dynamic-feature-analysis/code/analysis.R:run_dynamic_feature_analysis(srt, bundle = NULL, parameters)`，封装 SCP `RunDynamicFeatures`。2026-10-23 在 `pancreas_sub` 80 细胞、显式 fixture pseudotime、`Gcg`/`Krt19` 上实际调用；`DynamicFeatures` 表与保留的完整 bundle 参考一致（异目录复制、新进程、`BiocParallel::SerialParam`）。fixture pseudotime 只用于软件验证，不代表真实轨迹；scope 仅此。
-
-计数/负二项、多个 lineage、特征自动选择分支未运行。
+另有 `mfuzz-soft-clustering`（`variant`, R, Bulk time-course / multi-omics dynamics）：`code/mfuzz_soft_clustering.R:run_mfuzz_soft_clustering`，对显式时间列的完整数值动态 profile 做 Mfuzz `standardise` 后模糊 c-means 聚类，导出标准化矩阵、逐 feature 最大隶属度/簇归属、全部隶属度列、簇中心和簇大小。已通过 `verify-method` 在公开的 `Mfuzz::yeast` cdc28 时间序列前 120 个完整行上验证确定性、隶属度行和闭合、重复 feature、NA、零方差、乱序时间点和非法 fuzzifier/簇数护栏。该分支只描述动态 profile 相似性，不估计 pseudotime 曲线，也不把簇中心当作因果调控程序。
 
 ## 输出
 
-`result@tools$DynamicFeatures_<lineage>$DynamicFeatures` 为 data.frame，一行一个 feature，含 `features`、`exp_ncells`、`r.sq`、`dev.expl`、`peaktime`、`valleytime`、`pvalue`、`padjust`；同一 tools 还保存 raw/fitted/upr/lwr 矩阵。没有强制 CSV；出图前显式导出长表。
+`mgcv-gam-pseudotime-smooth` 返回 `curves`（`gene,pseudotime,fitted_expr,se_fit,ci_low,ci_high,gam_edf,gam_p`）与逐基因 `gam` 对象；`mfuzz-soft-clustering` 返回 `standardized_expression`、`membership`（`feature_id,cluster,max_membership` 加全部 `membership_cluster_*`）、`cluster_centers`、`cluster_sizes` 与 `params_used`。两者均没有强制 CSV；出图前显式导出长表。
 
 ## 知识关联检查
 

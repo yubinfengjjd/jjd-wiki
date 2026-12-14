@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-14T00:59:16.920231+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/ora-richfactor-dotplot/spec.json": "1d4deba14998b68941b4d876ddaa63315e11c2c9a7bb5ea9b9032ebc38554df7",
+    "templates/ora-richfactor-dotplot/runtime.json": "1ff0c4c4eb93dcc09f38284269964865d86a0e72841c7e82476411379813800f",
+    "templates/ora-richfactor-dotplot/code/render.R": "d88ad0fb2657c6934d06c9561f55bfe3228771fc04a1ccbc5e8590be4176294e",
+    "templates/ora-richfactor-dotplot/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/ora-enrichment-table#columns": "e1b1a537b6ea20e02a96158ef617bae7c48cf9b63276e6fa94bcbfef96eb2a11",
+    "templates/ora-richfactor-dotplot/example/ora-enrichment-table.csv": "09f43b76164a9b8f2d39b813c051e91352af52a1cb872235fbbee70d0ca1cb07"
+  },
+  "outputs": {
+    "png": "dbcd0f1bf46c5a6035ef90d6ac49443fa7a092dda65e9e293c270e2a8168c23d",
+    "pdf": "9239435e43ce313d89b70632f8d630438573878b1889b668692bcd7503d30da5",
+    "svg": "7973b0a2326653b592e2062a06ef0083ae99b28653b2f20374f9617425acf9a3"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

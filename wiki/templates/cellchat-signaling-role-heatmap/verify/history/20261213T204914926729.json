@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "timestamp": "2026-12-13T20:24:27.221205+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "templates/cellchat-signaling-role-heatmap/spec.json": "df1a8d39898ccd87de3be03c5bf16e69f4c3c2b094b9d417c475cb13414fb8e5",
+    "templates/cellchat-signaling-role-heatmap/runtime.json": "7af902748bb695ef12c95bd60f880a4c6c38ee9805ee22a55578afce1466f521",
+    "templates/cellchat-signaling-role-heatmap/code/render.R": "ee1fea7761af3a7c64eb17b14270426dabe8c2264d4a54408fe27b16210cb267",
+    "templates/cellchat-signaling-role-heatmap/code/rwiki_table.R": "131be0620e7d0f9ca87c073c5c35d0344967930a706439af7b6f0362c6b63c7e",
+    "interfaces/cellchat-signaling-role-table#columns": "bacd0eb036124e6a45aee4d647c50c7ccf568f42797cfba9d8bee5ad0488315f",
+    "templates/cellchat-signaling-role-heatmap/example/cellchat-signaling-role-table.csv": "975b22276cdd4f403c2d9c47c32b83a72d98241616bf15c716e643e399530108"
+  },
+  "outputs": {
+    "png": "c4aa7cf1366c25adb6bf25cc072352a652417d0db92f25b53d2303b4530e72f0",
+    "pdf": "00a9beed63f1c9b70fcf98915cb3e499cf86cc89a45431131f1c1be9e42ba970",
+    "svg": "13fe9f35cf55e83c5ba85c1502757d109c466a0d80b019a649b909a58ffaf270"
+  },
+  "environment": {
+    "executable": "Rscript",
+    "controller_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "scope": "\u5f53\u524d\u4ee3\u7801\u4e0e\u793a\u4f8b\u7684\u6267\u884c\u8bc1\u636e\uff1b\u4e0d\u8bc1\u660e\u79d1\u5b66\u6709\u6548\u6216\u4efb\u610f\u6570\u636e\u9002\u7528"
+  }
+}

@@ -30,6 +30,67 @@
           "explain_model.py:explain_model"
         ]
       }
+    },
+    {
+      "id": "kernelshap-shapviz-export",
+      "entry": "code/kernelshap_shapviz_export.R",
+      "entry_function": "run_kernelshap_shapviz_export",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/kernelshap_shapviz_export.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "kernelshap",
+          "shapviz",
+          "stats",
+          "utils"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt in verification driver"
+        }
+      },
+      "source": {
+        "package": "kernelshap + shapviz",
+        "license": "GPL (>= 2)",
+        "functions": [
+          "kernelshap_shapviz_export.R:run_kernelshap_shapviz_export"
+        ]
+      }
+    },
+    {
+      "id": "lime-local-explanation",
+      "entry": "code/lime_local_explanation.R",
+      "entry_function": "run_lime_local_explanation",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/lime_local_explanation.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "lime",
+          "stats",
+          "utils"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt in verification driver"
+        }
+      },
+      "source": {
+        "package": "lime",
+        "license": "MIT",
+        "functions": [
+          "lime_local_explanation.R:run_lime_local_explanation"
+        ]
+      }
     }
   ]
 }

@@ -31,11 +31,20 @@
 
 ### draft
 
+- [[templates/oplsda-score-ellipse-plot|OPLS-DA 判别得分与置信椭圆图]]
+- [[templates/pathway-da-score-lollipop|代谢类别差异丰度得分棒棒糖图]]
+- [[templates/metabolomics-vip-volcano|代谢组 VIP 与显著性双阈值火山图]]
 - [[templates/consensus-cluster-matrix-heatmap|共识聚类矩阵分块热图]]
 - [[templates/consensus-cdf-curve|共识聚类经验CDF曲线图]]
+- [[templates/ora-richfactor-dotplot|单队列通路富集因子气泡点图]]
+- [[templates/irgsea-rra-tile-heatmap|多方法 RRA 双向显著性矩形热图]]
 - [[templates/density-gradient-ridgeline|多组连续梯度山脊图]]
 - [[templates/multiset-ellipse-venn|多集合交集维恩图]]
+- [[templates/metabolite-class-annotated-heatmap|差异代谢物大类分块与引线聚类热图]]
+- [[templates/pvalue-gradient-bubble-volcano|显著性渐变气泡差异火山图]]
+- [[templates/mfuzz-fuzzy-cluster-trends|模糊聚类时序表达趋势折线网格图]]
 - [[templates/split-diagonal-cor-pval-heatmap|相关系数与检验概率分格热图]]
+- [[templates/cellchat-signaling-role-heatmap|细胞通讯发出与接收信号角色双联热图]]
 - [[templates/pcoa-ellipse-marginal-box|降维排序分布椭圆与边际箱线图]]
 
 ### ready
@@ -140,7 +149,7 @@
 - [[methods/protein-ligand-docking|RDKit/Meeko 三维配体准备与确定性 Vina 分子对接]] — 对接前严格校验受体、非空配体表、合法 SMILES、三维非平面构象、正尺寸对接盒与显式随机种子；用 RDKit ETKDGv3 加 MMFF/UFF 生成三维构象、Meeko 写 PDBQT，并以固定 seed、CPU=1 的 AutoDock Vina 输出构象、打分、几何互作摘要和参数收据。
 - [[methods/rna-velocity|RNA 速度与细胞速率向量场分析]] — 推断单细胞转录动态方向与细胞速率向量场：支持基于 spliced/unspliced 剪接动力学的 scVelo，以及无需内含子计数的 VECTOR（PCA 分位数极化 + UMAP 网格方向流场）和 scTour（PyTorch VAE + Neural ODE 潜空间细胞速率向量场），后者两套原生实现已在真实 PDAC 切片实跑验证。
 - [[methods/binary-ml-benchmark|二分类机器学习多算法组合基准与嵌套防泄漏泛化评估]] — 面向临床二分类结局（如淋巴结转移 pN1 vs pN0）执行患者级零交集分层划分、折内独立标准化与向量化 Rao 稳定性特征筛选、多算法组合嵌套交叉验证选型、固定方向 pROC 评估（levels=c(0,1), direction="<" 杜绝 AUC 翻转）及折外冻结 Youden 阈值泛化验证（含患者级 Bootstrap 95% CI）。
-- [[methods/coexpression-ppi-network|共表达网络（WGCNA）与分子互作网络分析]] — 基于标准化表达谱构建基因共表达网络（Spearman/WGCNA）识别核心枢纽基因 1-hop 邻域与性状关联模块，并结合 STRING/PPI 证据挖掘候选生物标志物集合；已封装 Spearman 共表达网络与 Hub 模块打分 Python 实现。
+- [[methods/coexpression-ppi-network|共表达网络（WGCNA）与分子互作网络分析]] — 基于标准化表达谱构建基因共表达网络（Spearman/WGCNA）识别核心枢纽基因 1-hop 邻域与性状关联模块，并结合 STRING/PPI 证据挖掘候选生物标志物集合；已封装 Python Spearman/Hub 实现与 R hdWGCNA 单细胞 metacell 网络实现，二者数据粒度不可互换。
 - [[methods/prnet-chemical-perturbation|分子指纹与细胞上下文化学扰动响应预测（PRnet）]] — 调用官方 Perturbation-Response-Prediction/PRnet 原生扰动生成网络（PGM + RDKit Morgan FCFP4 剂量加权指纹编码），在配对对照细胞上下文中以高斯负对数似然训练并预测未见小分子与剂量组合的转录组响应，输出标准 perturbation-response-profile-table。
 - [[methods/regvelo-grn-knockout|剪接动力学与调控网络联合虚拟敲除（RegVelo）]] — 调用原生 RegVelo 1.0.0（PyTorch CUDA + scVelo）将剪接动力学（spliced/unspliced）神经常微分方程与先验 TF-target 调控矩阵耦合，执行计算机内 TF 调控权重清零模拟（in_silico_block_simulation）并投影至二维扰动速度场与潜时间偏移，输出标准 perturbation-vector-field-table。
 - [[methods/gears-perturbation-prediction|单基因与组合扰动转录组图神经网络预测（GEARS）]] — 调用原生 cell-gears（PyTorch Geometric CUDA）双图神经网络（基因共表达图 + Gene Ontology 生物学知识图），基于 Perturb-seq 单细胞扰动数据预测未见单基因与双基因组合扰动表达谱及相对加性模型的遗传互作（GI）协同分数，输出标准 perturbation-response-profile-table。
@@ -152,14 +161,14 @@
 - [[methods/doublet-detection|双细胞检测]] — 按样本识别双细胞；scDblFinder 分支在批准公开用例与直接 scDblFinder 结果一致（非全量 SCP 等价），DoubletFinder 等其他分支未运行。
 - [[methods/scgen-perturbation-extrapolation|变分自编码器潜空间向量算术跨细胞类型扰动预测（scGen）]] — 调用原生 scgen 2.1.1（scvi-tools + PyTorch CUDA）训练变分自编码器，严格留出目标细胞类型受扰动细胞防止泄漏，在潜空间执行跨细胞类型向量算术（z_pred = z_ctrl + delta_pert）外推未见细胞类型的刺激响应表达谱，输出标准 perturbation-response-profile-table。
 - [[methods/regression-resampling-evaluation|回归模型的重采样评估与折外预测]] — 汇总已有折外回归预测，计算逐折 RMSE/MAE/R2/r；不训练模型、不生成重采样。
-- [[methods/shap-explanation|基于 SHAP 的模型解释]] — 对既定模型输出作 SHAP 归因，输出汇总表和逐样本贡献表；不训练、不划分数据。
+- [[methods/shap-explanation|基于 SHAP 的模型解释]] — 对既定模型输出作 SHAP 归因并输出汇总/逐样本贡献表；另提供 R LIME 局部线性解释分支，其系数不是 SHAP 值。各分支不训练、不划分数据。
 - [[methods/genomic-epigenomic-landscape|基因组突变、CNV 与表观遗传图谱]] — 涵盖体细胞突变景观（oncoplot / TMB / TiTv / 共现互斥 / COSMIC 突变签名）、拷贝数变异（GISTIC CNV / 单细胞 infercnvpy TotalCNV）、DNA 甲基化年龄/差异及 ChIP-seq/bigWig 信号轨迹分析；已内置原生 Python `infercnvpy` 单细胞拷贝数负荷可执行实现。
 - [[methods/gene-set-scoring|基因集与通路签名打分]] — 覆盖单细胞与 Bulk 通路签名打分（AddModuleScore / AUCell / GSVA）、14 通路活性推断（PROGENy）、DoRothEA + VIPER 转录因子调控子与虚拟蛋白活性推断（Virtual Inference of Protein-activity）、scMetabolism + VISION 代谢通路打分，以及 scFEA PyTorch 图神经网络单细胞代谢通量与化学计量平衡动力学模拟（8 套已验证原生 R/Python 实现）。
 - [[methods/gene-set-enrichment|基因集富集分析]] — 同时支持过代表检验（clusterProfiler ORA）与排序基因集富集分析（原生 R fgseaMultilevel + msigdbr 及 Python 预排序 GSEA），覆盖 GO、KEGG 与 Hallmark 基因集（3 套已验证 R/Python 实现）。
 - [[methods/admet-druglikeness-filter|小分子 ADMET 药物相似性与结构警示过滤]] — 用 RDKit 计算小分子 MW、cLogP、HBD、HBA、TPSA、可旋转键、Lipinski 违例数与 QED，并用 FilterCatalog 标注 PAINS/Brenk 结构警示；文献复刻模式保留全部药物透明披露，原创虚拟筛选模式可按预设阈值过滤并输出漏斗计数。
 - [[methods/differential-expression|差异表达分析]] — 在明确对比组之间检验单细胞与 Bulk 表达差异：覆盖单细胞 Wilcoxon 秩和检验（Seurat/SCP）、Bulk 原始计数负二项模型（DESeq2）与经验贝叶斯线性模型（原生 R limma::eBayes）（3 套已验证 R 实现）。
 - [[methods/trajectory-inference|拟时序与轨迹推断]] — 在低维嵌入或潜空间推断单细胞分化轨迹、分支拟时序与发育潜能：涵盖 Slingshot、Monocle2/3、destiny DiffusionMap 扩散拟时序（DPT）、CytoTRACE2 干性/发育潜能评分，以及 scTour PyTorch VAE + Neural ODE 无根拟时序与细胞速率向量场（8 套已验证 R/Python 实现）。
-- [[methods/dynamic-feature-analysis|拟时序动态特征分析]] — 沿 pseudotime 拟合每个特征的平滑趋势，输出变化显著性、解释度和峰/谷时间。
+- [[methods/dynamic-feature-analysis|拟时序动态特征分析]] — 沿 pseudotime 拟合每个特征的平滑趋势，输出变化显著性、解释度和峰/谷时间；另对显式有序时间/条件 profile 提供 Mfuzz 模糊 c-means 动态聚类与隶属度导出。
 - [[methods/dbdiffusion-cfg-perturbation|无分类器引导潜空间扩散与预测赋能去偏扰动预测（dbDiffusion）]] — 调用官方 ergan-shang/dbDiffusion 原生潜空间 VAE 与无分类器引导扩散 U-Net（Cell_Unet_classifier_free + SpacedDiffusion），结合严格仅限训练集的预测赋能推理（PPI）去偏校正器外推未见扰动单细胞表达谱，输出标准 perturbation-response-profile-table。
 - [[methods/cellflow-ot-perturbation|最优传输流匹配单细胞扰动分布生成（CellFlow）]] — 在 WSL2 Ubuntu CUDA 12.6 上调用原生 Theis Lab cellflow-tools（JAX 0.12.1 + OTT-JAX 0.6.0）最优传输流匹配模型（CellFlow solver='otfm'），在严格仅限训练集拟合的 PCA 空间将对照分布连续传输至未见扰动分布并反投影回基因空间，输出标准 perturbation-response-profile-table。
 - [[methods/perturbnet-cinn-perturbation|条件可逆神经网络化学扰动分布生成（PerturbNet）]] — 联合原生 PerturbNet 0.0.3 条件可逆流网络（ConditionalFlatCouplingFlow cINN + NLL）与 scvi-tools 单细胞计数 VAE 及 RDKit 分子指纹编码，在 CUDA 上将未见小分子结构映射为单细胞表达分布，输出标准 perturbation-response-profile-table。
@@ -174,7 +183,7 @@
 - [[methods/immune-infiltration-tme|肿瘤微环境与免疫浸润评估]] — 基于 Bulk 转录组表达谱结合单细胞参考图谱（BayesPrism 贝叶斯 in silico 反卷积）及 CIBERSORT/ssGSEA/ESTIMATE 等策略定量肿瘤微环境细胞浸润丰度，并关联分子分型与临床预后；已内置原生 R BayesPrism 可执行实现并在真实 TCGA-PAAD 队列验证。
 - [[methods/drug-sensitivity-repositioning|药物敏感性预测、CMap 重定位与靶点关联分析]] — 基于体外细胞系药敏特征库（GDSC/CTRP/PRISM）、Bulk 队列 pRRophetic 岭回归药敏预测、单细胞药敏重定位模拟（beyondcell PSc）及 DepMap CRISPR 基因依赖性验证预测细胞亚群与分子分型的治疗脆弱性；已内置原生 R beyondcell 单细胞与 pRRophetic Bulk CTRP 两条可执行实现。
 - [[methods/perturbation-benchmark-eval|虚拟细胞扰动预测去偏移基准评测（Systema+cell-eval）]] — 在经典 ctrl_mean 与 Systema 去系统偏移（全扰动质心 perturbation centroid）双坐标系下，用 6 维指标（Pearson Δ、Top20 DE MSE/方向一致率、Energy Distance/RBF-MMD、cell-eval-aligned PDS/DE-F1 重实现）评测虚拟细胞扰动预测模型，并强制同表运行 ctrl_mean、留一法（leave-one-out）pert_mean 与 linear_additive 简单基线计算净提升 baseline_delta。
-- [[methods/molecular-subtyping-clustering|表达谱无监督聚类、分子分型与降维排序]] — 面向 Bulk 转录组、单细胞与多组学矩阵执行无监督分层聚类、共识聚类（ConsensusClusterPlus / MOVICS 等分子分型）、多供体 GeneNMF 瘤内共识元程序分解（含 SVD 矩阵秩预检与 UCell 活性评分）以及 PCA/PCoA/PERMANOVA(Adonis) 群落与亚型方差解释分析。
+- [[methods/molecular-subtyping-clustering|表达谱无监督聚类、分子分型与降维排序]] — 面向 Bulk 转录组、单细胞与多组学矩阵执行无监督分层聚类、共识聚类（ConsensusClusterPlus / MOVICS 等分子分型）、多供体 GeneNMF 瘤内共识元程序分解（含 SVD 矩阵秩预检与 UCell 活性评分）、PCA/PCoA/描述性距离分解，以及严格区别于无监督分型的二分类 ropls OPLS-DA 监督排序与 VIP 导出。
 - [[methods/celloracle-tf-knockout|转录因子虚拟敲除信号传播流场（CellOracle）]] — 调用原生 CellOracle 0.20.0 在单细胞转录组与基础 TF-target 调控网络上拟合细胞群特异 Ridge/Bagging GRN，执行多步线性信号传播（simulate_shift）并将转移概率投影至二维分化流场及拟时序梯度内积（Perturbation Score），输出标准 perturbation-vector-field-table。
 - [[methods/sctenifoldknk-virtual-knockout|野生型单细胞调控网络虚拟敲除（scTenifoldKnk）]] — 仅基于野生型单细胞计数矩阵，调用原生 R 包 scTenifoldKnk 2.0.0 构建多子采样主成分回归网络（PCNet）、CANDECOMP/PARAFAC 张量去噪、虚拟清零靶基因调控边并执行拉普拉斯流形对齐与卡方检验，输出标准 virtual-ko-gene-rank-table。
 - [[methods/genki-vgae-knockout|野生型变分图自编码器虚拟敲除（GenKI）]] — 仅基于野生型 scRNA-seq 数据，调用原生 GenKI 在 pcNet 调控图上训练 PyTorch Geometric 变分图自编码器（VGAE），虚拟移除靶基因节点调控边并比较 WT vs KO 潜空间高斯分布 KL 散度与置换零分布，输出标准 virtual-ko-gene-rank-table。
@@ -228,6 +237,8 @@
 - [[interfaces/model-prediction-shap|临床模型预测风险与 SHAP 贡献表]]
 - [[interfaces/binary-ml-predictions|二分类机器学习逐样本预测与预计算评估曲线表]]
 - [[interfaces/subgroup-effect-table|亚组效应量汇总表]]
+- [[interfaces/metabolite-vip-de-table|代谢组 VIP 与单变量差异汇总表]]
+- [[interfaces/pathway-da-score-table|代谢通路与类别差异丰度得分汇总表]]
 - [[interfaces/consensus-cdf-table|共识聚类CDF曲线表]]
 - [[interfaces/docking-affinity-poses|分子对接亲和能与构象互作汇总表]]
 - [[interfaces/render-category-points|分组数值与显式抖动表]]
@@ -245,6 +256,7 @@
 - [[interfaces/pathway-diff-table|多亚群通路活性差异统计表]]
 - [[interfaces/spatial-spot-feature-table|多切片空转Spot坐标与特征长表]]
 - [[interfaces/linear-regression-forest-table|多变量线性回归 Beta 效应量森林表]]
+- [[interfaces/irgsea-rra-summary-table|多方法 RRA 双向通路显著性汇总表]]
 - [[interfaces/candidate-biomarker-list|多算法筛选候选特征基因表]]
 - [[interfaces/ml-multi-cohort-auc-matrix|多算法组合跨队列 AUC 基准矩阵表]]
 - [[interfaces/ligand-library-table|小分子配体库 ADMET 与三维构象表]]
@@ -257,6 +269,8 @@
 - [[interfaces/pseudotime-trajectory-table|拟时序细胞坐标与分支动态基因表]]
 - [[interfaces/bulk-expression-case-control-table|样本键对齐 Bulk 表达矩阵与二元病例对照表]]
 - [[interfaces/ordination-scatter-table|样本降维排序坐标与全局检验表]]
+- [[interfaces/fuzzy-cluster-centers-table|模糊聚类各簇质心曲线汇总表]]
+- [[interfaces/fuzzy-cluster-trend-table|模糊聚类时序或状态标准化轨迹长表]]
 - [[interfaces/render-feature-heatmap|特征×细胞表达矩阵长表]]
 - [[interfaces/render-correlation-heatmap|相似度矩阵长表]]
 - [[interfaces/correlation-pvalue-matrix|相关系数与检验概率长表]]
@@ -274,6 +288,7 @@
 - [[interfaces/render-cell-linkage|细胞级多维流向长表]]
 - [[interfaces/render-cell-feature-values|细胞级特征值长表]]
 - [[interfaces/render-cell-membership|细胞级集合成员表]]
+- [[interfaces/cellchat-signaling-role-table|细胞通讯通路发出与接收角色强度长表]]
 - [[interfaces/cellchat-lr-table|细胞通讯配受体互作表]]
 - [[interfaces/group-feature-matrix|聚合分组×特征数值矩阵长表]]
 - [[interfaces/virtual-ko-gene-rank-table|虚拟敲除扰动基因排序表]]

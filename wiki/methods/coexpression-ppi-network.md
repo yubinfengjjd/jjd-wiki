@@ -31,10 +31,12 @@ purposes:
 - 降维与聚类
 - 细胞通讯与微环境
 summary: 基于标准化表达谱构建基因共表达网络（Spearman/WGCNA）识别核心枢纽基因 1-hop 邻域与性状关联模块，并结合 STRING/PPI
-  证据挖掘候选生物标志物集合；已封装 Spearman 共表达网络与 Hub 模块打分 Python 实现。
+  证据挖掘候选生物标志物集合；已封装 Python Spearman/Hub 实现与 R hdWGCNA 单细胞 metacell 网络实现，二者数据粒度不可互换。
 data_contract:
-  input: 经过归一化与批次核查的 Bulk/mrSEQ 或多组学表达矩阵（建议样本量 >= 15）与目标 Hub 基因或临床性状矩阵。
-  output: candidate-biomarker-list（基因标志物、模块归属、相关性与网络度值）与 highlight-gene-sets（模块/枢纽基因集与逐样本模块打分）。
+  input: 经过归一化与批次核查的 Bulk/mrSEQ 或多组学表达矩阵（建议样本量 >= 15）与目标 Hub 基因或临床性状矩阵；hdWGCNA 分支输入已完成
+    PCA 的 Seurat 对象、显式 metacell 分组键与单一目标网络组。
+  output: candidate-biomarker-list（基因标志物、模块归属、相关性与网络度值）与 highlight-gene-sets（模块/枢纽基因集、逐样本模块打分或
+    hdWGCNA 软阈值/模块/kME/hub 表）。
 implementations:
 - id: spearman-coexpr-hub
   title: Spearman 共表达网络构建、Hub 基因 1-hop 邻域提取与模块打分
@@ -48,6 +50,21 @@ implementations:
   - pandas
   - scipy
   verification: verification/spearman-coexpr-hub.json
+- id: hdwgcna-metacell-network
+  title: hdWGCNA k-NN metacell 单细胞共表达网络、软阈值扫描与 kME Hub 基因提取
+  impl_tier: variant
+  language: R
+  modality: scRNA-seq
+  entrypoint: code/hdwgcna_metacell_network.R:run_hdwgcna_metacell_network
+  dependencies:
+  - hdWGCNA
+  - WGCNA
+  - Seurat
+  - SeuratObject
+  - Matrix
+  - stats
+  - utils
+  verification: verification/hdwgcna-metacell-network.json
 keywords:
 - WGCNA
 - co-expression
@@ -94,7 +111,7 @@ next_steps:
 - 输出接口：[[interfaces/candidate-biomarker-list|多算法筛选候选特征基因表]] · [[interfaces/highlight-gene-sets|待标注基因与所属基因集]]
 - 接口结构匹配的图（仅结构候选，未核实语义）：暂无
 - 接口结构匹配的下一步方法（仅结构候选，未核实语义）：暂无
-- 代码模板：[methods/coexpression-ppi-network/code/spearman_coexpr_hub.py](/files/wiki/methods/coexpression-ppi-network/code/spearman_coexpr_hub.py)
+- 代码模板：[methods/coexpression-ppi-network/code/hdwgcna_metacell_network.R](/files/wiki/methods/coexpression-ppi-network/code/hdwgcna_metacell_network.R) · [methods/coexpression-ppi-network/code/spearman_coexpr_hub.py](/files/wiki/methods/coexpression-ppi-network/code/spearman_coexpr_hub.py)
 - 下一步分析导航（Step N → Step N+1）：
   - **方向 1：对核心模块基因做通路富集与功能注释**（触发条件：识别出与关键临床性状显著相关的 WGCNA 模块或高连通度 PPI 子模块时；中间表：pathway-score-table；分析模版：methods/gene-set-enrichment；可视化模版：templates/borderless-violin-pointrange）
   - **方向 2：检验模块枢纽基因的预后价值与风险建模**（触发条件：将网络筛选出的核心候选基因纳入单/多因素 Cox 生存分析或预后列线图评估时；中间表：survival-time-event-group；分析模版：methods/survival-prognosis-analysis、methods/regression-resampling-evaluation；可视化模版：templates/km-paired-topbox-survminer、templates/aligned-table-arrow-forest）
@@ -128,27 +145,29 @@ next_steps:
 ## 怎么做
 
 1. **样本质控与基因过滤**：剔除离群样本（样本聚类树检查），按方差或 MAD 筛选前 25%–50% 高变异基因降低噪声。
-2. **无尺度软阈值选择与模块划分**：选取满足无尺度拓扑拟合度 $R^2 \ge 0.85$ 且保持平均连通度的最小软阈值 $\beta$，构建拓扑重叠矩阵（TOM）与动态剪切树模块，并关联性状计算 Module Eigengene 相关性。
+2. **无尺度软阈值选择与模块划分**：在满足无尺度拓扑拟合度的候选值中（常用阈值 $R^2 \ge 0.8$，严格场景可取 0.85）选取仍保持平均连通度的最小软阈值 $\beta$，构建拓扑重叠矩阵（TOM）与动态剪切树模块，并关联性状计算 Module Eigengene 相关性。
 3. **PPI 子网络挖掘与枢纽筛选**：结合 STRING 综合得分阈值筛选高置信边集，结合模块内连通度（kME/MM）与 Trait GS 联合定位候选标志物，并导出标准基因列表供下游验证。
 
 ## 代码
 
-本目录已封装独立可运行的 Python 实现（已通过 `verify-method` 实跑 Nirmal 2022 真实 PickSeq mrSEQ 表达切片并附 SHA256 收据，依赖声明见 `runtime.json`）：
+本目录已封装 Python Bulk/mrSEQ 与 R 单细胞 hdWGCNA 两条实现分支（均附 `verify-method` 收据，依赖声明见 `runtime.json`；适用范围和数据粒度不可互换）：
 
 - `spearman-coexpr-hub`（`default`, Python, Bulk / mrSEQ）：`code/spearman_coexpr_hub.py:run_spearman_coexpr_hub`，计算全基因 Spearman 秩相关矩阵，按 `|r| >= r_threshold` 构建无向共表达边集、提取指定 Hub 基因（如 `S100B`）1-hop 邻域并计算逐样本模块均值与 Z-score。
-- **单细胞 `hdWGCNA` 依赖缺口（2026-12-13 核对，不造空壳）**：哮喘乳酸化原创课题（[[projects/2026-asthma-lactylation-scrna]]、`5.hdWGCNA/hdwgcna.R`）使用了 `hdWGCNA`（`SetupForWGCNA`、`MetacellsByGroups` + `k` 扫描、`SetDatExpr`、`TestSoftPowers`、`ConstructNetwork`、`ModuleEigengenes`、`ModuleConnectivity`、`ModuleExprScore(UCell)`）。因当前 Wiki R 4.5.0 环境未安装 `hdWGCNA` 包（仅装 `WGCNA 1.74`），按规范保留理论与边界记录、不以 Bulk `WGCNA` 静默平替也不创建未验证空壳实现。
+- `hdwgcna-metacell-network`（`variant`, R, scRNA-seq）：`code/hdwgcna_metacell_network.R:run_hdwgcna_metacell_network`，在显式声明的元数据分组内构建 hdWGCNA k-NN metacell，对单一目标细胞群执行软阈值扫描、signed WGCNA 网络构建、模块 eigengene/kME 连通度与 top hub 导出；已通过 `verify-method` 在公开 `pbmc_small` 接口夹具上校验确定性、TOM 副作用隔离和分组/元数据负向护栏。该实现要求 `network_group_by` 同时包含在 metacell 分组键中，避免 metacell 跨目标网络组混杂；`ModuleExprScore(UCell)`、`ModuleTraitCorrelation` 与多供体/批次设计仍是独立分支，未由本收据覆盖。
 
 WGCNA 与 STRING/PPI 网络扩展流程亦可参考 FigureYa L1 源码配方（、）。
 
 ## 输出
 
-关联 [[interfaces/candidate-biomarker-list|核心候选标志物列表]] 与 [[interfaces/highlight-gene-sets|高亮基因集]]，用于下游功能富集、生存建模或靶向药物分析。
+关联 [[interfaces/candidate-biomarker-list|核心候选标志物列表]] 与 [[interfaces/highlight-gene-sets|高亮基因集]]，用于下游功能富集、生存建模或靶向药物分析。`hdwgcna-metacell-network` 返回软阈值扫描表、模块/颜色与逐基因 kME 表、top hub 表、模块大小、基因树顺序、轻量 dendrogram/network 对象和完整 `params_used`；这些表可直接进入模块富集或候选基因整理，但 metacell 层级不得当作独立患者重复。
 
 ## 参数
 
 - `power`（软阈值 $\beta$）与 `networkType`（`signed` / `unsigned`）。
 - `minModuleSize`、`mergeCutHeight`：模块最小基因数与相似模块合并阈值。
 - `string_score_cutoff`：PPI 网络过滤的高置信度互作阈值（如 `>= 0.7`）。
+- 本页 hdWGCNA 分支仅支持 `network_type = "signed"` 与同类型 TOM。默认以 `bicor` 扫描软阈值，以 Pearson 相关建网。稀疏 kME 通过 `corSparse` 计算 Pearson 相关，独立于扫描参数。
+- hdWGCNA 分支必须显式给出 `group_by`、`network_group_name`、`k/max_shared/min_cells/target_metacells`、扫描 `powers` 与最终 `soft_power`；`tom_outdir` 是算法必需的副作用目录，调用方显式提供且不回写机器路径收据。
 
 ## 上一步 / 下一步
 

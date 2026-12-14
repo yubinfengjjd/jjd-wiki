@@ -67,6 +67,36 @@
           "consensus_cluster_pcoa_permanova.R:run_consensus_cluster_pcoa_permanova"
         ]
       }
+    },
+    {
+      "id": "ropls-oplsda-ordination",
+      "entry": "code/ropls_oplsda_ordination.R",
+      "entry_function": "run_ropls_oplsda_ordination",
+      "language": "R",
+      "runtime_mode": "standalone",
+      "files": [
+        "code/ropls_oplsda_ordination.R"
+      ],
+      "resources": [],
+      "required_packages": {
+        "R": [
+          "ropls",
+          "stats",
+          "utils"
+        ]
+      },
+      "optional_packages": {
+        "R": {
+          "jsonlite": "Emit params_used.json receipt in verification driver"
+        }
+      },
+      "source": {
+        "package": "ropls",
+        "license": "CeCILL",
+        "functions": [
+          "ropls_oplsda_ordination.R:run_ropls_oplsda_ordination"
+        ]
+      }
     }
   ]
 }

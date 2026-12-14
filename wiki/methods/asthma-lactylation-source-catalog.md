@@ -135,8 +135,8 @@ data_contract:
 ### 规范家族去重与新增可复用实现（与历史脚本分述）
 
 - **复用既有已验证规范家族**：[[methods/cell-quality-control]]、[[methods/batch-integration]]、[[methods/cell-clustering]]、[[methods/cell-type-annotation]]、[[methods/gene-set-scoring]]（`aucell-scrna-scoring`/`ssgsea-bulk-scoring`/`irgsea-multi-method-rra`）、[[methods/differential-expression]]、[[methods/gene-set-enrichment]]、[[methods/bulk-expression-preprocessing]]、[[methods/shap-explanation]]、[[methods/cell-cell-communication]]、[[methods/trajectory-inference]]、[[methods/dynamic-feature-analysis]]。
-- **本次增量沉淀的新加固实现（非历史脚本等价复现，仅作非独立工程回放与方法规范验证）**：[[methods/molecular-subtyping-clustering]] 的 `consensus-cluster-pcoa-permanova`（自生成簇禁用循环 P 值，仅报 PAC、PCoA 排序与描述性距离 $R^2$）；[[methods/binary-ml-benchmark]] 的 `gmm-lr-subset-benchmark`（单层 CV 探索性选优，取消误导性 CI，双报全量与折内 EPV，仅验证输入键互斥与计算流程，未核供体独立，不估计泛化性能）。
-- **缺包/受限未验证缺口（不造空壳）**：`hdWGCNA`（理论与 metacell 边界已补入 [[methods/coexpression-ppi-network]]，本库 R 4.5.0 未装包）、`MetaboAnalystR`/`FELLA`（未装包且源数据为私有实验代谢组）、R 端 `kernelshap`/`shapviz`/`lime`（未装包，Python 端见 [[methods/shap-explanation]]）、`DL-asthma.ipynb` PyTorch 深度学习分支（按原创存量整合约束未重训）。
+- **本次增量沉淀的新加固实现（非历史脚本等价复现，仅作非独立工程回放与方法规范验证）**：[[methods/molecular-subtyping-clustering]] 的 `consensus-cluster-pcoa-permanova`（自生成簇禁用循环 P 值，仅报 PAC、PCoA 排序与描述性距离 $R^2$）与 `ropls-oplsda-ordination`；[[methods/binary-ml-benchmark]] 的 `gmm-lr-subset-benchmark`（单层 CV 探索性选优，取消误导性 CI，双报全量与折内 EPV，仅验证输入键互斥与计算流程，未核供体独立，不估计泛化性能）；[[methods/coexpression-ppi-network]] 的 `hdwgcna-metacell-network`；[[methods/shap-explanation]] 的 R 端 `kernelshap-shapviz-export` 与 `lime-local-explanation`；[[methods/dynamic-feature-analysis]] 的 `mfuzz-soft-clustering`。后五者均用公开接口数据验证方法行为，不证明任何私有哮喘课题分析已重跑。
+- **缺包/受限未验证缺口（不造空壳）**：`MetaboAnalystR`/`FELLA`（未装包且源数据为私有实验代谢组）、`DL-asthma.ipynb` PyTorch 深度学习分支（按原创存量整合约束未重训；公开 sonar 的 GP-20 小型 PyTorch 示例只证明训练日志导出流程，不代表该 notebook 分支已验证）。
 
 <!-- user:start -->
 <!-- user:end -->
